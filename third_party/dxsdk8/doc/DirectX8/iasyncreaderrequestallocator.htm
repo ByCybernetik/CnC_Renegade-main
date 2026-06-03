@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAsyncReader::RequestAllocator</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iasyncreaderrequestallocator"></A><SUP></SUP>IAsyncReader::RequestAllocator</H3>
+
+<P>The <B>RequestAllocator</B> method requests an allocator during the pin connection. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT RequestAllocator(
+</B>  <B>IMemAllocator</B> <B>*</B><I>pPreferred</I><B>,</B>
+  <B>ALLOCATOR_PROPERTIES</B> <B>*</B><I>pProps</I><B>,</B>
+  <B>IMemAllocator</B> <B>**</B><I>ppActual</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pPreferred</I></P>
+
+<P class=indent>[in] Pointer to the <A HREF="imemallocatorinterface.htm"><B>IMemAllocator</B></A> interface on the input pin's preferred allocator, or NULL.</P>
+
+<P class=dt><I>pProps</I></P>
+
+<P class=indent>[in] Specifies the address of an <A HREF="allocator_propertiesstructure.htm"><B>ALLOCATOR_PROPERTIES</B></A> structure, allocated by the caller. The caller should fill in any allocator properties that the input pin requires, and set the remaining members to zero.</P>
+
+<P class=dt><I>ppActual</I></P>
+
+<P class=indent>[out] Address of a variable that receives an <B>IMemAllocator</B> interface pointer.&nbsp; </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure to initialize an allocator. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_BADALIGN </TD>
+<TD width=50%>An invalid alignment was specified. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Allocator was returned. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The downstream input pin should call this method during the connection process. If the pin has a preferred allocator, specify it in the <I>pPreferred</I> parameter. Specify any buffer requirements, such as buffer size or alignment, in the <I>pProps</I> parameter. The output pin chooses the allocator and returns a pointer to it in the <I>ppActual</I> parameter. </P>
+
+<P>The output pin is not required to honor the input pin's requests. If the input pin has any absolute requirements, it should call the <A HREF="imemallocatorgetproperties.htm"><B>IMemAllocator::GetProperties</B></A> method on the returned allocator. It can fail the connect if the allocator properties are not suitable. Once the connection is established, the input pin <I>must</I> use the allocator chosen by the output pin.</P>
+
+<P>The input pin is responsible for committing and decommitting the allocator. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

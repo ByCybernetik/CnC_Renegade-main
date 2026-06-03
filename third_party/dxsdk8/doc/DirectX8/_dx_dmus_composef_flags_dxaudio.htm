@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_COMPOSEF_FLAGS</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_composef_flags_dxaudio"></A><SUP></SUP>DMUS_COMPOSEF_FLAGS</H1>
+
+<P>The <B>DMUS_COMPOSEF_FLAGS</B> enumerated type is used in the <I>dwFlags</I> parameter of the <A HREF="_dx_idirectmusiccomposer8_composetransition_dxaudio.htm"><B>IDirectMusicComposer8::ComposeTransition</B></A> and <A HREF="_dx_idirectmusiccomposer8_autotransition_dxaudio.htm"><B>IDirectMusicComposer8::AutoTransition</B></A> methods.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef enum enumDMUS_COMPOSEF_FLAGS { 
+  DMUS_COMPOSEF_NONE                =       0,
+  DMUS_COMPOSEF_ALIGN               =      0x1,
+  DMUS_COMPOSEF_OVERLAP             =      0x2,
+  DMUS_COMPOSEF_IMMEDIATE           =      0x4,
+  DMUS_COMPOSEF_GRID                =      0x8,
+  DMUS_COMPOSEF_BEAT                =     0x10,
+  DMUS_COMPOSEF_MEASURE             =     0x20,
+  DMUS_COMPOSEF_AFTERPREPARETIME    =     0x40,
+  DMUS_COMPOSEF_VALID_START_BEAT    =     0x80,
+  DMUS_COMPOSEF_VALID_START_GRID    =    0x100,
+  DMUS_COMPOSEF_VALID_START_TICK    =    0x200,
+  DMUS_COMPOSEF_SEGMENTEND          =    0x400,
+  DMUS_COMPOSEF_MARKER              =    0x800,
+  DMUS_COMPOSEF_MODULATE            =   0x1000,
+  DMUS_COMPOSEF_LONG                =   0x2000,
+  DMUS_COMPOSEF_ENTIRE_TRANSITION   =   0x4000,
+  DMUS_COMPOSEF_1BAR_TRANSITION     =   0x8000,
+  DMUS_COMPOSEF_ENTIRE_ADDITION     =  0x10000,
+  DMUS_COMPOSEF_1BAR_ADDITION       =  0x20000,
+  DMUS_COMPOSEF_VALID_START_MEASURE =  0x40000,
+  DMUS_COMPOSEF_DEFAULT             =  0x80000,
+  DMUS_COMPOSEF_NOINVALIDATE        = 0x100000,
+  DMUS_COMPOSEF_USE_AUDIOPATH       = 0x200000,
+  DMUS_COMPOSEF_INVALIDATE_PRI      = 0x400000 
+}  DMUS_COMPOSEF_FLAGS;
+</CODE></PRE>
+
+<P class=blue><B>Constants</B></P>
+
+<P class=dt>DMUS_COMPOSEF_NONE</P>
+
+<P class=indent>No flags. By default, the transition starts on a measure boundary.</P>
+
+<P class=dt>DMUS_COMPOSEF_ALIGN</P>
+
+<P class=indent>Align transition to the time signature of the currently playing segment. </P>
+
+<P class=dt>DMUS_COMPOSEF_OVERLAP</P>
+
+<P class=indent>Overlap the transition into <I>pToSeg</I>. This flag is not currently implemented.</P>
+
+<P class=dt>DMUS_COMPOSEF_IMMEDIATE</P>
+
+<P class=indent><B>AutoTransition</B> only. Start transition on a music or a reference-time boundary.</P>
+
+<P class=dt>DMUS_COMPOSEF_GRID</P>
+
+<P class=indent><B>AutoTransition</B> only. Start transition on a grid boundary.</P>
+
+<P class=dt>DMUS_COMPOSEF_BEAT</P>
+
+<P class=indent><B>AutoTransition</B> only. Start transition on a beat boundary.</P>
+
+<P class=dt>DMUS_COMPOSEF_MEASURE</P>
+
+<P class=indent><B>AutoTransition</B> only. Start transition on a measure boundary.</P>
+
+<P class=dt>DMUS_COMPOSEF_AFTERPREPARETIME</P>
+
+<P class=indent><B>AutoTransition</B> only. Use the DMUS_SEGF_AFTERPREPARETIME flag when cueing the transition.</P>
+
+<P class=dt>DMUS_COMPOSEF_VALID_START_BEAT</P>
+
+<P class=indent>Allow the switch to occur on any beat. Used in conjunction with DMUS_COMPOSEF_ALIGN. </P>
+
+<P class=dt>DMUS_COMPOSEF_VALID_START_GRID</P>
+
+<P class=indent>Allow the switch to occur on any grid. Used in conjunction with DMUS_COMPOSEF_ALIGN.</P>
+
+<P class=dt>DMUS_COMPOSEF_VALID_START_TICK</P>
+
+<P class=indent>Allow the switch to occur at any time. Used in conjunction with DMUS_COMPOSEF_ALIGN. </P>
+
+<P class=dt>DMUS_COMPOSEF_SEGMENTEND</P>
+
+<P class=indent>Play the transition at the end of the current segment. </P>
+
+<P class=dt>DMUS_COMPOSEF_MARKER</P>
+
+<P class=indent>Play the transition at the next marker in the current segment. </P>
+
+<P class=dt>DMUS_COMPOSEF_MODULATE</P>
+
+<P class=indent>Compose a transition that modulates smoothly from <I>pFromSeg</I> to <I>pToSeg</I>, using the chord of <I>pToSeg</I>.</P>
+
+<P class=dt>DMUS_COMPOSEF_LONG</P>
+
+<P class=indent>Composes a long transition. If this flag is not set, the length of the transition is at most one measure unless the <I>wCommand</I> parameter of <B>ComposeTransition</B> or <B>AutoTransition</B> specifies an ending and the <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> contains an ending of greater than one measure. If this flag is set, the length of the transition increases by one measure.</P>
+
+<P class=dt>DMUS_COMPOSEF_ENTIRE_TRANSITION</P>
+
+<P class=indent>Include the entire transition pattern.</P>
+
+<P class=dt>DMUS_COMPOSEF_1BAR_TRANSITION</P>
+
+<P class=indent>Include one bar of the transition pattern.</P>
+
+<P class=dt>DMUS_COMPOSEF_ENTIRE_ADDITION</P>
+
+<P class=indent>Include the additional transition pattern in its entirety. Used in combination with DMUS_COMPOSEF_LONG.</P>
+
+<P class=dt>DMUS_COMPOSEF_1BAR_ADDITION</P>
+
+<P class=indent>Include one bar of the additional transition pattern. This is the default behavior when DMUS_COMPOSEF_LONG is specified.</P>
+
+<P class=dt>DMUS_COMPOSEF_VALID_START_MEASURE</P>
+
+<P class=indent>Allow the switch to occur on any bar.&nbsp; Used in combination with DMUS_COMPOSEF_ALIGN.</P>
+
+<P class=dt>DMUS_COMPOSEF_DEFAULT</P>
+
+<P class=indent>Use the segment's default boundary.</P>
+
+<P class=dt>DMUS_COMPOSEF_NOINVALIDATE</P>
+
+<P class=indent>Do not invalidate segments that are playing.</P>
+
+<P class=dt>DMUS_COMPOSEF_USE_AUDIOPATH</P>
+
+<P class=indent>Use the audiopaths embedded in the segments.</P>
+
+<P class=dt>DMUS_COMPOSEF_INVALIDATE_PRI</P>
+
+<P class=indent>Invalidate only the primary segment when transitioning to a new segment.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_dmus_segf_flags_dxaudio.htm"><B>DMUS_SEGF_FLAGS</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

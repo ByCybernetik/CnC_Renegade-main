@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Anisotropic Texture Filtering</TITLE>
+<META NAME="MS-HAID" CONTENT="anisotropic_texture_filtering_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="anisotropic_texture_filtering_graphics"></A>Anisotropic Texture Filtering</H4>
+
+<P><A HREF="../../../../../Glossary/a.htm#anisotropy_glos">Anisotropy</A> is the distortion visible in the texels of a 3-D object whose surface is oriented at an angle with respect to the plane of the screen. When a pixel from an anisotropic primitive is mapped to texels, its shape is distorted. Microsoft&reg; Direct3D&reg; measures the anisotropy of a pixel as the elongation&mdash;that is, length divided by width&mdash;of a screen pixel that is inverse-mapped into texture space.</P>
+
+<devlang value="cpp">
+<P>You can use anisotropic texture filtering in conjunction with linear texture filtering or mipmap texture filtering to improve rendering results. Your application enables anisotropic texture filtering by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settexturestagestate.htm"><B>IDirect3DDevice8::SetTextureStageState</B></A> method. Set the value of the first parameter to the integer index number (0-7) of the texture for which you are selecting a texture filtering method. Pass D3DTEXTUREMAGFILTER, D3DTEXTUREMINFILTER, or D3DTEXTUREMIPFILTER for the second parameter to set the magnification, minification, or mipmapping filter. Set the third parameter to D3DTEXF_ANISOTROPIC.</P>
+
+<P>Your application must also set the degree of anisotropy to a value greater than one. Do this by calling the <B>IDirect3DDevice8::SetTextureStageState</B> method. Set the value of the first parameter to the integer index number (0-7) of the texture for which you are setting the degree of isotropy. Pass D3DTSS_MAXANISOTROPY as the value of the second parameter. The final parameter should be the degree of isotropy.</P>
+</devlang>
+
+ 
+
+<devlang="cpp">
+<P>You can disable isotropic filtering by setting the degree of isotropy to one; any value larger than one enables it. Check the MaxAnisotropy flag in the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> structure to determine the possible range of values for the degree of anisotropy.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

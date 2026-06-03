@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIMOUSESTATE2</TITLE>
+<META NAME="MS-HAID" CONTENT="dimousestate2_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dimousestate2_dinput"></A>DIMOUSESTATE2</H1>
+
+<P>Describes the state of a mouse device that has up to eight buttons, or another device that is being accessed as if it were a mouse device. This structure is used with the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicestate.htm"><B>IDirectInputDevice8::GetDeviceState</B></A> method.</P>
+
+<PRE class=syntax>typedef struct DIMOUSESTATE2 { 
+    LONG lX; 
+    LONG lY; 
+    LONG lZ; 
+    BYTE rgbButtons[8]; 
+} DIMOUSESTATE2, *LPDIMOUSESTATE2; 
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>lX</B></DT>
+
+<DD>X-axis.</DD>
+
+<DT><B>lY</B></DT>
+
+<DD>Y-axis.</DD>
+
+<DT><B>lZ</B></DT>
+
+<DD>Z-axis, typically a wheel. If the mouse does not have a z-axis, the value is 0.</DD>
+
+<DT><B>rgbButtons</B></DT>
+
+<DD>Array of buttons. The high-order bit of the byte is set if the corresponding button is down.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>You must prepare the device for mouse-style access by calling the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setdataformat.htm"><B>IDirectInputDevice8::SetDataFormat</B></A> method, passing the <I>c_dfDIMouse2</I> global data format variable.</P>
+
+<P>The mouse is a relative-axis device, so the absolute axis positions for mouse axes are simply accumulated relative motion. Therefore, the value of the absolute axis position is not meaningful except in comparison with other absolute axis positions.</P>
+
+<P>If an axis is in relative mode, the appropriate member contains the change in position. If it is in absolute mode, the member contains the absolute axis position.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="dimousestate.htm"><B>DIMOUSESTATE</B></A></P>
+
+</BODY>
+</HTML>

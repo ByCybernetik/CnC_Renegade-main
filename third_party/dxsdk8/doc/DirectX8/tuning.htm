@@ -1,0 +1,29 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Tuning with the Video Control</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="tuning"></A><SUP></SUP>Tuning with the Video Control</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The Video Control is designed to shield applications from the complexities of TV tuning and filter-graph building on the PC. To perform tuning, the application obtains a <I>tune request</I>, which is an object that contains information about the network type, the channel, and so forth. The application passes the tune request to the Video Control's <B>View</B> command. </P>
+
+<P>An application can retrieve a tune request from the <A HREF="directshowguidestoreoverview.htm">Guide Store</A>. Doing so gives the application complete independence from the details of the network type. As new network types are supported, the application will automatically support them without any changes. For that reason, it is recommended that applications obtain tune requests from the Guide Store.</P>
+
+<P>An application can also create a tune request programmatically. The details of creating the request will depend on the network type, such as analog, ATSC, or DVB. This approach sacrifices <I>network</I> independence, but retains <I>device</I> independence. In other words, if the application creates an ATSC tune request, it will not function with a DVB network, but it work with different BDA-compliant tuner cards. For more information, see <A HREF="themicrosoftunifiedtuningmodel.htm">The Microsoft Unified Tuning Model</A>.</P>
+
+<P>Once the Video Control receives the tune request, it searches the local system for an appropriate input device. When the application calls <B>Build</B> or <B>Run</B>, the Video Control builds and configures the filter graph based on the selected input device. When the application calls <B>Run</B>, the Video Control renders the television. </P>
+
+</BODY>
+</HTML>

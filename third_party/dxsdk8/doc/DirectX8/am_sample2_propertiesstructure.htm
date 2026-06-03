@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>AM_SAMPLE2_PROPERTIES Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="am_sample2_propertiesstructure"></A><SUP></SUP>AM_SAMPLE2_PROPERTIES Structure</H1>
+
+<P>The <B>AM_SAMPLE2_PROPERTIES</B> structure describes the properties of a media sample. The <A HREF="imediasample2interface.htm"><B>IMediaSample2</B></A> interface uses this structure.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct tagAM_SAMPLE2_PROPERTIES {
+    DWORD           cbData;
+    DWORD           dwTypeSpecificFlags;
+    DWORD           dwSampleFlags;
+    LONG            lActual;
+    REFERENCE_TIME  tStart;
+    REFERENCE_TIME  tStop;
+    DWORD           dwStreamId;
+    AM_MEDIA_TYPE   *pMediaType;
+    BYTE            *pbBuffer;
+    LONG            cbBuffer;
+} AM_SAMPLE2_PROPERTIES;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>cbData</B></P>
+
+<P class=indent>Length of property data, in bytes. This structure member is for extensibility.</P>
+
+<P class=dt><B>dwTypeSpecificFlags</B></P>
+
+<P class=indent>Type-specific flags. Flags are defined separately for each media type. Default value is AM_VIDEO_FLAG_INTERLEAVED_FRAME (zero). The following flags are used for video streams.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Meaning</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_VIDEO_FLAG_FIELD_MASK (0x0003L)</TD>
+<TD width=50%>Use this mask to check whether the sample is field1 or field2 or frame.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_VIDEO_FLAG_INTERLEAVED_FRAME (0x0000L)</TD>
+<TD width=50%>The sample is a frame (remember to use AM_VIDEO_FLAG_FIELD_MASK when using this).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_VIDEO_FLAG_FIELD1 (0x0001L)</TD>
+<TD width=50%>The sample is field1 (remember to use AM_VIDEO_FLAG_FIELD_MASK when using this).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_VIDEO_FLAG_FIELD2 (0x0002L)</TD>
+<TD width=50%>The sample is the field2 (remember to use AM_VIDEO_FLAG_FIELD_MASK when using this).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_VIDEO_FLAG_FIELD1FIRST (0x0004L)</TD>
+<TD width=50%>If set this means display field1 first, else display field2 first. This bit is irrelevant for 1FieldPerSample mode.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_VIDEO_FLAG_WEAVE (0x0008L)</TD>
+<TD width=50%>If set use bob display mode, else weave.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_VIDEO_FLAG_REPEAT_FIELD (0x0040L)</TD>
+<TD width=50%>If set, this flag means display the field which has been displayed first again after displaying both fields first. This bit is irrelevant for 1FieldPerSample mode.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent>Other flags are defined but not currently used. See dvdmedia.h.</P>
+
+<P class=dt><B>dwSampleFlags</B></P>
+
+<P class=indent>Bitwise combination of flags the <A HREF="am_sample_property_flagsenumeration.htm"><B>AM_SAMPLE_PROPERTY_FLAGS</B></A> enumerated data type. Undefined bits are reserved and must be zero.</P>
+
+<P class=dt><B>lActual</B></P>
+
+<P class=indent>Length of the valid data in the buffer.</P>
+
+<P class=dt><B>tStart</B></P>
+
+<P class=indent>Start time, if valid. The <B>dwSampleFlags</B> member specifies whether this member is valid.</P>
+
+<P class=dt><B>tStop</B></P>
+
+<P class=indent>Stop time, if valid. The <B>dwSampleFlags</B> member specifies whether this member is valid.</P>
+
+<P class=dt><B>dwStreamId</B></P>
+
+<P class=indent>Stream identifier. If the value is AM_STREAM_MEDIA, the stream contains media data. If the value is AM_STREAM_CONTROL, the stream contains control information. Applications can define values of 0x80000000 or greater for their own use. (See <A HREF="am_sample_property_flagsenumeration.htm"><B>AM_SAMPLE_PROPERTY_FLAGS</B> Enumeration</A>.)</P>
+
+<P class=dt><B>pMediaType</B></P>
+
+<P class=indent>Pointer to an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure that specifies the media type.</P>
+
+<P class=dt><B>pbBuffer</B></P>
+
+<P class=indent>Pointer to the buffer. This property is read-only.</P>
+
+<P class=dt><B>cbBuffer</B></P>
+
+<P class=indent>Size of the buffer, in bytes. This property is read-only.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

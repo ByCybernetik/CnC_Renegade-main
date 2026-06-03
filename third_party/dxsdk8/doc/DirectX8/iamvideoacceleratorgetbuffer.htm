@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMVideoAccelerator::GetBuffer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamvideoacceleratorgetbuffer"></A><SUP></SUP>IAMVideoAccelerator::GetBuffer</H3>
+
+<P>The <B>GetBuffer</B> method retrieves the compressed buffer of a specified index and type.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetBuffer(
+</B>  <B>DWORD</B> <I>dwTypeIndex</I><B>,</B>
+  <B>DWORD</B> <I>dwBufferIndex,</I>
+  <B>BOOL</B> <I>bReadOnly</I><B>,</B>
+  <B>LPVOID</B> <B>*</B><I>ppBuffer</I><B>,</B>
+  <B>LONG</B> <B>*</B><I>lpStride</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwTypeIndex</I></P>
+
+<P class=indent>[in] Zero-based index into the surface types supported by the video accelerator driver, or 0xFFFFFFFF. See Remarks.</P>
+
+<P class=dt><I>dwBufferIndex</I></P>
+
+<P class=indent>[in] Buffer index within the type. The valid range is from zero to the value of the <B>dwNumCompBuffers</B> member of the <A HREF="amvacompbufferinfostructure.htm"><B>AMVACompBufferInfo</B></A> structure.</P>
+
+<P class=dt><I>bReadOnly</I></P>
+
+<P class=indent>[in] Boolean value indicating whether the buffer will be updated. If TRUE, the buffer will not be updated, allowing access to busy reference frames.</P>
+
+<P class=dt><I>ppBuffer</I></P>
+
+<P class=indent>[out] Pointer to the buffer that will contain the compressed data. The size of this buffer is determined by the <B>dwBytesToAllocate</B> member of the <B>AMVACompBufferInfo</B> structure returned for the <I>dwSurfaceTypeIndex</I> entry from the <A HREF="iamvideoacceleratorgetinternalcompbufferinfo.htm"><B>IAMVideoAccelerator::GetInternalCompBufferInfo</B></A> method.</P>
+
+<P class=dt><I>lpStride</I></P>
+
+<P class=indent>[out] Stride compatible with the compression type. Generally, this will be equal to the <B>dwWidthToCreate</B> member of the <B>AMVACompBufferInfo</B> structure. Note that this might not be equal to <B>dwWidthToCreate</B> for output display buffers or other uncompressed types.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value that depends on the implementation of the interface. <B>HRESULT</B> can include one of the following standard constants, or other values not listed.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG </TD>
+<TD width=50%>Argument is invalid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_NOTIMPL</TD>
+<TD width=50%>Method is not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER </TD>
+<TD width=50%>Null pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Success.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method locks and obtains access to a single buffer. Buffers are identified by type and by index within that type. The <A HREF="iamvideoacceleratorgetinternalcompbufferinfo.htm"><B>IAMVideoAccelerator::GetInternalCompBufferInfo</B></A> method returns the number of types in its <I>pdwNumTypesCompBuffers</I> parameter, which defines the valid range for <I>dwTypeIndex</I>. For each type, the <B>dwNumCompBuffers</B> member of the <A HREF="amvacompbufferinfostructure.htm"><B>AMVACompBufferInfo</B></A> structure gives the number of buffers, which defines the valid range for <I>dwBufferIndex</I>. Note that <I>dwTypeIndex</I> and <I>dwBufferIndex</I> both specify zero-based offsets.</P>
+
+<P>Alternatively, use a type index of 0xFFFFFFFF to retrieve a pointer to an output buffer. Currently, this is only valid between calls to <A HREF="iamvideoacceleratorbeginframe.htm"><B>IAMVideoAccelerator::BeginFrame</B></A> and <A HREF="iamvideoacceleratorendframe.htm"><B>IAMVideoAccelerator::EndFrame</B></A>. In this case the buffer index must equal the <B>dwDestSurfaceIndex</B> member of the <A HREF="amvabeginframeinfostructure.htm"><B>AMVABeginFrameInfo</B></A> structure that was passed to the last <B>BeginFrame</B> call.</P>
+
+<P>This method will fail if the filter's pins are not connected.</P>
+
+<P>Until all compressed buffers are released, it is possible that this thread will hold the Win16 lock or the DirectDraw lock.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamvideoacceleratorinterface.htm"><B>IAMVideoAccelerator</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

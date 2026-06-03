@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CTransformFilter::Receive</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="ctransformfilterreceive"></A><SUP></SUP>CTransformFilter::Receive</H3>
+
+<P>The <B>Receive</B> method receives a media sample, processes it, and delivers an output sample to the downstream filter.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Receive(
+</B>    <B>IMediaSample</B> <I>*pSample</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pSample</I></P>
+
+<P class=indent>Pointer to the <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface on the input sample.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The filter's input pin calls this method when it receives a sample. This method calls the <A HREF="ctransformfilterinitializeoutputsample.htm">InitializeOutputSample</A> method, which prepares a new output sample. Then it calls the <A HREF="ctransformfiltertransform.htm">Transform</A> method, which the derived class must implement. The <B>Transform</B> method processes the input data and produces output data.</P>
+
+<P>If the <B>Transform</B> method returns S_FALSE, the <B>Receive</B> method drops this sample. On the first dropped sample, the filter sends an <A HREF="ec_quality_change.htm">EC_QUALITY_CHANGE</A> event to the filter graph manager. Otherwise, if the <B>Transform</B> method returns S_OK, the filter delivers the output sample. To do so, it calls the <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> method on the downstream input pin.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

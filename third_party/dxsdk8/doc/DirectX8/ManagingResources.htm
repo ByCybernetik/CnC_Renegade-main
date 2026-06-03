@@ -1,0 +1,29 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Managing Resources</TITLE>
+<META NAME="MS-HAID" CONTENT="managing_resources_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Devices">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="managing_resources_graphics"></A>Managing Resources</H4>
+
+<devlang value="cpp">
+<P>Resource management is the process where resources are promoted from system-memory storage to device-accessible storage and discarded from device-accessible storage. The Microsoft&reg; Direct3D&reg; run time has its own management algorithm based on a least-recently-used priority technique. Direct3D switches to a most-recently-used priority technique when it detects that more resources than can coexist in device-accessible memory are used in a single frame&mdash;between <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/beginscene.htm"><B>IDirect3DDevice8::BeginScene</B></A> and <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/endscene.htm"><B>IDirect3DDevice8::EndScene</B></A> calls.</P>
+
+<P>Use the D3DPOOL_MANAGED flag at creation time to specify a managed resource. Managed resources persist through transitions between the lost and operational states of the device. The device can be restored with a call to <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/reset.htm"><B>IDirect3DDevice8::Reset</B></A>, and such resources continue to function normally without being reloaded with artwork. However, if the device must be destroyed and recreated, all resources created using D3DPOOL_MANAGED must be recreated.</P>
+</devlang>
+
+ 
+
+<P>Use the D3DPOOL_DEFAULT flag at creation time to specify that a resource be placed in the default pool. Resources in the default pool do not persist through transitions between the lost and operational states of the device. These resources must be released before calling <B>Reset</B> and must then be recreated.</P>
+
+<P>For more information on the lost state of a device, see <A HREF="../lostdevices.htm">Lost Devices</A>.</P>
+
+<P>Note that resource management is not supported for all types and usages. For example, objects created with the D3DUSAGE_RENDERTARGET flag are not supported. In addition, resource management is not recommended for objects whose contents are changing with high frequency. For example, a managed vertex buffer that changes every frame can significantly degrade performance for some hardware. However, this is not a problem for texture resources.</P>
+
+</BODY>
+</HTML>

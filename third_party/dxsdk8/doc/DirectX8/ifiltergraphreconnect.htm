@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IFilterGraph::Reconnect</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ifiltergraphreconnect"></A><SUP></SUP>IFilterGraph::Reconnect</H3>
+
+<P>The <B>Reconnect</B> method disconnects this and the pin to which it connects and then reconnects it to the same pin. This enables the details of the connection, such as media type and allocator, to be renegotiated. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Reconnect(
+</B>  <B>IPin</B> <B>*</B><I>ppin</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppin</I></P>
+
+<P class=indent>[in] Pointer to the pin to disconnect and reconnect. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>Null pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_CONNECTED</TD>
+<TD width=50%>Pin is not connected.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_WRONG_STATE</TD>
+<TD width=50%>Filter is not stopped.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method performs its operation on a separate thread that will not hold any relevant locks. It can be called by a pin or filter to enable renegotiation of the connection. When a transform filter has its input connected, it must agree upon some media type. When the output is connected, it might discover that, to please both its upstream and downstream connections, it would have been better to have chosen a different media type for the upstream connection. The solution is to reconnect the input pin. The caller of this method should ensure (for example, by calling <A HREF="ipinqueryaccept.htm"><B>IPin::QueryAccept</B></A>) that the resulting renegotiation will succeed, because the reconnection process is performed asynchronously and there is no mechanism for reporting or correcting errors. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ifiltergraphinterface.htm"><B>IFilterGraph</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

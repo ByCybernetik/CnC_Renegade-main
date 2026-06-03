@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Adding Effect and Transition Objects</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="addingeffectandtransitionobjects"></A><SUP></SUP>Adding Effect and Transition Objects</H3>
+
+<P>To add an effect or transition object, perform the following steps.
+
+<OL>
+	<LI>Create a timeline object that contains the effect or transition. </LI>
+
+	<LI>Specify the subobject that implements the effect or transition.</LI>
+
+	<LI>Set the start and stop times. </LI>
+
+	<LI>Insert the timeline object into the timeline. </LI>
+
+	<LI>Set properties. (Optional)</LI>
+</OL>
+
+<P>The following explains these steps in detail:</P>
+
+<P class=blue><B>Create a Timeline Object</B></P>
+
+<P>DES makes a distinction between the object that represents the effect or transition in the timeline (called the <I>timeline object</I>), and the that implements that effect or transition (called the <I>subobject</I>). For effects, the timeline object supports the <A HREF="iamtimelineeffectinterface.htm"><B>IAMTimelineEffect</B></A> interface. For transitions, it supports the <A HREF="iamtimelinetransinterface.htm"><B>IAMTimelineTrans</B></A> interface. Both types support the <A HREF="iamtimelineobjinterface.htm"><B>IAMTimelineObj</B></A> interface. These interfaces are used to insert the objects into the timeline, and to set timeline-related properties. To create the timeline object, call the <A HREF="iamtimelinecreateemptynode.htm"><B>IAMTimeline::CreateEmptyNode</B></A> method with the type TIMELINE_MAJOR_TYPE_EFFECT or TIMELINE_MAJOR_TYPE_TRANSITION. </P>
+
+<P>The following example creates a transition object:</P>
+
+<PRE class=syntax><CODE>IAMTimelineObj *pTransObj = NULL;
+pTimeline-&gt;CreateEmptyNode(&amp;pTransObj, TIMELINE_MAJOR_TYPE_TRANSITION);</CODE></PRE>
+
+<P class=blue><B>Specify the Subobject </B></P>
+
+<P>The timeline object acts as a wrapper for another object, called the <I>subobject</I>, which does the real work. The subobject implements a data transform that produces the desired effect or transition. For video effects, DES can use any Microsoft® DirectX® Transform object with one input. For video transitions, DES can use any DirectX Transform object with two inputs. For audio effects, DES can use any DirectShow audio effect filter. DES provides a <A HREF="volumeenvelopeeffect.htm"><B>Volume</B> Envelope</A>, which sets the volume level on the parent object. Audio transitions are not supported.</P>
+
+<P>To set the subobject, call the <A HREF="iamtimelineobjsetsubobjectguid.htm"><B>IAMTimelineObj::SetSubObjectGUID</B></A> method on the timeline object, passing it the class identifier (CLSID) of the subobject. DirectShow provides an enumerator for video effects and video transitions, which you can use to obtain the CLSID. For more information, see <A HREF="enumeratingeffectsandtransitions.htm">Enumerating Effects and Transitions</A>.</P>
+
+<P>The following example sets the <A HREF="smptewipetransition.htm">SMPTE Wipe Transition</A> as the subobject :</P>
+
+<PRE class=syntax><CODE>hr = pTransObj-&gt;SetSubObjectGUID(CLSID_DxtJpeg);  // SMPTE Wipe
+</CODE></PRE>
+
+<P>For a list of transitions and effects supplied with DES, see <A HREF="transitionsandeffects.htm">Transitions and Effects</A>.</P>
+
+<P class=blue><B>Set the Start and Stop Times</B></P>
+
+<P>To set the start and stop times, call the <A HREF="iamtimelineobjsetstartstop.htm"><B>IAMTimelineObj::SetStartStop</B></A> method. These times are relative to the start time of the parent object. Effects can overlap within the same object, but transitions cannot. </P>
+
+<P>The following example sets the start time to 5 seconds and the stop time to 10 seconds:</P>
+
+<PRE class=syntax><CODE>const REFERENCE_TIME ONE_SECOND = 10000000
+hr = pTransObj-&gt;SetStartStop(5 * ONE_SECOND, 10 * ONE_SECOND);
+</CODE></PRE>
+
+<P class=blue><B>Insert the Object into the Timeline</B></P>
+
+<P>To insert the object into the timeline, call one of the following methods on the parent, depending on the object type:
+
+<UL type=disc>
+	<LI>Effects: <A HREF="iamtimelineeffectableeffectinsbefore.htm"><B>IAMTimelineEffectable::EffectInsBefore</B></A> </LI>
+
+	<LI>Transitions: <A HREF="iamtimelinetransabletransadd.htm"><B>IAMTimelineTransable::TransAdd</B></A></LI>
+</UL>
+
+<P>In the <B>IAMTimelineEffectable::EffectInsBefore</B> method, you must specify the priority of the effect. When effects overlap on the same object, they are applied in order of priority. The Volume Envelope audio effect is an exception; see the <A HREF="volumeenvelopeeffect.htm"><B>Volume</B> Envelope Effect</A> reference for details. Within a composition, all audio tracks are mixed before the audio effects for that composition are applied. </P>
+
+<P>Because transitions cannot overlap on the same object, they do not have a priority value.</P>
+
+<P>The following example adds the transition object to a track: </P>
+
+<PRE class=syntax><CODE>IAMTimelineTransable *pTransable = NULL;
+hr = pTrack-&gt;QueryInterface(IID_IAMTimelineTransable, (void **)&amp;pTransable);
+hr = pTransable-&gt;TransAdd(pTransObj);  
+pTransable-&gt;Release();
+</CODE></PRE>
+
+<P>The example queries the track object for the <B>IAMTimelineTransable</B> interface before calling <B>AddTrans</B>.</P>
+
+<P class=blue><B>Set Properties</B></P>
+
+<P>Many effects and transitions support custom properties. For information, see <A HREF="settingpropertiesoneffectsandtransitions.htm">Setting Properties on Effects and Transitions</A>.</P>
+
+<P class=blue><B>Example</B></P>
+
+<P>The following code example adds a <A HREF="smptewipetransition.htm">SMPTE Wipe Transition</A> to a track. It assumes that the track object already exists in the timeline.</P>
+
+<PRE class=syntax><CODE>IAMTimeline *pTL;
+IAMTimelineTrack *pTrack;
+
+// Create timeline with track (not shown).
+
+// Create the transition object. 
+IAMTimelineObj *pTransObj = NULL;
+hr = pTL-&gt;CreateEmptyNode(&amp;pTransObj, TIMELINE_MAJOR_TYPE_TRANSITION);
+
+// Set the subobject. 
+hr = pTransObj-&gt;SetSubObjectGUID(CLSID_DxtJpeg);  // SMPTE Wipe
+
+// Set the start and stop times. 
+hr = pTransObj-&gt;SetStartStop(50000000, 100000000);
+
+// Insert the transition object into the timeline. 
+IAMTimelineTransable *pTransable = NULL;
+hr = pTrack-&gt;QueryInterface(IID_IAMTimelineTransable, (void **)&amp;pTransable);
+hr = pTransable-&gt;TransAdd(pTransObj);  
+pTransable-&gt;Release();
+pTransObj-&gt;Release();
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,1 @@
+../../../Combat/soldierobserver.h

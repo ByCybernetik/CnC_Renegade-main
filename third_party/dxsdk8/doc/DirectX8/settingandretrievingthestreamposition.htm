@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting and Retrieving the Stream Position</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="settingandretrievingthestreamposition"></A><SUP></SUP>Setting and Retrieving the Stream Position</H1>
+
+<P>The filter graph maintains two position values: the current position and the stop position:
+
+<UL type=disc>
+	<LI>In a running graph, the current position reflects the data now being rendered. In a stopped or paused graph, it defines the point where streaming will begin on the next run command.</LI>
+
+	<LI>The stop position is the point where the stream will end. When the graph reaches the stop position, no more data is streamed, and the filter graph manager posts an <A HREF="ec_complete.htm">EC_COMPLETE</A> event. (The graph does not automatically switch to a stopped state, however. For more information, see <A HREF="respondingtoevents.htm">Responding to Events</A>.)</LI>
+</UL>
+
+<P>To retrieve the current position, call the <A HREF="imediaseekinggetcurrentposition.htm"><B>IMediaSeeking::GetCurrentPosition</B></A> method. To retrieve the stop position, call the <A HREF="imediaseekinggetstopposition.htm"><B>IMediaSeeking::GetStopPosition</B></A> method. The returned values are in units of the current time format (see preceding section). They are always relative to the original media source.</P>
+
+<P>To seek to a new position, or to set a new stop position, call the <A HREF="imediaseekingsetpositions.htm"><B>IMediaSeeking::SetPositions</B></A> method. The following code shows an example: </P>
+
+<PRE class=syntax><CODE>#define ONE_SECOND 10000000
+REFERENCE_TIME rtNow = 2 * ONE_SECOND, rtStop = 5 * ONE_SECOND;
+
+hr = pSeek-&gt;SetPositions(
+    &amp;rtNow,  AM_SEEKING_AbsolutePositioning, 
+    &amp;rtStop, AM_SEEKING_AbsolutePositioning
+    );
+</CODE></PRE>
+
+<P>This example assumes that the current time format is media time, which has units of 100 nanoseconds. One second is 10,000,000 units. For convenience, the example defines this value as ONE_SECOND.</P>
+
+<P class=indent><B>Note</B>&nbsp;&nbsp;&nbsp;If you are using the DirectShow base classes, the base-class library defines the constant UNITS, which has the same value. For more information, see <A HREF="directshowbaseclasses.htm">DirectShow Base Classes</A>.</P>
+
+<P>The <I>rtNow</I> parameter specifies the new position. The second parameter is a flag that defines how to interpret <I>rtNow</I>. The flag in this example indicates that <I>rtNow</I> is defined as an absolute position in the source. When the call returns, the filter graph seeks to a position that is two seconds from the start of the stream. The <I>rtStop</I> parameter gives the stop time. The last parameter is another flag, indicating that the stop time is also an absolute position. </P>
+
+<P>To specify a position relative to the previous position value, use the AM_SEEKING_RelativePositioning flag. To leave one of the position values unchanged, use the AM_SEEKING_NoPositioning flag. The corresponding time parameter can be NULL in that case. The following example seeks forward by 10 seconds, leaving the stop position unchanged:</P>
+
+<PRE class=syntax><CODE>REFERENCE_TIME rtNow = 10 * ONE_SECOND;
+hr = pSeek-&gt;SetPositions(
+    &amp;rtNow, AM_SEEKING_RelativePositioning, 
+    NULL, AM_SEEKING_NoPositioning
+    );
+</CODE></PRE>
+
+<P>When the filter graph is stopped, the video renderer does not update its image after a seek operation. To the user, it will appear as if the seek did not happen. To update the image, pause the graph after the seek operation. Pausing the graph cues a new video frame for the video renderer. The <A HREF="imediacontrolstopwhenready.htm"><B>IMediaControl::StopWhenReady</B></A> method pauses the graph and then returns it to a stopped state.</P>
+
+</BODY>
+</HTML>

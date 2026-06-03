@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Comparing Metaproperties (Visual Basic)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="comparingmetapropertiesvisualbasic"></A><SUP></SUP>Comparing Metaproperties (Visual Basic)</H3>
+
+<P>Metaproperty conditions are used to retrieve a subset of objects in a collection that match a specified comparison with one or more metaproperties. </P>
+
+<P>Create a condition based on an existing MetaProperty object by using <A HREF="metapropertycond.htm"><B>MetaProperty.Cond</B></A>, or use <A HREF="metapropertytypecond.htm"><B>MetaPropertyType.Cond</B></A> to create a condition based on a hypothetical object. These methods return a <A HREF="metapropertyconditionobjectvb.htm">MetaPropertyCondition</A> object, which is then passed to the <B>ItemsWithMetaPropertyCond</B> property of a collection, such as <A HREF="programsitemswithmetapropertycond.htm"><B>Programs.ItemsWithMetaPropertyCond</B></A>. This method returns a subset of the collection containing only objects that meet the condition.</P>
+
+<P>The following example code retrieves a collection of programs that have a value of greater than 0 in the Sports category. Assume that<I> g_gs</I> is an initialized <B>GuideStore</B> object.</P>
+
+<PRE class=syntax><CODE>Private Function SportsPrograms as Programs
+  Dim allPrograms As Programs
+  Dim mpSets As MetaPropertySets
+  Dim mpType As MetaPropertyType
+  Dim mpCond As MetaPropertyCondition
+ 
+  ' Get all MetaPropertySets.
+  Set mpSets = g_gs.MetaPropertySets
+ 
+  ' Retrieve the standard MetaPropertyType named "Sports" from the 
+  ' MetaPropertySet named "Categories".
+  Set mpType = mpSets.Lookup("Categories.Sports")
+ 
+  ' Create a MetaPropertyCondition specifying a metaproperty of type
+  ' "Sports" that has a value of greater than 0.
+  Set mpCond = mpType.Cond("&gt;", 0, 0)
+ 
+  ' Retrieve the collection of all programs.
+  Set allPrograms = g_gs.Programs
+ 
+  ' Retrieve a subset of programs that meet the condition.
+  Set SportsPrograms = allPrograms.ItemsWithMetaPropertyCond(mpCond)
+ 
+End Function
+</CODE></PRE>
+
+<P>The following example shows the same function in Visual Basic Scripting Edition, where <I>myGuideStore</I> is the <B>GuideStore</B> object.</P>
+
+<PRE class=syntax><CODE>&lt;SCRIPT LANGUAGE = "VBScript"&gt;
+&lt;!--
+Function SportsPrograms
+  Dim allPrograms 
+  Dim mpSets 
+  Dim mpType 
+  Dim mpCond 
+ 
+  ' Get all MetaPropertySets.
+  Set mpSets = myGuideStore.MetaPropertySets
+ 
+  ' Retrieve the standard MetaPropertyType named "Sports" from the 
+  ' MetaPropertySet named "Categories".
+  Set mpType = mpSets.Lookup("Categories.Sports")
+ 
+  ' Create a MetaPropertyCondition specifying a metaproperty of type
+  ' "Sports" that has a value of greater than 0.
+  Set mpCond = mpType.Cond("&gt;", 0, 0)
+ 
+  ' Retrieve the collection of all programs.
+  Set allPrograms = myGuideStore.Programs
+ 
+  ' Retrieve a subset of programs that meet the condition.
+  Set SportsPrograms = allPrograms.ItemsWithMetaPropertyCond(mpCond)
+  
+End Function
+--&gt;
+&lt;/SCRIPT&gt;
+</CODE></PRE>
+
+<P>Multiple conditions can be applied by first creating a <B>MetaPropertyCondition</B> object that combines the conditions of two other <B>MetaPropertyCondition</B> objects. Suppose you have two <B>MetaPropertyCondition</B> objects, <I>MPC1</I> and <I>MPC2</I>. Create a third <B>MetaPropertyCondition</B> object, <I>MPC3</I>, by calling the <A HREF="metapropertyconditionand.htm"><B>MetaPropertyCondition.And</B></A> or <A HREF="metapropertyconditionor.htm"><B>MetaPropertyCondition.Or</B></A> property on <I>MPC1,</I> passing in <I>MPC2</I> as a parameter. Then pass <I>MPC3</I> to <B>ItemsWithMetaPropertyCond</B>. If <I>MPC3</I> was created by using <B>And</B>, only objects that meet the condition of both <I>MPC1</I> and <I>MPC2</I> are retrieved in the new collection. If <I>MPC3</I> was created by using <B>Or</B>, objects that meet the condition of either <I>MPC1</I> or <I>MPC2</I> are retrieved.</P>
+
+<P>The following Visual Basic example code retrieves a collection of programs that have a metaproperty value greater than 0 in either the hockey or the football category.</P>
+
+<PRE class=syntax><CODE>Private Function HockeyAndFootballPrograms
+  Dim allPrograms As Programs
+  Dim mpCond As MetaPropertyCondition
+  Dim mpCond1 As MetaPropertyCondition
+  Dim mpCond2 As MetaPropertyCondition
+  Dim mpSets As MetaPropertySets
+  Dim mpType As MetaPropertyType
+ 
+  ' Create two conditions.
+  Set mpSets = g_gs.MetaPropertySets
+  Set mpType = mpSets.Lookup("Categories.Hockey")
+  Set mpCond = mpType.Cond("&gt;", 0, 0)
+  Set mpType = mpSets.Lookup("Categories.Football")
+  Set mpCond1 = mpType.Cond("&gt;", 0, 0)
+ 
+  ' Combine the conditions.
+  Set mpCond2 = mpCond.Or(mpCond1)
+ 
+  ' Retrieve all programs.
+  Set allPrograms = g_gs.Programs
+ 
+  ' Retrieve programs that match the combined condition.
+  Set HockeyAndFootballPrograms = _
+      allPrograms.ItemsWithMetaPropertyCond(mpCond2)
+ 
+End Function
+</CODE></PRE>
+
+<P>The following script function, shown in the context of a Web page, returns a collection of programs that have a metaproperty value greater than 0 in either the hockey or the football category, and displays the titles and descriptions of all items in the collection.</P>
+
+<PRE class=syntax><CODE>&lt;SCRIPT LANGUAGE = "VBScript"&gt;
+&lt;!--
+Function HockeyAndFootballPrograms
+  Dim allPrograms
+  Dim mpCond
+  Dim mpCond1
+  Dim mpCond2
+  Dim mpSets
+  Dim mpType
+ 
+  ' Create two conditions.
+  Set mpSets = myGuideStore.MetaPropertySets
+  Set mpType = mpSets.Lookup("Categories.Hockey")
+  Set mpCond = mpType.Cond("&gt;", 0, 0)
+  Set mpType = mpSets.Lookup("Categories.Football")
+  Set mpCond1 = mpType.Cond("&gt;", 0, 0)
+ 
+  ' Combine the conditions.
+  Set mpCond2 = mpCond.Or(mpCond1)
+ 
+  ' Retrieve all programs.
+  Set allPrograms = myGuideStore.Programs
+ 
+  ' Retrieve programs that match the combined condition.
+  Set HockeyAndFootballPrograms = _
+      allPrograms.ItemsWithMetaPropertyCond(mpCond2)
+ 
+  for x = 0 to HockeyAndFootballPrograms.count - 1
+    document.write HockeyAndFootballPrograms.Item(x).Title
+    document.write "&lt;br&gt;"
+    document.write HockeyAndFootballPrograms.Item(x).description
+    document.write "&lt;p&gt;"
+  next
+ 
+End Function
+--&gt;
+&lt;/SCRIPT&gt;
+</CODE></PRE>
+
+</BODY>
+</HTML>

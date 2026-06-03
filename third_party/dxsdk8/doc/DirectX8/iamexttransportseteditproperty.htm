@@ -1,0 +1,203 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMExtTransport::SetEditProperty</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamexttransportseteditproperty"></A><SUP></SUP>IAMExtTransport::SetEditProperty</H3>
+
+<P>The <B>SetEditProperty</B> method defines parameters and values associated with an edit event. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetEditProperty(
+</B>  <B>long</B> <I>EditID</I><B>,</B>
+  <B>long</B> <I>Param</I><B>,</B>
+  <B>long</B> <I>Value</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>EditID</I></P>
+
+<P class=indent>[in]&nbsp; Specifes the edit property set. Use the identifier returned by the <A HREF="iamexttransportseteditpropertyset.htm"><B>IAMExtTransport::SetEditPropertySet</B></A> method.</P>
+
+<P class=dt><I>Param</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the edit event parameter. See Remarks for more information.</P>
+
+<P class=dt><I>Value</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the value of the parameter. See Remarks for more information.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>When this method succeeds, it returns S_OK. Otherwise it returns an <B>HRESULT </B>error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>An edit event consists of one or more edit event parameters. Use the <B>SetEditPropertySet</B> method to create an edit event, and then use this method to specify the edit event parameters for that edit event.</P>
+
+<P>The <I>Param</I> parameter is a flag that specifies the edit event parameter. The <I>Value</I> parameter specifies the value of that parameter. The meaning of <I>Value</I> depends on the flag used in <I>Param</I>:
+
+<UL type=disc>
+	<LI>ED_EDIT_HEVENT: Handle to an event. The device will signal the event when the edit event has completed.</LI>
+
+	<LI>ED_EDIT_IMMEDIATE: If the value is OATRUE, the application can switch the device into edit mode by calling <A HREF="iamexttransportput_mode.htm"><B>IAMExtTransport::put_Mode</B></A> with the value ED_MODE_EDIT_CUE.</LI>
+
+	<LI>ED_EDIT_MODE: Specifies the editing mode. Use one of the following constants.
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_MODE_ASSEMBLE</TD>
+<TD width=50%>Assemble edit mode.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_MODE_INSERT</TD>
+<TD width=50%>Insert edit mode.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_MODE_CRASH_RECORD</TD>
+<TD width=50%>Crash record mode.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_EDIT_TRACK: Specifies which track to edit. Use one or more of the following constants. You can combine constants with a bitwise OR.
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_VIDEO</TD>
+<TD width=50%>Video track</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_AUDIO_1 through ED_AUDIO_24</TD>
+<TD width=50%>Audio tracks 1 through 24</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_AUDIO_ALL</TD>
+<TD width=50%>All audio track</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_EDIT_SRC_INPOINT: Specifies the inpoint on the source, in units of the current time format.</LI>
+
+	<LI>ED_EDIT_SRC_OUTPOINT: Specifies the outpoint on the source, in units of the current time format.</LI>
+
+	<LI>ED_EDIT_REC_INPOINT: Specifies the inpoint on the record device, in units of the current time format.</LI>
+
+	<LI>ED_EDIT_REC_OUTPOINT: Specifies the outpoint on the record device, in units of the current time format.</LI>
+
+	<LI>ED_EDIT_REHEARSE_MODE: Specifies the preview mode. Use one of the following constants.
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_BVB</TD>
+<TD width=50%>Black-video-black (BVB). Display black, then inserted video, then black. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_VBV</TD>
+<TD width=50%>Video-black-video (VBV). Display recorded video, then black, then recorded video.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_VVV</TD>
+<TD width=50%>Video-video-video (VVV). Display recorded video, then inserted video, then recorded video.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_PERFORM</TD>
+<TD width=50%>Do not preview.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_EDIT_ABORT: With the value OATRUE, the method halts the edit if it is currently in progress.</LI>
+
+	<LI>ED_EDIT_TIMEOUT: Specifies how long the device will wait for the edit to complete, before timing out.</LI>
+
+	<LI>ED_EDIT_SEEK: With the value OATRUE, the method seeks to a specified point. First call this method with the ED_EDIT_SEEK_MODE flag, to specify the seek point.</LI>
+
+	<LI>ED_EDIT_SEEK_MODE: Specifies a seek point. Use one of the following constants.
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_SEEK_EDIT_IN</TD>
+<TD width=50%>Seek to the inpoint.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_SEEK_EDIT_OUT</TD>
+<TD width=50%>Seek to the outpoint.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_SEEK_PREROLL</TD>
+<TD width=50%>Seek to the inpoint preroll.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_SEEK_PREROLL_CT</TD>
+<TD width=50%>Seek to the inpoint using timecode, then seek back to the preroll point using the control track.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_EDIT_SEEK_BOOKMARK</TD>
+<TD width=50%>Seek to the next bookmark.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+</UL>
+
+<P class=blue><B>DV Implementation</B></P>
+
+<P><A HREF="msdvdriver.htm">MSDV</A> does not support this method. It returns E_NOTIMPL.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamexttransportinterface.htm"><B>IAMExtTransport</B> Interface</A> </LI>
+
+	<LI><A HREF="iamexttransportgeteditproperty.htm"><B>IAMExtTransport::GetEditProperty</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

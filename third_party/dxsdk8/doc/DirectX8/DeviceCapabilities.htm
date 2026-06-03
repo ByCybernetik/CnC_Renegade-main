@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Device Capabilities</TITLE>
+<META NAME="MS-HAID" CONTENT="device_capabilities_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="devices [DirectInput], capabilities">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="device_capabilities_dinput"></A>Device Capabilities</H3>
+
+<P>Before you begin asking for input from a device, you need to know something about its capabilities. Does the joystick have a point-of-view hat? Is the mouse currently <A HREF="../../../Glossary/a.htm#attached_glos" CLASS="POPUP">attached</A> to the user's computer? </P>
+
+<devlang value="cpp">
+<P>Such questions are answered with a call to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getcapabilities.htm"><B>IDirectInputDevice8::GetCapabilities</B></A> method, which returns the data in a <A HREF="../../CPP_Ref/Structs/didevcaps.htm"><B>DIDEVCAPS</B></A> structure. As with other such structures in Microsoft® DirectX®, you must initialize the <B>dwSize</B> member before passing this structure to the method.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;To optimize speed or memory usage, you can use the smaller <B>DIDEVCAPS_DX3</B> structure instead. For structure details, see Dinput.h.</P>
+
+<P>The following code example checks whether the mouse is attached and whether it has a third axis (presumably a wheel). Assume that <I>lpdiMouse</I> is a valid Microsoft® DirectInput® device.</P>
+
+<PRE>DIDEVCAPS  DIMouseCaps; 
+HRESULT    hr; 
+BOOLEAN    WheelAvailable; 
+ 
+DIMouseCaps.dwSize = sizeof(DIDEVCAPS); 
+hr = lpdiMouse-&gt;GetCapabilities(&amp;DIMouseCaps); 
+WheelAvailable = ((DIMouseCaps.dwFlags &amp; DIDC_ATTACHED) 
+        &amp;&amp; (DIMouseCaps.dwAxes &gt; 2)); 
+</PRE>
+
+<P>Another way to check for a button or axis is to call <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getobjectinfo.htm"><B>IDirectInputDevice8::GetObjectInfo</B></A> for that object. If the call returns <A HREF="../../CPP_Ref/return_values.htm#dierr_objectnotfound_dinput">DIERR_OBJECTNOTFOUND</A>, the object is not present. The following code determines whether there is a z-axis, even if it is not the third axis:</P>
+
+<PRE>DIDEVICEOBJECTINSTANCE  didoi; 
+ 
+didoi.dwSize = sizeof(DIDEVICEOBJECTINSTANCE); 
+hr = lpdiMouse-&gt;GetObjectInfo(&amp;didoi, DIMOFS_Z, DIPH_BYOFFSET); 
+WheelAvailable = SUCCEEDED(hr); 
+</PRE>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

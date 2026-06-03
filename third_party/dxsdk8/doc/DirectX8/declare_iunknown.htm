@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DECLARE_IUNKNOWN</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="declare_iunknown"></A><SUP></SUP>DECLARE_IUNKNOWN</H3>
+
+<P>The <B>DECLARE_IUNKNOWN</B> macro declares the three methods of the base interface for a new interface. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>#define DECLARE_IUNKNOWN                                        \
+    STDMETHODIMP QueryInterface(REFIID riid, void **ppv) {      \
+        return GetOwner()-&gt;QueryInterface(riid,ppv);            \
+    };                                                          \
+    STDMETHODIMP_(ULONG) AddRef() {                             \
+        return GetOwner()-&gt;AddRef();                            \
+    };                                                          \
+    STDMETHODIMP_(ULONG) Release() {                            \
+        return GetOwner()-&gt;Release();                           \
+    };
+</CODE></PRE>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When you create a new interface, it must derive from <B>IUnknown</B>, which has three methods: <B>QueryInterface</B>, <B>AddRef</B>, and <B>Release</B>. This macro simplifies the declaration process by declaring each of these methods for the new interface.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="comhelperfunctions.htm">COM Helper Functions</A> </LI>
+
+	<LI><A HREF="cunknowngetowner.htm"><B>CUnknown::GetOwner</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

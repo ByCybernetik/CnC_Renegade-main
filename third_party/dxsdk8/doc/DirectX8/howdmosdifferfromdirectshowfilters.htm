@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>How DMOs Differ from DirectShow Filters</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="howdmosdifferfromdirectshowfilters"></A><SUP></SUP>How DMOs Differ from DirectShow Filters</H1>
+
+<P>DirectShow filters work only within a DirectShow filter graph. The filter graph manager mediates between the application and the filters in the graph. DMOs do not have this requirement; an application can use a DMO by itself.</P>
+
+<P>In DirectShow, filters do much of the work required to stream data. This includes:
+
+<UL type=disc>
+	<LI>Allocating buffers.</LI>
+
+	<LI>Negotiating media types and connections to other filters.</LI>
+
+	<LI>Pushing data through the filter graph.</LI>
+
+	<LI>Sending events to the filter graph manager.</LI>
+
+	<LI>Synchronizing multiple threads.</LI>
+</UL>
+
+<P>In contrast, a DMO does none of these things. Instead, these kinds of tasks become the responsibility of the client using the DMO. The client allocates buffers and fills them with data. Then it delivers the buffers to the DMO, which processes them. The client retrieves the output buffers.</P>
+
+<P>Within DirectShow, the DMO Wrapper filter is the client of the DMO, so it handles these tasks. Other applications can provide their own implementations.</P>
+
+</BODY>
+</HTML>

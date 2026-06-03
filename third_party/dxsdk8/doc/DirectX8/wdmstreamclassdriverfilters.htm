@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>WDM Stream-Class Driver Filters</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="wdmstreamclassdriverfilters"></A><SUP></SUP>WDM Stream-Class Driver Filters</H3>
+
+<P>If a capture device uses a Windows Driver Model (WDM) driver, the graph might require certain filters upstream from the capture filter. These filters are called <I>stream-class driver</I> filters or WDM filters. They support additional functionality provided by the hardware. For example, a TV tuner card has functions for setting the channel. The corresponding filter is the <A HREF="tvtunerfilter.htm">TV Tuner</A> filter, which exposes the <A HREF="iamtvtunerinterface.htm"><B>IAMTVTuner</B></A> interface. To make this functionality available to the application, you must connect the TV Tuner filter to the capture filter.</P>
+
+<P>The <A HREF="icapturegraphbuilder2interface.htm"><B>ICaptureGraphBuilder2</B></A> interface provides the easiest way to add WDM filters to the graph. At some point while building the graph, call <A HREF="icapturegraphbuilder2findinterface.htm">FindInterface</A> or <A HREF="icapturegraphbuilder2renderstream.htm">RenderStream</A>. Either of these methods automatically locates the necessary WDM filters and connects them to the capture filter. The rest of this section describes how to add WDM filters manually. However, it is highly recommended that you call one of the <B>ICaptureGraphBuilder2</B> methods instead.</P>
+
+<P>The pins on a WDM filter support one or more <I>mediums</I>. A medium defines a method of communication, such as a bus. You must connect pins that support the same medium. The <A HREF="regpinmediumstructure.htm"><B>REGPINMEDIUM</B></A> structure, which is equivalent to the KSPIN_MEDIUM structure used for kernel streaming&nbsp; drivers, defines a medium in DirectShow. The <I>clsMedium</I> member of the REGPINMEDIUM structure specifies the class identifier (CLSID) for the medium. To retrieve a pin's medium, call the <A HREF="ikspinksquerymediums.htm"><B>IKsPin::KsQueryMediums</B></A> method. This method returns a pointer to a block of memory that contains a KSMULTIPLE_ITEM structure, followed by zero or more REGPINMEDIUM structures. Each REGPINMEDIUM structure identifies a medium the pin supports. </P>
+
+<P>Do not connect a pin if the medium has a CLSID of GUID_NULL or KSMEDIUMSETID_Standard. These are default values indicating that the pin does not support mediums.</P>
+
+<P>Also, do not connect a pin unless the filter requires exactly one connected instance of that pin. Otherwise, your application might try to connect various pins that shouldn't have connections, which can cause the program to stop responding. To find out the number of required instances, retrieve the KSPROPERTY_PIN_NECESSARYINSTANCES property set, as shown in the following code example. (For brevity, this example does not test any return codes or release any interfaces. Your application should do both, of course.) </P>
+
+<PRE class=syntax><CODE>// Obtain the pin factory identifier.
+IKsPinFactory *pPinFactory;
+hr = pPin-&gt;QueryInterface(IID_IKsPinFactory, (void **)&amp;pPinFactory);
+
+ULONG ulFactoryId;
+hr = pPinFactory-&gt;KsPinFactory(&amp;ulFactoryId);
+
+// Get the "instance" property from the filter.
+IKsControl *pKsControl;
+hr = pFilter-&gt;QueryInterface(IID_IKsControl, (void **)&amp;pKsControl);
+
+KSP_PIN ksPin;
+ksPin.Property.Set = KSPROPSETID_Pin;
+ksPin.Property.Id = KSPROPERTY_PIN_NECESSARYINSTANCES;
+ksPin.Property.Flags = KSPROPERTY_TYPE_GET;
+ksPin.PinId = ulFactoryId;
+ksPin.Reserved = 0; 
+
+KSPROPERTY ksProp;
+ULONG ulInstances, bytes;
+pKsControl-&gt;KsProperty((PKSPROPERTY)&amp;ksPin, sizeof(ksPin), 
+    &amp;ulInstances, sizeof(ULONG), &amp;bytes);
+
+if (hr == S_OK &amp;&amp; bytes == sizeof(ULONG)) 
+{
+    if (ulInstances == 1) 
+    {
+        // Filter requires one instance of this pin.
+        // This pin is OK.
+    } 
+}
+</CODE></PRE>
+
+<P>The following pseudocode is an extremely brief outline showing how to find and connect the WDM filters. It omits many details, and is only meant to show the general steps your application would need to take.</P>
+
+<PRE class=syntax><CODE>Add supporting filters:
+{
+    foreach input pin:
+        skip if (pin is connected)
+    
+        Get pin medium
+        skip if (medium is GUID_NULL or KSMEDIUMSETID_Standard)
+    
+        Query filter for KSPROPERTY_PIN_NECESSARYINSTANCES property
+        skip if (necessary instances != 1)
+
+        Match an existing pin || Find a matching filter
+}    
+
+Match an existing pin:
+{
+    foreach filter in the graph
+        foreach unconnected pin
+            Get pin medium
+            if (mediums match)
+                connect the pins    
+}
+
+Find a matching filter:
+{    
+    Query the filter graph manager for <A HREF="ifiltermapper2interface.htm"><B>IFilterMapper2</B></A>.
+    Find a filter with an output pin that matches the medium.
+    Add the filter to the graph.
+    Connect the pins.
+    Add supporting filters. (Recursive call.)
+}
+
+</CODE></PRE>
+
+</BODY>
+</HTML>

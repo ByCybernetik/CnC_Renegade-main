@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_PORTPARAMS8</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_portparams8_dxaudio"></A><SUP></SUP>DMUS_PORTPARAMS8</H1>
+
+<P>The <B>DMUS_PORTPARAMS8</B> structure contains parameters for the opening of a DirectMusic port. These parameters are passed in when the <A HREF="_dx_idirectmusic8_createport_dxaudio.htm"><B>IDirectMusic8::CreatePort</B></A> method is called.</P>
+
+<P>The define <B>DMUS_PORTPARAMS</B> resolves to <B>DMUS_PORTPARAMS8</B>. This structure supersedes the earlier version of <B>DMUS_PORTPARAMS</B>, which is now declared as <B>DMUS_PORTPARAMS7</B>. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_PORTPARAMS8 {
+  DWORD dwSize;
+  DWORD dwValidParams;
+  DWORD dwVoices;
+  DWORD dwChannelGroups;
+  DWORD dwAudioChannels;
+  DWORD dwSampleRate;
+  DWORD dwEffectFlags;
+  DWORD fShare;
+  DWORD dwFeatures;
+} DMUS_PORTPARAMS8;
+ 
+typedef DMUS_PORTPARAMS8 DMUS_PORTPARAMS;
+typedef DMUS_PORTPARAMS *LPDMUS_PORTPARAMS;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of the structure, in bytes. This member must be initialized to <B>sizeof(DMUS_PORTPARAMS8)</B> before the structure is passed to a method.</P>
+
+<P class=dt><B>dwValidParams</B></P>
+
+<P class=indent>Specifies which members in this structure are valid. Setting the flag for a particular port parameter means that you want to have this parameter set on the method call or want to override the default value when the port is created. The following flags have been defined:</P>
+
+<P class=indent>DMUS_PORTPARAMS_VOICES<BR>
+DMUS_PORTPARAMS_CHANNELGROUPS<BR>
+DMUS_PORTPARAMS_AUDIOCHANNELS<BR>
+DMUS_PORTPARAMS_SAMPLERATE<BR>
+DMUS_PORTPARAMS_EFFECTS<BR>
+DMUS_PORTPARAMS_SHARE<BR>
+DMUS_PORTPARAMS_FEATURES</P>
+
+<P class=dt><B>dwVoices</B></P>
+
+<P class=indent>Number of voices required on this port. This is not an absolute maximum; the port can create additional temporary voices to enable smooth transitions when lower-priority voices have to be dropped.</P>
+
+<P class=dt><B>dwChannelGroups</B></P>
+
+<P class=indent>Number of channel groups to be allocated on this port. Must be less than or equal to the number of channel groups specified in the <A HREF="_dx_dmus_portcaps_dxaudio.htm"><B>DMUS_PORTCAPS</B></A> structure returned by the <A HREF="_dx_idirectmusic8_enumport_dxaudio.htm"><B>IDirectMusic8::EnumPort</B></A> and <A HREF="_dx_idirectmusicport8_getcaps_dxaudio.htm"><B>IDirectMusicPort8::GetCaps</B></A> methods. </P>
+
+<P class=dt><B>dwAudioChannels</B></P>
+
+<P class=indent>Desired number of output channels.</P>
+
+<P class=dt><B>dwSampleRate</B></P>
+
+<P class=indent>Desired sample rate, in hertz.</P>
+
+<P class=dt><B>dwEffectFlags</B></P>
+
+<P class=indent>Flags indicating which special effects are wanted. The following values are defined:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_EFFECT_NONE</TD>
+<TD width=50%>No effects are wanted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_EFFECT_REVERB</TD>
+<TD width=50%>Reverb is wanted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_EFFECT_CHORUS</TD>
+<TD width=50%>Chorus is wanted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_EFFECT_DELAY</TD>
+<TD width=50%>Delay is wanted.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>fShare</B></P>
+
+<P class=indent>If TRUE, all ports use the channel groups assigned to this port. If FALSE, the port is opened in exclusive mode, and the use of the same channel groups by other ports is forbidden. </P>
+
+<P class=dt><B>dwFeatures</B></P>
+
+<P class=indent>Miscellaneous capabilities of the port. The following values are defined.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PORT_FEATURE_AUDIOPATH</TD>
+<TD width=50%>Supports an audiopath connection to DirectSound buffers.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PORT_FEATURE_STREAMING</TD>
+<TD width=50%>Supports streaming waves through the synthesizer. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicc.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_dmus_portcaps_dxaudio.htm"><B>DMUS_PORTCAPS</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIOBJECTDATAFORMAT</TITLE>
+<META NAME="MS-HAID" CONTENT="diobjectdataformat_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="diobjectdataformat_dinput"></A>DIOBJECTDATAFORMAT</H1>
+
+<P>Describes a device object's data format for use with the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setdataformat.htm"><B>IDirectInputDevice8::SetDataFormat</B></A> method.</P>
+
+<PRE class=syntax>typedef struct DIOBJECTDATAFORMAT {
+    const GUID * pguid; 
+    DWORD        dwOfs; 
+    DWORD        dwType; 
+    DWORD        dwFlags; 
+} DIOBJECTDATAFORMAT, *LPDIOBJECTDATAFORMAT; 
+ 
+typedef const DIOBJECTDATAFORMAT *LPCDIOBJECTDATAFORMAT;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>pguid</B></DT>
+
+<DD>Unique identifier for the axis, button, or other input source. When requesting a data format, making this member NULL indicates that any type of object is permissible.</DD>
+
+<DT><B>dwOfs</B></DT>
+
+<DD>Offset within the data packet where the data for the input source is stored. This value must be a multiple of 4 for <B>DWORD</B> size data, such as axes. It can be byte-aligned for buttons.</DD>
+
+<DT><B>dwType</B></DT>
+
+<DD>Device type that describes the object. It is a combination of the following flags describing the object type (axis, button, and so forth) and containing the object-instance number in the middle 16 bits. When requesting a data format, the instance portion must be set to DIDFT_ANYINSTANCE to indicate that any instance is permissible, or to <A HREF="../Macros/didft_makeinstance.htm"><B>DIDFT_MAKEINSTANCE</B></A>(<I>n</I>) to restrict the request to instance <I>n</I>. See the examples under Remarks.
+
+<DL>
+<DT>DIDFT_ABSAXIS</DT>
+
+<DD>The object selected by the <B>SetDataFormat</B> method must be an absolute axis.</DD>
+
+<DT>DIDFT_AXIS</DT>
+
+<DD>The object selected by the <B>SetDataFormat</B> method must be an absolute or relative axis.</DD>
+
+<DT>DIDFT_BUTTON</DT>
+
+<DD>The object selected by the <B>SetDataFormat</B> method must be a push button or a toggle button.</DD>
+
+<DT>DIDFT_FFACTUATOR</DT>
+
+<DD>The object selected by the <B>SetDataFormat</B> method must contain a force-feedback actuator; in other words, it must be possible to apply forces to the object.</DD>
+
+<DT>DIDFT_FFEFFECTTRIGGER</DT>
+
+<DD>The object selected by the <B>SetDataFormat</B> method must be a valid force-feedback effect trigger.</DD>
+
+<DT>DIDFT_POV</DT>
+
+<DD>The object selected by the <B>SetDataFormat</B> method must be a point-of-view controller.</DD>
+
+<DT>DIDFT_PSHBUTTON</DT>
+
+<DD>The object selected by the <B>SetDataFormat</B> method must be a push button.</DD>
+
+<DT>DIDFT_RELAXIS</DT>
+
+<DD>The object selected by <B>SetDataFormat</B> must be a relative axis.</DD>
+
+<DT>DIDFT_TGLBUTTON</DT>
+
+<DD>The object selected by <B>SetDataFormat</B> must be a toggle button.</DD>
+
+<DT>DIDFT_VENDORDEFINED</DT>
+
+<DD>The object selected by <B>SetDataFormat</B> must be of a type defined by the manufacturer.</DD>
+</DL>
+</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>Zero or more of the following values:
+
+<DL>
+<DT>DIDOI_ASPECTACCEL</DT>
+
+<DD>The object selected by <B>SetDataFormat</B> must report acceleration information.</DD>
+
+<DT>DIDOI_ASPECTFORCE</DT>
+
+<DD>The object selected by <B>SetDataFormat</B> must report force information.</DD>
+
+<DT>DIDOI_ASPECTPOSITION</DT>
+
+<DD>The object selected by <B>SetDataFormat</B> must report position information.</DD>
+
+<DT>DIDOI_ASPECTVELOCITY</DT>
+
+<DD>The object selected by <B>SetDataFormat</B> must report velocity information.
+</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>A data format is made up of several <B>DIOBJECTDATAFORMAT</B> structures, one for each object (axis, button, and so on). An array of these structures is contained in the <A HREF="didataformat.htm"><B>DIDATAFORMAT</B></A> structure that is passed to <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setdataformat.htm"><B>IDirectInputDevice8::SetDataFormat</B></A>. An application typically does not need to create an array of <B>DIOBJECTDATAFORMAT</B> structures; rather, it can use one of the predefined data formats, <I>c_dfDIMouse</I>, <I>c_dfDIMouse2</I>, <I>c_dfDIKeyboard</I>, <I>c_dfDIJoystick</I>, or <I>c_dfDIJoystick2</I>, which have predefined settings for <B>DIOBJECTDATAFORMAT</B>.</P>
+
+<P>The following object data format specifies that Microsoft® DirectInput® should choose the first available axis and report its value in the <B>DWORD</B> at offset 4 in the device data.</P>
+
+<PRE>DIOBJECTDATAFORMAT dfAnyAxis = { 
+    0,                              // Wildcard 
+    4,                              // Offset 
+    DIDFT_AXIS | DIDFT_ANYINSTANCE, // Any axis is okay. 
+    0,                              // Ignore aspect 
+}; 
+</PRE>
+
+<P>The following object data format specifies that the x-axis of the device should be stored in the <B>DWORD</B> at offset 12 in the device data. If the device has more than one x-axis, the first available one should be selected.</P>
+
+<PRE>DIOBJECTDATAFORMAT dfAnyXAxis = { 
+    &amp;GUID_XAxis,                    // Must be an X axis 
+    12,                             // Offset 
+    DIDFT_AXIS | DIDFT_ANYINSTANCE, // Any X axis is okay. 
+    0,                              // Ignore aspect 
+}; 
+</PRE>
+
+<P>The following object data format specifies that DirectInput should choose the first available button and report its value in the high bit of the byte at offset 16 in the device data.</P>
+
+<PRE>DIOBJECTDATAFORMAT dfAnyButton = { 
+    0,                                // Wildcard 
+    16,                               // Offset 
+    DIDFT_BUTTON | DIDFT_ANYINSTANCE, // Any button is okay. 
+    0,                                // Ignore aspect 
+}; 
+</PRE>
+
+<P>The following object data format specifies that button 0 of the device should be reported as the high bit of the byte stored at offset 18 in the device data.</P>
+
+<P>If the device does not have a button 0, the attempt to set this data format fails.</P>
+
+<PRE>DIOBJECTDATAFORMAT dfButton0 = { 
+    0,                                    // Wildcard 
+    18,                                   // Offset 
+    DIDFT_BUTTON | DIDFT_MAKEINSTANCE(0), // Button zero 
+    0,                                    // Ignore aspect 
+}; 
+</PRE>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

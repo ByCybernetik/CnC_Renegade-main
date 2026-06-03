@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInputDevice8::GetDeviceState</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinputdevice8_getdevicestate_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="GetDeviceState (IDirectInputDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinputdevice8_getdevicestate_dinput"></A>IDirectInputDevice8::GetDeviceState</H1>
+
+<P>Retrieves immediate data from the device.</P>
+
+<PRE class=syntax><B>HRESULT GetDeviceState(
+  DWORD</B><I> cbData</I><B>,  </B>
+<B>  LPVOID</B><I> lpvData </I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>cbData</I></DT>
+
+<DD>Size of the buffer in the <I>lpvData</I> parameter, in bytes.</DD>
+
+<DT><I>lpvData</I></DT>
+
+<DD>Address of a structure that receives the current state of the device. The format of the data is established by a prior call to the <A HREF="idirectinputdevice8_setdataformat.htm"><B>IDirectInputDevice8::SetDataFormat</B></A> method.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK.</P>
+
+<P>If the method fails, the return value can be one of the following error values:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_inputlost_dinput">DIERR_INPUTLOST</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notacquired_dinput">DIERR_NOTACQUIRED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notinitialized_dinput">DIERR_NOTINITIALIZED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#e_pending_dinput">E_PENDING</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Before device data can be obtained, set the cooperative level by using the <A HREF="idirectinputdevice8_setcooperativelevel.htm"><B>IDirectInputDevice8::SetCooperativeLevel</B></A> method, then set the data format by using <B>IDirectInputDevice8::SetDataFormat</B>, and acquire the device by using the <A HREF="idirectinputdevice8_acquire.htm"><B>IDirectInputDevice8::Acquire</B></A> method.</P>
+
+<P>The five predefined data formats require corresponding device state structures according to the following table:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=33%>Data format</TH>
+<TH align=left width=67%>State structure</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%><I>c_dfDIMouse</I></TD>
+<TD width=67%><A HREF="../../Structs/dimousestate.htm"><B>DIMOUSESTATE</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%><I>c_dfDIMouse2</I></TD>
+<TD width=67%><A HREF="../../Structs/dimousestate2.htm"><B>DIMOUSESTATE2</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%><I>c_dfDIKeyboard</I></TD>
+<TD width=67%>array of 256 bytes</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%><I>c_dfDIJoystick</I></TD>
+<TD width=67%><A HREF="../../Structs/dijoystate.htm"><B>DIJOYSTATE</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%><I>c_dfDIJoystick2</I></TD>
+<TD width=67%><A HREF="../../Structs/dijoystate2.htm"><B>DIJOYSTATE2</B></A> </TD>
+</TR>
+</TABLE><BR>
+
+<P>For example, if you passed the <I>c_dfDIMouse</I> format to the <B>IDirectInputDevice8::SetDataFormat</B> method, you must pass a <B>DIMOUSESTATE</B> structure to the <B>IDirectInputDevice8::GetDeviceState</B> method.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="idirectinputdevice8_poll.htm"><B>IDirectInputDevice8::Poll</B></A>, <A HREF="../../../Using/DeviceData/PollingEventNotification.htm">Polling and Event Notification</A>, <A HREF="../../../Using/DeviceData/BufferedImmediateData.htm">Buffered and Immediate Data</A> </P>
+
+</BODY>
+</HTML>

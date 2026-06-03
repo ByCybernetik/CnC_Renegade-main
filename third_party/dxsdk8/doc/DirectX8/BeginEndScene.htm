@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Beginning and Ending a Scene</TITLE>
+<META NAME="MS-HAID" CONTENT="beginning_and_ending_a_scene_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Rendering">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="beginning_and_ending_a_scene_graphics"></A>Beginning and Ending a Scene</H4>
+
+<devlang value="cpp">
+<P>Applications written in C++ notify Microsoft&reg; Direct3D&reg; that scene rendering is about to begin by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/beginscene.htm"><B>IDirect3DDevice8::BeginScene</B></A> method. <B>BeginScene</B> causes the system to check its internal data structures and the availability and validity of rendering surfaces. It also sets an internal flag to signal that a scene is in progress. After you begin a scene, you can call the various rendering methods to render the primitives or individual vertices that make up the objects in the scene. Attempts to call rendering methods when a scene is not in progress fail. For more information, see <A HREF="RenderingPrimitives/renderingprimitives.htm">Rendering Primitives</A>.</P>
+
+<P>After you complete the scene, call the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/endscene.htm"><B>IDirect3DDevice8::EndScene</B></A> method. The <B>EndScene</B> method flushes cached data, verifies the integrity of rendering surfaces, and clears an internal flag that signals when a scene is in progress.</P>
+
+<P>All rendering methods must be bracketed by calls to the <B>BeginScene</B> and <B>EndScene</B> methods. If surfaces are lost or internal errors occur, the scene methods return error values. If <B>BeginScene</B> fails, the scene does not begin, and subsequent calls to <B>EndScene</B> will fail. </P>
+
+<P>To summarize these cases:</P>
+
+<UL>
+	<LI>If <B>BeginScene</B> returns any error, you must not call <B>EndScene</B> because the scene has not successfully begun.</LI>
+
+	<LI>If <B>BeginScene</B> succeeds, but you get an error while rendering the scene, you must call <B>EndScene</B>.</LI>
+
+	<LI>If <B>EndScene</B> fails, for any reason, you need not call it again.</LI>
+</UL>
+
+<P>For example, some simple scene code might look like the following example.</P>
+
+<PRE>HRESULT hr;
+
+if(SUCCEEDED(pDevice-&gt;BeginScene()))
+{
+    // Render primitives only if the scene
+    // starts successfully.
+    
+    // Close the scene.
+    hr = pDevice-&gt;EndScene(); 
+    if(FAILED(hr))
+        return hr;
+}
+</PRE>
+</devlang>
+
+ 
+
+<P>You cannot embed scenes; that is, you must complete rendering a scene before you can begin another one. Calling <B>EndScene</B> when <B>BeginScene</B> has not been called returns an error value. Likewise, calling <B>BeginScene</B> when a previous scene has not been completed with the <B>EndScene</B> method results in an error.</P>
+
+<P>Do not attempt to call GDI functions on Direct3D surfaces, such as the render target or textures, while a scene is being rendered&mdash;is between <B>BeginScene</B> and <B>EndScene</B> calls. Attempts to do so can prevent the results of the GDI operations from being visible. If your application uses GDI functions, be sure that all GDI calls are made outside the scene functions.</P>
+
+</BODY>
+</HTML>

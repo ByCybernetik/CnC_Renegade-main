@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IOverlayNotify::OnPositionChange</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ioverlaynotifyonpositionchange"></A><SUP></SUP>IOverlayNotify::OnPositionChange</H3>
+
+<P>The <B>OnPositionChange</B> method provides notification that the position has changed. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT OnPositionChange(
+</B>  <B>const RECT *</B><I>pSourceRect</I><B>,</B>
+  <B>const RECT *</B><I>pDestinationRect</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pSourceRect</I></P>
+
+<P class=indent>[in] Pointer to the source video rectangle. </P>
+
+<P class=dt><I>pDestinationRect</I></P>
+
+<P class=indent>[in] Pointer to the destination video rectangle. Note that this is not clipped to the visible display area. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. If the method fails, it returns an <B>HRESULT</B> error code. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method is a callback intended for use by hardware overlay cards that do not want the expense of synchronous clipping updates, and just want to know when the source or destination video positions change. </P>
+
+<P>Unlike the <A HREF="ioverlaynotifyonclipchange.htm"><B>IOverlayNotify::OnClipChange</B></A> method, this method is not called in synchronization with the window changing but, rather, at some point after the window has changed (basically in time with WM_SIZE messages received). This is therefore suitable for overlay cards that do not inlay their data to the frame buffer. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ioverlaynotifyinterface.htm"><B>IOverlayNotify</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

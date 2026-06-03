@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMDecoderCaps::GetDecoderCaps</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamdecodercapsgetdecodercaps"></A><SUP></SUP>IAMDecoderCaps::GetDecoderCaps</H3>
+
+<P>The <B>GetDecoderCaps</B> method informs the application whether the decoder supports the Video Mixing Renderer.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetDecoderCaps(
+</B>  <B>DWORD</B> <I>dwCapIndex</I>,
+  <B>DWORD*</B> <I>lpdwCap</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwCapIndex</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the capability being queried for as a <B>DWORD</B>.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_QUERY_DECODER_VMR_SUPPORT (0x00000001)</TD>
+<TD width=50%>Query for support of the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A> filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_QUERY_DECODER_DXVA_1_SUPPORT (0x00000002)</TD>
+<TD width=50%>Query for support of DirectX Video Acceleration.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_QUERY_DECODER_DVD_SUPPORT (0x00000003)</TD>
+<TD width=50%>Query for support of DVD video streams.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_QUERY_DECODER_ATSC_SD_SUPPORT (0x00000004)</TD>
+<TD width=50%>Query for support of standard definition ATSC video streams.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_QUERY_DECODER_ATSC_HD_SUPPORT (0x00000005)</TD>
+<TD width=50%>Query for support of high definition ATSC video streams.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><I>lpdwCap</I></P>
+
+<P class=indent>[out]&nbsp; Specifies a pointer to a <B>DWORD</B> to receive the desired capability.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DECODER_CAP_NOTSUPPORTED (0x00000000)</TD>
+<TD width=50%>The capability specified by <I>dwCapIndex</I> is not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DECODER_CAP_SUPPORTED (0x00000001)</TD>
+<TD width=50%>The capability specified by <I>dwCapIndex</I> is supported.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>When this method succeeds, it returns S_OK. Otherwise it returns an <B>HRESULT </B>error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The DVD Graph Builder uses this interface in the manner described above when building DVD graphs. If the decoder does not support the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A> filter, then the DVD Graph Builder uses the <A HREF="overlaymixerfilter.htm">Overlay Mixer</A> filter instead.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamdecodercapsinterface.htm"><B>IAMDecoderCaps</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

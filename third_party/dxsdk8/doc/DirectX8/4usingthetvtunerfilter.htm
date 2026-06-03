@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>4 Using the TV Tuner Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="4usingthetvtunerfilter"></A><SUP></SUP>4 Using the TV Tuner Filter</H1>
+
+<P>The following sections describe some recommended practices when using the TV Tuner filter (kstvtune.ax).</P>
+
+
+
+<H3><A NAME="41finetuninginformationcollection"></A>4.1 Fine-Tuning Information Collection</H3>
+
+<P>Fine-tuning Information collection is recommended for broadcast frequencies only. Cable frequencies are generally expected to be exact, while broadcast frequencies may be adjusted up or down several kHz by the broadcast station to reduce potential interference with neighboring channels. Applications may continue to use the <A HREF="iamtvtunerautotune.htm"><B>IAMTVTuner::AutoTune</B></A> method to perform fine-tuning for broadcast frequencies. This method lets the application use an index to select a frequency from the currently active table, perform a tune operation, and report the result of the tune operation (whether or not horizontal lock was achieved) in one operation. This method ignores any frequency overrides, so if it is determined that a frequency in the TV Tuner filter's frequency tables is in error, the AutoTune will not give the desired results for that frequency index.</P>
+
+<P>An application will call <B>AutoTune</B> once for each frequency index in the range reported by <A HREF="iamtunerchannelminmax.htm"><B>IAMTuner::ChannelMinMax</B></A>. Once the application is finished, it must call <B>IAMTVTuner::StoreAutoTune</B> to save the fine-tuning information in the registry. Because the <B>AutoTune</B> method does not properly deal with frequency overrides, the <B>StoreAutoTune</B> must be followed by a call to <A HREF="iamtunerput_tuningspace.htm"><B>IAMTuner::put_TuningSpace</B></A> to retrieve the overrides again.</P>
+
+<P>An alternative is to mimic the operation of the <B>AutoTune</B> method using the <A HREF="iamtunerput_channel.htm"><B>IAMTuner::put_Channel</B></A> and <A HREF="iamtunersignalpresent.htm"><B>IAMTuner::SignalPresent</B></A> methods. The <B>put_Channel</B> and <B>AutoTune</B> methods share the same implementation, so the results of calls to <B>put_Channel</B> also are available for <B>IAMTVTuner::StoreAutoTune</B> to save in the registry. The following operations are equivalent to <B>IAMTVTuner::AutoTune</B>.</P>
+
+<PRE class=syntax><CODE>HRESULT 
+MyAutoTune(IAMTVTuner *pTuner, long lIndex, long *plFoundSignal)
+{
+    long SignalStrength = AMTUNER_NOSIGNAL;
+    HRESULT hr;
+    hr = pTuner-&gt;put_Channel(lIndex, AMTUNER_SUBCHAN_DEFAULT, AMTUNER_SUBCHAN_DEFAULT);
+    if (NOERROR == hr)
+        pTuner-&gt;SignalPresent(&amp;SignalStrength);
+    // Assume AMTUNER_HASNOSIGNALSTRENGTH means tuned
+    *plFoundSignal = (SignalStrength != AMTUNER_NOSIGNAL);
+    return hr;
+}
+</CODE></PRE>
+
+<P>The return codes available from the <B>put_Channel</B> and <B>AutoTune</B> methods have been expanded slightly, to compensate for the less reliable characteristics of broadcast reception. With broadcast reception, it is not always possible to get a horizontal lock, although the picture is viewable. In these cases, the tuner hardware will have a frequency lock, but the decoder won't have horizontal lock. This condition can be detected when using <B>put_Channel</B> or <B>AutoTune</B> by examining the return code.
+
+<UL type=disc>
+	<LI>S_OK: The tune operation succeeded, the tuner got a frequency lock (and, for AutoTune, the FoundSignal parameter has been updated with the status of the decoder, indicating whether or not horizontal lock was achieved). When performing an AutoTune operation on a broadcast frequency, the application has the option of ignoring the FoundSignal parameter, since the tuner is reporting a frequency lock. Note that there is the possibility of a frequency lock on noise, but this possibility should be weighed against skipping viewable channels.</LI>
+
+	<LI>S_FALSE: There were no errors in during the tune operation, but the tuner was not able to get a frequency lock. It is highly unlikely that there is a viewable channel resulting from this operation. </LI>
+</UL>
+
+<P>Any other return code indicates some error occurred.</P>
+
+
+
+<H3><A NAME="42associatingfrequencytableswithtuningspaces"></A>4.2 Associating Frequency Tables with Tuning Spaces</H3>
+
+<P>The application chooses frequency tables and color standards by selecting the appropriate country/region code(s) (using the <A HREF="iamtunerput_countrycode.htm"><B>IAMTuner::put_CountryCode</B></A> method). The country/region codes along with their frequency table and color standard assignments are given in section 5 below.</P>
+
+<P>In order to properly support the use of frequency overrides, it is strongly recommended that the application associate a unique tuning space number with each country/region code that might be selected. A reasonable approach would be to use the country/region code value as the tuning space value. Then, every time the application switches to a new country/region code, it would also switch to the corresponding tuning space (in that order). This will ensure that the frequency overrides and fine-tuning information are correct for the newly-active frequency tables.</P>
+
+
+
+<H3><A NAME="43impactoftunerconstraintsonfrequencyindexes"></A>4.3 Impact of Tuner Constraints on Frequency Indexes</H3>
+
+<P>The frequency tables include the theoretical upper and lower channel numbers (or frequency indexes) for each country/region code, but the TV Tuner filter might adjust the upper channel downward to match the capabilities of the tuner hardware (as reported by the WDM Tuner Driver). An application calling <A HREF="iamtunerchannelminmax.htm"><B>IAMTuner::ChannelMinMax</B></A> will be retrieving adjusted values. These adjusted values are also used internally to validate <A HREF="iamtunerput_channel.htm"><B>IAMTuner::put_Channel</B></A> requests. For example, the upper index for the US cable system is specified as 158, but in practice this limit might be reduced to 125 since some tuners will only support frequencies up to 800 MHz.</P>
+
+</BODY>
+</HTML>

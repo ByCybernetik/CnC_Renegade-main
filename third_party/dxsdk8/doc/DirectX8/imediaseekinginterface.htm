@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaSeeking Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="imediaseekinginterface"></A><SUP></SUP>IMediaSeeking Interface</H1>
+
+<P>Contains methods for seeking to a position within a stream, and for setting the playback rate. </P>
+
+<P>The Filter Graph Manager exposes this interface, as do individual filters. Applications should obtain this interface from the Filter Graph Manager, not from a filter. The Filter Graph Manager distributes method calls to all of the renderer filters. The renderer filters send the calls upstream to the source filters. This sequence of events ensures that all streams remain synchronized.</P>
+
+<P>If any of the distributed calls returns an error, the Filter Graph Manager returns the first error value it received, even if some of the distributed calls succeed. An exception is E_NOTIMPL: the Filter Graph Manager does not return E_NOTIMPL unless it was returned by all of the distributed calls.</P>
+
+<P>An application can seek the graph while the graph is in any state (running, paused or stopped). If the graph is running, the Filter Graph Manager pauses the graph before it issues the seek command. Then it runs the graph again. All seeking operations are independent of the current playback rate. Seeking operations cause any pending media data to be flushed from the graph.</P>
+
+<P>For more information about using this interface, see <A HREF="seekingwithinastream.htm">Seeking the Filter Graph</A>.</P>
+
+<P>This interface improves on the <A HREF="imediapositioninterface.htm"><B>IMediaPosition</B></A> interface. The <B>IMediaPosition</B> methods require time parameters in fractions of seconds, whereas the <B>IMediaSeeking</B> methods can accept arbitrary formats, such as frames, bytes, or 100-nanosecond units. Also, <B>IMediaSeeking</B> uses 64-bit integers (<B>LONGLONG</B>), providing for greater accuracy. On the other hand, <B>IMediaSeeking</B> is not compatible with Automation, so applications written in Microsoft® Visual Basic® must use <B>IMediaPosition</B>. </P>
+
+<P>For all <B>IMediaSeeking</B> parameters that specify time, the unit of time depends on the current time format. To set the time format, call the <A HREF="imediaseekingsettimeformat.htm"><B>IMediaSeeking::SetTimeFormat</B></A> method. Time formats are globally unique identifiers (GUIDs) defined in uuids.h. For more information, see <A HREF="timeformatguids.htm">Time Format GUIDs</A>.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IMediaSeeking</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekinggetcapabilities.htm"><B>GetCapabilities</B></A></TD>
+<TD width=50%>Retrieves all the seeking capabilities of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekingcheckcapabilities.htm"><B>CheckCapabilities</B></A></TD>
+<TD width=50%>Queries whether a stream has specified seeking capabilities.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekingisformatsupported.htm"><B>IsFormatSupported</B></A></TD>
+<TD width=50%>Determines whether a specified time format is supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekingquerypreferredformat.htm"><B>QueryPreferredFormat</B></A></TD>
+<TD width=50%>Retrieves the preferred time format for the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekinggettimeformat.htm"><B>GetTimeFormat</B></A></TD>
+<TD width=50%>Retrieves the current time format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekingisusingtimeformat.htm"><B>IsUsingTimeFormat</B></A></TD>
+<TD width=50%>Determines whether a specified time format is the format currently in use.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekingsettimeformat.htm"><B>SetTimeFormat</B></A></TD>
+<TD width=50%>Sets the time format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekinggetduration.htm"><B>GetDuration</B></A></TD>
+<TD width=50%>Retrieves the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekinggetstopposition.htm"><B>GetStopPosition</B></A></TD>
+<TD width=50%>Retrieves the time at which the playback will stop, relative to the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekinggetcurrentposition.htm"><B>GetCurrentPosition</B></A></TD>
+<TD width=50%>Retrieves the current position, relative to the total duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekingconverttimeformat.htm"><B>ConvertTimeFormat</B></A></TD>
+<TD width=50%>Converts from one time format to another.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekingsetpositions.htm"><B>SetPositions</B></A></TD>
+<TD width=50%>Sets the current position and the stop position.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekinggetpositions.htm"><B>GetPositions</B></A></TD>
+<TD width=50%>Retrieves the current position and the stop position, relative to the total duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekinggetavailable.htm"><B>GetAvailable</B></A></TD>
+<TD width=50%>Retrieves the range of times in which seeking is efficient.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekingsetrate.htm"><B>SetRate</B></A></TD>
+<TD width=50%>Sets the playback rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekinggetrate.htm"><B>GetRate</B></A></TD>
+<TD width=50%>Retrieves the playback rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaseekinggetpreroll.htm"><B>GetPreroll</B></A></TD>
+<TD width=50%>Retrieves the amount of data that will be queued before the start position.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

@@ -1,0 +1,149 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectXSetupCallbackFunction</TITLE>
+<META NAME="MS-HAID" CONTENT="directxsetupcallbackfunction_dsetup"></META>
+<META NAME="MS-HKWD" CONTENT="DirectSetup">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H1><A NAME="directxsetupcallbackfunction_dsetup"></A>DirectXSetupCallbackFunction</H1>
+
+<P>A placeholder name for an optional callback function supplied by the setup program. If present, it is called once for each step in the setup process.</P>
+
+<PRE class=syntax><B>DWORD DirectXSetupCallbackFunction(
+  DWORD </B><I> Reason</I><B>,</B>
+<B>  DWORD </B><I> MsgType</I><B>,</B>
+<B>  char </B><I> *szMessage</I><B>,</B>
+<B>  char </B><I> *szName,</I>
+<B>  void </B><I> *pInfo</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>Reason</I></DT>
+
+<DD>Reason for the callback. It can be one of the following values.
+
+<DL>
+<DT>DSETUP_CB_MSG_BEGIN_INSTALL </DT>
+
+<DD><B>DirectXSetup</B> is about to begin installing Microsoft&reg; DirectX&reg; components and device drivers. </DD>
+
+<DT>DSETUP_CB_MSG_BEGIN_INSTALL_DRIVERS </DT>
+
+<DD><B>DirectXSetup</B> is about to begin installing device drivers. </DD>
+
+<DT>DSETUP_CB_MSG_BEGIN_INSTALL_RUNTIME </DT>
+
+<DD><B>DirectXSetup</B> is about to begin installing DirectX components. </DD>
+
+<DT>DSETUP_CB_MSG_BEGIN_RESTORE_DRIVERS </DT>
+
+<DD><B>DirectXSetup</B> is about to begin restoring previous drivers. </DD>
+
+<DT>DSETUP_CB_MSG_CANTINSTALL_BETA </DT>
+
+<DD>A prerelease beta version of the Microsoft&reg; Windows&reg; 95 operating system was detected. The DirectX component or device driver cannot be installed. </DD>
+
+<DT>DSETUP_CB_MSG_CANTINSTALL_NOTWIN32 </DT>
+
+<DD>The operating system detected is not a Windows 32-bit operating system. DirectX is not compatible with Windows 3.<I>x</I>. </DD>
+
+<DT>DSETUP_CB_MSG_CANTINSTALL_NT </DT>
+
+<DD>The DirectX component or device driver cannot be installed on versions of the Microsoft&reg; Windows&nbsp;NT&reg; operating system prior to version 4.0. </DD>
+
+<DT>DSETUP_CB_MSG_CANTINSTALL_UNKNOWNOS </DT>
+
+<DD>The operating system is unknown. The DirectX component or device driver cannot be installed. </DD>
+
+<DT>DSETUP_CB_MSG_CANTINSTALL_WRONGLANGUAGE </DT>
+
+<DD>The DirectX component or device driver is not localized to the language being used by Windows. </DD>
+
+<DT>DSETUP_CB_MSG_CANTINSTALL_WRONGPLATFORM </DT>
+
+<DD>The DirectX component or device driver is for another type of computer. </DD>
+
+<DT>DSETUP_CB_MSG_CHECK_DRIVER_UPGRADE </DT>
+
+<DD>Driver is being considered for upgrade. Verification from user is recommended. </DD>
+
+<DT>DSETUP_CB_MSG_FILECOPYERROR</DT>
+
+<DD>Setup of the DirectX component or device driver file has failed during the copy process.</DD>
+
+<DT>DSETUP_CB_MSG_INTERNAL_ERROR </DT>
+
+<DD>An internal error has occurred. Setup of the DirectX component or device driver has failed. </DD>
+
+<DT>DSETUP_CB_MSG_NOMESSAGE </DT>
+
+<DD>No message to be displayed. The callback function should return. </DD>
+
+<DT>DSETUP_CB_MSG_NOTPREINSTALLEDONNT </DT>
+
+<DD>The DirectX component or device driver cannot be installed on the version of Microsoft Windows&nbsp;NT or Microsoft Windows&nbsp;2000 in use. </DD>
+
+<DT>DSETUP_CB_MSG_OUTOFDISKSPACE</DT>
+
+<DD>Setup of the DirectX component has failed due to lack of disk space.</DD>
+
+<DT>DSETUP_CB_MSG_PREINSTALL_NT </DT>
+
+<DD>DirectX is already installed on the version of Windows&nbsp;NT or Windows&nbsp;2000 in use. </DD>
+
+<DT>DSETUP_CB_MSG_SETUP_INIT_FAILED </DT>
+
+<DD>Setup of the DirectX component or device driver has failed. </DD>
+</DL>
+</DD>
+
+<DT><I>MsgType</I></DT>
+
+<DD>Flags that control the display of a message box. These flags can be passed to the <B>MessageBox</B> function. An exception is when <I>MsgType</I> is 0. In that case, the setup program can display status information but should not wait for input from the user.</DD>
+
+<DT><I>szMessage</I> </DT>
+
+<DD>Pointer to a localized character string containing error or status messages that can be displayed in a dialog box created with the <B>MessageBox</B> function. </DD>
+
+<DT><I>szName</I></DT>
+
+<DD>NULL unless the <I>Reason</I> parameter is DSETUP_CB_MSG_CHECK_DRIVER_UPGRADE. In that case, <I>szName </I>contains a pointer to the name of the driver to be upgraded.</DD>
+
+<DT><I>pInfo</I></DT>
+
+<DD>Pointer to the address of a structure containing upgrade information. When <I>Reason</I> is DSETUP_CB_MSG_CHECK_DRIVER_UPGRADE, the setup program is upgrading a driver and asking the user whether the upgrade should take place. In this case, <I>pInfo</I> points to a <A HREF="../Structures/dsetup_cb_upgradeinfo.htm"><B>DSETUP_CB_UPGRADEINFO</B></A> structure containing information about the upgrade.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>The return value should be the same as the value that would be returned by the <B>MessageBox</B> function, with one exception. If this function returns 0, the <B>DirectXSetup</B> function performs the default action for upgrade of the DirectX component or driver.</P>
+
+<H4>Remarks</H4>
+
+<P>The name of <B>DirectXSetupCallbackFunction</B> is supplied by the setup program. The <A HREF="directxsetupsetcallback.htm"><B>DirectXSetupSetCallback</B></A> function is used to pass the address of the callback function to DirectSetup.</P>
+
+<P>If <I>MsgType</I> is 0, the setup program can display status information, but it should not wait for user input. In this case, the function returns IDOK. </P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dsetup.h.<BR>
+<B>&nbsp;&nbsp;Import Library: </B>User-defined.</P>
+
+<H4>See Also</H4>
+
+<P><B>MessageBox</B>, <A HREF="directxsetupsetcallback.htm"><B>DirectXSetupSetCallback</B></A>, <A HREF="../../Essentials/Customize.htm">Customizing Setup</A></P>
+
+
+</BODY>
+</HTML>

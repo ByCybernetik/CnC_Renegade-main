@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Implementing a DirectPlay Networking Callback Using Critical Section Objects</TITLE>
+<META NAME="MS-HAID" CONTENT="implementing_a_directplay_networking_callback_using_critical_section_objects_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="callback functions (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="implementing_a_directplay_networking_callback_using_critical_section_objects_dplay"></A>Implementing a DirectPlay Networking Callback Using Critical Section Objects</H2>
+
+<devlang value="cpp">
+<P>Microsoft&reg; DirectPlay&reg; networking and voice callback are multithreaded. Therefore, in order to correctly and reliably access data in DirectPlay callbacks, you are required to implement a method of multithreading synchronization.</P>
+
+<P>Currently, there are three methods of synchronizing mulithreaded callback data.</P>
+
+<UL>
+	<LI>Mutex Objects</LI>
+
+	<LI>Semaphore Objects</LI>
+
+	<LI>Critical Section Objects</LI>
+</UL>
+
+<P>The DirectPlay voice samples that ship with the DirectX 8.1 SDK demonstrate synchronization using Critical Section Objects, and the following topics will also demonstrate how Critical Section Objects are used. If you wish to implement a Mutex or Semaphore Object, these topics are discussed in the Microsoft Platform Software Development Kit (SDK) as well as in many reference books. Implementing any of these synchronization methods requires an expert knowledge level in these areas due of the level of complexity and difficulty in debugging should any issues arise.</P>
+
+<PRE>CRITICAL_SECTION g_csPlayerContext;
+InitializeCriticalSection(&amp;g_csPlayerContext);
+</PRE>
+
+<P>Next, implement the DirectPlay message callback handler. </P>
+
+<PRE>HRESULT WINAPI DirectPlayMessageHandler( PVOID pvUserContext, 
+                                         DWORD dwMessageId, 
+                                         PVOID pMsgBuffer )
+{
+    switch( dwMessageId )
+    {
+        case DPN_MSGID_CREATE_PLAYER:
+        {
+             EnterCriticalSection( &amp;g_csPlayerContext );
+             //callback is now locked
+             //perform operation on player data
+             LeaveCriticalSection( &amp;g_csPlayerContext );
+        }
+    }
+}
+</PRE>
+
+<P>Finally, during application exit, ensure that you call the <B>DeleteCriticalSection</B> function to free the memory associated with your critical section object.</P>
+
+<PRE>DeleteCriticalSection( &amp;g_csPlayerContext );
+</PRE>
+</devlang>
+ 
+
+</BODY>
+</HTML>

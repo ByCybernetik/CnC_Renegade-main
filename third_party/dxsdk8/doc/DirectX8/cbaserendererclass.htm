@@ -1,0 +1,514 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbaserendererclass"></A><SUP></SUP>CBaseRenderer Class</H3>
+
+<P><IMG SRC="rbase02.gif" ALT="CBaseRenderer Class Hierarchy " BORDER=0></P>
+
+<P>Base class for implementing renderer filters. It supports one input pin, implemented by the <A HREF="crendererinputpinclass.htm"><B>CRendererInputPin</B></A> class.</P>
+
+<P>To use this class, declare a derived class that inherits <B>CBaseRenderer</B>. At a minimum, the derived class must implement the following methods, which are declared as pure virtual in the base class:
+
+<UL type=disc>
+	<LI><A HREF="cbaserenderercheckmediatype.htm"><B>CBaseRenderer::CheckMediaType</B></A>: Accepts or rejects proposed media types. The filter calls this method during the pin connection process.</LI>
+
+	<LI><A HREF="cbaserendererdorendersample.htm"><B>CBaseRenderer::DoRenderSample</B></A>: Renders a sample. The filter calls this method for every sample that it receives while running.</LI>
+</UL>
+
+<P>The base class handles state changes and synchronization issues. It also schedules samples for rendering, although it does not implement any quality-control measures.</P>
+
+<P>The base class also declares several "handler" methods. These are methods that the filter calls at specific points in the streaming process. They do nothing in the base class, but the derived class can override them. In the table that follows, they are listed under the heading <B>Public Methods: Handlers</B>.</P>
+
+<P>The <A HREF="cbaserendereronreceivefirstsample.htm"><B>CBaseRenderer::OnReceiveFirstSample</B></A> handler deserves special mention. The filter calls this method if it receives a sample while the filter is paused. That can occur if the graph switches from stopped to paused, or if the graph is seeked while paused. Video renderers typically use the sample to display a still frame. When the filter switches from paused to running, it sends the <I>same</I> sample to the <A HREF="cbaserendererdorendersample.htm"><B>CBaseRenderer::DoRenderSample</B></A> method, as the first sample in the stream.</P>
+
+<P class=blue><B>Scheduling</B></P>
+
+<P>When the upstream filter calls the input pin's <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> method to deliver a sample, the pin passes this call to the filter's <A HREF="cbaserendererreceive.htm"><B>CBaseRenderer::Receive</B></A> method. The filter either drops the sample, renders it immediately, or schedules it for rendering.</P>
+
+<P>If the sample has no time stamps, or if no reference clock is available, the filter renders the sample immediately. Otherwise, the filter calls the <A HREF="cbaserenderershoulddrawsamplenow.htm"><B>CBaseRenderer::ShouldDrawSampleNow</B></A> method to determine what to do. By default, the sample is scheduled based on its time stamps. The derived class can override <B>ShouldDrawSampleNow</B> to support quality control.</P>
+
+<P>To schedule a sample, the filter calls the <A HREF="ireferenceclockadvisetime.htm"><B>IReferenceClock::AdviseTime</B></A> method, which creates an advise request. The <B>Receive</B> method then blocks until the scheduled time, or until the filter changes state. Blocking prevents the upstream filter from delivering more samples until the current sample is rendered.</P>
+
+<P>When the upstream filter calls the <A HREF="ipinendofstream.htm"><B>IPin::EndOfStream</B></A> method to signal the end of the stream, the filter sends an <A HREF="ec_complete.htm">EC_COMPLETE</A> event to the filter graph manager. The filter waits for the current sample's stop time before sending the event.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Renbase.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_babort.htm"><B>m_bAbort</B></A></TD>
+<TD width=50%>Flag that indicates whether to stop rendering and reject further samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_beos.htm"><B>m_bEOS</B></A></TD>
+<TD width=50%>Flag that indicates whether end-of-stream was reached.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_beosdelivered.htm"><B>m_bEOSDelivered</B></A></TD>
+<TD width=50%>Flag that indicates whether the filter has posted the EC_COMPLETE event.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_binreceive.htm"><B>m_bInReceive</B></A></TD>
+<TD width=50%>Flag that indicates whether the filter is processing a <B>Receive</B> call.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_brepaintstatus.htm"><B>m_bRepaintStatus</B></A></TD>
+<TD width=50%>Flag that enables or disables repaint events.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_bstreaming.htm"><B>m_bStreaming</B></A></TD>
+<TD width=50%>Flag that indicates whether the filter is streaming data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_dwadvise.htm"><B>m_dwAdvise</B></A></TD>
+<TD width=50%>Identifier of the timer event that schedules rendering.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_endofstreamtimer.htm"><B>m_EndOfStreamTimer</B></A></TD>
+<TD width=50%>Timer-event identifier, for scheduling EC_COMPLETE notifications.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_evcomplete.htm"><B>m_evComplete</B></A></TD>
+<TD width=50%>Event that is signaled when a state transition is complete.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_interfacelock.htm"><B>m_InterfaceLock</B></A></TD>
+<TD width=50%>Filter-state lock.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_objectcreationlock.htm"><B>m_ObjectCreationLock</B></A></TD>
+<TD width=50%>Lock to protect the creation of objects inside the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_pinputpin.htm"><B>m_pInputPin</B></A></TD>
+<TD width=50%>Pointer to the filter's input pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_pmediasample.htm"><B>m_pMediaSample</B></A></TD>
+<TD width=50%>Pointer to the current media sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_pposition.htm"><B>m_pPosition</B></A></TD>
+<TD width=50%>Helper object to pass seek commands upstream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_pqsink.htm"><B>m_pQSink</B></A></TD>
+<TD width=50%>Pointer to the object that receives quality-control messages.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_rendererlock.htm"><B>m_RendererLock</B></A></TD>
+<TD width=50%>Streaming lock.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_renderevent.htm"><B>m_RenderEvent</B></A></TD>
+<TD width=50%>Event used to schedule rendering.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_signaltime.htm"><B>m_SignalTime</B></A></TD>
+<TD width=50%>Stop time on the current sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererm_threadsignal.htm"><B>m_ThreadSignal</B></A></TD>
+<TD width=50%>Event used to release the streaming thread.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderercancelnotification.htm"><B>CancelNotification</B></A></TD>
+<TD width=50%>Cancels the timer event that schedules rendering. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderercbaserenderer.htm"><B>CBaseRenderer</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderercbaserenderer0.htm"><B>~CBaseRenderer</B></A></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderergetmediapositioninterface.htm"><B>GetMediaPositionInterface</B></A></TD>
+<TD width=50%>Retrieves the filter's <A HREF="imediapositioninterface.htm"><B>IMediaPosition</B></A> and <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> interface pointers. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderergetpin.htm"><B>GetPin</B></A></TD>
+<TD width=50%>Retrieves a pin. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderergetpincount.htm"><B>GetPinCount</B></A></TD>
+<TD width=50%>Retrieves the number of pins. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderergetsampletimes.htm"><B>GetSampleTimes</B></A></TD>
+<TD width=50%>Retrieves the time stamps from a sample. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererondisplaychange.htm"><B>OnDisplayChange</B></A></TD>
+<TD width=50%>Posts an <A HREF="ec_display_changed.htm">EC_DISPLAY_CHANGED</A> event to the filter graph manager.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererpreparereceive.htm"><B>PrepareReceive</B></A></TD>
+<TD width=50%>Prepares to render a sample. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererreceive.htm"><B>Receive</B></A></TD>
+<TD width=50%>Receives the next media sample in the stream. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererrender.htm"><B>Render</B></A></TD>
+<TD width=50%>Renders a sample. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererschedulesample.htm"><B>ScheduleSample</B></A></TD>
+<TD width=50%>Schedules a sample for rendering. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderersendnotifywindow.htm"><B>SendNotifyWindow</B></A></TD>
+<TD width=50%>Notifies the upstream filter of the video window handle.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderersendrepaint.htm"><B>SendRepaint</B></A></TD>
+<TD width=50%>Sends a repaint event to the filter graph manager.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderersetmediatype.htm"><B>SetMediaType</B></A></TD>
+<TD width=50%>Called when the pin's media type is set. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderersignaltimerfired.htm"><B>SignalTimerFired</B></A></TD>
+<TD width=50%>Clears the timer identifier used to schedule rendering.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderersourcethreadcanwait.htm"><B>SourceThreadCanWait</B></A></TD>
+<TD width=50%>Holds or releases the streaming thread. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererwaitforreceivetocomplete.htm"><B>WaitForReceiveToComplete</B></A></TD>
+<TD width=50%>Waits for the <A HREF="cbaserendererreceive.htm"><B>CBaseRenderer::Receive</B></A> method to complete.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererwaitforrendertime.htm"><B>WaitForRenderTime</B></A></TD>
+<TD width=50%>Waits for the current sample's presentation time. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods: Accessor Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererclearpendingsample.htm"><B>ClearPendingSample</B></A></TD>
+<TD width=50%>Releases the current sample. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderergetcurrentsample.htm"><B>GetCurrentSample</B></A></TD>
+<TD width=50%>Retrieves the current sample. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderergetrealstate.htm"><B>GetRealState</B></A></TD>
+<TD width=50%>Retrieves the filter state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderergetrenderevent.htm"><B>GetRenderEvent</B></A></TD>
+<TD width=50%>Retrieves the event that schedules rendering.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererhavecurrentsample.htm"><B>HaveCurrentSample</B></A></TD>
+<TD width=50%>Determines whether the filter has a sample. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererisendofstream.htm"><B>IsEndOfStream</B></A></TD>
+<TD width=50%>Queries whether the end-of-stream notification was received.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererisendofstreamdelivered.htm"><B>IsEndOfStreamDelivered</B></A></TD>
+<TD width=50%>Queries whether the EC_COMPLETE event has been delivered to the filter graph manager.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererisstreaming.htm"><B>IsStreaming</B></A></TD>
+<TD width=50%>Queries whether the filter is streaming data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderersetabortsignal.htm"><B>SetAbortSignal</B></A></TD>
+<TD width=50%>Sets the abort flag, which indicates whether to stop rendering and reject further samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderersetrepaintstatus.htm"><B>SetRepaintStatus</B></A></TD>
+<TD width=50%>Enables or disables repaint events.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods: State-Change Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+</TABLE><BR>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendereractive.htm"><B>Active</B></A></TD>
+<TD width=50%>Called when the state is switched to paused or running. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererbeginflush.htm"><B>BeginFlush</B></A></TD>
+<TD width=50%>Begins a flush operation. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererbreakconnect.htm"><B>BreakConnect</B></A></TD>
+<TD width=50%>Releases the input pin from a connection. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderercheckready.htm"><B>CheckReady</B></A></TD>
+<TD width=50%>Queries whether a state transition is complete.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderercompleteconnect.htm"><B>CompleteConnect</B></A></TD>
+<TD width=50%>Completes the input pin's connection to another pin. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderercompletestatechange.htm"><B>CompleteStateChange</B></A></TD>
+<TD width=50%>Determines whether a transition to the paused state is complete. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererendflush.htm"><B>EndFlush</B></A></TD>
+<TD width=50%>Ends a flush operation. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererinactive.htm"><B>Inactive</B></A></TD>
+<TD width=50%>Called when the state is switched to stopped. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderernotready.htm"><B>NotReady</B></A></TD>
+<TD width=50%>Signals that a state transition is not yet complete.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererready.htm"><B>Ready</B></A></TD>
+<TD width=50%>Signals that a state transition is complete.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererstartstreaming.htm"><B>StartStreaming</B></A></TD>
+<TD width=50%>Initiates streaming when the filter switches to a running state. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererstopstreaming.htm"><B>StopStreaming</B></A></TD>
+<TD width=50%>Halts streaming when the filter switches out of the running state. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods: End-of-Stream Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererendofstream.htm"><B>EndOfStream</B></A></TD>
+<TD width=50%>Notifies the filter that the input pin received an end-of-stream notification. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderernotifyendofstream.htm"><B>NotifyEndOfStream</B></A></TD>
+<TD width=50%>Posts an <A HREF="ec_complete.htm">EC_COMPLETE</A> event to the filter graph manager.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererresetendofstream.htm"><B>ResetEndOfStream</B></A></TD>
+<TD width=50%>Resets the end-of-stream flags.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererresetendofstreamtimer.htm"><B>ResetEndOfStreamTimer</B></A></TD>
+<TD width=50%>Cancels the timer that schedules EC_COMPLETE notifications. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderersendendofstream.htm"><B>SendEndOfStream</B></A></TD>
+<TD width=50%>If end-of-stream was reached, schedules an EC_COMPLETE event for the filter graph manager. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderertimercallback.htm"><B>TimerCallback</B></A></TD>
+<TD width=50%>Callback method for the end-of-stream timer event.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods: Handlers</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendereronreceivefirstsample.htm"><B>OnReceiveFirstSample</B></A></TD>
+<TD width=50%>Called when the filter receives a sample while paused. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendereronrenderend.htm"><B>OnRenderEnd</B></A></TD>
+<TD width=50%>Called after a sample is rendered. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendereronrenderstart.htm"><B>OnRenderStart</B></A></TD>
+<TD width=50%>Called when rendering is about to start. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendereronstartstreaming.htm"><B>OnStartStreaming</B></A></TD>
+<TD width=50%>Called when the filter begins streaming. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendereronstopstreaming.htm"><B>OnStopStreaming</B></A></TD>
+<TD width=50%>Called when the filter stops streaming. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendereronwaitend.htm"><B>OnWaitEnd</B></A></TD>
+<TD width=50%>Called when the filter starts waiting for a sample's presentation time. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendereronwaitstart.htm"><B>OnWaitStart</B></A></TD>
+<TD width=50%>Called when the filter is done waiting for a sample's presentation time. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererpreparerender.htm"><B>PrepareRender</B></A></TD>
+<TD width=50%>Called before the filter renders a sample. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderershoulddrawsamplenow.htm"><B>ShouldDrawSampleNow</B></A></TD>
+<TD width=50%>Determines how a sample is scheduled for rendering. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Pure Virtual Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderercheckmediatype.htm"><B>CheckMediaType</B></A></TD>
+<TD width=50%>Determines if the filter accepts a specific media type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererdorendersample.htm"><B>DoRenderSample</B></A></TD>
+<TD width=50%>Renders a sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IMediaFilter Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserenderergetstate.htm"><B>GetState</B></A></TD>
+<TD width=50%>Retrieves the filter's state (running, stopped, or paused).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererpause.htm"><B>Pause</B></A></TD>
+<TD width=50%>Pauses the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererrun.htm"><B>Run</B></A></TD>
+<TD width=50%>Runs the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererstop.htm"><B>Stop</B></A></TD>
+<TD width=50%>Stops the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IBaseFilter Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaserendererfindpin.htm"><B>FindPin</B></A></TD>
+<TD width=50%>Retrieves the pin with the specified identifier.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

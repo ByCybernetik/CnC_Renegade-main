@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Effect Enumeration</TITLE>
+<META NAME="MS-HAID" CONTENT="effect_enumeration_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="force feedback [DirectInput], effect enumeration">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="effect_enumeration_dinput"></A>Effect Enumeration</H3>
+
+<devlang value="cpp">
+<P>The <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> method returns information about the support offered by the device for various kinds of effects.</P>
+
+<P>It is important to distinguish between <I>supported</I> <I>effects </I>and <I>created effects</I>, or <I>effect objects</I>. A supported effect is a basic type which a device is capable of playing, such as a constant force. However, a constant force by itself has no properties such as magnitude, direction, duration, <A HREF="../../../Glossary/a.htm#attack_glos" CLASS="POPUP">attack</A>, or <A HREF="../../../Glossary/f.htm#fade_glos" CLASS="POPUP">fade</A>. These properties are set when you <I>create</I> a specific effect object in your application by shaping the raw effect type with an <A HREF="../../../Glossary/e.htm#envelope_glos" CLASS="POPUP">envelope</A> or setting the values of a DIEFFECT structure. A supported effect can be represented by many effect objects, each with different parameters—for example, several constant forces, each with different duration, magnitude, and direction. </P>
+
+<P>For information on enumerating created effects, see <A HREF="EffectObjectEnumeration.htm">Effect Object Enumeration</A>.</P>
+
+<P>Like other Microsoft® DirectInput® enumerations, the <B>IDirectInputDevice8::EnumEffects</B> method requires a callback function. This is documented with the placeholder name <A HREF="../../CPP_Ref/Callback/dienumeffectscallback.htm"><B>DIEnumEffectsCallback</B></A>, but you can use a different name if you prefer. This function is called for each effect enumerated. Within the function you can obtain the GUID for each effect, get information about the extent of hardware support, and create one or more effect objects whose methods you can use to manipulate the effect.</P>
+
+<P>The following code example sets the enumeration in motion. Assume that <I>g_lpdid</I> is an initialized pointer to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8.htm"><B>IDirectInputDevice8</B></A> interface of the device.</P>
+
+<PRE> 
+HRESULT hr = g_lpdid-&gt;EnumEffects(&amp;DIEnumEffectsCallback,
+        g_lpdid, DIEFT_ALL);
+</PRE>
+
+<P>A skeletal callback is shown in the following code. The <I>pvRef</I> parameter of the callback could be any 32-bit value, but in this case it is a pointer to the device interface (the global <I>g_lpdid</I> in the previous example), which is used for getting information about effects supported by the device and for creating effect objects. </P>
+
+<PRE>BOOL CALLBACK DIEnumEffectsCallback(LPCDIEFFECTINFO pdei, 
+                                LPVOID pvRef)
+{
+    HRESULT              hr;
+    LPDIRECTINPUTDEVICE8 lpdid = (LPDIRECTINPUTDEVICE8)pvRef;   
+// Pointer to calling device
+    LPDIRECTINPUTEFFECT  lpdiEffect;      // Pointer to created effect
+    DIEFFECT             diEffect;        // Params for created effect
+    DICONSTANTFORCE      diConstantForce; // Type-specific parameters
+    
+ 
+    if (DIEFT_GETTYPE(pdei-&gt;dwEffType) == DIEFT_CONSTANTFORCE)
+    {
+       /* Here you can extract information about support for the 
+          effect type (from pdei), and tailor your effects 
+          accordingly. For example, the device might not support
+          envelopes for this type of effect. */
+       .
+       .
+       .
+       // Create one or more constant force effects. 
+       // For each, you have to initialize a DICONSTANTFORCE 
+       // and a DIEFFECT structure. 
+       .
+       .
+       .
+        hr = lpdid-&gt;CreateEffect(pdei-&gt;guid,
+                                &amp;diEffect,
+                                &amp;lpdiEffect,
+                                NULL);
+       .
+       .
+       .
+    }
+    // And so on for other types of effect
+   .
+   .
+   .
+ 
+    return DIENUM_CONTINUE;
+}  // End of callback
+</PRE>
+
+<P>For a detailed example of creating an effect, and for more information on how to initialize an effect, see <A HREF="CreatingAnEffect.htm">Creating an Effect</A>.</P>
+</devlang>
+
+ 
+
+
+</BODY>
+</HTML>

@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Displaying a Filter's Property Pages</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="displayingafilterspropertypages"></A><SUP></SUP>Displaying a Filter's Property Pages</H1>
+
+<P>A property page is one way for a filter to support properties that the user can set. This article describes how to display a filter's property pages in an application. For more information about property pages, see the Platform SDK documentation.</P>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;Although many of the filters provided with DirectShow support property pages, they are intended for debugging purposes, and are not recommended for application use. In most cases the equivalent functionality is provided through a custom interface on the filter. An application should control these filters programatically, rather than expose their property pages to users.</P>
+
+<P>Filters with property pages expose the <B>ISpecifyPropertyPages</B> interface. To determine whether a filter defines a property page, query the filter for this interface using <B>QueryInterface</B>.</P>
+
+<P>If you directly created an instance of a filter (by calling <B>CoCreateInstance</B>), you already have a pointer to the filter. If not, you can enumerate the filters in the graph, using the <A HREF="ifiltergraphenumfilters.htm"><B>IFilterGraph::EnumFilters</B></A> method. For details, see <A HREF="enumeratingobjectsinafiltergraph.htm">Enumerating Objects in a Filter Graph</A>.</P>
+
+<P>Once you have the <B>ISpecifyPropertyPages</B> interface pointer, retrieve the filter's property pages by calling the <B>ISpecifyPropertyPages::GetPages</B> method. This method fills a counted array of globally unique identifiers (GUIDs) with the class identifier (CLSID) of each property page. A counted array is defined by a <B>CAUUID</B> structure, which you must allocate but do not have to initialize. The <B>GetPages</B> method allocates the array, which contained in the <B>pElems</B> member of the <B>CAUUID</B> structure. When you are done, free the array by calling the <B>CoTaskMemFree</B> function.</P>
+
+<P>The <B>OleCreatePropertyFrame</B> function provides a simple way to display the property pages inside a modal dialog box. </P>
+
+<PRE class=syntax><CODE>IBaseFilter *pFilter;
+/* Obtain the filter's IBaseFilter interface. (Not shown) */
+ISpecifyPropertyPages *pProp;
+HRESULT hr = pFilter-&gt;QueryInterface(IID_ISpecifyPropertyPages, (void **)&amp;pProp);
+if (SUCCEEDED(hr)) 
+{
+    // Get the filter's name and IUnknown pointer.
+    FILTER_INFO FilterInfo;
+    pFilter-&gt;QueryFilterInfo(&amp;FilterInfo); 
+    IUnknown pFilterUnk;
+    pFilter-&gt;QueryInterface(IID_IUnknown, (void **)&amp;pFilterUnk);
+
+    // Show the page. 
+    CAUUID caGUID;
+    pProp-&gt;GetPages(&amp;caGUID);
+    pProp-&gt;Release();
+    OleCreatePropertyFrame(
+        hWnd,                   // Parent window
+        0, 0,                   // (Reserved)
+        FilterInfo.achName,     // Caption for the dialog box
+        1,                      // Number of objects (just the filter)
+        &amp;pFilterUnk,            // Array of object pointers. 
+        caGUID.cElems,          // Number of property pages
+        caGUID.pElems,          // Array of property page CLSIDs
+        0,                      // Locale identifier
+        0, NULL                 // Reserved
+    );
+
+    // Clean up.
+    pFilterUnk-&gt;Release();
+    FilterInfo.pGraph-&gt;Release(); 
+    CoTaskMemFree(caGUID.pElems);
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

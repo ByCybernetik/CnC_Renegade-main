@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DICUSTOMFORCE</TITLE>
+<META NAME="MS-HAID" CONTENT="dicustomforce_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dicustomforce_dinput"></A>DICUSTOMFORCE</H1>
+
+<P>Contains type-specific information for effects that are marked as DIEFT_CUSTOMFORCE.</P>
+
+<P>The structure describes a custom or user-defined force.</P>
+
+<P>A pointer to a <B>DICUSTOMFORCE</B> structure for an effect is passed in the <B>lpvTypeSpecificParams</B> member of the <A HREF="dieffect.htm"><B>DIEFFECT</B></A> structure.</P>
+
+<PRE class=syntax>typedef struct DICUSTOMFORCE { 
+    DWORD  cChannels; 
+    DWORD  dwSamplePeriod; 
+    DWORD  cSamples; 
+    LPLONG rglForceData; 
+} DICUSTOMFORCE, *LPDICUSTOMFORCE; 
+ 
+typedef const DICUSTOMFORCE *LPCDICUSTOMFORCE;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>cChannels</B></DT>
+
+<DD>Number of channels (axes) affected by this force. 
+
+<P>The first channel is applied to the first axis associated with the effect, the second to the second, and so on. If there are fewer channels than axes, nothing is associated with the extra axes.
+
+
+<P>If there is only a single channel, the effect is rotated in the direction specified by the <B>rglDirection</B> member of the <B>DIEFFECT</B> structure. If there is more than one channel, rotation is not allowed.
+
+
+<P>Not all devices support rotation of custom effects.
+</DD>
+
+<DT><B>dwSamplePeriod</B></DT>
+
+<DD>Sample period, in microseconds.</DD>
+
+<DT><B>cSamples</B></DT>
+
+<DD>Total number of samples in the <B>rglForceData</B>. It must be an integral multiple of the <B>cChannels</B>.</DD>
+
+<DT><B>rglForceData</B></DT>
+
+<DD>Pointer to an array of force values representing the custom force. If multiple channels are provided, the values are interleaved. For example, if <B>cChannels</B> is 3, the first element of the array belongs to the first channel, the second to the second, and the third to the third.
+</DD>
+</DL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

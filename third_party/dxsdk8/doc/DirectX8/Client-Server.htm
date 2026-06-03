@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Handling Client/Server Messages</TITLE>
+<META NAME="MS-HAID" CONTENT="directplay_client_messaging_dplay"></META>
+
+
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+<META NAME="MS-HKWD" CONTENT="DirectPlay, Client/Server messages">
+<META NAME="MS-HKWD" CONTENT="messages [DirectPlay]">
+</HEAD>
+
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H2><A NAME="directplay_client_messaging_dplay"></A>Handling Client/Server Messages</H2>
+
+<P>This document describes how to handle Microsoft&reg; DirectPlay&reg; messaging for client/server sessions. </p>
+
+<p>Messaging within client/server sessions is handled in much the same way as it is for peer-to-peer sessions (see <a href="DXMessages.htm">Handling DirectPlay Messaging</a>, <a href="PtoP_Peer.htm">Handling Standard Peer-to-Peer Messages</a>, and <a href="PtoP_Host.htm">Peer-to-Peer Host Messages</a>). The primary differences are that within client/server sessions: </p>
+<ul>
+<li>A client receives no messages that carry information about other players&mdash;and no group-related messages&mdash;because DirectPlay provides no way for a client to know about or to communicate with other clients. </li> 
+<li>DirectPlay provides no host-migration messaging because the <I>server</I> must be the host. A client/server session cannot be hosted by a client.</li>
+</ul> 
+
+
+<p>This document focuses on the issues specific to client/server sessions.</p>
+
+<ul>
+<li><a href="#client_start_up">Client Startup Messages</a></li>
+<li><a href="#server_start_up">Server Startup Messages</a></li>
+<li><a href="#client_normal_gameplay">Client Messaging During Normal Game Play</a></li>
+<li><a href="#server_normal_gameplay">Server Messaging During Normal Game Play</a></li>
+<li><a href="#client_termination">Client Session Termination Messages</a></li>
+<li><a href="#server_termination">Server Session Termination Messages</a></li>
+</ul>
+<p></p>
+
+<h3><a name="client_start_up">Client Startup Messages</a></h3>
+
+<p>To select and join a session, you must locate the server that is the session host, connect to the server, and handle the messaging used to set up the session. As with peer-to-peer sessions, the server hosting the session can either arrange the session in advance or create a stand-alone session.</p>
+
+<p>To locate and connect to the server, you will need to handle some&mdash;or all&mdash;of the following messages. The process is essentially identical to that used for a peer-to-peer session. Refer to <a href="PtoP_Peer.htm">Handling Standard Peer-to-Peer Messages</a> for details on how to handle individual messages.</p>
+
+<dl>
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_enum_hosts_response.htm">DPN_MSGID_ENUM_HOSTS_RESPONSE</a></dt>
+<dd>To enumerate the available servers, call <a href="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_enumhosts.htm">IDirectPlay8Client::EnumHosts</a>, then handle <B>DPN_MSGID_ENUM_HOSTS_RESPONSE</B> messages from each server that responds to your enumeration request.</dd>
+<p></p>
+
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_connect_complete.htm">DPN_MSGID_CONNECT_COMPLETE</a></dt> 
+<dd>After you have located the server and called <a href="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_connect.htm">IDirectPlay8Client::Connect</a> to attempt to connect to the session, you will normally need to handle a <B>DPN_MSGID_CONNECT_COMPLETE</B> message, containing the server's response.</dd>
+</dl>
+
+<h3><a name="server_start_up">Server Startup Messages</a></h3>
+<p>Since the server is, by definition, the host of a client/server session, the startup procedure and messaging is virtually identical to a peer-to-peer host. As with peer-to-peer sessions, the host server can either arrange the session in advance, or create a stand-alone session. You will need to handle some or all of the following messages while starting up your session. Refer to <a href="PtoP_Host.htm">Peer-to-Peer Host Messages</a> for details on how to handle the individual messages.</p>
+
+<dl>
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_enum_hosts_query.htm">DPN_MSGID_ENUM_HOSTS_QUERY</a></dt>
+<dd>If you are hosting a broadcast session, you will need to handle <B>DPN_MSGID_ENUM_HOSTS_QUERY</B> from potential players who are attempting to find a suitable host. Even if you are not hosting a broadcast session, you may still receive this message and must handle it.</dd>
+<p></p>
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_indicate_connect.htm">DPN_MSGID_INDICATE_CONNECT</a></dt> 
+<dd>You receive this message when a player attempts to connect to your session. Return <B>DPN_OK</B> to accept connection attempt and allow the player into the session. Return any other value to reject the connection attempt.</dd>
+<p></p>
+
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_create_player.htm">DPN_MSGID_CREATE_PLAYER</a></dt>
+<dd>You receive this message for each player that you accept into your session.</dd>
+<p></p>
+
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_indicated_connect_aborted.htm">DPN_MSGID_INDICATED_CONNECT_ABORTED</a></dt> 
+<dd>You receive this message if a client drops the connection after you have processed the <B>DPN_MSGID_INDICATE_CONNECT</B> message but before you have processed <B>DPN_MSGID_CREATE_PLAYER</B>.</dd>
+</dl>
+
+<h3><a name="client_normal_gameplay">Client Messaging During Normal Game Play</a></h3>
+
+<p>The messages that you can receive during normal game play are basically a subset of the messages that are used by normal members of a peer-to-peer session. You will not receive messages that carry information about other players, and no group-related messages. You also will not receive a host-migration message, because the host cannot migrate.</p> 
+
+<p>You must process the following messages. Refer to <a href="PtoP_Peer.htm">Handling Standard Peer-to-Peer Messages</a> for details on how to handle individual messages.</p>
+
+<dl>
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_send_complete.htm">DPN_MSGID_SEND_COMPLETE</a></dt> 
+<dd>You can send messages to the server by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_send.htm">IDirectPlay8Client::Send</a>. As with peer-to-peer sessions, you receive a <B>DPN_MSGID_SEND_COMPLETE</B> message notifying you that the message has been sent.</dd>
+<p></p>
+
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_receive.htm">DPN_MSGID_RECEIVE</a></dt> 
+<dd>When the server sends you data, it is delivered to your message handler with a <B>DPN_MSGID_RECEIVE</B> message.</dd>
+<p></p>
+
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_application_desc.htm">DPN_MSGID_APPLICATION_DESC</a>, <a href="../../CPP_Ref/Messages/dpn_msgid_server_info.htm">DPN_MSGID_SERVER_INFO</a></dt>
+<dd>Information structures are associated with the application and the server. If this information changes during a session, you will receive a corresponding message. To retrieve the updated application and server information structures, you must must call <a href="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_getapplicationdesc.htm">IDirectPlay8Client::GetApplicationDesc</a>, <a href="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_getserverinfo.htm">IDirectPlay8Client::GetServerInfo</a>.</dd>
+</dl>
+
+
+<h3><a name="server_normal_gameplay">Server Messaging During Normal Game Play</a></h3>
+
+<p>The server receives essentially the same messages as a peer-to-peer host during normal game play. You will need to process the following messages. Refer to <a href="PtoP_Peer.htm">Handling Standard Peer-to-Peer Messages</a> for details on how to handle the individual messages.</p>
+
+<dl>
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_create_player.htm">DPN_MSGID_CREATE_PLAYER</a> and <a href="../../CPP_Ref/Messages/dpn_msgid_destroy_player.htm">DPN_MSGID_DESTROY_PLAYER</a></dt> 
+<dd>You receive <B>DPN_MSGID_CREATE_PLAYER</B> when a player enters a game, and a <a href="../../CPP_Ref/Messages/dpn_msgid_destroy_player.htm">DPN_MSGID_DESTROY_PLAYER</a> message when that player leaves the game.</dd> <p></p>
+
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_create_group.htm">DPN_MSGID_CREATE_GROUP</a> and <a href="../../CPP_Ref/Messages/dpn_msgid_destroy_group.htm">DPN_MSGID_DESTROY_GROUP</a></dt>
+<dd>Groups are  visible only to the server. You receive a <B>DPN_MSGID_CREATE_GROUP</B> message when you create a group, and <B>DPN_MSGID_DESTROY_GROUP</B> when you destroy the group.</dd> <p></p>
+
+
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_add_player_to_group.htm">DPN_MSGID_ADD_PLAYER_TO_GROUP</a> and <a href="../../CPP_Ref/Messages/dpn_msgid_remove_player_from_group.htm">DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</a></dt>
+<dd>You receive a <B>DPN_MSGID_ADD_PLAYER_TO_GROUP</B> message each time you add a player to a group, and <B>DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</B> each time you remove a player. When you destroy a group, you receive a <B>DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</B> message for each group member.</dd> <p></p>
+
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_send_complete.htm">DPN_MSGID_SEND_COMPLETE</a></dt>
+<dd>When you send messages to a client by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_sendto.htm">IDirectPlay8Server::SendTo</a>, you receive a <B>DPN_MSGID_SEND_COMPLETE</B> message to notify you that the message was sent.</dd> <p></p>
+
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_receive.htm">DPN_MSGID_RECEIVE</a></dt>
+<dd>When a client sends you data, it is delivered to your message handler with a <B>DPN_MSGID_RECEIVE</B> message.</dd> <p></p>
+
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_application_desc.htm">DPN_MSGID_APPLICATION_DESC</a>, <a href="../../CPP_Ref/Messages/dpn_msgid_client_info.htm">DPN_MSGID_CLIENT_INFO</a>, <a href="../../CPP_Ref/Messages/dpn_msgid_group_info.htm">DPN_MSGID_GROUP_INFO</a></dt>
+<dd>Information structures are associated with the application, the server, and your groups. If this information changes during a session, you will receive the corresponding message. To retrieve the updated application, client, and group information structures, you must must call <a href="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_getapplicationdesc.htm">IDirectPlay8Client::GetApplicationDesc</a>, <a href="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_getclientinfo.htm">IDirectPlay8Server::GetClientInfo</a>, and <a href="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_getgroupinfo.htm">IDirectPlay8Server::GetGroupInfo</a>.</dd>
+</dl>
+
+<h3><a name="client_termination">Client Session Termination Messages</a></h3>
+<p>A client/server session normally ends when the server calls <a href="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_close.htm">IDirectPlay8Server::Close</a>. A session can also end if the server is disconnected. When the session ends, each client receives the following messages. Refer to <a href="PtoP_Peer.htm">Handling Standard Peer-to-Peer Messages</a> for details on how to handle the individual messages.</p>
+
+<dl>
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_terminate_session.htm">DPN_MSGID_TERMINATE_SESSION</a></dt>
+<dd>This messages notifies you that the session is over.</dd>
+</dl>
+
+<h3><a name="server_termination">Server Session Termination Messages</a></h3>
+<p>After you end the session, you will receive the following messages. Refer to <a href="PtoP_Peer.htm">Handling Standard Peer-to-Peer Messages</a>.</p>
+
+<dl>
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_destroy_player.htm">DPN_MSGID_DESTROY_PLAYER</a></dt>
+<dd>You will receive a <B>DPN_MSGID_DESTROY_PLAYER</B> message for each player in your session.</dd>
+<p></p>
+
+<dt><a href="../../CPP_Ref/Messages/dpn_msgid_destroy_group.htm">DPN_MSGID_DESTROY_GROUP</a> and <a href="../../CPP_Ref/Messages/dpn_msgid_remove_player_from_group.htm">DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</a></dt>
+<dd>You will receive a <B>DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</B> message for each player in each group, and a <B>DPN_MSGID_DESTROY_GROUP</B> message for each group.</dd>
+</dl>
+
+</BODY>
+</HTML>

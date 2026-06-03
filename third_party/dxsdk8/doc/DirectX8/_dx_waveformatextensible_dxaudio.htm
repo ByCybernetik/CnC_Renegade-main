@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>WAVEFORMATEXTENSIBLE</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_waveformatextensible_dxaudio"></A><SUP></SUP>WAVEFORMATEXTENSIBLE</H1>
+
+<P>The <B>WAVEFORMATEXTENSIBLE</B> structure defines the format of waveform-audio data for formats having more than two channels. </P>
+
+<P>This structure is part of the Platform SDK and is not declared in Dsound.h. It is documented here for convenience.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct {
+  WAVEFORMATEX  Format;
+  union {
+    WORD  wValidBitsPerSample;
+    WORD  wSamplesPerBlock;
+    WORD  wReserved;
+  } Samples;
+  DWORD   dwChannelMask; 
+  GUID    SubFormat;
+} WAVEFORMATEXTENSIBLE, *PWAVEFORMATEXTENSIBLE;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>Format</B></P>
+
+<P class=indent><A HREF="_dx_waveformatex_dxaudio.htm"><B>WAVEFORMATEX</B></A> structure that specifies the basic format. The <B>wFormatTag</B> member must be WAVE_FORMAT_EXTENSIBLE, defined in Mmreg.h. The <B>cbSize</B> member must be at least 22.</P>
+
+<P class=dt><B>wValidBitsPerSample</B></P>
+
+<P class=indent>How many bits of precision are present in the signal. Usually equal to <B>WAVEFORMATEX.wBitsPerSample</B>. </P>
+
+<P class=dt><B>wSamplesPerBlock</B></P>
+
+<P class=indent>How many samples are contained in one compressed block of audio data. If zero, the number of samples in each block is variable.</P>
+
+<P class=dt><B>wReserved</B></P>
+
+<P class=indent>Set to zero if neither <B>wValidBitsPerSample</B> nor <B>wSamplesPerBlock</B> applies to the format.</P>
+
+<P class=dt><B>dwChannelMask</B></P>
+
+<P class=indent>Bitmask specifying which channels are present. See Remarks.</P>
+
+<P class=dt><B>SubFormat</B></P>
+
+<P class=indent>Subformat of the data. Must be KSDATAFORMAT_SUBTYPE_PCM, defined in Ksmedia.h.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <B>dwChannelMask</B> member indicates which channels are present in the multichannel stream. The least significant bit corresponds with the front left speaker, the next least significant bit corresponds to the front right speaker, and so on. The bits, in order of significance, are defined in Ksmedia.h and Mmreg.h as follows:</P>
+
+<P>SPEAKER_FRONT_LEFT<BR>
+SPEAKER_FRONT_RIGHT<BR>
+SPEAKER_FRONT_CENTER<BR>
+SPEAKER_LOW_FREQUENCY<BR>
+SPEAKER_BACK_LEFT<BR>
+SPEAKER_BACK_RIGHT<BR>
+SPEAKER_FRONT_LEFT_OF_CENTER<BR>
+SPEAKER_FRONT_RIGHT_OF_CENTER<BR>
+SPEAKER_BACK_CENTER<BR>
+SPEAKER_SIDE_LEFT<BR>
+SPEAKER_SIDE_RIGHT<BR>
+SPEAKER_TOP_CENTER<BR>
+SPEAKER_TOP_FRONT_LEFT<BR>
+SPEAKER_TOP_FRONT_CENTER<BR>
+SPEAKER_TOP_FRONT_RIGHT<BR>
+SPEAKER_TOP_BACK_LEFT<BR>
+SPEAKER_TOP_BACK_CENTER<BR>
+SPEAKER_TOP_BACK_RIGHT</P>
+
+<P>For more information on this structure, see the document <A HREF="http://www.microsoft.com/isapi/redir.dll?Prd=WMT&Sbp=UE&Ar=MS&Sba=MULTICHAUD" TARGET="_blank"><U>Enhanced Audio Formats for Multi-Channel Configurations and High-Bit Resolution</U></A>, available at http://www.microsoft.com/hwdev/audio/multichaud.htm.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in Mmreg.h, Ksproxy.h.</P>
+
+</BODY>
+</HTML>

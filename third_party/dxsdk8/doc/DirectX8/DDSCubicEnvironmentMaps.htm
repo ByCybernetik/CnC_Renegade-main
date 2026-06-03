@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>DDS File Layout for Cubic Environment Maps</TITLE>
+<META NAME="MS-HAID" CONTENT="dds_file_layout_for_cubic_environment_maps_graphics"></META>
+    <META NAME="MS-HKWD" CONTENT="DDS file format">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H1><A NAME="dds_file_layout_for_cubic_environment_maps_graphics"></A>DDS File Layout for Cubic Environment Maps</H1>
+
+<P>For cubic environment maps, one or more faces of a cube are written to the file using either uncompressed or compressed formats, and all faces must be the same size.  Each face can have mipmaps defined, although all faces must have the same number of mipmap levels.  If a file contains a cube map, DDSCAPS_COMPLEX, DDSCAPS2_CUBEMAP, and one or more of DSCAPS2_CUBEMAP_POSITIVEX/Y/Z and/or DDSCAPS2_CUBEMAP_NEGATIVEX/Y/Z should be set.  The faces are written in the order: positive x, negative x, positive y, negative y, positive z, negative z, with any missing faces omitted.  Each face is written with its main image, followed by any mipmap levels.</P>
+
+<P>For example, a 256-by-256 cube map with positive X, negative Y, and positive Z faces, a pixel format of DXT1, and all mipmap levels would contain the following:</P>
+
+<TABLE>
+<TR><TD>"DDS ",<BR>(256, 256),<BR>(linearsize=32768),<BR>(pixel format=DXT1),<BR>(mipmapcount=9),<BR>(TEXTURE, LINEARSIZE, COMPLEX, MIPMAP,<BR>&nbsp;&nbsp;&nbsp;CUBEMAP, POSITIVEX, NEGATIVEY, POSITIVEZ, FOURCC)</TD><TD>128 bytes</TD></TR>
+<TR><TD>256 x 256 positive X main image</TD><TD>32768 bytes</TD></TR>
+<TR><TD>128 x 128 positive X mipmap image</TD><TD>8192 bytes</TD></TR>
+<TR><TD>64 x 64 positive X mipmap image</TD><TD>2048 bytes</TD></TR>
+<TR><TD>32 x 32 positive X mipmap image</TD><TD>512 bytes</TD></TR>
+<TR><TD>16 x 16 positive X mipmap image</TD><TD>128 bytes</TD></TR>
+<TR><TD>8 x 8 positive X mipmap image</TD><TD>32 bytes</TD></TR>
+<TR><TD>4 x 4 positive X mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>2 x 2 positive X mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>1 x 1 positive X mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>256 x 256 negative Y main image</TD><TD>32768 bytes</TD></TR>
+<TR><TD>128 x 128 negative Y mipmap image</TD><TD>8192 bytes</TD></TR>
+<TR><TD>64 x 64 negative Y mipmap image</TD><TD>2048 bytes</TD></TR>
+<TR><TD>32 x 32 negative Y mipmap image</TD><TD>512 bytes</TD></TR>
+<TR><TD>16 x 16 negative Y mipmap image</TD><TD>128 bytes</TD></TR>
+<TR><TD>8 x 8 negative Y mipmap image</TD><TD>32 bytes</TD></TR>
+<TR><TD>4 x 4 negative Y mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>2 x 2 negative Y mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>1 x 1 negative Y mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>256 x 256 positive Z main image</TD><TD>32768 bytes</TD></TR>
+<TR><TD>128 x 128 positive Z mipmap image</TD><TD>8192 bytes</TD></TR>
+<TR><TD>64 x 64 positive Z mipmap image</TD><TD>2048 bytes</TD></TR>
+<TR><TD>32 x 32 positive Z mipmap image</TD><TD>512 bytes</TD></TR>
+<TR><TD>16 x 16 positive Z mipmap image</TD><TD>128 bytes</TD></TR>
+<TR><TD>8 x 8 positive Z mipmap image</TD><TD>32 bytes</TD></TR>
+<TR><TD>4 x 4 positive Z mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>2 x 2 positive Z mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>1 x 1 positive Z mipmap image</TD><TD>8 bytes</TD></TR>
+</TABLE>
+
+<P>Note that as of Microsoft&reg; DirectX&reg; 8, cube maps are always written with all faces defined.</P>
+</BODY>
+</HTML>

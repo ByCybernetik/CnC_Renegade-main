@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPL_MSGID_CONNECTION_SETTINGS</TITLE>
+<META NAME="MS-HAID" CONTENT="dpl_msgid_connection_settings_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpl_msgid_connection_settings_dplay"></A>DPL_MSGID_CONNECTION_SETTINGS</H1>
+
+<P>The DPL_MSGID_CONNECTION_SETTINGS message is sent from the lobby client to the lobby application when <A HREF="../Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient_setconnectionsettings.htm"><B>IDirectPlay8LobbyClient::SetConnectionSettings</B></A> is called. It is also sent from the lobby application to the lobby client when <A HREF="../Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_setconnectionsettings.htm"><B>IDirectPlay8LobbiedApplication::SetConnectionSettings</B></A> is called. The contents of the message are valid only for the duration of the message callback. Therefore, if you want to use the data contained in the message, you must make a copy before returning. In addition, if you want to use the addressing objects you must call <B>AddRef</B> on each address to ensure you retain a reference.</P>
+
+<H1><A NAME="dpl_message_connection_settings_dplay"></A>DPL_MESSAGE_CONNECTION_SETTINGS</H1>
+
+<P>The <B>DPL_MESSAGE_CONNECTION_SETTINGS</B> structure is passed with the DPL_MSGID_CONNECTION_SETTINGS message.</P>
+
+<PRE class=syntax>typedef struct _DPL_MESSAGE_CONNECTION_SETTINGS{
+    DWORD               dwSize;
+    DPNHANDLE           hSender;
+    PDPL_CONNECTION_SETTINGS   pdplConnectionSettings;
+    PVOID               pvConnectionContext
+} DPL_MESSAGE_CONNECTION_SETTINGS, *PDPL_MESSAGE_CONNECTION_SETTINGS;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Contains the size of the <B>DPL_MESSAGE_CONNECTION_SETTINGS</B> structure. It should be set to <B>sizeof</B>( DPL_MESSAGE_CONNECTION_SETTINGS ).</DD>
+
+<DT><B>hSender</B></DT>
+
+<DD>Contains the handle for the connection that sent this message.</DD>
+
+<DT><B>pdplConnectionSettings</B></DT>
+
+<DD>Contains a pointer to a <A HREF="../Structs/dpl_connection_settings.htm"><B>DPL_CONNECTION_SETTINGS</B></A> structure describing the connection settings for the specified connection.</DD>
+
+<DT><B>pvConnectionContext</B></DT>
+
+<DD>Pointer to a context value that has been set for the connection.
+</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DPN_OK.</p>
+<H4>Remarks</H4>
+
+<P>For lobbied applications, the context value is set through the <B>pvConnectionContext</B> member of the <A HREF="dpl_msgid_connect.htm#dpl_message_connect_dplay"><B>DPL_MESSAGE_CONNECT</B></A> message structure. When your message handler receives this message, whatever you set this member to before returning will be the context value for that connection. </P>
+
+<P>For lobby clients, the <I>pvConnectionContext</I> parameter in the <A HREF="../Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient_connectapplication.htm"><B>IDirectPlay8LobbyClient::ConnectApplication</B></A> method will be used as the connection's context value if the connection is successful. </P>
+
+<P>Context values are not shared between lobby client and lobbied application. For example, if you set your context value for a lobby connection in your <B><U>I</U>DirectPlay8LobbyClient</B> interface to pointer A and in your <B>IDirectPlay8LobbiedApplication</B> interface you set it to pointer B, indications in your <B><U>I</U>DirectPlay8LobbyClient</B> interface will have pointer A as their context value and in your<B> IDirectPlay8LobbiedApplication</B> interface pointer B will be the context value. </P>
+
+<P>You can also set your context values to NULL if you do not want to use this feature. </P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplobby8.h.</P>
+
+</BODY>
+</HTML>

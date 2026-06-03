@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICAPolicies::Add</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icapoliciesadd"></A><SUP></SUP>ICAPolicies::Add</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The <B>Add</B> method adds a policy to the collection. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Add(</B>
+  <B>ICAPolicy*  </B><I>pPolicy</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>pPolicy</I></P>
+
+<P class=indent>[in]&nbsp; Pointer to the <A HREF="icapolicyinterface.htm"><B>ICAPolicy</B></A> interface of the policy.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>This policy is already in the collection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the policy is already in the collection, this method returns S_FALSE without adding a duplicate policy.</P>
+
+<P>Once a policy is added, it cannot be removed unless its <A HREF="icapolicyget_oktoremove.htm"><B>ICAPolicy::get_OkToRemove</B></A> method returns the value TRUE.</P>
+
+<P>Adding a policy triggers an <A HREF="_icapoliceseventsitemadded.htm"><B>_ICAPoliciesEvents::ItemAdded</B></A> event.</P>
+
+<P>If the policy supports one of the three persistence interfaces (<B>IPersistStream</B>, <B>IPersistStorage</B>, or <B>IPersistPropertyBag</B>), and its <A HREF="icapolicyget_oktopersist.htm"><B>ICAPolicy::get_OkToPersist</B></A> method returns TRUE, the Conditional Access (CA) Manager will include the policy in its list of persistent policies. The <A HREF="icamanagerinternalsave.htm"><B>ICAManagerInternal::Save</B></A> method saves all persistent policies.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A> </LI>
+
+	<LI><A HREF="icapoliciesinterface.htm"><B>ICAPolicies</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

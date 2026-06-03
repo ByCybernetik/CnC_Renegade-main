@@ -1,0 +1,29 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setup Overview for DirectSetup</TITLE>
+<META NAME="MS-HAID" CONTENT="setup_overview_for_directsetup_dsetup"></META>
+<META NAME="MS-HKWD" CONTENT="DirectSetup">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="setup_overview_for_directsetup_dsetup"></A>Setup Overview for DirectSetup</H2>
+
+<P>Applications and games that depend on Microsoft&reg; DirectX&reg; use the <A HREF="../Reference/Functions/directxsetup.htm">DirectXSetup</A> function to install the necessary system components into an existing Microsoft Windows&reg; installation. The function optionally updates the display and audio drivers for optimal support of DirectX. Typically, you would call <B>DirectXSetup</B> from the program that you are using to install your own application files.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The <B>DirectXSetup</B> function overwrites system components from previous versions of DirectX. For example, if you install DirectX 8.1 on a system that already has DirectX 7.0 components, all DirectX 7.0 components are overwritten. Because all DirectX components comply with Component Object Model (COM) backward-compatibility rules, software written for DirectX 7.0 continues to function properly.</P>
+
+<P>The <B>DirectXSetup</B> function can tell when DirectX components, display drivers, and audio drivers need to be upgraded. It can also distinguish whether or not these components can be upgraded without adversely affecting the Windows operating system. This is said to be a safe upgrade. The upgrade is safe for the operating system, not necessarily for the applications running on the computer. Some hardware-dependent applications can be negatively affected by an upgrade that is safe for Windows.</P>
+
+<P>By default, the <B>DirectXSetup </B>function performs only safe upgrades. If the upgrade of a device driver might adversely affect the operation of Windows, the upgrade is not performed.</P>
+
+<P>During the setup process, DirectSetup creates a backup copy of the system components and drivers that are replaced. These can be restored if problems occur.</P>
+
+<P>When display or audio drivers are upgraded, the <B>DirectXSetup</B> function uses a database created by Microsoft to manage the process. The database contains information on existing drivers that are provided by Microsoft, the manufacturers of the hardware, or the vendors of the hardware. This database describes the upgrade status of each driver, based on testing done at Microsoft and other sites.</P>
+
+<P>Check the value returned by <B>DirectXSetup</B>. If it is DSETUPERR_SUCCESS_RESTART, notify the user that changes do not take effect without a restart, and offer the choice of restarting immediately. See Dinstall.c in the <A HREF="../Samples/Dinstall.htm">Dinstall Sample</A> sample application for an example of how to do this.</P>
+
+</BODY>
+</HTML>

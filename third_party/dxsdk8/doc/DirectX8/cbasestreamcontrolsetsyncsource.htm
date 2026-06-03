@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseStreamControl::SetSyncSource</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasestreamcontrolsetsyncsource"></A><SUP></SUP>CBaseStreamControl::SetSyncSource</H3>
+
+<P>The <B>SetSyncSource</B> method notifies the base class of the current reference clock. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>void SetSyncSource(
+</B>    <B>IReferenceClock</B> <I>*pRefClock</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pRefClock </I></P>
+
+<P class=indent>Pointer to the <A HREF="ireferenceclockinterface.htm"><B>IReferenceClock</B></A> interface of the reference clock. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>This method does not return a value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Call this method from inside the filter's <A HREF="imediafiltersetsyncsource.htm"><B>IMediaFilter::SetSyncSource</B></A> method. The <B>CBaseStreamControl</B> class uses the <B>IReferenceClock</B> interface to ensure that it does not discard samples too quickly.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<PRE class=syntax><CODE>STDMETHODIMP CMyFilter::SetSyncSource(IReferenceClock *pClock)
+{
+    m_pMyPin-&gt;SetSyncSource(pClock);
+    return CBaseFilter::SetSyncSource(pClock);
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasestreamcontrolclass.htm"><B>CBaseStreamControl</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

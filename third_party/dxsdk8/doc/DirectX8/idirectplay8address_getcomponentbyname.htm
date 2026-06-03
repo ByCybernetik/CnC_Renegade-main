@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Address::GetComponentByName</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8address_getcomponentbyname_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="GetComponentByName (IDirectPlay8Address) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8address_getcomponentbyname_dplay"></A>IDirectPlay8Address::GetComponentByName</H1>
+
+<P>Retrieves information on the component at the specified key. Values for the component are retrieved in their native format. If the component key is not found, DPNERR_DOESNOTEXIST is returned.</P>
+
+<P>The value of the component is retrieved in its native format. Therefore, if the component's value is a <B>DWORD</B>, a <B>DWORD</B> is retrieved by this call. So buffer size = 4 and <I>pvBuffer </I>should be a recast <B>PDWORD</B>.</P>
+
+<PRE class=syntax><B>HRESULT GetComponentByName(
+const WCHAR *const</B> <I>pwszName</I>,
+<B>void*</B> <I>pvBuffer</I>,
+<B>PDWORD</B> <I>pdwBufferSize</I>,
+<B>PDWORD</B> <I>pdwDataType</I> 
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pwszName</I></DT>
+
+<DD>[in] String specifying the name of the component you want to retrieve.</DD>
+
+<DT><I>pvBuffer</I></DT>
+
+<DD>[out] Buffer to retrieve the data stored in the value of the component. To retrieve the size required, specify NULL for this parameter and 0 for the <B>DWORD</B> pointed to by <I>pdwBufferSize</I>. The method returns DPNERR_BUFFERTOOSMALL in this case.</DD>
+
+<DT><I>pdwBufferSize</I></DT>
+
+<DD>[in,out] On input, a pointer to a <B>DWORD</B> that contains the size of the buffer, in bytes, pointed to by <I>pvBuffer</I>. On output, a pointer to a <B>DWORD</B> that contains the number of bytes written to the buffer on success and on failure, the number of bytes required to store the data. </DD>
+
+<DT><I>pdwDataType</I> </DT>
+
+<DD>[out] <B>DWORD</B> pointed to by this parameter that is set to the type of data that is stored in this component. This can be one of the following:
+
+<DL>
+<DT>DPNA_DATATYPE_STRING</DT>
+
+<DD>Data is a NULL-terminated string.</DD>
+
+<DT>DPNA_DATATYPE_DWORD</DT>
+
+<DD>Data is a <B>DWORD</B>.</DD>
+
+<DT>DPNA_DATATYPE_GUID</DT>
+
+<DD>Data is a GUID.</DD>
+
+<DT>DPNA_DATATYPE_BINARY</DT>
+
+<DD>Data is raw binary.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_buffertoosmall_dplay">DPNERR_BUFFERTOOSMALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_doesnotexist_dplay">DPNERR_DOESNOTEXIST</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dpaddr.h.</P>
+
+</BODY>
+</HTML>

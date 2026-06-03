@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Video Capabilities</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="videocapabilities"></A><SUP></SUP>Video Capabilities</H3>
+
+<P>The <A HREF="iamstreamconfiggetstreamcaps.htm"><B>IAMStreamConfig::GetStreamCaps</B></A> method presents video capabilities in an array of pairs of <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> and <A HREF="video_stream_config_capsstructure.htm"><B>VIDEO_STREAM_CONFIG_CAPS</B></A> structures. You can use this to expose all the formats and resolutions supported on a pin as discussed below. </P>
+
+<P>For audio-related examples of <B>GetStreamCaps</B>, see <A HREF="audiocapabilities.htm">Audio Capabilities</A>. </P>
+
+<P>Suppose your capture card supports JPEG format at all resolutions between 160 × 120 pixels and 320 × 240 pixels, inclusive. The difference between supported resolutions is one in this case because you add or subtract one pixel from each supported resolution to get the next supported resolution. This difference in supported resolutions is called granularity. </P>
+
+<P>Suppose your card also supports the size 640 × 480. The following illustrates this single resolution and the above range of resolutions (all sizes between 160 × 120 pixels and 320 × 240 pixels). </P>
+
+<P><IMG SRC="strmcap1.gif" ALT="Resolution from 160 x 120  to 320 x 240 pixels, plus 640 x 480" BORDER=0></P>
+
+<P>Also, suppose it supports 24-bit color RGB format at resolutions between 160 × 120 and 320 × 240, but with a granularity of 8. The following illustration shows some of the valid sizes in this case. </P>
+
+<P><IMG SRC="strmcap3.gif" ALT="Resolution from 160 x 120 to 320 to 240, with Granularity = 8 " BORDER=0></P>
+
+<P>To put it another way, and listing more resolutions, the following are all among the list of valid resolutions. 
+
+<UL type=disc>
+	<LI>160 × 120 </LI>
+
+	<LI>168 × 120 </LI>
+
+	<LI>168 × 128 </LI>
+
+	<LI>176 × 128 </LI>
+
+	<LI>176 × 136 </LI>
+
+	<LI>... additional resolutions ... </LI>
+
+	<LI>312 × 232 </LI>
+
+	<LI>320 × 240 </LI>
+</UL>
+
+<P>Use <B>GetStreamCaps</B> to expose these color format and dimension capabilities by offering a media type of 320 × 240 JPEG (if that is your default or preferred size) coupled with minimum capabilities of 160 × 120, maximum capabilities of 320 × 240, and a granularity of 1. The next pair you expose by using <B>GetStreamCaps</B> is a media type of 640 × 480 JPEG coupled with a minimum of 640 × 480 and a maximum of 640 × 480 and a granularity of 0. The third pair includes a media type of 320 × 240, 24-bit RGB with minimum capabilities of 160 × 120, maximum capabilities of 320 × 240, and a granularity of 8. In this way you can publish almost every format and capability your card might support. An application that must know what compression formats you provide can get all the pairs and make a list of all the unique subtypes of the media types. </P>
+
+<P>A filter obtains its media type source and target rectangles from the <A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A> structure's <B>rcSource</B> and <B>rcTarget</B> members, respectively. Filters do not have to support source and target rectangles. </P>
+
+<P>The cropping rectangle described throughout the <A HREF="iamstreamconfiginterface.htm"><B>IAMStreamConfig</B></A> documentation is the same as the <B>VIDEOINFOHEADER</B> structure's <B>rcSource</B> rectangle for the output pin. </P>
+
+<P>The output rectangle described throughout the <B>IAMStreamConfig</B> documentation is the same as the <B>biWidth</B> and <B>biHeight</B> members of the output pin's <B>BITMAPINFOHEADER</B> structure<B> </B>(see <A HREF="dvdataintheavifileformat.htm"><B>DV Data in the AVI File Format</B></A>.). </P>
+
+<P>If a filter's output pin is connected to a media type with nonempty source and target rectangles, then your filter is required to stretch the input format's source subrectangle into the output format's target subrectangle. The source subrectangle is stored in the <A HREF="video_stream_config_capsstructure.htm"><B>VIDEO_STREAM_CONFIG_CAPS</B></A> structure's <B>InputSize</B> member. </P>
+
+<P>For example, consider the following video compressor scenario: The input image is in RGB format and has a size of 160 × 120 pixels. The source rectangle's upper-left corner is at coordinate (20,20), and its lower-right corner is at (30,30). The output image is in MPEG format with a size of 320 × 240. The target rectangle's upper-left corner is at (0,0) and its lower-right corner is at (100,100). In this case, the filter should take a 10 × 10 piece of the 160 × 120 RGB source bitmap, and make it fill the top 100 × 100 area of a 320 × 240 bitmap, leaving the rest of the 320 × 240 bitmap untouched. The following illustration shows this scenario. </P>
+
+<P><IMG SRC="strmcap4.gif" ALT="Subrectangle Stretching " BORDER=0></P>
+
+<P>A filter might not support this and can fail to connect with a media type where <B>rcSource</B> and <B>rcTarget</B> are not empty. </P>
+
+<P>The <B>VIDEOINFOHEADER</B> structure exposes information about a filter's data rate capabilities. For example, suppose you connected your output pin to the next filter with a certain media type (either directly or by using the media type passed by the <A HREF="cmediatypesetformat.htm"><B>CMediaType::SetFormat</B></A> function). Look at the <B>dwBitRate</B> member of that media type's <B>VIDEOINFOHEADER</B> format structure to see what data rate you should compress the video to. If you multiply the number of units of time per frame in the <B>VIDEOINFOHEADER</B> structure's <B>AvgTimePerFrame</B> member by the data rate in the <B>dwBitRate</B> member and divide by 10,000,000 (the number of units per second), you can figure out how many bytes each frame should be. You can produce a smaller sized frame, but never a larger one. To determine the frame rate for a video compressor or for a capture filter, use <B>AvgTimePerFrame</B> from your output pin's media type. </P>
+
+</BODY>
+</HTML>

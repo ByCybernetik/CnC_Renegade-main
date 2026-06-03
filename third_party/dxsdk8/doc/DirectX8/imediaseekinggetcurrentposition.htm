@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaSeeking::GetCurrentPosition</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediaseekinggetcurrentposition"></A><SUP></SUP>IMediaSeeking::GetCurrentPosition</H3>
+
+<P>The <B>GetCurrentPosition</B> method retrieves the current position, relative to the total duration of the stream.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetCurrentPosition(
+</B>  <B>LONGLONG</B> <B>*</B><I>pCurrent</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pCurrent</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the current position, in units of the current time format.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_NOTIMPL</TD>
+<TD width=51%>Method is not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method returns the current position that playback has reached. The value ignores the playback rate and start time. For example, if you set the rate to 2.0 and the start time to five seconds, running the graph for four seconds yields a current position of nine seconds (5 + 4 × 2.0). The returned value is expressed in units of the current time format. To determine the current time format, call the <A HREF="imediaseekinggettimeformat.htm"><B>GetTimeFormat</B></A> method.</P>
+
+<P>If the graph is paused or stopped, the current position is the point at which playback will resume.</P>
+
+<P>The Filter Graph Manager calculates the position from the current stream time; it does not query the filters in the graph. For file playback, this yields an accurate result, because playback is synchronized to the stream time. For file writing, the results are not accurate. To get the current position in a file-writing graph, query the multiplexer filter. (Position is not relevant for live capture, however.)</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,386 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicSegment8::SetTrackConfig</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicsegment8_settrackconfig_dxaudio"></A><SUP></SUP>IDirectMusicSegment8::SetTrackConfig</H3>
+
+<P>The <B>SetTrackConfig </B>method sets the configuration settings of a track.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetTrackConfig(
+  REFGUID </B><I>rguidTrackClassID</I><B>,</B>
+<B>  DWORD </B><I>dwGroupBits</I><B>, </B>
+<B>  DWORD </B><I>dwIndex</I><B>,</B>
+<B>  DWORD </B><I>dwFlagsOn,</I>
+<B>  DWORD </B><I>dwFlagsOff</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>rguidTrackClassID</I></P>
+
+<P class=indent>Reference to (C++) or address of (C) the identifier of the track class. For a list of values, see <A HREF="_dx_standard_track_types_dxaudio.htm">Standard Track Types</A>.</P>
+
+<P class=dt><I>dwGroupBits</I></P>
+
+<P class=indent>Groups to which the track belongs. </P>
+
+<P class=dt><I>dwIndex</I></P>
+
+<P class=indent>Index of the track within the group, or DMUS_SEG_ALLTRACKS to set the configuration of all tracks in the group.</P>
+
+<P class=dt><I>dwFlagsOn</I></P>
+
+<P class=indent>Configuration flags to set. See Remarks.</P>
+
+<P class=dt><I>dwFlagsOff</I></P>
+
+<P class=indent>Configuration flags to clear. See Remarks.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_track_not_found_dxaudio">DMUS_E_TRACK_NOT_FOUND</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_invalidarg_dxaudio">E_INVALIDARG</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If you change a flag on a segment, subsequent instances of segment states inherit the change. However, segment states that are already playing do not change their behavior.</P>
+
+<P>The flags in the following table are defined.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_COMPOSING</TD>
+<TD width=50%>Use this track to compose other tracks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_CONTROL_ENABLED</TD>
+<TD width=50%>Enable <A HREF="_dx_idirectmusictrack8_getparamex_dxaudio.htm"><B>IDirectMusicTrack8::GetParamEx</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_CONTROL_NOTIFICATION</TD>
+<TD width=50%>When played in a controlling segment, override notification of primary segment tracks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_CONTROL_PLAY</TD>
+<TD width=50%>When played in a controlling segment, override playback of primary segment tracks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_DEFAULT</TD>
+<TD width=50%>The combination of DMUS_TRACKCONFIG_CONTROL_ENABLED | DMUS_TRACKCONFIG_PLAY_ENABLED | DMUS_TRACKCONFIG_NOTIFICATION_ENABLED.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_FALLBACK</TD>
+<TD width=50%>The track tries to get parameters from this segment if the primary and control segments don't return the requested information. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_LOOP_COMPOSE</TD>
+<TD width=50%>Regenerate data each time the track repeats. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_NOTIFICATION_ENABLED</TD>
+<TD width=50%>Enable notifications.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_OVERRIDE_ALL</TD>
+<TD width=50%>The track tries to get parameters from this segment before the control and primary segment.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_OVERRIDE_PRIMARY</TD>
+<TD width=50%>The track tries to get parameters from this segment before the primary segment.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_PLAY_CLOCKTIME</TD>
+<TD width=50%>Play in clock time, not music time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_PLAY_COMPOSE</TD>
+<TD width=50%>Regenerate data each time the track starts playing.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_PLAY_ENABLED</TD>
+<TD width=50%>Enable track to send messages.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_TRANS1_FROMSEGCURRENT</TD>
+<TD width=50%>In composing transitions, get track information from the current place in the first segment.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_TRANS1_FROMSEGSTART</TD>
+<TD width=50%>In composing transitions, get track information from the start of the first segment.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_TRANS1_TOSEGSTART</TD>
+<TD width=50%>In composing transitions, get track information from the start of the second segment.</TD>
+</TR>
+</TABLE><BR>
+
+<P>The following table shows which track configuration flags are valid for standard tracks.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=37%><B>Track</B></TD>
+<TD class=blue width=63%><B>Valid flags</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Band</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_ENABLED<BR>
+DMUS_TRACKCONFIG_CONTROL_PLAY<BR>
+DMUS_TRACKCONFIG_PLAY_CLOCKTIME<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGCURRENT<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGSTART<BR>
+DMUS_TRACKCONFIG_TRANS1_TOSEGSTART</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Chord</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_ENABLED<BR>
+DMUS_TRACKCONFIG_CONTROL_NOTIFICATION<BR>
+DMUS_TRACKCONFIG_NOTIFICATION_ENABLED<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGCURRENT<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGSTART<BR>
+DMUS_TRACKCONFIG_TRANS1_TOSEGSTART</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Chordmap</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_ENABLED<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGCURRENT<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGSTART<BR>
+DMUS_TRACKCONFIG_TRANS1_TOSEGSTART</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Command</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_ENABLED<BR>
+DMUS_TRACKCONFIG_CONTROL_NOTIFICATION<BR>
+DMUS_TRACKCONFIG_NOTIFICATION_ENABLED<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGCURRENT<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGSTART<BR>
+DMUS_TRACKCONFIG_TRANS1_TOSEGSTART</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Lyrics</TD>
+<TD width=63%>DMUS_TRACKCONFIG_PLAY_CLOCKTIME<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Marker</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_ENABLED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Melody formulation<BR>
+(Not implemented in DirectX 8.1)</TD>
+<TD width=63%>DMUS_TRACKCONFIG_COMPOSING<BR>
+DMUS_TRACKCONFIG_CONTROL_ENABLED<BR>
+DMUS_TRACKCONFIG_CONTROL_NOTIFICATION<BR>
+DMUS_TRACKCONFIG_CONTROL_PLAY<BR>
+DMUS_TRACKCONFIG_LOOP_COMPOSE<BR>
+DMUS_TRACKCONFIG_NOTIFICATION_ENABLED<BR>
+DMUS_TRACKCONFIG_PLAY_COMPOSE <BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGCURRENT<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGSTART<BR>
+DMUS_TRACKCONFIG_TRANS1_TOSEGSTART</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Motif</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_ENABLED<BR>
+DMUS_TRACKCONFIG_CONTROL_NOTIFICATION<BR>
+DMUS_TRACKCONFIG_CONTROL_PLAY<BR>
+DMUS_TRACKCONFIG_FALLBACK<BR>
+DMUS_TRACKCONFIG_NOTIFICATION_ENABLED<BR>
+DMUS_TRACKCONFIG_OVERRIDE_ALL <BR>
+DMUS_TRACKCONFIG_OVERRIDE_PRIMARY<BR>
+DMUS_TRACKCONFIG_PLAY_CLOCKTIME<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Mute</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_ENABLED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Parameter control</TD>
+<TD width=63%>DMUS_TRACKCONFIG_PLAY_CLOCKTIME<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Pattern</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_ENABLED<BR>
+DMUS_TRACKCONFIG_CONTROL_NOTIFICATION<BR>
+DMUS_TRACKCONFIG_CONTROL_PLAY<BR>
+DMUS_TRACKCONFIG_FALLBACK<BR>
+DMUS_TRACKCONFIG_NOTIFICATION_ENABLED<BR>
+DMUS_TRACKCONFIG_OVERRIDE_ALL <BR>
+DMUS_TRACKCONFIG_OVERRIDE_PRIMARY<BR>
+DMUS_TRACKCONFIG_PLAY_CLOCKTIME<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Script</TD>
+<TD width=63%>DMUS_TRACKCONFIG_PLAY_CLOCKTIME<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Segment Trigger</TD>
+<TD width=63%>DMUS_TRACKCONFIG_PLAY_CLOCKTIME<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Sequence</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_PLAY<BR>
+DMUS_TRACKCONFIG_FALLBACK<BR>
+DMUS_TRACKCONFIG_OVERRIDE_ALL <BR>
+DMUS_TRACKCONFIG_OVERRIDE_PRIMARY<BR>
+DMUS_TRACKCONFIG_PLAY_CLOCKTIME<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Signpost</TD>
+<TD width=63%>DMUS_TRACKCONFIG_COMPOSING<BR>
+DMUS_TRACKCONFIG_CONTROL_NOTIFICATION<BR>
+DMUS_TRACKCONFIG_CONTROL_PLAY<BR>
+DMUS_TRACKCONFIG_LOOP_COMPOSE<BR>
+DMUS_TRACKCONFIG_NOTIFICATION_ENABLED<BR>
+DMUS_TRACKCONFIG_PLAY_COMPOSE <BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGCURRENT<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGSTART<BR>
+DMUS_TRACKCONFIG_TRANS1_TOSEGSTART</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Style</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_ENABLED<BR>
+DMUS_TRACKCONFIG_CONTROL_NOTIFICATION<BR>
+DMUS_TRACKCONFIG_CONTROL_PLAY<BR>
+DMUS_TRACKCONFIG_FALLBACK<BR>
+DMUS_TRACKCONFIG_NOTIFICATION_ENABLED<BR>
+DMUS_TRACKCONFIG_OVERRIDE_ALL <BR>
+DMUS_TRACKCONFIG_OVERRIDE_PRIMARY<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGCURRENT<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGSTART<BR>
+DMUS_TRACKCONFIG_TRANS1_TOSEGSTART</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Sysex</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_PLAY<BR>
+DMUS_TRACKCONFIG_PLAY_CLOCKTIME<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Tempo</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_ENABLED<BR>
+DMUS_TRACKCONFIG_CONTROL_PLAY<BR>
+DMUS_TRACKCONFIG_PLAY_CLOCKTIME<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGCURRENT<BR>
+DMUS_TRACKCONFIG_TRANS1_FROMSEGSTART<BR>
+DMUS_TRACKCONFIG_TRANS1_TOSEGSTART</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Time signature</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_ENABLED<BR>
+DMUS_TRACKCONFIG_CONTROL_NOTIFICATION<BR>
+DMUS_TRACKCONFIG_CONTROL_PLAY<BR>
+DMUS_TRACKCONFIG_NOTIFICATION_ENABLED<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>Wave</TD>
+<TD width=63%>DMUS_TRACKCONFIG_CONTROL_PLAY<BR>
+DMUS_TRACKCONFIG_FALLBACK<BR>
+DMUS_TRACKCONFIG_OVERRIDE_ALL <BR>
+DMUS_TRACKCONFIG_OVERRIDE_PRIMARY<BR>
+DMUS_TRACKCONFIG_PLAY_CLOCKTIME<BR>
+DMUS_TRACKCONFIG_PLAY_ENABLED</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicsegmentstate8_settrackconfig_dxaudio.htm"><B>IDirectMusicSegmentState8::SetTrackConfig</B></A></LI>
+
+	<LI><A HREF="_dx_self_controlling_segments_dxaudio.htm">Self-Controlling Segments</A></LI>
+
+	<LI><A HREF="_dx_track_configuration_dxaudio.htm">Track Configuration</A></LI>
+</UL>
+
+</BODY>
+</HTML>

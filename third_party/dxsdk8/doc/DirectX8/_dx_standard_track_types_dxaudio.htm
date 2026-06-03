@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Standard Track Types</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_standard_track_types_dxaudio"></A><SUP></SUP>Standard Track Types</H1>
+
+<P>The following list describes the standard track types implemented by Microsoft® DirectMusic®. The class identifiers, such as CLSID_DirectMusicBandTrack, are used to identify track types in calls to various methods. </P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=17%><B>Track type</B></TD>
+<TD class=blue width=30%><B>Class GUID</B></TD>
+<TD class=blue width=53%><B>Purpose</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Band </TD>
+<TD width=30%>CLSID_DirectMusicBandTrack</TD>
+<TD width=53%>Downloads <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> data to the performance. Sends messages of type <A HREF="_dx_dmus_patch_pmsg_dxaudio.htm"><B>DMUS_PATCH_PMSG</B></A>, <A HREF="_dx_dmus_transpose_pmsg_dxaudio.htm"><B>DMUS_TRANSPOSE_PMSG</B></A>, <A HREF="_dx_dmus_channel_priority_pmsg_dxaudio.htm"><B>DMUS_CHANNEL_PRIORITY_PMSG</B></A>, and <A HREF="_dx_dmus_midi_pmsg_dxaudio.htm"><B>DMUS_MIDI_PMSG</B></A> (for volume and pan). Used in segments based on MIDI files and <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>styles</U></a></nobr>. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Chord </TD>
+<TD width=30%>CLSID_DirectMusicChordTrack</TD>
+<TD width=53%>Used to convert <nobr><a ID="PopUp" HREF="#directxaudio:music_value" CLASS="PopLink"><U>music values</U></a></nobr> in patterns to MIDI values. Sends messages of type <A HREF="_dx_dmus_notification_pmsg_dxaudio.htm"><B>DMUS_NOTIFICATION_PMSG</B></A> (for GUID_NOTIFICATION_CHORD notifications). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Chordmap </TD>
+<TD width=30%>CLSID_DirectMusicChordMapTrack</TD>
+<TD width=53%>Used in <nobr><a ID="PopUp" HREF="#directxaudio:template" CLASS="PopLink"><U>template</U></a></nobr> segments to compose chord tracks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Command </TD>
+<TD width=30%>CLSID_DirectMusicCommandTrack</TD>
+<TD width=53%>Used in template segments to compose chord tracks, and in style segments to determine which patterns are played. Sends messages of type <B>DMUS_NOTIFICATION_PMSG</B> for GUID_NOTIFICATION_COMMAND notifications.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Lyrics </TD>
+<TD width=30%>CLSID_DirectMusicLyricsTrack</TD>
+<TD width=53%>Used to synchronize words with music. Generates messages of type <A HREF="_dx_dmus_lyric_pmsg_dxaudio.htm"><B>DMUS_LYRIC_PMSG</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Marker </TD>
+<TD width=30%>CLSID_DirectMusicMarkerTrack</TD>
+<TD width=53%>Used for flow control. The marker track can hold valid start times for the segment, and play times at which new segments can be cued. For more information, see <A HREF="_dx_segment_timing_dxaudio.htm">Segment Timing</A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Motif </TD>
+<TD width=30%>CLSID_DirectMusicMotifTrack</TD>
+<TD width=53%>Used to play motifs to accompany other segments. Sends messages of type <A HREF="_dx_dmus_curve_pmsg_dxaudio.htm"><B>DMUS_CURVE_PMSG</B></A>, <A HREF="_dx_dmus_note_pmsg_dxaudio.htm"><B>DMUS_NOTE_PMSG</B></A>, and <B>DMUS_NOTIFICATION_PMSG</B> (for GUID_NOTIFICATION_MEASUREANDBEAT notifications).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Mute </TD>
+<TD width=30%>CLSID_DirectMusicMuteTrack</TD>
+<TD width=53%>Enables <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr> to be remapped or muted. Used with either style-based or MIDI-based segments. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Parameter control </TD>
+<TD width=30%>CLSID_DirectMusicParamControlTrack</TD>
+<TD width=53%>Controls the settings on tools, effects, and any other objects that support the <B>IMediaParams</B> interface.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Pattern </TD>
+<TD width=30%>CLSID_DirectMusicPatternTrack</TD>
+<TD width=53%>Contains a single musical <nobr><a ID="PopUp" HREF="#directxaudio:pattern" CLASS="PopLink"><U>pattern</U></a></nobr>. The pattern track is similar to a sequence track, but contains music values rather than fixed notes. This track makes it possible to audition a pattern against different chords, and is used mostly by music-authoring applications. It might also be used to play an accompaniment. It is represented by its own interface, <A HREF="_dx_idirectmusicpatterntrack8_dxaudio.htm"><B>IDirectMusicPatternTrack8</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Script </TD>
+<TD width=30%>CLSID_DirectMusicScriptTrack</TD>
+<TD width=53%>Calls routines in an audio script. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Segment trigger </TD>
+<TD width=30%>CLSID_DirectMusicSegmentTriggerTrack</TD>
+<TD width=53%>Triggers the playback of segments. This track enables the author of a file to cue a segment from within a segment, rather than leaving this up to the application developer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Sequence </TD>
+<TD width=30%>CLSID_DirectMusicSeqTrack</TD>
+<TD width=53%>Sends sequence messages of type <B>DMUS_NOTE_PMSG</B> and <B>DMUS_MIDI_PMSG</B>. Used in segments based on MIDI files. Also sends messages of type <B>DMUS_CURVE_PMSG</B> for segments saved in the .sgt format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Signpost </TD>
+<TD width=30%>CLSID_DirectMusicSignPostTrack</TD>
+<TD width=53%>Used in template segments to compose chord tracks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Style </TD>
+<TD width=30%>CLSID_DirectMusicStyleTrack</TD>
+<TD width=53%>Fundamental track for segments based on <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>styles</U></a></nobr>. Sends messages of type <A HREF="_dx_dmus_timesig_pmsg_dxaudio.htm"><B>DMUS_TIMESIG_PMSG</B></A>, <B>DMUS_CURVE_PMSG</B>, <B>DMUS_NOTE_PMSG</B>, and <B>DMUS_NOTIFICATION_PMSG</B> (for GUID_NOTIFICATION_MEASUREANDBEAT notifications).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>SysEx </TD>
+<TD width=30%>CLSID_DirectMusicSysExTrack</TD>
+<TD width=53%>Sends system exclusive messages of type <A HREF="_dx_dmus_sysex_pmsg_dxaudio.htm"><B>DMUS_SYSEX_PMSG</B></A>. Used in segments based on MIDI files.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Tempo </TD>
+<TD width=30%>CLSID_DirectMusicTempoTrack</TD>
+<TD width=53%>Controls the tempo of the performance.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Time Signature </TD>
+<TD width=30%>CLSID_DirectMusicTimeSigTrack</TD>
+<TD width=53%>Sends messages of type <B>DMUS_TIMESIG_PMSG</B> as well as GUID_NOTIFICATION_MEASUREANDBEAT notifications. The time signature track exists in imported MIDI files and authored segments specifically created with one. In most cases, the style track implements the time signature track's functionality, so it is not necessary for a segment that contains a style track to contain a time signature track as well.
+<P><B>Note</B>&nbsp;&nbsp;&nbsp;The Time Signature track supports the <B>IDirectMusicTrack</B> interface, but not <B>IDirectMusicTrack8</B>.</P>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=17%>Wave </TD>
+<TD width=30%>CLSID_DirectMusicWaveTrack</TD>
+<TD width=53%>Sends messages of type <A HREF="_dx_dmus_wave_pmsg_dxaudio.htm"><B>DMUS_WAVE_PMSG</B></A> to play time-stamped wave sounds.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

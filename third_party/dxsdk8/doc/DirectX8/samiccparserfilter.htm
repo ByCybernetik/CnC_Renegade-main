@@ -1,0 +1,193 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>SAMI (CC) Parser Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="samiccparserfilter"></A><SUP></SUP>SAMI (CC) Parser Filter</H1>
+
+<P>Parses captioning data from Synchronized Accessible Media Interchange (SAMI) files.</P>
+
+<P>SAMI is a text format similar to HTML, and is used for encoding time-based captions. This filter converts SAMI data into a text stream. Each sample in the stream contains one caption entry, along with format information. The time stamps on the samples are generated from the time information in the SAMI file.</P>
+
+<P>This filter is designed to be used with the <A HREF="internalscriptcommandrendererfilter.htm">Internal Script Command Renderer</A> filter. The Internal Script Command Renderer receives the text samples and sends them to the application, in the form of event notifications. For more information, see the Remarks section.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>Filter Interfaces</TD>
+<TD width=50%><A HREF="iamstreamselectinterface.htm"><B>IAMStreamSelect</B></A>, <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Media Types</TD>
+<TD width=50%>MEDIATYPE_Stream</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Interfaces</TD>
+<TD width=50%><A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Media Types</TD>
+<TD width=50%>MEDIATYPE_Text, MEDIASUBTYPE_NULL</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Interfaces</TD>
+<TD width=50%><A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A>, <A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Filter CLSID</TD>
+<TD width=50%>{33FACFE0-A9BE-11D0-A520-00A0D10129C0}</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Property Page CLSID</TD>
+<TD width=50%>No property page</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Executable</TD>
+<TD width=50%>quartz.dll</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="merit.htm">Merit</A></TD>
+<TD width=50%>MERIT_UNLIKELY</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="directshowfiltercategories.htm">Filter Category</A></TD>
+<TD width=50%>CLSID_LegacyAmFilterCategory</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The following is a simple SAMI file:</P>
+
+<PRE class=syntax><CODE>&lt;SAMI&gt;
+&lt;Head&gt;
+&lt;STYLE TYPE="text/css"&gt; &lt;!--
+    .ENCC {Name: English; lang:en-US; SAMI_TYPE: CC;}
+    .FRCC {Name: French; lang:fr-FR; SAMI_TYPE: CC;}
+    #NORMAL {Name: Normal; font-family: arial;}
+    #GREENTEXT {Name: GreenText; color:green; font-family: verdana;}
+--&gt;
+&lt;/STYLE&gt;
+&lt;/Head&gt;
+&lt;BODY&gt;
+&lt;Sync Start=1000&gt;
+    &lt;P CLASS="ENCC"&gt;One
+    &lt;P CLASS="FRCC"&gt;Un
+
+&lt;Sync Start=2000&gt;
+    &lt;P CLASS="ENCC"&gt;Two
+    &lt;P CLASS="FRCC"&gt;Deux
+
+&lt;Sync Start=3000&gt;
+    &lt;P CLASS="ENCC"&gt;Three
+    &lt;P CLASS="FRCC"&gt;Trois
+&lt;/BODY&gt;
+&lt;/SAMI&gt;
+</CODE></PRE>
+
+<P>The <B>STYLE</B> tag defines two language settings, English (.ENCC) and French (.FRCC). It also defines two styles, #NORMAL and #GREENTEXT. Each <B>SYNC</B> tag defines the start time for a caption, in milliseconds. The <B>P</B> tags contain the caption text, while the <B>CLASS</B> attribute specifies the language setting to which the caption applies.</P>
+
+<P>For each language and style, the filter creates a logical stream. At any time, exactly one language stream and one style stream are enabled. When the filter generates a sample, it selects the caption for the current language and applies the current style. By default, the first language and style declared in the file are enabled. An application can use the <A HREF="iamstreamselectenable.htm"><B>IAMStreamSelect::Enable</B></A> method to enable a different stream.</P>
+
+<P>With the default settings, the first caption in the example file produces the following output:</P>
+
+<PRE class=syntax><CODE>&lt;P STYLE=" Name: English; lang:en-US; SAMI_TYPE: CC; Name: Normal; font-family: arial;"&gt;One</CODE></PRE>
+
+<P>If the output goes to the Internal Script Command Renderer, that filter sends an <A HREF="ec_ole_event.htm">EC_OLE_EVENT</A> event notification. The second event parameter is a BSTR with the caption text. The application can retrieve the event and display the caption.</P>
+
+<P>The following example shows how to render a SAMI file, retrieve stream information, enable streams, and display caption text. The example assumes that the previous SAMI file is saved as C:\Sami_test_file.sami. For brevity, the example used hard-coded stream indexes when it calls the <B>IAMStreamSelect::Enable</B> method:</P>
+
+<PRE class=syntax><CODE>void __cdecl main()
+{
+    HRESULT hr;
+    IGraphBuilder *pGraph;
+    IMediaControl *pMediaControl;
+    IMediaEventEx *pEv;
+    IBaseFilter   *pSAMI;
+
+    CoInitialize(NULL);
+    
+    // Create the filter graph manager.
+    CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC, 
+                        IID_IGraphBuilder, (void **)&amp;pGraph);
+    pGraph-&gt;QueryInterface(IID_IMediaControl, (void **)&amp;pMediaControl);
+    pGraph-&gt;QueryInterface(IID_IMediaEventEx, (void**)&amp;pEv);
+
+    // Create the graph and find the SAMI parser.
+    pGraph-&gt;RenderFile(L"C:\\Sami_test_file.sami", NULL);
+    hr = pGraph-&gt;FindFilterByName(L"SAMI (CC) Parser", &amp;pSAMI);
+    if (SUCCEEDED(hr)) 
+    {
+        IAMStreamSelect *pStrm = NULL;
+        hr = pSAMI-&gt;QueryInterface(IID_IAMStreamSelect, (void**)&amp;pStrm);
+        if (SUCCEEDED(hr)) 
+        {
+            DWORD dwStreams = 0;
+            pStrm-&gt;Count(&amp;dwStreams);
+            printf("Stream count: %d\n", dwStreams);
+
+            // Select French and "GreenText"
+            hr = pStrm-&gt;Enable(1, AMSTREAMSELECTENABLE_ENABLE);
+            hr = pStrm-&gt;Enable(3, AMSTREAMSELECTENABLE_ENABLE);
+
+            // Print the name of each logical stream.
+            for (DWORD index = 0; index &lt; dwStreams; index++)
+            {
+                DWORD dwFlags;
+                WCHAR *wszName;
+                hr = pStrm-&gt;Info(index, NULL, &amp;dwFlags, NULL, NULL, &amp;wszName, NULL, NULL);
+                wprintf(L"Stream %d: %s [%s]\n", index, wszName, 
+                    (dwFlags ?  L"ENABLED" : L"DISABLED"));
+                CoTaskMemFree(wszName);
+            }
+            pStrm-&gt;Release();
+        }
+        pSAMI-&gt;Release();
+    }
+
+    // Run the graph and display the captions.
+    pMediaControl-&gt;Run();
+    while (1)
+    {
+        long evCode, lParam1, lParam2;
+        pEv-&gt;GetEvent(&amp;evCode, &amp;lParam1, &amp;lParam2, 100);
+        
+        if (evCode == EC_OLE_EVENT) {
+            wprintf(L"%s\n", (BSTR)lParam2);
+        }
+        pEv-&gt;FreeEventParams(evCode, lParam1, lParam2);
+
+        if (evCode == EC_USERABORT || evCode == EC_COMPLETE || evCode == EC_ERRORABORT)
+            break;
+    }
+
+    // Clean up.
+    pMediaControl-&gt;Release();
+    pEv-&gt;Release();
+    pGraph-&gt;Release();
+    CoUninitialize();
+}</CODE></PRE>
+
+<P>This filter uses the <A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B></A> interface to pull samples from the source filter. Therefore, it does not support the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface on its input pin.</P>
+
+</BODY>
+</HTML>

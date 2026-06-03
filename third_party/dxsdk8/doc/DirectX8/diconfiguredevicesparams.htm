@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DICONFIGUREDEVICESPARAMS</TITLE>
+<META NAME="MS-HAID" CONTENT="diconfiguredevicesparams_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="diconfiguredevicesparams_dinput"></A>DICONFIGUREDEVICESPARAMS</H1>
+
+<P>Contains information for the device configuration property sheet. It is used by the <A HREF="../Ifaces/IDirectInput8/idirectinput8_configuredevices.htm"><B>IDirectInput8::ConfigureDevices</B></A> method.</P>
+
+<PRE class=syntax>typedef struct _DICONFIGUREDEVICESPARAMS {
+    DWORD            dwSize;
+    DWORD            dwcUsers;
+    LPTSTR           lptszUserNames;
+    DWORD            dwcFormats;
+    LPDIACTIONFORMAT lprgFormats;
+    HWND             hwnd;
+    DICOLORSET       dics;
+    IUnknown FAR *   lpUnkDDSTarget;
+} DICONFIGUREDEVICESPARAMS, *LPDICONFIGUREDEVICESPARAMS;
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of this structure, in bytes. </DD>
+
+<DT><B>dwcUsers</B></DT>
+
+<DD>Count of user names in the buffer at lptszUserNames. If lptszUserNames is NULL (to indicate that default user names should be used), the value in this member is ignored. If the dwcUsers value exceeds the number of entries actually in the buffer, the method fails, returning <A HREF="../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A>.</DD>
+
+<DT><B>lptszUserNames</B></DT>
+
+<DD>Pointer to a buffer containing a series of null-terminated name strings, the final element being designated by a double-null terminator. The lptszUserNames parameter can be set to NULL to instruct the use of default names. If the application passes more names than the dwcUsers count indicates, only the names within the count are used. If an application specifies names that are different from the names currently assigned to devices, ownership is revoked for all devices, a default name is created for the mismatched name, and the interface shows <B>(No User)</B> for all devices.</DD>
+
+<DT><B>dwcFormats</B></DT>
+
+<DD>Count of structures in the array at <B>lprgFormats</B>.</DD>
+
+<DT><B>lprgFormats</B></DT>
+
+<DD>Pointer to an array of <A HREF="diactionformat.htm"><B>DIACTIONFORMAT</B></A> structures that contains action-mapping information for each genre used by the game. On input, this array contains action-to-control mappings and strings to display as callouts for each mapping. The configuration interface displays the genres in its drop-down list in the same order as in the array.</DD>
+
+<DT><B>hwnd</B></DT>
+
+<DD>Handle to the top-level window of the calling application. The member is needed only for applications that run in windowed mode, and is otherwise ignored.</DD>
+
+<DT><B>dics</B></DT>
+
+<DD><A HREF="dicolorset.htm"><B>DICOLORSET</B></A> structure that describes the color scheme to apply to the configuration user interface. Passing a zero-initialized DICOLORSET structure causes the default color scheme to be used.</DD>
+
+<DT><B>lpUnkDDSTarget</B></DT>
+
+<DD>Pointer to the <B>IUnknown</B> interface for a Microsoft® DirectDraw® or Microsoft Direct3D® target surface object that will be filled to contain an image of the configuration user interface. The image represents the current state of the user interface at the time that the <A HREF="../Callback/dienumdevicesbysemanticscallback.htm"><B>DIEnumDevicesBySemanticsCallback</B></A> function is invoked. The target surface will retain any alpha information passed as part of the DICOLORSET structure above, and also any alpha information encoded into the device image by the hardware manufacturer. The target surface object referred to by the IUnknown interface must support either <A HREF="../../../Graphics/reference/CPP/D3D/Interfaces/IDirect3DSurface8/idirect3dsurface8.htm"><B>IDirect3DSurface8</B></A> or <B>IDirectDrawSurface7</B>. Full-screen applications using DirectDraw must have target surfaces created using the DDSCAPS_SYSTEMEMORY flag.
+
+<P>Applications that are not using DirectDraw and applications that are using DirectDraw but are windowed rather than using the full screen may pass NULL in this parameter. This will cause Microsoft DirectInput® to use the Windows Graphics Device Interface (GDI) functions to draw the configuration user interface image.
+
+</DD>
+</DL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

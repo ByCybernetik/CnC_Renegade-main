@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::SendRepaint</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserenderersendrepaint"></A><SUP></SUP>CBaseRenderer::SendRepaint</H3>
+
+<P>The <B>SendRepaint</B> method sends a repaint event to the filter graph manager.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>void SendRepaint(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method sends an <A HREF="ec_repaint.htm">EC_REPAINT</A> event to the filter graph manager if the following conditions are true:
+
+<UL type=disc>
+	<LI>The input pin is connected.</LI>
+
+	<LI>The filter is not flushing data.</LI>
+
+	<LI>The end-of-stream was not reached.</LI>
+
+	<LI>The <A HREF="cbaserendererm_babort.htm"><B>CBaseRenderer::m_bAbort</B></A> flag is FALSE.</LI>
+
+	<LI>The <A HREF="cbaserendererm_brepaintstatus.htm"><B>CBaseRenderer::m_bRepaintStatus</B></A> flag is TRUE.</LI>
+</UL>
+
+<P>Depending on the state of the graph, the EC_REPAINT event can cause the upstream filter to re-send a sample; the filter graph to seek to its current location; or the filter graph manager to pause momentarily. (See <A HREF="ec_repaint.htm">EC_REPAINT</A>.) This event is potentially inefficient, so it should be used sparingly. However, video renderers sometimes need to refresh the display.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

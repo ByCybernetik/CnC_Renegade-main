@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusic8::SetDirectSound</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusic8_setdirectsound_dxaudio"></A><SUP></SUP>IDirectMusic8::SetDirectSound</H3>
+
+<P>The <B>SetDirectSound </B>method connects DirectMusic to a DirectSound object for output from the synthesizer.</P>
+
+<P>This method is not used by most applications. The DirectSound object is normally created and connected to the performance by <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A>. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetDirectSound(
+  LPDIRECTSOUND </B><I>pDirectSound</I><B>,</B>
+<B>  HWND </B><I>hWnd</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pDirectSound</I></P>
+
+<P class=indent>Address of the <A HREF="_dx_idirectsound8_dxaudio.htm"><B>IDirectSound8</B></A> interface to use for output. If this parameter is NULL, the method creates a DirectSound object and sets the DSSCL_PRIORITY cooperative level. (See Remarks.) If this parameter contains an <B>IDirectSound</B> pointer, the caller is responsible for setting the cooperative level.</P>
+
+<P class=dt><I>hWnd</I></P>
+
+<P class=indent>Window handle to the DirectSound object created by this call. If this value is NULL, the current foreground window is set as the focus window. See Remarks.</P>
+
+<P class=tl>If <I>pDirectSound</I> is a valid interface, this parameter is ignored. It is the caller's responsibility to supply a valid window handle in the call to <A HREF="_dx_idirectsound8_setcooperativelevel_dxaudio.htm"><B>IDirectSound8::SetCooperativeLevel</B></A>.</P>
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return <A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_dsound_already_set_dxaudio">DMUS_E_DSOUND_ALREADY_SET</A>.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The specified DirectSound object is the one used for rendering audio on all ports. This default can be overridden by using the <A HREF="_dx_idirectmusicport8_setdirectsound_dxaudio.htm"><B>IDirectMusicPort8::SetDirectSound</B></A> method.</P>
+
+<P>Whenever the <B>IDirectMusic8::SetDirectSound</B> method is called, any existing DirectSound object is released. </P>
+
+<P>When <I>pDirectSound</I> is NULL, a new DirectSound object is not created until a port that uses DirectSound is activated, and the DirectSound object is automatically released when the last port using it is deactivated. </P>
+
+<P>If you created the DirectSound object yourself, you can release it by calling this method with NULL in the <I>pDirectSound</I> parameter after deactivating all ports. (It is an error to call <B>SetDirectSound</B> on an active port.)</P>
+
+<P>You can pass NULL in the <I>hWnd</I> parameter to pass the current foreground window handle to DirectSound. However, do not assume that the application window is in the foreground during initialization. In general, the top-level application window handle should be passed to DirectMusic and DirectSound. See the Remarks for <B>IDirectSound8::SetCooperativeLevel</B>. </P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicc.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusic8_dxaudio.htm"><B>IDirectMusic8</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

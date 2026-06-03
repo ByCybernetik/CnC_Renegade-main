@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICaptureGraphBuilder2::FindInterface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icapturegraphbuilder2findinterface"></A><SUP></SUP>ICaptureGraphBuilder2::FindInterface</H3>
+
+<P>The <B>FindInterface</B> method searches the graph for a specified interface, starting from a specified filter. You can restrict the search to a section of the graph upstream or downstream of the filter, or restrict it to a particular pin category or media type.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT FindInterface(
+</B>  <B>const</B> <B>GUID</B> <I>*pCategory</I><B>,</B>
+  <B>const GUID</B> <I>*pType</I><B>,</B>
+  <B>IBaseFilter</B> <B>*</B><I>pf</I><B>,</B>
+  <B>REFIID</B> <I>riid</I><B>,</B>
+  <B>void</B> <B>**</B><I>ppint</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pCategory</I></P>
+
+<P class=indent>[in] Pointer to a GUID that specifies the search criteria. See Remarks for more information. The following values are possible: 
+
+<UL type=disc>
+	<LI>&amp;LOOK_UPSTREAM_ONLY</LI>
+
+	<LI>&amp;LOOK_DOWNSTREAM_ONLY</LI>
+
+	<LI>Member of the <B>AMPROPERTY_PIN_CATEGORY</B> structure of the <A HREF="pinpropertyset.htm">Pin Property Set</A> property set, specifying a pin category.</LI>
+
+	<LI>NULL</LI>
+</UL>
+
+<P class=indent>See Remarks for more information.</P>
+
+<P class=dt><I>pType</I></P>
+
+<P class=indent>[in] Pointer to a GUID that specifies the major media type of an output pin, or NULL. </P>
+
+<P class=dt><I>pf</I></P>
+
+<P class=indent>[in] Pointer to the <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface of the filter. The method begins searching from this filter.</P>
+
+<P class=dt><I>riid</I></P>
+
+<P class=indent>[in] Interface identifier (IID) of the interface to locate.</P>
+
+<P class=dt><I>ppint</I></P>
+
+<P class=indent>[out] Address of a variable that receives the interface pointer. Be sure to release the retrieved interface pointer when you are done with the interface.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_NOINTERFACE</TD>
+<TD width=50%>No such interface supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>In a capture graph, various filters and pins might expose interfaces for setting properties such as compression parameters (<A HREF="iamvideocompressioninterface.htm"><B>IAMVideoCompression</B></A>) or stream formats (<A HREF="iamstreamconfiginterface.htm"><B>IAMStreamConfig</B></A>). Depending on the capture device, other useful interfaces might include <A HREF="iamcrossbarinterface.htm"><B>IAMCrossbar</B></A>, which routes analog signals, or <A HREF="iamtvtunerinterface.htm"><B>IAMTVTuner</B></A>, which controls a TV tuner device. You can use this method to find an interface, without writing special code that traverses the graph.</P>
+
+<P class=indent><B><B>Important&nbsp;&nbsp;&nbsp;</B></B>Do not call this method to obtain an <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interface pointer. Always query the filter graph manager for this interface. Otherwise, the filter graph manager will not respond correctly to changes in screen resolution and other events.</P>
+
+<P>If the <I>pCategory</I> parameter is NULL, this method searches the entire graph for the requested interface. Starting from the filter specified by the <I>pf</I> parameter, it queries the following objects in the graph.
+
+<UL type=disc>
+	<LI>The filter</LI>
+
+	<LI>The filter's pins</LI>
+
+	<LI>All the downstream filters, including their pins</LI>
+
+	<LI>All the upstream filters, including their pins</LI>
+</UL>
+
+<P>You can restrict the search by setting the <I>pCategory</I> and <I>pType</I> parameters, as follows:
+
+<UL type=disc>
+	<LI>If <I>pCategory</I> equals &amp;LOOK_UPSTREAM_ONLY, the search starts from the filter's input pins and continues upstream. It does not include the filter or anything downstream from the filter. The <I>pType</I> parameter is ignored.</LI>
+
+	<LI>If <I>pCategory</I> equals &amp;LOOK_DOWNSTREAM_ONLY, the search starts from the filter's output pins and continues downstream. It does not include the filter or anything upstream from the filter. The <I>pType</I> parameter is ignored.</LI>
+
+	<LI>If <I>pCategory</I> specifies a pin category, the downstream portion of the search is restricted to output pins on the filter that match both the pin category and the media type given in the <I>pType</I> parameter. In this case, the method also searches the filter and everything upstream from the filter.</LI>
+</UL>
+
+<P>Pin categories are useful for finding pin interfaces on capture filters. For example, a capture filter might have separate pins for capture and preview. If you specify a pin category, you should also specify the media type, to make certain the method selects the correct filter and pin.</P>
+
+<P>Some video capture filters have a video port pin (PIN_CATEGORY_VIDEOPORT) instead of a preview pin. If you specify PIN_CATEGORY_PREVIEW and MEDIATYPE_Video, the method treats any video port pins as preview pins. Your application does not have to test for this possibility.</P>
+
+<P><B>Supporting Filters.</B> If a capture device uses a Windows Driver Model (WDM) driver, the graph may require certain filters upstream from the <A HREF="wdmvideocapturefilter.htm">WDM Video Capture</A> filter, such as a <A HREF="tvtunerfilter.htm">TV Tuner</A> filter or an <A HREF="analogvideocrossbarfilter.htm">Analog Video Crossbar</A> filter. If your graph requires any of these WDM filters, this method automatically inserts them into the graph. The method queries the input pins on the capture filter to determine what mediums they support, and connects them to matching filters.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="icapturegraphbuilder2interface.htm"><B>ICaptureGraphBuilder2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

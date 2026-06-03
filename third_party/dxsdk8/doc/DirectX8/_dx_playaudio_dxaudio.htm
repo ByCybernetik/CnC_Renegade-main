@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>PlayAudio</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_playaudio_dxaudio"></A><SUP></SUP>PlayAudio</H1>
+
+<P class=blue><B>Description</B></P>
+
+<P>The PlayAudio sample shows how to load a segment and play it on an audiopath, how to use DirectMusic notifications, and how to change global performance parameters.</P>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectMusic\PlayAudio</P>
+
+<P>Executable: <I>(SDK root)</I>\Samples\Multimedia\DirectMusic\Bin</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>Play the default segment, or load another wave, MIDI, or DirectMusic segment file by clicking <B>Open File</B>. Adjust the tempo and volume by using the sliders.</P>
+
+<P class=blue><B>Programming Notes</B></P>
+
+<P>On WM_INITDIALOG, the <B>OnInitDialog</B> function does the following:
+
+<OL>
+	<LI>Creates a Win32 event, <I>g_hDMusicMessageEvent</I>. This will be used by DirectMusic to signal the application whenever a DirectMusic notification comes in.</LI>
+
+	<LI>Creates an object of class <B>CMusicManager</B> called <I>g_pMusicManager</I>.</LI>
+
+	<LI>Initializes the <B>CMusicManager</B> object. This does the following: 
+<UL type=disc>
+	<LI>Creates <A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A> by using <B>CoCreateInstance</B>.</LI>
+
+	<LI>Creates <A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A> by using <B>CoCreateInstance</B>.</LI>
+
+	<LI>Calls <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A> to initialize the performance and create a standard audiopath.</LI>
+</UL>
+</LI>
+
+	<LI>Calls <A HREF="_dx_idirectmusicperformance8_addnotificationtype_dxaudio.htm"><B>IDirectMusicPerformance8::AddNotificationType</B></A>,requesting notifications of type GUID_NOTIFICATION_SEGMENT. DirectMusic will notify the application of all segment events so it can ascertain when the segment has ended.</LI>
+
+	<LI>Calls <A HREF="_dx_idirectmusicperformance8_setnotificationhandle_dxaudio.htm"><B>IDirectMusicPerformance8::SetNotificationHandle</B></A>, passing in the Win32 event <I>g_hDMusicMessageEvent</I>. This tells DirectMusic to signal this event when a notification is available.</LI>
+</OL>
+
+<P>The <B>WinMain</B> function performs the following tasks:
+
+<OL>
+	<LI>Creates the window by using <B>CreateDialog</B>.</LI>
+
+	<LI>In the messasge loop, calls <B>MsgWaitForMultipleObjects</B>, passing in <I>g_hDMusicMessageEvent</I>. This will tell us when <I>g_hDMusicMessageEvent</I> is signaled. DirectMusic signals this event whenever a DirectMusic notification has come in.</LI>
+
+	<LI>If WAIT_OBJECT_0 is returned, calls ProcessDirectMusicMessages.</LI>
+
+	<LI>If WAIT_OBJECT_0 + 1 is returned, Windows messages are available. The function does standard message processing by using <B>PeekMessage</B>.</LI>
+</OL>
+
+<P>When <B>Open File</B> is clicked, the <B>OnOpenSoundFile</B> function performs the following tasks:
+
+<OL>
+	<LI>Gets the file name.</LI>
+
+	<LI>Releases any previously created segment.</LI>
+
+	<LI>Calls <B>CMusicManager::CollectGarbage</B> in Dmutil.cpp. This calls <A HREF="_dx_idirectmusicloader8_collectgarbage_dxaudio.htm"><B>IDirectMusicLoader8::CollectGarbage</B></A>, which ensures that unused objects are released. See <A HREF="_dx_garbage_collection_dxaudio.htm">Garbage Collection</A>.</LI>
+
+	<LI>Calls <B>CMusicManager::SetSearchDirectory</B>. This calls <A HREF="_dx_idirectmusicloader8_setsearchdirectory_dxaudio.htm"><B>IDirectMusicLoader8::SetSearchDirectory</B></A>, passing in GUID_DirectMusicAllTypes and a directory. This tells DirectMusic where to look for files referenced by segments.</LI>
+
+	<LI>Calls <B>CMusicManager::CreateSegmentFromFile</B> to create a <B>CMusicSegment</B> called <I>g_pMusicSegment</I>. This entails the following steps:
+<UL type=disc>
+	<LI>Call <A HREF="_dx_idirectmusicloader8_loadobjectfromfile_dxaudio.htm"><B>IDirectMusicLoader8::LoadObjectFromFile</B></A> to load the <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> into <I>pSegment</I>.</LI>
+
+	<LI>Create a <B>CMusicSegment</B>, passing in <I>pSegment</I>.</LI>
+
+	<LI>If the file is a pure MIDI file, call <A HREF="_dx_idirectmusicsegment8_setparam_dxaudio.htm"><B>IDirectMusicSegment8::SetParam</B></A>, passing in GUID_StandardMIDIFile. This ensures that the file is played correctly.</LI>
+
+	<LI>Call <A HREF="_dx_idirectmusicsegment8_download_dxaudio.htm"><B>IDirectMusicSegment8::Download</B></A>, which downloads the segment's bands to the synthesizer. Some applications might want to wait before downloading, because the more instruments are downloaded, the more memory is required.</LI>
+</UL>
+</LI>
+</OL>
+
+<P>When <B>Play</B> is clicked, the <B>OnPlayAudio</B> function does the following:
+
+<OL>
+	<LI>If the sound is to be looped, calls <B>CMusicSegment::SetRepeats</B>, passing in DMUS_SEG_REPEAT_INFINITE. Otherwise repeats are set to zero.</LI>
+
+	<LI>Call <B>CMusicSegment::Play</B>, which calls <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A>.</LI>
+</OL>
+
+<P>When a notification is signaled, the <B>ProcessDirectMusicMessages</B> function looks for a message indicating that a segment has stopped. It performs the following tasks:
+
+<OL>
+	<LI>Calls <A HREF="_dx_idirectmusicperformance8_getnotificationpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::GetNotificationPMsg</B></A> in a loop to process each available message. The loop tests for S_OK, because S_FALSE is returned when no more messages are available.</LI>
+
+	<LI>If the <B>dwNotificationOption</B> of the <A HREF="_dx_dmus_notification_pmsg_dxaudio.htm"><B>DMUS_NOTIFICATION_PMSG</B></A> structure is DMUS_NOTIFICATION_SEGEND, calls <B>QueryInterface</B> on the <B>punkUser</B> member to obtain the <A HREF="_dx_idirectmusicsegmentstate8_dxaudio.htm"><B>IDirectMusicSegmentState8</B></A> interface of the segment instance that ended. The segment itself is obtained by using <A HREF="_dx_idirectmusicsegmentstate8_getsegment_dxaudio.htm"><B>IDirectMusicSegmentState8::GetSegment</B></A>. This method returns <B>IDirectMusicSegment</B>, and <B>QueryInterface</B> must be used to obtain <B>IDirectMusicSegment8</B>. The application then compares this point to the global primary segment pointer, to ensure that it was indeed the primary segment that stopped. Segments authored in DirectMusic Producer can trigger other segments, so we can't be sure that only the primary segment was playing.</LI>
+
+	<LI>Cleans up all the interfaces.</LI>
+</OL>
+
+</BODY>
+</HTML>

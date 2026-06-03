@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicLoader8::ScanDirectory</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicloader8_scandirectory_dxaudio"></A><SUP></SUP>IDirectMusicLoader8::ScanDirectory</H3>
+
+<P>The <B>ScanDirectory </B>method searches a directory or disk for all files of a requested class type and file name extension. For each file found, it calls the <A HREF="_dx_idirectmusicobject8_parsedescriptor_dxaudio.htm"><B>IDirectMusicObject8::ParseDescriptor</B></A> method to extract the GUID and name of the object. This information is stored in an internal database. After a directory has been scanned, all files of the requested type become available for enumeration through the <A HREF="_dx_idirectmusicloader8_enumobject_dxaudio.htm"><B>IDirectMusicLoader8::EnumObject</B></A> method; in addition, an object can be retrieved by using <A HREF="_dx_idirectmusicloader8_getobject_dxaudio.htm"><B>IDirectMusicLoader8::GetObject</B></A>, even without a file name.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT ScanDirectory(
+  REFGUID </B><I>rguidClass</I><B>,</B>
+<B>  WCHAR* </B><I>pwzFileExtension</I><B>,</B>
+<B>  WCHAR* </B><I>pwzScanFileName</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>rguidClass</I></P>
+
+<P class=indent>Reference to (C++) or address of (C) the identifier of the class of objects. For a list of standard loadable classes, see <A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A>.</P>
+
+<P class=dt><I>pwzFileExtension</I></P>
+
+<P class=indent>File name extension for the type of file to look for. Use L"*" to look in files with any or no extension. See Remarks.</P>
+
+<P class=dt><I>pwzScanFileName</I></P>
+
+<P class=indent>Optional storage file to store and retrieve cached file information. This file is created by the first call to <B>ScanDirectory</B> and used by subsequent calls. Pass NULL if a cache file is not wanted. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK, or S_FALSE if no files were found.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_not_found_dxaudio">DMUS_E_NOT_FOUND</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_fail_dxaudio">E_FAIL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_outofmemory_dxaudio">E_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_regdb_e_classnotreg_dxaudio">REGDB_E_CLASSNOTREG</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <A HREF="_dx_idirectmusicloader8_setsearchdirectory_dxaudio.htm"><B>IDirectMusicLoader8::SetSearchDirectory</B></A> method must be called first to set the location to search.</P>
+
+<P>The scanned information can be stored in a cache file defined by <I>pwzScanFileName</I>. After it has been so stored, subsequent calls to <B>ScanDirectory</B> are much quicker because only files that have changed are scanned (the cache file stores the file size and date for each object, so it can tell if a file has changed).</P>
+
+<P>GUID_DirectMusicAllTypes is not a valid value for <I>rguidClass.</I></P>
+
+<P>If the file type has more than one possible extension, call <B>ScanDirectory</B> once for each file name extension.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A></LI>
+
+	<LI><A HREF="_dx_scanning_a_directory_for_objects_dxaudio.htm">Scanning a Directory for Objects</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

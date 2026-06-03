@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMO Wrapper Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dmowrapperfilter"></A><SUP></SUP>DMO Wrapper Filter</H1>
+
+<P>The DMO Wrapper filter enables a Microsoft® DirectShow® application to use a DirectX Media Object (DMO) within a filter graph. The filter wraps the DMO and handles all the details of using the DMO, such as passing data to and from the DMO. Also, the filter aggregates the DMO, so the application can query the filter for any COM interfaces that the DMO exposes.</P>
+
+<P>Limitations</P>
+
+<P>The current implementation of the DMO Wrapper has the following limitations:
+
+<UL type=disc>
+	<LI>It does not support DMOs with zero inputs, multiple inputs, or zero outputs. (It does support DMOs with one input and multiple outputs.) </LI>
+
+	<LI>It does not support custom <nobr><a ID="PopUp" HREF="#directshow:transport" CLASS="PopLink"><U>transports</U></a></nobr>. All data transport is done through the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface. </LI>
+
+	<LI><A HREF="imediaobjectinplaceinterface.htm"><B>IMediaObjectInPlace</B></A><A HREF="imediaobjectinterface.htm"><B>IMediaObject</B></A></LI>
+</UL>
+
+<P>For information on using this filter, see <A HREF="usingdmosinadirectshowapplication.htm">Using DMOs in a DirectShow Application</A>.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=39%>Filter Interfaces</TD>
+<TD width=61%><A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A>, <A HREF="idmowrapperfilterinterface.htm"><B>IDMOWrapperFilter</B></A>, <B>IPersistStream</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>Input Pin Media Types</TD>
+<TD width=61%>See Remarks</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>Input Pin Interfaces</TD>
+<TD width=61%><A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A>, <A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>Output Pin Media Types</TD>
+<TD width=61%>See Remarks</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>Output Pin Interfaces</TD>
+<TD width=61%><A HREF="iamstreamconfiginterface.htm"><B>IAMStreamConfig</B></A>, <A HREF="iamvideocompressioninterface.htm"><B>IAMVideoCompression</B></A>, <A HREF="imediapositioninterface.htm"><B>IMediaPosition</B></A>, <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A>, <A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>Filter CLSID</TD>
+<TD width=61%>CLSID_DMOWrapperFilter</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>Property Page CLSID</TD>
+<TD width=61%>No property page</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>Executable</TD>
+<TD width=61%>Qasf.dll</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%><A HREF="merit.htm">Merit</A></TD>
+<TD width=61%>See Remarks</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%><A HREF="directshowfiltercategories.htm">Filter Category</A></TD>
+<TD width=61%>See Remarks</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P><B>Pins:</B> For each input stream on the DMO, the filter creates a corresponding input pin. For each output stream, it creates a corresponding output pin. The media types that each pin supports depends on the DMO.</P>
+
+<P><B>Encoder Interfaces:</B> If the DMO is a video encoder or an audio encoder, the output pin exposes the <B>IAMStreamConfig</B> interface. If the DMO is a video encoder, the output pin also exposes the <B>IAMVideoCompression</B> interface. In both cases, if the DMO supports the interface, the pin delegates to the DMO. Otherwise, the pin provides its own implementation.</P>
+
+<P><B>Streaming: </B>The filter uses the <B>IMemInputPin</B> interface to handle all streaming. It does not support <A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B></A> connections. The filter calls <A HREF="imediaobjectprocessoutput.htm"><B>IMediaObject::ProcessOutput</B></A> on the DMO only when it receives data from upstream (including end-of-stream notifications). Therefore, it does not support DMOs with zero input streams.&nbsp; In the current implementation, the filter always uses <B>IMediaObject</B> methods; it does not use the <A HREF="imediaobjectinplaceinterface.htm"><B>IMediaObjectInPlace</B></A> interface.</P>
+
+<P><B>Seeking: </B>All seek requests are passed to the upstream filter, through the first input pin on the DMO Wrapper. For multiple-output DMOs, this means that the upstream filter might receive multiple seek requests when the application seeks the graph. </P>
+
+<P><B>Merit:</B> DirectShow assigns all DMOs a default merit value of MERIT_NORMAL + 0x800. This value falls between MERIT_NORMAL and MERIT_PREFERRED. Decoder filters generally have a merit value of MERIT_NORMAL. Therefore, the filter graph manager will usually select a DMO decoder over a decoder filter. To override the default merit value, add a registry entry to the DMO's registry key in HKEY_CLASSES_ROOT\CLSID. Include a DWORD value named <B>Merit</B> whose value specifies the merit.</P>
+
+<P><B>Category:</B> The DMO Wrapper filter does not appear by itself in any category. When it wraps a DMO, it appears in the DirectShow category that corresponds to the DMO's category, under the name of the DMO. For more information, see <A HREF="usingdmosinadirectshowapplication.htm">Using DMOs in a DirectShow Application</A>.</P>
+
+</BODY>
+</HTML>

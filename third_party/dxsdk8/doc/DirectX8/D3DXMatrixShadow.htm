@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>D3DXMatrixShadow</TITLE>
+<META NAME="MS-HAID" CONTENT="d3dxmatrixshadow_graphicsd3dx"></META>
+<META NAME="MS-HKWD" CONTENT="Functions (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3dxmatrixshadow_graphicsd3dx"></A>D3DXMatrixShadow</H1>
+
+<P>Builds a matrix that flattens geometry into a plane.</P>
+
+<PRE class=syntax><B>D3DXMATRIX* D3DXMatrixShadow(
+</B>  <B>D3DXMATRIX* </B><I>pOut</I><B>,</B>
+<B>  CONST D3DXVECTOR4*</B> <I>pLight</I><B>,</B>
+<B>  CONST D3DXPLANE* </B><I>pPlane</I>
+<B>); </B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pOut</I></DT>
+
+<DD>[in, out] Pointer to the <A HREF="../../Structures/d3dxmatrix.htm"><B>D3DXMATRIX</B></A> structure that is the result of the operation.</DD>
+
+<DT><I>pLight</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Structures/d3dxvector4.htm"><B>D3DXVECTOR4</B></A> structure describing the light's position.</DD>
+
+<DT><I>pPlane</I></DT>
+
+<DD>[in] Pointer to the source <A HREF="../../Structures/d3dxplane.htm"><B>D3DXPLANE</B></A> structure.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Pointer to a <B>D3DXMATRIX</B> structure that flattens geometry into a plane.</P>
+
+<H4>Remarks</H4>
+
+<P>The <B>D3DXMatrixShadow</B> function flattens geometry into a plane, as if casting a shadow from a light.</P>
+
+<P>The return value for this function is the same value returned in the <I>pOut</I> parameter. In this way, the <B>D3DXMatrixShadow</B> function can be used as a parameter for another function.</P>
+
+<P>This function uses the following formula to compute the returned matrix.</P>
+
+<PRE>P = normalize(Plane);
+L = Light;
+d = dot(P, L)
+
+P.a * L.x + d  P.a * L.y      P.a * L.z      P.a * L.w  
+P.b * L.x      P.b * L.y + d  P.b * L.z      P.b * L.w  
+P.c * L.x      P.c * L.y      P.c * L.z + d  P.c * L.w  
+P.d * L.x      P.d * L.y      P.d * L.z      P.d * L.w + d</PRE>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3dx8math.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3dx8.lib.</P>
+
+</BODY>
+</HTML>

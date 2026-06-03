@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Hardware Mixing</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_using_hardware_mixing_dxaudio"></A><SUP></SUP>Using Hardware Mixing</H1>
+
+<P>Most sound cards support some level of hardware mixing if there is a DirectSound driver for the card. The following tips will enable you to make the most of hardware mixing:
+
+<UL type=disc>
+	<LI>At run time, use the <A HREF="_dx_idirectsound8_getcaps_dxaudio.htm"><B>IDirectSound8::GetCaps</B></A> method to determine what formats are supported by the sound-accelerator hardware and use only those formats if possible.</LI>
+
+	<LI>Create sound buffers first for the sounds you use the most. There is a limit to the number of buffers that can be mixed by hardware.</LI>
+
+	<LI>To force a buffer to be created in hardware, specify the DSBCAPS_LOCHARDWARE flag in the <B>dwFlags</B> member of the <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A> structure. If you do this and resources for hardware mixing are not available, the <A HREF="_dx_idirectsound8_createsoundbuffer_dxaudio.htm"><B>IDirectSound8::CreateSoundBuffer</B></A> method will fail. </LI>
+
+	<LI>Use voice management to enable DirectSound to assign buffers to hardware resources when they are available, and to force termination of less important buffers in order to free hardware resources. See <A HREF="_dx_dynamic_voice_management_dxaudio.htm">Dynamic Voice Management</A>.</LI>
+</UL>
+
+</BODY>
+</HTML>

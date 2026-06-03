@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IRegisterServiceProvider::RegisterService</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iregisterserviceproviderregisterservice"></A><SUP></SUP>IRegisterServiceProvider::RegisterService</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The <B>RegisterService</B> method registers an object as a service. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT RegisterService(
+</B>  <B>REFGUID</B> <I>guidService</I><B>,</B>
+  <B>IUnknown</B> <B>*</B><I>pUnkObject</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>guidService</I></P>
+
+<P class=indent>[in] Service identifier (SID) of the service. </P>
+
+<P class=dt><I>pUnkObject</I></P>
+
+<P class=indent>[in] Pointer to the <B>IUnknown</B> interface of the service object, or NULL to unregister the service. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>A service is an interface that a client discovers through the COM <B>IServiceProvider::QueryService</B> method, instead of through the usual <B>IUnknown::QueryInterface</B> method. The difference between the two methods is that <B>QueryInterface</B> returns an interface on the original object, whereas <B>QueryService</B> may return an interface on another object. (More precisely, <B>QueryInterface</B> guarantees that you can query the original interface and the returned interface for <B>IUnknown</B>, and you will get back identical pointers. <B>QueryService</B> does not have this guarantee.)</P>
+
+<P>The <B>RegisterService</B> method enables you to register a service with the Filter Graph Manager. Other objects can then use the <B>IServiceProvider</B> interface to retrieve your object. This facilitates communication between separate COM objects, using the Filter Graph Manager as the central communication point.</P>
+
+<P>A service is identified by a GUID, called the service identifier (SID). One service can support multiple interfaces. To register the service, call <B>RegisterService</B>, as shown in the following code:</P>
+
+<PRE class=syntax><CODE>DEFINE_GUID(SID_MyService, ....);
+IRegisterServiceProvider *pRSP;
+hr = pGraph-&gt;QueryInterface(IID_IRegisterServiceProvider, (void**)&amp;pRSP);
+if (SUCCEEDED(hr))
+{
+    IUnknown pServiceObj;
+    MyCreateServiceHelper(SID_MyService, &amp;pServiceObj);
+    pRSP-&gt;RegisterService(SID_MyService, pServiceObj);
+    pRSP-&gt;Release();
+    pServiceObj-&gt;Release();
+}
+</CODE></PRE>
+
+<P>This example assumes that MyCreateServiceHelper is a helper function that creates the service object. A client could get a pointer to the service object by calling <B>IServiceProvider::QueryService</B>:</P>
+
+<PRE class=syntax><CODE>IServiceProvider *pSP;
+hr = pGraph-&gt;QueryInterface(IID_IServiceProvider, (void**)&amp;pSP);
+if (SUCCEEDED(hr))
+{
+    ISomeInterface *pService;
+    hr = pSP-&gt;QueryService(SID_MyService, IID_ISomeInterface, (void**)&amp;pService);
+    pSP-&gt;Release();
+    if (SUCCEEDED(hr))
+    {
+        pService-&gt;SomeMethod();
+        pService-&gt;Release();
+    }
+};
+</CODE></PRE>
+
+<P>To unregister the service, call <B>RegisterService</B> with a NULL pointer in the second parameter:</P>
+
+<PRE class=syntax><CODE>pRSP-&gt;RegisterService(SID_MyService, NULL);
+</CODE></PRE>
+
+<P>When the Filter Graph Manager is released, it unregisters all services.</P>
+
+<P>The Filter Graph Manager keeps a reference count on the service object until the service is unregistered. To prevent circular reference counts, the service object should not hold a reference count on the Filter Graph Manager. For example, you cannot use the service object's destructor method to unregister the service, because as long as the service holds a reference count on the Filter Graph Manager, the destructor will never be called. One solution is to create a separate object that registers and unregisters the service. Or, you can simply release the service object after you register it and let the Filter Graph Manager control its lifetime.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A> </LI>
+
+	<LI><A HREF="iregisterserviceproviderinterface.htm"><B>IRegisterServiceProvider</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

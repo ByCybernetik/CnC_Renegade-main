@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>StreamData</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_streamdata_dxaudio"></A><SUP></SUP>StreamData</H1>
+
+<P class=blue><B>Description</B></P>
+
+<P>The StreamData sample shows how to stream a wave file to a DirectSound secondary buffer. It is similar to the <A HREF="_dx_playsound_dxaudio.htm">PlaySound</A> sample, but adds support for streaming.</P>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectSound\StreamData</P>
+
+<P>Executable: <I>(SDK root)</I>\Samples\Multimedia\DirectSound\Bin</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>Load a wave file by clicking <B>Sound File</B>. Select <B>Loop Sound</B> if you want it to play repeatedly. Click <B>Play</B>.</P>
+
+<P class=blue><B>Programming Notes</B></P>
+
+<P>The sample shows the basic tasks required to play a streaming sound in a DirectSound secondary buffer.</P>
+
+<P><B>Set up DirectSound:</B>
+
+<OL>
+	<LI>Call the <A HREF="_dx_directsoundcreate8_dxaudio.htm"><B>DirectSoundCreate8</B></A> function to create the DirectSound object.</LI>
+
+	<LI>Call <A HREF="_dx_idirectsound8_setcooperativelevel_dxaudio.htm"><B>IDirectSound8::SetCooperativeLevel</B></A>.</LI>
+
+	<LI>Set the primary buffer format. The sample calls the <B>DSUtil_SetPrimaryBufferFormat</B> function in Dsutil.cpp to do this. </LI>
+</OL>
+
+<P><B>Create a DirectSound buffer and set up the notifications:</B>
+
+<OL>
+	<LI>Read the wave file header to get the data size and format.</LI>
+
+	<LI>Choose a DirectSound buffer size. For this sample, the buffer holds about 3 seconds of data.</LI>
+
+	<LI>Create a DirectSound buffer of that size and with the same format as the wave file. Also set the DSBCAPS_CTRLPOSITIONNOTIFY flag so that the buffer can send notification events whenever playback has reached certain points in the buffer. On some drivers, using this flag limits the buffer to software, because the hardware buffers do not support position notifications. </LI>
+
+	<LI>Set up the notifications on the buffer by obtaining an <A HREF="_dx_idirectsoundnotify8_dxaudio.htm"><B>IDirectSoundNotify8</B></A> interface from the buffer and calling <A HREF="_dx_idirectsoundnotify8_setnotificationpositions_dxaudio.htm"><B>IDirectSoundNotify8::SetNotificationPositions</B></A>. See the <B>InitDSoundNotification</B> function. When the play cursor passes a notification position, it signals a Win32 event.</LI>
+</OL>
+
+<P><B>Play the DirectSound buffer:</B>
+
+<OL>
+	<LI>See if the buffer has been lost, and call <A HREF="_dx_idirectsoundbuffer8_restore_dxaudio.htm"><B>IDirectSoundBuffer8::Restore</B></A> if so.</LI>
+
+	<LI>Fill the entire buffer with data from the file.</LI>
+
+	<LI>Call <A HREF="_dx_idirectsoundbuffer8_play_dxaudio.htm"><B>IDirectSoundBuffer8::Play</B></A> with the DSBPLAY_LOOPING flag. The looping flag needs to be set so that the buffer will continue playing after the first batch of data has been played.</LI>
+</OL>
+
+<P><B>Check to see if a notification is signaled:</B>
+
+<OL>
+	<LI>Look for a signaled event in the message loop or in a separate thread by calling <B>MsgWaitForMultipleObjects</B>.</LI>
+
+	<LI>If a buffer notification event has been signaled, lock the section of the buffer that has just been played and fill it with new data. See the <B>HandleNotification</B> function.</LI>
+</OL>
+
+<P><B>Stop the buffer:</B></P>
+
+<P>When handling the event notification, keep track of how much data has been put in the buffer.&nbsp; When the entire wave file has been put into the buffer, and after DirectSound has played it all, it is necessary to manually stop the buffer since the buffer will continuously loop otherwise. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_using_streaming_buffers_dxaudio.htm">Using Streaming Buffers</A></LI>
+</UL>
+
+</BODY>
+</HTML>

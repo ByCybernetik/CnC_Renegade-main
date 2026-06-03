@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Ramp Forces</TITLE>
+<META NAME="MS-HAID" CONTENT="ramp_forces_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="force feedback">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="ramp_forces_dinput"></A>Ramp Forces</H4>
+
+<P>A ramp force is a force with defined starting and ending magnitudes and a finite duration. A ramp force can continue in a single direction, or it can start as a strong push in one direction, weaken, stop, and then strengthen in the opposite direction. </P>
+
+<P>The following illustration shows a ramp force that starts at a magnitude of -5,000 and ends at 5,000:</P>
+
+<P><IMG SRC="../../../Art/ramp.gif" ALT="" BORDER=0></P>
+
+<P>You can apply an <A HREF="../../../Glossary/e.htm#envelope_glos" CLASS="POPUP">envelope</A> to a ramp force to shape it further. The following diagram shows the effect of applying an envelope, shown in green, to the ramp force in the previous diagram. </P>
+
+<P><IMG SRC="../../../Art/ramp_env.gif" ALT="" BORDER=0></P>
+
+<P>Note that during the <A HREF="../../../Glossary/s.htm#sustain_glos" CLASS="POPUP">sustain</A> portion of the envelope, the magnitude of the effect follows the same straight line as before the envelope was applied. For the duration of the <A HREF="../../../Glossary/a.htm#attack_glos" CLASS="POPUP">attack</A> and <A HREF="../../../Glossary/f.htm#fade_glos" CLASS="POPUP">fade</A>, the slope of the ramp is modified by the attack and fade levels. </P>
+
+<P>You cannot apply an offset to a ramp force.</P>
+
+
+<devlang value="cpp">
+<P>To create a ramp force, pass GUID_RampForce to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_createeffect.htm"><B>IDirectInputDevice8::CreateEffect</B></A> method. You can also pass any other GUID obtained by the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> method, provided the low byte of the <B>dwEffType</B> member of the <A HREF="../../CPP_Ref/Structs/dieffectinfo.htm"><B>DIEFFECTINFO</B></A> structure (<B>DIEFT_GETTYPE</B>(<B>dwEfftype</B>)) is equal to DIEFT_RAMPFORCE. In this way, you can use hardware-specific ramp forces designed by the manufacturer.</P>
+
+<P>A ramp force uses a <A HREF="../../CPP_Ref/Structs/dirampforce.htm"><B>DIRAMPFORCE</B></A> structure to define the starting and ending magnitude of the force, whereas the duration is taken from the <A HREF="../../CPP_Ref/Structs/dieffect.htm"><B>DIEFFECT</B></A> structure. Duration must never be set to INFINITE. </P></devlang>
+
+ 
+
+</BODY>
+</HTML>

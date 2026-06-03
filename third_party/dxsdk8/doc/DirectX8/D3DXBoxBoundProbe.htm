@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>D3DXBoxBoundProbe</TITLE>
+<META NAME="MS-HAID" CONTENT="d3dxboxboundprobe_graphicsd3dx"></META>
+<META NAME="MS-HKWD" CONTENT="Functions (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3dxboxboundprobe_graphicsd3dx"></A>D3DXBoxBoundProbe</H1>
+
+<P>Determines if a ray intersects the volume of a box.</P>
+
+<PRE class=syntax><B>BOOL D3DXBoxBoundProbe(
+  CONST D3DXVECTOR3*</B> <I>pMin</I><B>,</B>
+<B>  CONST D3DXVECTOR3*</B> <I>pMax</I><B>,</B>
+<B>  CONST D3DXVECTOR3*</B> <I>pRayPosition</I><B>,</B>
+<B>  CONST D3DXVECTOR3*</B> <I>pRayDirection</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pMin</I></DT>
+
+<DD>[out] Pointer to a <A HREF="../../Structures/d3dxvector3.htm"><B>D3DXVECTOR3</B></A> structure, describing the lower-left corner of the bounding box. See Remarks. </DD>
+
+<DT><I>pMax</I></DT>
+
+<DD>[out] Pointer to a <B>D3DXVECTOR3 </B>structure, describing the upper-right corner of the bounding box. See Remarks.</DD>
+
+<DT><I>pRayPosition</I></DT>
+
+<DD>[in] Pointer to a <B>D3DXVECTOR3</B> structure, specifying the origin coordinate of the ray.</DD>
+
+<DT><I>pRayDirection</I></DT>
+
+<DD>[in] Pointer to a <B>D3DXVECTOR3</B> structure, specifying the direction of the ray.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns TRUE if the ray intersects the volume of the box. Otherwise, returns FALSE.</P>
+
+<H4>Remarks</H4>
+
+
+<P><B>D3DXBoxBoundProbe</B> determines if the ray intersects the volume of the box, not just the surface of the box.</P>
+
+<P>The <B>D3DXVECTOR3</B> values passed to <B>D3DXBoxBoundProbe</B> are xmin, xmax, ymin, ymax, zmin, and zmax. Thus, the following defines the corners of the bounding box.</P>
+
+<PRE>xmax, ymax, zmax
+xmax, ymax, zmin
+xmax, ymin, zmax
+xmax, ymin, zmin
+xmin, ymax, zmax
+xmin, ymax, zmin
+xmin, ymin, zmax
+xmin, ymin, zmin
+</PRE>
+
+<P>The depth of the bounding box in the z direction is zmax - zmin, in the y direction is ymax - ymin, and in the x direction is xmax - xmin. For example, with the following minimum and maximum vectors, min (-1, -1, -1) and max (1, 1, 1), the bounding box is defined in the following manner.</P>
+
+<PRE> 1,  1,  1
+ 1,  1, -1
+ 1, -1,  1
+ 1, -1, -1
+-1,  1,  1
+-1,  1, -1
+-1, -1,  1
+-1, -1, -1
+</PRE>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3dx8mesh.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3dx8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="d3dxcomputeboundingbox.htm"><B>D3DXComputeBoundingBox</B></A></P>
+
+</BODY>
+</HTML>

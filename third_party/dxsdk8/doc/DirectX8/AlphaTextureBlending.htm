@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Alpha Texture Blending</TITLE>
+<META NAME="MS-HAID" CONTENT="alpha_texture_blending_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="alpha_texture_blending_graphics"></A>Alpha Texture Blending</H4>
+
+<P>When Microsoft&reg; Direct3D&reg; renders a primitive, it generates a color for the primitive based on the primitive's material, or the colors of its vertices, and lighting information. For details, see <A HREF="../../LightsAndMaterials/LightsAndMaterials.htm">Lights and Materials</A>. If an application enables texture blending, Direct3D must then combine the color value of the processed polygon pixel with the pixel already stored in the frame buffer. Direct3D uses the following formula to determine the final color for each pixel in the primitive's image.</P>
+
+<P><I>FinalColor = TexelColor &times; SourceBlendFactor + PixelColor &times; DestBlendFactor</I></P>
+
+<P>In this formula, <I>FinalColor</I> is the final pixel color that is output to the target rendering surface. <I>TexelColor</I> represents the incoming color value, after texture filtering, that corresponds to the current pixel. For details on how Direct3D maps texels to pixels, see <A HREF="../filtering/textureFiltering.htm">Texture Filtering</A>. <I>SourceBlendFactor</I> is a calculated value that Direct3D uses to determine the percentage of the incoming color value to apply to the final color. <I>PixelColor</I> is the color of the pixel currently stored in the primitive's image. <I>DestBlendFactor</I> represents the percentage of the current pixel's color that will be used in the final rendered pixel. The values of <I>SourceBlendFactor</I> and <I>DestBlendFactor</I> range from 0.0 to 1.0 inclusive.</P>
+
+<P>As you can see from the preceding formula, the final rendered pixel is not rendered as transparent if the <I>SourceBlendFactor</I> is D3DBLEND_ONE and the <I>DestBlendFactor</I> is D3DBLEND_ZERO. It is completely transparent if the <I>SourceBlendFactor</I> is D3DBLEND_ZERO and the <I>DestBlendFactor</I> is D3DBLEND_ONE. If an application sets these factors to any other values, the resulting final rendered pixel is blended with some degree of transparency.</P>
+
+<P>After texture filtering, every pixel color value has red, green, and blue color values. By default, Direct3D uses D3DBLEND_SRCALPHA as the <I>SourceBlendFactor</I> and D3DBLEND_INVSRCALPHA as the <I>DestBlendFactor</I>. Therefore, applications can control the transparency of processed pixels by setting the alpha values in textures.</P>
+
+<devlang value="cpp">
+<P>A C++ application controls the blending factors with the D3DRS_SRCBLEND and D3DRS_DESTBLEND render states. Invoke the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A> method and pass either render state value as the value of the first parameter. The second parameter must be a member of the <A HREF="../../../../Reference/CPP/D3D/Enums/d3dblend.htm"><B>D3DBLEND</B></A> enumerated type.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

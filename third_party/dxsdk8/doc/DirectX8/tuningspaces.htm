@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Tuning Spaces</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="tuningspaces"></A><SUP></SUP>Tuning Spaces</H3>
+
+<P>The two primary objects in the Unified Tuning Model are the <I>tuning space</I> and the <I>tune request</I>. The tuning space object represents the provider or transmission source. It contains information about the signal frequency and modulation type, as well as information that enables applications or other components to identify the tuning space and its network type on the host system. </P>
+
+<P>Windows XP Home Edition and Windows XP Professional and DirectX 8.1 provide four default tuning spaces: Cable, Antenna, ATSC, and Digital Cable. These are persisted in the system registry. Third parties may add their own tuning spaces, along with a custom Guide Store Loader to create tune requests for that tuning space. The loader obtains a tuning space by co-creating the SystemTuningSpaces object and using its <B>ITuningSpaceContainer</B> interface to enumerate through the list of available tuning spaces. Once it obtains a pointer to the <B>ITuningSpace</B> interface on a specified tuning space, the loader uses <B>QueryInterface</B> to obtain the appropriate derived interface, such as <B>IDVBTuningSpace</B>. The loader uses the derived interface to create tune requests as described later in this section. </P>
+
+<P>As should be clear from the preceding paragraph, it is the Guide Store Loader that is responsible for knowing how to create valid tune requests for a given tuning space. The tune request contains all the information needed by a TV device to tune to a specified service on a specified transport stream in a specified network. The application does not need to know any of this information. It only needs to know how to obtain and pass on the tune request that is associated with a TV program selected by the user.</P>
+
+</BODY>
+</HTML>

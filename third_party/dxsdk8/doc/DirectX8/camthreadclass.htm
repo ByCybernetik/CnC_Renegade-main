@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CAMThread Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="camthreadclass"></A><SUP></SUP>CAMThread Class</H3>
+
+<P>The <B>CAMThread</B> class is an abstract class for managing worker threads.</P>
+
+<P>This class provides methods for creating a worker thread, passing requests to the thread, and waiting for the thread to exit. To use this class, do the following:
+
+<UL type=disc>
+	<LI>Derive a class from <B>CAMThread</B> and override the pure virtual method <A HREF="camthreadthreadproc.htm"><B>CAMThread::ThreadProc</B></A>. This method is the thread procedure that gets called at the start of the thread.</LI>
+
+	<LI>In your application, create an instance of your derived class. Creating the object does <I>not</I> create the thread. To create the thread, call the <A HREF="camthreadcreate.htm"><B>CAMThread::Create</B></A> method.</LI>
+
+	<LI>To send requests to the thread, call the <A HREF="camthreadcallworker.htm"><B>CAMThread::CallWorker</B></A> method. This method takes a DWORD parameter, whose meaning is defined by your class. The method blocks until the thread responds (see below).</LI>
+
+	<LI>In your thread procedure, respond to requests by calling either <A HREF="camthreadgetrequest.htm"><B>CAMThread::GetRequest</B></A> or <A HREF="camthreadcheckrequest.htm"><B>CAMThread::CheckRequest</B></A>. The <B>GetRequest</B> method blocks until another thread calls <B>CallWorker</B>. The <B>CheckRequest</B> method is non-blocking, which enables the thread to check for new requests while working asynchronously. </LI>
+
+	<LI>When the thread receives a request, call <A HREF="camthreadreply.htm"><B>CAMThread::Reply</B></A> to unblock the calling thread. The <B>Reply</B> method takes a DWORD parameter, which is passed to the calling thread as the return value for <B>CallWorker</B>.</LI>
+</UL>
+
+<P>When you are done with the thread, call the <A HREF="camthreadclose.htm"><B>CAMThread::Close</B></A> method. This method waits for the thread to exit, and then closes the thread handle. Your <B>ThreadProc</B> message must be guaranteed to exit, either on its own or in response to a <B>CallWorker</B> request. The destructor method also calls <B>Close</B>.</P>
+
+<P>The following example illustrates these steps:</P>
+
+<PRE class=syntax><CODE>class MyThread : public CAMThread
+{
+protected:
+    DWORD ThreadProc(void);
+};
+
+DWORD MyThread::ThreadProc()
+{
+    BOOL bShutDown = FALSE;
+    while (!bShutDown)
+    {
+        DWORD req = GetRequest();
+        printf("Request: %d\n", req);
+        bShutDown = (req == 0);
+        Reply(bShutDown ? S_FALSE : S_OK);
+    }
+    printf("Quitting Thread\n");
+    return 1;
+}
+
+void main()
+{
+    MyThread thread;
+    DWORD reply;
+    
+    thread.Create();
+    reply = thread.CallWorker(3);
+    reply = thread.CallWorker(0); // Thread exits.
+}
+</CODE></PRE>
+
+<P>In your derived class, you can also define member functions that validate the parameters to <B>CallWorker</B>. The following example shows a typical way to do this:</P>
+
+<PRE class=syntax><CODE>enum Command {CMD_INIT, CMD_RUN, CMD_STOP, CMD_EXIT};
+
+HRESULT Init(void)  { return CallWorker(CMD_INIT); }
+HRESULT Run(void)   { return CallWorker(CMD_RUN); }
+HRESULT Stop(void)  { return CallWorker(CMD_STOP); }
+HRESULT Exit(void)  { return CallWorker(CMD_EXIT); }
+</CODE></PRE>
+
+<P>The <B>CAMThread</B> class provides two critical sections as public member variables. Use <B><U>CAMThread::</U>m_AccessLock</B> to lock the thread from being accessed by other threads. (For example, the <B>Create</B> and <B>CallWorker</B> methods hold this lock, to serialize operations on the thread.) Use <A HREF="camthreadm_workerlock.htm"><B>CAMThread::m_WorkerLock</B></A> to lock data that is shared among threads.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Wxutil.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadm_hthread.htm"><B>m_hThread</B></A></TD>
+<TD width=50%>Handle to the thread.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadm_accesslock.htm"><B>m_AccessLock</B></A></TD>
+<TD width=50%>Critical section that locks the thread from being accessed by other threads.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadm_workerlock.htm"><B>m_WorkerLock</B></A></TD>
+<TD width=50%>Critical section that locks data shared among threads.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadcamthread.htm"><B>CAMThread</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadcamthread0.htm">~<B>CAMThread</B></A></TD>
+<TD width=50%>Destructor method. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadinitialthreadproc.htm"><B>InitialThreadProc</B></A></TD>
+<TD width=50%>Calls the <B>ThreadProc</B> method when the thread is created.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadcreate.htm"><B>Create</B></A></TD>
+<TD width=50%>Creates the thread.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadcallworker.htm"><B>CallWorker</B></A></TD>
+<TD width=50%>Signals the thread with a request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadclose.htm"><B>Close</B></A></TD>
+<TD width=50%>Waits for the thread to exit, then releases its resources.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadthreadexists.htm"><B>ThreadExists</B></A></TD>
+<TD width=50%>Queries whether the thread exists.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadgetrequest.htm"><B>GetRequest</B></A></TD>
+<TD width=50%>Waits for the next request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadcheckrequest.htm"><B>CheckRequest</B></A></TD>
+<TD width=50%>Checks if there is a request, without blocking.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadreply.htm"><B>Reply</B></A></TD>
+<TD width=50%>Replies to a request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadgetrequesthandle.htm"><B>GetRequestHandle</B></A></TD>
+<TD width=50%>Retrieves a handle to the event signaled by the <B>CallWorker</B> method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadgetrequestparam.htm"><B>GetRequestParam</B></A></TD>
+<TD width=50%>Retrieves the latest request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadcoinitializehelper.htm"><B>CoInitializeHelper</B></A></TD>
+<TD width=50%>Calls <B>CoInitializeEx</B> at the start of the thread.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Pure Virtual Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camthreadthreadproc.htm"><B>ThreadProc</B></A></TD>
+<TD width=50%>Thread procedure.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

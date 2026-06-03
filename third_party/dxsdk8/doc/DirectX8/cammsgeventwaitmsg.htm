@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CAMMsgEvent::WaitMsg</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cammsgeventwaitmsg"></A><SUP></SUP>CAMMsgEvent::WaitMsg</H3>
+
+<P>The <B>WaitMsg</B> method waits for the event to be signaled, while dispatching sent messages.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>BOOL WaitMsg(
+</B>    <B>DWORD</B> <I>dwTimeOut</I> <B>= INFINITE</B>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwTimeOut </I></P>
+
+<P class=indent>Optional time-out value, in milliseconds. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns TRUE if the event is signaled, or FALSE if the time-out occurred. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method calls the <B>PeekMessage</B> function to process messages. Call this method instead of <A HREF="cameventwait.htm"><B>CAMEvent::Wait</B></A> if your thread needs to process messages while waiting for an event. If the thread does not process messages and another thread sends a message, deadlock could occur.</P>
+
+<P>For example, suppose you create a thread and then block until the thread initializes. If the thread sends a message to your window by calling the <B>SendMessage</B> function, it will result in a deadlock. This is because <B>SendMessage</B> does not return until the message has been processed. Calling <B>WaitMsg</B> allows the <B>SendMessage</B> call to return, preventing the deadlock.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cammsgeventclass.htm"><B>CAMMsgEvent</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

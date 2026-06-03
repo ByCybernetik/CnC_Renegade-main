@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicGetLoader8::GetLoader</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicgetloader8_getloader_dxaudio"></A><SUP></SUP>IDirectMusicGetLoader8::GetLoader</H3>
+
+<P>The <B>GetLoader </B>method retrieves a pointer to the loader object that created the stream.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetLoader8(
+  IDirectMusicLoader ** </B><I>ppLoader</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppLoader</I></P>
+
+<P class=indent>Address of a variable that receives the <B>IDirectMusicLoader</B> interface pointer. Use <B>QueryInterface</B> to obtain <A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A>. The reference count of the interface is incremented.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return <A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_nointerface_dxaudio">E_NOINTERFACE</A>.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The following code example is from a file parser that finds a reference to an object that needs to be accessed by the loader.</P>
+
+<PRE class=syntax><CODE>HRESULT myGetReferencedObject(
+  DMUS_OBJECTDESC *pDesc,    // Descriptor already prepared.
+  IStream *pIStream,     // Stream being parsed.
+  IDirectMusicObject **ppIObject)  // Object to be accessed.
+{
+  IDirectMusicGetLoader *pIGetLoader;
+  IDirectMusicLoader *pILoader;
+  ppIObject = NULL;
+  HRESULT hr = pIStream-&gt;QueryInterface(
+     IID_IDirectMusicGetLoader,
+     (void **) &amp;pIGetLoader );
+  if (SUCCEEDED(hr))
+  {
+    hr = pIGetLoader-&gt;GetLoader(&amp;pILoader);
+    if (SUCCEEDED(hr))
+    {
+    hr = pILoader-&gt;GetObject(pDesc, IID_DirectMusicLoader,
+      (void**) ppIObject);
+    pILoader-&gt;Release();
+    }
+    pIGetLoader-&gt;Release();
+  }
+  return hr;
+}
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_custom_loading_dxaudio.htm">Custom Loading</A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicgetloader8_dxaudio.htm"><B>IDirectMusicGetLoader8</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMExtTransport Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="iamexttransportinterface"></A><SUP></SUP>IAMExtTransport Interface</H1>
+
+<P>The <B>IAMExtTransport</B> interface controls the transport on a VCR or camcorder. Applications can use this interface to play, record, or stop the transport; determine whether the transport contains media; and other transport-related functions. The implementation of this interface can vary, depending on the device. Some methods might return E_NOTIMPL if the device does not support them. </P>
+
+<P>This interface also contains methods for non-linear editing through <I>edit events</I> and <I>edit property sets</I>. Currently, DirectShow does not provide any filters or drivers that implement this part of the interface.</P>
+
+<P><B>Filter Developers: </B>Implement this interface if you are writing a filter that controls an external device with a transport, such as a VCR. If you implement this interface, you should implement the <A HREF="iamextdeviceinterface.htm"><B>IAMExtDevice</B></A> interface as well. </P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P>The DV camcorder driver, <A HREF="msdvdriver.htm">MSDV</A>, requires some additional constants that are defined in the header file Xprtdefs.h. </P>
+
+<P class=blue><B>Hardware Requirements</B></P>
+
+<P>To control an external VCR, certain hardware requirements are recommended. VCRs with an RS-422 serial interface require a special serial port card or an external RS-232-to-RS-422 adapter. In addition, for best performance, your computer should have a serial port card built with a 16550 high-performance UART to sustain higher baud rates, such as 38.4 baud. </P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IAMExtTransport</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportgetcapability.htm"><B>GetCapability</B></A> </TD>
+<TD width=50%>Retrieves the general capabilities of an external transport. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportput_mediastate.htm"><B>put_MediaState</B></A> </TD>
+<TD width=50%>Sets the current state of the media. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportget_mediastate.htm"><B>get_MediaState</B></A> </TD>
+<TD width=50%>Retrieves the current state of the media. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportput_localcontrol.htm"><B>put_LocalControl</B></A> </TD>
+<TD width=50%>Sets the state of the device to local or remote control. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportget_localcontrol.htm"><B>get_LocalControl</B></A> </TD>
+<TD width=50%>Retrieves the state of the device. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportgetstatus.htm"><B>GetStatus</B></A> </TD>
+<TD width=50%>Determines the status of the transport. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportgettransportbasicparameters.htm"><B>GetTransportBasicParameters</B></A> </TD>
+<TD width=50%>Retrieves the transport's basic parameter settings. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportsettransportbasicparameters.htm"><B>SetTransportBasicParameters</B></A> </TD>
+<TD width=50%>Sets the transport's basic parameters. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportgettransportvideoparameters.htm"><B>GetTransportVideoParameters</B></A> </TD>
+<TD width=50%>Retrieves the transport's video parameter settings. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportsettransportvideoparameters.htm"><B>SetTransportVideoParameters</B></A> </TD>
+<TD width=50%>Sets the video parameters for the transport. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportgettransportaudioparameters.htm"><B>GetTransportAudioParameters</B></A> </TD>
+<TD width=50%>Retrieves the transport's audio parameter settings. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportsettransportaudioparameters.htm"><B>SetTransportAudioParameters</B></A> </TD>
+<TD width=50%>Sets audio parameter settings for the transport. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportput_mode.htm"><B>put_Mode</B></A> </TD>
+<TD width=50%>Sets the movement of the transport to a new mode, such as play, stop, or record. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportget_mode.htm"><B>get_Mode</B></A> </TD>
+<TD width=50%>Retrieves the mode of the transport. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportput_rate.htm"><B>put_Rate</B></A> </TD>
+<TD width=50%>Sets the playback rate for variable-speed external devices. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportget_rate.htm"><B>get_Rate</B></A> </TD>
+<TD width=50%>Retrieves the playback rate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportgetchase.htm"><B>GetChase</B></A> </TD>
+<TD width=50%>Retrieves the status of chase mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportsetchase.htm"><B>SetChase</B></A> </TD>
+<TD width=50%>Enables or disables chase mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportgetbump.htm"><B>GetBump</B></A> </TD>
+<TD width=50%>Retrieves status of bump mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportsetbump.htm"><B>SetBump</B></A> </TD>
+<TD width=50%>Temporarily changes the speed of playback for synchronization of multiple external devices. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportget_anticlogcontrol.htm"><B>get_AntiClogControl</B></A> </TD>
+<TD width=50%>Determines if the anti-headclog control is enabled or disabled. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportput_anticlogcontrol.htm"><B>put_AntiClogControl</B></A> </TD>
+<TD width=50%>Enables or disables the transport's anti-headclog control. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportgeteditpropertyset.htm"><B>GetEditPropertySet</B></A> </TD>
+<TD width=50%>Retrieves the current state of an edit property set. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportseteditpropertyset.htm"><B>SetEditPropertySet</B></A> </TD>
+<TD width=50%>Registers an edit property set that describes a group of edit properties. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportgeteditproperty.htm"><B>GetEditProperty</B></A> </TD>
+<TD width=50%>Retrieves individual parameters and values associated with a particular edit property set. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportseteditproperty.htm"><B>SetEditProperty</B></A> </TD>
+<TD width=50%>Defines individual parameters and values associated with a particular edit property set. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportget_editstart.htm"><B>get_EditStart</B></A> </TD>
+<TD width=50%>Determines whether edit control is active. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamexttransportput_editstart.htm"><B>put_EditStart</B></A> </TD>
+<TD width=50%>Activates edit control. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

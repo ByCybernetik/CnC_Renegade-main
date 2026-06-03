@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>TIMECODE_SAMPLE Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="timecode_samplestructure"></A><SUP></SUP>TIMECODE_SAMPLE Structure</H1>
+
+<P>The <B>TIMECODE_SAMPLE</B> structure contains complete timecode information. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct tagTIMECODE_SAMPLE {
+    LONGLONG  qwTick;
+    TIMECODE  timecode;
+    DWORD     dwUser;
+    DWORD     dwFlags;
+} TIMECODE_SAMPLE;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>qwTick </B></P>
+
+<P class=indent>Reference time, in 100-nanosecond units. </P>
+
+<P class=dt><B>timecode </B></P>
+
+<P class=indent><A HREF="timecodestructure.htm"><B>TIMECODE</B></A> structure. </P>
+
+<P class=dt><B>dwUser </B></P>
+
+<P class=indent>Packed SMPTE userbits. </P>
+
+<P class=dt><B>dwFlags </B></P>
+
+<P class=indent>Timecode flag masks. Specify one or more of the following values. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_TIMECODE_FLAG_FCM</TD>
+<TD width=50%>Frame code mode; 0 = nondrop; 1 = drop. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_TIMECODE_FLAG_CF</TD>
+<TD width=50%>Color frame flag. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_TIMECODE_FLAG_FIELD</TD>
+<TD width=50%>Field flag. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_TIMECODE_FLAG_DF</TD>
+<TD width=50%>Drop frame flag (from flags in actual timecode on external media). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_TIMECODE_COLORFRAME</TD>
+<TD width=50%>Specifies frame in color sequence. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_TIMECODE_COLORSEQUENCE</TD>
+<TD width=50%>Duration in frames of complete sequence. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_TIMECODE_FILMSEQUENCE_TYPE</TD>
+<TD width=50%>One of the FILM_SEQUENCE_<I>XXX</I> defines. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_TIMECODE_READ</TD>
+<TD width=50%>Read SMPTE timecode; applies to DV camcorders.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_ATN_READ</TD>
+<TD width=50%>Read the absolute track number (ATN); applies to DV camcorders. This constant is defined in the header file Xprtdefs.h.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_RTC_READ</TD>
+<TD width=50%>Read the relative time counter (RTC); applies to MPEG camcorders. This constant is defined in the header file Xprtdefs.h.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The upper 16 bits in <B>dwFlags</B> are reserved for future use; set to zero. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="iamtimecodereadergettimecode.htm"><B>IAMTimecodeReader::GetTimecode</B></A></LI>
+
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

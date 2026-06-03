@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Type-2 Capture with Preview</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="type2capturewithpreview"></A><SUP></SUP>Type-2 Capture with Preview </H3>
+
+<P>To capture a type-2 file while previewing, use the filter graph shown in the following diagram.</P>
+
+<P><IMG SRC="dv2_cap.gif" ALT="Type-2 Capture with Preview " BORDER=0></P>
+
+<P>This graph is almost the same as the graph for type-1 capture. Instead of sending the interleaved stream directly to the AVI Mux filter, however, the graph routes it through the DV Splitter filter. The AVI Mux therefore receives two streams, an audio stream and a DV-encoded video stream. </P>
+
+<P>To build this graph, use the following code:</P>
+
+<PRE class=syntax><CODE>// Create the DV Splitter and add it to the filter graph.
+IBaseFilter *pDVSplit;
+hr = CoCreateInstance(CLSID_DVSplitter, 0, CLSCTX_INPROC_SERVER,
+    IID_IBaseFilter, reinterpret_cast&lt;void**&gt;)(&amp;pDVSplit));
+hr = pGraph-&gt;AddFilter(pDVSplit, L"DV Splitter");
+
+hr = pBuilder-&gt;SetOutputFileName(&amp;MEDIASUBTYPE_Avi,
+    OLESTR("C:\\Example2.avi"), &amp;pAviMux, 0);
+
+hr = pBuilder-&gt;RenderStream(&amp;PIN_CATEGORY_CAPTURE, &amp;MEDIATYPE_Interleaved, 
+    pDV, pDVSplit, pAviMux);
+hr = pBuilder-&gt;RenderStream(0, 0, pDVSplit, 0, pAviMux);
+hr = pBuilder-&gt;RenderStream(&amp;PIN_CATEGORY_PREVIEW, &amp;MEDIATYPE_Interleaved, 
+    pDV, 0, 0);
+</CODE></PRE>
+
+<P>Create the DV Splitter and add it to the filter graph. The first call to <B>RenderStream</B> routes the interleaved stream to the DV Splitter, and routes one stream from the DV Splitter to the AVI Mux filter. The second call to <B>RenderStream</B> routes the other stream from the DV Splitter to the AVI Mux. The last call to <B>RenderStream</B> renders the preview stream, as in the previous example. </P>
+
+</BODY>
+</HTML>

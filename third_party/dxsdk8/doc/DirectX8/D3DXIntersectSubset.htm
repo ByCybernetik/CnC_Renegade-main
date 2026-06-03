@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>D3DXIntersectSubset</TITLE>
+<META NAME="MS-HAID" CONTENT="d3dxintersectsubset_graphicsd3dx"></META>
+<META NAME="MS-HKWD" CONTENT="Functions (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3dxintersectsubset_graphicsd3dx"></A>D3DXIntersectSubset</H1>
+
+<P>Intersects the specified ray with the given mesh subset. This provides similar functionality to <A HREF="D3DXIntersect.htm">D3DXIntersect</a>. </P>
+
+<PRE class=syntax><B>HRESULT D3DXIntersectSubset(
+  LPD3DXBASEMESH</B>    <I> pMesh</I><B>,</B>
+<B>  DWORD</B>             <I> AttribId</I><B>,</B>  
+<B>  CONST D3DXVECTOR3*</B><I> pRayPos</I><B>,</B>
+<B>  CONST D3DXVECTOR3*</B><I> pRayDir</I><B>,</B>
+<B>  BOOL*</B>             <I> pHit</I><B>,</B>
+<B>  DWORD*</B>            <I> pFaceIndex</I><B>,</B>
+<B>  FLOAT*</B>            <I> pU</I><B>,</B>
+<B>  FLOAT*</B>            <I> pV</I><B>,</B>
+<B>  FLOAT*</B>            <I> pDist</I><B>,</B>
+<B>  LPD3DXBUFFER*</B>     <I> ppAllHits</I><B>,</B>
+<B>  DWORD*</B>            <I> pCountOfHits</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pMesh</I></DT>
+
+<DD>[in] Pointer to an <A HREF="../../Interfaces/ID3DXBaseMesh/id3dxbasemesh.htm"><B>ID3DXBaseMesh</B></A> interface, representing the mesh to be tested. The mesh must be attribute sorted.</DD>
+
+<DT><I>AttribId</I></DT>
+
+<DD>[in] Attribute identifier of the subset to intersect with.</DD>
+
+<DT><I>pRayPos</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Structures/d3dxvector3.htm"><B>D3DXVECTOR3</B></A> structure, specifying the origin coordinate of the ray.</DD>
+
+<DT><I>pRayDir</I></DT>
+
+<DD>[in] Pointer to a <B>D3DXVECTOR3</B> structure, specifying the direction of the ray.</DD>
+
+<DT><I>pHit</I></DT>
+
+<DD>[out] Pointer to a <B>BOOL</B>. If the ray intersects a triangular face on the mesh, this value will be set to TRUE. Otherwise, this value is set to FALSE.</DD>
+
+<DT><I>pFaceIndex</I></DT>
+
+<DD>[out] Pointer to an index value of the face closest to the ray origin, if <I>pHit</I> is TRUE.</DD>
+
+<DT><I>pU</I></DT>
+
+<DD>[out] Pointer to a barycentric hit coordinate, U.</DD>
+
+<DT><I>pV</I></DT>
+
+<DD>[out] Pointer to a barycentric hit coordinate, V.</DD>
+
+<DT><I>pDist</I></DT>
+
+<DD>[out] Pointer to a ray intersection parameter distance.
+</DD>
+
+<DT><I>ppAllHits</I></DT>
+
+<DD>[out] Array of D3DXINTERSECTINFO structures, representing all hits, not just closest hits.
+</DD>
+
+<DT><I>pCountOfHits</I></DT>
+
+<DD>[out] Number of elements in the array returned from <I>ppAllHits</i>.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the function succeeds, the return value is <A HREF="../../../D3D/returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P>If the function fails, the return value can be <A HREF="../../../D3D/returnvalues.htm#e_outofmemory_graphics">E_OUTOFMEMORY</A>.</P>
+
+<H4>Remarks</H4>
+
+<P>The <B>D3DXIntersectSubset</B> function provides a way to understand points in and around a triangle, independent of where the triangle is actually located. This function returns the resulting point by using the following equation: V1 + U(V2-V1) + V(V3-V1). </P>
+
+<P>Any point in the plane V1V2V3 can be represented by the barycentric coordinate (U,V). The parameter U controls how much V2 gets weighted into the result and the parameter V controls how much V3 gets weighted into the result. Lastly, 1-U-V controls how much V1 gets weighted into the result.</P>
+
+<P>Barycentric coordinates are a form of general coordinates. In this context, using barycentric coordinates simply represents a change in coordinate systems. What holds true for Cartesian coordinates holds true for barycentric coordinates.</P>
+
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3dx8mesh.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3dx8.lib.</P>
+
+</BODY>
+</HTML>

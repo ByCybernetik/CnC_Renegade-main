@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Private Surface Data</TITLE>
+<META NAME="MS-HAID" CONTENT="private_surface_data_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="private_surface_data_graphics"></A>Private Surface Data</H3>
+
+<P>You can store any kind of application-specific data with a surface. For example, a surface representing a map in a game might contain information about terrain.</P>
+
+<P>A surface can have more than one private data buffer. Each buffer is identified by a GUID that you supply when attaching the data to the surface.</P>
+
+<devlang value="cpp">
+<P>To store private surface data, use the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DSurface8/setprivatedata.htm"><B>IDirect3DSurface8::SetPrivateData</B></A> method, passing a pointer to the source buffer, the size of the data, and an application-defined GUID for the data. Optionally, the source data can exist in the form of a COM object; in this case, you pass a pointer to the object's <B>IUnknown</B> interface pointer and you set the D3DSPD_IUNKNOWNPOINTER flag.</P>
+
+<P><B>SetPrivateData</B> allocates an internal buffer for the data and copies it. You can then safely free the source buffer or object. The internal buffer or interface reference is released when <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DSurface8/freeprivatedata.htm"><B>IDirect3DSurface8::FreePrivateData</B></A> is called. This happens automatically when the surface is freed.</P>
+
+<P>To retrieve private data for a surface, you must allocate a buffer of the correct size and then call the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DSurface8/getprivatedata.htm"><B>IDirect3DSurface8::GetPrivateData</B></A> method, passing the GUID that was assigned to the data by <B>SetPrivateData</B>. You are responsible for freeing any dynamic memory you use for this buffer. If the data is a COM object, this method retrieves the <B>IUnknown</B> pointer.</P>
+</devlang>
+
+ 
+
+<P>If you don't know how big a buffer to allocate, first call <B>GetPrivateData</B> with zero in <I>SizeOfData. </I>If the method fails with D3DERR_MOREDATA, it returns the necessary number of bytes for the buffer in <I>SizeOfData</I>.</P>
+
+</BODY>
+</HTML>

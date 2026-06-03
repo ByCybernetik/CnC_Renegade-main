@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMVideoAccelerator::GetCompBufferInfo</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamvideoacceleratorgetcompbufferinfo"></A><SUP></SUP>IAMVideoAccelerator::GetCompBufferInfo</H3>
+
+<P>The <B>GetCompBufferInfo</B> method retrieves compressed buffer information.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetCompBufferInfo(
+</B>  <B>const GUID</B> <B>*</B><I>pGuid</I><B>,</B>
+  <B>const AMVAUncompDataInfo</B> <B>*</B><I>pamvaUncompDataInfo</I><B>,</B>
+  <B>LPDWORD</B> <I>pdwNumTypesCompBuffers</I><B>,</B>
+  <B>LPAMVACompBufferInfo</B> <I>pamvaCompBufferInfo</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pGuid</I></P>
+
+<P class=indent>[in] Pointer to a video accelerator format GUID.</P>
+
+<P class=dt><I>pamvaUncompDataInfo</I></P>
+
+<P class=indent>[in] Pointer to an <A HREF="amvauncompdatainfostructure.htm"><B>AMVAUncompDataInfo</B></A> structure containing the size and pixel format of the uncompressed data.</P>
+
+<P class=dt><I>pdwNumTypesCompBuffers</I></P>
+
+<P class=indent>[in] [out] Pointer to a variable of type DWORD. If <I>pamvaCompBufferInfo</I> is not NULL, this parameter receives the number of uncompressed buffer types. Otherwise, on input this parameter specifies the maximum number of compressed buffer types to return, and on output receives the actual number of compressed buffer types.</P>
+
+<P class=dt><I>pamvaCompBufferInfo</I></P>
+
+<P class=indent>[out] If non-NULL, then up to <I>pdwNumTypesCompBuffers</I> <B>AMVACompBufferInfo </B>structure are returned. This data includes the width, height, pixel format, and DirectDraw capabilities to be used to create the surface and the size in bytes the surface will occupy.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value that depends on the implementation of the interface. <B>HRESULT</B> can include one of the following standard constants, or other values not listed.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG </TD>
+<TD width=50%>Argument is invalid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_NOTIMPL</TD>
+<TD width=50%>Method is not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER </TD>
+<TD width=50%>Null pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Success.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method returns the information necessary to create a video accelerator surface of the required type using DirectDraw. A video accelerator driver may support multiple compressed buffer types (for instance, video accelerator data and Inverse Discrete Cosine Transfer [IDCT] data). </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamvideoacceleratorinterface.htm"><B>IAMVideoAccelerator</B> Interface</A></LI>
+
+	<LI><A HREF="amvacompbufferinfostructure.htm"><B>AMVACompBufferInfo</B> Structure</A></LI>
+</UL>
+
+</BODY>
+</HTML>

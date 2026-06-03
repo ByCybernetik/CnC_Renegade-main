@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Output Registers</TITLE>
+<META NAME="MS-HAID" CONTENT="output_registers_graphicsd3dx"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex shaders">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>vertex shader versions 1.0, 1.1</B>)</TD></TR>
+
+</TABLE>
+<H1><A NAME="output_registers_graphicsd3dx"></A>Output Registers</H1>
+
+<P>Vertex shader output registers provide the inputs to the rasterizer. Output data from the vertex shader arithmetic logic unit (ALU) is written into the output registers, which have write-only access. The following table identifies the output register types.</P>
+
+<TABLE>
+
+<TR> <TH>Name</TH>  <TH>Type</TH> <TH>I/O Permissions</TH> <TH>Count</TH> <TH>Versions</TH></TR>
+
+<TR> <TD><B>oD0, oD1</B></TD> <TD>Vertex color registers</TD> <TD>write-only</TD> <TD>2  4-D vectors</TD> <TD>1.0, 1.1</TD> </TR>
+<TR> <TD><B>oFog</B></TD>       <TD>Fog register</TD> <TD>write-only</TD> <TD>1 scalar float</TD> <TD>1.0, 1.1</TD> </TR>
+<TR> <TD><B>oPos</B></TD>       <TD>Position register</TD> <TD>write-only</TD> <TD>1   4-D vector</TD>  <TD>1.0, 1.1</TD>  </TR>
+<TR> <TD><B>oPts</B></TD>       <TD>Point size register</TD> <TD>write-only</TD> <TD>1  scalar float</TD> <TD>1.0, 1.1</TD> </TR>
+<TR> <TD><B>oT0 - oT7</B></TD> <TD>Texture coordinate registers</TD><TD>write-only</TD> <TD>8  4-D vectors</TD> <TD>1.0, 1.1</TD> </TR>
+</TABLE><BR>
+
+
+ 
+<P>Register names are preceded by a lowercase <b>o</b> (oh), indicating that the output registers are write-only.</P>
+
+
+<H3>Vertex Color Register - oD0, oD1</h3>
+
+<P>oD0 is the diffuse color register. oD1 is the specular color register. The oD0 value is interpolated and is written to the input color register 0 (v0) of the pixel shader. The oD1 value is interpolated and written to the input color register 1 (v1) of the pixel shader. For more information about pixel shader color registers, see <A HREF="../../Pixel/Registers/Registers.htm"><B>Registers</B></A>.</P>
+
+<H3>Fog Register - oFog</h3>
+
+<P>The output fog value registers. The value is the fog factor to be interpolated and then routed to the fog table. Only the scalar x-component of the fog is used. Values are clamped between zero and one before passing to the rasterizer.</P>
+
+<H3>Position Register - oPos</h3>
+
+<P>The output position registers. The value is the position in homogeneous clipping space. This value must be written by the vertex shader.</P>
+
+<H3>Point Size Register - oPts</h3>
+
+<P>The output point-size registers. Only the scalar x-component of the point size is used.</P>
+
+<H3>Texture Coordinate Register - oT0 - oT7</h3>
+
+<P>The output texture coordinates registers. Specifically, these are an array of output data registers that are iterated and used as texture coordinates by the texture sampling stages routing data to the pixel shader.</P>
+
+<p>When writing to a texture coordinate register, it is recommended to pass only as many floating point values as the dimension of the corresponding texture map. Control the values passed with a <A HREF="../Modifiers/modifiers.htm"><B>modifier</B></A>. For example, use .xy for a two-dimensional (2-D) texture map.</p>
+
+<p>When texture projection is enabled for a texture stage, all four floating point values must be written to the corresponding texture register.</p>
+
+<devlang value="cpp">
+<p>Any of the D3DTTFF* <A HREF="../../../CPP/D3D/Enums/D3DTextureTransformFlags.htm"><B>texture transform flags</B></A> should be zero when the programmable pipeline is being used.</p>
+</devlang>
+
+ 
+
+<BR>
+<p><B>Texture Coordinate Range</b></p>
+
+<p>Object vertex data supplies input texture coordinates. Objects that do not used tiled textures commonly have texture coordinates in the range [0,1]. Objects that use tiled textures, such as terrain, typically have texture coordinates that range from [-?,+?] where ? can be a large floating point number.</p>
+
+<devlang value="cpp">
+<p>Texture coordinate interpolation is performed on vertex data for rasterization. During rasterization, texture coordinates are interpolated between object vertices, modified by <A HREF="../../../../ProgrammersGuide/UsingDirect3D/Textures/TextureWrapping.htm">texture wrapping</A> and scaled by the texture size (also taking into account <A HREF="../../../../ProgrammersGuide/UsingDirect3D/Textures/Basic/TextureAddressModes/AddressModes.htm">texture address mode</A>) to produce an integer index. The index is then used to perform a texture lookup. <A HREF="../../../CPP/D3D/Structures/D3DCAPS8.htm">MaxTextureRepeat</A> can be used to determine how many times a texture can be tiled.</p>
+</devlang>
+
+<p>If texture coordinates are read directly into a pixel shader (using <A HREF="../../../Shader/Pixel/Instructions/texcoord.htm">texcoord</A> or <A HREF="../../../Shader/Pixel/Instructions/texcrd.htm">texcrd</A>), the texture coordinate range depends on the instruction and the pixel shader version. </p>
+
+
+</BODY>
+</HTML>

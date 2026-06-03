@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Instruction Flow</TITLE>
+<META NAME="MS-HAID" CONTENT="instruction_flow_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</b>)</TD></TR>
+</TABLE>
+<H2><A NAME="instruction_flow_graphics"></A>Instruction Flow</H2>
+
+
+<p>Pixel shader versions 1.0, 1.1, 1.2, and 1.3 allow four types of <A HREF="../Instructions/Instructions.htm">instructions</A>. The instructions must appear in the order shown below.</p>
+<IMG SRC="../../../../../Art/InstructionFlow.gif" alt="Pixel shader instruction flow diagram for versions 1.0-1.3">
+
+<br></br>
+
+<p>Pixel shader version 1.4 adds a phase instruction that allows double the number of texture addressing and arithmetic instructions. The shader is separated into phase 1 and phase 2 by a <A HREF="../Instructions/phase.htm">phase</A> marker. Each phase begins with up to six texture instructions, followed by up to eight arithmetic instructions. If a shader does not contain a phase marker, the shader behaves as if all the instructions are phase 2 instructions.</p>  
+
+<IMG SRC="../../../../../Art/InstructionFlowPhase.gif" alt="Pixel shader instruction flow diagram for version 1.4">
+
+<p>The structure of a pixel shader version 1.4 shader is therefore:</p>
+<ul>
+<li>Version instruction (ps.1.4)</li>
+<li>Constant instructions</li>
+<li>Up to six texture addressing instructions</li>
+<li>Up to eight arithmetic instructions</li>
+<li>Phase marker</li>
+<li>Up to six texture addressing instructions</li>
+<li>Up to eight arithmetic instructions</li>
+</ul>
+
+<p>The unfortunate side-effect of the phase transition is that the alpha component of temporary registers are unset or uninitialized during the transition. For additional information, see the <A HREF="../Instructions/Phase.htm">phase</A> instruction.</p>
+
+
+</BODY>
+</HTML>

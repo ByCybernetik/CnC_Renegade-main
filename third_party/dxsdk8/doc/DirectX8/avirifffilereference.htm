@@ -1,0 +1,367 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>AVI RIFF File Reference</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="avirifffilereference"></A><SUP></SUP>AVI RIFF File Reference</H1>
+
+<P>The Microsoft AVI file format is a RIFF file specification used with applications that capture, edit, and play back audio-video sequences. In general, AVI files contain multiple streams of different types of data. Most AVI sequences use both audio and video streams. A simple variation for an AVI sequence uses video data and does not require an audio stream. </P>
+
+<P>Modifications to the original AVI file specification made in the OpenDML AVI File Format Extensions are not discussed in this section. For further information on these extensions, see version 1.02 of the <I>OpenDML AVI File Format Extensions</I> published by the OpenDML AVI M-JPEG File Format Subcommittee, February 28, 1996. </P>
+
+<P>This section contains the following topics. 
+
+<UL type=disc>
+	<LI><A HREF="#aviriffform">AVI RIFF Form</A> </LI>
+
+	<LI><A HREF="#avimainheader">AVI Main Header</A> </LI>
+
+	<LI><A HREF="#avistreamheaders">AVI Stream Headers</A> </LI>
+
+	<LI><A HREF="#streamdatalistmovichunk">Stream Data (LIST 'movi' Chunk)</A> </LI>
+</UL>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="bitmapinfoheaderstructure.htm"><B>BITMAPINFOHEADER</B> Structure</A> </LI>
+
+	<LI><A HREF="waveformatexstructure.htm"><B>WAVEFORMATEX</B> Structure</A> </LI>
+</UL>
+
+
+
+<H3><A NAME="aviriffform"></A>AVI RIFF Form</H3>
+
+<P>AVI files use the AVI RIFF form. The AVI RIFF form is identified by the FOURCC (four-character code) 'AVI '. All AVI files include two mandatory LIST chunks. These chunks define the format of the stream and stream data. AVI files might also include an index chunk. This optional chunk specifies the location of data chunks within the file. An AVI file with these components has the following form: </P>
+
+<PRE class=syntax><CODE>RIFF ('AVI '
+      LIST ('hdrl'
+              .
+              .
+              .
+           )
+      LIST ('movi'
+              .
+              .
+              .
+           )
+      ['idx1'&lt;AVI Index&gt;]
+     )
+</CODE></PRE>
+
+<P>The LIST chunks and the index chunk are subchunks of the RIFF 'AVI ' chunk. The 'AVI ' chunk identifies the file as an AVI RIFF file. The LIST 'hdrl' chunk defines the format of the data and is the first required LIST chunk. The LIST 'movi' chunk contains the data for the AVI sequence and is the second required LIST chunk. The 'idx1' chunk is the index chunk. AVI files must keep these three components in the proper sequence. </P>
+
+<P>The LIST 'hdrl' and LIST 'movi' chunks use subchunks for their data. The following example shows the AVI RIFF form expanded with the chunks needed to complete the LIST 'hdrl' and LIST 'movi' chunks: </P>
+
+<PRE class=syntax><CODE>RIFF ('AVI '
+      LIST ('hdrl'
+            'avih'(&lt;Main AVI Header&gt;)
+            LIST ('strl'
+                  'strh'(&lt;Stream header&gt;)
+                  'strf'(&lt;Stream format&gt;)
+                  'strd'(&lt;additional header data&gt;)
+                  'strn'(&lt;Stream name&gt;)
+                  ...
+                 )
+             .
+             .
+             .
+           )
+
+      LIST ('movi'
+            {SubChunk | LIST ('rec '
+                              SubChunk1
+                              SubChunk2
+                                .
+                                .
+                                .
+                             )
+               .
+               .
+               .
+            }
+            .
+            .
+            .
+           )
+
+      ['idx1'&lt;AVI Index&gt;]
+     )
+</CODE></PRE>
+
+
+
+<H3><A NAME="avimainheader"></A>AVI Main Header</H3>
+
+<P>This and following sections describe the chunks contained in the LIST 'hdrl' and LIST 'movi' chunks. The 'idx1' chunk is not described in this document. For more information on the 'idx1' chunk and indexes in AVI files, see version 1.02 of the <I>OpenDML AVI File Format Extensions</I> published by the OpenDML AVI M-JPEG File Format Subcommittee, February 28, 1996. </P>
+
+<P>The file begins with the main header. In the AVI file, this header is identified by the 'avih' FOURCC (four-character code). The header contains global information for the entire AVI file, such as the number of streams within the file and the width and height of the AVI sequence. The AVI main header structure is defined as follows: </P>
+
+<PRE class=syntax><CODE>typedef struct {
+    DWORD dwMicroSecPerFrame;
+    DWORD dwMaxBytesPerSec;
+    DWORD dwReserved1;
+    DWORD dwFlags;
+    DWORD dwTotalFrames;
+    DWORD dwInitialFrames;
+    DWORD dwStreams;
+    DWORD dwSuggestedBufferSize;
+    DWORD dwWidth;
+    DWORD dwHeight;
+    DWORD dwReserved[4];
+} MainAVIHeader;
+</CODE></PRE>
+
+<P class=dt><B>dwMicroSecPerFrame </B></P>
+
+<P class=indent>Specifies the number of microseconds between frames. This value indicates the overall timing for the file.</P>
+
+<P class=dt><B>dwMaxBytesPerSec </B></P>
+
+<P class=indent>Specifies the approximate maximum data rate of the file. This value indicates the number of bytes per second the system must handle to present an AVI sequence as specified by the other parameters contained in the main header and stream header chunks.</P>
+
+<P class=dt><B>dwReserved1 </B></P>
+
+<P class=indent>Reserved. Set this to zero.</P>
+
+<P class=dt><B>dwFlags </B></P>
+
+<P class=indent>Contains any flags for the file. The following flags are defined. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AVIF_HASINDEX</TD>
+<TD width=50%>Indicates the AVI file has an 'idx1' chunk containing an index at the end of the file. For good performance, all AVI files should contain an index.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AVIF_MUSTUSEINDEX</TD>
+<TD width=50%>Indicates that the index, rather than the physical ordering of the chunks in the file, should be used to determine the order of presentation of the data. For example, you could use this to create a list of frames for editing.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AVIF_ISINTERLEAVED</TD>
+<TD width=50%>Indicates the AVI file is interleaved.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AVIF_WASCAPTUREFILE</TD>
+<TD width=50%>Indicates the AVI file is a specially allocated file used for capturing real-time video. Applications should warn the user before writing over a file with this flag set because the user probably defragmented this file.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AVIF_COPYRIGHTED</TD>
+<TD width=50%>Indicates the AVI file contains copyrighted data and software. When this flag is used, software should not permit the data to be duplicated.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwTotalFrames </B></P>
+
+<P class=indent>Specifies the total number of frames of data in the file.</P>
+
+<P class=dt><B>dwInitialFrames </B></P>
+
+<P class=indent>Specifies the initial frame for interleaved files. Noninterleaved files should specify zero. If you are creating interleaved files, specify the number of frames in the file prior to the initial frame of the AVI sequence in this member. For more information about the contents of this member, see "Special Information for Interleaved Files" in the Video for Windows Programmer's Guide.</P>
+
+<P class=dt><B>dwStreams </B></P>
+
+<P class=indent>Specifies the number of streams in the file. For example, a file with audio and video has two streams.</P>
+
+<P class=dt><B>dwSuggestedBufferSize </B></P>
+
+<P class=indent>Specifies the suggested buffer size for reading the file. Generally, this size should be large enough to contain the largest chunk in the file. If set to zero, or if it is too small, the playback software will have to reallocate memory during playback, which will reduce performance. For an interleaved file, the buffer size should be large enough to read an entire record, and not just a chunk.</P>
+
+<P class=dt><B>dwWidth </B></P>
+
+<P class=indent>Specifies the width of the AVI file in pixels.</P>
+
+<P class=dt><B>dwHeight </B></P>
+
+<P class=indent>Specifies the height of the AVI file in pixels.</P>
+
+<P class=dt><B>dwReserved </B></P>
+
+<P class=indent>Reserved. Set this array to zero.</P>
+
+
+
+<H3><A NAME="avistreamheaders"></A>AVI Stream Headers</H3>
+
+<P>One or more 'strl' chunks follow the main header. (A 'strl' chunk is required for each data stream.) These chunks contain information about the streams in the file. Each 'strl' chunk must contain a stream header and stream format chunk. Stream header chunks are identified by the FOURCC (four-character code) 'strh' and the stream format chunks are identified by the FOURCC 'strf'. In addition to the stream header and stream format chunks, the 'strl' chunk might also contain a stream-header data chunk and a stream name chunk. Stream-header data chunks are identified by the FOURCC 'strd'. Stream name chunks are identified by the FOURCC 'strn'. </P>
+
+<P>The stream header structure contains header information for a single stream of a file. </P>
+
+<PRE class=syntax><CODE>typedef struct {
+    FOURCC fccType;
+    FOURCC fccHandler;
+    DWORD  dwFlags;
+    DWORD  dwPriority;
+    DWORD  dwInitialFrames;
+    DWORD  dwScale;
+    DWORD  dwRate;
+    DWORD  dwStart;
+    DWORD  dwLength;
+    DWORD  dwSuggestedBufferSize;
+    DWORD  dwQuality;
+    DWORD  dwSampleSize;
+    RECT   rcFrame;
+} AVIStreamHeader;
+</CODE></PRE>
+
+<P>The stream header specifies the type of data the stream contains, such as audio or video, by means of a FOURCC. </P>
+
+<P class=dt><B>fccType </B></P>
+
+<P>Contains a FOURCC that specifies the type of the data contained in the stream. The following standard AVI values for video and audio are defined. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>'vids'</TD>
+<TD width=50%>Indicates the stream contains video data. The stream format chunk contains a <B>BITMAPINFO</B> structure that can include palette information.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>'auds'</TD>
+<TD width=50%>Indicates the stream contains audio data. The stream format chunk contains a <A HREF="waveformatexstructure.htm"><B>WAVEFORMATEX</B></A> structure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>'txts'</TD>
+<TD width=50%>Indicates the stream contains text data.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>fccHandler </B></P>
+
+<P class=indent>Optionally, contains a FOURCC that identifies a specific data handler. The data handler is the preferred handler for the stream. For audio and video streams, this specifies the installable compressor or decompressor.</P>
+
+<P class=dt><B>dwFlags </B></P>
+
+<P class=indent>Contains any flags for the data stream. The bits in the high-order word of these flags are specific to the type of data contained in the stream. The following standard flags are defined. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value </B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AVISF_DISABLED</TD>
+<TD width=50%>Indicates this stream should not be enabled by default.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AVISF_VIDEO_PALCHANGES</TD>
+<TD width=50%>Indicates this video stream contains palette changes. This flag warns the playback software that it will need to animate the palette.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwPriority </B></P>
+
+<P class=indent>Specifies priority of a stream type. For example, in a file with multiple audio streams, the one with the highest priority might be the default stream.</P>
+
+<P class=dt><B>dwInitialFrames </B></P>
+
+<P class=indent>Specifies how far audio data is skewed ahead of the video frames in interleaved files. Typically, this is about 0.75 seconds. If you are creating interleaved files, specify the number of frames in the file prior to the initial frame of the AVI sequence in this member. For more information about the contents of this member, see "Special Information for Interleaved Files" in the Video for Windows Programmer's Guide.</P>
+
+<P class=dt><B>dwScale </B></P>
+
+<P class=indent>Used with <B>dwRate</B> to specify the time scale that this stream will use. Dividing <B>dwRate</B> by <B>dwScale</B> gives the number of samples per second. For video streams, this rate should be the frame rate. For audio streams, this rate should correspond to the time needed for <B>nBlockAlign</B> bytes of audio, which for PCM audio simply reduces to the sample rate.</P>
+
+<P class=dt><B>dwRate </B></P>
+
+<P class=indent>See <B>dwScale</B>.</P>
+
+<P class=dt><B>dwStart </B></P>
+
+<P class=indent>Specifies the starting time of the AVI file. The units are defined by the <B>dwRate</B> and <B>dwScale</B> members in the main file header. Usually, this is zero, but it can specify a delay time for a stream that does not start concurrently with the file.</P>
+
+<P class=dt><B>dwLength </B></P>
+
+<P class=indent>Specifies the length of this stream. The units are defined by the <B>dwRate</B> and <B>dwScale</B> members of the stream's header.</P>
+
+<P class=dt><B>dwSuggestedBufferSize </B></P>
+
+<P class=indent>Specifies how large a buffer should be used to read this stream. Typically, this contains a value corresponding to the largest chunk present in the stream. Using the correct buffer size makes playback more efficient. Use zero if you do not know the correct buffer size.</P>
+
+<P class=dt><B>dwQuality </B></P>
+
+<P class=indent>Specifies an indicator of the quality of the data in the stream. Quality is represented as a number between 0 and 10,000. For compressed data, this typically represents the value of the quality parameter passed to the compression software. If set to &#0150;1, drivers use the default quality value.</P>
+
+<P class=dt><B>dwSampleSize </B></P>
+
+<P class=indent>Specifies the size of a single sample of data. This is set to zero if the samples can vary in size. If this number is nonzero, then multiple samples of data can be grouped into a single chunk within the file. If it is zero, each sample of data (such as a video frame) must be in a separate chunk. For video streams, this number is typically zero, although it can be nonzero if all video frames are the same size. For audio streams, this number should be the same as the <B>nBlockAlign</B> member of the <A HREF="waveformatexstructure.htm"><B>WAVEFORMATEX</B></A> structure describing the audio.</P>
+
+<P class=dt><B>rcFrame </B></P>
+
+<P class=indent>Specifies the destination rectangle for a text or video stream within the movie rectangle specified by the <B>dwWidth</B> and <B>dwHeight</B> members of the AVI main header structure. The <B>rcFrame</B> member is typically used in support of multiple video streams. Set this rectangle to the coordinates corresponding to the movie rectangle to update the whole movie rectangle. Units for this member are pixels. The upper-left corner of the destination rectangle is relative to the upper-left corner of the movie rectangle.</P>
+
+<P>The last eight members describe the playback characteristics of the stream. These factors include the playback rate (<B>dwScale</B> and <B>dwRate</B>), the starting time of the sequence (<B>dwStart</B>), the length of the sequence (<B>dwLength</B>), the size of the playback buffer (<B>dwSuggestedBuffer</B>), an indicator of the data quality (<B>dwQuality</B>), and the sample size (<B>dwSampleSize</B>). </P>
+
+<P>Some of the members in the stream header structure are also present in the main header structure. The data in the main header applies to the whole file, while the data in the stream header structure applies only to a stream. </P>
+
+<P>A stream format ('strf') chunk must follow a stream header ('strh') chunk. The stream format chunk describes the format of the data in the stream. For video streams, the information in this chunk is a <B>BITMAPINFO</B> structure (including palette information if appropriate). For audio streams, the information in this chunk is a <A HREF="waveformatexstructure.htm"><B>WAVEFORMATEX</B></A> structure. </P>
+
+<P>The 'strl' chunk might also contain an additional stream-header data ('strd') chunk. If used, this chunk follows the stream format chunk. The format and content of this chunk is defined by installable compression or decompression drivers. Typically, drivers use this information for configuration. Applications that read and write RIFF files do not need to decode this information. They transfer this data to and from a driver as a memory block. </P>
+
+<P>The optional 'strn' stream name chunk provides a zero-terminated text string describing the stream. (The AVI file functions can use this chunk to let applications identify the streams they want to access by their names.) </P>
+
+<P>An AVI player associates the stream headers in the LIST 'hdrl' chunk with the stream data in the LIST 'movi' chunk by using the order of the 'strl' chunks. The first 'strl' chunk applies to stream 0, the second applies to stream 1, and so forth. </P>
+
+<P>For example, if the first 'strl' chunk describes the wave audio data, the wave audio data is contained in stream 0. Similarly, if the second 'strl' chunk describes video data, then the video data is contained in stream 1. </P>
+
+
+
+<H3><A NAME="streamdatalistmovichunk"></A>Stream Data (LIST 'movi' Chunk)</H3>
+
+<P>Following the header information is a LIST 'movi' chunk that contains chunks of the actual data in the streams - that is, the pictures and sounds themselves. The data chunks can reside directly in the LIST 'movi' chunk or they might be grouped into 'rec' chunks. The 'rec' grouping implies that the grouped chunks should be read from disk all at once. This is used only for files specifically interleaved to play from CD-ROM. </P>
+
+<P>Like any RIFF chunk, the data chunks contain a FOURCC (four-character code) to identify the chunk type. A FOURCC is a 32-bit quantity represented as a sequence of one to four ASCII alphanumeric characters, padded on the right with blank characters. The FOURCC that identifies each chunk consists of the stream number and a two-character code that defines the type of information encapsulated in the chunk. For example, a waveform chunk is identified by a two-character code of 'wb'. If a waveform chunk corresponded to the second LIST 'hdrl' stream description, it would have a FOURCC of '01wb'. </P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>While two-character codes are a convenient way to describe a stream, do not expect them to be recognized by other applications. Use FOURCCs when creating a stream or transferring the information to other applications. </P>
+
+<P>Because all the format information is in the header, the audio data contained in these data chunks does not contain any information about its format. An audio data chunk has the following format (the ## in the format represents the stream identifier): </P>
+
+<PRE class=syntax><CODE>WAVE Bytes '##wb'
+     BYTE  abBytes[];
+</CODE></PRE>
+
+<P>Video data can be compressed or uncompressed DIBs. An uncompressed DIB has BI_RGB specified for the <B>biCompression</B> member in its associated <B>BITMAPINFO</B> structure. A compressed DIB has a value other than BI_RGB specified in the <B>biCompression</B> member. For more information about compression formats, see the description of the <A HREF="bitmapinfoheaderstructure.htm"><B>BITMAPINFOHEADER</B></A> data structure in the Microsoft Windows Programmer's Reference. </P>
+
+<P>A data chunk for an uncompressed DIB contains RGB video data. These chunks are identified by a two-character code of 'db' (db is an abbreviation for DIB bits). Data chunks for a compressed DIB are identified by a two-character code of 'dc' (dc is an abbreviation for DIB compressed). Neither data chunk will contain any header information about the DIBs. The data chunk for an uncompressed DIB has the following form: </P>
+
+<PRE class=syntax><CODE>DIB  Bits  '##db'
+     BYTE  abBits[];
+</CODE></PRE>
+
+<P>The data chunk for a compressed DIB has the following form. </P>
+
+<PRE class=syntax><CODE>Compressed DIB  Bits  '##dc'
+                BYTE  abBits[];
+</CODE></PRE>
+
+<P>Video data chunks can also define new palette entries used to update the palette during an AVI sequence.</P>
+
+<P>Text streams can use arbitrary two-character codes. </P>
+
+</BODY>
+</HTML>

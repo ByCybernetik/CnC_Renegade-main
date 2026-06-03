@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::Stop</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_stop_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::Stop</H3>
+
+<P>The <B>Stop </B>method stops playback of a segment or segment state.</P>
+
+<P>This method has been superseded by <A HREF="_dx_idirectmusicperformance8_stopex_dxaudio.htm"><B>IDirectMusicPerformance8::StopEx</B></A>, which can stop playback of a segment, segment state, or audiopath.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Stop(
+  IDirectMusicSegment* </B><I>pSegment</I><B>, </B>
+<B>  IDirectMusicSegmentState* </B><I>pSegmentState</I><B>, </B>
+<B>  MUSIC_TIME </B><I>mtTime</I><B>, </B>
+<B>  DWORD </B><I>dwFlags</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pSegment</I></P>
+
+<P class=indent>Segment to stop playing. All segment states based on this segment are stopped at <I>mtTime</I>. See Remarks.</P>
+
+<P class=dt><I>pSegmentState</I></P>
+
+<P class=indent>Segment state to stop playing. See Remarks.</P>
+
+<P class=dt><I>mtTime</I></P>
+
+<P class=indent>Time at which to stop the segment, segment state, or both. If the time is in the past or if 0 is passed in this parameter, the specified segment and segment states stop playing immediately.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>Flag that indicates when the stop should occur. Boundaries are in relation to the current primary segment. For a list of values, see <A HREF="_dx_idirectmusicperformance8_stopex_dxaudio.htm"><B>IDirectMusicPerformance8::StopEx</B></A>.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return <A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A>.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If <I>pSegment</I> and <I>pSegmentState</I> are both NULL, all music stops, and all currently cued segments are released. If either <I>pSegment</I> or <I>pSegmentState</I> is not NULL, only the requested segment states are removed from the performance. If both are non-NULL and DMUS_SEGF_DEFAULT is used, the default resolution from the <I>pSegment</I> is used.</P>
+
+<P>If you set all parameters to NULL or 0, everything stops immediately, and controller reset messages and note-off messages are sent to all mapped <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_dmus_segf_flags_dxaudio.htm"><B>DMUS_SEGF_FLAGS</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_playsegment_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegment</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_stopex_dxaudio.htm"><B>IDirectMusicPerformance8::StopEx</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

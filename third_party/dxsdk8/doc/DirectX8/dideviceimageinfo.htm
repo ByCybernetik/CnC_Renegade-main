@@ -1,0 +1,131 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIDEVICEIMAGEINFO</TITLE>
+<META NAME="MS-HAID" CONTENT="dideviceimageinfo_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dideviceimageinfo_dinput"></A>DIDEVICEIMAGEINFO</H1>
+
+<P>Carries information required to display a device image or an overlay image with a callout. This structure is passed to the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getimageinfo.htm"><B>IDirectInputDevice8::GetImageInfo</B></A> method as an array within a <A HREF="dideviceimageinfoheader.htm"><B>DIDEVICEIMAGEINFOHEADER</B></A><B> </B>structure.</P>
+
+<PRE class=syntax>typedef struct _DIDDEVICEIMAGEINFO {
+    TCHAR  tszImagePath[MAX_PATH];
+    DWORD  dwFlags;
+    // The following are valid if DIDIFT_OVERLAY is present
+    // in dwFlags
+    DWORD  dwViewID; 
+    RECT   rcOverlay; 
+    DWORD  dwObjID; 
+    DWORD  dwcValidPts;
+    POINT  rgptCalloutLine[5];
+    RECT   rcCalloutRect;
+    DWORD  dwTextAlign;
+} DIDEVICEIMAGEINFO, * LPDIDEVICEIMAGEINFO;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>tszImagePath</B></DT>
+
+<DD>Fully qualified path to the file that contains an image of the device. The file format is given in <B>dwFlags</B>. If no image is available for the device, this member will be set to NULL. If so, the application is responsible for enumerating controls on the device and displaying a default listing of actions to device controls (similar to the method used by most applications before Microsoft® DirectX® 8.0).</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>
+
+<DL>
+<DT>Flag that describes the intended use of the image.</DT>
+
+<DT>DIDIFT_CONFIGURATION</DT>
+
+<DD>The file is used to display the current configuration of actions on the device. Overlay image coordinates are relative to the upper-left corner of the configuration image.</DD>
+
+<DT>DIDIFT_OVERLAY</DT>
+
+<DD>The file (if provided) is an overlay for a configuration image. The <B>dwViewID</B>, <B>rcOverlay</B>, <B>dwObjID</B>, <B>rgptCalloutLine</B>, <B>rcCalloutRect</B>, and <B>dwTextAlign</B> members are valid and contain data used to display the overlay and callout information for a single control on the device. If no file is provided (null path string), all other pertinent members are relevant except <B>rcOverlay</B>.</DD>
+</DL>
+</DD>
+
+<DT><B>dwViewID</B></DT>
+
+<DD>For device view images (DIDIFT_CONFIGURATION), this is the ID of the device view. For device control overlays (DIDIFT_OVERLAY), this value refers to the device view (by ID) over which an image and callout information should be displayed.</DD>
+
+<DT><B>rcOverlay</B></DT>
+
+<DD>Rectangle, using coordinates relative to the top-left pixel of the device configuration image, in which the overlay image should be painted. This member is valid only if the DIDIFT_OVERLAY flag is present in <B>dwFlags</B>.</DD>
+
+<DT><B>dwObjID</B></DT>
+
+<DD>Control identifier, as a combination of DIDFT_* flags and an instance value, to which an overlay image corresponds for this device. Applications use the DIDFT_GETINSTANCE and DIDFT_GETTYPE macros to decode this value to its constituent parts. This member is valid only if the DIDIFT_OVERLAY flag is present in <B>dwFlags</B>. </DD>
+
+<DT><B>dwcValidPts</B></DT>
+
+<DD>Number of points in the array at <B>rgptCalloutLine</B>.</DD>
+
+<DT><B>rgptCalloutLine</B></DT>
+
+<DD>Array of <B>POINT</B> structures that specify coordinates of the points describing a callout line. A callout line connects a device control to a caption for the game action. Each line can have from one to four segments. This member is valid only if the DIDIFT_OVERLAY flag is present in <B>dwFlags</B>.</DD>
+
+<DT><B>rcCalloutRect</B></DT>
+
+<DD><B>RECT</B> structure that describes the rectangle in which the game action string is displayed. If the string cannot fit within the rectangle, the application is responsible for handling clipping. This member is valid only if the DIDIFT_OVERLAY flag is present in <B>dwFlags</B>.</DD>
+
+<DT><B>dwTextAlign</B></DT>
+
+<DD>DWORD value that specifies the alignment of the text in the rectangle described by the <B>rcCalloutRect</B> member. Must be one horizontal alignment flag combined with one vertical alignment flag.
+
+<P>The following horizontal alignment flags are defined.
+
+
+<DL>
+<DT>DIDAL_LEFTALIGNED</DT>
+
+<DD>     Text is aligned on the left border.</DD>
+
+<DT>     DIDAL_CENTERED</DT>
+
+<DD>     Text is horizontally centered.</DD>
+
+<DT>     DIDAL_RIGHTALIGNED</DT>
+
+<DD>     Text is aligned on the right border.</DD>
+</DL>
+
+
+<P>The following vertical alignment flags are defined.
+
+
+<DL>
+<DT>DIDAL_MIDDLE</DT>
+
+<DD>     The text is vertically centered.</DD>
+
+<DT>     DIDAL_TOPALIGNED</DT>
+
+<DD>     The text is aligned on the top border.</DD>
+
+<DT>     DIDAL_BOTTOMALIGNED </DT>
+
+<DD>     The text is aligned on the bottom border.
+</DD>
+</DL>
+
+
+<P>This member is valid only if the DIDIFT_OVERLAY flag is present in <B>dwFlags</B>. 
+</DD>
+</DL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

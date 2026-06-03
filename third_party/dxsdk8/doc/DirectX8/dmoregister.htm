@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMORegister</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="dmoregister"></A><SUP></SUP>DMORegister</H3>
+
+<P>The <B>DMORegister</B> function registers a DMO.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P>Declared in Dmoreg.h; include Dmo.h. Link to Msdmo.lib.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT DMORegister(
+</B>   <B>LPCWSTR</B> <I>szName</I><B>,</B>
+   <B>REFCLSID</B> <I>clsidDMO</I><B>,</B>
+   <B>REFGUID</B> <I>guidCategory</I><B>,</B>
+   <B>DWORD</B> <I>dwFlags</I><B>,</B>
+   <B>DWORD</B> <I>cInTypes</I><B>,</B>
+   <B>const DMO_PARTIAL_MEDIATYPE</B> <I>*pInTypes</I>,
+   <B>DWORD</B> <I>cOutTypes</I><B>,</B>
+   <B>const DMO_PARTIAL_MEDIATYPE</B> <I>*pOutTypes</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>szName</I></P>
+
+<P class=indent>NULL-terminated string that contains a descriptive name for the DMO. Names longer than 79 characters might be truncated.</P>
+
+<P class=dt><I>clsidDMO</I></P>
+
+<P class=indent>Class identifier (CLSID) of the DMO.</P>
+
+<P class=dt><I>guidCategory</I></P>
+
+<P class=indent>GUID that specifies the category of the DMO. See <A HREF="dmoguids.htm">DMO GUIDs</A> for a list of category GUIDs.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>Bitwise combination of zero or more flags from the <A HREF="dmo_register_flagsenumeration.htm"><B>DMO_REGISTER_FLAGS</B></A> enumeration.</P>
+
+<P class=dt><I>cInTypes</I></P>
+
+<P class=indent>Number of input media types to register. Can be zero.</P>
+
+<P class=dt><I>pInTypes</I></P>
+
+<P class=indent>Pointer to an array of <A HREF="dmo_partial_mediatypestructure.htm"><B>DMO_PARTIAL_MEDIATYPE</B></A> structures that specify the input media types. The size of the array is specified in the <I>cInTypes</I> parameter.</P>
+
+<P class=dt><I>cOutTypes</I></P>
+
+<P class=indent>Number of output media types to register.</P>
+
+<P class=dt><I>pOutTypes</I></P>
+
+<P class=indent>Pointer to an array of DMO_PARTIAL_MEDIATYPE structures that specify the output media types. The size of the array is specified in the <I>cOutTypes</I> parameter. Can be zero.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Result Code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>Invalid argument</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This function adds information about a DMO to the registry. Applications or software components can use this information to locate the DMOs they need to use, by calling the <A HREF="dmoenum.htm"><B>DMOEnum</B></A> function. For example, to encode a video stream, you would search in the DMOCATEGORY_VIDEO_ENCODER category for a DMO whose media types matched your requirements.</P>
+
+<P>The media types registered by this function are only for the purpose of finding the DMO. They do not necessarily match the types returned by the <A HREF="imediaobjectgetinputtype.htm"><B>IMediaObject::GetInputType</B></A> and <A HREF="imediaobjectgetoutputtype.htm"><B>IMediaObject::GetOutputType</B></A> methods. For example, a decoder might register just its main input types. After the DMO is created and its input type has been set, its <B>GetOutputType</B> method will return all of the decompressed types it can generate.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="dmoregistrationfunctions.htm">DMO Registration Functions</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

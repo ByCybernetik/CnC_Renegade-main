@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 4: Creating an Effect</TITLE>
+<META NAME="MS-HAID" CONTENT="step_4_creating_an_effect_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_4_creating_an_effect_dinput"></A>Step 4: Creating an Effect</H3>
+
+<P>If the <I>EffectFound</I> value is no longer FALSE after effect enumeration, you can safely assume that Microsoft® DirectInput® has found support for at least one effect of the periodic type you requested by passing the DIEFT_PERIODIC flag. Knowing the effect GUID, you can now create the effect object.</P>
+
+<P>Before calling the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_createeffect.htm"><B>IDirectInputDevice8::CreateEffect</B></A> method, you set up the following arrays and structures.
+
+<UL>
+	<LI>An array of axes that will be involved in the effect. For a joystick, this array normally consists of the identifiers for the x-axis and the y-axis.</LI>
+
+	<LI>An array of values for setting the direction. The values differ according to both the number of axes and whether you want to use polar, spherical, or Cartesian coordinates. For a full explanation, see <A HREF="../../Using/ForceFeedback/EffectDirection.htm">Effect Direction</A>.</LI>
+
+	<LI>A structure of type-specific parameters. In the example, because you are creating a periodic effect, this is of type <A HREF="../../CPP_Ref/Structs/diperiodic.htm"><B>DIPERIODIC</B></A>.</LI>
+
+	<LI>A <A HREF="../../CPP_Ref/Structs/dienvelope.htm"><B>DIENVELOPE</B></A> structure for defining an <A HREF="../../../Glossary/e.htm#envelope_glos" CLASS="POPUP">envelope</A> to be applied to the effect.</LI>
+
+	<LI>A <A HREF="../../CPP_Ref/Structs/dieffect.htm"><B>DIEFFECT</B></A> structure to contain the basic parameters for the effect.</LI>
+</UL>
+
+<P>Arrays can be initialized when they, along with the structures, are declared.</P>
+
+<PRE>DWORD      dwAxes[2] = {DIJOFS_X, DIJOFS_Y};
+LONG       lDirection[2] = {0, 0};
+ 
+DIPERIODIC diPeriodic;      // type-specific parameters
+DIENVELOPE diEnvelope;      // envelope
+DIEFFECT   diEffect;        // general parameters
+ </PRE>
+
+<P>Next, initialize the type-specific parameters. The values in this example create a full-force periodic effect with a period of one-twentieth of a second.</P>
+
+<PRE>diPeriodic.dwMagnitude = DI_FFNOMINALMAX; 
+diPeriodic.lOffset = 0; 
+diPeriodic.dwPhase = 0; 
+diPeriodic.dwPeriod = (DWORD)(0.05 * DI_SECONDS); 
+ </PRE>
+
+<P>To produce an effect of the chain-saw motor trying to start, briefly coughing into life, and then slowly dying, you set an envelope with an <A HREF="../../../Glossary/a.htm#attack_glos" CLASS="POPUP">attack</A> time of one-half second and a <A HREF="../../../Glossary/f.htm#fade_glos" CLASS="POPUP">fade</A> time of one second. </P>
+
+<PRE>diEnvelope.dwSize = sizeof(DIENVELOPE);
+diEnvelope.dwAttackLevel = 0; 
+diEnvelope.dwAttackTime = (DWORD)(0.5 * DI_SECONDS); 
+diEnvelope.dwFadeLevel = 0; 
+diEnvelope.dwFadeTime = (DWORD)(1.0 * DI_SECONDS); 
+ </PRE>
+
+<P>Next, set up the basic effect parameters. These include flags to determine how the directions and device objects (buttons and axes) are identified, the sample period and gain for the effect, and pointers to the other data that you have just prepared. You also associate the effect with the joystick's fire button so that it is automatically played whenever that button is pressed. </P>
+
+<PRE>diEffect.dwSize = sizeof(DIEFFECT); 
+diEffect.dwFlags = DIEFF_POLAR | DIEFF_OBJECTOFFSETS; 
+diEffect.dwDuration = (DWORD)(2 * DI_SECONDS);
+ 
+diEffect.dwSamplePeriod = 0;               // = default 
+diEffect.dwGain = DI_FFNOMINALMAX;         // no scaling
+diEffect.dwTriggerButton = DIJOFS_BUTTON0;
+diEffect.dwTriggerRepeatInterval = 0;      
+diEffect.cAxes = 2; 
+diEffect.rgdwAxes = dwAxes; 
+diEffect.rglDirection = &amp;lDirection[0]; 
+diEffect.lpEnvelope = &amp;diEnvelope; 
+diEffect.cbTypeSpecificParams = sizeof(diPeriodic);
+diEffect.lpvTypeSpecificParams = &amp;diPeriodic;  
+ </PRE>
+
+<P>Finally, you can create the effect.</P>
+
+<PRE>LPDIRECTINPUTEFFECT  g_lpdiEffect;  // global effect object
+ 
+hr = g_lpDIDevice-&gt;CreateEffect(
+                     guidEffect,     // GUID from enumeration
+                     &amp;diEffect,      // where the data is
+                     &amp;g_lpdiEffect,  // where to put interface pointer
+                     NULL);          // no aggregation
+if (FAILED(hr)) 
+{
+    return hr;
+}
+ </PRE>
+
+<P>Note that, by default, the effect is downloaded to the device as soon as it has been created, provided that the device is in an acquired state at the exclusive cooperative level. You should now be able to compile, run, press the fire button, and feel the sputtering of a chain saw that's out of gas.</P>
+
+<P>After creating an effect object, go to <A HREF="Step5PlayingInfiniteEffect.htm">Step 5: Playing an Infinite Effect</A>.</P>
+
+</BODY>
+</HTML>

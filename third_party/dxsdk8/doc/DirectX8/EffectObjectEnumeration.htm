@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Effect Object Enumeration</TITLE>
+<META NAME="MS-HAID" CONTENT="effect_object_enumeration_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="force feedback [DirectInput], effect object enumeration">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<devlang value="cpp">
+<H3><A NAME="effect_object_enumeration_dinput"></A>Effect Object Enumeration</H3>
+
+<P>When you need to examine or manipulate all the effects you have created, you can use the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumcreatedeffectobjects.htm"><B>IDirectInputDevice8::EnumCreatedEffectObjects</B></A> method. As no flags are currently defined for this method, you cannot restrict the enumeration to particular kinds of effects; all effects will be enumerated.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;This method enumerates created effects, not effects supported by a device. For more information on the distinction between the two, see <A HREF="EffectEnumeration.htm">Effect Enumeration</A>.</P>
+
+<P>Like other Microsoft® DirectInput® enumerations, the <B>EnumCreatedEffectObjects</B> method requires a callback function. This standard callback is documented with the placeholder name <A HREF="../../CPP_Ref/Callback/dienumcreatedeffectobjectscallback.htm"><B>DIEnumCreatedEffectObjectsCallback</B></A>, but you can use a different name. The function is called for each effect enumerated. Within the function, you can perform any processing you want. However, it is not safe to create a new effect while enumeration is going on.</P>
+
+<P>The following is a skeletal example of the callback function. The <I>pvRef</I> parameter of the callback can be any 32-bit value; in this case, it is a pointer to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8.htm"><B>IDirectInputDevice8</B></A> interface that is performing the enumeration.</P>
+
+<PRE>HRESULT  hr;
+ 
+BOOL CALLBACK DIEnumCreatedEffectObjectsCallback(
+                             LPDIRECTINPUTEFFECT peff, LPVOID pvRef);
+{
+    LPDIRECTINPUTDEVICE pdid = (IDirectInputDevice*)pvRef;  
+                                        // Pointer to calling device
+    DIEFFECT            diEffect;      // Params for created effect
+    
+    diEffect.dwSize = sizeof(DIEFFECTINFO);
+    peff-&gt;GetParameters(&amp;diEffect, DIEP_ALLPARAMS);
+    // Check or set parameters, or do anything else.
+    .
+    .
+    .
+}  // End of callback
+ </PRE>
+
+<P>Here's the call that sets the enumeration in motion, passing in the DirectInputDevice pointer <I>lpdid</I>:</P>
+
+<PRE>hr = lpdid-&gt;EnumCreatedEffectObjects(           
+         &amp;DIEnumCreatedEffectObjectsCallback,
+         &amp;lpdid, 0);
+</PRE>
+</devlang>
+
+</BODY>
+</HTML>

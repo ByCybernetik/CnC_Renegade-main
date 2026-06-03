@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Pin Categories</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="pincategories"></A><SUP></SUP>Pin Categories</H3>
+
+<P>A capture filter can have multiple output pins, each with a different purpose. For example, some capture filters have separate pins for capture and preview. Others deliver closed-captioned data in addition to a primary video stream. The function of a pin is identified by a kernel-streaming property set. For the complete list of defined pin categories, see <A HREF="pinpropertyset.htm">Pin Property Set</A>. This section discusses the following categories: </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Category GUID</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>PIN_CATEGORY_CAPTURE</TD>
+<TD width=50%>Capture pin</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>PIN_CATEGORY_PREVIEW</TD>
+<TD width=50%>Preview pin</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>PIN_CATEGORY_VIDEOPORT</TD>
+<TD width=50%>Video port (VP) pin</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>PIN_CATEGORY_CC</TD>
+<TD width=50%>Closed-captioned pin</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>PIN_CATEGORY_VBI </TD>
+<TD width=50%>Vertical blanking interval (VBI) pin</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>PIN_CATEGORY_VIDEOPORT_VBI</TD>
+<TD width=50%>Video port pin for VBI</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>PINNAME_VIDEO_NABTS_CAPTURE</TD>
+<TD width=50%>Hardware slicing pin for NABTS data</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>PINNAME_VIDEO_CC_CAPTURE</TD>
+<TD width=50%>Hardware slicing pin for CC data</TD>
+</TR>
+</TABLE><BR>
+
+<P>Every capture filter has at least one capture pin. It may also have a preview pin or a video port pin, but never both. Filters can have multiple capture pins and preview pins, each delivering a separate media type. Thus, a single filter might have video and audio capture pins, <I>plus</I> video and audio preview pins. Closed captioning and VBI are both used in television. DVD uses CC but not VBI. If the pins are hardware slicing pins, they must be connected directly to pins of the corresponding category on the <A HREF="ccdecoderfilter.htm">CC Decoder</A>, <A HREF="nabtsfecvbicodecfilter.htm">NABTS/FEC VBI Codec</A> or <A HREF="wstcodec.htm">WST Codec</A> filters. See the reference pages for these filters for more information.</P>
+
+<P>To determine a pin's category, call the <A HREF="ikspropertysetget.htm"><B>IKsPropertySet::Get</B></A> method. The GUID of the property set is AMPROPSETID_Pin&nbsp; and the property identifier is AMPROPERTY_PIN_CATEGORY (). The following code example shows how to query the pin:</P>
+
+<PRE class=syntax><CODE>IPin *pPin; // Pointer to an output pin on a capture filter.
+IKsPropertySet *pKs;
+HRESULT hr = pPin-&gt;QueryInterface(IID_IKsPropertySet, (void **)&amp;pKs);
+if (SUCCEEDED(hr))
+{
+    GUID PinCategory;
+    DWORD cbReturned;
+    hr = pKs-&gt;Get(AMPROPSETID_Pin, AMPROPERTY_PIN_CATEGORY, NULL, 0, 
+                        &amp;PinCategory, sizeof(GUID), &amp;cbReturned);
+    if (SUCCEEDED(hr))
+    {
+        // PinCategory now contains the category GUID.
+    }
+    pKs-&gt;Release();
+}
+</CODE></PRE>
+
+<P>For more information about property sets, refer to the Microsoft® Windows® Driver Development Kit (DDK) documentation.</P>
+
+</BODY>
+</HTML>

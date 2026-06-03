@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Activating Video Control Features</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="activatingvideocontrolfeatures"></A><SUP></SUP>Activating Video Control Features</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>Applications work with two separate collections of features. One contains the features available, and the other contains the features that are currently active. The "features available" collection is read-only and is obtained through the <B>FeaturesAvailable</B> property on the <B>MSVidCtl</B> object. It always contains the three features listed in the table below. The application enumerates through those features and populates a new collection of its own creation that contains the features that will be active. It then passes this collection to the Video Control in the <B>FeaturesActive</B> property. The Video Control will use this collection to create a new filter graph or to modify an existing one. There is no need to create a FeaturesActive collection unless an application actually requires the features. As mentioned previously, the Conditional Access feature is always enabled by default and cannot be disabled.</P>
+
+<P>The FeaturesActive collection remains in effect even when you change inputs. Features are identified by their class ID strings, which are listed in the following table. The friendly name string is the string that is returned from the <A HREF="viddevicename.htm"><B>IMSVidDevice.Name</B></A> property.</P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Feature</B></TD>
+<TD class=blue width=33%><B>Class ID String</B></TD>
+<TD class=blue width=34%><B>Friendly Name String</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Data Services</TD>
+<TD width=33%>{334125C0-77E5-11D3-B653-00C04F79498E}</TD>
+<TD width=34%>BDA IPSink</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Conditional Access</TD>
+<TD width=33%>{1600F101-6666-4F66-B1E2-BF3C9FBB9BA6}</TD>
+<TD width=34%>Conditional Access</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Closed Captioning</TD>
+<TD width=33%>{7F9CB14D-48E4-43B6-9346-1AEBC39C64D3}</TD>
+<TD width=34%>Line 21 Decoder</TD>
+</TR>
+</TABLE><BR>
+
+<P>The following code shows one way to create an ActiveFeatures collection and use it to configure the Video Control:</P>
+
+<PRE class=syntax><CODE>' Create variables with easy-to-remember names to hold the GUIDs.
+strDS = "{334125C0-77E5-11D3-B653-00C04F79498E}"
+strCA = "{1600F101-6666-4F66-B1E2-BF3C9FBB9BA6}"
+strCC = "{7F9CB14D-48E4-43B6-9346-1AEBC39C64D3}"
+
+' Create our two "features" collections.
+Dim colFeaturesActive
+Set colFeaturesActive = CreateObject("MSVidCtl.MSVidFeatures")
+Dim colFeaturesAvailable
+Set colFeaturesAvailable = objVidCtl.FeaturesAvailable
+
+' Here we specify Data Services
+For Each MSVidFeature in colFeaturesAvailable 
+    If (MSVidFeature.ClassID = strDS)Then
+       colFeaturesActive.Add MSVidFeature
+    End if
+Next
+
+objVidCtl.FeaturesActive = colFeaturesActive
+</CODE></PRE>
+
+</BODY>
+</HTML>

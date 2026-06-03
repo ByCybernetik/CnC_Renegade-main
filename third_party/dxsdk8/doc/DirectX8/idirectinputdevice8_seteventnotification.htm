@@ -1,0 +1,198 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInputDevice8::SetEventNotification</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinputdevice8_seteventnotification_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="SetEventNotification (IDirectInputDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinputdevice8_seteventnotification_dinput"></A>IDirectInputDevice8::SetEventNotification</H1>
+
+<P>Specifies an event that is to be set when the device state changes. It is also used to turn off event notification.</P>
+
+<PRE class=syntax><B>HRESULT SetEventNotification(
+  HANDLE</B><I> hEvent  </I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>hEvent</I></DT>
+
+<DD>Handle to the event that is to be set when the device state changes. Microsoft® DirectInput® uses the Microsoft® Win32® <B>SetEvent</B> function on the handle when the state of the device changes. If the <I>hEvent</I> parameter is NULL, notification is disabled. 
+
+<P>The application can create the handle as either a manual-reset or autoreset event by using the Microsoft® Win32® <B>CreateEvent</B> function. If the event is created as an autoreset event, the operating system automatically resets the event once a wait has been satisfied. If the event is created as a manual-reset event, it is the application's responsibility to call the Win32 <B>ResetEvent</B> function to reset it. DirectInput does not call the Win32 <B>ResetEvent</B> function for event notification handles. Most applications create the event as an automatic-reset event.
+
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK or <A HREF="../../return_values.htm#di_polleddevice_dinput">DI_POLLEDDEVICE</A>.</P>
+
+<P>If the method fails, the return value can be one of the following error values:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_acquired_dinput">DIERR_ACQUIRED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_handleexists_dinput">DIERR_HANDLEEXISTS</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notinitialized_dinput">DIERR_NOTINITIALIZED</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>A device state change is defined as any of the following:
+
+<UL>
+	<LI>A change in the position of an axis</LI>
+
+	<LI>A change in the state (pressed or released) of a button</LI>
+
+	<LI>A change in the direction of a POV control</LI>
+
+	<LI>Loss of acquisition</LI>
+</UL>
+
+<P>Do not call the Win32 <B>CloseHandle</B> function on the event while it has been selected into a DirectInputDevice object. You must call this method with the <I>hEvent</I> parameter set to NULL before closing the event handle.</P>
+
+<P>The event notification handle cannot be changed while the device is acquired. If the function is successful, the application can use the event handle like any other Win32 event handle.</P>
+
+<P>The following code example checks whether the handle is currently set without blocking:</P>
+
+<PRE>dwResult = WaitForSingleObject(hEvent, 0); 
+if (dwResult == WAIT_OBJECT_0) { 
+    // Event is set. If the event was created as 
+    // autoreset, it has also been reset. 
+} 
+</PRE>
+
+<P>The following code example illustrates blocking indefinitely until the event is set. This behavior is strongly discouraged because the thread does not respond to the system until the wait is satisfied. In particular, the thread does not respond to Windows® messages.</P>
+
+<PRE>dwResult = WaitForSingleObject(hEvent, INFINITE); 
+if (dwResult == WAIT_OBJECT_0) { 
+    // Event has been set. If the event was created 
+    // as autoreset, it has also been reset. 
+} 
+</PRE>
+
+<P>The following code example illustrates a typical application loop for a non-message-based application that uses two events:.</P>
+
+<PRE>HANDLE ah[2] = { hEvent1, hEvent2 }; 
+ 
+while (TRUE) { 
+ 
+    dwResult = MsgWaitForMultipleObjects(2, ah, FALSE, 
+                        INFINITE, QS_ALLINPUT); 
+    switch (dwResult) { 
+    case WAIT_OBJECT_0: 
+        // Event 1 has been set. If the event was created as
+        // autoreset, it has also been reset. 
+        ProcessInputEvent1(); 
+        break; 
+ 
+    case WAIT_OBJECT_0 + 1: 
+        // Event 2 has been set. If the event was created as
+        // autoreset, it has also been reset. 
+        ProcessInputEvent2(); 
+        break; 
+ 
+    case WAIT_OBJECT_0 + 2: 
+        // A Windows message has arrived. Process 
+        // messages until there aren't any more. 
+        while(PeekMessage(&amp;msg, NULL, 0, 0, PM_REMOVE)){ 
+            if (msg.message == WM_QUIT) { 
+                goto exitapp; 
+            } 
+            TranslateMessage(&amp;msg); 
+            DispatchMessage(&amp;msg); 
+        } 
+        break; 
+ 
+    default: 
+        // Unexpected error. 
+        Panic(); 
+        break; 
+    } 
+} </PRE>
+
+<P>The following code example illustrates a typical message loop for a message-based application that uses two events:</P>
+
+<PRE>HANDLE ah[2] = { hEvent1, hEvent2 }; 
+DWORD dwWait = 0; 
+ 
+while (TRUE) { 
+ 
+    dwResult = MsgWaitForMultipleObjects(2, ah, FALSE, 
+                                         dwWait, QS_ALLINPUT); 
+    dwWait = 0; 
+ 
+    switch (dwResult) { 
+    case WAIT_OBJECT_0: 
+        // Event 1 has been set. If the event was 
+        // created as autoreset, it has also 
+        // been reset. 
+        ProcessInputEvent1(); 
+        break; 
+ 
+    case WAIT_OBJECT_0 + 1: 
+        // Event 2 has been set. If the event was 
+        // created as autoreset, it has also 
+        // been reset. 
+        ProcessInputEvent2(); 
+        break; 
+ 
+    case WAIT_OBJECT_0 + 2: 
+        // A Windows message has arrived. Process 
+        // messages until there aren't any more. 
+        while(PeekMessage(&amp;msg, NULL, 0, 0, PM_REMOVE)){ 
+            if (msg.message == WM_QUIT) { 
+                goto exitapp; 
+            } 
+            TranslateMessage(&amp;msg); 
+            DispatchMessage(&amp;msg); 
+        } 
+        break; 
+ 
+    default: 
+        // No input or messages waiting. 
+        // Do a frame of the game. 
+        // If the game is idle, tell the next wait 
+        // to wait indefinitely for input or a message. 
+        if (!DoGame()) { 
+            dwWait = INFINITE; 
+        } 
+        break; 
+    } 
+} </PRE>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../../../Using/DeviceData/PollingEventNotification.htm">Polling and Event Notification</A> </P>
+
+</BODY>
+</HTML>

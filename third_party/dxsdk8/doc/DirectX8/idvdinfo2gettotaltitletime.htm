@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdInfo2::GetTotalTitleTime</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdinfo2gettotaltitletime"></A><SUP></SUP>IDvdInfo2::GetTotalTitleTime</H3>
+
+<P>The <B>GetTotalTitleTime</B> method retrieves the total playback time for the current title. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetTotalTitleTime(
+</B>  <B>DVD_HMSF_TIMECODE</B> <B>*</B><I>pTotalTime</I><B>,</B>
+  <B>ULONG</B> <B>*</B><I>pulTimeCodeFlags</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pTotalTime</I></P>
+
+<P class=indent>[out] Pointer to a variable of type <A HREF="dvd_hmsf_timecodestructure.htm"><B>DVD_HMSF_TIMECODE</B></A> that receives the total time in hours, minutes, seconds, and frames. </P>
+
+<P class=dt><I>pulTimeCodeFlags</I></P>
+
+<P class=indent>[out] Pointer to a variable of type ULONG that receives a <A HREF="dvd_timecode_flagsenumeration.htm"><B>DVD_TIMECODE_FLAGS</B></A> value indicating the frame rate at which the disc was authored to play. Specify NULL if you don't want to receive the timecode information. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns one of the following <B>HRESULT</B> values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code </B></TD>
+<TD class=blue width=50%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_DVD_INVALIDDOMAIN</TD>
+<TD width=50%>The <A HREF="dvdnavigatorfilter.htm">DVD Navigator</A> is not in the title domain.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_DVD_NON_ONE_SEQUENTIAL</TD>
+<TD width=50%>The title is not a one sequential video title.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The total title time is the time required to play the title sequentially, not counting any stills, pauses, and so on.</P>
+
+<P>This method is for use only with <I>one sequential video titles</I>, which are titles such as movies in which each chapter automatically branches to the next chapter so that the entire title plays continuously without stopping. <I>Nonsequential video titles</I> are titles whose chapters do not automatically play one after another. Because of variations in how DVD authors encode time information on nonsequential video titles, do not use this method to determine the total time for such titles. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdinfo2interface.htm"><B>IDvdInfo2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

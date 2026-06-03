@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 2: Rendering a Mesh Object</TITLE>
+<META NAME="MS-HAID" CONTENT="step_2_rendering_a_mesh_object_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Tutorials (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_2_rendering_a_mesh_object_graphics"></A>Step 2: Rendering a Mesh Object</H3>
+
+<P>In step 1 the mesh was loaded and is now ready to be rendered. It is divided into a subset for each material that was loaded for the mesh. To render each subset, the mesh is rendered in a loop. The first step in the loop is to set the material for the subset, as shown in the following code fragment.</P>
+
+<PRE>g_pd3dDevice-&gt;SetMaterial( &amp;g_pMeshMaterials[i] );
+</PRE>
+
+<P>The second step in the loop is to set the texture for the subset, as shown in the following code fragment.</P>
+
+<PRE>g_pd3dDevice-&gt;SetTexture( 0, g_pMeshTextures[i] );
+</PRE>
+
+<P>After setting the material and texture, the subset is drawn with the <A HREF="../../../../../Reference/CPP/D3DX/Interfaces/ID3DXBaseMesh/drawsubset.htm"><B>ID3DXBaseMesh::DrawSubset</B></A> method, as shown in the following code fragment.</P>
+
+<PRE>g_pMesh-&gt;DrawSubset( i );
+</PRE>
+
+<P>The <B>DrawSubset</B> method takes a <B>DWORD</B> that specifies which subset of the mesh to draw. This sample uses a value that is incremented each time the loop runs.</P>
+
+<P>After using a mesh, it is important to properly remove the mesh from memory, as described in <A HREF="step3.htm">Step 3: Unloading a Mesh Object</A>.</P>
+
+</BODY>
+</HTML>

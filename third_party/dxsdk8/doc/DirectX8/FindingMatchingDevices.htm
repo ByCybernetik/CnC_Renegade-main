@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Finding Matching Devices</TITLE>
+<META NAME="MS-HAID" CONTENT="finding_matching_devices_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="action mapping [DirectInput], matching devices">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="finding_matching_devices_dinput"></A>Finding Matching Devices</H3>
+
+<P>After you define the application actions and the virtual controls or device objects to which these actions are to be mapped, the next step is to enumerate devices on the system to find those that best support the desired virtual controls.</P>
+
+<devlang value="cpp">
+<P>To do so, pass the <A HREF="../../CPP_Ref/Structs/diactionformat.htm"><B>DIACTIONFORMAT</B></A> structure to <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevicesbysemantics.htm"><B>IDirectInput8::EnumDevicesBySemantics</B></A>. This method works in much the same way as <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A> and takes a similar callback function.</P>
+</devlang>
+
+ 
+
+<P>Devices that have been configured by the user to match certain controls are always enumerated first. For example, if a user has configured a wheel as the primary steering device for driving games, then the wheel is enumerated first whenever devices that support DIAXIS_DRIVINGR_STEER are requested, taking precedence over other capable devices such as joysticks that have not been configured by the user. Otherwise, the order in which available devices are enumerated is determined by the degree to which they match the requested controls.  However, the order in which devices are enumerated by Microsoft&reg; DirectInput&reg; is not guaranteed.</P>
+
+
+<devlang value="cpp">
+<P>In the enumeration callback, you can retrieve the default action mapping for each device, change any mappings you don't like, give the user an opportunity to reconfigure the device, and apply the action map. These steps are covered in <A HREF="ConfiguringActionMap.htm">Configuring the Action Map</A>. Flags returned in the <A HREF="../../CPP_Ref/Callback/dienumdevicesbysemanticscallback.htm"><B>DIEnumDevicesBySemanticsCallback</B></A> will provide information about why a particular device was enumerated. These flags will indicate whether a device has been used recently, is newly installed, or will accept mappings of priority 1 or priority 2 controls.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

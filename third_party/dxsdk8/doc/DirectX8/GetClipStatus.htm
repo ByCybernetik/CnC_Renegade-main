@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3DDevice8::GetClipStatus</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3ddevice8_getclipstatus_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+
+<META NAME="MS-HKWD" CONTENT="GetClipStatus (IDirect3DDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3ddevice8_getclipstatus_graphics"></A>IDirect3DDevice8::GetClipStatus</H1>
+
+<P>Retrieves the clip status.</P>
+
+<PRE class=syntax><B>HRESULT GetClipStatus(
+  D3DCLIPSTATUS8* </B><I>pClipStatus</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pClipStatus</I></DT>
+
+<DD>[out] Pointer to a <A HREF="../../Structures/d3dclipstatus8.htm"><B>D3DCLIPSTATUS8</B></A> structure that describes the clip status. 
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is <A HREF="../../returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P><A HREF="../../returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A> is returned if the argument is invalid.</P>
+
+<H4>Remarks</H4>
+<p>When clipping is enabled during vertex processing (by <A HREF="ProcessVertices.htm">ProcessVertices</A>, <A HREF="DrawPrimitive.htm">DrawPrimitive</A>, or other drawing functions), Microsoft&reg; Direct3D&reg; computes a clip code for every vertex. The clip code is a combination of D3DCS_* bits. When a vertex is outside a particular clipping plane, the corresponding bit is set in the clipping code. Direct3D maintains the clip status using <A HREF="../../Structures/D3DClipStatus8.htm">D3DClipStatus8</A>, which has <I>ClipUnion</i> and <i>ClipIntersection members</i>. ClipUnion is a bitwise "OR" of all vertex clip codes and ClipIntersection is a bitwise "AND" of all vertex clip codes. Initial values are zero for ClipUnion and 0xFFFFFFFF for ClipIntersection. When D3DRS_CLIPPING is set to FALSE, ClipUnion and ClipIntersection are set to zero. Direct3D updates the clip status during drawing calls. To compute clip status for a particular object, set ClipUnion and ClipIntersection to their initial value and continue drawing.</p>
+
+<p>Clip status is not updated by DrawRectPatch and DrawTriPatch because there is no software emulation for them.</p>
+
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="setclipstatus.htm"><B>IDirect3DDevice8::SetClipStatus</B></A><B> </B></P>
+
+</BODY>
+</HTML>

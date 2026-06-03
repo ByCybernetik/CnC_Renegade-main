@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>VMRRenderPrefs Enumeration</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="vmrrenderprefsenumeration"></A><SUP></SUP>VMRRenderPrefs Enumeration</H1>
+
+<P>The <B>VMRRenderPrefs</B> enumeration type is used with the <A HREF="ivmrfilterconfiggetrenderingprefs.htm"><B>IVMRFilterConfig::GetRenderingPrefs</B></A> and <A HREF="ivmrfilterconfigsetrenderingprefs.htm"><B>IVMRFilterConfig::SetRenderingPrefs</B></A> methods to get and set basic rendering preferences.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P>Requires Microsoft® Windows® XP.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef enum {
+  RenderPrefs_ForceOffscreen               = 0x00000001,
+  RenderPrefs_ForceOverlays                = 0x00000002,
+  RenderPrefs_AllowOverlays                = 0x00000000,
+  RenderPrefs_AllowOffscreen               = 0x00000000,
+  RenderPrefs_DoNotRenderColorKeyAndBorder = 0x00000008,
+  RenderPrefs_RestrictToInitialMonitor     = 0x00000010,
+  RenderPrefs_PreferAGPMemWhenMixing       = 0x00000020,
+  RenderPrefs_Mask                         = 0x0000003f
+} VMRRenderPrefs;
+</CODE></PRE>
+
+<P class=blue><B>Elements</B></P>
+
+<P class=dt>RenderPrefs_ForceOffscreen</P>
+
+<P class=indent>Indicates that the VMR should use only offscreen surfaces for rendering.</P>
+
+<P class=dt>RenderPrefs_ForceOverlays</P>
+
+<P class=indent>Indicates that the VMR should fail if no overlay surfaces are available.</P>
+
+<P class=dt>RenderPrefs_AllowOverlays</P>
+
+<P class=indent>Indicates that the VMR should use overlays if they are available. Should not be used by new applications.</P>
+
+<P class=dt>RenderPrefs_AllowOffscreen</P>
+
+<P class=indent>Indicates that the VMR should use offscreen surfaces if no overlays are available. Should not be used by new applications.</P>
+
+<P class=dt>RenderPrefs_DoNotRenderColorKeyAndBorder</P>
+
+<P class=indent>Indicates that the application is responsible for painting the color keys.</P>
+
+<P class=dt>RenderPrefs_RestrictToInitialMonitor</P>
+
+<P class=indent>Indicates that the VMR should output only to the initial monitor.</P>
+
+<P class=dt>RenderPrefs_PreferAGPMemWhenMixing</P>
+
+<P class=indent>Indicates that the VMR should attempt to use AGP memory when allocating texture surfaces.</P>
+
+<P class=dt>RenderPrefs_Mask</P>
+
+<P class=indent>Bitwise OR of all of the above flags</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>By default the VMR tries to allocate DirectDraw texture surfaces from Video Memory and falls back to AGP memory if there is no Video Memory remaining to fulfill the allocation. In order for the VMR to use AGP memory, the graphics card must have some basic support for blitting from AGP memory to Video Memory.</P>
+
+</BODY>
+</HTML>

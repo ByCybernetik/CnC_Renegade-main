@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating the Performance</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_creating_the_performance_dxaudio"></A><SUP></SUP>Creating the Performance</H1>
+
+<P>The performance object is the overall manager of playback. Among the tasks it performs are the following:
+
+<UL type=disc>
+	<LI>Managing ports and audiopaths</LI>
+
+	<LI>Mapping channels to audiopaths</LI>
+
+	<LI>Playing and stopping segments</LI>
+
+	<LI>Dispatching messages</LI>
+
+	<LI>Managing tools and timing</LI>
+</UL>
+
+<P>Most applications have a single performance object, but it is possible to have more than one performance with different parameters, such as master tempo or volume.</P>
+
+<P>The following code example creates a performance and obtains a pointer to the <A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A> interface:</P>
+
+<PRE class=syntax><CODE>IDirectMusicPerformance8* pPerf;
+ 
+if (FAILED(CoCreateInstance(
+    CLSID_DirectMusicPerformance,
+    NULL,
+    CLSCTX_INPROC, 
+    IID_IDirectMusicPerformance8,
+    (void**)&amp;pPerf
+  )))
+{
+  pPerf = NULL;
+}
+</CODE></PRE>
+
+<P>After the performance is created, it must be initialized. If your application is using audiopaths, as is recommended, you must call the <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A> method. Applications using the earlier channel-to-port mapping model call <A HREF="_dx_idirectmusicperformance8_init_dxaudio.htm"><B>IDirectMusicPerformance8::Init</B></A> instead. For more information, see <A HREF="_dx_migrating_from_ports_to_audiopaths_dxaudio.htm">Migrating from Ports to Audiopaths</A>.</P>
+
+<P>An important part of initialization is the creation of a DirectMusic object. You can pass an existing <A HREF="_dx_idirectmusic8_dxaudio.htm"><B>IDirectMusic8</B></A> interface pointer to <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A>, but in most cases it is more convenient to have <B>InitAudio</B> create the DirectMusic object. You can also choose whether or not to retrieve a pointer to the <B>IDirectMusic8</B> interface, depending on how much control you need over ports and the master clock. Most applications don't need access to the methods of <B>IDirectMusic8</B> and can pass NULL as the <I>ppDirectMusic</I> parameter of <B>InitAudio</B>.</P>
+
+<P><B>InitAudio</B> can also take an existing DirectSound object. DirectSound manages the sound data after it leaves the synthesizer. In most cases you can let <B>InitAudio</B> create this object. You don't need an interface to it unless you intend to use DirectSound for other purposes such as creating a DirectSoundCapture object or for playing waves directly into buffers rather than through the DirectMusic performance.</P>
+
+<P>By passing a <A HREF="_dx_dmus_audioparams_dxaudio.htm"><B>DMUS_AUDIOPARAMS</B></A> structure to <B>InitAudio</B>, the application can request synthesizer capabilities or set a synthesizer other than the default one. Most applications don't need to do this.</P>
+
+<P>The following code example initializes the performance without retrieving pointers to the DirectMusic and DirectSound objects. It creates a standard default audiopath with 16 <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr> and all available features on the port. </P>
+
+<PRE class=syntax><CODE>// hWnd is the application window handle 
+ 
+if (SUCCEEDED(pPerf-&gt;InitAudio(NULL, NULL, hWnd, 
+    DMUS_APATH_SHARED_STEREOPLUSREVERB, 16, 
+    DMUS_AUDIOF_ALL, NULL)))
+{
+  // Performance initialized.
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,206 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBasePropertyPage Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbasepropertypageclass"></A><SUP></SUP>CBasePropertyPage Class</H3>
+
+<P><IMG SRC="cprop01.gif" ALT="CBasePropertyPage Class Hierarchy" BORDER=0></P>
+
+<P>The <B>CBasePropertyPage</B> class is an abstract class for implementing a property page. Use this class if you are writing a filter (or other object) that supports property pages.</P>
+
+<P>A property page is a COM object, so you must generate a GUID for the class identifier (CLSID) and provide an entry in the <A HREF="cfactorytemplateclass.htm"><B>CFactoryTemplate</B></A> array. For more information, see <A HREF="directshowandcom.htm">DirectShow and COM</A>. The following example shows a typical class factory entry:</P>
+
+<PRE class=syntax><CODE>CFactoryTemplate g_Templates[] =
+{   
+    { 
+        L"My Property Page",
+        &amp;CLSID_MyPropPage,
+        CMyProp::CreateInstance
+    },
+    /* Also include the template for your filter (not shown). */
+};
+</CODE></PRE>
+
+<P>Your filter must expose the <B>ISpecifyPropertyPages</B> interface. This interface contains a single method, <B>GetPages</B>, which returns the CLSID of the property page. The following example shows how to implement this method:</P>
+
+<PRE class=syntax><CODE>STDMETHODIMP CMyFilter::GetPages(CAUUID *pPages)
+{
+    pPages-&gt;cElems = 1;
+    pPages-&gt;pElems = reinterpret_cast&lt;GUID*&gt;(CoTaskMemAlloc(sizeof(GUID)));
+    if (pPages-&gt;pElems == NULL) 
+    {
+        return E_OUTOFMEMORY;
+    }
+    *(pPages-&gt;pElems) = CLSID_MyPropPage;
+    return S_OK;
+} 
+</CODE></PRE>
+
+<P>Remember to override the filter's <B>NonDelegatingQueryInterface</B> method as well. For more information, see <A HREF="directshowandcom.htm">DirectShow and COM</A> and <A HREF="inondelegatingunknownbaseclassesutilfuncts.htm"><B>INonDelegatingUnknown</B></A>. </P>
+
+<P>Next, create the dialog as a resource in your project, and create a string resource that holds the dialog title. Both of these resource IDs are parameters to the <B>CBasePropertyPage</B> constructor. Keeping the title string in a resource makes it easier to localize your property page.</P>
+
+<P>The <B>CBasePropertyPage</B> class provides a framework for the <B>IPropertyPage</B> interface. This framework calls a number of virtual methods, including <A HREF="cbasepropertypageonactivate.htm"><B>CBasePropertyPage::OnActivate</B></A>, <A HREF="cbasepropertypageonapplychanges.htm"><B>CBasePropertyPage::OnApplyChanges</B></A>, and so on. In the base class, these methods simply return S_OK. Your derived class will need to override some or all of these virtual methods. For details, see the remarks for the individual methods.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Cprop.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagem_bdirty.htm"><B>m_bDirty</B></A></TD>
+<TD width=50%>Indicates whether any of the properties have changed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagem_dialogid.htm"><B>m_DialogId</B></A></TD>
+<TD width=50%>Resource identifier for the dialog.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagem_dlg.htm"><B>m_Dlg</B></A></TD>
+<TD width=50%>Handle to the dialog window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagem_hwnd.htm"><B>m_hwnd</B></A></TD>
+<TD width=50%>Handle to the dialog window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagem_ppagesite.htm"><B>m_pPageSite</B></A></TD>
+<TD width=50%>Pointer to the <B>IPropertyPageSite</B> interface of the property page site.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagem_titleid.htm"><B>m_TitleId</B></A></TD>
+<TD width=50%>Resource identifier for a string that contains the dialog title.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagecbasepropertypage.htm"><B>CBasePropertyPage</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagecbasepropertypage_oqgk.htm"><B>~CBasePropertyPage</B></A></TD>
+<TD width=50%>Destructor method. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypageonactivate.htm"><B>OnActivate</B></A></TD>
+<TD width=50%>Called when the property page is activated. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypageonapplychanges.htm"><B>OnApplyChanges</B></A></TD>
+<TD width=50%>Called when the user applies changes to the property page. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypageonconnect.htm"><B>OnConnect</B></A></TD>
+<TD width=50%>Provides an <B>IUnknown</B> pointer to the object associated with the property page. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypageondeactivate.htm"><B>OnDeactivate</B></A></TD>
+<TD width=50%>Called when the dialog box window is destroyed. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypageondisconnect.htm"><B>OnDisconnect</B></A></TD>
+<TD width=50%>Called when the property page should release the associated object. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypageonreceivemessage.htm"><B>OnReceiveMessage</B></A></TD>
+<TD width=50%>Called when the dialog box receives a message. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IPropertyPage Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypageactivate.htm"><B>Activate</B></A></TD>
+<TD width=50%>Creates the dialog box window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypageapply.htm"><B>Apply</B></A></TD>
+<TD width=50%>Applies the current property page values to the object associated with the property page</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagedeactivate.htm"><B>Deactivate</B></A></TD>
+<TD width=50%>Destroys the dialog window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagegetpageinfo.htm"><B>GetPageInfo</B></A></TD>
+<TD width=50%>Retrieves information about the property page.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagehelp.htm"><B>Help</B></A></TD>
+<TD width=50%>Invokes the property page help.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypageispagedirty.htm"><B>IsPageDirty</B></A></TD>
+<TD width=50%>Indicates whether the property page has changed since it was activated or since the most recent call to <B>IPropertyPage::Apply</B>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagemove.htm"><B>Move</B></A></TD>
+<TD width=50%>Positions and resizes the dialog box.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagesetobjects.htm"><B>SetObjects</B></A></TD>
+<TD width=50%>Provides <B>IUnknown</B> pointers for the objects associated with the property page.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagesetpagesite.htm"><B>SetPageSite</B></A></TD>
+<TD width=50%>Initializes the property page.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypageshow.htm"><B>Show</B></A></TD>
+<TD width=50%>Shows or hides the dialog box.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepropertypagetranslateaccelerator.htm"><B>TranslateAccelerator</B></A></TD>
+<TD width=50%>Instructs the property page to process a keystroke.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

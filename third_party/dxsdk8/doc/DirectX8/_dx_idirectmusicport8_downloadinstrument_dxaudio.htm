@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPort8::DownloadInstrument</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicport8_downloadinstrument_dxaudio"></A><SUP></SUP>IDirectMusicPort8::DownloadInstrument</H3>
+
+<P>The <B>DownloadInstrument </B>method downloads an instrument to the <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> device. Downloading an instrument means handing the data that makes up the instrument to the DLS device. This includes <nobr><a ID="PopUp" HREF="#directxaudio:articulation" CLASS="PopLink"><U>articulation</U></a></nobr> data and all waves needed by the instrument. To save wave space, only waves and articulation required for a range are downloaded. The method returns an <B>IDirectMusicDownloadedInstrument8</B> interface pointer, which is later used to unload the instrument.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT DownloadInstrument(
+  IDirectMusicInstrument* </B><I>pInstrument,</I>
+  <B>IDirectMusicDownloadedInstrument** </B><I>ppDownloadedInstrument,</I>
+<B>  DMUS_NOTERANGE* </B><I>pNoteRanges</I><B>,</B>
+<B>  DWORD </B><I>dwNumNoteRanges</I><B>;</B>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pInstrument</I></P>
+
+<P class=indent>Pointer to the <A HREF="_dx_idirectmusicinstrument8_dxaudio.htm"><B>IDirectMusicInstrument8</B></A> interface of the instrument whose data is downloaded.</P>
+
+<P class=dt><I>ppDownloadedInstrument</I></P>
+
+<P class=indent>Address of a variable that receives a pointer to the <A HREF="_dx_idirectmusicdownloadedinstrument8_dxaudio.htm"><B>IDirectMusicDownloadedInstrument8</B></A> interface.</P>
+
+<P class=dt><I>pNoteRanges</I></P>
+
+<P class=indent>Address of an array of <A HREF="_dx_dmus_noterange_dxaudio.htm"><B>DMUS_NOTERANGE</B></A><B> </B>structures. Each entry in the array specifies a contiguous range of MIDI note messages to which the instrument must respond. An instrument region is downloaded only if at least one note in that region is specified in the <B>DMUS_NOTERANGE</B> structures. </P>
+
+<P class=dt><I>dwNumNoteRanges</I></P>
+
+<P class=indent>Number of <B>DMUS_NOTERANGE</B> structures in the array pointed to by <I>pNoteRanges</I>. If this value is set to 0, the <I>pNoteRanges</I> parameter is ignored, and all regions and wave data for the instrument are downloaded.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_outofmemory_dxaudio">E_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_notimpl_dxaudio">E_NOTIMPL</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>To prevent memory loss, the instrument must be unloaded by calling both <A HREF="_dx_idirectmusicport8_unloadinstrument_dxaudio.htm"><B>IDirectMusicPort8::UnloadInstrument</B></A> and <B>IDirectMusicDownloadedInstrument8::Release</B> when it is no longer needed.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicc.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicport8_dxaudio.htm"><B>IDirectMusicPort8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicport8_compact_dxaudio.htm"><B>IDirectMusicPort8::Compact</B></A></LI>
+
+	<LI><A HREF="_dx_working_with_instruments_dxaudio.htm">Working with Instruments</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

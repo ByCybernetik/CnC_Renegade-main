@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVD_AudioAttributes Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dvd_audioattributesstructure"></A><SUP></SUP>DVD_AudioAttributes Structure</H1>
+
+<P>The <B>DVD_AudioAttributes</B> structure is used in <A HREF="idvdinfo2getaudioattributes.htm"><B>IDvdInfo2::GetAudioAttributes</B></A> to receive the various audio attributes of the disc. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct tagDVD_AudioAttributes {
+    DVD_AUDIO_APPMODE   AppMode;
+    DVD_AUDIO_FORMAT    AudioFormat; 
+    LCID                Language;
+    DVD_AUDIO_LANG_EXT  LanguageExtension;
+    BOOL                fHasMultichannelInfo; 
+    DWORD               dwFrequency;           
+    BYTE                bQuantization;
+    BYTE                bNumberOfChannels;
+    DWORD               dwReserved[2];
+} DVD_AudioAttributes;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>AppMode </B></P>
+
+<P class=indent>Indicates the current audio mode. If the mode returned is DVD_AudioMode_Karaoke, call <A HREF="idvdinfo2getkaraokeattributes.htm"><B>IDvdInfo2::GetKaraokeAttributes</B></A> to get more info. </P>
+
+<P class=dt><B>AudioFormat </B></P>
+
+<P class=indent>Describes the format (encoding mode) of the audio stream. </P>
+
+<P class=dt><B>Language </B></P>
+
+<P class=indent>An LCID value indicating the language of the audio stream. Is zero if no language is present. </P>
+
+<P class=dt><B>LanguageExtension </B></P>
+
+<P class=indent>A <A HREF="dvd_audio_lang_extenumeration.htm"><B>DVD_AUDIO_LANG_EXT</B></A> enumeration that will be filled in if any information is available on the disc. </P>
+
+<P class=dt><B>fHasMultichannelInfo </B></P>
+
+<P class=indent>Indicates whether multichannel attributes are present. If TRUE, it means there is additional mixing information available, such as for SurroundSound. Call <A HREF="idvdinfo2gettitleattributes.htm"><B>IDvdInfo2::GetTitleAttributes</B></A> to retrieve the multichannel information. </P>
+
+<P class=dt><B>dwFrequency </B></P>
+
+<P class=indent>The frequency in hertz (48k, 96k) of the audio stream. </P>
+
+<P class=dt><B>bQuantization </B></P>
+
+<P class=indent>The resolution of the audio stream (16, 20, 24 bits, etc.) Zero indicates the resolution is unknown. </P>
+
+<P class=dt><B>bNumberOfChannels </B></P>
+
+<P class=indent>The number of channels. For example, 5.1 Dolby AC-3 has six channels. </P>
+
+<P class=dt><B>dwReserved </B></P>
+
+<P class=indent>Currently not used. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

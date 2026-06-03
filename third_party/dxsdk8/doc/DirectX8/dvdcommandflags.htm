@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVD Command Flags</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="dvdcommandflags"></A><SUP></SUP>DVD Command Flags</H3>
+
+<P>The DVD command flags passed in the <I>dwFlags</I> parameter of <A HREF="idvdcontrol2setoption.htm">SetOption</A> are used either in addition to or in place of the synchronization object, depending on which approach you are using for the particular method call. The use of DVD_CMD_FLAG_Block was shown in Approach 2 and DVD_CMD_FLAG_SendEvents was illustrated in Approaches 4 through 6. Either of these flags can also be combined in a bitwise OR with another flag, DVD_CMD_FLAG_Flush. This flag causes the method to be executed immediately, without waiting for the one or two seconds of video in the filter graph's buffers to play. Specifying this flag results in a faster response time to user input. Do not use this flag if you need to ensure that a particular video segment finishes completely before the next command is issued. The four flags and their meanings are summarized in the following table. </P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Name</B></TD>
+<TD class=blue width=33%><B>Numeric value</B></TD>
+<TD class=blue width=34%><B>Meaning</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>DVD_CMD_FLAG_None</TD>
+<TD width=33%>0x00000000</TD>
+<TD width=34%>No flags, meaning the buffer is not flushed before the new command, no events are fired when the operation completes, and the DVD Navigator is not blocked after the method returns. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>DVD_CMD_FLAG_Flush</TD>
+<TD width=33%>0x00000001</TD>
+<TD width=34%>Empty the buffers and immediately start play at the new location.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>DVD_CMD_FLAG_SendEvents</TD>
+<TD width=33%>0x00000002</TD>
+<TD width=34%>Tells the DVD navigator to signal the completion of asynchronous operations and their return value by sending events back to the application.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>DVD_CMD_FLAG_Block</TD>
+<TD width=33%>0x00000004</TD>
+<TD width=34%>Blocks the DVD Navigator until the asynchronous operation completes or is canceled.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

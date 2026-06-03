@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Time Stamps and Sequence Numbers</TITLE>
+<META NAME="MS-HAID" CONTENT="time_stamps_and_sequence_numbers_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="using device data">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="time_stamps_and_sequence_numbers_dinput"></A>Time Stamps and Sequence Numbers</H3>
+
+<devlang value="cpp">
+<P>When Microsoft® DirectInput® input data is buffered (see <A HREF="BufferedImmediateData.htm">Buffered and Immediate Data</A>), each <A HREF="../../CPP_Ref/Structs/dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structure contains not only information about the type of event and the device object associated with it. It also contains a time stamp and a sequence number.</P>
+
+<P>The <B>dwTimeStamp</B> member contains the system time, in milliseconds, at which the event took place. This is equivalent to the value that would have been returned by the Microsoft Win32® <B>GetTickCount</B> function, but at a higher resolution.</P>
+
+<P>The <B>dwSequence</B> member contains a sequence number assigned by DirectInput. The DirectInput system keeps a single sequence counter, which is incremented by each buffered event from any device. (Simultaneous events on the same device, such as diagonal mouse movements, increment the count only once.) Use this number to compare events from different devices and see which came first. The <A HREF="../../CPP_Ref/Macros/disequence_compare.htm"><B>DISEQUENCE_COMPARE</B></A> macro, used for comparing DirectInput sequence numbers, takes wraparound into account.</P>
+</devlang>
+
+ 
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Events are always placed in the buffer in chronological order, so you don't need to check the sequence numbers to sort the events from a single device.</P>
+
+</BODY>
+</HTML>

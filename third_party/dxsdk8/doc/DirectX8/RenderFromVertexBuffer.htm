@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>Rendering from a Vertex Buffer</TITLE>
+<META NAME="MS-HAID" CONTENT="rendering_from_a_vertex_buffer_graphics"></META>
+    <META NAME="MS-HKWD" CONTENT="Vertex buffers">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H4><A NAME="rendering_from_a_vertex_buffer_graphics"></A>Rendering from a Vertex Buffer</H4>
+
+<devlang value="cpp"> 
+    <P>Rendering vertex data from a vertex buffer requires a few steps. First, you need to set the stream source by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setstreamsource.htm"><B>IDirect3DDevice8::SetStreamSource</B></A> method, as shown in the following example.</P>
+
+    <PRE>d3dDevice-&gt;SetStreamSource( 0, g_pVB, sizeof(CUSTOMVERTEX) );</PRE>
+
+    <P>The first parameter of <B>SetStreamSource</B> tells Microsoft&reg; Direct3D&reg; the source of the device data stream. The second parameter is the vertex buffer to bind to the data stream. The third parameter is the size of the component, in bytes. In the sample code above, the size of a CUSTOMVERTEX is used for the size of the component.</P>
+
+    <P>The next step is to inform Direct3D which vertex shader to use by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setvertexshader.htm"><B>IDirect3DDevice8::SetVertexShader</B></A> method. The following sample code sets an FVF code for the vertex shader. This informs Direct3D of the types of vertices it is dealing with.</P>
+
+    <PRE>d3dDevice-&gt;SetVertexShader( D3DFVF_CUSTOMVERTEX );</PRE>
+
+    <P>After setting the stream source and vertex shader, any draw methods will use the vertex buffer. The code example below shows how to render vertices from a vertex buffer with the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawprimitive.htm"><B>IDirect3DDevice8::DrawPrimitive</B></A> method.</P> 
+
+    <PRE>d3dDevice-&gt;DrawPrimitive( D3DPT_TRIANGLELIST, 0, 1 );</PRE>
+
+    <P>The second parameter that <B>DrawPrimitive</B> accepts is the index of the first vector in the vertex buffer to load.</P>
+</devlang> 
+
+  
+
+</BODY>
+</HTML>

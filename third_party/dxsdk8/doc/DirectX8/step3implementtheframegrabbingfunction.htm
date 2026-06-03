@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 3: Implement the Frame-Grabbing Function</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="step3implementtheframegrabbingfunction"></A><SUP></SUP>Step 3: Implement the Frame-Grabbing Function</H1>
+
+<P>The next step is to implement the GetBitmap function, which uses the Media Detector to grab a poster frame. Inside this function, perform the following steps: 
+
+<OL>
+	<LI>Create the Media Detector.</LI>
+
+	<LI>Specify a media file.</LI>
+
+	<LI>Examine each stream in the file. If it is a video stream, get the native dimensions of the video.</LI>
+
+	<LI>Obtain a poster frame, specifying the seek time and the target dimension.&nbsp; </LI>
+</OL>
+
+<P>Create the Media Detector object by calling <B>CoCreateInstance</B>:</P>
+
+<PRE class=syntax><CODE>CComPtr&lt;IMediaDet&gt; pDet;
+hr = pDet.CoCreateInstance(__uuidof(MediaDet));
+</CODE></PRE>
+
+<P>Specify a file name, using the <A HREF="imediadetput_filename.htm"><B>IMediaDet::put_Filename</B></A> method. This method takes a <B>BSTR</B> parameter.</P>
+
+<PRE class=syntax><CODE>hr = pDet-&gt;put_Filename(bstrFilename);
+</CODE></PRE>
+
+<P>Get the number of streams, and loop through each stream checking the media type. The <A HREF="imediadetget_outputstreams.htm"><B>IMediaDet::get_OutputStreams</B></A> method retrieves the number of streams, and the <A HREF="imediadetput_currentstream.htm"><B>IMediaDet::put_CurrentStream</B></A> method specifies which stream to examine. Exit the loop on the first video stream. </P>
+
+<PRE class=syntax><CODE>long lStreams;
+bool bFound = false;
+hr = pDet-&gt;get_OutputStreams(&amp;lStreams);
+for (long i = 0; i &lt; lStreams; i++)
+{
+    GUID major_type;
+    hr = pDet-&gt;put_CurrentStream(i);
+    hr = pDet-&gt;get_StreamType(&amp;major_type);
+    if (major_type == MEDIATYPE_Video)  // Found a video stream.
+    {
+        bFound = true;
+        break;
+    }
+}
+if (!bFound) return VFW_E_INVALIDMEDIATYPE;
+</CODE></PRE>
+
+<P>If no video stream was found, the function exits. </P>
+
+<P>In the previous code, the <A HREF="imediadetget_streamtype.htm"><B>IMediaDet::get_StreamType</B></A> method returns just the major type GUID. This is convenient if you do not need to examine the complete media type. To get the video dimensions, however, it is necessary to examine the format block, so the full media type is needed. You can retrieve that by calling the <A HREF="imediadetget_streammediatype.htm"><B>IMediaDet::get_StreamMediaType</B></A> method, which fills in an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure. The Media Detector converts all video streams into uncompressed format, with a <A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A> format block. </P>
+
+<PRE class=syntax><CODE>long width = 0, height = 0; 
+AM_MEDIA_TYPE mt;
+hr = pDet-&gt;get_StreamMediaType(&amp;mt);
+if (mt.formattype == FORMAT_VideoInfo) 
+{
+    VIDEOINFOHEADER *pVih = (VIDEOINFOHEADER*)(mt.pbFormat);
+    width = pVih-&gt;bmiHeader.biWidth;
+    height = pVih-&gt;bmiHeader.biHeight;
+    
+    // We want the absolute height, and don't care about up-down orientation.
+    if (height &lt; 0) height *= -1;
+}
+else {
+    return VFW_E_INVALIDMEDIATYPE; // This should not happen, in theory.
+}
+FreeMediaType(mt);
+</CODE></PRE>
+
+<P>The <B>get_StreamMediaType</B> method allocates the format block, which the caller must free. This example uses the <A HREF="freemediatype.htm"><B>FreeMediaType</B></A> function from the base class library.</P>
+
+<P>Now you are ready to get the poster frame. First call the <A HREF="imediadetgetbitmapbits.htm"><B>IMediaDet::GetBitmapBits</B></A> method with a NULL pointer for the buffer: </P>
+
+<PRE class=syntax><CODE>long lSize;
+hr = pDet-&gt;GetBitmapBits(0, &amp;lSize, NULL, width, height);
+</CODE></PRE>
+
+<P>This call returns the required buffer size in the <I>lSize</I> parameter. The first parameter specifies the stream time to seek to; this example uses time zero. For the width and height, this example uses the native video dimensions obtained earlier. If you specify other values, the Media Detector will stretch the bitmap to match.</P>
+
+<P>If the method succeeds, allocate the buffer and call <B>GetBitmapBits</B> again: </P>
+
+<PRE class=syntax><CODE>if (SUCCEEDED(hr)) 
+{
+    char *pBuffer = new char[lSize];
+    if (!pBuffer) return E_OUTOFMEMORY;
+    try {
+        hr = pDet-&gt;GetBitmapBits(0, NULL, pBuffer, width, height);
+    }
+    catch (...) {
+        delete [] pBuffer;
+        return E_OUTOFMEMORY;
+    }
+}
+</CODE></PRE>
+
+<P>Here is the complete function:</P>
+
+<PRE class=syntax><CODE>HRESULT GetBitmap(LPTSTR pszFileName, BITMAPINFOHEADER** ppbmih)
+{
+    HRESULT hr;
+    CComPtr&lt;IMediaDet&gt; pDet;
+    hr = pDet.CoCreateInstance(__uuidof(MediaDet));
+
+    // Convert the file name to a BSTR.
+    CComBSTR bstrFilename(pszFileName);
+    hr = pDet-&gt;put_Filename(bstrFilename);
+
+    long lStreams;
+    bool bFound = false;
+    hr = pDet-&gt;get_OutputStreams(&amp;lStreams);
+    for (long i = 0; i &lt; lStreams; i++)
+    {
+        GUID major_type;
+        hr = pDet-&gt;put_CurrentStream(i);
+        hr = pDet-&gt;get_StreamType(&amp;major_type);
+        if (major_type == MEDIATYPE_Video)
+        {
+            bFound = true;
+            break;
+        }
+    }
+    if (!bFound) return VFW_E_INVALIDMEDIATYPE;
+
+    long width = 0, height = 0; 
+    AM_MEDIA_TYPE mt;
+    hr = pDet-&gt;get_StreamMediaType(&amp;mt);
+    if (mt.formattype == FORMAT_VideoInfo) 
+    {
+        VIDEOINFOHEADER *pVih = (VIDEOINFOHEADER*)(mt.pbFormat);
+        width = pVih-&gt;bmiHeader.biWidth;
+        height = pVih-&gt;bmiHeader.biHeight;
+        
+        // We want the absolute height, don't care about orientation.
+        if (height &lt; 0) height *= -1;
+    }
+    else {
+        return VFW_E_INVALIDMEDIATYPE; // Should not happen, in theory.
+    }
+    FreeMediaType(mt);
+    
+    long size;
+    hr = pDet-&gt;GetBitmapBits(0, &amp;size, NULL, width, height);
+    if (SUCCEEDED(hr)) 
+    {
+        char *pBuffer = new char[size];
+        if (!pBuffer) return E_OUTOFMEMORY;
+        try {
+            hr = pDet-&gt;GetBitmapBits(0, NULL, pBuffer, width, height);
+        }
+        catch (...) {
+            delete [] pBuffer;
+            return E_OUTOFMEMORY;
+        }
+        if (SUCCEEDED(hr))
+        {
+            // Delete the old image, if any.
+            if (*ppbmih) delete[] (*ppbmih);
+            (*ppbmih) = (BITMAPINFOHEADER*)pBuffer;
+        }
+    }
+    return hr;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

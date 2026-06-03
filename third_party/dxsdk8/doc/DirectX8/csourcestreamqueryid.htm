@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CSourceStream::QueryId</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="csourcestreamqueryid"></A><SUP></SUP>CSourceStream::QueryId</H3>
+
+<P>The <B>QueryId</B> method retrieves an identifier for the pin.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT QueryId(
+</B>    <B>LPWSTR</B> <I>*Id</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>Id</I></P>
+
+<P class=indent>Pointer to a variable that receives a string containing the pin identifier.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_FOUND</TD>
+<TD width=50%>Pin was not found on the filter.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method implements the <A HREF="ipinqueryid.htm"><B>IPin::QueryId</B></A> method. To construct an identifier string, the pin calls the <A HREF="csourcefindpinnumber.htm"><B>CSource::FindPinNumber</B></A> method with itself as the parameter. The <B>FindPinNumber</B> method returns the pin number, indexed from zero. <B>QueryId</B> increments the return value by one and converts the result to a string. For example, the first pin becomes "1"; the second pin becomes "2"; and so forth. </P>
+
+<P>If this method returns VFW_E_NOT_FOUND, it indicates that the filter's array of pins is invalid, presumably caused by a bug in the filter.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="csourcestreamclass.htm"><B>CSourceStream</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>AM_MEDIA_TYPE Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="am_media_typestructure"></A><SUP></SUP>AM_MEDIA_TYPE Structure</H1>
+
+<P>The <B>AM_MEDIA_TYPE</B> structure describes the format of a media sample.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct  _MediaType {
+    GUID      majortype;
+    GUID      subtype;
+    BOOL      bFixedSizeSamples;
+    BOOL      bTemporalCompression;
+    ULONG     lSampleSize;
+    GUID      formattype;
+    IUnknown  *pUnk;
+    ULONG     cbFormat;
+    /* [size_is] */ BYTE *pbFormat;
+} AM_MEDIA_TYPE;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>majortype</B></P>
+
+<P class=indent>Globally unique identifier (GUID) that specifies the major type of the media sample. For a list of possible major types, see <A HREF="mediatypes.htm">Media Types</A>.</P>
+
+<P class=dt><B>subtype</B></P>
+
+<P class=indent>GUID that specifies the subtype of the media sample. For a list of possible subtypes, see <A HREF="mediatypes.htm">Media Types</A>.</P>
+
+<P class=dt><B>bFixedSizeSamples</B></P>
+
+<P class=indent>If TRUE, samples are of a fixed size. This field is informational only. For audio, it is generally set to TRUE. For video, it is usually TRUE for uncompressed video and FALSE for compressed video.</P>
+
+<P class=dt><B>bTemporalCompression</B></P>
+
+<P class=indent>If TRUE, samples are compressed using temporal (interframe) compression. A value of TRUE indicates that not all frames are key frames. This field is informational only.</P>
+
+<P class=dt><B>lSampleSize</B></P>
+
+<P class=indent>Size of the sample in bytes. For compressed data, the value can be zero.</P>
+
+<P class=dt><B>formattype</B></P>
+
+<P class=indent>GUID that specifies the structure used for the format block. The <B>pbFormat</B> member points to the corresponding format structure. Format types include the following: </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Format type</B></TD>
+<TD class=blue width=51%><B>Format structure</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>FORMAT_None or GUID_NULL</TD>
+<TD width=51%>None.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>FORMAT_DvInfo</TD>
+<TD width=51%><A HREF="dvinfostructure.htm"><B>DVINFO</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>FORMAT_MPEGVideo</TD>
+<TD width=51%><A HREF="mpeg1videoinfostructure.htm"><B>MPEG1VIDEOINFO</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>FORMAT_MPEG2Video </TD>
+<TD width=51%><A HREF="mpeg2videoinfostructure.htm"><B>MPEG2VIDEOINFO</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>FORMAT_VideoInfo</TD>
+<TD width=51%><A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>FORMAT_VideoInfo2 </TD>
+<TD width=51%><A HREF="videoinfoheader2structure.htm"><B>VIDEOINFOHEADER2</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>FORMAT_WaveFormatEx</TD>
+<TD width=51%><A HREF="waveformatexstructure.htm"><B>WAVEFORMATEX</B></A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>pUnk</B></P>
+
+<P class=indent>Not used.</P>
+
+<P class=dt><B>cbFormat</B></P>
+
+<P class=indent>Size of the format block, in bytes.</P>
+
+<P class=dt><B>pbFormat</B></P>
+
+<P class=indent>Pointer to the format block. The structure type is specified by the <B>formattype</B> member. The format structure must be present, unless <B>formattype</B> is GUID_NULL or FORMAT_None.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When two pins connect, they negotiate a media type, which is defined by an <B>AM_MEDIA_TYPE</B> structure. The media type describes the format of the data that the filters will exchange. If the filters do not agree on a media type, they cannot connect. </P>
+
+<P>The stream type is specified by two <B>GUIDs</B>, called the <I>major type</I> and the <I>subtype</I>. The major type defines the general category, such as video, audio, or byte stream. The subtype defines a narrower category within the major type. For example, video subtypes include 8-bit, 16-bit, 24-bit, and 32-bit RGB. </P>
+
+<P>The <B>AM_MEDIA_TYPE</B> structure is followed by a variable-length block of data that contains format-specific information. The <B>pbFormat</B> member points to this block, called the <I>format block</I>. The layout of the format block depends on the type of data in the stream, and is specified by the <B>formattype</B> member. The format block might be NULL. Check the <B>cbFormat</B> member to determine the size. Cast the <B>pbFormat</B> member to access the format block. For example:</P>
+
+<PRE class=syntax><CODE>if (pmt-&gt;formattype == FORMAT_VideoInfo)
+{
+    VIDEOINFOHEADER *pVih = 
+        reinterpret_cast&lt;VIDEOINFOHEADER*&gt;(pmt-&gt;pbFormat);
+    /* Access VIDEOINFOHEADER members through pVih. */
+}
+</CODE></PRE>
+
+<P>In some situations, you can set the format block to NULL and the format type to GUID_NULL, resulting in a <I>partial</I> media type. This enables you to specify a range of possible formats. For example, you can specify 24-bit RGB (MEDIASUBTYPE_RGB24) without giving an exact width or height.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+
+	<LI><A HREF="mediatypefunctions.htm">Media Type Functions</A></LI>
+</UL>
+
+</BODY>
+</HTML>

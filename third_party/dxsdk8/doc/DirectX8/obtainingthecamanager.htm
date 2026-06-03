@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Obtaining the CA Manager (Visual Basic)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="obtainingthecamanager"></A><SUP></SUP>Obtaining the CA Manager (Visual Basic)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The <A HREF="camanagerobject.htm"><B>CAManager</B></A> is a feature object that implements the <A HREF="imsvidfeatureobjectvb.htm"><B>IMSVidFeature</B></A> interface. The Video Control always activates this feature; when you set up the active features, you do not have to specify the CA feature explicitly, because the Video Control automatically adds it to the active features collection. </P>
+
+<P>Always obtain the <B>CAManager</B> object from the <I>active</I> features collection, never from the <I>available</I> features collection. Otherwise, you will obtain the wrong instance of the <B>CAManager</B>. However, this rule brings out a potential pitfall: If you do not specify any active features, the value of the <B>FeaturesActive</B> property defaults to <B>Nothing</B>. In that case, the Video Control creates a new features collection when the application builds or runs the filter graph. To avoid errors, obtain the CAManager <I>after</I> building the graph. </P>
+
+<P>The following code example shows what to do:</P>
+
+<PRE class=syntax><CODE>Private WithEvents mCAManager as CAManager.
+Const clsid = "{1600F101-6666-4F66-B1E2-BF3C9FBB9BA6}"
+
+' Activate other features, such as closed captions. (Not shown.)
+' Get the tune request. (Not shown.)
+
+mVideoControl.View iTuneRequest  ' Submit the tune request.
+mVideoControl.Build ' Build the graph.
+
+' Find the CA Manager.
+Dim iFeature As IMSVidFeature
+For Each iFeature In mVideoControl.FeaturesActive
+    If (UCase(iFeature.ClassID) = clsidCA) Then
+        Set mCAManager = iFeature
+        Exit For
+    End If
+Next
+If (mCAManager Is Nothing) Then
+    MsgBox "Could not find the CAManager.", vbExclamation
+End If
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="vidctlfeaturesactive.htm"><B>MSVidCtl.FeaturesActive</B></A></LI>
+
+	<LI><A HREF="vidctlfeaturesavailable.htm"><B>MSVidCtl.FeaturesAvailable</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

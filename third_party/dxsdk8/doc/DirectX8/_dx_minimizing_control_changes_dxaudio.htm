@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Minimizing Control Changes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_minimizing_control_changes_dxaudio"></A><SUP></SUP>Minimizing Control Changes</H1>
+
+<P>Performance is affected when you change the pan, volume, or frequency on a secondary buffer. To prevent interruptions in sound output, the DirectSound mixer must mix ahead from 20 to 100 or more milliseconds. Whenever you make a control change, the mixer has to flush its mix-ahead buffer and remix with the changed sound. </P>
+
+<P>It's a good idea to minimize the number of control changes you send. Try reducing the frequency of calls to routines that use the <A HREF="_dx_idirectsoundbuffer8_setvolume_dxaudio.htm"><B>IDirectSoundBuffer8::SetVolume</B></A>, <A HREF="_dx_idirectsoundbuffer8_setpan_dxaudio.htm"><B>IDirectSoundBuffer8::SetPan</B></A>, and <A HREF="_dx_idirectsoundbuffer8_setfrequency_dxaudio.htm"><B>IDirectSoundBuffer8::SetFrequency</B></A> methods. For example, if you have a routine that moves a sound from the left to the right speaker in synchronization with animation frames, try calling the <B>SetPan</B> method only every second or third frame. </P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>3-D control changes (orientation, position, velocity, Doppler factor, and so on) also cause DirectSound to remix its mix-ahead buffer. However, you can group a number of 3-D control changes together and cause only a single remix. See <A HREF="_dx_deferred_settings_dxaudio.htm">Deferred Settings</A>.</P>
+
+</BODY>
+</HTML>

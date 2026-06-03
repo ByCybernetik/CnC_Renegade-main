@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Overview of Audio Data Flow</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_overview_of_audio_data_flow_dxaudio"></A><SUP></SUP>Overview of Audio Data Flow</H1>
+
+<P>Typically, a DirectX Audio application obtains musical data from one or more of the following sources:
+
+<UL type=disc>
+	<LI>MIDI files.</LI>
+
+	<LI>Wave files.</LI>
+
+	<LI>Segment files authored in DirectMusic Producer or a similar application.</LI>
+
+	<LI>Component files authored in an application such as DirectMusic Producer and turned into a complete composition by the composer object.</LI>
+</UL>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Any of these data sources can be stored in the application as a resource rather than in a separate file.</P>
+
+<P>Data from these sources is encapsulated in segment objects. Each segment object represents data from a single source. At any given moment in a performance, one primary segment and any number of secondary segments can be playing. Source files can be mixed—for example, a secondary segment based on a wave file can be played along with a primary segment based on an authored segment file.</P>
+
+<P>A segment comprises one or more tracks, each containing timed data of a particular kind—for example, notes or tempo changes. Most tracks generate time-stamped messages when the segment is played by the performance. Other kinds of tracks supply data only when queried by the performance. </P>
+
+<P>The performance first dispatches the messages to any application-defined tools. Such tools are grouped in segment toolgraphs that process only messages from particular segments, audiopath toolsgraphs for messages from all segments playing on the path, and a performance toolgraph that accepts messages from all segments. A tool can modify a message and pass it on, delete it, or send a new message. </P>
+
+<P>Finally, the messages are delivered to the output tool, which converts the data to MIDI format before passing it to the synthesizer. Channel-specific MIDI messages are directed to the appropriate channel group on the synthesizer. The synthesizer creates sound waves and streams them to a device called a sink, which manages the distribution of data through buses to DirectSound buffers. </P>
+
+<P>There are three kinds of buffers:
+
+<UL type=disc>
+	<LI><I>Sink-in buffers</I> are DirectSound secondary buffers into which the sink streams data. These buffers convert the data format to that of the primary buffer, if necessary, and enable the application to control pan, volume, 3-D spatialization, and other properties. They can also pass their data through effects modules to add effects such as reverberation and echo. The resulting waveform is passed either directly to the primary buffer or to one or more mix-in buffers. </LI>
+
+	<LI><I>Mix-in buffers</I> receive data from other buffers, apply effects, and mix the resulting wave forms. These buffers can be used to apply global effects. An effect achieved by directing data to a mix-in buffer is called a <I>send</I>. Mix-in buffers can be created only by using audiopath configurations authored in DirectMusic Producer.</LI>
+
+	<LI>The <I>primary buffer</I> performs the final mixing on all data and passes it to the rendering device.</LI>
+</UL>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Applications are not responsible for streaming the data through secondary buffers that are part of a DirectMusic performance. Although an application can obtain a buffer object for the purpose of adding effects and changing properties, it cannot lock the buffer and write to it, as it must when using the DirectSound API to play wave sounds.</P>
+
+<P>The following diagram is a simplified view of the flow of data from files to the speakers. A single segment is shown, though multiple segments can play at the same time. The segment gets its data from only one of the four possible sources shown: a wave file, a MIDI file, a segment file authored in DirectMusic Producer, or component files combined by the composer object.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>In all cases, data can come from a resource rather than a file.</P>
+
+<P><IMG SRC="dmdatflo.gif" ALT="Data flow " BORDER=0></P>
+
+<P>For a closer look at the flow of messages through the performance, see <A HREF="_dx_using_directmusic_messages_dxaudio.htm">Using DirectMusic Messages</A>.</P>
+
+<P>For information on how to implement the process shown in the illustration, see <A HREF="_dx_loading_audio_data_dxaudio.htm">Loading Audio Data</A> and <A HREF="_dx_playing_sounds_dxaudio.htm">Playing Sounds</A>.</P>
+
+</BODY>
+</HTML>

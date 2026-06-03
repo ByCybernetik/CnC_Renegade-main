@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaFilter::SetSyncSource</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediafiltersetsyncsource"></A><SUP></SUP>IMediaFilter::SetSyncSource</H3>
+
+<P>The <B>SetSyncSource</B> method sets the reference clock.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetSyncSource(
+</B>  <B>IReferenceClock *</B><I>pClock</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pClock</I></P>
+
+<P class=indent>[in] Pointer to the clock's <A HREF="ireferenceclockinterface.htm"><B>IReferenceClock</B></A> interface, or NULL. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful, or an <B>HRESULT</B> value indicating the cause of the error.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>All the filters in the filter graph should share the same reference clock, in order to stay synchronized. <nobr><a ID="PopUp" HREF="#directshow:stream_time" CLASS="PopLink"><U>Stream time</U></a></nobr> is calculated from the reference clock. Renderer filters use the reference clock to schedule when they render samples. If there is no reference clock, a renderer filter renders every sample as soon as it arrives.</P>
+
+<P>Normally the Filter Graph Manager selects the reference clock. It notifies all of the filters in the graph by calling their <B>SetSyncSource</B> methods. Filters should store the <B>IReferenceClock</B> pointer and increment the reference count. Before the filter is removed from the graph, the Filter Graph Manager calls <B>SetSyncSource</B> again with the value NULL.</P>
+
+<P>An application can override the default clock by calling <B>SetSyncSource</B> on the Filter Graph Manager. Only do this if you have a particular reason to prefer another clock. You can also set the graph not to use a reference clock, by calling <B>SetSyncSource</B> with the value NULL. You might do this to process samples as quickly as possible, for example.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediafilterinterface.htm"><B>IMediaFilter</B> Interface</A></LI>
+
+	<LI><A HREF="ifiltergraphsetdefaultsyncsource.htm"><B>IFilterGraph::SetDefaultSyncSource</B></A></LI>
+
+	<LI><A HREF="timeandclocksindirectshow.htm">Time and Clocks in DirectShow</A></LI>
+</UL>
+
+</BODY>
+</HTML>

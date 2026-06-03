@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 1: Create the Windows Framework</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="step1createthewindowsframework"></A><SUP></SUP>Step 1: Create the Windows Framework</H1>
+
+<P>Start by creating the basic framework of a Windows application, including WinMain and a window procedure. The WinMain function is not shown here; call <B>CoInitialize</B> before the message loop to initialize the COM library, and <B>CoUninitialize</B> after the message loop exits. Start with the following minimal window procedure:</P>
+
+<PRE class=syntax><CODE>LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
+{
+    static BITMAPINFOHEADER *pbmi = NULL;
+    static BYTE *pBuffer = NULL;
+    switch (msg)
+    {
+    case WM_CLOSE:
+        DestroyWindow(hwnd);
+        break;
+    case WM_DESTROY:
+        if (pbmi) delete [] pbmi;
+        PostQuitMessage(0);
+        break;
+    default:
+        return DefWindowProc(hwnd, msg, wparam, lparam);
+    }
+    return 0;
+}
+</CODE></PRE>
+
+<P>When you retrieve a poster frame from the Media Detector, it returns a buffer that contains a <A HREF="bitmapinfoheaderstructure.htm"><B>BITMAPINFOHEADER</B></A> structure followed by the image bits. Therefore, define two static variables in the window procedure: <I>pbmi</I> will hold a pointer to the <B>BITMAPINFOHEADER</B> structure, and <I>pBuffer</I> will hold a pointer to the bitmap. The application will allocate the buffer in <I>pbmi</I> using <CODE>new</CODE>, so it must delete the buffer before the window is destroyed. The <I>pBuffer</I> pointer is calculated as an offset from <I>pbmi</I>, so there is no need to delete it.</P>
+
+</BODY>
+</HTML>

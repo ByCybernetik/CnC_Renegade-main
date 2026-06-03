@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Tutorial 5: Sending Messages to Other Players</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_tutorial5_play"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0">
+
+<TABLE CLASS="buttonbarshade" CELLSPACING=0>
+<TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+
+
+<h2><A NAME="_dx_tutorial5_play"></A>Tutorial 5: Sending Messages to Other Players</h2>
+<p>Once you have connected to a session, you can begin game play by sending messages to the other peers in the session for whom you have received a <a href="../CPP_Ref/Messages/dpn_msgid_create_player.htm">DPN_MSGID_CREATE_PLAYER</a> message. This tutorial extends Tutorial 4 and discusses how to send messages. The complete sample code for this tutorial is included with the Microsoft&reg; DirectX&reg; software development kit (SDK) and can be found at (SDK root)\Samples\Multimedia\DirectPlay\Tutorials\Tut05_Send.</p>
+
+<ul>
+<li><a href="#Users_Guide">User's Guide</a></li>
+<li><a href="#Sending_a_Message">Sending a Message</a></li>
+<li><a href="#Receiving_a_Message">Receiving a Message</a></li>
+<li><a href="#Terminating_the_Application">Terminating the Application</a></li>
+</ul>
+
+<p>Refer to the preceding tutorials for a discussion of the initial steps in the process:</p>
+<ul>
+<li><a href="Tutorial1_EnumerateSP.htm">Tutorial 1: Creating a DirectPlay Object and Enumerating Service Providers</a></li>
+<li><a href="Tutorial2_Host.htm">Tutorial 2: Hosting a Session</a></li>
+<li><a href="Tutorial3_EnumerateHosts.htm">Tutorial 3: Enumerating Hosted Sessions</a></li>
+<li><a href="Tutorial4_Connect.htm">Tutorial 4: Connecting to a Session</a></li>
+</ul>
+
+<p><B>Note</B>&nbsp;&nbsp;The error handling code for the examples in this document has been deleted for clarity. See the tutorial sample for a complete version of the code.</p>
+
+<h3><a name="Users_Guide">User's Guide</a></h3>
+<p>When you run this tutorial sample, a Microsoft&reg; MS-DOS&reg; command window opens and you have the choice to either Host or Connect.</p>  
+
+<p>If you choose Host, do the following:</p>
+<ol>
+<li>Enter a session name. A message prints on the screen telling you that you are "currently hosting."</li>
+<li>Choose to Send or Exit. If you choose Send, you will be prompted to enter a text string.
+If you choose Exit, the session ends.</li>
+</ol>
+
+<p> If you choose Connect, do the following:</p>
+<ol>
+<li>Enter an IP address. If a session is found at that address, you will be connected. If the address does not exist or if no session is found at the address, the application prints error messages.</li>  
+<li>Once connected, choose Send or Exit. If you choose Send, you are prompted to enter a text string. If you choose Exit, the session ends. </li>
+</ol> 
+<p>You can run this sample twice&mdash;once to host a session and once to connect.  When connecting, enter your computer's IP address.  Once connected, you can send messages between the host and the client application.</p>
+
+<h3><a name="Sending_a_Message">Sending a Message</a></h3>	
+
+
+<p>Once the session is initiated, the peers manage the progress of the game by sending a stream of messages to each other. The content of the message is up to the application but typically includes such information as game state updates or player-to-player communication. Sending a message is straightforward. Select the player to which you wish to send the message, package your data in a buffer, and pass the data to the target player by calling <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_sendto.htm">IDirectPlay8Peer::SendTo</a>. You also have the option of using a single <b>IDirectPlay8Peer::SendTo</b> call to broadcast a message to all players.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to send a 
+message to every player in the session.</p>
+
+<pre>
+    DPN_BUFFER_DESC dpnBuffer;
+    WCHAR           wszData[256];
+
+
+    dpnBuffer.pBufferData = (BYTE*) wszData;
+    dpnBuffer.dwBufferSize = 2 * (wcslen(wszData) + 1);
+
+    hr = g_pDP->SendTo( DPNID_ALL_PLAYERS_GROUP, // dpnid
+                                    &amp;dpnBuffer,  // pBufferDesc
+                                    1,           // cBufferDesc
+                                    0,           // dwTimeOut
+                                    NULL,        // pvAsyncContext
+                                    NULL,        // pvAsyncHandle
+                                    DPNSEND_SYNC |
+                                    DPNSEND_NOLOOPBACK );    // dwFlags
+</pre>
+
+<h3><a name="Receiving_a_Message">Receiving a Message</a></h3>
+<p>When another player sends you a message, your DirectPlay message handler receives a <a href="../CPP_Ref/Messages/dpn_msgid_receive.htm">DPN_MSGID_RECEIVE</a> message containing the data buffer.</p>
+
+<p>The following excerpt from the tutorial sample illustrates a simple message handler for received messages.</p>
+<pre>
+//In the receiving player's message handler:
+
+HRESULT WINAPI DirectPlayMessageHandler(void *pvContext, DWORD dwMsgId, void *pvMessage)
+{
+switch( dwMsgId )
+{
+case DPN_MSGID_RECEIVE:
+{
+	 case DPN_MSGID_RECEIVE:
+        {
+            PDPNMSG_RECEIVE     pMsg;
+
+            pMsg = (PDPNMSG_RECEIVE) pMsgBuffer;
+			//process message
+			.
+			.
+			.
+            break;
+        }
+
+}
+}
+return(DPN_OK);
+}
+</pre>
+
+<h3><a name="Terminating_the_Application">Terminating the Application</a></h3>
+
+<P>If a DirectPlay peer object was successfully initialized, you should first close the object by calling <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_close.htm">IDirectPlay8Peer::Close</a> then release all active objects and terminate the application. See Tutorial 1 for further discussion.</p>
+</body>
+</html>

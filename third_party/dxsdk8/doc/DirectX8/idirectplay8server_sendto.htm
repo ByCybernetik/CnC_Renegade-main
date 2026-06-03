@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Server::SendTo</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8server_sendto_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="SendTo (IDirectPlay8Server) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8server_sendto_dplay"></A>IDirectPlay8Server::SendTo</H1>
+
+<P>Transmits data to a client or group within the session. The message can be sent synchronously or asynchronously.</P>
+
+<PRE class=syntax><B>HRESULT SendTo(
+const DPNID</B> <I>dpnid</I>,
+<B>const DPN_BUFFER_DESC *const</B> <I>pBufferDesc</I>,
+<B>const DWORD</B> <I>cBufferDesc</I>,
+<B>const DWORD</B> <I>dwTimeOut</I>,
+<B>void *const</B> <I>pvAsyncContext</I>,
+<B>DPNHANDLE *const</B> <I>phAsyncHandle</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>dpnid</I></DT>
+
+<DD>[in] Identifier of the client or group to receive data. Set this parameter to DPNID_ALL_PLAYERS_GROUP to send a message to all players in the session.</DD>
+
+<DT><I>pBufferDesc</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Structs/dpn_buffer_desc.htm"><B>DPN_BUFFER_DESC</B></A> structure that describes the data to send.</DD>
+
+<DT><I>cBufferDesc</I></DT>
+
+<DD>[in] Number of <B>DPN_BUFFER_DESC</B> structures pointed to by <I>pBufferDesc</I>. There can be only one buffer in this version of Microsoft&reg; DirectPlay&reg; . </DD>
+
+<DT><I>dwTimeOut</I></DT>
+
+<DD>[in] Number of milliseconds to wait for the message to send. If the message has not been sent by the <I>dwTimeOut</I> value, it is deleted from the send queue. If you set this parameter to 0, the message remains in the send queue until it is sent or until the link is dropped.</DD>
+
+<DT><I>pvAsyncContext</I></DT>
+
+<DD>[in] Pointer to the user-supplied context, which is returned in the <B>pvUserContext</B> member of the <A HREF="../../Messages/dpn_msgid_send_complete.htm"><B>DPN_MSGID_SEND_COMPLETE</B></A> system message.</DD>
+
+<DT><I>phAsyncHandle</I></DT>
+
+<DD>[out] A <B>DPNHANDLE</B>.<B> </B>When the method returns, <I>phAsyncHandle</I> will point to a handle that you can pass to <B>IDirectPlay8Server::CancelAsyncOperation</B> to cancel the operation. This parameter must be set to NULL if you set the DPNSEND_SYNC flag in <I>dwFlags. </I></DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Flags that describe send behavior. You can set one or more of the following flags.
+
+<DL>
+<DT>DPNSEND_SYNC</DT>
+
+<DD>Process the <B>SendTo</B> request synchronously.</DD>
+
+<DT>DPNSEND_NOCOPY</DT>
+
+<DD>Use the data in the <B>DPN_BUFFER_DESC</B> structure and do not make an internal copy. This may be a more efficient method of sending data. However, it is less robust because the sender might be able to modify the message before the receiver has processed it. This flag cannot be used with DPNSEND_NOCOMPLETE.</DD>
+
+<DT>DPNSEND_NOCOMPLETE</DT>
+
+<DD>Do not send the <A HREF="../../Messages/dpn_msgid_send_complete.htm"><B>DPN_MSGID_SEND_COMPLETE</B></A> structure to the message handler. This flag may not be used with DPNSEND_NOCOPY or DPNSEND_GUARANTEED. Additionally, when using this flag <I>pvAsyncContext</I> must be NULL.</DD>
+
+<DT>DPNSEND_COMPLETEONPROCESS</DT>
+
+<DD>Send the <B>DPN_MSGID_SEND_COMPLETE</B> to the message handler when this message has been delivered to the target and the target's message handler returns from indicating its reception. There is additional internal message overhead when this flag is set, and the message transmission process may become significantly slower. If you set this flag, DPNSEND_GUARANTEED must also be set.</DD>
+
+<DT>DPNSEND_GUARANTEED</DT>
+
+<DD>Send the message by a guaranteed method of delivery.</DD>
+
+<DT>DPNSEND_PRIORITY_HIGH</DT>
+
+<DD>Sets the priority of the message to high. This flag cannot be used with DPNSEND_PRIORITY_LOW.</DD>
+
+<DT>DPNSEND_PRIORITY_LOW</DT>
+
+<DD>Sets the priority of the message to low. This flag cannot be used with DPNSEND_PRIORITY_HIGH.</DD>
+
+<DT>DPNSEND_NOLOOPBACK</DT>
+
+<DD>Suppress the <A HREF="../../Messages/dpn_msgid_receive.htm"><B>DPN_MSGID_RECEIVE</B></A> system message to your message handler when you are sending to a group that includes the local player. For example, this flag is useful if you are broadcasting to the entire session.</DD>
+
+<DT>DPNSEND_NONSEQUENTIAL</DT>
+
+<DD>If this flag is set, the target application will receive the messages in the order that they arrive at the user's computer. If this flag is not set, messages are delivered sequentially, and will be received by the target application in the order that they were sent. Doing so may require buffering incoming messages until missing messages arrive.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if this method is processed synchronously and is successful. By default, this method is run asynchronously and generally returns <A HREF="../../return_values.htm#dpnsuccess_pending_dplay">DPNSUCCESS_PENDING</A> or one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_connectionlost_dplay">DPNERR_CONNECTIONLOST</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidplayer_dplay">DPNERR_INVALIDPLAYER</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_timedout_dplay">DPNERR_TIMEDOUT</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>This method generates a <B>DPN_MSGID_RECEIVE</B> system message in the receiver's message handler. The data is contained in the <B>pReceiveData</B> member of the associated structure.</P>
+
+<P>Messages can have one of three priorities: low, normal, and high. To specify a low or high priority for the message set the appropriate flag in <I>dwFlags. </I>If neither of the priority flags is set, the message will have normal priority. See <A HREF="../../../Understand/Networking/BasicNetworking.htm">Basic Networking</A> for a discussion of send priorities.</P>
+
+<P>When the <B>SendTo</B> request is completed, a <A HREF="../../Messages/dpn_msgid_send_complete.htm"><B>DPN_MSGID_SEND_COMPLETE</B></A> system message is posted to the sender's message handler. The success or failure of the request is contained in the <B>hResultCode</B> member of the associated structure. You can suppress the send completion by setting the DPNSEND_NOCOMPLETE flag in <I>dwflags</I>.</P>
+
+<P>Send completions are typically posted on the source computer as soon as the message is sent. In other words, a send completion does not necessarily mean that the message has been processed on the target. It may still be in a queue. If you want to be certain that the message has been processed by the target, set the DPNSEND_COMPLETEONPROCESS flag in <I>dwFlags. </I>This flag ensures that the send completion will not be sent until the target's message handler has processed the message, and returned. </P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Do not assume that resources such as the data buffer will remain valid until the method has returned. If you call this method asynchronously, the <B>DPN_MSGID_SEND_COMPLETE</B> message may be received and processed by your message handler before the call has returned. If your message handler deallocates or otherwise invalidates a resource such as the data buffer, that resource may become invalid at any time after the method has been called.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

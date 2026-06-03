@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Enumeration of Sound Devices</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_enumeration_of_sound_devices_dxaudio"></A><SUP></SUP>Enumeration of Sound Devices</H3>
+
+<P>For an application that is simply going to play sounds through the user's preferred playback device, you don't need to enumerate the available devices. When you create the DirectSound object by calling the <A HREF="_dx_directsoundcreate8_dxaudio.htm"><B>DirectSoundCreate8</B></A> function, you can specify a default device. For more information, see <A HREF="_dx_creating_the_directsound_object_dxaudio.htm">Creating the DirectSound Object</A>.</P>
+
+<P>If you are looking for a particular kind of device, wish to offer the user a choice of devices, or need to work with two or more devices, you must enumerate the devices available on the system. </P>
+
+<P>Enumeration serves three purposes:
+
+<UL type=disc>
+	<LI>Reports what hardware is available.</LI>
+
+	<LI>Supplies a globally unique identifier (GUID) for each device.</LI>
+
+	<LI>Enables you to create a temporary DirectSound object for each device as it is enumerated, so that you can check the capabilities of the device.</LI>
+</UL>
+
+<P>To enumerate devices, you must first set up a callback function that will be called each time DirectSound finds a device. You can do anything you want within this function, and you can give it any name, but you must declare it in the same form as the <A HREF="_dx_dsenumcallback_dxaudio.htm"><B>DSEnumCallback</B></A> prototype. The callback function must return TRUE if enumeration is to continue, or FALSE otherwise&#0151;for instance, after finding a device with the capabilities you need.</P>
+
+<P>The following callback function adds information about each enumerated device to a combo box. Values for the first three parameters are supplied by the device driver. The fourth parameter is passed on from the <A HREF="_dx_directsoundenumerate_dxaudio.htm"><B>DirectSoundEnumerate</B></A> function.</P>
+
+<PRE class=syntax><CODE>BOOL CALLBACK DSEnumProc(LPGUID lpGUID, 
+         LPCTSTR lpszDesc,
+         LPCTSTR lpszDrvName, 
+         LPVOID lpContext )
+{
+  HWND hCombo = *(HWND *)lpContext;
+  LPGUID lpTemp = NULL;
+ 
+  if ( lpGUID != NULL )
+  {
+    if (( lpTemp = malloc( sizeof(GUID))) == NULL )
+    return( TRUE );
+ 
+    memcpy( lpTemp, lpGUID, sizeof(GUID));
+  }
+ 
+  ComboBox_AddString( hCombo, lpszDesc );
+  ComboBox_SetItemData( hCombo,
+      ComboBox_FindString( hCombo, 0, lpszDesc ),
+      lpTemp );
+  return( TRUE );
+}
+ </CODE></PRE>
+
+<P>The enumeration is set in motion when the dialog containing the combo box is initialized: </P>
+
+<PRE class=syntax><CODE>if FAILED(DirectSoundEnumerate((LPDSENUMCALLBACK)DSEnumProc,
+    (VOID*)&amp;hCombo))
+{
+  EndDialog( hDlg, TRUE );
+  return( TRUE );
+}
+ </CODE></PRE>
+
+<P>In this case, the address of the combo box handle is passed into <B>DirectSoundEnumerate</B>, which in turn passes it to the callback function. This parameter can be any 32-bit value that you want to have access to within the callback.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The first device enumerated is always called the Primary Sound Driver, and the <I>lpGUID</I> parameter of the callback is NULL. This device represents the preferred playback device set by the user in Control Panel. It is enumerated separately to make it easy for the application to add "Primary Sound Driver" to a list when presenting the user with a choice of devices. The primary device is also enumerated with its proper name and GUID.</P>
+
+</BODY>
+</HTML>

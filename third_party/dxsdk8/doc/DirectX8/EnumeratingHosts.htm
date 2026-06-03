@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Enumerating Hosts</TITLE>
+<META NAME="MS-HAID" CONTENT="enumerating_hosts_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="enumeration">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="enumerating_hosts_dplay"></A>Enumerating Hosts</H4>
+
+<P>One way to arrange a session is to have session hosts advertise themselves as available. This type of session is referred to as a <I>broadcast session.</I> Peers or clients can look for a game to join by enumerating the available hosts, selecting one, and then join the game by sending a connection request. See <A HREF="../../Understand/PeerToPeer/P2PSessions.htm">Peer-to-Peer Sessions</A> or <A HREF="../../Understand/ClientServer/CSSessions.htm">Client/Server Sessions</A> for a detailed discussion.</P>
+
+<P>Unlike other enumerations, the information needed to respond to a request for available hosts is not stored on the local computer. Instead, a client or peer must broadcast a request, for instance on their local subnet, and wait for available hosts to respond. Hosts, on the other hand, must wait for these requests, and then respond appropriately. There are thus two slightly different procedures, depending on whether you are a potential session member, or a session host.</P>
+
+<devlang value="cpp">
+<P>The following procedure illustrates how enumerate the available hosts for a peer-to-peer session. The procedure for a client/server session is essentially the same. <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_enumhosts.htm"><B>IDirectPlay8Peer::EnumHosts</B></A> is the method that starts the enumeration. The key parameters to set are <I>pApplicationDesc</I>, <I>pdpaddrDeviceinfo, </I>and <I>pdpaddrHost.</I></P>
+
+<OL>
+	<LI>Assign the GUID of the game you are interested in playing to the <B>guidApplication</B> member of the <A HREF="../../CPP_Ref/Structs/dpn_application_desc.htm"><B>DPN_APPLICATION_DESC</B></A> structure and assign the structure pointer to the <I>pApplicationDesc</I> parameter.</LI>
+
+	<LI>Create an address object for your device and assign its pointer to <I>pdpaddrDeviceinfo.</I> This object contains the information needed to make a network connection.</LI>
+
+	<LI>To query a specific computer for available hosts, create a host address object for that computer and assign its pointer to <I>pdpaddrHost</I>. If you set this parameter to NULL, Microsoft&reg; DirectPlay&reg; will create an address object from the information contained in <I>pdpaddrDeviceinfo. </I>See <A HREF="../../Understand/Networking/DPAddressing.htm">DirectPlay Addressing</A> for further discussion of address objects. If you are using an IP or IPX service provider, the query will then normally be broadcast to your local subnet. If you set the DPNENUMHOSTS_OKTOQUERYFORADDRESSING flag, the service provider may display a dialog box to the user to request address information.</LI>
+
+	<LI>Call <B>IDirectPlay8Peer::EnumHosts</B>.</LI>
+
+	<LI>Your callback message handler will then receive a series of <A HREF="../../CPP_Ref/Messages/dpn_msgid_enum_hosts_response.htm"><B>DPN_MSGID_ENUM_HOSTS_RESPONSE</B></A><B> </B>messages, one for each host that responds.
+
+<p>	Examine the information returned to your message handler, select a session, and ask to join it by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_connect.htm"><B>IDirectPlay8Peer::Connect</B></A>.</p>
+
+</LI>
+</OL>
+
+<P>If you want to be the host of a broadcast session, advertise yourself as available, and wait for queries or connection requests. The following procedure applies to peer-to-peer hosts, but is essentially similar to the procedure for client/server hosts.</P>
+
+<OL>
+	<LI>Call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_setpeerinfo.htm"><B>IDirectPlay8Peer::SetPeerInfo</B></A> to specify the static settings for your player.</LI>
+
+	<LI>Specify the configuration of the game by assigning values in the <A HREF="../../CPP_Ref/Structs/dpn_application_desc.htm"><B>DPN_APPLICATION_DESC</B></A> structure.</LI>
+
+	<LI>Call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_host.htm"><B>IDirectPlay8Peer::Host</B></A> to advertise yourself as a potential host. Set the <I>pdnAppDesc</I> parameter to the <B>DPN_APPLICATION_DESC</B> structure defined in the previous step.</LI>
+
+	<LI>Wait for enumeration requests. They will take the form of a <A HREF="../../CPP_Ref/Messages/dpn_msgid_enum_hosts_query.htm"><B>DPN_MSGID_ENUM_HOSTS_QUERY</B></A> message sent to your callback message handler. If you wish to respond to the enumeration request, fill in the DPN_APPLICATION_DESC and return S_OK. The peer will receive a <B>DPN_MSGID_ENUM_HOSTS_RESPONSE<U> </U></B>message with the information.</LI>
+
+	<LI>If the peer decides that they would like to join your session, you will receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_indicate_connect.htm"><B>DPN_MSGID_INDICATE_CONNECT</B></A> message.</LI>
+</OL>
+
+<P>See the <A HREF="../../Understand/PeerToPeer/P2PSessions.htm">Peer-to-Peer Sessions</A> and <A HREF="../../Understand/ClientServer/CSSessions.htm">Client/Server Sessions</A> sections for further discussion of how to arrange and launch a game.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_AUDIOPARAMS</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_audioparams_dxaudio"></A><SUP></SUP>DMUS_AUDIOPARAMS</H1>
+
+<P>The <B>DMUS_AUDIOPARAMS</B> structure describes required resources for the default synthesizer and buffers of a performance. Passed to the <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A> method to request desired features and to receive information about what requests were granted.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_AUDIOPARAMS {
+  DWORD  dwSize;
+  BOOL fInitNow;
+  DWORD  dwValidData;
+  DWORD  dwFeatures;
+  DWORD  dwVoices;
+  DWORD  dwSampleRate;
+  CLSID  clsidDefaultSynth;
+} DMUS_AUDIOPARAMS;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of the structure, in bytes. This member must be initialized before the structure is used.</P>
+
+<P class=dt><B>fInitNow</B></P>
+
+<P class=indent>Boolean value that specifies whether the sink and synthesizer are created immediately. If so, results are returned in this structure.</P>
+
+<P class=dt><B>dwValidData</B></P>
+
+<P class=indent>Flags that specify which members of this structure are valid. If <B>fInitNow</B> is TRUE when the structure is passed, this member receives flags that specify what members received data. The following values are defined.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOPARAMS_FEATURES</TD>
+<TD width=50%>The <B>dwFeatures</B> member contains or has received data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOPARAMS_VOICES</TD>
+<TD width=50%>The <B>dwVoices</B> member contains or has received data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOPARAMS_SAMPLERATE</TD>
+<TD width=50%>The <B>dwSampleRate</B> member contains or has received data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOPARAMS_DEFAULTSYNTH</TD>
+<TD width=50%>The <B>clsidDefaultSynth</B> member contains or has received data. If this flag is not set, the Microsoft software synthesizer is the default synthesizer.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwFeatures</B></P>
+
+<P class=indent>Flags that specify required capabilities. The following values are defined.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_3D</TD>
+<TD width=50%>3-D buffers.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_ALL</TD>
+<TD width=50%>Combination of all other flags.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_BUFFERS </TD>
+<TD width=50%>Multiple buffers. Always set this flag when using audiopaths.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_ENVIRON</TD>
+<TD width=50%>Environmental modeling.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_EAX</TD>
+<TD width=50%>EAX effects.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_DMOS </TD>
+<TD width=50%>Additional <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMOs</U></a></nobr>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_STREAMING</TD>
+<TD width=50%>Support for streaming waves.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwVoices</B></P>
+
+<P class=indent>Number of voices. The default value is 64.</P>
+
+<P class=dt><B>dwSampleRate</B></P>
+
+<P class=indent>Sample rate of sink and synthesizer, in the range from 11,025 to 96,000 kHz. The default value is 22,050.</P>
+
+<P class=dt><B>clsidDefaultSynth</B></P>
+
+<P class=indent>Class identifier of the default synthesizer. This is the synthesizer used by standard audiopaths and audiopaths created from configurations that request the default synthesizer.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicf.h.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IFileSinkFilter2 Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="ifilesinkfilter2interface"></A><SUP></SUP>IFileSinkFilter2 Interface</H1>
+
+<P>The <B>IFileSinkFilter2</B> interface derives from the <A HREF="ifilesinkfilterinterface.htm"><B>IFileSinkFilter</B></A> interface and replaces it. Like <B>IFileSinkFilter</B>, filters that write media streams to a file implement this interface. A file sink filter in a video capture filter graph, for instance, saves the output of the video compression filter to a file. Typically, the application running this filter graph should allow the user to enter the name of the file to which to save the data. This interface enables you to communicate this information. <B>IFileSinkFilter2</B> adds the option to determine whether the file it writes should destroy an existing file of the same name. In the video capture case, do not destroy a file you've already created, because preallocating file space takes valuable time. By default, the new file does not destroy the old one. Otherwise, destroy the original file to make sure the file you author doesn't contain garbage. </P>
+
+<P>A filter should implement this interface when it needs the name of an output file or needs to set options for that file. Implement the older <B>IFileSinkFilter</B> interface if you need to make your filter compatible with ActiveMovie 1.0. Note that there is currently no base class implementation of this interface. </P>
+
+<P>When an application must set the name of the file into which the file sink filter will write, it should use this interface to get and set the file name or change options. Use the older <B>IFileSinkFilter</B> interface if you need to make your application compatible with ActiveMovie 1.0. </P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B> and <A HREF="ifilesinkfilterinterface.htm"><B>IFileSinkFilter</B></A>, the <B>IFileSinkFilter</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifilesinkfilter2setmode.htm"><B>SetMode</B></A> </TD>
+<TD width=50%>Determines whether the file writer destroys the file when it creates the new one. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifilesinkfilter2getmode.htm"><B>GetMode</B></A> </TD>
+<TD width=50%>Retrieves whether the file writer destroys the file when it creates the new one. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

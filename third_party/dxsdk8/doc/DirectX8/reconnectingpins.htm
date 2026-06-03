@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Reconnecting Pins</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="reconnectingpins"></A><SUP></SUP>Reconnecting Pins</H3>
+
+<P>During a pin connection, a filter might need to disconnect and reconnect one of its other pins. For example:
+
+<UL type=disc>
+	<LI>Suppose that a filter's input pin is already connected with a certain media type. When the output pin attempts to connect, it might be unable to find a media type compatible with the input type. To complete the downstream connection, the filter must reconnect the input pin, using another type.</LI>
+
+	<LI>To reduce copying, some transform filters modify data in place. (See the <A HREF="ctransinplacefilterclass.htm">CTransInPlaceFilter</A> base class for an example.) The filter does not provide its own allocator. When the output pin connects, the filter reconnects the input pin and offers the downstream filter's allocator to the upstream filter. In this way, all three filters can share one allocator, minimizing the total buffer requirements.</LI>
+</UL>
+
+<P>To reconnect, the filter calls <A HREF="ifiltergraphreconnect.htm"><B>IFilterGraph::Reconnect</B></A> or <A HREF="ifiltergraph2reconnectex.htm"><B>IFilterGraph2::ReconnectEx</B></A> on the Filter Graph Manager. The Filter Graph Manager asynchronously disconnects and reconnects the pins. The <B>ReconnectEx</B> method is preferable, because it specifies a media type. Otherwise, the filter that initiates the reconnection must store the intended media type internally. </P>
+
+<P>The filter must not attempt a reconnection unless the new connection is guaranteed to succeed. Otherwise, the pin will be left disconnected, causing graph errors. If the filter reconnects with a new media type, it must specify a media type known to be valid. If in doubt, call the <A HREF="ipinqueryaccept.htm"><B>IPin::QueryAccept</B></A> method.</P>
+
+<P>Also, the filter should request the reconnection from inside the <B>IPin::Connect</B> method, on the same thread. If the <B>IPin::Connect</B> method returns on one thread, while another thread makes the reconnection request, the Filter Graph Manager might run the graph before it makes the reconnection, causing graph errors.</P>
+
+</BODY>
+</HTML>

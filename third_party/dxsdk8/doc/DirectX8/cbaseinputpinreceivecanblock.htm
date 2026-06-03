@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseInputPin::ReceiveCanBlock</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaseinputpinreceivecanblock"></A><SUP></SUP>CBaseInputPin::ReceiveCanBlock</H3>
+
+<P>The <B>ReceiveCanBlock</B> method determines whether calls to the <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> method might block. This method implements the <A HREF="imeminputpinreceivecanblock.htm"><B>IMemInputPin::ReceiveCanBlock</B></A> method.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>HRESULT ReceiveCanBlock(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible value include those listed in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>The pin will not block on a call to <B>Receive</B>. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>The pin might block on a call to <B>Receive</B>.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Return S_FALSE if calls to the <B>Receive</B> method are guaranteed not to block. Otherwise, return S_OK or an error code. If the <B>Receive</B> method calls <B>Receive</B> on a downstream pin, the downstream pin might block; <B>ReceiveCanBlock</B> must take that factor into account.</P>
+
+<P>An upstream filter can use this method to determine its threading strategy. If the <B>Receive</B> method might block, the upstream filter might decide to use a worker thread that buffers data. See the <A HREF="coutputqueueclass.htm"><B>COutputQueue</B></A> class for an implementation of this strategy.</P>
+
+<P>In the base class, this method returns S_OK when any of the following are true:
+
+<UL type=disc>
+	<LI>The filter has no output pins.</LI>
+
+	<LI>An input pin connected to this filter signals that it might block. </LI>
+
+	<LI>An input pin connected to this filter does not support the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface.</LI>
+</UL>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaseinputpinclass.htm"><B>CBaseInputPin</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

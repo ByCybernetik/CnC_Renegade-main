@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Negotiating Allocators</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="negotiatingallocators"></A><SUP></SUP>Negotiating Allocators</H3>
+
+<P>When two pins connect, they need a mechanism for exchanging media data. This mechanism is called the <I>transport</I>. In general, the DirectShow architecture is neutral about transports. Two filters can agree to connect using any transport that both support.</P>
+
+<P>The most common transport is the <I>local memory</I> transport, in which the media data resides in main memory. Two flavors of local memory transport exist, the <I>push model</I> and the <I>pull model</I>. In the push model, the source filter pushes data to the downstream filter, using the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface on the downstream filter's input pin. In the pull model, the downstream filter requests data from the source filter, using the <A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B></A> interface on the source filter's output pin. For more information on these two data-flow models, see <A HREF="dataflowinthefiltergraph.htm">Data Flow in the Filter Graph</A>.</P>
+
+<P>In local memory transport, the object responsible for allocating memory buffers is called the <I>allocator</I>. An allocator supports the <A HREF="imemallocatorinterface.htm"><B>IMemAllocator</B></A> interface. Both pins share a single allocator. Either pin can provide an allocator, but the ouput pin selects which allocator to use. </P>
+
+<P>The output pin also sets the allocator properties, which determine how many buffers are created by the allocator, the size of each buffer, and the memory alignment. The output pin might defer to the input pin for the buffer requirements.</P>
+
+<P>In an <B>IMemInputPin</B> connection, allocator negotiation works as follows:
+
+<OL>
+	<LI>Optionally, the output pin calls <A HREF="imeminputpingetallocatorrequirements.htm"><B>IMemInputPin::GetAllocatorRequirements</B></A>. This method retrieves the input pin's buffer requirements, such as memory alignment. In general, the output pin should honor the input pin's request, unless there is a good reason not to.</LI>
+
+	<LI>Optionally, the output pin calls <A HREF="imeminputpingetallocator.htm"><B>IMemInputPin::GetAllocator</B></A>. This method requests an allocator from the input pin. The input pin provides one, or returns an error code.</LI>
+
+	<LI>The output pin selects an allocator. It can use one provided by the input pin, or create its own. </LI>
+
+	<LI>The output pin calls <A HREF="imemallocatorsetproperties.htm"><B>IMemAllocator::SetProperties</B></A> to set the allocator properties. However, the allocator might not honor the requested properties. (For example, this can happen if the input pin provides the allocator.) The allocator returns the actual properties as an output parameter in the <B>SetProperties</B> method. </LI>
+
+	<LI>The outpin calls <A HREF="imeminputpinnotifyallocator.htm"><B>IMemInputPin::NotifyAllocator</B></A> to inform the input pin of the selection. </LI>
+
+	<LI>The input pin should call <A HREF="imemallocatorgetproperties.htm"><B>IMemAllocator::GetProperties</B></A> to verify whether the allocator properties are acceptable.</LI>
+
+	<LI>The output pin is responsible for committing and decommitting the allocator. This occurs when streaming starts and stops.</LI>
+</OL>
+
+<P>In an <B>IAsyncReader</B> connection, allocator negotiation works as follows:
+
+<OL>
+	<LI>The input pin calls <A HREF="iasyncreaderrequestallocator.htm"><B>IAsyncReader::RequestAllocator</B></A> on the output pin. The input pin specifies its buffer requirements and, optionally, provides an allocator.</LI>
+
+	<LI>The output pin selects an allocator. It can use the one provided by the input pin, if any, or create its own. </LI>
+
+	<LI>The output pin sets the allocator properties, as described previously.</LI>
+
+	<LI>The output pin returns the allocator as an outgoing parameter in the <B>RequestAllocator</B> method. The input pin should check the allocator properties.</LI>
+
+	<LI>The input pin is responsible for committing and decommitting the allocator.</LI>
+</OL>
+
+<P>At any time during the allocator negoriation process, either pin can fail the connection. </P>
+
+<P>If the output pin uses the input pin's allocator, it can use that allocator only to deliver samples to that input pin. The owning filter must not use the allocator to deliver samples to other pins.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Shader3 - Apply a texture map</TITLE>
+<META NAME="MS-HAID" CONTENT="VSExample2"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="Direct3D, VertexShaders">
+<META NAME="MS-HKWD" CONTENT="VertexShaders [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (version 1.0, 1.1)</TD></TR>
+</TABLE>
+<H2><A NAME="VSExample2"></A>Shader3 - Apply a texture map</H2>
+
+
+
+<P>This example applies a texture map to the object.</P>
+
+<P>The vertex data contains object position data as well as texture position or uv data. This causes changes to the vertex declaration structure and the fixed vertex function macro. The vertex data is also shown below.</P>
+
+<PRE>
+struct CUSTOMVERTEX_POS_TEX1
+{
+    float       x, y, z;		// object position data
+    float       tu1, tv1;		// texture position data
+};
+#define D3DFVF_CUSTOMVERTEX_POS_TEX1 (D3DFVF_XYZ|D3DFVF_TEX1)
+
+CUSTOMVERTEX_POS_TEX1 g_Vertices[]=
+{
+    //  x      y     z      u1    v1   
+    { -0.75f, -0.5f, 0.0f, 0.0f, 0.0f },	//  - bottom right
+    {  0.25f, -0.5f, 0.0f, 1.0f, 0.0f },	//  - bottom left
+    {  0.25f,  0.5f, 0.0f, 1.0f, -1.0f },	//  - top left
+    { -0.75f,  0.5f, 0.0f, 0.0f, -1.0f },	//  - top right
+};
+
+D3DUtil_CreateTexture( m_pd3dDevice, _T("earth.bmp"), &m_pTexture0, D3DFMT_R5G6B5 );
+</PRE>
+
+<P>The texture image must be loaded. In this case, the file "earth.bmp" contains a 2-D texture map of the earth and will be used to color the object. </P>
+
+<P>The vertex shader declaration needs to reflect the object position and texture position data.</P>
+
+<PRE>
+DWORD dwDecl2[] =
+{
+    D3DVSD_STREAM(0),
+    D3DVSD_REG(D3DVSDE_POSITION,  D3DVSDT_FLOAT3),
+	D3DVSD_REG(8, D3DVSDT_FLOAT2 ),
+    D3DVSD_END()
+};
+</PRE>
+
+<P>This declaration declares one stream of data that contains the object position and the texture position data. The texture position data is assigned to vertex register 8.</P>
+
+<P>The rendering code tells Microsoft&reg; Direct3D&reg; where to find the data stream and the shader, and sets up texture stages because a texture map is being applied.</P>
+
+<PRE>
+m_pd3dDevice->SetStreamSource( 0, m_pQuadVB, sizeof(CUSTOMVERTEX_POS_TEX1) );
+m_pd3dDevice->SetVertexShader( m_hVertexShader );
+
+m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE );
+m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
+m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
+m_pd3dDevice->SetTexture( 0, m_pTexture0 );
+m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2 );
+m_pd3dDevice->SetTexture( 0, NULL );
+</PRE>
+
+<P>Because there is a single texture, the texture stage states need to be set for texture state 0. These methods tell Direct3D that the texel values will be used to provide diffuse color for the object vertices. In other words, a 2-D texture map will be applied like a decal.</P>
+
+<P>Here is the shader file.</P>
+<PRE>
+vs.1.0				; version instruction
+m4x4 oPos, v0, c0	; transform vertices by view/projection matrix
+mov oT0, v8			; move texture color to output texture register
+</PRE>
+
+<P>The shader file contains three instructions. The first is always the version instruction. The second instruction transforms the vertices. The third instruction moves the texture colors from register v8 to the output diffuse color register. That results in a texture mapped object, which is shown below.</P>
+<IMG SRC="../../../../Art/VSShader3.jpg"></IMG>
+
+
+
+</BODY>
+</HTML>

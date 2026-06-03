@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 1: Enumerating the Joysticks</TITLE>
+<META NAME="MS-HAID" CONTENT="step_1_enumerating_the_joysticks_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_1_enumerating_the_joysticks_dinput"></A>Step 1: Enumerating the Joysticks</H3>
+
+<P>After creating the Microsoft® DirectInput® system, call the <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A> method to enumerate the joysticks, as in the following sample code.</P>
+
+<PRE>//g_pDI is an initialized pointer to IDirectInput8
+
+g_pDI-&gt;EnumDevices(DI8DEVCLASS_GAMECTRL, EnumJoysticksCallback,
+                       NULL, DIEDFL_ATTACHEDONLY)
+ </PRE>
+
+<P>The DI8DEVCLASS_GAMECTRL constant, passed as the first parameter, specifies the class of device to be enumerated.</P>
+
+<P><I>EnumJoysticksCallback</I> is the address of a callback function to be called each time a joystick is found. This is where the individual devices are created in <A HREF="Step2CreatingJoystickDevice.htm">Step 2: Creating the DirectInput Joystick Device</A>.</P>
+
+<P>The third parameter can be any 32-bit value that you want to make available to the callback function. In this case, nothing is being sent.</P>
+
+<P>The last parameter, DIEDFL_ATTACHEDONLY, is a flag that restricts enumeration to devices that are <A HREF="../../../Glossary/a.htm#attached_glos" CLASS="POPUP">attached</A> to the computer.</P>
+
+<P>When your application can enumerate the joysticks, go to <A HREF="Step2CreatingJoystickDevice.htm">Step 2: Creating the DirectInput Joystick Device</A>.</P>
+
+</BODY>
+</HTML>

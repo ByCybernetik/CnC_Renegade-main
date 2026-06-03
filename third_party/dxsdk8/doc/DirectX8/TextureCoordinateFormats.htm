@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Texture Coordinate Formats</TITLE>
+<META NAME="MS-HAID" CONTENT="texture_coordinate_formats_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="texture_coordinate_formats_graphics"></A>Texture Coordinate Formats</H4>
+
+<P>Texture coordinates in Microsoft&reg; Direct3D&reg; can include one, two, three, or four floating point elements to address textures with varying levels of dimension. A 1-D texture&mdash;a texture surface with dimensions of 1-by-<I>n</I> texels&mdash;is addressed by one texture coordinate. The most common case, 2-D textures, are addressed with two texture coordinates commonly called <I>u </I>and <I>v</I>. Direct3D supports two types of 3-D textures, <I>cubic-environment maps</I> and <I>volume textures</i>. Cubic environment maps aren't truly 3-D, but they are addressed with a 3-element vector. For details, see <A HREF="../../../advancedtopics/envmap/cubicenvironmentmapping.htm">Cubic Environment Mapping</A>. </P>
+
+
+<devlang value="cpp">
+<P>As described in <A HREF="../../VertexData/FixedFunction/VertexFormats/VFormats.htm">Vertex Formats</A>, applications encode texture coordinates in the vertex format. The vertex format can include multiple sets of texture coordinates. Use the D3DFVF_TEX0 through D3DFVF_TEX8 <A HREF="../../../../Reference/CPP/D3D/flexiblevertexformatflags.htm">Flexible Vertex Format Flags</A> to describe a vertex format that includes no texture coordinates, or as many as eight sets. </P>
+
+<P>Each texture coordinate set can have between one and four elements. The D3DFVF_TEXTUREFORMAT1 through D3DFVF_TEXTUREFORMAT4 flags describe the number of elements in a texture coordinate in a set, but these flags aren't used by themselves. Rather, the <A HREF="../../../../Reference/CPP/D3D/Macros/d3dfvf_texcoordsizen.htm"><B>D3DFVF_TEXCOORDSIZE<I>n</I></B></A> set of macros use these flags to create bit patterns that describe the number of elements used by a particular set of texture coordinates in the vertex format. These macros accept a single parameter that identifies the index of the coordinate set whose number of elements is being defined. The following example illustrates how these macros are used.</P>
+
+<PRE>// This vertex format contains two sets of texture coordinates.
+// The first set (index 0) has 2 elements, and the second set 
+// has 1 element. The description for this vertex format would be: 
+//     dwFVF = D3DFVF_XYZ  | D3DFVF_NORMAL | D3DFVF_DIFFUSE | D3DFVF_TEX2 |
+//             D3DFVF_TEXCOORDSIZE2(0) | D3DFVF_TEXCOORDSIZE1(1); 
+//
+typedef struct CVF
+{
+    D3DVECTOR position;
+    D3DVECTOR normal;
+    D3DCOLOR  diffuse;
+    float     u, v;   // 1st set, 2-D
+    float     t;      // 2nd set, 1-D
+} CustomVertexFormat;</PRE>
+
+</devlang>
+
+ 
+
+<P class=note><B>Note</B>&nbsp;&nbsp;With the exception of cubic-environment maps and volume textures, rasterizers cannot address textures by using any more than two elements. Applications can supply up to three elements for a texture coordinate, but only if the texture is a cube map, a volume texture, or the D3DTTFF_PROJECTED texture transform flag is used. The D3DTTFF_PROJECTED flag causes the rasterizer to divide the first two elements by the third (or <I>n</I><SUP>th</SUP>) element. For more information, see <A HREF="texturecoordinatetransforms.htm">Texture Coordinate Transformations</A>.</P>
+
+</BODY>
+</HTML>

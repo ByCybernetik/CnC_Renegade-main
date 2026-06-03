@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>PDVMESSAGEHANDLER</TITLE>
+<META NAME="MS-HAID" CONTENT="pdvmessagehandler_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="callback function prototypes">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="pdvmessagehandler_dplay"></A>PDVMESSAGEHANDLER</H1>
+
+<P><B>PDVMESSAGEHANDLER</B> is an application-defined callback function used by the <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient.htm"><B>IDirectPlayVoiceClient</B></A> and <A HREF="../Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver.htm"><B>IDirectPlayVoiceServer</B></A> interfaces to send messages to the user.</P>
+
+<PRE class=syntax><B>typedef HRESULT (FAR PASCAL *PDVMESSAGEHANDLER)( 
+</B>  <B>LPVOID</B> <I>pvUserContext</I>,
+  <B>DWORD</B> <I>dwMessageType</I>,
+  <B>LPVOID</B> <I>lpMessage</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pvUserContext</I></DT>
+
+<DD>Pointer to the application-defined structure that will be passed to this callback function. This is defined in the <I>lpUserContext</I> parameter of the <A HREF="../Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_initialize.htm"><B>IDirectPlayVoiceServer::Initialize</B></A> and <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_initialize.htm"><B>IDirectPlayVoiceClient::Initialize</B></A> methods.</DD>
+
+<DT><I>dwMessageType</I></DT>
+
+<DD>One of the following message types.
+
+<DL>
+<DT><A HREF="../Messages/dvmsgid_connectresult.htm#dvmsg_connectresult_dplay"><B>DVMSGID_CONNECTRESULT</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_createvoiceplayer.htm#dvmsg_createvoiceplayer_dplay"><B>DVMSGID_CREATEVOICEPLAYER</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_deletevoiceplayer.htm#dvmsg_deletevoiceplayer_dplay"><B>DVMSGID_DELETEVOICEPLAYER</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_disconnectresult.htm#dvmsg_disconnectresult_dplay"><B>DVMSGID_DISCONNECTRESULT</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_gainfocus.htm"><B>DVMSGID_GAINFOCUS</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_hostmigrated.htm#dvmsg_hostmigrated_dplay"><B>DVMSGID_HOSTMIGRATED</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_inputlevel.htm#dvmsg_inputlevel_dplay"><B>DVMSGID_INPUTLEVEL</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_localhostsetup.htm"><B>DVMSGID_LOCALHOSTSETUP</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_lostfocus.htm"><B>DVMSGID_LOSTFOCUS</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_outputlevel.htm#dvmsg_outputlevel_dplay"><B>DVMSGID_OUTPUTLEVEL</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_playeroutputlevel.htm#dvmsg_playeroutputlevel_dplay"><B>DVMSGID_PLAYEROUTPUTLEVEL</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_playervoicestart.htm#dvmsg_playervoicestart_dplay"><B>DVMSGID_PLAYERVOICESTART</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_playervoicestop.htm#dvmsg_playervoicestop_dplay"><B>DVMSGID_PLAYERVOICESTOP</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_recordstart.htm#dvmsg_recordstart_dplay"><B>DVMSGID_RECORDSTART</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_recordstop.htm#dvmsg_recordstop_dplay"><B>DVMSGID_RECORDSTOP</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_sessionlost.htm#dvmsg_sessionlost_dplay"><B>DVMSGID_SESSIONLOST</B></A></DT>
+
+<DT><A HREF="../Messages/dvmsgid_settargets.htm#dvmsg_settargets_dplay"><B>DVMSGID_SETTARGETS</B></A></DT>
+</DL>
+</DD>
+
+<DT><I>lpMessage</I></DT>
+
+<DD>Structure containing message information. 
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>See the documentation for the individual messages for appropriate return values. Unless otherwise noted, this function should return DV_OK.</P>
+
+<H4>Remarks</H4>
+
+<P>When implementing this callback function, you must first look at the message type returned in the <I>dwMessageType</I> parameter and then cast the message structure (<I>lpMessage</I>) to that type to obtain message information. Some messages don't have a defined structure because they have no parameters. For these messages, the <I>lpMessage </I>parameter is NULL.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;This function may be called on multiple different threads at the same time. It must thus be threadsafe and reentrant.</P>
+
+<P>All message structures have the same name as the corresponding message types except the prefix is DVMSG_ instead of DVMSGID_. For example, the structure for <B>DVMSGID_RECORDSTART</B> is <B>DVMSG_RECORDSTART</B>.</P>
+
+<P>The structure sent to the message handler is valid only for the duration of the call. Therefore, if you want to use any of the information passed into the function after the handler function has returned you must make a copy of the data.</P>
+
+<P>Callback messages from the same player are serialized. Once you receive a message from a player, you will not receive another until you have handled the first message, and the callback function has returned.</P>
+
+<P>Only messages that are specified in the message mask through a call to the <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_initialize.htm"><B>IDirectPlayVoiceClient::Initialize</B></A>, <A HREF="../Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_initialize.htm"><B>IDirectPlayVoiceServer::Initialize</B></A>, <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_setnotifymask.htm"><B>IDirectPlayVoiceClient::SetNotifyMask</B></A> and <A HREF="../Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_setnotifymask.htm"><B>IDirectPlayVoiceServer::SetNotifyMask</B></A> methods are sent to this callback function.</P>
+
+<P>The <B>DVMSGID_GAINFOCUS</B> and <B>DVMSGID_LOSTFOCUS</B> message structures have not been implemented in this release of Microsoft&reg; DirectPlay&reg; .</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice.h.</P>
+
+<P></P>
+
+</BODY>
+</HTML>

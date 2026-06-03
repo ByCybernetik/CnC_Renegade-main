@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>WST Codec Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="wstcodec"></A><SUP></SUP>WST Codec Filter</H1>
+
+<P>World Standard Teletext (WST) is the European standard for data transmission using VBI on PAL analog television signals. Both captioning and data services are provided using this standard. The WST Codec is a kernel-mode filter that receives raw VBI samples and, optionally, decoded Teletext samples from the Capture Filter via the <A HREF="teesinktosinkconverter.htm">Tee/Sink-to-Sink Converter</A> filter. This codec decodes and/or duplicates the decoded and forward-error-corrected Teletext data for the <A HREF="wstdecoder.htm">WST Decoder</A> filter. The WST Codec corresponds to the CC Decoder filter for NTSC transmissions. The <A HREF="wstdecoder.htm">WST Decoder</A> corresponds to the <A HREF="line21decoderfilter.htm">Line 21 Decoder</A> for NTSC; these filters create the bitmaps that are sent to the Overlay Mixer (or the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A> on Windows XP Home Edition and Windows XP Professional).</P>
+
+<P>This filter has two input pins, VBI and HWCC. The VBI pin is used for raw VBI data, and the HWCC pin is used when the VBI decoding is performed in hardware by the capture filter. When the data is received on the HWCC pin, the WST Codec operates in "pass-through" mode, and sends the data directly to the WST Decoder without processing it in any way. If the capture filter exposes an HWCC pin, it must be connected directly to the corresponding pin on the WST Codec (pin category .</P>
+
+<P>The WST Codec appears in GraphEdit in the "WDM Streaming VBI Codecs" category. Because this is a kernel-mode filter, applications cannot co-create it directly, but must use the <A HREF="systemdeviceenumerator.htm">System Device Enumerator</A> to instantiate it, as described in <A HREF="enumeratingdevicesandfilters.htm">Enumerating Devices and Filters</A>.</P>
+
+</BODY>
+</HTML>

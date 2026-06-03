@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Vectors, Vertices, and Quaternions</TITLE>
+<META NAME="MS-HAID" CONTENT="vectors_vertices_and_quaternions_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="vectors_vertices_and_quaternions_graphics"></A>Vectors, Vertices, and Quaternions</H3>
+
+<P>Throughout Microsoft&reg; Direct3D&reg;, vertices describe position and orientation. Each vertex in a primitive is described by a vector that gives its position, color, texture coordinates, and a <A HREF="../../../../../Glossary/n.htm#normal_vector_glos">normal vector</A> that gives its orientation. </P>
+
+<P>Quaternions add a fourth element to the [<I>x</I>, <I>y</I>, <I>z</I>] values that define a three-component-vector. Quaternions are an alternative to the matrix methods that are typically used for 3-D rotations. A quaternion represents an axis in 3-D space and a rotation around that axis. For example, a quaternion might represent a (1,1,2) axis and a rotation of 1 radian. Quaternions carry valuable information, but their true power comes from the two operations that you can perform on them: composition and interpolation.</P>
+
+<P>Performing composition on quaternions is similar to combining them. The composition of two quaternions is notated as follows:</P>
+
+<P><IMG SRC="../../../../../Art/quateq.gif" ALT="" BORDER=0></P>
+
+<P>The composition of two quaternions applied to a geometry means "rotate the geometry around axis<SUB>2</SUB> by rotation<SUB>2</SUB>, then rotate it around axis<SUB>1</SUB> by rotation<SUB>1</SUB>." In this case, Q represents a rotation around a single axis that is the result of applying q<SUB>2</SUB>, then q<SUB>1</SUB> to the geometry.</P>
+
+<P>Using quaternion interpolation, an application can calculate a smooth and reasonable path from one axis and orientation to another. Therefore, interpolation between q<SUB>1</SUB> and q<SUB>2</SUB> provides a simple way to animate from one orientation to another.</P>
+
+<P>When you use composition and interpolation together, they provide you with a simple way to manipulate a geometry in a manner that appears complex. For example, imagine that you have a geometry that you want to rotate to a given orientation. You know that you want to rotate it r<SUB>2</SUB> degrees around axis<SUB>2</SUB>, then rotate it r<SUB>1</SUB> degrees around axis<SUB>1</SUB>, but you don't know the final quaternion. By using composition, you could combine the two rotations on the geometry to get a single quaternion that is the result. Then, you could interpolate from the original to the composed quaternion to achieve a smooth transition from one to the other.</P>
+
+<devlang value="cpp">
+<P>The Direct3DX utility library includes functions that help you work with quaternions. For example, the <A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionrotationaxis.htm"><B>D3DXQuaternionRotationAxis</B></A> function adds a rotation value to a vector that defines an axis of rotation, and returns the result in a quaternion defined by a <A HREF="../../../../Reference/CPP/D3DX/Structures/d3dxquaternion.htm"><B>D3DXQUATERNION</B></A> structure. Additionally, the <A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionmultiply.htm"><B>D3DXQuaternionMultiply</B></A> function composes quaternions and the <A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionslerp.htm"><B>D3DXQuaternionSlerp</B></A> performs spherical linear interpolation between two quaternions.</P>
+
+<P>Direct3D applications can use the following functions to simplify the task of working with quaternions.</P>
+
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionbarycentric.htm"><B>D3DXQuaternionBaryCentric</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionconjugate.htm"><B>D3DXQuaternionConjugate</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaterniondot.htm"><B>D3DXQuaternionDot</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionexp.htm"><B>D3DXQuaternionExp</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionidentity.htm"><B>D3DXQuaternionIdentity</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternioninverse.htm"><B>D3DXQuaternionInverse</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionisidentity.htm"><B>D3DXQuaternionIsIdentity</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionlength.htm"><B>D3DXQuaternionLength</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionlengthsq.htm"><B>D3DXQuaternionLengthSq</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionln.htm"><B>D3DXQuaternionLn</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionmultiply.htm"><B>D3DXQuaternionMultiply</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionnormalize.htm"><B>D3DXQuaternionNormalize</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionrotationaxis.htm"><B>D3DXQuaternionRotationAxis</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionrotationmatrix.htm"><B>D3DXQuaternionRotationMatrix</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionrotationyawpitchroll.htm"><B>D3DXQuaternionRotationYawPitchRoll</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionslerp.htm"><B>D3DXQuaternionSlerp</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaternionsquad.htm"><B>D3DXQuaternionSquad</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxquaterniontoaxisangle.htm"><B>D3DXQuaternionToAxisAngle</B></A></LI>
+</UL>
+
+<P>Direct3D applications can use the following functions to simplify the task of working with three-component-vectors.</P>
+
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3add.htm"><B>D3DXVec3Add</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3barycentric.htm"><B>D3DXVec3BaryCentric</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3catmulrrom.htm"><B>D3DXVec3CatmullRom</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3cross.htm"><B>D3DXVec3Cross</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3dot.htm"><B>D3DXVec3Dot</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3hermite.htm"><B>D3DXVec3Hermite</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3length.htm"><B>D3DXVec3Length</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3lengthsq.htm"><B>D3DXVec3LengthSq</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3lerp.htm"><B>D3DXVec3Lerp</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3maximize.htm"><B>D3DXVec3Maximize</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3minimize.htm"><B>D3DXVec3Minimize</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3normalize.htm"><B>D3DXVec3Normalize</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3project.htm"><B>D3DXVec3Project</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3scale.htm"><B>D3DXVec3Scale</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3subtract.htm"><B>D3DXVec3Subtract</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3transform.htm"><B>D3DXVec3Transform</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3transformcoord.htm"><B>D3DXVec3TransformCoord</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3transformnormal.htm"><B>D3DXVec3TransformNormal</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3unproject.htm"><B>D3DXVec3Unproject</B></A></LI>
+</UL>
+
+<P>Many additional functions that simplify tasks using two- and four-component-vectors are included among the <A HREF="../../../../Reference/CPP/D3DX/Functions/Math/mathfunctions.htm">Math Functions</A> supplied by the Direct3DX utility library.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

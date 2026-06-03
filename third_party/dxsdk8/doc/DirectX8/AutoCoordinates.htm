@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Automatically Generated Texture Coordinates</TITLE>
+<META NAME="MS-HAID" CONTENT="automatically_generated_texture_coordinates_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="automatically_generated_texture_coordinates_graphics"></A>Automatically Generated Texture Coordinates</H4>
+
+<P>The system can use the transformed camera-space position or the normal from a vertex as texture coordinates, or it can compute the three element vectors used to address a cubic environment map. Like texture coordinates that you explicitly specify in a vertex, you can use automatically generated texture coordinates as input for texture coordinate transformations. </P>
+
+<P>Automatically generated texture coordinates can significantly reduce the bandwidth required for geometry data by eliminating the need for explicit texture coordinates in the vertex format. In many cases, the texture coordinates that the system generates can be used with transformations to produce special effects. Of course, this is a special-purpose feature, and you will use explicit texture coordinates for many occasions.</P>
+
+<H4>Configuring Automatically Generated Texture Coordinates</H4>
+
+<devlang value="cpp">
+<P>In C++, the <A HREF="../../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_texcoordindex_graphics">D3DTSS_TEXCOORDINDEX</A> texture-stage state (from the <A HREF="../../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm"><B>D3DTEXTURESTAGESTATETYPE</B></A> enumerated type) controls how the system generates texture coordinates. </P>
+
+<P>Normally, this state instructs the system to use a particular set of texture coordinates encoded in the vertex format. When you include the D3DTSS_TCI_CAMERASPACENORMAL, D3DTSS_TCI_CAMERASPACEPOSITION, or D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR flags in the value that you assign to this state, the system behavior is quite different. If any of these flags are present, the texture stage ignores the texture coordinates within the vertex format in favor of coordinates that the system generates. The meanings for each flag are shown in the following list.</P>
+
+<DL>
+<DT>D3DTSS_TCI_CAMERASPACENORMAL</DT>
+
+<DD>Use the vertex normal, transformed to camera space, as input texture coordinates.</DD>
+
+<DT>D3DTSS_TCI_CAMERASPACEPOSITION</DT>
+
+<DD>Use the vertex position, transformed to camera space, as input texture coordinates.</DD>
+
+<DT>D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR</DT>
+
+<DD>Use the reflection vector, transformed to camera space, as input texture coordinates. The reflection vector is computed from the input vertex position and normal vector.
+</DD>
+</DL>
+
+<P>The preceding flags are mutually exclusive. If you include one flag, you can still specify an index value, which the system uses to determine the texture wrapping mode. </P>
+
+<P>The following code example shows how these flags are used in C++.</P>
+
+<PRE>/*
+ * For this example, the d3dDevice variable is a valid
+ * pointer to an IDirect3DDevice8 interface.
+ *
+ * Use the vertex position (camera-space) as the input 
+ * texture coordinates for this texture stage, and the 
+ * wrap mode set in the D3DRENDERSTATE_WRAP1 render state.
+ */
+d3dDevice-&gt;SetTextureStageState( 0, D3DTSS_TEXCOORDINDEX, 
+                                   D3DTSS_TCI_CAMERASPACEPOSITION | 1 );</PRE>
+
+</devlang>
+
+ 
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Automatically generated texture coordinates are most useful as input values for a texture coordinate transformation, or to eliminate the need for your application to compute three-element vectors for cubic-environment maps. </P>
+
+<H4>See Also</H4>
+
+<P><A HREF="textureCoordinateTransforms.htm">Texture Coordinate Transformations</A>, <A HREF="../../../advancedtopics/envmap/cubicenvironmentmapping.htm">Cubic Environment Mapping</A></P>
+
+</BODY>
+</HTML>

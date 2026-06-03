@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>VIDEOINFO Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="videoinfostructure"></A><SUP></SUP>VIDEOINFO Structure</H1>
+
+<P>The <B>VIDEOINFO</B> structure describes the bitmap and color information for a video image. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct tagVIDEOINFO {
+    RECT              rcSource,
+    RECT              rcTarget,
+    DWORD             dwBitRate,
+    DWORD             dwBitErrorRate,
+    REFERENCE_TIME    AvgTimePerFrame;
+    BITMAPINFOHEADER  bmiHeader;
+    union {
+        RGBQUAD         bmiColors[iPALETTE_COLORS];
+        DWORD           dwBitMasks[iMASK_COLORS];
+        TRUECOLORINFO   TrueColorInfo;
+    };
+} VIDEOINFO;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>rcSource </B></P>
+
+<P class=indent>Portion of the input video to use. </P>
+
+<P class=dt><B>rcTarget </B></P>
+
+<P class=indent>Where the video should be displayed. </P>
+
+<P class=dt><B>dwBitRate </B></P>
+
+<P class=indent>Approximate bit data rate. </P>
+
+<P class=dt><B>dwBitErrorRate </B></P>
+
+<P class=indent>Bit error rate for this stream. </P>
+
+<P class=dt><B>AvgTimePerFrame </B></P>
+
+<P class=indent>Average time per frame, in 100-nanosecond units. </P>
+
+<P class=dt><B>bmiHeader </B></P>
+
+<P class=indent><A HREF="bitmapinfoheaderstructure.htm"><B>BITMAPINFOHEADER</B></A> structure that contains color and dimension information for a device-independent bitmap. </P>
+
+<P class=dt><B>bmiColors </B></P>
+
+<P class=indent>Array of Win32 <B>RGBQUAD</B> structures that specifies the video's color palette. Each structure represents a single color, which is a combination of red, green, and blue intensities. </P>
+
+<P class=dt><B>dwBitMasks </B></P>
+
+<P class=indent>Array of <B>DWORD</B> values that specify true-color bitmasks. </P>
+
+<P class=dt><B>TrueColorInfo </B></P>
+
+<P class=indent><A HREF="truecolorinfostructure.htm"><B>TRUECOLORINFO</B></A> structure that contains both a color palette and an array of color bitmasks. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Never use this structure unless you are sure that you will use it only to store standard RGB formats. If you store anything other than standard RGB, the variable size of the <B>bmiHeader</B> structure will almost certainly cause problems, and you should use the <A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A> structure instead. If you find it absolutely necessary to use the <B>VIDEOINFO</B> structure, do not access the <B>TrueColorInfo</B>, <B>dwBitMasks</B>, or <B>bmiColors </B>members directly. Instead, use the <A HREF="truecolorinfo.htm"><B>TRUECOLOR</B></A>, <A HREF="colors.htm"><B>COLORS</B></A>, and <A HREF="bitmasks.htm"><B>BITMASKS</B></A> macros to return the pointers to the color information. Which of these members is valid depends on the contents of the <B>BITMAPINFOHEADER </B>structure.</P>
+
+<P>The first five data members are equivalent to a <B>VIDEOINFOHEADER</B> structure. They are expanded in full simply to reduce the amount of dereferencing needed when dealing with a pointer to a <B>VIDEOINFO</B> structure.</P>
+
+<P>For information about using the <B>rcSource</B> and <B>rcTarget</B> members, see <A HREF="sourceandtargetrectanglesinvideorenderers.htm">Source and Target Rectangles in Video Renderers</A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

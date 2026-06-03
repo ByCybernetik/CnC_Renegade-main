@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPatternTrack8::SetVariation</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicpatterntrack8_setvariation_dxaudio"></A><SUP></SUP>IDirectMusicPatternTrack8::SetVariation</H3>
+
+<P>The <B>SetVariation </B>method sets the variations to be played by a part in the track.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetVariation(
+  IDirectMusicSegmentState* </B><I>pSegState</I><B>,</B>
+<B>  DWORD </B><I>dwVariationFlags</I><B>,</B>
+<B>  DWORD </B><I>dwPart</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pSegState</I></P>
+
+<P class=indent>Address of the <A HREF="_dx_idirectmusicsegmentstate8_dxaudio.htm"><B>IDirectMusicSegmentState8</B></A> interface of the segment state that is playing the track.</P>
+
+<P class=dt><I>dwVariationFlags</I></P>
+
+<P class=indent>Bitmask where a bit is set for each variation that is to be played. </P>
+
+<P class=dt><I>dwPart</I></P>
+
+<P class=indent>Identifier for the part containing the variations. This is the number assigned to the part in the music-authoring application, and is equivalent to the <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channel</U></a></nobr>.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_not_init_dxaudio">DMUS_E_NOT_INIT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Variations can be set for only one part at a time. Each time this method is called, it overrides previous calls.</P>
+
+<P>The following example code plays variations 16 and 32 on performance channel 1. </P>
+
+<PRE class=syntax><CODE>// pPattern is an IDirectMusicPatternTrack8 pointer.
+// pSegmentState is an IDirectMusicSegmentState8 pointer.
+ 
+#define VARIATION(v)  (1 &lt;&lt; ((v) - 1))
+ 
+HRESULT hr = pPattern-&gt;SetVariation(
+  pSegmentState, VARIATION(32) | VARIATION(16), 1);
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicpatterntrack8_dxaudio.htm"><B>IDirectMusicPatternTrack8</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

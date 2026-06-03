@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPL_CONNECTION_SETTINGS</TITLE>
+<META NAME="MS-HAID" CONTENT="dpl_connection_settings_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectPlay)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpl_connection_settings_dplay"></A>DPL_CONNECTION_SETTINGS</H1>
+
+<P>Used to specify the settings you want to associate with a connection. These settings contain all the information required to create, initialize and connect/host a Microsoft&reg; DirectPlay&reg; object.</P>
+
+<PRE class=syntax>typedef struct _DPL_CONNECTION_SETTINGS {
+    DWORD                   dwSize;
+    DWORD                   dwFlags;
+    DPN_APPLICATION_DESC    dpnAppDesc; 
+    IDirectPlay8Address*    pdp8HostAddress;
+    IDirectPlay8Address**   ppdp8DeviceAddresses;
+    DWORD                   cNumDeviceAddresses;
+    PWSTR                   pwszPlayerName
+} DPL_CONNECTION_SETTINGS, *PDPL_CONNECTION_SETTINGS;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of the <B>DPL_CONNECTION_SETTINGS</B> structure. The application must set this to sizeof( DPL_CONNECTION_SETTINGS ) before using this structure.</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>The following flag.
+
+<DL>
+<DT>DPLCONNECTSETTINGS_HOST</DT>
+
+<DD>The application should host the session. </DD>
+</DL>
+</DD>
+
+<DT><B>dpnAppDesc</B></DT>
+
+<DD>Pointer to the application description that should be passed to the <B>Connect</B> or <B>Host</B> call when DirectPlay  initialized.</DD>
+
+<DT><B>pdp8HostAddress</B></DT>
+
+<DD>If DPLCONNECTSETTINGS_HOST is not specified, this is the address of the session the client should connect to. If DPLCONNECTSETTINGS_HOST is specified, this member must be NULL.</DD>
+
+<DT><B>ppdp8DeviceAddresses</B></DT>
+
+<DD>This structure contains an array of pointers to device addresses. If DPLCONNECTSETTINGS_HOST is specified, this member will contain the addresses the host should listen on. If DPLCONNECTSETTINGS_HOST is not specified, this member will contain the address of the devices the client should use when connecting.</DD>
+
+<DT><B>cNumDeviceAddresses</B></DT>
+
+<DD>Number of addresses specified in the <B>ppdp8DeviceAddresses</B><I> </I>member.</DD>
+
+<DT><B>pwszPlayerName</B></DT>
+
+<DD>Can be used to pass the player name you want the DirectPlay object to use when launching. This member can be NULL.
+</DD>
+</DL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplobby8.h.</P>
+
+</BODY>
+</HTML>

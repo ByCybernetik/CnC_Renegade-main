@@ -1,0 +1,295 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMExtTransport::SetTransportBasicParameters</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamexttransportsettransportbasicparameters"></A><SUP></SUP>IAMExtTransport::SetTransportBasicParameters</H3>
+
+<P>The <B>SetTransportBasicParameters</B> method sets general properties of the transport. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetTransportBasicParameters(
+</B>  <B>long</B> <I>Param</I><B>,</B>
+  <B>long</B> <I>Value</I><B>,</B>
+  <B>LPCOLESTR</B> <I>pszData</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>Param</I></P>
+
+<P class=indent>[in]&nbsp; Specifies which property to set. See Remarks for more information. </P>
+
+<P class=dt><I>Value</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the value of the property as a <B>long</B> integer. See Remarks for more information. </P>
+
+<P class=dt><I>pszData</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the value of the property as an <B>LPOLESTR</B>. See Remarks for more information.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>When this method succeeds, it returns S_OK. Otherwise it returns an <B>HRESULT </B>error code. Possible error codes include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_NOTIMPL</TD>
+<TD width=50%>Device does not support setting this property.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ERROR_DEVICE_REMOVED</TD>
+<TD width=50%>Device was removed.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <I>Param</I> parameter is a flag that specifies which property to set. For some flags, the property is numeric; use the <I>Value</I> parameter to specify the value. For other flags, the property is a string; use the <I>pszData</I> parameter to specify the value. In either case, the method ignores the other parameter.</P>
+
+<P>For the following flags, the <I>Value</I> parameter takes a defined constant.
+
+<UL type=disc>
+	<LI>ED_TRANSBASIC_TIME_FORMAT: Specifies the time format. 
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_FORMAT_MILLISECONDS</TD>
+<TD width=50%>Milliseconds.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_FORMAT_FRAMES</TD>
+<TD width=50%>Frames.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_FORMAT_REFERENCE_TIME</TD>
+<TD width=50%>Reference time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_FORMAT_HMSF</TD>
+<TD width=50%>Binary coded decimal, representing hours, minutes, seconds, and frames.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_FORMAT_TMSF</TD>
+<TD width=50%>Binary coded decimal, representing tracks, minutes, seconds, and frames.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_TRANSBASIC_TIME_REFERENCE: Specifies the reference time in use by the device. 
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TIMEREF_TIMECODE</TD>
+<TD width=50%>Time code.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TIMEREF_CONTROL_TRACK</TD>
+<TD width=50%>Control track.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TIMEREF_INDEX</TD>
+<TD width=50%>Index.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TIMEREF_ATN</TD>
+<TD width=50%>Absolute track number. This constant is defined in the header file Xprtdefs.h.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_TRANSBASIC_END_STOP_ACTION: Specifies the action the device takes when it reaches the end of the transport medium.
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MODE_STOP</TD>
+<TD width=50%>Stop.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MODE_REWIND</TD>
+<TD width=50%>Rewind.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MODE_FREEZE</TD>
+<TD width=50%>Freeze/pause.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_TRANSBASIC_RECORD_FORMAT: Specifies the recording speed. 
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_RECORD_FORMAT_SP</TD>
+<TD width=50%>Standard play.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_RECORD_FORMAT_LP</TD>
+<TD width=50%>Long play.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_RECORD_FORMAT_EP</TD>
+<TD width=50%>Extended play.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_TRANSBASIC_SUPERIMPOSE: Specifies whether the on-screen display is enabled or disabled. 
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>OATRUE</TD>
+<TD width=50%>On-screen display is enabled.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>OAFALSE</TD>
+<TD width=50%>On-screen display is disabled.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_TRANSBASIC_STEP_UNIT: Specifies the step unit. 
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_STEP_FIELD</TD>
+<TD width=50%>Fields.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_STEP_FRAME</TD>
+<TD width=50%>Frames.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_STEP_3_2</TD>
+<TD width=50%>3/2 Pulldown.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_TRANSBASIC_SET_COUNTER_FORMAT: Sets the time format for the counter. See the ED_TRANSBASIC_TIME_FORMAT flag for possible values.</LI>
+</UL>
+
+<P>For the following flags, use a numeric value in the <I>Value</I> parameter.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TRANSBASIC_STEP_COUNT</TD>
+<TD width=50%>Specifies the step count, in units defined by the ED_TRANSBASIC_STEP_UNIT flag.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TRANSBASIC_SET_FREEZE_TIMEOUT</TD>
+<TD width=50%>Specifies the timeout for freeze mode, in units of the current time format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TRANSBASIC_SETCLOCK</TD>
+<TD width=50%>Sets the clock time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TRANSBASIC_SET_COUNTER_VALUE</TD>
+<TD width=50%>Sets the value of the counter.</TD>
+</TR>
+</TABLE><BR>
+
+<P>For the following flags, use a string in the <I>pszData</I> parameter.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TRANSBASIC_VOLUME_NAME</TD>
+<TD width=50%>Specifies the volume name.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>DV Implementation</B></P>
+
+<P><A HREF="msdvdriver.htm">MSDV</A> does not support this method. It returns E_NOTIMPL.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A> </LI>
+
+	<LI><A HREF="iamexttransportinterface.htm"><B>IAMExtTransport</B> Interface</A> </LI>
+
+	<LI><A HREF="iamexttransportgettransportbasicparameters.htm"><B>IAMExtTransport::GetTransportBasicParameters</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPL_MSGID_RECEIVE</TITLE>
+<META NAME="MS-HAID" CONTENT="dpl_msgid_receive_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpl_msgid_receive_dplay"></A>DPL_MSGID_RECEIVE</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; generates the DPL_MSGID_RECEIVE message when the target receives a message sent by the <A HREF="../Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient_send.htm"><B>IDirectPlay8LobbyClient::Send</B></A> or <A HREF="../Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_send.htm"><B>IDirectPlay8LobbiedApplication::Send</B></A> method.</P>
+
+<H1><A NAME="dpl_message_receive_dplay"></A>DPL_MESSAGE_RECEIVE</H1>
+
+<P>The <B>DPL_MESSAGE_RECEIVE</B> structure contains information for the DPL_MSGID_RECEIVE system message. </P>
+
+<PRE class=syntax>typedef struct _DPL_MESSAGE_RECEIVE{
+    DWORD     dwSize;
+    DPNHANDLE hSender;
+    BYTE*     pBuffer;
+    DWORD     dwBufferSize;
+    PVOID     pvConnectionContext;
+} DPL_MESSAGE_RECEIVE, *PDPL_MESSAGE_RECEIVE;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of the <B>DPL_MESSAGE_RECEIVE</B> message structure. The application must set this member before it uses the structure.</DD>
+
+<DT><B>hSender</B></DT>
+
+<DD>Handle of the client that sent the message.</DD>
+
+<DT><B>pBuffer</B></DT>
+
+<DD>Pointer to message data.</DD>
+
+<DT><B>dwBufferSize</B></DT>
+
+<DD>Size of the message data contained in the <B>pBuffer</B> member.</DD>
+
+<DT><B>pvConnectionContext</B></DT>
+
+<DD>Context value that has been set for the connection.
+</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DPN_OK.</p>
+<H4>Remarks</H4>
+
+<P>For lobbied applications, the context value is set through the <B>pvConnectionContext</B> member of the <A HREF="dpl_msgid_connect.htm#dpl_message_connect_dplay"><B>DPL_MESSAGE_CONNECT</B></A> message structure. When your message handler receives this message, whatever you set this member to before returning will be the context value for that connection. </P>
+
+<P>For lobby clients, the <I>pvConnectionContext</I> parameter in the <A HREF="../Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient_connectapplication.htm"><B>IDirectPlay8LobbyClient::ConnectApplication</B></A> method will be used as the connection's context value if the connection is successful. </P>
+
+<P>Context values are not shared between lobby client and lobbied application. For example, if you set your context value for a lobby connection in your <B>IDirectPlay8LobbyClient</B> interface to pointer A and in your <B>IDirectPlay8LobbiedApplication</B> interface you set it to pointer B, indications in your <B>IDirectPlay8LobbyClient </B>interface will have pointer A as their context value and in your <B>IDirectPlay8LobbiedApplication</B> interface pointer B will be the context value. </P>
+
+<P>You can also set your context values to NULL if you do not want to use this feature. </P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplobby8.h.
+
+
+</BODY>
+</HTML>

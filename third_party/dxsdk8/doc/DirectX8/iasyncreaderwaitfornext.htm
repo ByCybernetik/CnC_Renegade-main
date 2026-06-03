@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAsyncReader::WaitForNext</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iasyncreaderwaitfornext"></A><SUP></SUP>IAsyncReader::WaitForNext</H3>
+
+<P>The <B>WaitForNext</B> method waits for the next pending read request to complete. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT WaitForNext(
+</B>  <B>DWORD</B> <I>dwTimeout</I><B>,</B>
+  <B>IMediaSample</B> <B>**</B><I>ppSample</I><B>,</B>
+  <B>DWORD_PTR</B> <B>*</B><I>pdwUser</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwTimeout</I></P>
+
+<P class=indent>[in] Specifies a time-out in milliseconds. Use the value INFINITE to wait indefinitely </P>
+
+<P class=dt><I>ppSample</I></P>
+
+<P class=indent>[out] Address of a variable that receives an <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface pointer. </P>
+
+<P class=dt><I>pdwUser</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the value of the <I>dwUser</I> parameter specified in the <A HREF="iasyncreaderrequest.htm"><B>IAsyncReader::Request</B></A> method. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_TIMEOUT </TD>
+<TD width=50%>The time-out expired, or the pin is flushing. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_WRONG_STATE </TD>
+<TD width=50%>The pin is flushing. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL </TD>
+<TD width=50%>A read error occurred. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Success. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE </TD>
+<TD width=50%>Reached the end of the file; retrieved fewer bytes than requested.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the method succeeds, the <I>ppSample</I> parameter contains a pointer to a media sample, whose buffer holds the requested data. Call the <A HREF="imediasamplegettime.htm"><B>IMediaSample::GetTime</B></A> method and divide the results by 10,000,000 to determine the start and stop bytes. Samples may be returned out of order. Release the sample when you are finished processing the data.</P>
+
+<P>The method fails if the pin is flushing. However, it may return an empty sample in <I>ppSample</I>. If <I>*ppSample</I> is non-NULL, release the sample and discard it. For more information, see <A HREF="iasyncreaderbeginflush.htm"><B>IAsyncReader::BeginFlush</B></A>. </P>
+
+<P>If a read error occurs, the source filter sends an error event to the Filter Graph Manager; the caller does not have to signal an error.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Communicating with a Lobby Client</TITLE>
+<META NAME="MS-HAID" CONTENT="communicating_with_a_lobby_client_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="lobbied application">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="communicating_with_a_lobby_client_dplay"></A>Communicating with a Lobby Client</H3>
+
+<devlang value="cpp">
+<P>Much of the lobbied application's interaction with an associated lobby client is indirect. The application does something that affects the lobby client, Microsoft&reg; DirectPlay&reg; sends an appropriate message, and vice versa. For instance, if the application changes the connection settings, DirectPlay notifies the lobby client, and provides the new settings. However, there are two methods that provide information directly to the lobby client: <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_updatestatus.htm"><B>IDirectPlay8LobbiedApplication::UpdateStatus</B></A> and <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_send.htm"><B>IDirectPlay8LobbiedApplication::Send</B></A>.</P>
+</devlang>
+
+ 
+
+<P>You must notify the lobby client when any of the following changes in the game status take place.</P>
+
+<UL>
+	<LI>The session is connected.</LI>
+
+	<LI>The session could not connect.</LI>
+
+	<LI>The session has been disconnected.</LI>
+
+	<LI>The session has been terminated.</LI>
+
+	<LI>The session host has migrated.</LI>
+
+	<LI>This computer has become the session host.</LI>
+</UL>
+
+<devlang value="cpp">
+<P>To notify the lobby client of one of these status changes, call <B>IDirectPlayLobbiedApplication::UpdateStatus</B>, and set the <I>dwStatus</I> parameter to the appropriate value. The lobby client receives a DPL_MSGID_SESSION_STATUS message to notify it of the status change.</P>
+
+<P>The <B>IDirectPlay8LobbiedApplication::Send</B> method enables the application to send a message directly to the lobby client. DirectPlay passes the data to the lobby client without modification. It is the responsibility of the lobby client to process that data.</P>
+
+<P>The lobby client can also send data directly to the application. The data is passed to the lobby client's message handler with a DPL_MSGID_RECEIVE message. DirectPlay passes the data to the application without modification. The lobby client must process the data.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>
+
+
+
+

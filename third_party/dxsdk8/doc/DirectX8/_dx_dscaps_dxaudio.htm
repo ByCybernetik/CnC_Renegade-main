@@ -1,0 +1,226 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DSCAPS</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dscaps_dxaudio"></A><SUP></SUP>DSCAPS</H1>
+
+<P>The <B>DSCAPS</B> structure describes the capabilities of a DirectSound device. Used by the <A HREF="_dx_idirectsound8_getcaps_dxaudio.htm"><B>IDirectSound8::GetCaps</B></A> method.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef { 
+  DWORD  dwSize; 
+  DWORD  dwFlags;  
+  DWORD  dwMinSecondarySampleRate; 
+  DWORD  dwMaxSecondarySampleRate; 
+  DWORD  dwPrimaryBuffers; 
+  DWORD  dwMaxHwMixingAllBuffers; 
+  DWORD  dwMaxHwMixingStaticBuffers; 
+  DWORD  dwMaxHwMixingStreamingBuffers; 
+  DWORD  dwFreeHwMixingAllBuffers; 
+  DWORD  dwFreeHwMixingStaticBuffers; 
+  DWORD  dwFreeHwMixingStreamingBuffers; 
+  DWORD  dwMaxHw3DAllBuffers; 
+  DWORD  dwMaxHw3DStaticBuffers; 
+  DWORD  dwMaxHw3DStreamingBuffers; 
+  DWORD  dwFreeHw3DAllBuffers; 
+  DWORD  dwFreeHw3DStaticBuffers; 
+  DWORD  dwFreeHw3DStreamingBuffers; 
+  DWORD  dwTotalHwMemBytes; 
+  DWORD  dwFreeHwMemBytes; 
+  DWORD  dwMaxContigFreeHwMemBytes; 
+  DWORD  dwUnlockTransferRateHwBuffers; 
+  DWORD  dwPlayCpuOverheadSwBuffers; 
+  DWORD  dwReserved1; 
+  DWORD  dwReserved2; 
+} DSCAPS, *LPDSCAPS; 
+ 
+typedef const DSCAPS *LPCDSCAPS;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of the structure, in bytes. This member must be initialized before the structure is used.</P>
+
+<P class=dt><B>dwFlags</B></P>
+
+<P class=indent>Flags describing device capabilities. Can include the values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=42%><B>Value</B></TD>
+<TD class=blue width=58%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCAPS_CERTIFIED </TD>
+<TD width=58%>The driver has been tested and certified by Microsoft. This flag is always set for WDM drivers. To test for certification, use <A HREF="_dx_idirectsound8_verifycertification_dxaudio.htm"><B>IDirectSound8::VerifyCertification</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCAPS_CONTINUOUSRATE </TD>
+<TD width=58%>The device supports all sample rates between the <B>dwMinSecondarySampleRate</B> and <B>dwMaxSecondarySampleRate</B> member values. Typically, this means that the actual output rate will be within +/- 10 hertz (Hz) of the requested frequency. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCAPS_EMULDRIVER </TD>
+<TD width=58%>The device does not have a DirectSound driver installed, so it is being emulated through the waveform-audio functions. Performance degradation should be expected. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCAPS_PRIMARY16BIT </TD>
+<TD width=58%>The device supports a <nobr><a ID="PopUp" HREF="#directxaudio:primary_buffer" CLASS="PopLink"><U>primary buffer</U></a></nobr> with 16-bit samples. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCAPS_PRIMARY8BIT </TD>
+<TD width=58%>The device supports primary buffers with 8-bit samples. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCAPS_PRIMARYMONO </TD>
+<TD width=58%>The device supports monophonic primary buffers. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCAPS_PRIMARYSTEREO </TD>
+<TD width=58%>The device supports stereo primary buffers. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCAPS_SECONDARY16BIT </TD>
+<TD width=58%>The device supports hardware-mixed secondary sound buffers with 16-bit samples. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCAPS_SECONDARY8BIT </TD>
+<TD width=58%>The device supports hardware-mixed secondary buffers with 8-bit samples. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCAPS_SECONDARYMONO </TD>
+<TD width=58%>The device supports hardware-mixed monophonic secondary buffers. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCAPS_SECONDARYSTEREO </TD>
+<TD width=58%>The device supports hardware-mixed stereo secondary buffers.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwMinSecondarySampleRate, dwMaxSecondarySampleRate</B></P>
+
+<P class=indent>Minimum and maximum sample rate specifications that are supported by this device's hardware secondary sound buffers.</P>
+
+<P class=dt><B>dwPrimaryBuffers</B></P>
+
+<P class=indent>Number of primary buffers supported. This value will always be 1.</P>
+
+<P class=dt><B>dwMaxHwMixingAllBuffers</B></P>
+
+<P class=indent>Number of buffers that can be mixed in hardware. This member can be less than the sum of <B>dwMaxHwMixingStaticBuffers</B> and <B>dwMaxHwMixingStreamingBuffers</B>. Resource tradeoffs frequently occur. </P>
+
+<P class=dt><B>dwMaxHwMixingStaticBuffers</B></P>
+
+<P class=indent>Maximum number of static buffers.</P>
+
+<P class=dt><B>dwMaxHwMixingStreamingBuffers</B></P>
+
+<P class=indent>Maximum number of streaming sound buffers. </P>
+
+<P class=dt><B>dwFreeHwMixingAllBuffers</B></P>
+
+<P class=indent>Number of unallocated buffers. On WDM drivers, this includes <B>dwFreeHw3DAllBuffers</B>.</P>
+
+<P class=dt><B>dwFreeHwMixingStaticBuffers</B></P>
+
+<P class=indent>Number of unallocated static buffers.</P>
+
+<P class=dt><B>dwFreeHwMixingStreamingBuffers</B></P>
+
+<P class=indent>Number of unallocated streaming buffers.</P>
+
+<P class=dt><B>dwMaxHw3DAllBuffers</B></P>
+
+<P class=indent>Maximum number of 3-D buffers.</P>
+
+<P class=dt><B>dwMaxHw3DStaticBuffers</B></P>
+
+<P class=indent>Maximum number of static 3-D buffers.</P>
+
+<P class=dt><B>dwMaxHw3DStreamingBuffers</B></P>
+
+<P class=indent>Maximum number of streaming 3-D buffers.</P>
+
+<P class=dt><B>dwFreeHw3DAllBuffers</B></P>
+
+<P class=indent>Number of unallocated 3-D buffers.</P>
+
+<P class=dt><B>dwFreeHw3DStaticBuffers</B></P>
+
+<P class=indent>Number of unallocated static 3-D buffers.</P>
+
+<P class=dt><B>dwFreeHw3DStreamingBuffers</B></P>
+
+<P class=indent>Number of unallocated streaming 3-D buffers.</P>
+
+<P class=dt><B>dwTotalHwMemBytes</B></P>
+
+<P class=indent>Size, in bytes, of the amount of memory on the sound card that stores static sound buffers.</P>
+
+<P class=dt><B>dwFreeHwMemBytes</B></P>
+
+<P class=indent>Size, in bytes, of the free memory on the sound card.</P>
+
+<P class=dt><B>dwMaxContigFreeHwMemBytes</B></P>
+
+<P class=indent>Size, in bytes, of the largest contiguous block of free memory on the sound card.</P>
+
+<P class=dt><B>dwUnlockTransferRateHwBuffers</B></P>
+
+<P class=indent>Description of the rate, in kilobytes per second, at which data can be transferred to hardware static sound buffers. This and the number of bytes transferred determines the duration of a call to the <A HREF="_dx_idirectsoundbuffer8_unlock_dxaudio.htm"><B>IDirectSoundBuffer8::Unlock</B></A> method.</P>
+
+<P class=dt><B>dwPlayCpuOverheadSwBuffers</B></P>
+
+<P class=indent>Description of the processing overhead, as a percentage of the central processing unit, needed to mix software buffers (those located in main system memory). This varies according to the bus type, the processor type, and the clock speed.</P>
+
+<P class=indent>The unlock transfer rate for software buffers is zero because the data need not be transferred anywhere. Similarly, the play processing overhead for hardware buffers is zero because the mixing is done by the sound device.</P>
+
+<P class=dt><B>dwReserved1</B></P>
+
+<P class=indent>Not used.</P>
+
+<P class=dt><B>dwReserved2</B></P>
+
+<P class=indent>Not used.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Some audio cards may be unable to report accurately the number of available or free hardware buffers. This can happen, for example, when the card can play more sounds at lower sampling rates than at higher rates. In general, a nonzero value in any of the members relating to number of free hardware buffers signifies that at least one hardware resource of the appropriate type is available. </P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in Dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectsound8_getcaps_dxaudio.htm"><B>IDirectSound8::GetCaps</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::InitAudio</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_initaudio_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::InitAudio</H3>
+
+<P>The <B>InitAudio </B>method initializes the performance and optionally sets up a default audiopath. This method must be called before the performance can play using audiopaths.</P>
+
+<P>This method should be used in most cases instead of <A HREF="_dx_idirectmusicperformance8_init_dxaudio.htm"><B>IDirectMusicPerformance8::Init</B></A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT InitAudio(
+  IDirectMusic** </B><I>ppDirectMusic</I><B>,</B>
+<B>  IDirectSound** </B><I>ppDirectSound</I><B>,</B>
+<B>  HWND </B><I>hWnd</I><B>,</B>
+<B>  DWORD </B><I>dwDefaultPathType</I><B>,</B>
+<B>  DWORD </B><I>dwPChannelCount,</I>
+<B>  DWORD </B><I>dwFlags</I><B>,</B>
+<B>  DMUS_AUDIOPARAMS *</B><I>pParams</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppDirectMusic</I></P>
+
+<P class=indent>Address of a variable that specifies or receives an interface pointer to a DirectMusic object.</P>
+
+<P class=indent>If the variable pointed to by <I>ppDirectMusic</I> contains a valid <B>IDirectMusic</B> or <A HREF="_dx_idirectmusic8_dxaudio.htm"><B>IDirectMusic8</B></A> interface pointer, the existing object is assigned to the performance. The reference count of the interface is incremented.</P>
+
+<P class=indent>If the variable pointed to by <I>ppDirectMusic</I> contains NULL, a DirectMusic object is created and the <B>IDirectMusic</B> interface pointer is returned. Use <B>QueryInterface</B> to obtain <B>IDirectMusic8</B>.</P>
+
+<P class=indent>If <I>ppDirectMusic</I> is NULL, a DirectMusic object is created and used internally by the performance.</P>
+
+<P class=indent>See Remarks.</P>
+
+<P class=dt><I>ppDirectSound</I></P>
+
+<P class=indent>Address of a variable that specifies or receives an <B>IDirectSound</B> interface pointer for a DirectSound object to use by default for wave output. If this parameter contains a NULL pointer, DirectMusic creates a private DirectSound object. If the variable pointed to contains NULL, DirectMusic creates a DirectSound object and returns the interface pointer. See Remarks.</P>
+
+<P class=dt><I>hWnd</I></P>
+
+<P class=indent>Window handle to use for the creation of DirectSound. This parameter can be NULL, in which case the foreground window is used. See Remarks.</P>
+
+<P class=indent>This parameter is ignored if an <B>IDirectSound</B> interface pointer is passed to the method in <I>ppDirectSound</I>. In that case the application is responsible for setting the window handle by using <A HREF="_dx_idirectsound8_setcooperativelevel_dxaudio.htm"><B>IDirectSound8::SetCooperativeLevel</B></A>.</P>
+
+<P class=dt><I>dwDefaultPathType</I></P>
+
+<P class=indent>Value that specifies the default audiopath type. Can be zero if no default path type is wanted. For a list of defined values, see <A HREF="_dx_idirectmusicperformance8_createstandardaudiopath_dxaudio.htm"><B>IDirectMusicPerformance8::CreateStandardAudioPath</B></A>.</P>
+
+<P class=dt><I>dwPChannelCount</I></P>
+
+<P class=indent>Value that specifies the number of <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr> to allocate to the path, if <I>dwDefaultPathType</I> is not zero.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>Flags that specify requested features. If <I>pParams</I> is not NULL, this value is ignored and the requested features are specified in the <B>dwFeatures</B> member of the <A HREF="_dx_dmus_audioparams_dxaudio.htm"><B>DMUS_AUDIOPARAMS</B></A> structure. The values listed in the following table are defined for use in this parameter.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_3D</TD>
+<TD width=50%>3-D buffers.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_ALL</TD>
+<TD width=50%>All features.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_BUFFERS</TD>
+<TD width=50%>Multiple buffers.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_ENVIRON</TD>
+<TD width=50%>Environmental modeling.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_EAX</TD>
+<TD width=50%>EAX effects.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_AUDIOF_STREAMING</TD>
+<TD width=50%>Support for streaming waves. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><I>pParams</I></P>
+
+<P class=indent>Address of a <B>DMUS_AUDIOPARAMS</B> structure that specifies parameters for the synthesizer and receives information about what parameters were set. Can be NULL if the default parameters are wanted. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_already_inited_dxaudio">DMUS_E_ALREADY_INITED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_bufferlost_dxaudio">DSERR_BUFFERLOST</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_priolevelneeded_dxaudio">DSERR_PRIOLEVELNEEDED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_uninitialized_dxaudio">DSERR_UNINITIALIZED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_nointerface_dxaudio">E_NOINTERFACE</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_outofmemory_dxaudio">E_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method can be called only once. It cannot be used to retrieve an existing <B>IDirectMusic8</B> interface.</P>
+
+<P>A DirectMusic object can be associated with the performance in the following ways.
+
+<UL type=disc>
+	<LI>The application allows the performance to create the DirectMusic object and needs a pointer to that object. In this case, *<I>ppDirectMusic</I> is NULL on entry and contains the <B>IDirectMusic</B> pointer on exit.</LI>
+
+	<LI>The application allows the performance to initialize itself and does not need a DirectMusic object pointer. In this case, <I>ppDirectMusic</I> is NULL.</LI>
+
+	<LI>The application creates its own DirectMusic object and gives it to the performance by passing the address of the <B>IDirectMusic8</B> pointer in <I>ppDirectMusic</I>. Most applications do not use this technique.</LI>
+</UL>
+
+<P>If you specify an interface pointer in <I>ppDirectSound</I>, it must be an interface to an object of class CLSID_DirectSound8. Objects of this class support both <B>IDirectSound</B> and <B>IDirectSound8</B>, but the <B>IDirectSound</B> interface must be passed. For information on how to create an object of this class, see the Remarks for <A HREF="_dx_idirectsound8_dxaudio.htm"><B>IDirectSound8</B></A>. The DirectSound object must be fully initialized before being passed to <B>InitAudio</B>. If the object was created by using <B>CoCreateInstance</B>, call <A HREF="_dx_idirectsound8_initialize_dxaudio.htm"><B>IDirectSound8::Initialize</B></A>. Set the cooperative level to DSSCL_PRIORITY by using <A HREF="_dx_idirectsound8_setcooperativelevel_dxaudio.htm"><B>IDirectSound8::SetCooperativeLevel</B></A>.</P>
+
+<P>You can pass NULL in the <I>hWnd</I> parameter to pass the current foreground window handle to DirectSound. However, do not assume that the application window will be in the foreground during initialization. It is best to pass the top-level application window handle.</P>
+
+<P>The parameters set in <I>dwFlags</I> and <I>pParams</I> apply to the default audiopath and any audiopaths created subsequently.</P>
+
+<P>The method fails with DSERR_BUFFERLOST if a value other than zero is passed in <I>dwDefaultPathType</I> and any application has initialized DirectSound with the write-primary cooperative level.</P>
+
+<P>The performance must be terminated by using the <A HREF="_dx_idirectmusicperformance8_closedown_dxaudio.htm"><B>IDirectMusicPerformance8::CloseDown</B></A> method before being released.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

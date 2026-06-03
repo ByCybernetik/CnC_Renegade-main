@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DXTex Tool</TITLE>
+<META NAME="MS-HAID" CONTENT="dxtex_tool_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Samples (Graphics)">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="dxtex_tool_graphics"></A>DXTex Tool</H2>
+
+<H4>Description</H4>
+
+<P>The DXTex tool enables Microsoft&reg; DirectX&reg; software development kit (SDK) users to create texture maps that use the new DXTn compression formats. Creating a DXTn-compressed texture is not difficult. However, Microsoft&reg; Direct3D&reg; can do the conversion for you when using the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DTexture8/idirect3dtexture8.htm"><B>IDirect3DTexture8</B></A> interface. Advanced developers will probably want to write their own tools that meet their specific needs, but the DXTex tool provides useful basic functionality.</P>
+
+<H4>Functionality</H4>
+<UL>
+	<LI>Opens .bmp and Microsoft&reg; DirectDraw&reg; surface (.dds) files. For more information, see DDS File Format, below.</LI>
+
+	<LI>Opens .bmp files as alpha channel, either explicitly or implicitly, using a &lt;<I>filename</I>&gt;_a.bmp naming convention.</LI>
+
+	<LI>Saves textures in .dds format.</LI>
+
+	<LI>Supports conversion to all five DXTn compression formats.</LI>
+
+	<LI>Supports generation of mipmaps, using a box filter.</LI>
+
+	<LI>Supports visualization of alpha channel as a grayscale image or through a user-selectable background color.</LI>
+
+	<LI>Supports easy visual comparison of image quality between formats.</LI>
+
+	<li><b>Note</b>&nbsp;&nbsp;DXTex does not currently support textures with surface formats that do not contain at least an R, G, and B texture (such as D3DFMT_G16R16 and D3DFMT_A8), although Direct3DX (D3DX) can load and save such textures in .dds format.</li>
+</UL>
+
+<H4>Path</H4>
+
+<P>Source: (SDK root)\Samples\Multimedia\Direct3D\DXTex</P>
+
+<P>Executable: (SDK root)\bin\dxutils</P>
+
+<H4>User Interface</H4>
+
+
+<P>DXTex uses a fairly traditional user interface (UI) in that each texture map is a document, and several documents can be open at one time. However, each document can hold the texture in either one or two formats simultaneously while the document is open in DXTex. For example, you can import a .bmp file, which automatically creates a 32-bit ARGB texture. You can then choose to convert the texture to DXT1 format. The document now has the image open in both formats, and you can switch between the formats by clicking the window. You can also switch by clicking <B>Original View</B> or <B>New View</B> on the <B>View</B> menu. This makes it easy for  you to observe any artifacts introduced by image compression, and to try different compression formats without progressive degradation of the image. For example, if this technique is not used and you convert an image from ARGB to DXT1, all but one bit of alpha is lost.</P>
+
+<P>If you then decide to convert to DXT2, there are still only two alpha levels. Using the DXTex system, the second conversion is done from the original ARGB format, and the DXT2 image will contain all 16 levels of alpha supported by DXT2. When the image is saved, the original format is discarded and only the new format is stored.</P>
+
+<P>Keep in mind the following when using the DXTex interface.
+
+
+<UL>
+	<LI>If <i>no</i> format conversion has been requested since the document was opened, the one format is the <i>original</i> format&mdash;that is, the format in which the image will be written when the document is saved.</LI>
+
+	<LI>If format conversion <i>has</i> been requested since the document was opened, the converted format is the <i>new</i> format&mdash;that is, the format in which the image will be written when the document is saved.</LI>
+
+	<LI>If a second format conversion is requested, the new format from the first conversion is replaced with the second format. The original format will be unchanged.</LI>
+
+	<LI>Generating mipmaps applies to both formats simultaneously.</LI>
+
+	<LI>If the original format has multiple mipmaps and conversion to a new format is requested, the new format will automatically have multiple mipmaps as well.</LI>
+</UL>
+
+<H4>Performance</H4>
+
+<P>DXTex uses the Direct3D Reference Rasterizer to draw the textures, regardless of what three-dimensional (3-D) hardware is available. So with larger textures (greater than 256-by-256 pixels), the application may be somewhat slow, depending on your CPU speed.</P>
+
+<H4>DDS File Format</H4>
+
+<P>See <A HREF="../../Appendix/DDSFileFormat/ovwDDSFileFormat.htm">DDS File Format</a> for more detailed information on the .dds file format.
+
+<H4>Mipmaps</H4>
+
+<P>Mipmapping is a technique that improves image quality and reduces texture memory bandwidth by providing prefiltered versions of the texture image at multiple resolutions.</P>
+
+<P>To generate mipmaps in DXTex, the width and height of the source image must both be powers of 2. To do this, go to the <B>Format</B> menu and click <B>Generate Mip Maps</B>. Filtering is done through a simple box filter. That is, the four nearest pixels are averaged to produce each destination pixel.</P>
+
+<H4>Alpha</H4>
+
+<P>Many texture formats include an alpha channel, which provides opacity information at each pixel. DXTex fully supports alpha in textures. When you import a .bmp file, if there is a file of the same size with a name that ends in "_a"&mdash;for example, Sample.bmp and Sample_a.bmp&mdash;the second file is loaded as an alpha channel. The blue channel of the second .bmp is stored in the alpha channel. Once a document is open, you can explicitly load a .bmp file as the alpha channel by clicking <B>Open As Alpha Channel</B> on the <B>File</B> menu.</P>
+
+<P>To view the alpha channel directly, without the RGB channels, on the <B>View</B> menu, click <B>Alpha Channel Only</B>. The alpha channel appears as a grayscale image. If no alpha channel has been loaded, every pixel has a full alpha channel and the image appears solid white when viewing "Alpha Channel Only." To turn off alpha channel viewing, click the <B>Alpha Channel Only</B> command a second time.</P>
+
+<P>In the usual view, the effect of the alpha channel is visible because the window has a solid background color that shows through the texture where the alpha channel is less than 100 percent. You can change this background color by clicking <B>Change Background Color</B> on the <B>View</B> menu. This choice does not affect the texture itself or the data that is written when the file is saved.</P>
+
+<P>The DXT2 and DXT4 formats use premultiplied alpha. This means that the red, green, and blue values stored in the surface are already multiplied by the corresponding alpha value. Direct3D cannot copy from a surface that contains premultiplied alpha to one that contains non-premultiplied alpha, so some DXTex operations (Open as Alpha Channel, conversion to DXT3, and conversion to DXT5) are not possible on DXT2 and DXT4 formats. Supporting textures using these formats is difficult on Direct3D devices that do not support DXTn textures. This is because Direct3D cannot copy them to a traditional ARGB surface either, unless that ARGB surface uses premultiplied alpha as well, which is rare. For this reason, you might find it easier to use DXT3 rather than DXT2, and DXT5 rather than DXT4 when possible.</P>
+
+<H4>Command-Line Options</H4>
+
+<P>You can use command-line options to pass input files, an output file name, and processing options to DXTex. If an output file name is specified, the application exits automatically after writing the output file, and no user interface is presented.</P>
+
+<PRE>dxtex [infilename] [-a alphaname] [-m] [DXT1|DXT2|DXT3|DXT4|DXT5] [outfilename]
+
+infilename:               Name of the file to load.  This can be a
+                          .bmp or .dds file.
+
+-a alphaname:             The next parameter is the name of a .bmp 
+                          file to load as the alpha channel. If no 
+                          alpha filename is specified, DXTex still
+                          looks for a file named Infilename_a.bmp. If 
+                          it exists, use that file as the alpha 
+                          channel.
+
+-m:                       Mipmaps are generated.
+
+DXT1|DXT2|DXT3|DXT4|DXT5: Compression format. If no format is 
+                          specified, the image will be in ARGB-8888.
+
+outfilename:              Name of the destination file. If this 
+                          option is not specified, the user interface 
+                          shows the current file and all requested 
+                          operations.  If an outfilename is specified, 
+                          the application exits after saving the 
+                          processed file without presenting a user 
+                          interface.</PRE>
+
+</BODY>
+</HTML>

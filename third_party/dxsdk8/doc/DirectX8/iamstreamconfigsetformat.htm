@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMStreamConfig::SetFormat</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamstreamconfigsetformat"></A><SUP></SUP>IAMStreamConfig::SetFormat</H3>
+
+<P>The <B>SetFormat</B> method sets the output format on the pin. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetFormat(
+</B>  <B>AM_MEDIA_TYPE</B> <B>*</B><I>pmt</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pmt</I></P>
+
+<P class=indent>[in] Pointer to an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure that specifies the new format. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT </B>value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer value.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_INVALIDMEDIATYPE</TD>
+<TD width=50%>This media type is not valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_CONNECTED</TD>
+<TD width=50%>The input pin is not connected.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_STOPPED</TD>
+<TD width=50%>Cannot set the type; the filter is not stopped.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_WRONG_STATE</TD>
+<TD width=50%>Cannot set the type; the filter is not stopped.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method specifies the format for the output pin. If the pin is not connected, it will use this format for its next connection. If the pin is already connected, it will attempt to reconnect with this format. The method might fail if the other pin rejects the new type.</P>
+
+<P>If this method succeeds, subsequent calls to the <A HREF="ipinenummediatypes.htm"><B>IPin::EnumMediaTypes</B></A> method will return the new type, and no others.</P>
+
+<P>On most filters, this method fails if the filter is paused or running. On some compression filters, the method fails if the filter's input pin is not connected.</P>
+
+<P>With some filters, you can call this method with the value NULL to reset the pin to its default format. </P>
+
+<P><B>Filter Developers: </B>The following remarks describe how to implement this method:</P>
+
+<P>If the output pin is not connected, and the pin supports the specified media type, return S_OK. Store the media type and offer it as format number zero in the <A HREF="cbasepingetmediatype.htm"><B>CBasePin::GetMediaType</B></A> method. Do not offer other formats, and reject other formats in the <A HREF="cbasepincheckmediatype.htm"><B>CBasePin::CheckMediaType</B></A> method. </P>
+
+<P>If the pin is already connected, and the pin supports the media type, reconnect the pin with that type. If the other pin rejects the new type, return VFW_E_INVALIDMEDIATYPE and restore the original connection. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamstreamconfiginterface.htm"><B>IAMStreamConfig</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Type-2 Transmit with Preview</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="type2transmitwithpreview"></A><SUP></SUP>Type-2 Transmit with Preview</H3>
+
+<P>To transmit a type-2 file from disk to the camcorder while previewing, use the filter graph shown in the following diagram.</P>
+
+<P><IMG SRC="dv2_transmit.gif" ALT="Type-2 Transmit with Preview " BORDER=0></P>
+
+<P>This graph uses the <A HREF="dvmuxerfilter.htm">DV Muxer</A> filter to combine the audio and video streams. It sends the interleaved stream to the MSDV filter, but splits the stream again for preview. To build this graph, use the following code:</P>
+
+<PRE class=syntax><CODE>// Add the DV Mux filter to the graph.
+IBaseFilter *pDVMux;
+hr = CoCreateInstance(CLSID_InfTee, 0, CLSCTX_INPROC_SERVER
+    IID_IBaseFilter, reinterpret_cast&lt;void**&gt;)(&amp;pDVMux));
+hr = pGraph-&gt;AddFilter(pDVMux, L"DV Mux");
+
+// Add the File Source filter to the graph.
+IBaseFilter *pFileSource;
+hr = pGraph-&gt;AddSourceFilter(L"C:\\Example2.avi", L"Source", 
+    &amp;pFileSource);
+
+hr = pBuilder-&gt;RenderStream(0, 0, pFileSource, 0, pDVMux);
+hr = pBuilder-&gt;RenderStream(0, 0, pFileSource, 0, pDVMux);
+
+// Add the Infinite Pin Tee filter to the graph.
+IBaseFilter *pTee;
+hr = CoCreateInstance(CLSID_InfTee, 0, CLSCTX_INPROC_SERVER
+    IID_IBaseFilter, reinterpret_cast&lt;void**&gt;)(&amp;pTee));
+hr = pGraph-&gt;AddFilter(pTee, L"Tee");
+
+hr = pBuilder-&gt;RenderStream(0, 0, pDVMux, 0, pTee);
+hr = pBuilder-&gt;RenderStream(0, 0, pTee, 0, pDV);
+hr = pBuilder-&gt;RenderStream(0, &amp;MEDIATYPE_Interleaved, pTee, 0, 0);
+</CODE></PRE>
+
+<P>The first two calls to <B>RenderStream</B> route the stream from the source filter to the DV Muxer. In the first call, the Capture Graph Builder automatically adds the AVI Splitter to the graph and connects the AVI Splitter's first output pin to the DV Muxer. In the second call, the Capture Graph Builder finds the AVI Splitter's second output pin and connects that. The DV Muxer produces an interleaved audio/video stream.</P>
+
+<P>The third call to <B>RenderStream</B> connects the DV Muxer to the Infinite Pin Tee filter. The next call connects one stream from the Infinite Pin Tee to the MSDV filter, for transmit. The final call to <B>RenderStream</B> builds the preview section of the graph. </P>
+
+</BODY>
+</HTML>

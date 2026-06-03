@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating New Tune Requests</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="creatingnewtunerequests"></A><SUP></SUP>Creating New Tune Requests </H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>In some application scenarios or for testing, it may be preferable to create a tune request programmatically, instead of retrieving one from the Guide Store. The disadvantage to this approach is that it sacrifices network-type independence. When you obtain a tune request from the Guide Store, all the details concerning the network type are transparent to the application. When you create a new tune request, on the other hand, you must target a particular network type.</P>
+
+<P>The following code illustrates how to create a tune request for a program on an ATSC network:</P>
+
+<PRE class=syntax><CODE>Dim objTuner
+Dim objTSContainer
+Dim objTuningSpace
+Dim objTuneRequest
+Dim objLocator
+
+Set objTSContainer = CreateObject("BDATuner.SystemTuningSpaces")
+Set objTuningSpace = objTSContainer("ATSC")
+Set objTuneRequest = objTuningSpace.CreateTuneRequest
+Set objLocator = CreateObject("BDATuner.ATSCLocator")
+objLocator.PhysicalChannel = 46
+objTuneRequest.Locator = objLocator
+objTuneRequest.Channel = -1
+objTuneRequest.MinorChannel = -1
+MSVidCtl.View objTuneRequest
+MSVidCtl.Run
+</CODE></PRE>
+
+<P>The next example shows how to create a tune request to view a program on an analog TV network:</P>
+
+<PRE class=syntax><CODE>Dim objTuner
+Dim objTSContainer
+Dim objTuningSpace
+Dim objTuneRequest
+
+Set objTSContainer = CreateObject("BDATuner.SystemTuningSpaces")
+Set objTuningSpace = objTSContainer("Cable")
+Set objTuneRequest = objTuningSpace.CreateTuneRequest
+objTuneRequest.Channel = 5
+MSVidCtl.View objTuneRequest
+MSVidCtl.Run
+</CODE></PRE>
+
+<P>Note that to tune to a program on an ATSC network type, you must change the <A HREF="atsclocatorphysicalchannel.htm"><B>PhysicalChannel</B></A> property on the <A HREF="ilocatorobjectvb.htm"><B>ILocator</B></A> object. On ATSC networks, the tune request's <A HREF="iatscchanneltunerequestchannelvb.htm"><B>Channel</B></A> property is just the channel number the broadcaster is advertising for the sake of end users. Usually it maps to the analog channel number the broadcaster has historically been associated with. A broadcaster may transmit up to three separate programs simultaneously on ATSC; the <A HREF="iatscchanneltunerequestminorchannelvb.htm"><B>MinorChannel</B></A> property may have a value of 1 through 3. For the <B>Channel</B> property, a value of -1 instructs the Video Control to use the default value provided in the broadcast stream. For the MinorChannel property, a value of -1 instructs the Video Control to tune to the first minor channel on which a signal is present.</P>
+
+</BODY>
+</HTML>

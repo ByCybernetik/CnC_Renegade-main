@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Create an Effect</TITLE>
+<META NAME="MS-HAID" CONTENT="EffectsCreate_graphics"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="Direct3D, Effects">
+<META NAME="MS-HKWD" CONTENT="effects [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="EffectsCreate_graphics"></A>Create an Effect</H1>
+
+<P>This example uses an effect file to apply a texture map to an object. The example shows the contents of the effect file, as well as the code required in the application to load and run the file.
+</P>
+
+<P>
+To create an effect:<br><br>
+
+Step 1: Create the Effect File<br>
+Step 2: Load the Effect File<br>
+Step 3: Render the Effect<br>
+</P>
+
+
+<H4>Step 1: Create the effect file</H4>
+<PRE>
+/*
+ * Step 1: Create the effect file
+ * This effect file maps a 3-D texture map onto the object.
+ * This code needs to be in a file named Effects.fx
+ */
+
+Texture DiffuseTexture;
+ 
+Technique T0
+{
+    Pass P0
+    {        
+        Texture[0]   = NULL;
+        PixelShader  = NULL;
+        VertexShader = XYZ | Normal | Diffuse | Tex1;
+ 
+        Lighting     = False;
+        CullMode     = None;
+ 
+        Texture[0]   = &lt;DiffuseTexture&gt;;
+        ColorOp[0]   = SelectArg1;
+        ColorArg1[0] = Texture;
+        ColorOp[1]   = Disable;
+    }
+}
+</pre>
+
+<H4>Step 2: Load the Effect File</h4>
+
+<PRE>
+{
+    HRESULT hr;
+    D3DXTECHNIQUE_DESC technique;
+    ID3DXEffect m_pEffect;
+	
+    // Assumes that m_pd3dDevice has been initialized
+    if(FAILED(hr = D3DXCreateEffectFromFile(m_pd3dDevice, "effect.fx", &m_pEffect, NULL)))
+        return hr;
+ 
+    if(FAILED(hr = FindNextValidTechnique(NULL, &technique)))
+        return hr;
+ 
+    m_pEffect->SetTechnique(technique.Index);
+    m_pEffect->SetTexture("DiffuseTexture", m_pTexture0);
+}
+</pre>
+
+<P>Once the effect file is created, <A HREF="../../../Reference/CPP/D3DX/Interfaces/ID3DXEffect/FindNextValidTechnique.htm"><b>ID3DXEffect::FindNextValidTechnique</b></a> returns a technique that has been validated on the hardware.</P>
+
+<H4>Step 3: Render the Effect</h4>
+
+<PRE>
+{
+    HRESULT hr;
+    UINT uPasses;
+ 
+    if(FAILED(hr = m_pd3dDevice->SetStreamSource(0, m_pVB,
+	                     sizeof(CUSTOMVERTEX_POS_NORM_COLOR1_TEX1))))
+        return hr;
+ 
+    m_pEffect->Begin(&uPasses, 0 );
+	// The 0 specifies that ID3DXEffect::Begin and ID3DXEffect::End will 
+	// save and restore all state modified by the effect.
+ 
+    for(UINT uPass = 0; uPass < uPasses; uPass++)
+    {
+        // Set the state for a particular pass in a technique
+        m_pEffect->Pass(uPass);
+        m_pd3dDevice->DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, dwNumSphereVerts - 2);
+    }
+ 
+    m_pEffect->End();
+ 
+}
+</pre>
+
+
+</BODY>
+</HTML>

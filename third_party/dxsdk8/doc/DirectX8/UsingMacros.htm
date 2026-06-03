@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Macros to Call DirectX COM Methods</TITLE>
+<META NAME="MS-HAID" CONTENT="using_macros_to_call_directx_com_methods_dxintro"></META>
+<META NAME="MS-HKWD" CONTENT="Programming with CPP">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<devlang value="cpp">
+<H3><A NAME="using_macros_to_call_directx_com_methods_dxintro"></A>Using Macros to Call DirectX COM Methods</H3>
+
+<P>Many of the Microsoft&reg; DirectX&reg; interfaces have macros defined for each method that make using the methods in your applications simpler. You can find definitions of these macros in the same header file as the interface declaration. The macros are designed to be used by both C and C++ applications. To use the C++ macros, you must define _cplusplus. Otherwise, the C macros will be used. The macro syntax is the same for both languages, but the header files include separate sets of macro definitions that expand to the appropriate calling convention.</P>
+
+<P>For example, the following code fragment from the d3d.h header file shows the definitions of the C and C++ macros for the <A HREF="../../../Graphics/reference/CPP/D3D/Interfaces/IDirect3D8/GetAdapterIdentifier.htm"><B>IDirect3D8::GetAdapterIdentifier</B></A> method.</P>
+
+<P><CODE>#if !defined(__cplusplus) || defined(CINTERFACE)</CODE></P>
+
+<PRE>...
+#define IDirect3D8_GetAdapterIdentifier(p,a,b,c) (p)-&gt;lpVtbl-&gt;GetAdapterIdentifier(p,a,b,c)
+...
+#else
+...
+#define IDirect3D8_GetAdapterIdentifier(p,a,b,c) (p)-&gt;GetAdapterIdentifier(a,b,c)
+...</PRE>
+
+<P><CODE>#endif</CODE></P>
+
+<PRE></PRE>
+
+<P>To use one of these macros, you must first obtain a pointer to the associated interface. The first parameter of the macro must be set to that pointer. The remaining parameters map to the method's parameters. The macro's return value is the HRESULT value that is returned by the method. The following code fragment uses a macro to call the <A HREF="../../../Graphics/reference/CPP/D3D/Interfaces/IDirect3D8/GetAdapterIdentifier.htm"><B>IDirect3D8::GetAdapterIdentifier</B></A> method. <I>pD3D</I> is a pointer to an <A HREF="../../../Graphics/reference/CPP/D3D/Interfaces/IDirect3D8/IDirect3D8.htm"><B>IDirect3D8</B></A> interface.</P>
+
+<PRE>hr = IDirect3D8_GetAdapterIdentifier(pD3D,
+                                     Adapter,
+                                     dwFlags,
+                                     pIdentifier);
+</PRE>
+</devlang>
+</BODY>
+</HTML>

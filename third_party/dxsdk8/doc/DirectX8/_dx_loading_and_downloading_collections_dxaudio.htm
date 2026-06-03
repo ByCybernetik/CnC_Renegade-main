@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Loading and Downloading Collections</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_loading_and_downloading_collections_dxaudio"></A><SUP></SUP>Loading and Downloading Collections</H1>
+
+<P>Collections are loaded like other objects. For more information, see <A HREF="_dx_loading_audio_data_dxaudio.htm">Loading Audio Data</A>. </P>
+
+<P>To load the standard GM/GS set, pass GUID_DefaultGMCollection to the loader in the <B>guidObject</B> member of the <A HREF="_dx_dmus_objectdesc_dxaudio.htm"><B>DMUS_OBJECTDESC</B></A> structure. If you intend to use the loader to access this object more than once, make sure that caching is enabled (as it is by default) so that you don't create another copy of the GM collection each time you request it.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The GM/GS Sound Set cannot be altered. For more information, see the Legal Information at the beginning of this Help.</P>
+
+<P>The following code example illustrates how to load a collection identified by its GUID:</P>
+
+<PRE class=syntax><CODE>HRESULT myGetGMCollection(
+    IDirectMusicLoader8 *pILoader, 
+    IDirectMusicCollection8 **ppICollection)
+{
+  HRESULT hr;
+  DMUS_OBJECTDESC desc;
+ 
+  desc.dwSize = sizeof(DMUS_OBJECTDESC);
+  desc.guidClass = CLSID_DirectMusicCollection;
+  desc.guidObject = GUID_DefaultGMCollection;
+  desc.dwValidData = (DMUS_OBJ_CLASS | DMUS_OBJ_OBJECT);
+  hr = pILoader-&gt;GetObject(&amp;desc, IID_IDirectMusicCollection8,
+    (void **) ppICollection);
+  return hr;
+}
+</CODE></PRE>
+
+<P>Once you have obtained a pointer to the <A HREF="_dx_idirectmusiccollection8_dxaudio.htm"><B>IDirectMusicCollection8</B></A> interface, you have access to all the instruments in the collection. At this point, though, none of them have been downloaded to a port. </P>
+
+<P>To download an entire collection at once, you must associate the collection with a segment and then call the <A HREF="_dx_idirectmusicsegment8_download_dxaudio.htm"><B>IDirectMusicSegment8::Download</B></A> method. For an example, see <A HREF="_dx_playing_a_midi_file_with_custom_instruments_dxaudio.htm">Playing a MIDI File with Custom Instruments</A>.</P>
+
+<P>These steps are necessary only when you want to use a collection other than the default one. Normally, when you call <B>IDirectMusicSegment8::Download</B>, the instruments downloaded to the port are from the default collection authored into the segment, or from the General MIDI set if the segment does not reference a collection. When you download a band, all <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> data needed by the instruments in that band is downloaded. See <A HREF="_dx_using_bands_dxaudio.htm">Using Bands</A>.</P>
+
+</BODY>
+</HTML>

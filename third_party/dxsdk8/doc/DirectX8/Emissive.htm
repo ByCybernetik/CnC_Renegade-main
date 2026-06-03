@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML dir=ltr><HEAD><TITLE>Emissive Lighting</TITLE>
+<META NAME="MS-HAID" CONTENT="emissive_lighting_graphics"></META>
+<META content="text/html; charset=Windows-1252" http-equiv=Content-Type>
+<META NAME="MS-HKWD" CONTENT="Lights and materials">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+<META content="Direct3D, Lights" name=MS-HKWD>
+<META content="Emissive Lighting [Graphics]" name=MS-HKWD>
+<META content="MSHTML 5.00.2920.0" name=GENERATOR></HEAD>
+<BODY topMargin=0>
+<TABLE cellSpacing=0 class=buttonbarshade>
+  <TBODY>
+  <TR>
+    <TD>&nbsp;</TD></TR></TBODY></TABLE>
+<TABLE cellSpacing=0 class=buttonbartable>
+  <TBODY>
+  <TR id=hdr>
+    <TD class=runninghead noWrap>Microsoft DirectX 8.1 (C++)</TD></TR></TBODY></TABLE>
+<H2><A NAME="emissive_lighting_graphics"></A>Emissive Lighting</H2>
+
+
+
+<P>
+Emissive lighting is described by a single term.</P>
+
+<PRE>Emissive Lighting = M<sub>e</sub></PRE>
+
+
+<p>The parameter is defined in the following table.</p>
+<TABLE>
+<TR VALIGN="top">
+<TH align=left width=18%>Parameter</TH><TH align=left width=20%>Default value</TH>
+<TH align=left width=30%>Type</TH><TH align=left width=32%>Description</TH></TR>
+
+<TD width=18%>M<sub>e</sub></TD><TD width=22%>(0,0,0,0)</TD>
+<TD width=32%>D3DCOLORVALUE</TD><TD width=28%>Material emissive color.</TD></TR>
+
+</TABLE><BR>
+
+<P>The value for M<sub>e</sub> is one of three values: one of the two possible vertex colors in a vertex declaration, or the material emissive color. The value is:</P>
+<UL>
+  <LI>vertex color1, if EMISSIVEMATERIALSOURCE = D3DMCS_COLOR1, and the first vertex color is supplied in the vertex declaration.
+  <LI>vertex color2, if EMISSIVEMATERIALSOURCE = D3DMCS_COLOR2, and the second vertex color is supplied in the vertex declaration.
+  <LI>material emissive color
+</UL>
+<P><b>Note</b>&nbsp;&nbsp;If either EMISSIVEMATERIALSOURCE option is used, and the vertex color is not provided, the material emissive color is used.</P>
+
+<devlang value="cpp">
+<H4>Example</H4>
+
+<P>In this example, the object is colored using the scene ambient light and a material ambient color. The code is shown below.</P>
+
+<PRE>
+// create material
+D3DMATERIAL8 mtrl;
+ZeroMemory( &mtrl, sizeof(D3DMATERIAL8) );
+mtrl.Emissive.r = 0.0f;
+mtrl.Emissive.g = 0.75f;
+mtrl.Emissive.b = 0.0f;
+mtrl.Emissive.a = 0.0f;
+m_pd3dDevice->SetMaterial( &mtrl );
+m_pd3dDevice->SetRenderState(D3DRS_EMISSIVEMATERIALSOURCE, D3DMCS_MATERIAL);
+</PRE>
+
+<P>According to the equation, the resulting color for the object vertices is the material color.</P>
+
+<P>The image below shows the material color, which is green. Emissive light lights all object vertices with the same color. It is not dependent on the vertex normal or the light direction. As a result, the sphere looks like a 2-D circle because there is no difference in shading around the surface of the object.</P><IMG SRC="../../../../../Art/LightE.jpg">
+
+<P>This image shows how the emissive light blends with the other three types of lights, from the previous examples. On the right side of the sphere, there is a blend of the green emissive and the red ambient light. On the left side of the sphere, the green emissive light blends with red ambient and diffuse light producing a red gradient. The specular highlight is white in the center and creates a yellow ring as the specular light value falls off sharply leaving the  ambient, diffuse and emissive light values which blend together to make yellow. </P>
+<IMG SRC="../../../../../Art/LightADSE.jpg"> 
+</devlang>
+
+</BODY>
+</HTML>

@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMDevMemoryAllocator Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="iamdevmemoryallocatorinterface"></A><SUP></SUP>IAMDevMemoryAllocator Interface</H1>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>This interface has been deprecated. It was defined to support older hardware decoders that required AVI files to be read into directly hardware memory. The interface enables the AVI Parser to allocate memory from the downstream filter but still provide its own allocator. There should be no need for any newer devices to support this interface.</P>
+
+<P>Implement this interface when your pin must support the creation of on-board memory allocators. Source filters that are aware of on-board memory and need to create their own allocators should query for this interface, request an amount of memory and then create an allocator (aggregating the device memory control object). Source filters that don't need to create their own allocator could just use the allocator of the downstream pin (which also aggregates the device memory control object). The hardware-based filter can confirm the usage of its on-board memory by calling methods on the aggregated allocator. </P>
+
+<P>Use this interface when applications need to control the memory of codecs with on-board memory. </P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IAMDevMemoryAllocator</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamdevmemoryallocatoralloc.htm"><B>Alloc</B></A> </TD>
+<TD width=50%>Allocates a memory buffer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamdevmemoryallocatorcheckmemory.htm"><B>CheckMemory</B></A> </TD>
+<TD width=50%>Tests whether the particular device of the allocator allocated a memory pointer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamdevmemoryallocatorfree.htm"><B>Free</B></A> </TD>
+<TD width=50%>Frees the previously allocated memory. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamdevmemoryallocatorgetdevmemoryobject.htm"><B>GetDevMemoryObject</B></A> </TD>
+<TD width=50%>Retrieves an <B>IUnknown</B> interface pointer to a device memory control object that can be aggregated with a custom allocator. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamdevmemoryallocatorgetinfo.htm"><B>GetInfo</B></A> </TD>
+<TD width=50%>Retrieves information about the memory capabilities. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Hardware Considerations for Texturing</TITLE>
+<META NAME="MS-HAID" CONTENT="hardware_considerations_for_texturing_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="hardware_considerations_for_texturing_graphics"></A>Hardware Considerations for Texturing</H3>
+
+<P>Current hardware does not necessarily implement all the functionality that the Microsoft&reg; Direct3D&reg; interface enables. Your application must test user hardware and adjust its rendering strategies accordingly. </P>
+
+<P>Many 3-D accelerator cards do not support diffuse iterated values as arguments to blending units. However, your application can introduce iterated color data when it performs texture blending.</P>
+
+<P>Some 3-D hardware may not have a blending stage associated with the first texture. On these adapters, your application must perform blending in the second and third texture stages in the set of current textures.</P>
+
+<devlang value="cpp">
+<P>Due to limitations in much of today's hardware, few display adapters can perform trilinear mipmap interpolation through the multiple texture blending interface offered by <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/idirect3ddevice8.htm"><B>IDirect3DDevice8</B></A>. Specifically, there is little support for setting the D3DTSS_MIPFILTER texture stage state to D3DTEXF_LINEAR. Your application can use multipass texture blending to achieve the same effects, or degrade to the D3DTEXF_POINT mipmap filter mode, which is widely supported.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

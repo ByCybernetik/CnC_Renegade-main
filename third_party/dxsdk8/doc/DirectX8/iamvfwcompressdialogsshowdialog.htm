@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMVfwCompressDialogs::ShowDialog</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamvfwcompressdialogsshowdialog"></A><SUP></SUP>IAMVfwCompressDialogs::ShowDialog</H3>
+
+<P>The <B>ShowDialog</B> method displays the specified dialog box. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT ShowDialog(
+</B>  <B>int</B> <I>iDialog</I><B>,</B>
+  <B>HWND</B> <I>hwnd</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>iDialog</I></P>
+
+<P class=indent>[in] Dialog box to display. This is a member of the <A HREF="vfwcompressdialogsenumeration.htm"><B>VfwCompressDialogs</B></A> enumeration. </P>
+
+<P class=dt><I>hwnd</I></P>
+
+<P class=indent>[in] Handle of the dialog box's parent window. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value that depends on the implementation of the interface.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method returns an error when asked to display a dialog box while the driver is streaming or displaying another dialog box. While the driver displays the dialog box you can't stream (pause or run) the filter. </P>
+
+<P><B>IAMVfwCompressDialogs::ShowDialog</B> calls the Video for Windows video compression manager (VCM) functions <B>ICConfigure</B>, <B>ICAbout</B>, <B>ICQueryConfigure</B>, and <B>ICQueryAbout</B> to display the appropriate dialog box or determine if one exists. </P>
+
+<P>The VfwCompressDialog_QueryConfig and VfwCompressDialog_QueryAbout members of the <A HREF="vfwcompressdialogsenumeration.htm"><B>VfwCompressDialogs</B> </A>  enumeration tell you whether or not the configure dialog or about dialog is available. If passed one of these flags, the filter will return S_OK if the dialog exists, and S_FALSE if it does not. If a dialog is available, you call <B>ShowDialog</B> with the value VfwCompressDialog_Config or VfwCompressDialog_About to bring up the dialog.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamvfwcompressdialogsinterface.htm"><B>IAMVfwCompressDialogs</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

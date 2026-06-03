@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>GrabberSample Filter Sample</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="grabbersamplefiltersample"></A><SUP></SUP>GrabberSample Filter Sample</H1>
+
+<P>This sample provides modified source code for the <A HREF="samplegrabberfilter.htm">Sample Grabber</A> filter. To prevent conflicts with the existing Sample Grabber, the following changes have been made:
+
+<UL type=disc>
+	<LI>This sample filter has been renamed "GrabberSample," to indicate that it is an example implementation.</LI>
+
+	<LI>The CLSID has been changed.</LI>
+</UL>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectShow\Filters\Grabber</P>
+
+<P class=blue><B>Sample Description</B></P>
+
+<P>The Sample Grabber Example is a transform filter that captures data traveling through a stream and notifies the application through a callback. It performs an in-place transform, so it does not require additional buffers or copying. However, if your callback function takes a long time to process, this benefit will be greatly reduced.</P>
+
+<P>This filter has the following limitations:
+
+<UL type=disc>
+	<LI>It does not synchronize itself with the main application thread, so the application must handle multithreading issues.&nbsp; </LI>
+
+	<LI>It does not buffer the data. (As a consequence, it does not support the Sample Grabber filter's "one-shot mode.")</LI>
+</UL>
+
+<P class=blue><B>Ideas for Enhancing the Filter</B></P>
+
+<P>The following is a list of ideas for enhancing this filter:
+
+<UL type=disc>
+	<LI>Copy samples to a buffer and call the application on a background thread.</LI>
+
+	<LI>Negotiate pin connections to force either an upstream or downstream allocator to be used.</LI>
+
+	<LI>Discard pre-roll samples and zero-length samples.</LI>
+
+	<LI>Write a COM object that wraps the filter graph and enables an application to pull samples synchronously from a stream. (The <A HREF="mediadetobject.htm">MediaDet</A> object in <A HREF="directshoweditingservices.htm">DirectShow Editing Services</A> uses this approach.)</LI>
+</UL>
+
+<P class=blue><B>Limitations of the Original Sample Grabber Filter</B></P>
+
+<P>The Sample Grabber that ships with DirectX has some limitations:
+
+<UL type=disc>
+	<LI>For video types, it requires a <A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A> format. It cannot connect to filters that require other format types, such as <A HREF="videoinfoheader2structure.htm"><B>VIDEOINFOHEADER2</B></A> or <A HREF="dvinfostructure.htm"><B>DVINFO</B></A>. Therefore, it is not compatible with MPEG-2 or DV video, or with field-based video.</LI>
+
+	<LI>One-shot mode does not work correctly in some circumstances, such as when the upstream filter queues samples on a worker thread. </LI>
+
+	<LI>It must be connected to a renderer filter, even when the application does not require one (hence the <A HREF="nullrendererfilter.htm">Null Renderer</A> filter).</LI>
+</UL>
+
+<P>The GrabberSample source code provides an opportunity for developers to make improvements and modifications suited for their own needs. </P>
+
+<P class=blue><B>Recommendations for Use</B></P>
+
+<P>When you are using either the original Sample Grabber filter, or the new GrabberSample sample, follow these guidelines:
+
+<UL type=disc>
+	<LI>Do not call <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A> and assume that the Filter Graph Manager has inserted the filter in the correct place within a chain of filters. Verify that the filter is connected properly and is using the expected media type.</LI>
+
+	<LI>You must connect the filter's output pin to a downstream filter. If you want to retrieve data from the streams without rendering it, use the Null Renderer filter.</LI>
+
+	<LI>You can turn off the graph reference clock to make the filter graph run as quickly as possible. Call the <A HREF="imediafiltersetsyncsource.htm"><B>IMediaFilter::SetSyncSource</B></A> method with the value NULL.</LI>
+</UL>
+
+</BODY>
+</HTML>

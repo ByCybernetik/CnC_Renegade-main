@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICAManager::get_DenialsFor</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icamanagerget_denialsfor"></A><SUP></SUP>ICAManager::get_DenialsFor</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The <B>get_DenialsFor</B> method retrieves an object's denial collection. In the current implementation, the object must be a toll and expose the <A HREF="icatollinterface.htm"><B>ICAToll</B></A> interface.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT get_DenialsFor(</B>
+  <B>IUnknown*  </B><I>pUnk,</I>
+  <B>ICADenials**  </B><I>ppCADenials</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>pUnk</I></P>
+
+<P class=indent>[in]&nbsp; Pointer to the <B>IUnknown</B> interface of the object.</P>
+
+<P class=dt>&nbsp;&nbsp;<I>ppOffers</I></P>
+
+<P class=indent>[out]&nbsp; Address of a variable that receives an <A HREF="icadenialsinterface.htm"><B>ICADenials</B></A> interface pointer.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>A toll must use this method to retrieve its own denials collection, because the <B>ICADenials</B> object cannot be created through <B>CoCreateInstance</B>. When the owning policy adds the toll to an <A HREF="icatollsinterface.htm"><B>ICATolls</B></A> collection, the <B>ICATolls</B> collection automatically creates a denial collection for a toll.</P>
+
+<P>The method fails if the toll does not yet belong to a collection of tolls. The policy must add the toll to a collection. </P>
+
+<P>If the method succeeds, the <B>ICADenials</B> interface has an outstanding reference count. The caller must release the interface.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="icamanagerinterface.htm"><B>ICAManager</B> Interface</A> </LI>
+
+	<LI><A HREF="icatollget_denials.htm"><B>ICAToll::get_Denials</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

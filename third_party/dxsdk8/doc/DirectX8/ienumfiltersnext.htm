@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IEnumFilters::Next</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ienumfiltersnext"></A><SUP></SUP>IEnumFilters::Next</H3>
+
+<P>The <B>Next</B> method retrieves the specified number of filters in the enumeration sequence. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Next(
+</B>  <B>ULONG</B> <I>cFilters</I><B>,</B>
+  <B>IBaseFilter</B> <B>**</B><I>ppFilter</I><B>,</B>
+  <B>ULONG</B> <B>*</B><I>pcFetched</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>cFilters</I></P>
+
+<P class=indent>[in] Number of filters to retrieve. </P>
+
+<P class=dt><I>ppFilter</I></P>
+
+<P class=indent>[out] Array of size <I>cFilters</I> that is filled with <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface pointers. </P>
+
+<P class=dt><I>pcFetched</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the number of filters retrieved. Can be NULL if <I>cFilters</I> is 1. </P>
+
+<P>Return Value</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>Did not retrieve as many filters as requested.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>Null pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_ENUM_OUT_OF_SYNC</TD>
+<TD width=50%>The graph has changed and is now inconsistent with the enumerator.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the method succeeds, the <B>IBaseFilter</B> pointers all have outstanding reference counts. Be sure to release them when you are done.</P>
+
+<P>If the filter graph changes (for example, the application removes a filter), the enumerator is no longer be consistent with the graph, and the method returns VFW_E_ENUM_OUT_OF_SYNC. Discard any data obtained from previous calls to the enumerator, because it might be invalid. Update the enumerator by calling the <A HREF="ienumfiltersreset.htm"><B>IEnumFilters::Reset</B></A> method. You can then call the <B>Next</B> method safely.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ienumfiltersinterface.htm"><B>IEnumFilters</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

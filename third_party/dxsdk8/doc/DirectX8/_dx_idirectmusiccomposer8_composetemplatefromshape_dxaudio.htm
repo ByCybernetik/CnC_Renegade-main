@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicComposer8::ComposeTemplateFromShape</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusiccomposer8_composetemplatefromshape_dxaudio"></A><SUP></SUP>IDirectMusicComposer8::ComposeTemplateFromShape</H3>
+
+<P>The <B>ComposeTemplateFromShape </B>method creates a new <nobr><a ID="PopUp" HREF="#directxaudio:template" CLASS="PopLink"><U>template</U></a></nobr> segment, based on a predefined shape.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT ComposeTemplateFromShape(
+  WORD </B><I>wNumMeasures</I><B>,</B>
+<B>  WORD </B><I>wShape</I><B>,</B>
+<B>  BOOL </B><I>fIntro</I><B>,</B>
+<B>  BOOL </B><I>fEnd</I><B>,</B>
+<B>  WORD </B><I>wEndLength</I><B>, </B>
+<B>  IDirectMusicSegment** </B><I>ppTemplate</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>wNumMeasures</I></P>
+
+<P class=indent>Length, in measures, of the segment to be composed. This value must be greater than 0.</P>
+
+<P class=dt><I>wShape</I></P>
+
+<P class=indent>Shape of the segment to be composed. Possible values are of the <A HREF="_dx_dmus_shapet_types_dxaudio.htm"><B>DMUS_SHAPET_TYPES</B></A> enumerated type.</P>
+
+<P class=dt><I>fIntro</I></P>
+
+<P class=indent>TRUE if an introduction is to be composed for the segment.</P>
+
+<P class=dt><I>fEnd</I></P>
+
+<P class=indent>TRUE if an ending is to be composed for the segment.</P>
+
+<P class=dt><I>wEndLength</I></P>
+
+<P class=indent>Length in measures of the ending, if one is to be composed. If <I>fEnd</I> is TRUE, this value must be greater than 0 and equal to or less than the number of measures available (that is, not used in the introduction). See also Remarks.</P>
+
+<P class=dt><I>ppTemplate</I></P>
+
+<P class=indent>Address of a variable that receives a pointer to the created template segment.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_invalidarg_dxaudio">E_INVALIDARG</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_outofmemory_dxaudio">E_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The value of <I>wEndLength</I> should not be greater than the length of the longest ending available in any <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> likely to be associated with this template through the <A HREF="_dx_idirectmusiccomposer8_composesegmentfromtemplate_dxaudio.htm"><B>IDirectMusicComposer8::ComposeSegmentFromTemplate</B></A> method. The ending starts playing at <I>wEndLength</I> measures before the end of the segment. If the ending is less than <I>wEndLength</I> measures long, the music then reverts to the basic <nobr><a ID="PopUp" HREF="#directxaudio:groove_level" CLASS="PopLink"><U>groove level</U></a></nobr>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusiccomposer8_dxaudio.htm"><B>IDirectMusicComposer8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusiccomposer8_composesegmentfromtemplate_dxaudio.htm"><B>IDirectMusicComposer8::ComposeSegmentFromTemplate</B></A> </LI>
+
+	<LI><A HREF="_dx_using_templates_dxaudio.htm">Using Templates</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

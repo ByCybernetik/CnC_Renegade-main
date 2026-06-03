@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Stopping</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="stoppingthreads"></A><SUP></SUP>Stopping</H3>
+
+<P>The <B>Stop</B> method must unblock the <B>Receive</B> method and decommit the filter's allocators. Decommitting an allocator forces any pending <B>GetBuffer</B> calls to return, which unblocks upstream filters that are waiting for samples. The <B>Stop</B> method holds the filter lock and then calls the <A HREF="cbasefilterstop.htm"><B>CBaseFilter::Stop</B></A> method, which calls <A HREF="cbasepininactive.htm"><B>CBasePin::Inactive</B></A> on all of the filter's pins:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyFilter::Stop()
+{
+    CAutoLock lock_it(m_pLock);
+    // Inactivate all the pins, to protect the filter resources.
+    hr = CBaseFilter::Stop();
+
+    /* Safe to destroy filter resources used by the streaming thread. */
+
+    return hr;
+}
+</CODE></PRE>
+
+<P>Override the input pin's <B>Inactive</B> method as follows:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyInputPin::Inactive()
+{
+    // You do not need to hold the filter lock here. 
+    // It is already locked in Stop.
+
+    // Unblock Receive.
+    SetEvent(m_hSomeEventThatReceiveNeedsToWaitOn);
+
+    // Make sure Receive will fail. 
+    // This also decommits the allocator.
+    HRESULT hr = CBaseInputPin::Inactive();
+
+    // Make sure Receive has completed, and is not using resources.
+    CAutoLock c(&amp;m_csReceive);
+
+    /* Safe to destroy filter resources used by the streaming thread. */
+
+    return hr;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

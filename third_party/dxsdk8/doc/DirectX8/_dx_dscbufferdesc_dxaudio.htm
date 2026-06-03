@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DSCBUFFERDESC</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dscbufferdesc_dxaudio"></A><SUP></SUP>DSCBUFFERDESC</H1>
+
+<P>The <B>DSCBUFFERDESC</B> structure describes a capture buffer. Used by the <A HREF="_dx_idirectsoundcapture8_createcapturebuffer_dxaudio.htm"><B>IDirectSoundCapture8::CreateCaptureBuffer</B></A> method and by the <A HREF="_dx_directsoundfullduplexcreate8_dxaudio.htm"><B>DirectSoundFullDuplexCreate8</B></A> function.</P>
+
+<P>An earlier version of this structure, <B>DSCBUFFERDESC1</B>, is maintained in Dsound.h for compatibility with DirectX 7 and earlier.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct {
+  DWORD     dwSize;
+  DWORD     dwFlags;
+  DWORD     dwBufferBytes;
+  DWORD     dwReserved;
+  LPWAVEFORMATEX  lpwfxFormat;
+  DWORD     dwFXCount;
+  LPDSCEFFECTDESC lpDSCFXDesc;
+} DSCBUFFERDESC, *LPDSCBUFFERDESC;
+ 
+typedef const DSCBUFFERDESC *LPCDSCBUFFERDESC;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of the structure, in bytes. This member must be initialized before the structure is used.</P>
+
+<P class=dt><B>dwFlags</B></P>
+
+<P class=indent>Specifies device capabilities. Can be zero, or one or more of the flags shown in the following table. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=42%><B>Value</B></TD>
+<TD class=blue width=58%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCBCAPS_CTRLFX</TD>
+<TD width=58%>The buffer supports effects. See Remarks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSCBCAPS_WAVEMAPPED </TD>
+<TD width=58%>The Win32 wave mapper will be used for formats not supported by the device.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwBufferBytes</B></P>
+
+<P class=indent>Size of capture buffer to create, in bytes.</P>
+
+<P class=dt><B>dwReserved</B></P>
+
+<P class=indent>Reserved for future use.</P>
+
+<P class=dt><B>lpwfxFormat</B></P>
+
+<P class=indent>Pointer to a <A HREF="_dx_waveformatex_dxaudio.htm"><B>WAVEFORMATEX</B></A> structure containing the format in which to capture the data.</P>
+
+<P class=dt><B>dwFXCount</B></P>
+
+<P class=indent>Number of elements in the array pointed to by <B>lpDSCFXDesc</B>. Must be zero unless DSCBCAPS_CTRLFX is present in <B>dwFlags</B>.</P>
+
+<P class=dt><B>lpDSCFXDesc</B></P>
+
+<P class=indent>Address of an array of <A HREF="_dx_dsceffectdesc_dxaudio.htm"><B>DSCEFFECTDESC</B></A> structures that describe effects supported by hardware for the buffer. User-mode <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMOs</U></a></nobr> are not supported.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The DSCBCAPS_CTRLFX flag is supported only on buffers created by an object of class CLSID_DirectSoundCapture8. If the <A HREF="_dx_idirectsoundcapture8_dxaudio.htm"><B>IDirectSoundCapture8</B></A> interface was obtained from the <A HREF="_dx_directsoundcapturecreate8_dxaudio.htm"><B>DirectSoundCaptureCreate8</B></A> function, this flag is supported; if it was obtained from the earlier <B>DirectSoundCaptureCreate</B> function, it is not supported.</P>
+
+<P>Capture effects require Microsoft® Windows®&nbsp;XP Home Edition or Windows&nbsp;XP Professional or later.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in Dsound.h.</P>
+
+</BODY>
+</HTML>

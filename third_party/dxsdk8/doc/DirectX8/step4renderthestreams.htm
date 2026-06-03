@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 4. Render the Streams</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="step4renderthestreams"></A><SUP></SUP>Step 4. Render the Streams</H3>
+
+<P>The final step in building a capture graph is to render the streams in the graph. For file capture, the capture pin connects to the file-writing section described in the preceding section. For preview, the preview pin connects to audio and video renderers. However, if the capture filter lacks a preview pin, you must use the capture pin instead. In order to use the same pin for capture and preview, the capture pin must be connected to the <A HREF="smartteefilter.htm">Smart Tee</A> filter. This filter splits the data into two streams, a capture stream and a preview stream.</P>
+
+<P>The following diagram shows a graph that uses the Smart Tee filter.</P>
+
+<P><IMG SRC="smarttee.gif" ALT="Filter graph using Smart Tee filter " BORDER=0></P>
+
+<P>The <A HREF="icapturegraphbuilder2renderstream.htm"><B>ICaptureGraphBuilder2::RenderStream</B></A> method handles all of these tasks, including adding the Smart Tee filter if necessary. In addition, this method automatically adds any supporting filters that are needed for WDM devices. The following code example renders a video stream for file capture:</P>
+
+<PRE class=syntax><CODE>pBuilder-&gt;RenderStream(
+        &amp;PIN_CATEGORY_CAPTURE,  // Pin category
+        &amp;MEDIATYPE_Video,       // Media type
+        pSrc,                   // Capture filter
+        NULL,                   // Compression filter (optional)
+        ppf                     // Multiplexer or renderer filter
+    );
+</CODE></PRE>
+
+<P>The first two parameters specify the pin category and media type. The next three parameters are pointers to the following filters:
+
+<UL type=disc>
+	<LI>The capture filter.</LI>
+
+	<LI>An optional compression filter, to compress the stream (not used in this example).</LI>
+
+	<LI>The multiplexer or renderer filter. Use the pointer that was returned in the <I>ppf</I> parameter of the <B>SetOutputFileName</B> method.</LI>
+</UL>
+
+<P>To render a stream for preview, use PIN_CATEGORY_PREVIEW for the pin category and NULL for the last two parameters. If the capture filter does not have a preview pin, the capture graph builder automatically uses the Smart Tee filter. The following code example renders the video preview stream:</P>
+
+<PRE class=syntax><CODE>pBuilder-&gt;RenderStream(
+        &amp;PIN_CATEGORY_PREVIEW, 
+        &amp;MEDIATYPE_Video, 
+        pSrc, 
+        NULL,   // No compression filter.
+        NULL    // Default renderer.
+    );
+</CODE></PRE>
+
+<P>Repeat these calls to <B>RenderStream</B> for each media type that you want to render.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Some DV capture filters have one pin for interleaved data (MEDIATYPE_Interleaved) and another for video-only data (MEDIATYPE_Video). Render one of them, not both. If you render the video-only pin, your capture data will not have audio.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CRefTime Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="creftimeclass"></A><SUP></SUP>CRefTime Class</H3>
+
+<P><IMG SRC="cutil05.gif" ALT="CRefTime Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CRefTime</B> class is a helper class for managing <nobr><a ID="PopUp" HREF="#directshow:reference_time" CLASS="PopLink"><U>reference times</U></a></nobr>.</P>
+
+<P>A <I>reference time</I> is a unit of time represented in 100-nanosecond units. This class shares the same data layout as the <A HREF="reference_time.htm"><B>REFERENCE_TIME</B></A> data type, but adds some methods and operators that provide comparison, conversion, and arithmetic functions. For more information about reference times, see <A HREF="timeandclocksindirectshow.htm">Time and Clocks in DirectShow</A>.</P>
+
+<P class=indent><B>Note</B>&nbsp;&nbsp;&nbsp;There is a potential pitfall with using this class. If you apply the += operator with a <B>CRefTime</B> object as the left operand and a variable of type <B>LONG</B> as the right operand, the compiler will implicitly coerce the right operand into a <B>CRefTime</B> object. This coercion uses the <B>CRefTime</B> constructor that converts milliseconds into REFERENCE_TIME units; as a result, the right operand is multiplied by 10,000:</P>
+
+<PRE class=syntax><CODE>CRefTime rt;   // rt.m_time is 0.
+LONG val = 20;
+rt += val;    // Coerce val to CRefTime, rt.m_time is now 200,000.
+</CODE></PRE>
+
+<P>However, the same thing does not happen using the + operator:</P>
+
+<PRE class=syntax><CODE>CRefTime rt;   // rt.m_time is 0.
+LONG val = 20;
+rt = rt + val; // CRefTime, rt.m_time is 20.
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Reftime.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="creftimem_time.htm"><B>m_time</B></A></TD>
+<TD width=50%>Specifies the <B>REFERENCE_TIME</B> value.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="#creftimeclass"><B>CRefTime</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="creftimegetunits.htm"><B>GetUnits</B></A></TD>
+<TD width=50%>Retrieves the reference time in 100-nanosecond units.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="creftimemillisecs.htm"><B>Millisecs</B></A></TD>
+<TD width=50%>Converts the reference time to milliseconds.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Operators</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="creftimeoperatorreference_time.htm"><B>operator REFERENCE_TIME()</B></A></TD>
+<TD width=50%>Casts the object to a <B>REFERENCE_TIME</B> data type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="creftimeoperator.htm"><B>operator =</B></A></TD>
+<TD width=50%>Assigns a new reference time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="creftimeoperator0.htm"><B>operator +=</B></A></TD>
+<TD width=50%>Adds two reference times.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="creftimeoperator2.htm"><B>operator &#0150;=</B></A></TD>
+<TD width=50%>Subtracts one reference time from another.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

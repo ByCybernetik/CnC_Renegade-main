@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CCmdQueue Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ccmdqueueclass"></A><SUP></SUP>CCmdQueue Class</H3>
+
+<P>The <B>CCmdQueue</B> class is a base class that provides a queue of <A HREF="cdeferredcommandclass.htm"><B>CDeferredCommand</B></A> objects and member functions to add, remove, check status, and invoke the queued commands. A <B>CCmdQueue</B> object is a part of an object that implements <A HREF="iqueuecommandinterface.htm"><B>IQueueCommand</B></A> methods. The filter graph manager implements <B>IQueueCommand</B> methods so that applications can queue commands to the filter graph. Filters that implement the <B>IQueueCommand</B> interface directly use this class. If you want to use <B>CDeferredCommand</B> objects, your queue must be derived from this class. </P>
+
+<P>There are two modes of synchronization: coarse and accurate. In coarse mode, the application waits until a specified time arrives and then executes the command. In accurate mode, the application waits until processing begins on the sample that appears at the time, and then executes the command. The filter determines which one it will implement. The filter graph manager always implements coarse mode for commands that are queued at the filter graph manager. </P>
+
+<P>If you want coarse synchronization, you probably want to wait until there is a command due, and then execute it. You can do this by calling <A HREF="ccmdqueuegetduecommand.htm"><B>CCmdQueue::GetDueCommand</B></A>. If you have several things to wait for, get the event handle from <A HREF="ccmdqueuegetduehandle.htm"><B>CCmdQueue::GetDueHandle</B></A> and then call <B>CCmdQueue::GetDueCommand</B> when this is signaled. <nobr><a ID="PopUp" HREF="#directshow:stream_time" CLASS="PopLink"><U>stream time</U></a></nobr> will advance only between calls to the <A HREF="ccmdqueuerun.htm"><B>CCmdQueue::Run</B></A> and <A HREF="ccmdqueueendrun.htm"><B>CCmdQueue::EndRun</B></A> member functions. There is no guarantee that if the handle is set, there will be a command ready. Each time the event is signaled, call the <B>GetDueCommand</B> member function (probably with a time-out of zero); this can return E_ABORT if no command is ready. </P>
+
+<P>If you want accurate synchronization, call the <A HREF="ccmdqueuegetcommandduefor.htm"><B>CCmdQueue::GetCommandDueFor</B></A> member function and pass the samples you are about to process as a parameter. This returns the following: 
+
+<UL type=disc>
+	<LI>A stream-time command due at or before that stream time. </LI>
+
+	<LI>A presentation-time command due at or before the presentation of the stream time. Do this only between the <A HREF="ccmdqueuerun.htm"><B>CCmdQueue::Run</B></A> and <A HREF="ccmdqueueendrun.htm"><B>CCmdQueue::EndRun</B></A> member functions, because outside of this, the mapping from stream time to presentation time is not known. </LI>
+
+	<LI>Any presentation-time command due now. </LI>
+</UL>
+
+<P>If you want accurate synchronization for samples that might be processed during paused mode, you must use stream-time commands. </P>
+
+<P>In all cases, commands remain queued until called or canceled. The setting and resetting of the event handle is managed entirely by this queue object. </P>
+
+<P class=blue><B>Protected Data Members</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>m_bRunning</TD>
+<TD width=50%>Flag for running state; set TRUE when running.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_dwAdvise</TD>
+<TD width=50%>Advise identifier from the <nobr><a ID="PopUp" HREF="#directshow:reference_clock" CLASS="PopLink"><U>reference clock</U></a></nobr> (zero if no outstanding advise). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_evDue </TD>
+<TD width=50%>Sets the time when any commands are due. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_listPresentation </TD>
+<TD width=50%>Stores commands queued in presentation time. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_listStream </TD>
+<TD width=50%>Stores commands queued in stream time. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_Lock </TD>
+<TD width=50%>Protects access to lists. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_pClock </TD>
+<TD width=50%>Current reference clock. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_StreamTimeOffset </TD>
+<TD width=50%>Contains the stream time offset when <B>m_bRunning</B> is true. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_StreamTimeOffset </TD>
+<TD width=50%>Contains the stream time offset when <B>m_bRunning</B> is true. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Member Functions</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueueccmdqueue.htm"><B>CCmdQueue</B></A> </TD>
+<TD width=50%>Constructs a <A HREF="#ccmdqueueclass"><B>CCmdQueue</B></A> object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueuechecktime.htm">CheckTime</A> </TD>
+<TD width=50%>Determines if a given time is due. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueuegetduehandle.htm">GetDueHandle</A> </TD>
+<TD width=50%>Retrieves the event handle that will be signaled. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Overridable Member Functions</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueueendrun.htm">EndRun</A> </TD>
+<TD width=50%>Switches to stopped or paused mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueuegetcommandduefor.htm">GetCommandDueFor</A> </TD>
+<TD width=50%>Retrieves a deferred command that is scheduled at a specified time. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueuegetduecommand.htm">GetDueCommand</A> </TD>
+<TD width=50%>Retrieves a pointer to the next command that is due. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueueinsert.htm">Insert</A> </TD>
+<TD width=50%>Adds the <A HREF="cdeferredcommandclass.htm"><B>CDeferredCommand</B></A> object to the queue. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueuenew.htm">New</A> </TD>
+<TD width=50%>Initializes a command to be run and returns a new <A HREF="cdeferredcommandclass.htm"><B>CDeferredCommand</B></A> object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueueremove.htm"><B>Remove</B></A> </TD>
+<TD width=50%>Removes the <A HREF="cdeferredcommandclass.htm"><B>CDeferredCommand</B></A> object from the queue. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueuerun.htm">Run</A> </TD>
+<TD width=50%>Switches to running mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueuesetsyncsource.htm">SetSyncSource</A> </TD>
+<TD width=50%>Sets the clock used for timing. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ccmdqueuesettimeadvise.htm">SetTimeAdvise</A> </TD>
+<TD width=50%>Sets up a timer event with the reference clock. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

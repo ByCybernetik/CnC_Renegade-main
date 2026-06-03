@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Obtaining the DVD Interface Pointers</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="obtainingthedvdinterfacepointers"></A><SUP></SUP>Obtaining the DVD Interface Pointers</H3>
+
+<P>After the filter graph is built, your application can obtain the pointers it needs to control the DVD Navigator, the Filter Graph Manager, and the video window. The basic steps, with error-checking and other code left out for simplicity, are illustrated in the following code example. The complete code is found in the <A HREF="dvdsample.htm">DVD Sample</A> application in the CDvdCore::BuildGraph method. </P>
+
+<PRE class=syntax><CODE>    // Create an instance of the DVD Graph Builder object.
+   HRESULT hr;
+   hr = CoCreateInstance(CLSID_DvdGraphBuilder,
+                          NULL,
+                          CLSCTX_INPROC_SERVER,
+                          IID_IDvdGraphBuilder,
+                          reinterpret_cast&lt;void**&gt;(&amp;m_pIDvdGB));
+
+   // Build the DVD filter graph.
+   AM_DVD_RENDERSTATUS    buildStatus;
+   hr = m_pIDvdGB-&gt;RenderDvdVideoVolume(pszwDiscPath, m_dwRenderFlags, &amp;buildStatus);
+
+   // Get the pointers to the DVD Navigator interfaces.
+   hr = m_pIDvdGB-&gt;GetDvdInterface(IID_IDvdInfo2, reinterpret_cast&lt;void**&gt;(&amp;m_pIDvdI2));
+   hr = m_pIDvdGB-&gt;GetDvdInterface(IID_IDvdControl2, reinterpret_cast&lt;void**&gt;(&amp;m_pIDvdC2));
+   ...    
+   // Get a pointer to the filter graph manager.
+   hr = m_pDvdGB-&gt;GetFiltergraph(&amp;m_pGraph) ;
+   ...   
+   // Use the graph pointer to get a pointer to IMediaControl,
+   // used for controlling the filter graph as a whole.
+   hr = m_pGraph-&gt;QueryInterface(IID_IMediaControl, reinterpret_cast&lt;void**&gt;(&amp;m_pIMC));
+   ...   
+   // Get a pointer to IMediaEventEx,
+   // used for handling DVD and other filter graph events.
+   hr = m_pGraph-&gt;QueryInterface(IID_IMediaEventEx, (LPVOID *)&amp;m_pME) ; 
+   ...                
+   // Use the graph builder pointer again to get the IVideoWindow interface,
+   // used to set the window style and message-handling behavior of the video renderer filter.
+   hr = m_pIDvdGB-&gt;GetDvdInterface(IID_IVideoWindow, reinterpret_cast&lt;void**&gt;(&amp;m_pIVW));
+  
+   hr = m_pDvdGB-&gt;GetDvdInterface(IID_IAMLine21Decoder, (LPVOID *)&amp;pL21Dec) ;
+</CODE></PRE>
+
+</BODY>
+</HTML>

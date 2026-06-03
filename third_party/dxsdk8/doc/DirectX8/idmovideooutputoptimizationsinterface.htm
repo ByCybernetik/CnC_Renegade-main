@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDMOVideoOutputOptimizations Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idmovideooutputoptimizationsinterface"></A><SUP></SUP>IDMOVideoOutputOptimizations Interface</H3>
+
+<P>The <B>IDMOVideoOutputOptimizations</B> interface supports video optimizations on a Microsoft DirectX Media Object (DMO).</P>
+
+<P>This interface enables an application to negotiate with a DMO about video output optimizations. A DMO exposes this interface when it can perform optimizations that require support from the application. The application can query the DMO for its preferred features, and then agree (or not agree) to provide them. The DMO must process output even if the application rejects the optimizations.</P>
+
+<P>For example, a video decoder might generate an output frame by applying deltas to the previous output frame. When queried, it requests that the application supply the previous frame in the output buffer. The application can agree to this request or not.</P>
+
+<P>Video optimizations are negotiated separately for each output stream.</P>
+
+<P>The following pseudo-code shows how an application might negotiate with the DMO:</P>
+
+<PRE class=syntax><CODE>IDMOVideoOutputOptimizations *pVidOpt;
+// Query the DMO for IDMOVideoOutputOptimizations (not shown).
+
+BOOL  bWantsPreviousBuffer = FALSE;
+DWORD wFlags;
+pVidOpt-&gt;QueryOperationModePreferences(0,&amp;dwFlags);
+
+if (dwFlags &amp; DMO_VOSF_NEEDS_PREVIOUS_SAMPLE) 
+{
+    // Agree to the request.      
+    pVidOpt-&gt;SetOperationMode(0, DMO_VOSF_NEEDS_PREVIOUS_SAMPLE);
+    bWantsPreviousBuffer = TRUE;
+}
+
+// Processing loop
+while (there is input).
+{
+    ProcessInput(0, ...);
+    if (bWantsPreviousBuffer)
+        pDMO-&gt;ProcessOutput(0, ...) // Use the same buffer as last time.
+    else
+        pDMO-&gt;ProcessOutput(0, ...) // OK to use a new buffer.
+}
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P>Declared in Mediaobj.h; include Dmo.h.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IDMOVideoOutputOptimizations</B> interface exposes the following methods. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idmovideooutputoptimizationsgetcurrentoperationmode.htm"><B>GetCurrentOperationMode</B></A></TD>
+<TD width=50%>Retrieves the optimization features in effect.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idmovideooutputoptimizationsgetcurrentsamplerequirements.htm"><B>GetCurrentSampleRequirements</B></A></TD>
+<TD width=50%>Retrieves the optimization features required to process the next sample, given the features already agreed to by the application.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idmovideooutputoptimizationsqueryoperationmodepreferences.htm"><B>QueryOperationModePreferences</B></A></TD>
+<TD width=50%>Retrieves the DMO's preferred optimization features.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idmovideooutputoptimizationssetoperationmode.htm"><B>SetOperationMode</B></A></TD>
+<TD width=50%>Notifies the DMO of the optimization features in effect.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

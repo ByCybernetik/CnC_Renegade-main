@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating a Capture Buffer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_creating_a_capture_buffer_dxaudio"></A><SUP></SUP>Creating a Capture Buffer</H3>
+
+<P>Create a capture buffer by calling the <A HREF="_dx_idirectsoundcapture8_createcapturebuffer_dxaudio.htm"><B>IDirectSoundCapture8::CreateCaptureBuffer</B></A> method. </P>
+
+<P>One of the parameters to the method is a <A HREF="_dx_dscbufferdesc_dxaudio.htm"><B>DSCBUFFERDESC</B></A> structure that describes the characteristics of the desired buffer. The last member of this structure is a <A HREF="_dx_waveformatex_dxaudio.htm"><B>WAVEFORMATEX</B></A> structure, which must be initialized with the details of the desired wave format.</P>
+
+<P>Note that if your application is using DirectSound as well as DirectSoundCapture, capture buffer creation can fail when the format of the capture buffer is not the same as that of the primary buffer. The reason is that some cards have only a single clock and cannot support capture and playback at two different frequencies.</P>
+
+<P>The following example sets up a capture buffer that will hold 1 second of data:</P>
+
+<PRE class=syntax><CODE>// pDSC is a valid IDirectSoundCapture8 interface pointer.
+ 
+DSCBUFFERDESC      dscbd;
+LPDIRECTSOUNDCAPTUREBUFFER pDSCB;
+WAVEFORMATEX     wfx =
+  {WAVE_FORMAT_PCM, 2, 44100, 176400, 4, 16, 0};
+ 
+  // wFormatTag, nChannels, nSamplesPerSec, mAvgBytesPerSec,
+  // nBlockAlign, wBitsPerSample, cbSize
+ 
+dscbd.dwSize = sizeof(DSCBUFFERDESC);
+dscbd.dwFlags = 0;
+dscbd.dwBufferBytes = wfx.nAvgBytesPerSec;
+dscbd.dwReserved = 0;
+dscbd.lpwfxFormat = &amp;wfx;
+dscbd.dwFXCount = 0;
+dscbd.lpDSCFXDesc = NULL;
+ 
+pDSCB = NULL;
+ 
+HRESULT hr = pDSC-&gt;CreateCaptureBuffer(&amp;dscbd, 
+    &amp;pDSCB, NULL);
+</CODE></PRE>
+
+</BODY>
+</HTML>

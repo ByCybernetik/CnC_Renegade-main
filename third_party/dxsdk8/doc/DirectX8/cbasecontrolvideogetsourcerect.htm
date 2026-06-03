@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseControlVideo::GetSourceRect</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasecontrolvideogetsourcerect"></A><SUP></SUP>CBaseControlVideo::GetSourceRect</H3>
+
+<P>The <B>GetSourceRect</B> method retrieves the source rectangle. This is an internal method. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT GetSourceRect(
+</B>    <B>RECT</B> *<I>pSourceRect</I>
+<B>) PURE;</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pSourceRect </I></P>
+
+<P class=indent>Pointer to the retrieved source rectangle. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This member function must be overridden in the derived class to return the source rectangle held by the video renderer. It is called from the following <A HREF="cbasecontrolvideoclass.htm"><B>CBaseControlVideo</B></A> member functions. 
+
+<UL type=disc>
+	<LI><A HREF="cbasecontrolvideogetsourceposition.htm"><B>CBaseControlVideo::GetSourcePosition</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoput_sourceleft.htm"><B>CBaseControlVideo::put_SourceLeft</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoget_sourceleft.htm"><B>CBaseControlVideo::get_SourceLeft</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoput_sourcewidth.htm"><B>CBaseControlVideo::put_SourceWidth</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoget_sourcewidth.htm"><B>CBaseControlVideo::get_SourceWidth</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoput_sourcetop.htm"><B>CBaseControlVideo::put_SourceTop</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoget_sourcetop.htm"><B>CBaseControlVideo::get_SourceTop</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoput_sourceheight.htm"><B>CBaseControlVideo::put_SourceHeight</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoget_sourceheight.htm"><B>CBaseControlVideo::get_SourceHeight</B></A> </LI>
+</UL>
+
+<P>The following example demonstrates an implementation of this function in a derived class. </P>
+
+<PRE class=syntax><CODE>// Return the current source rectangle
+HRESULT CVideoText::GetSourceRect(RECT *pSourceRect)
+{
+    ASSERT(pSourceRect);
+    m_pRenderer-&gt;m_DrawImage.GetSourceRect(pSourceRect);
+    return NOERROR;
+}
+</CODE></PRE>
+
+<P>In this example, CVideoText is a class derived from <A HREF="cbasecontrolvideoclass.htm"><B>CBaseControlVideo</B></A>, m_pRenderer holds an object of a class derived from <A HREF="cbasevideorendererclass.htm"><B>CBaseVideoRenderer</B></A>, and the m_DrawImage data member, defined in the derived class, holds a <A HREF="cdrawimageclass.htm"><B>CDrawImage</B></A> object. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasecontrolvideoclass.htm"><B>CBaseControlVideo</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

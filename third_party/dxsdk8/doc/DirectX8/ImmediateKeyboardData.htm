@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Immediate Keyboard Data</TITLE>
+<META NAME="MS-HAID" CONTENT="immediate_keyboard_data_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="using the keyboard">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="immediate_keyboard_data_dinput"></A>Immediate Keyboard Data</H4>
+
+<devlang value="cpp">
+<P>To retrieve the current state of the keyboard, call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicestate.htm"><B>IDirectInputDevice8::GetDeviceState</B></A> method with a pointer to an array of 256 bytes that will hold the returned data.</P>
+
+<P>The <B>GetDeviceState</B> method behaves in the same way as the Microsoft® Win32® <B>GetKeyboardState</B> function. It returns a snapshot of the current state of the keyboard. Each key is represented by a byte in the array of 256 bytes whose address was passed as the <I>lpvData</I> parameter. If the high bit of the byte is set, the key is down. The array is most conveniently indexed with the Microsoft® DirectInput® <A HREF="../../CPP_Ref/Consts/keyboard_device_constants.htm">Keyboard Device Constants</A>. (See also <A HREF="InterpretingKeyboardData.htm">Interpreting Keyboard Data</A>.)</P>
+
+<P>The following code example calls a function in response to the ESC key being down. Assume that <I>lpdiKeyboard</I> is an acquired DirectInput device.</P>
+
+<PRE>BYTE  diKeys[256]; 
+if (lpdiKeyboard-&gt;GetDeviceState(256, diKeys) == DI_OK) 
+{ 
+  if (diKeys[DIK_ESCAPE] &amp; 0x80) DoSomething(); 
+} 
+</PRE>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

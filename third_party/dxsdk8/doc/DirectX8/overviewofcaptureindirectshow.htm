@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Overview of Capture in DirectShow</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="overviewofcaptureindirectshow"></A><SUP></SUP>Overview of Capture in DirectShow</H3>
+
+<P>The term <I>capture</I> can mean writing to a file, but also includes preview or any other use of captured data. Capture is not limited to video cameras&#0151;for example, a TV tuner card is a capture device. This topic discusses audio and video capture, but keep in mind that capture data might include closed-captioned or vertical blanking interval (VBI) data. </P>
+
+<P class=blue><B>Capture Graphs</B></P>
+
+<P>DirectShow handles capture as it does any other task: through filter graphs. This type of graph is called a <I>capture graph</I>. Because of the variety of hardware devices and data formats available, there are many ways to configure a capture graph. Most capture graphs have the following features in common:
+
+<UL type=disc>
+	<LI>To capture data, the graph requires one or more capture filters. Each capture filter represents a hardware device, such as a video camera.</LI>
+
+	<LI>To preview data, the graph needs audio and video renderer filters.</LI>
+
+	<LI>For file capture, the graph needs a filter that writes the file, and possibly one or more multiplexer (mux) filters, such as the <A HREF="avimuxfilter.htm">AVI Mux</A> filter.</LI>
+
+	<LI>If a capture device uses a Windows Driver Model (WDM) driver, the graph may require certain filters upstream from the capture filter. These filters, called Stream class driver filters, support additional functionality provided by the hardware.&nbsp; For example, a TV tuner card has functionality for setting the channel. The corresponding filter is the <A HREF="tvtunerfilter.htm">TV Tuner</A> filter.</LI>
+</UL>
+
+<P class=indent><B>Note</B>&nbsp;&nbsp;&nbsp;(Starting with DirectX 8.0 and Windows XP Home Edition and Windows XP Professional, AVStream class supercedes Stream class. See the Windows DDK for more information.)</P>
+
+<P>The following diagram shows the types of filters in a typical capture graph. Dashed lines indicate where additional filters might be required, such as decoder filters or splitter filters.</P>
+
+<P><IMG SRC="capture_graph.gif" ALT="Video Capture Graph " BORDER=0></P>
+<P>To simplify the process of building capture graphs, DirectShow provides a component called the <A HREF="capturegraphbuilder.htm">Capture Graph Builder</A>. It exposes the <A HREF="icapturegraphbuilder2interface.htm"><B>ICaptureGraphBuilder2</B></A> interface, which has methods for building and controlling capture graphs. This topic assumes you will use the capture graph builder in your capture applications. </P>
+
+<P class=indent><B>Note</B>:&nbsp;&nbsp;&nbsp;<B>The ICaptureGraphBuilder2</B> interface does not use the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A> (VMR) or <A HREF="videoportmanager.htm">Video Port Manager</A>. To build a capture graph with either or both of these filters, you can still use the <B>ICaptureGraphBuilder2</B> interface to build the graph, but you will need to remove the <A HREF="videorendererfilter.htm">Video Renderer</A> manually and replace it with the VMR.</P>
+
+<P class=blue><B>Capture Filters</B></P>
+
+<P>A capture filter delivers data through one or more output pins. An output pin can be classified by what <I>media type</I> it delivers, and by its <I>pin category</I>.</P>
+
+<P>The media type is represented by a major type GUID. The most common media types are shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Media type</B></TD>
+<TD class=blue width=50%><B>Major type GUID</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Audio</TD>
+<TD width=50%>MEDIATYPE_Audio</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Interleaved digital video (DV)</TD>
+<TD width=50%>MEDIATYPE_Interleaved</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>MPEG Stream</TD>
+<TD width=50%>MEDIATYPE_Stream </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Video</TD>
+<TD width=50%>MEDIATYPE_Video</TD>
+</TR>
+</TABLE><BR>
+
+<P>The pin category describes the purpose or function of the pin, and is represented by a property set GUID. There are several pin categories; this topic discusses two of them:
+
+<UL type=disc>
+	<LI>PIN_CATEGORY_CAPTURE: The pin provides data for file capture.</LI>
+
+	<LI>PIN_CATEGORY_PREVIEW: The pin provides data for preview.</LI>
+</UL>
+
+<P>For a list of all the pin categories, see <A HREF="pinpropertyset.htm">Pin Property Set</A>.</P>
+
+<P>You can query a pin directly for its media type and pin category. To retrieve the media type, call the <A HREF="ipinenummediatypes.htm"><B>IPin::EnumMediaTypes</B></A> method. To retrieve the pin category, call the <A HREF="ikspropertysetget.htm"><B>IKsPropertySet::Get</B></A> method. Using <B>ICaptureGraphBuilder2</B> methods, however, you can limit operations to a specific media type or pin category, without querying each pin.</P>
+
+</BODY>
+</HTML>

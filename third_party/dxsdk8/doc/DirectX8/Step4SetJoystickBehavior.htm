@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 4: Setting the Joystick Behavior</TITLE>
+<META NAME="MS-HAID" CONTENT="step_4_setting_the_joystick_behavior_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_4_setting_the_joystick_behavior_dinput"></A>Step 4: Setting the Joystick Behavior</H3>
+
+<P>The joystick device has been created, and its data format has been set. The next step is to set its cooperative level. As in the previous step, <I>g_pJoystick</I> is a pointer to the device interface.</P>
+
+<PRE>if (FAILED(hr = g_pJoystick-&gt;SetCooperativeLevel(hDlg, 
+                    DISCL_EXCLUSIVE | DISCL_FOREGROUND)))
+    return hr;
+</PRE>
+
+<P>The first parameter to <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setcooperativelevel.htm"><B>IDirectInputDevice8::SetCooperativeLevel</B></A> is a window handle. In this case, the handle to the dialog box serving as the main program window is passed to the function.</P>
+
+<P>The final parameter is a combination of flags describing the desired cooperative level. The Joystick sample requires input from the joystick only when it is the foreground application. Also, when the joystick sample is in the foreground, it should be the only application with exclusive access to the joystick. Therefore, the flags are set to DISCL_EXCLUSIVE | DISCL_FOREGROUND. See <A HREF="../../Using/Devices/CooperativeLevels.htm">Cooperative Levels</A> for a full explanation of these flags.</P>
+
+<P>The next step is to gather information about the capabilities of the joystick. This information includes the number of axes, buttons, and other controllers, whether the device supports force feedback, and other details about the joystick's behavior and supported options.</P>
+
+<P>A <A HREF="../../CPP_Ref/Structs/didevcaps.htm"><B>DIDEVCAPS</B></A> structure is used to hold the capability information. The <B>dwSize</B> member of the <B>DIDEVCAPS</B> structure must first be initialized, then the address of the structure sent to <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getcapabilities.htm"><B>IDirectInputDevice8::GetCapabilities</B></A>. In the example below, <I>g_diDevCaps</I> is a previously declared <B>DIDEVCAPS</B> structure.</P>
+
+<PRE>g_diDevCaps.dwSize = sizeof(DIDEVCAPS);
+if (FAILED(hr = g_pJoystick-&gt;GetCapabilities(&amp;g_diDevCaps)))
+    return hr;
+</PRE>
+
+<P>At this point, you could proceed using the device defaults or you could customize the device properties. The Joystick sample enumerate the axes on the joystick and sets a range for each by calling <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumobjects.htm"><B>IDirectInputDevice8::EnumObjects</B></A>. </P>
+
+<PRE>if (FAILED(hr = g_pJoystick-&gt;EnumObjects(EnumAxesCallback, 
+                                       (VOID*)hDlg, DIDFT_AXIS)))
+    return hr;
+</PRE>
+
+<P>The first parameter to the <B>EnumObjects</B> method, <I>EnumAxesCallback,</I> is the address of a callback function which processes the enumerated objects as desired.</P>
+
+<P>The second parameter can be any 32-bit value that you might want to provide to the callback function. Here, the handle to the main dialog window is passed so that it can update the display to indicate which axes are found on the joystick.</P>
+
+<P>The last parameter, DIDFT_AXIS, tells the callback function to enumerate only device axes.</P>
+
+<P>In the sample, the properties changed will be the range for any axis or slider detected (a slider is considered an axis).</P>
+
+<P>By setting the range, you are telling DirectInput what maximum and minimum values you want returned for an axis. If you set a range of -1,000 to +1,000 for the x-axis, as in the example, you are asking that a value of -1,000 be returned when the stick is at the extreme left, +1,000 when it is at the extreme right, and zero when it is in the middle.</P>
+
+<P>The following sample code sets the range of an enumerated axis. The <I>pdidoi</I> variable is the address of a <A HREF="../../CPP_Ref/Structs/dideviceobjectinstance.htm"><B>DIDEVICEOBJECTINSTANCE</B></A> structure passed by the system to the callback function. This variable contains information about the object currently being enumerated.</P>
+
+<PRE>DIPROPRANGE diprg; 
+
+diprg.diph.dwSize       = sizeof(DIPROPRANGE); 
+diprg.diph.dwHeaderSize = sizeof(DIPROPHEADER); 
+diprg.diph.dwHow        = DIPH_BYID; 
+diprg.diph.dwObj        = pdidoi-&gt;dwType; 
+diprg.lMin              = -1000; 
+diprg.lMax              = +1000; 
+.
+.
+hr = g_pJoystick-&gt;SetProperty(DIPROP_RANGE, &amp;diprg.diph);
+if (FAILED(hr))
+    return DIENUM_STOP;
+</PRE>
+
+<P>The first task here is to set up the <A HREF="../../CPP_Ref/Structs/diproprange.htm"><B>DIPROPRANGE</B></A> structure <I>diprg</I>, whose address is passed into the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A> method. Note that it is not the address of the structure itself that is passed but rather the address of its first member, which is a <A HREF="../../CPP_Ref/Structs/dipropheader.htm"><B>DIPROPHEADER</B></A> structure. For more information, see <A HREF="../../Using/Devices/DeviceProperties.htm">Device Properties</A>.</P>
+
+<P>The property header is initialized with the following values.
+
+<UL>
+	<LI>The size of the property structure</LI>
+
+	<LI>The size of the header structure</LI>
+
+	<LI>A flag to indicate how the <B>dwObj</B> member is to be interpreted.</LI>
+
+	<LI>The value found in the <B>dwType</B> member of the <B>DIDEVICEOBJECTINSTANCE</B> structure indicating the object whose property is being changed.</LI>
+</UL>
+
+<P>The <B>lmin</B> and <B>lmax</B> members of the <B>DIPROPRANGE</B> structure are assigned the desired range values.</P>
+
+<P>The application now calls the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A> method. The first parameter is a flag indicating which property is being changed. The second parameter is the address of the <B>DIPROPHEADER</B> member of the property structure.</P>
+
+<P>After setting the joystick behavior, go to <A HREF="Step5AccessToJoystick.htm">Step 5: Gaining Access to the Joystick</A>.</P>
+
+</BODY>
+</HTML>

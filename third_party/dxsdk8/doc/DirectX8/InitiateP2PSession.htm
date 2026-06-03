@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Initiating a Peer-to-Peer Session</TITLE>
+<META NAME="MS-HAID" CONTENT="initiating_a_peer_to_peer_session_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="peer-to-peer">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="initiating_a_peer_to_peer_session_dplay"></A>Initiating a Peer-to-Peer Session</H3>
+
+<P>A peer-to-peer game can be launched directly by the user, or <I>lobby-launched</I> by a <I>lobby client</I> application that resides on the user's computer. This documentation will assume that the game is lobbyable, and can communicate with the lobby client. </P>
+
+<devlang value="cpp">
+<P>One of the first steps you should take is to determine whether your game was lobby-launched. To do so, create and initialize a lobbied application object (CLSID_DirectPlay8LobbiedApplication). When you do so, you pass the object a pointer to your lobbied application message handler. This message handler receives messages directly from the lobbied application object, and indirectly from the lobby client and the lobby.</P>
+
+<UL>
+	<LI>If the application was lobby-launched, the <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_initialize.htm"><B>IDirectPlay8LobbiedApplication::Initialize</B></A> method returns a connection handle for the lobby client and a <A HREF="../../CPP_Ref/Messages/dpl_msgid_connect.htm"><B>DPL_MSGID_CONNECT</B></A> message is sent to your lobbied application message handler. The <B>pdplConnectionSettings</B> member of the associated structure points to a <A HREF="../../CPP_Ref/Structs/dpl_connection_settings.htm"><B>DPL_CONNECTION_SETTINGS</B></A><B> </B>structure that contains connection information such as address objects for the members of the session.</LI>
+
+	<LI>If the application was not lobby launched, you will receive neither the connection handle, nor the message. However, if you call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_setappavailable.htm"><B>IDirectPlay8LobbiedApplication::SetAppAvailable</B></A>, a lobby client can later connect your running application to a session by sending your lobbied application message handler a <B>DPL_MSGID_CONNECT</B> message.</LI>
+</UL>
+
+<P>You should also create and initialize a peer object (CLSID_DirectPlay8Peer). This object will be your primary means of communicating with Microsoft&reg; DirectPlay&reg; , and the other users in the session. If you want to have multiple players in the session, you must create a separate instance of this object for each player.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

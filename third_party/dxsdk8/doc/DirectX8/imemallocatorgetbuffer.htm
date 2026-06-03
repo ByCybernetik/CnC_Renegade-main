@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMemAllocator::GetBuffer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imemallocatorgetbuffer"></A><SUP></SUP>IMemAllocator::GetBuffer</H3>
+
+<P>The <B>GetBuffer</B> method retrieves a media sample that contains an empty buffer.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetBuffer(
+</B>  <B>IMediaSample</B> <B>**</B><I>ppBuffer</I><B>,</B>
+  <B>REFERENCE_TIME</B> <B>*</B><I>pStartTime</I><B>,</B>
+  <B>REFERENCE_TIME</B> <B>*</B><I>pEndTime</I>,
+  <B>DWORD</B> <I>dwFlags</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppBuffer</I></P>
+
+<P class=indent>[out] Address of a variable that receives a pointer to the buffer's <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface. </P>
+
+<P class=dt><I>pStartTime</I></P>
+
+<P class=indent>[in] Pointer to the start time of the sample, or NULL. </P>
+
+<P class=dt><I>pEndTime</I></P>
+
+<P class=indent>[in] Pointer to the ending time of the sample, or NULL. </P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>[in] Bitwise combination of zero or more of the following flags:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_GBF_NOTASYNCPOINT</TD>
+<TD width=50%>This sample is not a synchronization point. Dynamic format changes are not allowed on this sample. When called on the Overlay Mixer or VMR, this flag implies that the buffer returned will contain an image that is identical to the last image delivered.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_GBF_PREVFRAMESKIPPED</TD>
+<TD width=50%>This sample is the first after a discontinuity. (Only the video renderer uses this flag.)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_GBF_NOWAIT</TD>
+<TD width=50%>Do not wait for a buffer to become available.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_GBF_NODDSURFACELOCK</TD>
+<TD width=50%>Used with the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A> (Microsoft® Windows® XP only) to request an unlocked DirectDraw surface. For more information, see <A HREF="workingwithdirectx7d3drendertargets.htm">Working with DirectX7 D3D Render Targets</A>.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_NOT_COMMITTED</TD>
+<TD width=51%>Allocator is decommitted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_TIMEOUT</TD>
+<TD width=51%>Timed out.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>By default, this method blocks until a free sample is available or the allocator is decommitted. If the caller specifies the AM_GBF_NOWAIT flag and no sample is available, the allocator can return immediately with a return value of VFW_E_TIMEOUT. However, allocators are not required to support this flag.</P>
+
+<P>The sample returned in <I>ppBuffer</I> has a valid buffer pointer. The caller is responsible for setting any other properties on the sample, such as the time stamps, the media times, or the sync-point property. (For more information, see <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A>.)</P>
+
+<P>The <I>pStartTime</I> and <I>pEndTime</I> parameters are not applied to the sample. The allocator might use these values to determine which buffer it retrieves. For example, the <A HREF="videorendererfilter.htm">Video Renderer</A> filter uses these values to synchronize switching between Microsoft® DirectDraw® surfaces. To set the time stamp on the sample, call the <A HREF="imediasamplesettime.htm"><B>IMediaSample::SetTime</B></A> method.</P>
+
+<P>You must call the <A HREF="imemallocatorcommit.htm"><B>IMemAllocator::Commit</B></A> method before calling this method. This method fails after the <A HREF="imemallocatordecommit.htm"><B>IMemAllocator::Decommit</B></A> method is called. If the method succeeds, the <B>IMediaSample</B> interface that it returns has an outstanding reference count. Be sure to release the interface when you are done using it.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imemallocatorinterface.htm"><B>IMemAllocator</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

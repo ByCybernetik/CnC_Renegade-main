@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Peer::GetSendQueueInfo</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8peer_getsendqueueinfo_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="GetSendQueueInfo (IDirectPlay8Peer) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8peer_getsendqueueinfo_dplay"></A>IDirectPlay8Peer::GetSendQueueInfo</H1>
+
+<P>Used by the application to monitor the size of the send queue.</P>
+
+<PRE class=syntax><B>HRESULT GetSendQueueInfo(
+const DPNID</B> <I>dpnid</I>,
+<B>DWORD *const</B> <I>pdwNumMsgs</I>,
+<B>DWORD *const</B> <I>pdwNumBytes</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>dpnid</I></DT>
+
+<DD>[in] <B>DPNID</B> of the player to get send queue information for.</DD>
+
+<DT><I>pdwNumMsgs</I></DT>
+
+<DD>[out] Pointer to a variable of type <B>DWORD</B> that contains the number of messages currently queued. This value is optional, and can be set to NULL.</DD>
+
+<DT><I>pdwNumBytes</I></DT>
+
+<DD>[out] Pointer to a variable of type <B>DWORD</B> that specifies the total number of bytes of data of the messages currently queued. This value is optional, and can be set to NULL.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] You can specify the DPNGETSENDQUEUEINFO_PRIORITY_NORMAL, DPNGETSENDQUEUEINFO_PRIORITY_HIGH, or DPNGETSENDQUEUEINFO_PRIORITY_LOW flag to inquire about specific messages of that priority.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or the following error value.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+<p>Microsoft&reg; DirectPlay&reg; will not send messages faster than the receiving computer can process them. As a result, if the sending computer is sending faster than the receiver can receive, messages accumulate in the sender's queue. If the application registers that the send queue is growing too large, it should slow the rate that messages are sent.</p>
+
+<P>You cannot set both <I>pdwNumMsgs </I>and <I>pdwNumBytes</I> to NULL. At least one of them must be set to a valid pointer.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

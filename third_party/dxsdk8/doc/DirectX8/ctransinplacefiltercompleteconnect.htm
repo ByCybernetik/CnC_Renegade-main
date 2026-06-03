@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CTransInPlaceFilter::CompleteConnect</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="ctransinplacefiltercompleteconnect"></A><SUP></SUP>CTransInPlaceFilter::CompleteConnect</H3>
+
+<P>The <B>CompleteConnect</B> method completes a pin connection.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT CompleteConnect(
+</B>    <B>PIN_DIRECTION</B> <I>direction</I><B>,</B>
+    <B>IPin</B> *<I>pReceivePin</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>direction</I></P>
+
+<P class=indent>Member of the <A HREF="pin_directionenumeration.htm"><B>PIN_DIRECTION</B></A> enumerated type, specifying which pin on the filter is making the connection.</P>
+
+<P class=dt><I>pReceivePin</I></P>
+
+<P class=indent>Pointer to the <A HREF="ipininterface.htm"><B>IPin</B></A> interface of the other pin in this connection attempt.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B>. Possible values include those shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_NOT_IN_GRAPH</TD>
+<TD width=51%>The filter is not in a filter graph.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method overrides the <A HREF="ctransformfiltercompleteconnect.htm"><B>CTransformFilter::CompleteConnect</B></A> method.</P>
+
+<P>The behavior of the filter depends on the order of the pin connections:
+
+<UL type=disc>
+	<LI>If the input pin is connected first, the connection uses a temporary allocator. When the output pin is connected, the filter reconnects the input pin. Reconnecting the input pin causes the upstream filter to renegotiate the allocator. At that point, the input pin proposes an allocator from the downstream filter. For more information, see <A HREF="ctransinplaceinputpingetallocator.htm"><B>CTransInPlaceInputPin::GetAllocator</B></A>.</LI>
+
+	<LI>If the output pin is connected first, the output pin does not select an allocator. When the input pin is connected, it negotiates an allocator for both connections. If the input and output media types are not the same, the filter reconnects the output pin using the input type.</LI>
+</UL>
+
+<P>The filter performs all pin reconnections by calling the <A HREF="cbasefilterreconnectpin.htm"><B>CBaseFilter::ReconnectPin</B></A> method. The <B>ReconnectPin</B> method, in turn, calls the <A HREF="ifiltergraph2reconnectex.htm"><B>IFilterGraph2::ReconnectEx</B></A> method on the filter graph manager.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

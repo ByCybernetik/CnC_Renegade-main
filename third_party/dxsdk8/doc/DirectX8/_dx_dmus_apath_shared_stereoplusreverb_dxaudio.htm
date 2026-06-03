@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_APATH_SHARED_STEREOPLUSREVERB</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_dmus_apath_shared_stereoplusreverb_dxaudio"></A><SUP></SUP>DMUS_APATH_SHARED_STEREOPLUSREVERB</H3>
+
+<P>Sets up buffers of type Reverb and Stereo.</P>
+
+<P>The Stereo buffer is shared among multiple audiopaths. It is a sink-in buffer, meaning that it accepts data directly from the synthesizer, not from other buffers. </P>
+
+<P>Applications can obtain an interface to the Stereo buffer by calling one of the <B>GetObjectInPath</B> methods with <I>dwStage</I> set to DMUS_PATH_BUFFER and <I>dwBuffer</I> set to 0. </P>
+
+<P>The Reverb buffer is also a shared sink-in buffer. Unlike the Stereo buffer, it accepts a mono input from the synthesizer and converts the data to stereo format. </P>
+
+<P>Applications can obtain an interface to the Reverb buffer by calling one of the <B>GetObjectInPath</B> methods with <I>dwStage</I> set to DMUS_PATH_BUFFER and <I>dwBuffer</I> set to 1. </P>
+
+<P>The following sample code, where <I>g_pPerf</I> is an <A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A> interface, retrieves an <A HREF="_dx_idirectsoundfxwavesreverb8_dxaudio.htm"><B>IDirectSoundFXWavesReverb8</B></A> interface to the <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMO</U></a></nobr> in the Reverb buffer on a default DMUS_APATH_SHARED_STEREOPLUSREVERB audiopath:</P>
+
+<PRE class=syntax><CODE>IDirectMusicAudioPath8 * pAudioPath;
+IDirectSoundFXWavesReverb8 * pEffectDMO;
+HRESULT hr;
+ 
+hr = g_pPerf-&gt;GetDefaultAudioPath(&amp;pAudioPath);
+if (SUCCEEDED(hr))
+{
+  HRESULT hr = pAudioPath-&gt;GetObjectInPath(DMUS_PCHANNEL_ALL,
+    DMUS_PATH_BUFFER_DMO, 1,
+    GUID_All_Objects, 0, IID_IDirectSoundFXWavesReverb8,
+    (LPVOID*) &amp;pEffectDMO);
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

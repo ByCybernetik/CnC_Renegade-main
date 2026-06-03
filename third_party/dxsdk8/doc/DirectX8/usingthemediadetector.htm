@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using the Media Detector</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="usingthemediadetector"></A><SUP></SUP>Using the Media Detector</H3>
+
+<P>The media detector is a helper object that can retrieve information about a file, such as the number of streams, their type, and their duration. It also contains methods for retrieving poster frames from a video stream. It exposes the <A HREF="imediadetinterface.htm"><B>IMediaDet</B></A> interface.</P>
+
+<P>The media detector operates in one of two modes. When you create an instance of the media detector, it is not attached to a particular source file. In this mode, you can retrieve stream information from multiple source files. However, once you use the media detector to obtain a poster frame, it switches to <I>bitmap grab mode</I>. In bitmap grab mode, the media detector is attached to a specific video stream, and the stream information methods no longer work. Moreover, there is no way to switch the media detector back to its starting mode. Therefore, obtain any stream information you need before retrieving poster frames, or else create new instances of the media detector for each stream.</P>
+
+<P>To obtain stream information, do the following:
+
+<OL>
+	<LI>Call <A HREF="imediadetput_filename.htm"><B>IMediaDet::put_Filename</B></A> with the name of the source file.</LI>
+
+	<LI>Call <A HREF="imediadetget_outputstreams.htm"><B>IMediaDet::get_OutputStreams</B></A> to obtain the number of streams in the source.</LI>
+
+	<LI>Specify a stream number with <A HREF="imediadetput_currentstream.htm"><B>IMediaDet::put_CurrentStream</B></A>. Then call one or more of the following methods:
+<UL type=disc>
+	<LI><A HREF="imediadetget_streamtype.htm"><B>IMediaDet::get_StreamType</B></A>: Retrieves the stream's media type.</LI>
+
+	<LI><A HREF="imediadetget_streamlength.htm"><B>IMediaDet::get_StreamLength</B></A>: Retrieves the duration of the stream.</LI>
+
+	<LI><A HREF="imediadetget_framerate.htm"><B>IMediaDet::get_FrameRate</B></A>: Retrieves a video stream's frame rate.</LI>
+</UL>
+</LI>
+</OL>
+
+<P>To obtain a poster frame, specify the stream number, as in the previous step. Then call either <A HREF="imediadetgetbitmapbits.htm"><B>IMediaDet::GetBitmapBits</B></A>, which copies a poster frame into a buffer, or <A HREF="imediadetwritebitmapbits.htm"><B>IMediaDet::WriteBitmapBits</B></A>, which saves a poster frame to a file.</P>
+
+</BODY>
+</HTML>

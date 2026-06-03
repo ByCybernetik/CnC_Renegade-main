@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Play3DSound</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_play3dsound_dxaudio"></A><SUP></SUP>Play3DSound</H1>
+
+<P class=blue><B>Description</B></P>
+
+<P>The Play3DSound sample shows how to create a 3-D sound buffer and manipulate its properties. It is similar to the <A HREF="_dx_3daudio_dxaudio.htm">3DAudio</A> sample but uses only the DirectSound API.</P>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectSound\Play3DSound</P>
+
+<P>Executable: <I>(SDK root)</I>\Samples\Multimedia\DirectSound\Bin</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>Click <B>Sound File</B> and load a wave file. Play the sound. The position of the sound source is shown as a red dot on the graph, where the x-axis is from left to right and the z-axis is from bottom to top. Change the range of movement on the two axes by using the sliders. </P>
+
+<P>The listener is located at the center of the graph, and has its default orientation, looking along the positive z-axis; that is, toward the top of the screen. The sound source moves to the listener's left and right and to the listener's front and rear, but does not move above and below the listener.</P>
+
+<P>The sliders in the center of the window control the properties of the listener; that is, the global sound properties. If you click <B>Defer Settings</B>, changes are not applied until you click <B>Apply Settings</B>. </P>
+
+<P class=blue><B>Programming Notes</B></P>
+
+<P>For a simpler example of how to set up a DirectSound buffer without 3-D positioning, see the <A HREF="_dx_playsound_dxaudio.htm">PlaySound</A> sample. </P>
+
+<P>The sample obtains an <A HREF="_dx_idirectsound3dlistener8_dxaudio.htm"><B>IDirectSound3DListener8</B></A> interface as follows:
+
+<OL>
+	<LI>Describes a buffer in a <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A> structure containing the DSBCAPS_CTRL3D and DSBCAPS_PRIMARYBUFFER flags.</LI>
+
+	<LI>Passes the buffer description to <A HREF="_dx_idirectsound8_createsoundbuffer_dxaudio.htm"><B>IDirectSound8::CreateSoundBuffer</B></A>. This creates a primary buffer object with 3-D capabilities.</LI>
+
+	<LI>Calls <B>QueryInterface</B> to obtain the <A HREF="_dx_idirectsound3dlistener8_dxaudio.htm"><B>IDirectSound3DListener8</B></A> interface. This interface controls global 3-D properties.</LI>
+</OL>
+
+<P>The sample obtains an <A HREF="_dx_idirectsound3dbuffer8_dxaudio.htm"><B>IDirectSound3DBuffer8</B></A> interface as follows:
+
+<OL>
+	<LI>Describes a buffer in a <B>DSBUFFERDESC</B> structure, setting the DSBCAPS_CTRL3D capabilties flag and and a 3-D virtualization algorithm. </LI>
+
+	<LI>Passes the buffer description to <B>IDirectSound8::CreateSoundBuffer</B>, creating a secondary buffer object with 3-D capabilities.</LI>
+
+	<LI>Calls <B>QueryInterface</B> to obtain the <B>IDirectSound3DBuffer8</B> interface. This interface controls the 3-D properties of sounds played through the buffer.</LI>
+</OL>
+
+<P>The application sets the parameters of the listener by calling <B>IDirectSound3DListener8::SetAllParameters</B>. The listener properties are described in a <A HREF="_dx_ds3dlistener_dxaudio.htm"><B>DS3DLISTENER</B></A> structure. To set the position of the sound source, the application calls <A HREF="_dx_idirectsound3dbuffer8_setallparameters_dxaudio.htm"><B>IDirectSound3DBuffer8::SetAllParameters</B></A>, passing in a <A HREF="_dx_ds3dbuffer_dxaudio.htm"><B>DS3DBUFFER</B></A> structure.</P>
+
+<P>If the DS3D_DEFERRED flag is set when parameters are set, nothing is actually changed until <A HREF="_dx_idirectsound3dlistener8_commitdeferredsettings_dxaudio.htm"><B>IDirectSound3DListener8::CommitDeferredSettings</B></A> is called. This method commits all deferred settings for buffers as well as the listener, and makes it possible for DirectSound to perform calculations once instead of many times.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_3_d_sound_dxaudio.htm">3-D Sound</A></LI>
+</UL>
+
+</BODY>
+</HTML>

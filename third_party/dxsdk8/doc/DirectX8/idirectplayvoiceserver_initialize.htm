@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlayVoiceServer::Initialize</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplayvoiceserver_initialize_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="Initialize (IDirectPlayVoiceServer) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplayvoiceserver_initialize_dplay"></A>IDirectPlayVoiceServer::Initialize</H1>
+
+<P>Initializes the DirectPlayVoiceServer object by associating it with a DirectPlay object. Additionally, this method registers a message handler with this interface.</P>
+
+<PRE class=syntax><B>HRESULT Initialize(
+LPUNKNOWN</B> <I>lpVoid</I>,
+<B>PDVMESSAGEHANDLER</B> <I>pMessageHandler</I>,
+<B>PVOID</B> <I>pUserContext</I>,
+<B>LPDWORD</B> <I>lpdwMessageMask</I>,
+<B>DWORD</B> <I>dwMessageMaskElements</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>lpVoid</I></DT>
+
+<DD>[in] Pointer to the <B>IUnknown</B> interface for the DirectPlay object that this DirectPlayVoiceServer object should use.</DD>
+
+<DT><I>pMessageHandler</I></DT>
+
+<DD>[in] User-defined callback function that is called when there is a DirectPlayVoiceClient message to process. A thread within the DirectPlayVoiceClient object calls the callback function, so it is not called in the context of your process's main thread.</DD>
+
+<DT><I>pUserContext</I></DT>
+
+<DD>[in] Pointer to an application-defined structure that is passed to the callback function each time the method is called.</DD>
+
+<DT><I>lpdwMessageMask</I></DT>
+
+<DD>[in] Array of <B>DWORD</B>s that contain the message identifiers that you want DirectPlay Voice to send to your callback function. If a message identifier is not specified in this array, it is not sent. Each message identifier should appear only once in the array, and only valid message identifiers are allowed. For example, DVMSGID_CONNECTRESULT is not valid for the server interface but is for the client interface. To enable all messages, specify NULL for this value.</DD>
+
+<DT><I>dwMessageMaskElements</I></DT>
+
+<DD>[in] Number of elements specified in the <I>lpdwMessageMask</I> parameter. If <I>lpdwMessageMask</I> is NULL, this must be 0.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns DV_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_alreadyinitialized_dplay">DVERR_ALREADYINITIALIZED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_generic_dplay">DVERR_GENERIC</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidparam_dplay">DVERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidpointer_dplay">DVERR_INVALIDPOINTER</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_nocallback_dplay">DVERR_NOCALLBACK</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_transportnotinit_dplay">DVERR_TRANSPORTNOTINIT</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>You can call <A HREF="idirectplayvoiceserver_setnotifymask.htm"><B>IDirectPlayVoiceServer::SetNotifyMask</B></A> to change the notify mask during the course of the voice session.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice.h.</P>
+
+</BODY>
+</HTML>

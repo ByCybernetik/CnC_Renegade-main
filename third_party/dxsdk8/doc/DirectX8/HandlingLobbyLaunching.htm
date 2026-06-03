@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Handling Lobby Launching</TITLE>
+<META NAME="MS-HAID" CONTENT="handling_lobby_launching_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="lobbied application">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="handling_lobby_launching_dplay"></A>Handling Lobby Launching</H3>
+
+<devlang value="cpp">
+<P>The first thing your lobbyable application should do when it is launched is to create and initialize a Microsoft&reg; DirectPlay&reg; lobbied application object. To do this, perform the following tasks.</P>
+
+<UL>
+	<LI>Call <B>CoCreateInstance</B> to create a lobbied application object (CLSID_DirectPlay8LobbiedApplication). Set the <I>riid</I> parameter to IID_IDirectPlay8LobbiedApplication to request an <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication.htm"><B>IDirectPlay8LobbiedApplication</B></A> interface.</LI>
+
+	<LI>Call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_initialize.htm"><B>IDirectPlay8LobbiedApplication::Initialize</B></A> to initialize the lobbied application object. Pass the object a pointer to your lobbied application callback message handler.</LI>
+</UL>
+
+<P>Next, determine whether your application was lobby launched. If so, your application needs to set up a communication channel with DirectPlay so that you can effectively manage the session. Do the following to detect whether your application was lobby launched.</P>
+
+<UL>
+	<LI>When the <B>IDirectPlay8LobbiedApplication::Initialize</B> method returns, examine the <I>pdpnhConnection</I> parameter. If this parameter is set to a valid connection handle, the game was lobby launched.</LI>
+
+	<LI>Examine the DPL_MSGID_CONNECT message you receive through your message handler. This message carries with it a variety of information, including the ID that you use to send messages to the lobby client.</LI>
+</UL>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Your message handler may receive the DPL_MSGID_CONNECT message before the <B>IDirectPlay8LobbiedApplication::Initialize</B> method returns. Your message handler should be prepared to handle the message appropriately.</P>
+
+<P>If your application was not lobby launched, you can indicate that your application is available to lobby clients for connection by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_setappavailable.htm"><B>IDirectPlay8LobbiedApplication::SetAppAvailable</B></A>. This method is typically called when the application has been launched by the user. However, it can also be used if the user has closed one session but the application is still running and available for another session. In either case, your message handler receives a DPL_MSGID_CONNECT message when the lobby client connects your application to a session.</P>
+</devlang>
+
+ 
+
+<devlang value="cpp">
+<P>The following sample code illustrates how to initialize a lobbied application, and how to detect whether an application was lobby launched. It is a simplified version of the <B>InitDirectPlay</B> function used by the SDK's SimplePeer application. Refer to that sample application for the complete code. In particular, error-handling code has been deleted for clarity. The <I>g_bWasLobbyLaunched</I> variable is a global variable that is set to TRUE if the application was lobby launched.</P>
+
+<PRE>HRESULT InitDirectPlay()
+{
+  DPNHANDLE hLobbyLaunchedConnection = NULL;
+  HRESULT hr;
+
+  // Create IDirectPlay8LobbiedApplication
+  hr = CoCreateInstance( CLSID_DirectPlay8LobbiedApplication, NULL, 
+                         CLSCTX_INPROC_SERVER,
+                         IID_IDirectPlay8LobbiedApplication, 
+                         (LPVOID*) &amp;g_pLobbiedApp );
+
+  // Initialize IDirectPlay8LobbiedApplication
+  hr = g_pLobbiedApp-&gt;Initialize( NULL,
+                                  DirectPlayLobbyMessageHandler, 
+                                  &amp;hLobbyLaunchedConnection,
+                                  0 );
+  //Check for a valid connection handle. If it is non-NULL
+  //the application was lobby launched.
+  g_bWasLobbyLaunched = ( hLobbyLaunchedConnection != NULL );
+
+  return S_OK;
+}
+</PRE>
+</devlang>
+
+</BODY>
+</HTML>

@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Vertex Buffers</TITLE>
+<META NAME="MS-HAID" CONTENT="vertex_buffers_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="Direct3D, vertex buffers">
+<META NAME="MS-HKWD" CONTENT="vertex buffers [Graphics]">
+<META NAME="MS-HKWD" CONTENT="buffers [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="vertex_buffers_graphics"></A>Vertex Buffers</H2>
+
+<devlang value="cpp">
+<P>Vertex buffers, represented by the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DVertexBuffer8/idirect3dvertexbuffer8.htm"><B>IDirect3DVertexBuffer8</B></A> interface, are memory buffers that contain vertex data. Vertex buffers can contain any vertex type&mdash;transformed or untransformed, lit or unlit&mdash;that can be rendered through the use of the rendering methods in the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/idirect3ddevice8.htm"><B>IDirect3DDevice8</B></A> interface. You can process the vertices in a vertex buffer to perform operations such as transformation, lighting, or generating clipping flags. Transformation is always performed.</P>
+
+
+<p><A HREF="../IndexBuffers/IndexBuffers.htm">IndexBuffers</A> and vertex buffers are orthogonal concepts - that is, you can use indexed primitives with or without vertex buffers, or you can use a vertex buffer with or without indexed primitives.</p>
+
+</p>A vertex buffer is simply a structure for storing vertex data. It's better than using just a user allocated chunk of memory, because a vertex buffer can be allocated in a way that is friendly to the device being used, and because the locking semantics of the vertex buffer allow for concurrency and the elimination of a redundant copy operation. Vertex buffers are therefore virtually always a good thing to use.</p>
+
+</devlang>
+
+ 
+
+<P>The flexibility of vertex buffers make them ideal staging points for reusing transformed geometry. You could create a single vertex buffer, transform, light, and clip the vertices in it, and render the model in the scene as many times as needed without re-transforming it, even with interleaved render state changes. This is useful when rendering models that use multiple textures: the geometry is transformed only once, and then portions of it can be rendered as needed, interleaved with the required texture changes. Render state changes made after vertices are processed take effect the next time the vertices are processed. </P>
+
+
+<H3>Description</H3>
+
+<devlang value="cpp">
+<P>A vertex buffer is described in terms of its capabilities: if it can exist only in system memory, if it is only used for write operations, and the type and number of vertices it can contain. All these traits are held in a <A HREF="../../../../Reference/CPP/D3D/Structures/d3dvertexbuffer_desc.htm"><B>D3DVERTEXBUFFER_DESC</B></A> structure.</P>
+</devlang>
+
+ 
+
+<P>Vertex buffer descriptions tell your application how an existing buffer was created and if it has been optimized since being created. You provide an empty description structure for the system to fill with the capabilities of a previously created vertex buffer. For more information about this task, see <A HREF="AccessVertexBuffer.htm">Accessing the Contents of a Vertex Buffer</A>.</P>
+
+<P>The <B>Format</B> member is set to D3DFMT_VERTEXDATA to indicate that this is a vertex buffer. The <B>Type</B> identifies the resource type of the vertex buffer. The <B>Usage</B> structure member contains general capability flags. The D3DUSAGE_SOFTWAREPROCESSING flag indicates that the vertex buffer is to be used with software vertex processing. The presence of the D3DUSAGE_WRITEONLY flag in <B>Usage</B> indicates that the vertex buffer memory is used only for write operations. This frees the driver to place the vertex data in the best memory location to enable fast processing and rendering. If the D3DUSAGE_WRITEONLY flag is not used, the driver is less likely to put the data in a location that is inefficient for read operations. This sacrifices some processing and rendering speed. If this flag is not specified, it is assumed that applications perform read and write operations on the data within the vertex buffer.</P>
+
+<P><B>Pool</B> specifies the memory class that is allocated for the vertex buffer. The D3DPOOL_SYSTEMMEM flag indicates that the system created the vertex buffer in system memory.</P>
+
+<devlang value="cpp">
+<P>The <B>Size</B> member simply stores the size, in bytes, of the vertex buffer data. The <B>FVF</B> member contains a combination of <A HREF="../../../../Reference/CPP/D3D/flexiblevertexformatflags.htm">Flexible Vertex Format Flags</A> that identify the type of vertices that the buffer contains. </P>
+</devlang>
+
+<H3>Memory Pool and Usage</H3>
+
+<devlang value="cpp">
+<P>You can create vertex buffers with the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvertexbuffer.htm"><B>IDirect3DDevice8::CreateVertexBuffer</B></A> method, which takes pool (memory class) and usage parameters. <B>CreateVertexBuffer</B> can also be created with a specified flexible vertex format (FVF) code for use in fixed function vertex processing, or as the output of process vertices. For details, see <A HREF="fvfvertexbuffers.htm">FVF Vertex Buffers</A>.</P>
+</devlang>
+
+ 
+
+<P>The D3DUSAGE_SOFTWAREPROCESSING flag can be set when mixed-mode or software vertex processing (D3DCREATE_MIXED_VERTEXPROCESSING / D3DCREATE_SOFTWARE_VERTEXPROCESSING) is enabled for that device. D3DUSAGE_SOFTWAREPROCESSING must be set for buffers to be used with software vertex processing in mixed mode, but it should not be set for the best possible performance when using hardware vertex processing in mixed mode.(D3DCREATE_HARDWARE_VERTEXPROCESSING). However, setting D3DUSAGE_SOFTWAREPROCESSING is the only option when a single buffer is to be used with both hardware and software vertex processing. D3DUSAGE_SOFTWAREPROCESSING is allowed for mixed as well as for software devices.</P>
+
+<P>It is possible to force vertex and index buffers into system memory by specifying D3DPOOL_SYSTEMMEM, even when the vertex processing is done in hardware. This is a way to avoid overly large amounts of page-locked memory when a driver is putting these buffers into AGP memory.</P>
+
+
+<P>This section introduces the concepts necessary to understand and use vertex buffers in a Microsoft&reg; Direct3D&reg; application. Information is divided into the following sections.</P>
+
+<UL>
+	<LI><A HREF="CreateVertexBuffer.htm">Creating a Vertex Buffer</A></LI>
+
+	<LI><A HREF="AccessVertexBuffer.htm">Accessing the Contents of a Vertex Buffer</A></LI>
+
+	<LI><A HREF="RenderFromVertexBuffer.htm">Rendering from a Vertex Buffer</A></LI>
+
+	<LI><A HREF="FVFVertexBuffers.htm">FVF Vertex Buffers</A></LI>
+
+	<LI><A HREF="FixedFunctionVertexProcessing.htm">Fixed Function Vertex Processing</A></LI>
+
+	<LI><A HREF="ProgrammableVertexProcessing.htm">Programmable Vertex Processing</A></LI>
+
+	<LI><A HREF="VertexProcessingRequirements.htm">Device Types and Vertex Processing Requirements</A></LI>
+</UL>
+
+</BODY>
+</HTML>

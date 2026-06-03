@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Immediate Joystick Data</TITLE>
+<META NAME="MS-HAID" CONTENT="immediate_joystick_data_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="using the joystick">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="immediate_joystick_data_dinput"></A>Immediate Joystick Data</H4>
+
+<devlang value="cpp">
+<P>To retrieve the current state of the joystick, call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicestate.htm"><B>IDirectInputDevice8::GetDeviceState</B></A> method with a pointer to a <A HREF="../../CPP_Ref/Structs/dijoystate.htm"><B>DIJOYSTATE</B></A> or a <A HREF="../../CPP_Ref/Structs/dijoystate2.htm"><B>DIJOYSTATE2</B></A> structure, depending on whether the data format was set with <I>c_dfDIJoystick</I> or <I>c_dfDIJoystick2</I>. (See <A HREF="../Devices/DeviceDataFormats.htm">Device Data Formats</A>.) The joystick state returned in the structure includes the coordinates of the axes, the state of the buttons, and the state of the point-of-view controllers.</P>
+
+<P>The first seven members of the <B>DIJOYSTATE</B> structure hold the axis coordinates. The last of these seven, <B>rglSlider</B>, is an array of two values. (See <A HREF="InterpretingJoystickAxisData.htm">Interpreting Joystick Axis Data</A>.)</P>
+
+<P>The <B>rgdwPOV</B> member contains the position of up to four point-of-view controllers in hundredths of a degree clockwise from north (or forward). The center (neutral) position is reported as –1. For controllers that have only five positions, the position is one of the following values:
+
+<UL>
+	<LI>–1</LI>
+
+	<LI>0</LI>
+
+	<LI>90 * DI_DEGREES</LI>
+
+	<LI>180 * DI_DEGREES</LI>
+
+	<LI>270 * DI_DEGREES. </LI>
+</UL>
+
+<P>Some drivers report a value of 65,535, instead of –1, for the center position. You should check for a centered POV indicator as follows:</P>
+
+<PRE>BOOL POVCentered = (LOWORD(dwPOV) == 0xFFFF);
+</PRE>
+
+<P>The <B>rgbButtons</B> member is an array of bytes, one for each of 32 or 128 buttons, depending on the data format. For each button, the high bit is set if the button is down and it is clear if the button is up or not present.</P>
+
+<P>The <B>DIJOYSTATE2</B> structure has additional members for information about the velocity, acceleration, force, and torque of the axes.</P>
+</devlang>
+
+ 
+
+
+<H4>See also</H4>
+
+<P><A HREF="BufferedImmediateData.htm">Buffered and Immediate Data</A> </P>
+</BODY>
+</HTML>

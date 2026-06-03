@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICADenials::get_CountSelected</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icadenialsget_countselected"></A><SUP></SUP>ICADenials::get_CountSelected</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The <B>get_CountSelected</B> method retrieves the number of selected tolls.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT get_CountSelected(</B>
+  <B>long*  </B><I>pCount</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>pCount</I></P>
+
+<P class=indent>[out]&nbsp; Pointer to a variable of type <B>long</B> that receives the number of selected tolls. The sign of the returned value indicates whether the selected tolls are sufficient to remove all of the denials. See Remarks for more information.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method examines the denials in the collection; the tolls on those denials; and any denials that apply to those tolls, recursively. </P>
+
+<P>The meaning of the value returned in the <I>Count</I> parameter depends on the sign:
+
+<UL type=disc>
+	<LI>&gt; 0: Every denial has at least one selected toll. The returned value is the number of selected tolls.</LI>
+
+	<LI>0: No tolls are selected.</LI>
+
+	<LI>&lt; 0: At least one toll is selected, but some denials have unselected tolls (or no tolls). The absolute value is the number of selected tolls.</LI>
+</UL>
+
+<P>If the value is positive, the user can pay the selected tolls and unblock the denied object. If the value is negative, the user has not selected enough tolls to unblock the object. Possibly one of the denials is absolute and has no tolls. </P>
+
+<P>If the value is zero, the application should call the <A HREF="icadenialsget_count.htm"><B>ICADenials::get_Count</B></A> method to check whether the collection contains any denials, or is empty.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="icadenialsinterface.htm"><B>ICADenials</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

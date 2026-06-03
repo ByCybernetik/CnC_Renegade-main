@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>A W-Friendly Projection Matrix</TITLE>
+<META NAME="MS-HAID" CONTENT="a_w_friendly_projection_matrix_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Transforms">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="a_w_friendly_projection_matrix_graphics"></A>A W-Friendly Projection Matrix</H4>
+
+<P>Microsoft&reg; Direct3D&reg; can use the W component of a vertex that has been transformed by the world, view, and projection matrices to perform depth-based calculations in depth-buffer or fog effects. Computations such as these require that your projection matrix normalize W to be equivalent to world-space Z. In short, if your projection matrix includes a (3,4) coefficient that is not 1, you must scale all the coefficients by the inverse of the (3,4) coefficient to make a proper matrix. If you don't provide a compliant matrix, fog effects and depth buffering are not applied correctly. The projection matrix recommended in <A HREF="whatisprojectiontransformation.htm">What Is the Projection Transformation?</A> is compliant with w-based calculations.</P>
+
+<P>The following illustration shows a noncompliant projection matrix, and the same matrix scaled so that eye-relative fog will be enabled.</P>
+
+<P><IMG SRC="../../../../../Art/eyerlmx.gif" ALT="" BORDER=0></P>
+
+<P>In the preceding matrices, all variables are assumed to be nonzero. For more information about eye-relative fog, see <A HREF="../../Rendering/FogAlphaDepth/Fog/pixelfog.htm#eye_vs_zbased">Eye-Relative vs. Z-based Depth</A>. For information about w-based depth buffering, see <A HREF="../../Rendering/FogAlphaDepth/DepthBuffers/ovwdepthbuffers.htm">Depth Buffers</A></P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Direct3D uses the currently set projection matrix in its w-based depth calculations. As a result, applications must set a compliant projection matrix to receive the desired w-based features, even if they do not use the Direct3D transformation pipeline.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3DDevice8::SetStreamSource</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3ddevice8_setstreamsource_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+
+<META NAME="MS-HKWD" CONTENT="SetStreamSource (IDirect3DDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3ddevice8_setstreamsource_graphics"></A>IDirect3DDevice8::SetStreamSource</H1>
+
+<P>Binds a vertex buffer to a device data stream.</P>
+
+<PRE class=syntax><B>HRESULT SetStreamSource(
+  UINT</B><I> StreamNumber</I><B>,</B>
+<B>  IDirect3DVertexBuffer8*</B><I> pStreamData</I><B>,</B>
+<B>  UINT</B><I> Stride</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>StreamNumber</I></DT>
+
+<DD>[in] Specifies the data stream, in the range from 0 to the maximum number of streams -1.</DD>
+
+<DT><I>pStreamData</I></DT>
+
+<DD>[in] Pointer to an <A HREF="../IDirect3DVertexBuffer8/idirect3dvertexbuffer8.htm"><B>IDirect3DVertexBuffer8</B></A> interface, representing the vertex buffer to bind to the specified data stream. </DD>
+
+<DT><I>Stride</I></DT>
+
+<DD>[in] Stride of the component, in bytes. See Remarks.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is D3D_OK.</P>
+
+<P>If the method fails, the return value can be <A HREF="../../returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A>.</P>
+
+<H4>Remarks</H4>
+
+<P>This method increments the reference count of the vertex buffer being assigned and decrements the reference count of the previously assigned vertex buffer. When the vertex buffer is no longer needed, set it to NULL. If you fail to do this, the vertex buffer is not released, resulting in a memory leak.</P>
+
+<P>When a flexible vertex format (FVF) vertex shader is used, the stream vertex stride in <B>SetStreamSource</B> must match the vertex size, computed from the FVF. When a declaration is used, the stream vertex stride in <B>SetStreamSource</B> should be greater than or equal to the stream size computed from the declaration.</P>
+
+<P>The <B>SetStreamSource</B> method binds a vertex buffer to a device data stream. For details, see <A HREF="../../../../../ProgrammersGuide/UsingDirect3D/Rendering/RenderingPrimitives/SettingStreamSource.htm">Setting the Stream Source</A>.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="drawindexedprimitive.htm"><B>IDirect3DDevice8::DrawIndexedPrimitive</B></A>, <A HREF="drawindexedprimitiveup.htm"><B>IDirect3DDevice8::DrawIndexedPrimitiveUP</B></A>, <A HREF="drawprimitive.htm"><B>IDirect3DDevice8::DrawPrimitive</B></A>, <A HREF="drawprimitiveup.htm"><B>IDirect3DDevice8::DrawPrimitiveUP</B></A>, <A HREF="getstreamsource.htm"><B>IDirect3DDevice8::GetStreamSource</B></A></P>
+
+</BODY>
+</HTML>

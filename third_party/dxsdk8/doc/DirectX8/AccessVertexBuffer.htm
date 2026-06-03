@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Accessing the Contents of a Vertex Buffer</TITLE>
+<META NAME="MS-HAID" CONTENT="accessing_the_contents_of_a_vertex_buffer_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex buffers">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="accessing_the_contents_of_a_vertex_buffer_graphics"></A>Accessing the Contents of a Vertex Buffer</H4>
+
+<devlang value="cpp">
+<P>Vertex buffer objects enable applications to directly access the memory allocated for vertex data. You can retrieve a pointer to vertex buffer memory by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DVertexBuffer8/lock.htm"><B>IDirect3DVertexBuffer8::Lock</B></A> method, and then accessing the memory as needed to fill the buffer with new vertex data or to read any data it already contains. The <B>Lock</B> method accepts four parameters. The first, <I>OffsetToLock</I>, is the offset into the vertex data. The second parameter is the size, measured in bytes, of the vertex data. The third parameter accepted by the <B>Lock</B> method, <I>ppbData</I>, is the address of a <B>BYTE</B> pointer that points to the vertex data, if the call succeeds. </P>
+
+<P>The last parameter, <I>Flags</I>, tells the system how the memory should be locked. You can use it to indicate how the application will access the data in the buffer. Specify constants for the <I>Flags</I> parameter according to the way the vertex data will be accessed. This allows the driver to lock the memory and provide the best performance, given the requested access type. Use D3DLOCK_READONLY flag if your application will read only from the vertex buffer memory. Including this flag enables Microsoft&reg; Direct3D&reg; to optimize its internal procedures to improve efficiency, given that access to the memory will be read-only. </P>
+
+<P>After you finish filling or reading the vertex data, call the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DVertexBuffer8/unlock.htm"><B>IDirect3DVertexBuffer8::Unlock</B></A> method, as shown in the following code example.</P>
+
+<PRE>// This code example assumes the g_pVB is a variable of type 
+// LPDIRECT3DVERTEXBUFFER8 and that g_Vertices has been properly 
+// initialized with vertices.
+
+// To fill the vertex buffer, you need to lock the buffer to
+// gain access to the vertices. This mechanism is required because 
+// vertex buffers may be in device memory.
+VOID* pVertices;
+
+if( FAILED( g_pVB-&gt;Lock( 0,                  // Fill from the start of 
+                                             // the buffer.
+                         sizeof(g_Vertices), // Size of the data to 
+                                             // load.
+                         (BYTE**)&amp;pVertices, // Returned vertex data.
+                         0 ) ) )             // Send default flags to 
+                                             // the lock.
+    return E_FAIL;
+
+memcpy( pVertices, g_Vertices, sizeof(g_Vertices) );
+g_pVB-&gt;Unlock();
+</PRE>
+
+<P class=note><B>Performance Notes</B>&nbsp;&nbsp;If you create a vertex buffer with the D3DUSAGE_WRITEONLY flag, do not use the D3DLOCK_READONLY locking flag. Use the D3DLOCK_READONLY flag if your application will read only from the vertex buffer memory. Including this flag enables Direct3D to optimize its internal procedures to improve efficiency, given that access to the memory will be read-only.</P>
+
+<P class=note>See <A HREF="../../../Appendix/Tips/PerformanceOptimizations.htm#using_dynamic_vertex_and_index_buffers_graphics">Using Dynamic Vertex and Index Buffers</A> for information on using D3DLOCK_DISCARD or D3DLOCK_NOOVERWRITE for the <I>Flags </I>parameter of the <B>Lock</B> method.</P>
+
+<P>In C++, because you directly access the memory allocated for the vertex buffer, make sure your application properly accesses the allocated memory. Otherwise, you risk rendering that memory invalid. Use the stride of the vertex format that your application uses to move from one vertex in the allocated buffer to another. The vertex buffer memory is a simple array of vertices specified in flexible vertex format. Use the stride of whatever vertex format structure you define. You can calculate the stride of each vertex at run time by examining the <A HREF="../../../../Reference/CPP/D3D/flexiblevertexformatflags.htm">Flexible Vertex Format Flags</A> contained in the vertex buffer description. The following table shows the size for each vertex component.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=48%>Vertex Format Flag</TH>
+<TH align=left width=52%>Size </TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>D3DFVF_DIFFUSE</TD>
+<TD width=52%><B>sizeof</B>(<B>DWORD</B>)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>D3DFVF_NORMAL</TD>
+<TD width=52%><B>sizeof</B>(<B>float</B>) &times; 3</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>D3DFVF_SPECULAR</TD>
+<TD width=52%><B>sizeof</B>(<B>DWORD</B>)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>D3DFVF_TEX<I>n</I></TD>
+<TD width=52%><B>sizeof</B>(<B>float</B>) &times; <I>n &times;</I> <I>t </I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>D3DFVF_XYZ</TD>
+<TD width=52%><B>sizeof</B>(<B>float</B>) &times; 3</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>D3DFVF_XYZRHW</TD>
+<TD width=52%><B>sizeof</B>(<B>float</B>) &times; 4</TD>
+</TR>
+</TABLE><BR>
+
+<P>The number of texture coordinates present in the vertex format is described by the D3DFVF_TEX<I>n</I> flags (where <I>n</I> is a value from 0 to 8). Multiply the number of texture coordinate sets by the size of one set of texture coordinates, which can range from one to four floats, to calculate the memory required for that number of texture coordinates.</P>
+
+<P>Use the total vertex stride to increment and decrement the memory pointer as needed to access particular vertices.</P>
+</devlang>
+
+ 
+
+<H3>Retrieving Vertex Buffer Descriptions</H3>
+
+<devlang value="cpp">
+<P>You can retrieve information about a vertex buffer by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DVertexBuffer8/getdesc.htm"><B>IDirect3DVertexBuffer8::GetDesc</B></A> method. This method fills the members of the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dvertexbuffer_desc.htm"><B>D3DVERTEXBUFFER_DESC</B></A> structure with information about the vertex buffer.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

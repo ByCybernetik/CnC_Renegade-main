@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Standard Audiopaths</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_standard_audiopaths_dxaudio"></A><SUP></SUP>Standard Audiopaths</H1>
+
+<P>If your application does not play exclusively on audiopaths created from audiopath configuration objects, you must create one or more standard audiopaths.</P>
+
+<P>Standard audiopaths are identified by the values passed in the <I>dwType</I> parameter of <A HREF="_dx_idirectmusicperformance8_createstandardaudiopath_dxaudio.htm"><B>IDirectMusicPerformance8::CreateStandardAudioPath</B></A> or in the <I>dwDefaultPathType</I> parameter of <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A>. </P>
+
+<P>The audiopaths defined by DirectMusic manage the flow of synthesizer output through combinations of standard buffers, some of which have effect <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMOs</U></a></nobr> attached to them. The following table shows the standard audiopaths and which standard buffers they contain. Shared buffers can be used by more than one audiopath.</P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=62%><B>Audiopath Type</B></TD>
+<TD class=blue width=20%><B>Standard Buffers</B></TD>
+<TD class=blue width=18%><B>Buffer Shared?</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=62%>DMUS_APATH_DYNAMIC_3D</TD>
+<TD width=20%>3-D Dry</TD>
+<TD width=18%>No</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=62%>DMUS_APATH_DYNAMIC_MONO</TD>
+<TD width=20%>Mono</TD>
+<TD width=18%>No</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=62%>DMUS_APATH_DYNAMIC_STEREO</TD>
+<TD width=20%>Stereo</TD>
+<TD width=18%>No</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=62%>DMUS_APATH_SHARED_STEREOPLUSREVERB</TD>
+<TD width=20%>Stereo<BR>
+Reverb</TD>
+<TD width=18%>Yes<BR>
+Yes</TD>
+</TR>
+</TABLE><BR>
+
+<P>Characteristics of the standard buffers are shown in the following table, where the <B>Capabilities</B> column lists values returned in the <B>dwFlags</B> member of the <A HREF="_dx_dsbcaps_dxaudio.htm"><B>DSBCAPS</B></A> structure passed to <A HREF="_dx_idirectsoundbuffer8_getcaps_dxaudio.htm"><B>IDirectSoundBuffer8::GetCaps</B></A>. The last column shows interfaces that can always be obtained from the buffer object. In addition, applications can add effects to buffers by using <A HREF="_dx_idirectsoundbuffer8_setfx_dxaudio.htm"><B>IDirectSoundBuffer8::SetFX</B></A>, in which case other interfaces will be available. <A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> is available for all buffers. For more information on obtaining interfaces, see <A HREF="_dx_retrieving_objects_from_an_audiopath_dxaudio.htm">Retrieving Objects from an Audiopath</A>.</P>
+
+<TABLE border=0 cellpadding=5 cols=4 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=16%><B>Standard Buffer</B></TD>
+<TD class=blue width=21%><B>Description</B></TD>
+<TD class=blue width=33%><B>Capabilities</B></TD>
+<TD class=blue width=30%><B>Interfaces</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>3-D Dry</TD>
+<TD width=21%>Mono 3-D buffer</TD>
+<TD width=33%>DSBCAPS_CTRL3D<BR>
+DSBCAPS_CTRLFX<BR>
+DSBCAPS_CTRLVOLUME<BR>
+DSBCAPS_GLOBALFOCUS<BR>
+DSBCAPS_MUTE3DATMAXDISTANCE</TD>
+<TD width=30%><A HREF="_dx_idirectsound3dbuffer8_dxaudio.htm"><B>IDirectSound3DBuffer8</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Mono</TD>
+<TD width=21%>Mono buffer with no effects</TD>
+<TD width=33%>DSBCAPS_CTRLFX<BR>
+DSBCAPS_CTRLPAN<BR>
+DSBCAPS_CTRLVOLUME<BR>
+DSBCAPS_GLOBALFOCUS</TD>
+<TD width=30%>None.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Reverb</TD>
+<TD width=21%>Stereo buffer with music reverberation effect</TD>
+<TD width=33%>DSBCAPS_CTRLFX<BR>
+DSBCAPS_CTRLPAN<BR>
+DSBCAPS_CTRLVOLUME<BR>
+DSBCAPS_GLOBALFOCUS</TD>
+<TD width=30%><A HREF="_dx_idirectsoundfxwavesreverb8_dxaudio.htm"><B>IDirectSoundFXWavesReverb8</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Stereo</TD>
+<TD width=21%>Stereo buffer with no effects</TD>
+<TD width=33%>DSBCAPS_CTRLFX<BR>
+DSBCAPS_CTRLPAN<BR>
+DSBCAPS_CTRLVOLUME<BR>
+DSBCAPS_GLOBALFOCUS</TD>
+<TD width=30%>None.</TD>
+</TR>
+</TABLE><BR>
+
+<P>More information about the standard audiopaths is available in the following topics:
+
+<UL type=disc>
+	<LI><A HREF="_dx_dmus_apath_dynamic_3d_dxaudio.htm">DMUS_APATH_DYNAMIC_3D</A></LI>
+
+	<LI><A HREF="_dx_dmus_apath_dynamic_mono_dxaudio.htm">DMUS_APATH_DYNAMIC_MONO</A></LI>
+
+	<LI><A HREF="_dx_dmus_apath_dynamic_stereo_dxaudio.htm">DMUS_APATH_DYNAMIC_STEREO</A></LI>
+
+	<LI><A HREF="_dx_dmus_apath_shared_stereoplusreverb_dxaudio.htm">DMUS_APATH_SHARED_STEREOPLUSREVERB</A></LI>
+</UL>
+
+</BODY>
+</HTML>

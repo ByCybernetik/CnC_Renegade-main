@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMSVidGraphSegmentContainer::get_Graph</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imsvidgraphsegmentcontainerget_graph"></A><SUP></SUP>IMSVidGraphSegmentContainer::get_Graph</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The <B>get_Graph</B> method returns a pointer to the Filter Graph Manager. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT get_Graph(</B>
+  <B>IGraphBuilder</B>  <B>**</B><I>ppGraph</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>ppGraph</I></P>
+
+<P class=indent>[in]&nbsp; Address of a variable that receives an <A HREF="igraphbuilderinterface.htm"><B>IGraphBuilder</B></A> interface pointer.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns S_OK if successful, or an <B>HRESULT</B> error code otherwise. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Objects can use this method to find a specific DirectShow filter in the filter graph. For example, a custom <A HREF="guidestoreloader.htm">Guide Store Loader</A> can use this method to locate the Transport Information Filter (TIF).</P>
+
+<P>It is not recommended that applications use this method. Applications should always control the filter graph using the Video Control.&nbsp; </P>
+
+<P>The returned <B>IGraphBuilder</B> interface has an outstanding reference count. The caller must release the interface.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<PRE class=syntax><CODE>CComQIPtr&lt;IMSVidGraphSegmentContainer&gt; pSeg(m_pVideoControl);
+if (pSeg)
+{
+    CComPTr&lt;IGraphBuilder&gt; pGraph;
+    hr = pSeg-&gt;get_Graph(&amp;pGraph);
+    if (SUCCEEDED(hr))
+    {
+        // Use IGraphBuilder::EnumFilters to enumerate the filters.
+    }
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imsvidgraphsegmentcontainerinterface.htm"><B>IMSVidGraphSegmentContainer </B>Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

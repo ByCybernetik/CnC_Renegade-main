@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 1: Create the Audiopath</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_step_1_create_the_audiopath_dxaudio"></A><SUP></SUP>Step 1: Create the Audiopath</H1>
+
+<P>The simplest way to create an audiopath is by passing a flag to <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A>. The tutorial sample passes the DMUS_APATH_DYNAMIC_STEREO flag, causing <B>InitAudio</B> to set up a default audiopath that supports stereo sounds: </P>
+
+<PRE class=syntax><CODE>g_pPerformance-&gt;InitAudio( 
+  NULL,        // IDirectMusic interface not needed.
+  NULL,        // IDirectSound interface not needed.
+  NULL,        // Window handle.
+  DMUS_APATH_DYNAMIC_STEREO, // Default audiopath type.
+  64,          // Number of performance channels.
+  DMUS_AUDIOF_ALL,     // Features on synthesizer.
+  NULL         // Audio parameters; use defaults.
+);
+</CODE></PRE>
+
+<P>The default audiopath is suitable for sounds that do not have to be located in space, such as background music or narration. However, if an application implements 3-D sound effects, it will play each sound source on its own audiopath, so that 3-D parameters can be set individually.</P>
+
+<P>The sample creates one such audiopath as follows:</P>
+
+<PRE class=syntax><CODE>IDirectMusicAudioPath8* p3DAudioPath = NULL;
+g_pPerformance-&gt;CreateStandardAudioPath( 
+  DMUS_APATH_DYNAMIC_3D,  // Path type.
+  64,                     // Number of performance channels.
+  TRUE,                   // Activate now.
+  &amp;p3DAudioPath           // Pointer that receives audiopath.
+);
+</CODE></PRE>
+
+<P>A segment can now be played on this audiopath as follows:</P>
+
+<PRE class=syntax><CODE>g_pPerformance-&gt;PlaySegmentEx(
+  g_pSegment,  // Segment to play.
+  NULL,        // Used for songs; not implemented.
+  NULL,        // For transitions. 
+  0,           // Flags.
+  0,           // Start time; 0 is immediate.
+  NULL,        // Pointer that receives segment state.
+  NULL,        // Object to stop.
+  p3DAudioPath // Audiopath.
+);  
+</CODE></PRE>
+
+<P>Next: <A HREF="_dx_step_2_retrieve_the_buffer_dxaudio.htm">Step 2: Retrieve the Buffer</A></P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Testing TV Hardware and Software with GraphEdit</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="testingtvhardwareandsoftwarewithgraphedit"></A><SUP></SUP>Testing TV Hardware and Software with GraphEdit</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>Whenever you write a DirectShow-based application, it is generally useful to start by creating a prototype filter graph in GraphEdit. Even though GraphEdit does not use the Video Control, creating the prototype is a quick way to verify that your TV device and third-party HDTV-compatible MPEG-2 decoder are installed and working properly. </P>
+
+<P>Before you can build a digital TV graph, you must register the Dynamic Link Library (proppage.dll) provided by the Platform SDK. (At the command line, type "regsvr32 [path]proppage.dll".) This DLL contains the property page needed to tune the Network Provider filter. This property page is provided only for testing purposes. Working applications should provide their own user interface.</P>
+
+<P>When building a graph using GraphEdit, it is important to remember that Broadcast Driver Architecture (BDA) allows for flexibility in the "topology" of the device. For application developers, this means that the names and number of filters used to represent the tuning device may vary depending on the manufacturer or the specific card. For example, some cards may expose a demodulator as a separate filter, while others may not. In general, most cards will probably expose two or three filters for a digital filter graph: a tuner, a demodulator, and a capture filter. Likewise, the MPEG-2 decoder may or may not expose a separate filter for audio decoding.</P>
+
+<P><IMG SRC="mstv_graph.gif" ALT="MSTV Filter Graph " BORDER=0></P>
+
+<P>When creating this filter graph in GraphEdit, the basic rule is to manually add and connect all the filters up through the MPEG-2 Demultiplexer, and then right-click on the output pins of the Demultiplexer to render each of the streams. "Render" in this context means that GraphEdit will automatically add and connect the remaining filters needed to render the stream. It is still necessary to click on the <B>Run</B> button to start the graph playing. </P>
+
+<P>But before starting the graph, you must first tune to a channel. Right click on the Network Provider filter, select <B>Properties</B> and click on the <B>Tune Request</B> tab. Tune to a physical channel that you know is valid. The "-1" values for minor channel and major channel simply mean to use the defaults. Once the channel is selected, the graph is ready to be put into the Run state. It must be stopped before changing the channel.</P>
+
+<P class=blue><B>Filters in a Digital Filter Graph</B></P>
+
+<P><A HREF="bdanetworkprovider.htm">BDA Network Provider</A>: A BDA Network Provider filter is always the first filter in the graph. This particular graph has the ATSC Network Provider. Microsoft also provides a DVB Network Provider for tuning to DVB networks. Third parties may also provide their own Network Provider that is customized for their own broadcasts. The Network Provider configures the downstream filters for a particular tuning space, which includes information on content multiplexing, modulation, and transmission standards. This filter implements the <A HREF="itunerinterface.htm"><B>ITuner</B></A> interface, which applications use to tune the device to the specified channel or frequency.</P>
+
+<P><B>Digital TV Tuner</B>: This kernel-mode KsProxy-based filter represents the tuner on the hardware device. It may or may not have any application-callable interfaces, depending on the implementation of the third-party driver. This filter might also encapsulate a demodulator device.</P>
+
+<P><B>Digital TV Capture Filter</B>: This kernel-mode KsProxy-based filter represents the demodulator/digitizer on the hardware device. Its single output pin delivers the MPEG-2 transport stream to the MPEG-2 Demultiplexer.</P>
+
+<P><A HREF="mpeg2demultiplexer.htm">MPEG-2 Demultiplexer</A>: In a digital TV graph, the MPEG-2 demultiplexer accepts the MPEG-2 transport stream from the capture filter and demultiplexes the stream. It typically has four output pins. Its first output pin delivers raw program service information (PSI) packets to the Transport Information Filter. The second pin delivers the video stream to the MPEG-2 decoder. The third pin delivers the audio to the audio decoder, and the fourth pin delivers IP data.</P>
+
+<P><A HREF="bdampeg2transportinformationfilter.htm">BDA MPEG-2 Transport Information Filter</A>: So that a receiver can properly acquire all the elementary streams related to a specific program and so that a receiver can tell what programs are contained in the stream, the transport stream will also contain many sets of tables that act as a catalog of information contained in the transport stream. Under direction of the <A HREF="bdanetworkprovider.htm">BDA Network Provider</A>, the <A HREF="mpeg2demultiplexer.htm">MPEG-2 Demultiplexer</A> delivers these tables to the Transport Information Filter, which then parses these tables and provides the information to the Network Provider so that it can control the other receiver filters and nodes in the graph. The BDA Transport Information Filter also provides interfaces to enable the Guide Store loader to extract the relevant EPG and locator information and load it into the Guide Store for later retrieval by the application.</P>
+
+<P><B>HDTV-capable MPEG-2 Decoder</B>: A Digital TV filter graph requires a third-party decoder that is capable of decoding High Definition Television (HDTV) video streams. Some decoder implementations may operate on both audio and video streams in the same filter, while others may have separate filters for audio and video.</P>
+
+<P><B>Video Renderer</B>: Two video renderers are present on Microsoft XP, the older <A HREF="videorendererfilter.htm">Video Renderer</A> and the new <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A>. Both have the same name in GraphEdit but the old renderer is never used by the Video Control, so the "Video Renderer" in a TV graph is always the Video Mixing Renderer. The VMR renders the video stream onto the system's video memory. It can also display an application-specified alpha-blended bitmap over the video rectangle, or mix the TV video stream with other video streams for special effects.</P>
+
+<P><A HREF="bdampefilter.htm">BDA MPE Filter</A>: This filter extracts IP packets from the Multi-Protocol Encapsulation (MPE) stream and delivers them to IP Sink.</P>
+
+<P><A HREF="bdaipsink.htm">BDA IP Sink</A>: This filter accepts IP packets and delivers them to the host system via Winsock, where interested applications can listen for and receive IP data streams.</P>
+
+</BODY>
+</HTML>

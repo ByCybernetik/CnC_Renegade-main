@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Connecting to a Client/Server Session</TITLE>
+<META NAME="MS-HAID" CONTENT="connecting_to_a_client_server_session_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="client/server">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="connecting_to_a_client_server_session_dplay"></A>Connecting to a Client/Server Session</H3>
+
+<P>All clients must explicitly join the session by connecting to the host, even if the session has been arranged through a lobby. A connection establishes the client as a member of the session, and provides the host with the information it needs to communicate with the client. The host has the option of accepting or rejecting a connection request.</P>
+
+<H4>The Server Application</H4>
+<devlang value="cpp">
+<P>When a client attempts to join a session, the host receives a <A HREF="../../CPP_Ref/Messages/dpn_msgid_indicate_connect.htm"><B>DPN_MSGID_INDICATE_CONNECT</B></A> message. To accept the player into the session, return S_OK. Returning any other value rejects the request. In either case, the client will receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_connect_complete.htm"><B>DPN_MSGID_CONNECT_COMPLETE</B></A> message that contains your response. You can define a player context value at this time, or wait until you receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_create_player.htm"><B>DPN_MSGID_CREATE_PLAYER</B></A> message. See <A HREF="../../Using/ContextValues/PlayerContextValue.htm">Using Player Context Values</A> for more discussion of player context values.</P>
+
+<P>If the player is successfully added to the session, the server will receive a <B>DPN_MSGID_CREATE_PLAYER</B> message with the new player's ID (DPNID). If you want to define a player context value, and have not yet done so, you must define it before your message handler returns from handling this message. Once it has done so, you cannot change the player context value.</P>
+</devlang>
+
+  
+
+<H4>The Client Application</H4>
+
+<devlang value="cpp">
+<P>To connect to a session, you must have the address of the session host. If your application was connected by a lobby client, you can obtain the host's address by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_getconnectionsettings.htm"><B>IDirectPlay8LobbiedApplication::GetConnectionSettings</B></A>.</P>
+
+<P>If you not have the address of a session host and you are using either an IP or IPX service provider, you can look for broadcast sessions by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_enumhosts.htm"><B>IDirectPlay8Client::EnumHosts</B></A><B> </B>and enumerating the available hosts. You can also obtain the address by enumerating the available hosts. The information returned by the enumeration includes each host's address, the device use to reach the host, and a <A HREF="../../CPP_Ref/Structs/dpn_application_desc.htm"><B>DPN_APPLICATION_DESC</B></A> structure that describes the associated session.</P>
+
+<P>To ask to join a session, call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_setclientinfo.htm"><B>IDirectPlay8Client::SetClientInfo</B></A> to set your player's name, and then call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_connect.htm"><B>IDirectPlay8Client::Connect</B></A> with the selected host's address to connect to the session.</P>
+
+<P>Your message handler will receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_connect_complete.htm"><B>DPN_MSGID_CONNECT_COMPLETE</B></A><B> </B>message with the host's response. If the host accepted the connection, the <B>hResultCode</B> member of the associated structure will be set to S_OK. If not, <B>hResultCode</B> will be set to DPNERR_HOSTREJECTEDCONNECTION.</P>
+</devlang>
+
+
+ 
+
+</BODY>
+</HTML>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Buffer Management</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_buffer_management_dxaudio"></A><SUP></SUP>Buffer Management</H3>
+
+<P>The <A HREF="_dx_idirectsoundbuffer8_getcaps_dxaudio.htm"><B>IDirectSoundBuffer8::GetCaps</B></A> method retrieves the capabilities of the DirectSoundBuffer object. </P>
+
+<P>Your application can use the <A HREF="_dx_idirectsoundbuffer8_getstatus_dxaudio.htm"><B>IDirectSoundBuffer8::GetStatus</B></A> method to determine if the buffer is playing or if it has stopped.</P>
+
+<P>Use the <A HREF="_dx_idirectsoundbuffer8_getformat_dxaudio.htm"><B>IDirectSoundBuffer8::GetFormat</B></A> method to retrieve information about the format of the sound data in a buffer. You also can use <A HREF="_dx_idirectsoundbuffer8_setformat_dxaudio.htm"><B>IDirectSoundBuffer8::SetFormat</B></A> to set the format of the sound data in the primary buffer. For more information, see <A HREF="_dx_mixing_sounds_dxaudio.htm">Mixing Sounds</A>.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The <B>SetFormat</B> method cannot be called on secondary buffers. After a secondary buffer is created, its format is fixed. If you need a secondary buffer that uses another format, you must create a new sound buffer with this format.</P>
+
+<P>Memory for a sound buffer can be lost in certain situations: for example, when buffers are located in sound card memory and another application gains control of the hardware resources. Loss can also occur when an application with the write-primary cooperative level moves to the foreground; in this case, DirectSound makes all other sound buffers lost so that the foreground application can write directly to the primary buffer.</P>
+
+<P>The <A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_bufferlost_dxaudio">DSERR_BUFFERLOST</A> error code is returned when the <A HREF="_dx_idirectsoundbuffer8_lock_dxaudio.htm"><B>IDirectSoundBuffer8::Lock</B></A> or <A HREF="_dx_idirectsoundbuffer8_play_dxaudio.htm"><B>IDirectSoundBuffer8::Play</B></A> method is called for a lost buffer. When the application that caused the loss either lowers its cooperative level from write-primary or moves to the background, other applications can attempt to reallocate the buffer memory by calling the <A HREF="_dx_idirectsoundbuffer8_restore_dxaudio.htm"><B>IDirectSoundBuffer8::Restore</B></A> method. If successful, this method restores the buffer memory and all other settings for the buffer, such as volume and pan settings. However, a restored buffer may not contain valid sound data, so the owning application should rewrite the data to the buffer.</P>
+
+</BODY>
+</HTML>

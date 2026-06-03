@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMOGetTypes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="dmogettypes"></A><SUP></SUP>DMOGetTypes</H3>
+
+<P>The <B>DMOGetTypes</B> function retrieves the media types registered for a DMO.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P>Declared in Dmoreg.h; include Dmo.h. Link to Msdmo.lib.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT DMOGetTypes(
+</B>    <B>REFCLSID</B> <I>clsidDMO</I><B>,</B>
+    <B>unsigned long</B> <I>ulInputTypesRequested</I><B>,</B>
+    <B>unsigned long</B> *<I>pulInputTypesSupplied</I><B>,</B>
+    <B>DMO_PARTIAL_MEDIATYPE</B> <I>*pInputTypes</I>,
+    <B>unsigned long</B> <I>ulOutputTypesRequested</I><B>,</B>
+    <B>unsigned long</B> *<I>pulOutputTypesSupplied</I><B>,</B>
+    <B>DMO_PARTIAL_MEDIATYPE</B> <I>*pOutputTypes</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>clsidDMO</I></P>
+
+<P class=indent>Class identifier (CLSID) of the DMO.</P>
+
+<P class=dt><I>ulInputTypesRequested</I></P>
+
+<P class=indent>Size of the array passed in the <I>pInputTypes</I> parameter.</P>
+
+<P class=dt><I>pulInputTypesSupplied</I></P>
+
+<P class=indent>Pointer to a variable that receives the number of <A HREF="dmo_partial_mediatypestructure.htm"><B>DMO_PARTIAL_MEDIATYPE</B></A> structures in <I>pInputTypes</I> that the function fills in.</P>
+
+<P class=dt><I>pInputTypes</I></P>
+
+<P class=indent>Pointer to a caller-allocated array of DMO_PARTIAL_MEDIATYPE structures. The size of the array is given in the <I>ulInputTypesRequested</I> parameter. The function fills the array with the input types registered for the DMO.</P>
+
+<P class=dt><I>ulOutputTypesRequested</I></P>
+
+<P class=indent>Size of the array passed in the <I>pOutputTypes</I> parameter.</P>
+
+<P class=dt><I>pulOutputTypesSupplied</I></P>
+
+<P class=indent>Pointer to a variable that receives the number of DMO_PARTIAL_MEDIATYPE structures in <I>pOutputTypes</I> that the function fills in.</P>
+
+<P class=dt><I>pOutputTypes</I></P>
+
+<P class=indent>Pointer to a caller-allocated array of DMO_PARTIAL_MEDIATYPE structures. The size of the array is given in the <I>ulOutputTypesRequested</I> parameter. The function fills the array with the DMO output types registered for the DMO.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Result Code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>Array too small</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If one of the arrays is too small to hold all of the registered types, the function fills the array but returns S_FALSE.</P>
+
+<P>If the DMO did not register any media types, the function returns S_OK and sets <I>*pulInputTypesSupplied</I> and <I>*pulOutputTypesSupplied</I> to zero.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="dmoregistrationfunctions.htm">DMO Registration Functions</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

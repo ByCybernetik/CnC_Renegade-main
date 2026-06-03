@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBasePropertyPage::OnReceiveMessage</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasepropertypageonreceivemessage"></A><SUP></SUP>CBasePropertyPage::OnReceiveMessage</H3>
+
+<P>The <B>OnReceiveMessage</B> method is called when the dialog box receives a message. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual BOOL OnReceiveMessage(
+</B>    <B>HWND</B> <I>hwnd</I><B>,</B>
+    <B>UINT</B> <I>uMsg</I><B>,</B>
+    <B>WPARAM</B> <I>wParam</I><B>,</B>
+    <B>LPARAM</B> <I>lParam</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>hwnd </I></P>
+
+<P class=indent>Handle to the window. </P>
+
+<P class=dt><I>uMsg </I></P>
+
+<P class=indent>Message. </P>
+
+<P class=dt><I>wParam </I></P>
+
+<P class=indent>First message parameter. </P>
+
+<P class=dt><I>lParam </I></P>
+
+<P class=indent>Second message parameter. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns a Boolean value. The dialog procedure returns this value; for more information, see the Platform SDK documentation. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The base-class implementation calls <B>DefWindowProc</B>. Override this method to handle messages that relate to the dialog controls. If the overriding method does not handle a particular message, it should call the base-class method. </P>
+
+<P>If the user changes any properties via the dialog controls, set the <A HREF="cbasepropertypagem_bdirty.htm"><B>CBasePropertyPage::m_bDirty</B></A> flag to TRUE. Then call the <B>IPropertyPageSite::OnStatusChange</B> method on the <A HREF="cbasepropertypagem_ppagesite.htm"><B>CBasePropertyPage::m_pPageSite</B></A> pointer to inform the frame.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following example responds to a button click by updating a member variable, which is assumed to be defined in the derived class. This example also shows a helper function for setting the property page's dirty status.</P>
+
+<PRE class=syntax><CODE>BOOL CMyProp::OnReceiveMessage(HWND hwnd,
+  UINT uMsg, WPARAM wParam, LPARAM lParam)
+{
+    switch (uMsg)
+    {
+    case WM_COMMAND:
+        if (LOWORD(wParam) == IDC_BUTTON1)
+        {
+            m_lNewVal = GetDlgItemInt(m_Dlg, IDC_EDIT1, 0, TRUE);
+            SetDirty();
+            return TRUE;
+        }
+        break;
+    } // switch
+
+    // Did not handle the message.
+    return CBasePropertyPage::OnReceiveMessage(hwnd, uMsg, wParam, lParam);
+}
+
+// Helper function to update the dirty status.
+void CMyProp::SetDirty()
+{
+    m_bDirty = TRUE;
+    if (m_pPageSite)
+    {
+        m_pPageSite-&gt;OnStatusChange(PROPPAGESTATUS_DIRTY);
+    }
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasepropertypageclass.htm"><B>CBasePropertyPage</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

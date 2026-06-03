@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Geometry Blending</TITLE>
+<META NAME="MS-HAID" CONTENT="using_geometry_blending_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Geometry blending">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="using_geometry_blending_graphics"></A>Using Geometry Blending</H4>
+
+<P>The following user-defined structure can be used for vertices that will be blended between two matrices.</P>
+
+<devlang value="cpp">
+<PRE>//
+// The flexible vertex format descriptor for this vertex would be:
+//
+//     FVF = D3DFVF_XYZB1 | D3DFVF_NORMAL | D3DFVF_TEX1; 
+//
+struct D3DBLENDVERTEX {
+    D3DVECTOR v;
+    FLOAT     blend; 
+    D3DVECTOR n;
+    FLOAT     tu, tv;
+};
+</PRE>
+
+<P>The blend weight must appear after the position and RHW data in the flexible vertex format, and before the vertex normal.</P>
+
+<P>Notice that the preceding vertex format contains only one blending weight value. This is because there will be two world matrices, defined in the <A HREF="../../../Reference/CPP/D3D/Macros/d3dts_worldmatrix.htm"><B>D3DTS_WORLDMATRIX</B></A>(0) and <B>D3DTS_WORLDMATRIX</B>(1) transform states. The system blends each vertex between these two matrices using the single weight value. For three matrices, only two weights are required, and so on.</P>
+</devlang>
+
+ 
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Defining skin weights is easy. Using a linear function of the distance between joints is good start, but a smoother sigmoid function looks better. Choosing a skin-weight distribution function can result in sharp creases at joints, if desired, by using a large variation in skin weight over a short distance.</P>
+
+<H4>Setting Blending Matrices</H4>
+
+<devlang value="cpp">
+<P>You set the transformation matrices between which the system blends by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settransform.htm"><B>IDirect3DDevice8::SetTransform</B></A> method. Set the first parameter to a value defined by the <A HREF="../../../Reference/CPP/D3D/Macros/d3dts_worldmatrix.htm"><B>D3DTS_WORLDMATRIX</B></A> macro, and set the second parameter to the address of the matrix to be set.</P>
+
+<P>The following C++ code example sets two world matrices, between which geometry is blended to create the illusion of a jointed arm.</P>
+
+<PRE>// For this example, the d3dDevice variable is assumed to be a 
+// valid pointer to an IDirect3DDevice8 interface for an initialized
+// 3-D scene.
+float     BendAngle = 3.1415926f / 4.0f; // 45 degrees
+D3DMATRIX matUpperArm, matLowerArm;
+
+// The upper arm is immobile. Use the identity matrix.
+D3DXMatrixIdentity( matUpperArm );
+d3dDevice-&gt;SetTransform( D3DTS_WORLDMATRIX(0), &amp;matUpperArm );
+
+// The lower arm rotates about the x-axis, attached to the upper arm.
+D3DXMatrixRotationX( matLowerArm, -BendAngle ); 
+d3dDevice-&gt;SetTransform( D3DTS_WORLDMATRIX(1), &amp;matLowerArm );
+</PRE>
+</devlang>
+
+ 
+
+<P>Setting a blending matrix merely causes the system to cache the matrix for later use; it doesn't instruct the system to begin blending vertices.</P>
+
+<H4>Enabling Geometry Blending</H4>
+
+<devlang value="cpp">
+<P>Geometry blending is disabled by default. To enable geometry blending, call the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A> method to set the <A HREF="../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_vertexblend_graphics"><b>D3DRS_VERTEXBLEND</b></A> render state to a value from the <A HREF="../../../Reference/CPP/D3D/Enums/d3dvertexblendflags.htm"><B>D3DVERTEXBLENDFLAGS</B></A> enumerated type. The following code example shows what this call might look like when setting the render state for a blend between two world matrices.</P>
+
+<PRE>d3dDevice-&gt;SetRenderState( D3DRS_VERTEXBLEND, D3DVBF_1WEIGHTS );
+</PRE>
+</devlang>
+
+ 
+
+<P>When D3DRS_VERTEXBLEND is set to any value other than D3DVBF_DISABLE, the system assumes that the appropriate number of blending weights will be included in the vertex format. It is your responsibility to provide a compliant vertex format, and to provide a proper description of that format to the Microsoft&reg; Direct3D&reg; rendering methods.</P>
+
+<P>When enabled, the system performs geometry blending for all objects rendered by the DrawPrimitive rendering methods.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../../UsingDirect3D/VertexData/FixedFunction/VertexFormats/VFormats.htm">Vertex Formats</A></P>
+
+
+</BODY>
+</HTML>

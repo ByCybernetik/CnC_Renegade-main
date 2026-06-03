@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICaptureGraphBuilder::ControlStream</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icapturegraphbuildercontrolstream"></A><SUP></SUP>ICaptureGraphBuilder::ControlStream</H3>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;The <B>ICaptureGraphBuilder </B>interface is deprecated.</P>
+
+<P>Sends stream control messages to the pin of the specified category on one or more capture filters in a graph. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT ControlStream(
+</B>    <B>const</B> <B>GUID</B> <I>*pCategory</I><B>,</B>
+    <B>IBaseFilter</B> <I>*pFilter</I><B>,</B>
+    <B>REFERENCE_TIME</B> <I>*pstart</I>,
+    <B>REFERENCE_TIME</B> <I>*pstop</I>,
+    <B>WORD</B> <I>wStartCookie</I><B>,</B>
+    <B>WORD</B> <I>wStopCookie</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pCategory </I></P>
+
+<P class=indent>[in] Pointer to a <B>GUID</B> specifying the output pin category. See <A HREF="pinpropertyset.htm">Pin Property Set</A> for a list of all pin categories. This value cannot be NULL. </P>
+
+<P class=dt><I>pFilter </I></P>
+
+<P class=indent>[in] Pointer to an <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface on the filter to control. Specifying NULL controls all capture filters in the graph. You will get one notification for each capture filter. </P>
+
+<P class=dt><I>pstart </I></P>
+
+<P class=indent>[in] Pointer to the start time for capture. NULL means start now. <B>MAX_TIME</B> means cancel previous request, or take no action if there is no previous request. </P>
+
+<P class=dt><I>pstop </I></P>
+
+<P class=indent>[in] Pointer to the stop time for capture. NULL means stop now. <I>MAX_TIME</I> means cancel previous request, or take no action if there is no previous request. </P>
+
+<P class=dt><I>wStartCookie </I></P>
+
+<P class=indent>[in] Specifies a particular value to be sent when the start occurs. </P>
+
+<P class=dt><I>wStopCookie </I></P>
+
+<P class=indent>[in] Specifies a particular value to be sent when the stop occurs. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_FALSE if the stop notification is sent before the last sample sent by the capture filter is rendered, otherwise returns S_OK. </P>
+
+<P>If this method returns S_FALSE, the application might want to wait before stopping the filter graph to allow all samples to pass through the graph and be rendered. Otherwise, samples might be lost. </P>
+
+<P>If there are no pins matching the description you provide, or if stream control cannot be supported on all of the indicated pins, this function will return a failure code. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Use this method for frame-accurate capture, or for individual control of capture and preview. For example, you could turn off writing of the captured image to disk if you only want to preview the captured image. </P>
+
+<P>This method uses the <A HREF="iamstreamcontrolinterface.htm"><B>IAMStreamControl</B></A> interface on the pins. </P>
+
+<P>This method sends one notification for each filter found with a pin of the specified category. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="icapturegraphbuilderinterface.htm"><B>ICaptureGraphBuilder</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

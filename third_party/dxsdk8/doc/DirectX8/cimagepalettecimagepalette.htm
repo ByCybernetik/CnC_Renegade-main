@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CImagePalette::CImagePalette</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cimagepalettecimagepalette"></A><SUP></SUP>CImagePalette::CImagePalette</H3>
+
+<P>Constructor method. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>CImagePalette(
+</B>    <B>CBaseFilter</B> <I>*pBaseFilter</I><B>,</B>
+    <B>CBaseWindow</B> <I>*pBaseWindow</I><B>,</B>
+    <B>CDrawImage</B> <I>*pDrawImage</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pBaseFilter </I></P>
+
+<P class=indent>Pointer to the filter that owns this class. </P>
+
+<P class=dt><I>pBaseWindow </I></P>
+
+<P class=indent>Pointer to the window to realize palette in. </P>
+
+<P class=dt><I>pDrawImage </I></P>
+
+<P class=indent>Pointer to the object that draws using this palette. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>No return value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This class looks after the creation, management, and deletion of a window palette. It is passed in a number of other objects that might be interested in palettes. The class is optimized so that requested palette changes will be acted on only if the new set of colors differs from the current set. This is a performance optimization, because changing palettes is an expensive process. </P>
+
+<P>This constructor is passed in the owning filter (<I>pBaseFilter</I>), which must be a valid pointer. When the class actually creates a palette, it tells the owning filter to send an EC_PALETTE_CHANGED message to the filter graph manager. The constructor might also be passed two further object pointers. If <I>pBaseWindow</I> is not null, when the renderer creates a new palette the class automatically installs it in this window. When told to remove a palette, the class also removes the palette from the base window and installs a standard VGA palette instead. </P>
+
+<P>The constructor can also be passed a drawing object derived from the <A HREF="cdrawimageclass.htm"><B>CDrawImage</B></A> class. If this is non-NULL, when creating a new palette the class will inform the drawing object that the palette has changed (this is usually used in conjunction with a window object). This ensures that the drawing object is notified when the palette changes so that it can update any samples it has that were created using <B>CreateDIBSection</B> (because they might need their internal color tables updated). </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cimagepaletteclass.htm"><B>CImagePalette</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

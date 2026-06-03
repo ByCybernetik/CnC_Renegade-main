@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIPROPGUIDANDPATH</TITLE>
+<META NAME="MS-HAID" CONTENT="dipropguidandpath_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dipropguidandpath_dinput"></A>DIPROPGUIDANDPATH</H1>
+
+<P>Used to access properties whose values represent a GUID and a path.</P>
+
+<PRE class=syntax>typedef struct DIPROPGUIDANDPATH {
+    DIPROPHEADER diph;
+    GUID         guidClass;
+    WCHAR        wszPath[MAX_PATH];
+} DIPROPGUIDANDPATH, *LPDIPROPGUIDANDPATH;
+ 
+typedef const DIPROPGUIDANDPATH *LPCDIPROPGUIDANDPATH;
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>diph</B></DT>
+
+<DD><A HREF="dipropheader.htm"><B>DIPROPHEADER</B></A> structure that must be initialized as follows: 
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=26%>Member </TH>
+<TH align=left width=74%>Value </TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=26%><B>dwSize</B> </TD>
+<TD width=74%><B>sizeof</B>(<B>DIPROPGUIDANDPATH</B>). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=26%><B>dwHeaderSize</B> </TD>
+<TD width=74%><B>sizeof</B>(<A HREF="dipropheader.htm"><B>DIPROPHEADER</B></A>). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=26%><B>dwObj</B> </TD>
+<TD width=74%>For this structure, this member must be set to 0.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=26%><B>dwHow</B> </TD>
+<TD width=74%>Specifies how the <B>dwObj</B> member should be interpreted. For this structure, <B>dwHow</B> should be DIPH_DEVICE. </TD>
+</TR>
+</TABLE><BR>
+
+</DD>
+
+<DT><B>guidClass</B></DT>
+
+<DD>Class GUID for the object.</DD>
+
+<DT><B>wszPath</B></DT>
+
+<DD>Returned path for the object. This is a Unicode string.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>The DIPROP_GUIDANDPATH property associated with the <B>DIPROPGUIDANDPATH</B> structure enables advanced applications to perform operations on a Human Interface Device (<A HREF="../../../Glossary/h.htm#hid_glos">HID</A>) that are not supported by Microsoft® DirectInput®.</P>
+
+<P>The application calls the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getproperty.htm"><B>IDirectInputDevice8::GetProperty</B></A> method with DIPROP_GUIDANDPATH as the <I>rguidProp</I> parameter. The class GUID of the device is returned in the <B>guidClass</B> member of the <B>DIPROPGUIDANDPATH</B> structure, and the device interface path is returned in the <B>wszPath</B> member. The application can then call the <B>CreateFile</B> function on this path to access the device directly.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

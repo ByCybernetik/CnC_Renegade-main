@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Confirming Pixel Shader Support</TITLE>
+<META NAME="MS-HAID" CONTENT="PSConfirm"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="pixel shaders [Graphics], Confirming Pixel Shader Support">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="PSConfirm"></A>Confirming Pixel Shader Support</H1>
+
+<devlang value="cpp">
+<P>You can query members of <A HREF="../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> to determine the level of support for operations involving pixel shaders. The following table lists the device capabilities related to programmable pixel processing in Microsoft&reg; DirectX&reg; 8.1.</P>
+</devlang>
+
+ 
+
+<TABLE>
+<TR VALIGN="top">
+<TH align=left width=48%>Device capability</TH>
+<TH align=left width=52%>Description</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%><B>MaxPixelShaderValue</B></TD>
+<TD width=52%>Range of values that may be stored in registers is <br> [-MaxPixelShaderValue, MaxPixelShaderValue].</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%><B>MaxSimultaneousTextures</B></TD>
+<TD width=52%>Number of texture stages that can be used in the programmable pixel shader.</TD>
+</TR>
+
+
+
+<TR VALIGN="top">
+<TD width=48%><B>PixelShaderVersion</B></TD>
+<TD width=52%>Level of support for pixel shaders.</TD>
+</TR>
+
+ 
+</TABLE><BR>
+
+
+ 
+<P>The <B>PixelShaderVersion</B> capability indicates the level of pixel shader supported. Only pixel shaders with version numbers equal to or less than this value will be successfully created. The major version number is encoded in the second byte of <B>PixelShaderVersion</B>. The low byte contains a minor version number. The pixel shader version is indicated by the first token in each shader.</P>
+
+
+
+<P>Each implementation sets the <B>PixelShaderVersion</B> member to indicate the maximum pixel shader version that it can fully support. This implies that implementations should never fail the creation of a valid shader of the version less than or equal to the version reported by <B>PixelShaderVersion</B>.</P>
+ 
+<H2><A NAME="setting_PShadertexture_inputs_graphics"></A>Setting Pixel Shader Texture Inputs</H2>
+
+<p>The texture coordinate data is interpolated from the vertex texture coordinate data and is associated with a specific texture stage. The default association is a one-to-one mapping between texture stage number and texture coordinate declaration order. This means that the first set of texture coordinates defined in the vertex format are, by default, associated with texture stage 0.</p>
+
+<devlang value="cpp">
+<p>Texture coordinates can be associated with any stage, using either of the following two techniques. When using a fixed function vertex shader, the texture stage state flag TSS_TEXCOORDINDEX can be used in <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/SetTextureStageState.htm">IDirect3DDevice8::SetTextureStageState</a> to associate coordinates with a stage. Otherwise, the texture coordinates are output by the vertex shader oTn registers when using a programmable vertex shader.</p>
+</devlang>
+
+ 
+
+<H2><A NAME="setting_the_PShaderconstant_registers_graphics"></A>Setting the Pixel Shader Constant Registers</H2>
+
+<P>You can use the following methods to set and retrieve the values in the pixel shader constant registers.</P>
+
+<devlang value="cpp">
+<UL>
+	<LI><A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/getpixelshaderconstant.htm"><B>IDirect3DDevice8::GetPixelShaderConstant</B></A></LI>
+	<LI><A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setpixelshaderconstant.htm"><B>IDirect3DDevice8::SetPixelShaderConstant</B></A></LI>
+</UL>
+</devlang>
+
+ 
+
+<P>In addition, you can use the <A HREF="../../../Reference/Shader/Pixel/Instructions/def.htm"><B>def</B></A> instruction to set the constant registers of a pixel shader, inside a pixel shader. This instruction must come before all other instructions except the version instruction.</P>
+
+<H2><A NAME="compiling_a_PShadergraphics"></A>Compiling and Creating a Pixel Shader</H2>
+
+<P>The Direct3DX utility library provides a set of functions to compile pixel shaders. The following functions are provided.</P>
+
+<devlang value="cpp">
+<UL>
+	<LI><A HREF="../../../Reference/CPP/D3DX/Functions/Shader/D3DXAssembleShader.htm"><B>D3DXAssembleShader</B></A></LI>
+	<LI><A HREF="../../../Reference/CPP/D3DX/Functions/Shader/D3DXAssembleShaderFromFile.htm"><B>D3DXAssembleShaderFromFile</B></A></LI>
+</UL>
+</devlang>
+
+ 
+
+<devlang value="cpp">
+<P>The <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createpixelshader.htm"><B>IDirect3DDevice8::CreatePixelShader</B></A> create a pixel shader in DirectX 8.1 from a compiled shader declaration.  The compiled shader declaration is obtained from <A HREF="../../../Reference/CPP/D3DX/Functions/Shader/D3DXAssembleShader.htm"><b>D3DXAssembleShader</b></A>.</P>
+</devlang>
+
+ 
+
+<P>A given shader might fail creation because of the restraints of the DirectX 8.1 hardware model. </P>
+
+</BODY>
+</HTML>

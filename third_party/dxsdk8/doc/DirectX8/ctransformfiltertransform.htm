@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CTransformFilter::Transform</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="ctransformfiltertransform"></A><SUP></SUP>CTransformFilter::Transform</H3>
+
+<P>The <B>Transform</B> method transforms an input sample to produce an output sample.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT Transform(
+</B>    <B>IMediaSample</B> <I>*pIn</I>,
+    <B>IMediaSample</B> <I>*pOut</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pIn</I></P>
+
+<P class=indent>Pointer to the input sample's <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface.</P>
+
+<P class=dt><I>pOut</I></P>
+
+<P class=indent>Pointer to the output sample's <B>IMediaSample</B> interface.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>The base class returns E_UNEXPECTED.</P>
+
+<P>The derived class should return an <B>HRESULT</B> value, indicating success or failure. Possible values include those shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>Do not deliver this sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Override this method to produce output data. Read the input data from the sample specified by the <I>pIn</I> parameter, and write the new data into the sample specified by the <I>pOut</I> parameter.</P>
+
+<P>Before the filter calls this method, it copies the properties from the input sample to the output sample. The <B>Transform</B> method should set any properties that differ between the two samples, using <B>IMediaSample</B> methods or the <A HREF="imediasample2interface.htm"><B>IMediaSample2</B></A> interface (if available).</P>
+
+<P>If the filter should not deliver this sample (for example, to support quality control), the method should return S_FALSE.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>How To Play a File</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="howtoplayafile"></A><SUP></SUP>How To Play a File</H1>
+
+<P>This section describes how to play a media file in Microsoft® DirectShow®. It presents a sample C++ program that plays a media file using only a few lines of code. Playing a file using DirectShow is a four-step process:
+
+<OL>
+	<LI>Create an instance of the filter graph manager.</LI>
+
+	<LI>Use the filter graph manager to create a filter graph.</LI>
+
+	<LI>Use the filter graph manager to run the filter graph.</LI>
+
+	<LI>Wait for playback to complete.</LI>
+</OL>
+
+<P>To accomplish these steps, you need to use the following COM interfaces:
+
+<UL type=disc>
+	<LI><A HREF="igraphbuilderinterface.htm"><B>IGraphBuilder</B></A>: Constructs the filter graph.</LI>
+
+	<LI><A HREF="imediacontrolinterface.htm"><B>IMediaControl</B></A>: Handles media streaming in the filter graph.</LI>
+
+	<LI><A HREF="imediaeventinterface.htm"><B>IMediaEvent</B></A>: Handles filter graph events.</LI>
+</UL>
+
+<P>The filter graph manager implements all of these interfaces.</P>
+
+<P>Start by calling the <B>CoInitialize</B> function, which initializes the COM library. Then call the <B>CoCreateInstance</B> function to create the filter graph manager:</P>
+
+<PRE class=syntax><CODE>IGraphBuilder *pGraph;
+CoInitialize(NULL);
+CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC_SERVER, 
+                    IID_IGraphBuilder, (void **)&amp;pGraph);
+</CODE></PRE>
+
+<P>The <B>CoCreateInstance</B> function returns a pointer to the filter graph manager's <B>IGraphBuilder</B> interface. Use this interface pointer to query for the other two interfaces that are needed, <B>IMediaControl</B> and <B>IMediaEvent</B>:</P>
+
+<PRE class=syntax><CODE>IMediaControl *pMediaControl;
+IMediaEvent   *pEvent;
+pGraph-&gt;QueryInterface(IID_IMediaControl, (void **)&amp;pMediaControl);
+pGraph-&gt;QueryInterface(IID_IMediaEvent, (void **)&amp;pEvent);
+</CODE></PRE>
+
+<P>Now comes the heart of the program:</P>
+
+<PRE class=syntax><CODE>pGraph-&gt;RenderFile(L"C:\\Example.avi", NULL);
+pMediaControl-&gt;Run();
+pEvent-&gt;WaitForCompletion(INFINITE, &amp;evCode);
+</CODE></PRE>
+
+<P>The <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A> method constructs a filter graph that will play the specified file. The first parameter is the file name, represented as a wide character (2-byte) Unicode™ string. For simplicity, the example program specifies a literal string, rather than have the user select a file name. The "L" prefix converts an ASCII string to a wide character string. The second parameter is reserved and must equal NULL.</P>
+
+<P>After the filter graph manager has constructed a filter graph, it is ready to begin playback. The <A HREF="imediacontrolrun.htm"><B>IMediaControl::Run</B></A> method switches the graph into running mode. When the application invokes this method, media data begins to move through the filter graph and is rendered as video, audio, or both.</P>
+
+<P>The <A HREF="imediaeventwaitforcompletion.htm"><B>IMediaEvent::WaitForCompletion</B></A> method blocks until the file is done playing. Playback continues on a separate thread. In a real application, you should avoid setting the wait interval to INFINITE, as this can block indefinitely. Also, you might want to respond to other filter graph events. For more information on event handling, see <A HREF="respondingtoevents.htm">Responding to Events</A>.</P>
+
+<P>Also, in a real application, you should test the return value of <B>RenderFile</B> to confirm that it created the filter graph successfully. For example, if the specified file does not exist, <B>RenderFile</B> fails and returns the error code VFW_E_NOT_FOUND. </P>
+
+<P>Finally, clean up by releasing all the interface pointers and the COM library:</P>
+
+<PRE class=syntax><CODE>pMediaControl-&gt;Release();
+pEvent-&gt;Release();
+pGraph-&gt;Release();
+CoUninitialize();
+</CODE></PRE>
+
+<P class=blue><B>Sample Code</B></P>
+
+<PRE class=syntax><CODE>#include &lt;dshow.h&gt;
+void main(void)
+{
+    IGraphBuilder *pGraph;
+    IMediaControl *pMediaControl;
+    IMediaEvent   *pEvent;
+    CoInitialize(NULL);
+    
+    // Create the filter graph manager and query for interfaces.
+    CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC_SERVER, 
+                        IID_IGraphBuilder, (void **)&amp;pGraph);
+    pGraph-&gt;QueryInterface(IID_IMediaControl, (void **)&amp;pMediaControl);
+    pGraph-&gt;QueryInterface(IID_IMediaEvent, (void **)&amp;pEvent);
+
+    // Build the graph. IMPORTANT: Change string to a file on your system.
+    pGraph-&gt;RenderFile(L"C:\\Example.avi", NULL);
+
+    // Run the graph.
+    pMediaControl-&gt;Run();
+
+    // Wait for completion. 
+    long evCode;
+    pEvent-&gt;WaitForCompletion(INFINITE, &amp;evCode);
+
+    // Clean up.
+    pMediaControl-&gt;Release();
+    pEvent-&gt;Release();
+    pGraph-&gt;Release();
+    CoUninitialize();
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

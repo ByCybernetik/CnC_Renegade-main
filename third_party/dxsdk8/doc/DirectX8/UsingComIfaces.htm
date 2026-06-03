@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using COM Interfaces</TITLE>
+<META NAME="MS-HAID" CONTENT="using_com_interfaces_dxintro"></META>
+<META NAME="MS-HKWD" CONTENT="Programming with CPP">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<devlang value="cpp">
+<H3><A NAME="using_com_interfaces_dxintro"></A>Using COM Interfaces</H3>
+
+<P>When the object is created, the creation method returns an interface pointer. You can then use that pointer to access any of the interface's methods. The syntax is identical to that used with a pointer to a C++ method. The following code fragment extends the example given in the previous section. After creating the <B>DirectPlay8 </B>object, the example uses the <A HREF="../../../Play/CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm"><B>IDirectPlay8Peer</B></A> interface pointer returned by <B>CoCreateInstance</B> to initialize the object by calling the <A HREF="../../../Play/CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_initialize.htm"><B>IDirectPlay8Peer::Initialize</B></A> method. Error correction code is omitted for clarity.</P>
+
+<PRE>IDirectPlay8Peer*  g_pDP = NULL;
+...
+CoInitialize( NULL );
+...
+hr = CoCreateInstance( CLSID_DirectPlay8Peer, NULL,CLSCTX_INPROC_SERVER,
+                         IID_IDirectPlay8Peer, (LPVOID*) &amp;g_pDP );
+hr = g_pDP-&gt;Initialize( NULL, DirectPlayMessageHandler, 0 );
+</PRE>
+
+<H4><A NAME="requesting_additional_interfaces_dxintro"></A>Requesting Additional Interfaces</H4>
+
+<P>In many cases, the interface pointer that you receive from the creation method may be the only one that you need. In fact, it is not uncommon for an object to export only one interface other than <A HREF="iunknown_interface.htm"><B>IUnknown</B></A>. However, many objects export multiple interfaces, and you may need pointers to several of them. If you need more interfaces than the one returned by the creation method, there is no need to create a new object. Instead, you request another interface pointer by using the object's <A HREF="iunknown_queryinterface.htm"><B>IUnknown::QueryInterface</B></A> method. </P>
+
+<P>If you create your object with <B>CoCreateInstance</B>, you can request an <B>IUnknown</B> interface pointer, and then call <B>IUnknown::QueryInterface</B> to request every interface you need. However, this approach is inconvenient if you need only a single interface, and it doesn't work at all if you use an object creation method that does not allow you to specify which interface pointer should be returned. In practice, you usually don't need to obtain an explicit <B>IUnknown</B> pointer because all COM interfaces inherit from or <I>extend</I> the <B>IUnknown</B> interface.</P>
+
+<P>Extending an interface is similar to inheriting from a C++ class. The child interface exposes all of the parent interface's methods, plus one or more of its own. In fact, you will often see "inherits from" used instead of "extends". What you need to remember is that the inheritance is internal to the object. Your application cannot inherit from or extend an object's interface. However, you can use the child interface to call any of the child's or the parent's methods.</P>
+
+<P>Because all interfaces are children of <B>IUnknown</B> you can use any of the interface pointers you already have for the object to call <B>QueryInterface</B>. When you do so, you must provide the IID of the interface you are requesting and the address of a pointer that will contain the interface pointer when the method returns. For example, the following code fragment calls <B>IDirectSound8::CreateSoundBuffer</B> to create a primary sound buffer object. This object exposes several interfaces. The <B>CreateSoundBuffer</B> method returns an <B>IDirectSoundBuffer8</B> interface. The subsequent code then uses the <B>IDirectSoundBuffer8</B> interface to call <B>QueryInterface</B> to request an <B>IDirectSound3DListener8</B> interface.</P>
+
+<PRE>IDirectSoundBuffer8* pDSBPrimary = NULL;
+IDirectSound3DListener8* pDSListener;
+...
+if(FAILED(hr = g_pDS-&gt;CreateSoundBuffer( &amp;dsbd, &amp;pDSBPrimary, NULL )))
+  return hr;
+
+if(FAILED(hr = pDSBPrimary-&gt;QueryInterface(IID_IDirectSound3DListener8,
+                                           (LPVOID *)&amp;pDSListener)))
+  return hr;
+</PRE>
+</devlang>
+</BODY>
+</HTML>

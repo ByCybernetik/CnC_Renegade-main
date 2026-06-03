@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>Lost Devices</TITLE>
+<META NAME="MS-HAID" CONTENT="lost_devices_graphics"></META>
+    <SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+    <META NAME="MS-HKWD" CONTENT="DirectX Graphics, lost devices">
+    <META NAME="MS-HKWD" CONTENT="DirectX Graphics, devices">
+    <META NAME="MS-HKWD" CONTENT="Direct3D, lost devices">
+    <META NAME="MS-HKWD" CONTENT="lost devices [Graphics]">
+    <META NAME="MS-HKWD" CONTENT="devices [Graphics], lost devices">
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H3><A NAME="lost_devices_graphics"></A>Lost Devices</H3>
+
+<devlang value="cpp">
+<P>A Microsoft&reg; Direct3D&reg; device can be in either an operational state or a lost state. The operational state is the normal state of the device; the device executes and presents all rendering as expected. The device makes a transition to the lost state when an event, such as the loss of keyboard focus in a full-screen application, causes rendering to become impossible. The lost state is characterized by the silent failure of all rendering operations, which means that the rendering methods can return success codes even though the rendering operations fail. In this situation, the error code D3DERR_DEVICELOST is returned by <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/present.htm"><B>IDirect3DDevice8::Present</B></A>.</P>
+
+<P>By design, the full set of scenarios that can cause a device to become lost is not specified. Some typical examples include loss of focus, such as when the user presses ALT+TAB or when a system dialog is initialized. Devices can also be lost due to a power management event, or when another application assumes full-screen operation. In addition, any failure from <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/reset.htm"><B>IDirect3DDevice8::Reset</B></A> puts the device into a lost state.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The only methods that are guaranteed to work after a device is lost are <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/testcooperativelevel.htm"><B>IDirect3DDevice8::TestCooperativeLevel</B></A>,
+<B>IDirect3DDevice8::Reset</B>, and <A HREF="../../../../intro/programcpp/com/iunknown_release.htm"><B>IUnknown::Release</B></A>. It is invalid to call any other application programming interfaces (APIs).</P>
+
+</devlang>
+
+ 
+
+
+<H4>Responding to a Lost Device</H4>
+
+<P>If a device is lost, the application queries the device to see if it can be restored to the operational state. If not, the application waits until the device can be restored. </P>
+
+<devlang value="cpp">
+<P>If the device can be restored, the application prepares the device by destroying all video-memory resources and any swap chains. Then, the application calls the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/reset.htm"><B>IDirect3DDevice8::Reset</B></A> method. <B>Reset</B> is the only method that has an effect when a device is lost, and is the only method by which an application can change the device from a lost to an operational state. <B>Reset</B> will fail unless the application releases all resources that are allocated in D3DPOOL_DEFAULT, including those created by the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createrendertarget.htm"><B>IDirect3DDevice8::CreateRenderTarget</B></A> and <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createdepthstencilsurface.htm"><B>IDirect3DDevice8::CreateDepthStencilSurface</B></A> methods.</P>
+
+<P>For the most part, the high-frequency calls of Direct3D do not return any information about whether the device has been lost. The application can continue to call rendering methods, such as <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawprimitive.htm"><B>IDirect3DDevice8::DrawPrimitive</B></A>, without receiving notification of a lost device. Internally, these operations are discarded until the device is reset to the operational state.</P>
+
+<P>The application can determine what to do on encountering a lost device by querying the return value of the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/testcooperativelevel.htm"><B>IDirect3DDevice8::TestCooperativeLevel</B></A> method.</P>
+
+<UL>
+	<LI>If the method returns D3D_OK, the device is operational.</LI>
+
+	<LI>If the device is lost but cannot be restored at the current time, the return value is D3DERR_DEVICELOST. This is the case when the user presses ALT+TAB, causing a full-screen device to lose focus. Applications should respond by pausing until the device can be reset. A D3DERR_DEVICENOTRESET return code from <B>TestCooperativeLevel</B> indicates this situation.</LI>
+
+	<LI>If the device is lost and can be restored, the return code from <B>TestCooperativeLevel</B> is D3DERR_DEVICENOTRESET. Note that the return code from the  <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/present.htm"><B>IDirect3DDevice8::Present</B></A> method is still D3DERR_DEVICELOST.</LI>
+</UL>
+</devlang>
+
+ 
+
+<P>In all cases, destroying video-memory resources is a prerequisite to calling <B>Reset</B>, even if the device has not been lost.</P>
+
+
+<H4>Locking Operations</H4>
+
+<P>Internally, Direct3D does enough work to ensure that a lock operation will succeed after a device is lost. However, it is not guaranteed that the video-memory resource's data will be accurate during the lock operation. It is guaranteed that no error code will be returned. This allows applications to be written without concern for device loss during a lock operation.</P>
+
+<H3>Resources</H3>
+
+<devlang value="cpp">
+<P>Resources can consume video memory. Because a lost device is disconnected from the video memory owned by the adapter, it is not possible to guarantee allocation of video memory when the device is lost. As a result, all resource creation methods are implemented to succeed by returning D3D_OK, but do in fact allocate only dummy system memory. Because any video-memory resource must be destroyed before the device is resized, there is no issue of over-allocating video memory. These dummy surfaces allow lock and copy operations to appear to function normally until the application calls <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/present.htm"><B>IDirect3DDevice8::Present</B></A> and discovers that the device has been lost.</P>
+<P>All video memory must be released before a device can be reset from a lost state to an operational state. This means that the application should release any swap chains created with <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createadditionalswapchain.htm"><B>IDirect3DDevice8::CreateAdditionalSwapChain</B></A> and any resources placed in the D3DPOOL_DEFAULT memory class. The application need not release resources in the D3DPOOL_MANAGED or D3DPOOL_SYSTEMMEM memory classes. Other state data is automatically destroyed by the transition to an operational state. </P>
+</devlang>
+
+ 
+
+
+<P>You are encouraged to develop applications with a single code path to respond to device loss. This code path is likely to be similar, if not identical, to the code path taken to initialize the device at startup.</P>
+
+<H4>Retrieved Data</H4>
+
+<devlang value="cpp">
+<P>Direct3D allows applications to validate texture and render states against single pass rendering by the hardware using <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/validatedevice.htm"><B>IDirect3DDevice8::ValidateDevice</B></A>. This method, which is typically invoked during initialization of the application, will return D3DERR_DEVICELOST if the device has been lost.</P>
+</devlang>
+ 
+
+
+<P>Direct3D also allows applications to copy generated or previously written images from video-memory resources to nonvolatile system-memory resources. Because the source images of such transfers might be lost at any time, Direct3D allows such copy operations to fail when the device is lost.</P>
+
+<devlang value="cpp">
+<P>The copy operation <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/copyrects.htm"><B>IDirect3DDevice8::CopyRects</B></A> can return D3DERR_DEVICELOST when the source object is in volatile memory (D3DPOOL_DEFAULT) and the destination object is in nonvolatile memory (D3DPOOL_SYSTEMMEM or D3DPOOL_MANAGED). Another copy operation, <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/getfrontbuffer.htm"><B>IDirect3DDevice8::GetFrontBuffer</B></A>, can fail due to retrieving data from the primary surface. Note that these cases are the only instance of D3DERR_DEVICELOST outside of the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/present.htm"><B>IDirect3DDevice8::Present</B></A>, <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/testcooperativelevel.htm"><B>IDirect3DDevice8::TestCooperativeLevel</B></A>, and <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/reset.htm"><B>IDirect3DDevice8::Reset</B></A> methods.</P>
+</devlang>
+
+ 
+
+<H4>Programmable Shaders</H4>
+
+<p>In Microsoft&reg; DirectX&reg; 8.1, <A HREF="../../../Reference/Shader/Vertex/Vertex.htm"><B>programmable vertex shaders</B></A> and <A HREF="../../../Reference/Shader/Pixel/Pixel.htm"><B>programmable pixel shaders</B></A> don't need to be recreated after <B>Reset</b>. They will be remembered. In previous versions of DirectX, a lost device required shaders to be recreated.</p>
+
+</BODY>
+</HTML>

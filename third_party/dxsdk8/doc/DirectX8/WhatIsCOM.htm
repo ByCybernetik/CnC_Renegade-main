@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>What is a COM Object?</TITLE>
+<META NAME="MS-HAID" CONTENT="what_is_a_com_object_dxintro"></META>
+<META NAME="MS-HKWD" CONTENT="Programming with CPP">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<devlang value="cpp">
+<H3><A NAME="what_is_a_com_object_dxintro"></A>What is a COM Object?</H3>
+
+<P>Component Object Model (COM) objects are reusable software components that adhere to the COM specification. Adherence to this specification ensures that COM objects work well together and can be easily incorporated into applications.  From a practical standpoint, a COM object is basically a black box that your application can use to perform one or more tasks.</p>
+
+<p>COM objects are most commonly implemented as dynamic link libraries (DLLs). Like a conventional DLL, COM objects expose methods that your application can call to perform any of the supported tasks. Your application interacts with a COM object in somewhat the same way it would with a C++ object. However, there are some distinct differences.</p>
+
+<UL>
+	<LI>COM objects enforce stricter encapsulation. You cannot simply create the object and call any public method. A COM object's public methods are grouped into one or more <I>interfaces</I>. To use a method, you must create the object and obtain the appropriate interface from the object. An interface typically contains a related set of methods that provide access to a particular feature of the object. For example, the <A HREF="../../../Graphics/reference/CPP/D3D/Interfaces/IDirect3DCubeTexture8/IDirect3DCubeTexture8.htm"><B>IDirect3DCubeTexture8</B></A> interface contains methods that enable you to manipulate cube texture resources. Any methods that are not part of an interface are not accessible.</LI>
+
+	<LI>COM objects are created in a different way than C++ objects. There are several ways to create a COM object but all involve COM-specific techniques. The Microsoft&reg; DirectX&reg; application programming interface (API) includes a variety of helper functions and methods that simplify creating most of the DirectX objects.</LI>
+
+	<LI>You must use COM-specific techniques to control the lifetime of the object.</LI>
+
+	<LI>COM objects do not need to be explicitly loaded. COM objects are typically contained in a DLL. However, you do not need to explicitly load the DLL or link to a static library in order to use a COM object. Each COM object has a unique registered identifier that is used to create the object. COM automatically loads the correct DLL.</LI>
+
+	<LI>COM is a binary specification. COM objects can be written in and accessed from a variety of languages. You don't need to know anything about the object's source code. For example, Microsoft Visual Basic&reg; applications routinely use COM objects written in C++.</LI>
+</UL>
+
+<p><b>Contents</b></p>
+<ul>
+<li><a href="#Objects and Interfaces">Objects and Interfaces</a></li>
+<li><a href="#GUIDs">GUIDs</a></li>
+<li><a href="#HRESULT Values">HRESULT Values</a></li>
+<li><a href="#The Address of a Pointer">The Address of a Pointer</a></li>
+</ul>
+
+<H4><a name="Objects and Interfaces">Objects and Interfaces</a></H4>
+
+<P>It is important to understand the distinction between objects and interfaces. In casual usage, an object is sometimes referred to by the name of its principal interface. However, strictly speaking, the two terms are not interchangeable.
+
+<UL>
+	<LI>An object can expose any number of interfaces. For example, while all objects must expose the <A HREF="iunknown_interface.htm"><B>IUnknown</B></A> interface, they normally expose at least one additional interface, and they might expose many. In order to use a particular method, you must not only create the object, you must also obtain the correct interface pointer.</LI>
+
+	<LI>More than one object might expose the same interface. An interface is a group of methods that perform a specified set of operations. The interface definition specifies only the syntax of the methods and their general functionality. Any COM object that needs to support a particular set of operations can do so by exposing a suitable interface. Some interfaces are highly specialized and are exposed only by a single object. Others are useful in a variety of circumstances and are exposed by many objects. The extreme case is the <B>IUnknown</B> interface, which must be exposed by all COM objects.</LI>
+</UL>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;If an object exposes an interface, it must support every method in the interface definition. In other words, you can call any method and be confident that it exists. However, the details of how a particular method is implemented can vary from object to object. For example, different objects might use different algorithms to arrive at the final result. There is also no guarantee that a method will be supported in a non-trivial way. Sometimes an object exposes a commonly used interface but needs to support only a subset of the methods. You should still be able to call the remaining methods successfully, but they will return E_NOTIMPL. To see how an interface is implemented by a particular object, refer to the documentation. </P>
+
+<P>The COM standard requires that an interface definition must not change once it has been published. You cannot, for example, add a new method to an existing interface. You must instead create a new interface. While there are no restrictions on what methods must be in an interface, a common practice is to have the next generation interface include all of the old interface's methods, plus any new methods.</P>
+
+<P>It is not unusual for an interface to have several generations. Typically, all generations perform essentially the same overall task, but they differ in detail. Often, an object exposes every generation of interface. Doing so allows older applications to continue using the object's older interfaces, while newer applications can take advantage of the features of the newer interfaces. Typically, a family of interfaces have the same name, plus an integer indicating the generation. For example, if the original interface is named <B>IMyInterface</B>, the next two generations are called <B>IMyInterface2</B> and <B>IMyInterface3</B>. DirectX typically labels successive generations of interfaces with the DirectX version number.</P>
+
+<H4><a name="GUIDs">GUIDs</a></H4>
+
+<P>Globally unique identifiers (GUIDs) are a key part of the COM programming model. At its most basic, a GUID is a 128-bit structure. However, GUIDs are created in such as way as to guarantee that no two GUIDs are the same. COM uses GUIDS extensively for two primary purposes:
+
+<UL>
+	<LI>To uniquely identify a particular COM object. A GUID that is assigned to a COM object is called a class ID (CLSID). You use a CLSID when you want to create an instance of the associated COM object.</LI>
+
+	<LI>To uniquely identify a particular COM interface. The GUID that is associated with a particular COM interface is called an interface ID (IID). You use an IID when you request a particular interface from an object. An interface's IID will be the same, regardless of which object exposes the interface.</LI>
+</UL>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;For convenience, documentation normally refers to objects and interfaces by a descriptive name such as <A HREF="../../../Graphics/reference/CPP/D3D/Interfaces/IDirect3D8/IDirect3D8.htm"><B>IDirect3D8</B></A>. In the context of the documentation, there is rarely any danger of confusion. However, strictly speaking, there is no guarantee that another object or interface does not have the same descriptive name. The only unambiguous way to refer to a particular object or interface is by its GUID.</P>
+
+<P>Although GUIDs are structures, they are often expressed as an equivalent string. The general format of the string form of a GUID is "{<i>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</i>}", where <i>x</i> corresponds to a hexadecimal integer. For example, the string form of the IID for the <B>IDirect3D8</B> interface is:</P>
+
+<PRE>{1DD9E8DA-1C77-4D40-B0CF-98FEFDFF9512}
+</PRE>
+
+<P>Because the actual GUID is long and easy to mistype, an equivalent name is usually provided as well. You can use this name instead of the actual structure when you call functions such as <B>CoCreateInstance</B>. The customary naming convention is to prepend either CLSID_ or IID_ to the descriptive name of the object or interface, respectively. For example, the name of the <A HREF="../../../Graphics/reference/CPP/D3D/Interfaces/IDirect3D8/IDirect3D8.htm"><B>IDirect3D8</B></A> interface's IID is IID_IDirect3D8.</P>
+
+<H4><a name="HRESULT Values">HRESULT Values</a></H4>
+
+<P>All COM methods return a 32-bit value called an HRESULT. With most methods, the HRESULT is essentially a structure that contains two separate pieces of information:
+
+<UL>
+	<LI>Whether the method succeeded or failed.</LI>
+
+	<LI>More detailed information about the outcome of the operation supported by the method.</LI>
+</UL>
+
+<P>Some methods return HRESULT values only from the standard set defined in Winerror.h. However, methods are free to return custom HRESULT values with more specialized information. These values are normally documented on the method's reference page.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The list of HRESULT values that you find on a method's reference page is often only a subset of the possible values that might be returned. Typically, the list covers only those values that are specific to the method, and those standard values that have some method-specific meaning. You should assume that a method might return a variety of standard HRESULT values, even if the values are not explicitly documented.</P>
+
+<P>While HRESULT values are often used to return error information, you should not think of them as error codes. Because the bit that indicates success or failure is stored separately from the bits that contain the detailed information, HRESULT values can have any number of success and failure codes. By convention, success codes are given names with an S_ prefix and failure codes names with an E_ prefix. For example, the two most commonly used codes are S_OK and E_FAIL, which indicate simple success or failure, respectively. </P>
+
+<P>The fact that COM methods can return a variety of success or failure codes means that you have to be careful how you test the HRESULT value. For example, consider a hypothetical method with documented return values of S_OK if successful and E_FAIL if not. Remember that the method might also return other success or failure codes. The following code fragment illustrates the danger of using a simple test. The <I>hr </I>value is the HRESULT that was returned by the method.</P>
+
+<PRE>if(hr == E_FAIL)
+  {
+    // Handle the failure.
+  }
+else
+  {
+    // Handle the success.
+  }
+</PRE>
+
+<P>As long as the method returns only E_FAIL to indicate failure, this test will work properly. However, the method might also return an error value such as E_NOTIMPL or E_INVALIDARG. That value would be interpreted as a success, perhaps causing your application to fail.</P>
+
+<P>If you need detailed information on the outcome of the method call, you will need to test each relevant HRESULT value. However, you might be interested only in whether the method succeeded or failed. A robust way to test whether an HRESULT value indicates success or failure is to pass the value to one of the following macros, defined in Winerror.h.
+
+<UL>
+	<LI>The <B>SUCCEEDED</B> macro returns TRUE for a success code and FALSE for a failure code.</LI>
+
+	<LI>The <B>FAILED</B> macro returns TRUE for a failure code and FALSE for a success code.</LI>
+</UL>
+
+<P>You can fix the preceding code fragment by using the <B>FAILED</B> macro.</P>
+
+<PRE>if(FAILED(hr))
+  {
+    // Handle the failure.
+  }
+else
+  {
+    // Handle the success.
+  }
+</PRE>
+
+<P>This code fragment properly treats E_NOTIMPL and E_INVALIDARG as failures.</P>
+
+<P>Although most COM methods return structured HRESULT values, a small number use the HRESULT to return a simple integer. Implicitly, these methods are always successful. If you pass an HRESULT of this sort to the <B>SUCCESS </B>macro, the macro will always return TRUE. A commonly used example is the <A HREF="iunknown_release.htm"><B>IUnknown::Release</B></A> method. This method decrements an object's <I>reference count</I> by one and returns the current reference count. See Managing the Object's Lifetime for a discussion of reference counting.</P>
+
+<H4><a name="The Address of a Pointer">The Address of a Pointer</a></H4>
+
+<P>If you look at a few COM method reference pages, you will probably run across something like the following:</P>
+
+<PRE>HRESULT CreateDevice(
+  .
+  .
+  .
+  IDirect3DDevice8 **<I>ppReturnedDeviceInterface</I> 
+);
+</PRE>
+
+<P>While a normal pointer is familiar to any C or C++ developer, COM often uses an additional level of indirection. This second level of indirection is indicated by a double asterisk (**) following the type declaration and the variable name typically has a "pp" prefix. In the previous example, the <I>ppReturnedDeviceInterface</I> parameter is typically referred to as the <I>address of a pointer to</I> an <A HREF="../../../Graphics/reference/CPP/D3D/Interfaces/IDirect3DDevice8/IDirect3DDevice8.htm"><B>IDirect3DDevice8</B></A> interface.</P>
+
+<P>Unlike in C++, you do not access a COM object's methods directly. Instead, you must obtain a pointer to an interface that exposes the method. To invoke the method, you use essentially the same syntax that you would to invoke a pointer to a C++ method. For example, to invoke the <B>IMyInterface::DoSomething</B> method, you would use the following syntax.</P>
+
+<PRE>IMyInterface *pMyIface;
+.
+.
+.
+pMyIface-&gt;DoSomething(...);
+</PRE>
+
+<P>The need for a second level of indirection comes from the fact that you do not create interface pointers directly. You must call one of a variety of methods, such as the <B>CreateDevice</B> method shown previously. To use such a method to obtain an interface pointer, you declare a variable as a pointer to the desired interface, and pass the address of that variable to the method. In other words, you pass the method the address of a pointer. When the method returns, the variable will point to the requested interface, and you can use that pointer to call any of the interface's methods. For more information about how to use interface pointers, see <a href="UsingComIfaces.htm">Using COM Interfaces</a>.</P>
+
+</devlang>
+</BODY>
+</HTML>

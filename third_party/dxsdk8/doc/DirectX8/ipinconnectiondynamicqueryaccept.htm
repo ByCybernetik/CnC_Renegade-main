@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IPinConnection::DynamicQueryAccept</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ipinconnectiondynamicqueryaccept"></A><SUP></SUP>IPinConnection::DynamicQueryAccept</H3>
+
+<P>The <B>DynamicQueryAccept</B> method queries whether the pin can accept the specified media type while the graph is running with the current connection to this pin.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT DynamicQueryAccept(
+</B>  <B>const AM_MEDIA_TYPE *</B><I>pmt</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pmt</I></P>
+
+<P class=indent>[in] Pointer to an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure that specifies the media type.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Media type is acceptable.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_TYPE_NOT_ACCEPTED</TD>
+<TD width=51%>Media type is not acceptable.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If this method succeeds, the pin can accept the media type on the next sample or in a call to <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A>.</P>
+
+<P>An application or filter can call this method to determine whether the filter graph must be reconfigured. If the pin can accept the specified media type, there is no need to reconfigure the graph.</P>
+
+<P>Although the <A HREF="ipinqueryaccept.htm"><B>IPin::QueryAccept</B></A> method also determines whether a pin can accept a format type, it does not guarantee that the pin can switch to that format while the filter is running. If you need to switch formats while the filter is running, call <B>DynamicQueryAccept</B> instead.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ipinconnectioninterface.htm"><B>IPinConnection</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

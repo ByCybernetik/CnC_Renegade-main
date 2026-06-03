@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>mov</TITLE>
+<META NAME="MS-HAID" CONTENT="mov_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="mov">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</B>)</TD></TR>
+</TABLE>
+<H1><A NAME="mov_graphics"></A>mov</H1>
+
+<P>Copies the contents of the source to the destination.</P>
+
+<PRE class=syntax>
+mov dest, src
+</PRE>
+
+<H4>Registers</H4>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Argument</TH> <TH ROWSPAN=2>Description</TH> <TH COLSPAN=4>Registers</TH><TH ROWSPAN=2>Version</TH></TR>
+
+<TR><TH>v<sub>n</sub></TH> <TH>c<sub>n</sub></TH> <TH>t<sub>n</sub></TH> <TH>r<sub>n</sub></TH> </TR>
+
+<TR> <TD ROWSPAN=3>dest</TD> <TD ROWSPAN=3>Destination register</TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD>1.0</TD></TR>
+<TR> <TD> </TD> <TD> </TD> <TD>x</TD> <TD>x</TD> <TD>1.1, 1.2, 1.3</TD></TR>
+<TR> <TD> </TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD>1.4</TD></TR>
+
+<TR> <TD ROWSPAN=3>src</TD> <TD ROWSPAN=3>Source register</TD> <TD>x</TD> <TD>x</TD> <TD>x</TD> <TD>x</TD> <TD>1.0, 1.1, 1.2, 1.3</TD></TR>
+<TR> <TD> </TD> <TD>x</TD> <TD> </TD> <TD>x</TD> <TD>1.4 <A HREF="Phase.htm">phase</A> 1</TD></TR>
+<TR> <TD>x</TD> <TD>x</TD> <TD> </TD> <TD>x</TD> <TD>1.4 <B>phase</b> 2</TD></TR>
+</TABLE>
+
+<p>To learn more about registers, see <A HREF="../Registers/Registers.htm">Registers</A>.</p>
+
+<H4>Example</H4>
+
+<devlang value="cpp">
+<p>This example is for illustration only. The C code accompanying the shader has not been optimized for performance. It can use helper functions from the <A HREF="../../../../ProgrammersGuide/Samples/CPP/SampleFramework.htm">Sample Framework</A>. The sample framework is the foundation on which many of the samples are built.</p>
+</devlang>
+
+ 
+
+<PRE>
+// This example copies the texture color to the output.
+
+// The shader is shown below.
+ps.1.0          // Version instruction
+tex t0          // Declare texture.
+mov r0, t0      // Move texture to output.
+
+// The following images show the contents of the source register and 
+// the resulting destination register. The images are identical because 
+// the <b>mov</b> instruction was used.
+<p></p>
+</PRE>
+<IMG SRC="../../../../../Art/PStex0.jpg">  <IMG SRC="../../../../../Art/PSmov1.jpg">
+<PRE>
+// Additional code loads the texture in texture stage 0.
+LPDIRECT3DDEVICE8   m_pd3dDevice;   // Init this device pointer in the application.
+LPDIRECT3DTEXTURE8  m_pTexture0;    // Use this variable to hold a pointer to the texture.
+TCHAR               strPath[512] = "textureFile.jpg";
+
+D3DUtil_CreateTexture( m_pd3dDevice, strPath, &m_pTexture0, D3DFMT_R5G6B5 );
+m_pd3dDevice->SetTexture( 0, m_pTexture0 );
+</PRE>
+
+</BODY>
+</HTML>

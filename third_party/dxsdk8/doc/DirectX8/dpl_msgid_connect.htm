@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPL_MSGID_CONNECT</TITLE>
+<META NAME="MS-HAID" CONTENT="dpl_msgid_connect_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpl_msgid_connect_dplay"></A>DPL_MSGID_CONNECT</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; generates a DPL_MSGID_CONNECT message when a lobby client connects to the lobbied application through the <A HREF="../Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient_connectapplication.htm"><B>IDirectPlay8LobbyClient::ConnectApplication</B></A> method.</P>
+
+<H1><A NAME="dpl_message_connect_dplay"></A>DPL_MESSAGE_CONNECT</H1>
+
+<P>The <B>DPL_MESSAGE_CONNECT</B> structure is passed with the DPL_MSGID_CONNECT message.</P>
+
+<PRE class=syntax>typedef struct _DPL_MESSAGE_CONNECT{
+    DWORD     dwSize;
+    DPNHANDLE hConnectId;
+    PDPL_CONNECTION_SETTINGS  pdplConnectionSettings;
+    PVOID     pvLobbyConnectData;
+    DWORD     dwLobbyConnectDataSize;
+    PVOID     pvConnectionContext;
+} DPL_MESSAGE_CONNECT, *PDPL_MESSAGE_CONNECT;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of the <B>DPL_MESSAGE_CONNECT</B> message structure. The application must set this member before it uses the structure.</DD>
+
+<DT><B>hConnectId</B></DT>
+
+<DD>Handle used to identify the connection. This handle is used in subsequent calls to <A HREF="../Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient_send.htm"><B>IDirectPlay8LobbyClient::Send</B></A> and <A HREF="../Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient_releaseapplication.htm"><B>IDirectPlay8LobbyClient::ReleaseApplication</B></A>.</DD>
+
+<DT><B>pdplConnectionSettings</B></DT>
+
+<DD>Pointer to a <A HREF="../Structs/dpl_connection_settings.htm"><B>DPL_CONNECTION_SETTINGS</B></A> structure with connection information.</DD>
+
+<DT><B>pvLobbyConnectData</B></DT>
+
+<DD>Pointer to lobby connection data.</DD>
+
+<DT><B>dwLobbyConnectDataSize</B></DT>
+
+<DD>Variable of type DWORD specifying the size of the data contained in the <B>pvLobbyConnectData</B> member.</DD>
+
+<DT><B>pvConnectionContext</B></DT>
+
+<DD>Context value associated with this connection. For lobbied applications, set this parameter when this message is received in your message handler to associate the context value with the connection. This may be set to NULL to disable context values.
+</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DPN_OK.</p>
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplobby8.h.</P>
+
+</BODY>
+</HTML>

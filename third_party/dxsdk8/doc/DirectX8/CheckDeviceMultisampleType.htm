@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3D8::CheckDeviceMultiSampleType</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3d8_checkdevicemultisampletype_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="CheckDeviceMultiSampleType (IDirect3D8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3d8_checkdevicemultisampletype_graphics"></A>IDirect3D8::CheckDeviceMultiSampleType</H1>
+
+<P>Determines if a multisampling technique is available on this device.</P>
+
+<PRE class=syntax><B>HRESULT CheckDeviceMultiSampleType(
+  UINT</B><I> Adapter</I><B>,</B>
+<B>  D3DDEVTYPE</B><I> DeviceType</I><B>,</B>
+<B>  D3DFORMAT</B><I> SurfaceFormat</I>,
+<B>  BOOL</B><I> Windowed</I><B>,</B>
+<B>  D3DMULTISAMPLE_TYPE</B><I> MultiSampleType</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>Adapter</I></DT>
+
+<DD>[in] Ordinal number denoting the display adapter to query. D3DADAPTER_DEFAULT is always the primary display adapter. This method returns FALSE when this value equals or exceeds the number of display adapters in the system. See Remarks.</DD>
+
+<DT><I>DeviceType</I></DT>
+
+<DD>[in] Member of the <A HREF="../../Enums/d3ddevtype.htm"><B>D3DDEVTYPE</B></A> enumerated type, identifying the device type.</DD>
+
+<DT><I>SurfaceFormat</I></DT>
+
+
+<DD>[in] Member of the <A HREF="../../Enums/d3dformat.htm"><B>D3DFORMAT</B></A> enumerated type that specifies the format of the surface to be multisampled. For more information, see "Remarks."
+</DD>
+
+
+<DT><I>Windowed</I></DT>
+
+<DD>[in] Boolean value. Specify TRUE to inquire about windowed multisampling, and specify FALSE to inquire about full-screen multisampling.</DD>
+
+<DT><I>MultiSampleType</I></DT>
+
+<DD>[in] Member of the <A HREF="../../Enums/d3dmultisample_type.htm"><B>D3DMULTISAMPLE_TYPE</B></A><I> </I>enumerated type, identifying the multisampling technique to test.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the device can perform the specified multisampling method, this method returns <A HREF="../../returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P><A HREF="../../returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A> is returned if the <I>Adapter</I> or <I>MultiSampleType</I> parameters are invalid. This method returns <A HREF="../../returnvalues.htm#d3derr_notavailable_graphics">D3DERR_NOTAVAILABLE</A> if the queried multisampling technique is not supported by this device. <A HREF="../../returnvalues.htm#d3derr_invaliddevice_graphics">D3DERR_INVALIDDEVICE</A> is returned if <I>DeviceType</I> does not apply to this adapter.</P>
+
+<H4>Remarks</H4>
+
+<P>This method is intended for use with both render-target and depth-stencil surfaces because you must create both surfaces multisampled if you want to use them together.</P>
+
+<P>The following code fragment shows how you could use <B>CheckDeviceMultiSampleType</B> to test for devices that support a specific multisampling method.</P>
+
+<PRE>if( SUCCEEDED(pDevice-&gt;CheckDeviceMultiSampleType( pCaps-&gt;AdapterOrdinal, 
+                                pCaps-&gt;DeviceType, BackBufferFormat, 
+                                FALSE, D3DMULTISAMPLE_3_SAMPLES ) ) &&
+         SUCCEEDED(pDevice-&gt;CheckDeviceMultiSampleType( pCaps-&gt;AdapterOrdinal, 
+                                pCaps-&gt;DeviceType, DepthBufferFormat, 
+                                FALSE, D3DMULTISAMPLE_3_SAMPLES ) ) )
+    return S_OK;
+</PRE>
+
+<P>The preceding code will return S_OK if the device supports the full-screen D3DMULTISAMPLE_3_SAMPLES multisampling method with the surface format.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+</BODY>
+</HTML>

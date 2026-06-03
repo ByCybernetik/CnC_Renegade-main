@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Querying for Depth Buffer Support</TITLE>
+<META NAME="MS-HAID" CONTENT="querying_for_depth_buffer_support_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Rendering">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="querying_for_depth_buffer_support_graphics"></A>Querying for Depth Buffer Support</H4>
+
+<P>As with any feature, the driver that your application uses might not support all types of depth buffering. Always check the driver's capabilities. Although most drivers support z-based depth buffering, not all will support w-based depth buffering. Drivers do not fail if you attempt to enable an unsupported scheme. They fall back on another depth buffering method instead, or sometimes disable depth buffering altogether, which can result in scenes rendered with extreme depth-sorting artifacts.</P>
+
+<P>You can check for general support for depth buffers by querying Microsoft&reg; Direct3D&reg; for the display device that your application will use before you create a Direct3D device. If the Direct3D object reports that it supports depth buffering, any hardware devices you create from this Direct3D object will support z-buffering.</P>
+
+ 
+<devlang value="cpp">
+<P>To query for depth buffering support, you can use the <A HREF="../../../../../Reference/CPP/D3D/Interfaces/IDirect3D8/checkdeviceformat.htm"><B>IDirect3D8::CheckDeviceFormat</B></A> method, as shown in the following code example. </P>
+
+<PRE>// The following example assumes that pCaps is a valid pointer to an 
+// initialized D3DCAPS8 structure.
+    if( FAILED( m_pD3D-&gt;CheckDeviceFormat( pCaps-&gt;AdapterOrdinal, 
+                                           pCaps-&gt;DeviceType, Format, 
+                                           D3DUSAGE_DEPTHSTENCIL, 
+                                           D3DRTYPE_SURFACE,
+                                           D3DFMT_D16 ) ) )
+        return E_FAIL;
+</PRE>
+
+<P><B>CheckDeviceFormat</B> allows you to choose a device to create based on the capabilities of that device. In this case, devices that do not support 16-bit depth buffers are rejected.</P>
+
+<P>In addition, you can use <A HREF="../../../../../Reference/CPP/D3D/Interfaces/IDirect3D8/checkdepthstencilmatch.htm"><B>IDirect3D8::CheckDepthStencilMatch</B></A> to determine whether a supported depth-stencil format is compatible with the render target format in the display mode, particularly if a depth format must be equal to the render target format.</P>
+
+<P>Using <B>CheckDepthStencilMatch</B> to determine depth-stencil compatibility with a render target is illustrated in the following code example.</P>
+
+<PRE>// Reject devices that cannot create a render target of RTFormat while
+// the back buffer is of RTFormat and the depth-stencil buffer is
+// at least 8 bits of stencil.
+if( FAILED( m_pD3D-&gt;CheckDepthStencilMatch( pCaps-&gt;AdapterOrdinal,
+                                            pCaps-&gt;DeviceType, 
+                                            AdapterFormat, 
+                                            RTFormat, 
+                                            D3DFMT_D24S8 ) ) )
+        return E_FAIL;
+</PRE>
+</devlang>
+
+ 
+
+
+<P>Once you know that the driver supports depth buffers, you can verify w-buffer support. Although depth buffers are supported for all software rasterizers, w-buffers are supported only by the reference rasterizer, which is not suited for use by real-world applications. Regardless of the type of device your application uses, verify support for w-buffers before you attempt to enable w-based depth buffering.</P>
+
+
+<devlang value="cpp">
+<OL>
+	<LI>After creating your device, call the <A HREF="../../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/getdevicecaps.htm"><B>IDirect3DDevice8::GetDeviceCaps</B></A> method, passing an initialized <A HREF="../../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> structure.</LI>
+
+	<LI>After the call, the <B>LineCaps</B> member contains information about the driver's support for rendering primitives.</LI>
+
+	<LI>If the <B>RasterCaps</B> member of this structure contains the D3DPRASTERCAPS_WBUFFER flag, then the driver supports w-based depth buffering for that primitive type.</LI>
+</OL>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Understanding DirectInput</TITLE>
+<META NAME="MS-HAID" CONTENT="understanding_directinput_dinput"></META>
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectInput, understanding">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="understanding_directinput_dinput"></A>Understanding DirectInput</H1>
+
+<P>This topic covers the underlying structure of Microsoft® DirectInput® and its relationship to the Microsoft Windows® message system. 
+
+<UL>
+	<LI><A HREF="#directinput_objects_dinput">DirectInput Objects</A> </LI>
+
+	<LI><A HREF="#interaction_with_windows_dinput">Interaction with Windows</A> </LI>
+</UL>
+
+<P>For practical information on how to implement the elements of DirectInput introduced here, see <A HREF="../Using/UsingDirectinput.htm">Using DirectInput</A>.</P>
+
+<H2><A NAME="directinput_objects_dinput"></A>DirectInput Objects</H2>
+
+<devlang value="cpp">
+<P>An input-only Microsoft® DirectInput® implementation consists of the DirectInput object, which supports the <A HREF="../CPP_Ref/Ifaces/IDirectInput8/idirectinput8.htm"><B>IDirectInput8</B></A> COM interface, and a DirectInputDevice object for each input device that provides data. Each DirectInputDevice object in turn has <I>device objects</I>, which are individual controls or switches such as keys, buttons, or axes. Device objects are also called <I>device object instances</I>.</P>
+
+<P>Each DirectInputDevice object represents one input device, such as a mouse, keyboard, or joystick. In the DirectInput API, the word <I>joystick</I> means any type of input device other than a mouse or keyboard. A piece of hardware that is really a combination of different types of input devices, such as a keyboard with a touchpad, can be represented by two or more DirectInputDevice objects. A force-feedback device is represented by a single joystick object that handles both input and output. </P>
+
+<P>DirectInputDevice objects instantiate the <B>IDirectInputDevice8</B> interface. The application ascertains the number and type of device objects available by using the <A HREF="../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumobjects.htm"><B>IDirectInputDevice8::EnumObjects</B></A> method. Individual device objects are not encapsulated as code objects, but are described in <A HREF="../CPP_Ref/Structs/dideviceobjectinstance.htm"><B>DIDEVICEOBJECTINSTANCE</B></A> structures.</P>
+
+<P>Force-feedback effects are represented by the <A HREF="../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect.htm"><B>IDirectInputEffect</B></A> interface. Methods of this interface are used to create, modify, start, and stop effects.</P>
+
+<P>All DirectInput interfaces are available in ANSI and Unicode versions. If "UNICODE" is defined during compilation, the Unicode versions are used.</P>
+</devlang>
+
+ 
+
+<H2><A NAME="interaction_with_windows_dinput"></A>Interaction with Windows</H2>
+
+<P>Because Microsoft® DirectInput® works directly with the device drivers, it either suppresses or ignores Microsoft Windows® mouse and keyboard messages. It also ignores mouse and keyboard settings made by the user in Control Panel. It does, however, use the calibrations set for a joystick or other game controller.</P>
+
+<P>DirectInput does not recognize keyboard character repeat settings. When using buffered data, DirectInput interprets each press and release as a single event with no repetition. When using immediate data, DirectInput is concerned only with the present physical state of the keys, not with keyboard events as interpreted by Windows.</P>
+
+<P>DirectInput does not perform any character conversion or translation. For example, the SHIFT key is treated like any other key, not as a modifier of another keypress. Keys return the same identifiers regardless of the user's system language settings.</P>
+
+<P>Under Windows 2000, acquiring the keyboard in exclusive mode prevents any applications that are subsequently launched from receiving keyboard data.</P>
+
+<P>Because DirectInput works directly with the mouse driver, it bypasses the subsystem of Windows that interprets mouse data for windowed applications. Applications that rely on the Windows cursor for navigation should continue to use the standard Windows mouse messages and Microsoft® Win32® functions.</P>
+
+<P>When using the system mouse in exclusive mode, DirectInput suppresses mouse messages, and therefore Windows is unable to show the standard cursor. </P>
+
+<P>DirectInput ignores Control Panel settings such as acceleration and swapped buttons. However, DirectInput recognizes settings in the driver itself. For example, if the user has a three-button mouse and uses the driver-utility software to make the middle button a double-click shortcut, DirectInput reports a click of the middle button as two clicks of the primary button.</P>
+
+<P></P>
+
+</BODY>
+</HTML>

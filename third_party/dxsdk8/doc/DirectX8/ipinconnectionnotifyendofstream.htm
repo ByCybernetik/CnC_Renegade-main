@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IPinConnection::NotifyEndOfStream</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ipinconnectionnotifyendofstream"></A><SUP></SUP>IPinConnection::NotifyEndOfStream</H3>
+
+<P>The <B>NotifyEndOfStream</B> method requests notification from the pin when the next end-of-stream condition occurs.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT NotifyEndOfStream(
+</B>  <B>HANDLE</B> <I>hNotifyEvent</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>hNotifyEvent</I></P>
+
+<P class=indent>[in] Handle to an event object that the pin will signal.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>Event handle was NULL, but there was no existing event handle to reset.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Event handle was set. (If event handle was NULL, event notification was canceled.)</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method enables the caller to push data through a portion of the filter graph ending with this pin. </P>
+
+<P>For example, suppose the caller is pushing data from an output pin called "A" on one filter, to an input pin called "B" on another filter, possibly with intermediate filters connecting them. The following sequence of events would take place.
+
+<OL>
+	<LI>The caller blocks the data flow at pin A.</LI>
+
+	<LI>It calls IPinConnection::NotifyEndOfStream on pin B.</LI>
+
+	<LI>It calls <A HREF="ipinendofstream.htm"><B>IPin::EndOfStream</B></A> on the input pin connected to pin A.</LI>
+
+	<LI>As the remaining data travels downstream through any intermediate filters, those filters propagate the end-of-stream notification.</LI>
+
+	<LI>When pin B receives the end-of-stream notification, it signals the event given in the <I>hNotifyEvent</I> parameter. At that point, the caller can safely reconfigure the graph between pin A and pin B.</LI>
+</OL>
+
+<P>Because the purpose of this method is to enable the caller to rebuild the graph dynamically and then restart the connection, the end-of-stream notification does not represent the actual end of the stream. Therefore, pin B does not propagate the end-of-stream condition or signal EC_COMPLETE. This is an exception to the usual rules for data flow in the filter graph.</P>
+
+<P>It is the caller's responsibility to cancel notification by calling this method again with a NULL event handle.</P>
+
+<P>The filter graph calls this method inside the <A HREF="igraphconfigreconnect.htm"><B>IGraphConfig::Reconnect</B></A> method. If an application or filter does any specialized dynamic reconfiguration to the graph (using the <A HREF="igraphconfigreconfigure.htm"><B>IGraphConfig::Reconfigure</B></A> method), it might call this method first in order to push data through the portion of the graph that is being reconfigured. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ipinconnectioninterface.htm"><B>IPinConnection</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Client::EnumServiceProviders</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8client_enumserviceproviders_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="EnumServiceProviders (IDirectPlay8Client) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8client_enumserviceproviders_dplay"></A>IDirectPlay8Client::EnumServiceProviders</H1>
+
+<P>Enumerates the registered service providers available to the application.</P>
+
+<PRE class=syntax><B>HRESULT EnumServiceProviders(
+const GUID *const</B> <I>pguidServiceProvider</I>,
+<B>const GUID *const</B> <I>pguidApplication</I>,
+<B>DPN_SERVICE_PROVIDER_INFO *const</B> <I>pSPInfoBuffer</I>,
+<B>PDWORD const</B> <I>pcbEnumData</I>,
+<B>PDWORD const</B> <I>pcReturned</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pguidServiceProvider</I></DT>
+
+<DD>[in] Pointer to a variable of type <B>GUID </B>that specifies a service provider. This optional parameter forces the enumeration of subdevices for the specified service provider. You should normally set this value to NULL, to enumerate all available service providers. </DD>
+
+<DT><I>pguidApplication</I></DT>
+
+<DD>[in] Pointer to a variable of type <B>GUID </B>that specifies an application. If a pointer is passed in this parameter, only service providers who can be connected to the application are enumerated. You can also pass NULL to enumerate the registered service providers for the system.</DD>
+
+<DT><I>pSPInfoBuffer</I></DT>
+
+<DD>[out] Pointer to an array of <A HREF="../../Structs/dpn_service_provider_info.htm"><B>DPN_SERVICE_PROVIDER_INFO</B></A> structures that will be filled with service provider information.</DD>
+
+<DT><I>pcbEnumData</I></DT>
+
+<DD>[out] Pointer to <B>DWORD</B>, which is filled with the size of the <I>pSPInfoBuffer</I> array, in bytes, if the buffer is too small.</DD>
+
+<DT><I>pcReturned</I></DT>
+
+<DD>[out] Pointer to a variable of type <B>DWORD</B> that specifies the number of <B>DPN_SERVICE_PROVIDER_INFO</B> structures returned in the <I>pSPInfoBuffer</I> array.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] The following flag can be specified.
+
+<DL>
+<DT>DPNENUMSERVICEPROVIDERS_ALL</DT>
+
+<DD>Enumerates all the registered service providers for the system, including those that are not available to the application or do not have devices installed.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_buffertoosmall_dplay">DPNERR_BUFFERTOOSMALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Call this method initially by specifying NULL in the <I>pguidServiceProvider</I> parameter to determine the base service providers available to the system. Specific devices for a service provider can be obtained by passing a pointer to a service provider GUID in the <I>pguidServiceProvider</I>. This is useful, for example, when using the Modem Connection for Microsoft&reg; DirectPlay&reg; service provider. You can choose among different modems for dialing out and select specific modems for hosting.</P>
+
+<P>If the <I>pEnumData </I>buffer is not big enough to hold the requested service provider information, the method returns DPNERR_BUFFERTOOSMALL and the <I>cbEnumData</I> parameter contains the required buffer size. Typically, the best strategy is to call the method once with a zero-length buffer to determine the required size. Then call the method again with the appropriate-sized buffer. </P>
+
+<P>Normally, this method will return only those service providers that can be used by the application. For example, if the IPX networking protocol is not installed, DirectPlay will not return the IPX service provider. To have DirectPlay return all service providers, even those that cannot be used by the application, set the DPNENUMSERVICEPROVIDERS_ALL flag in <I>dwFlags.</I></P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

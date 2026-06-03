@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Filter Graphs</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="filtergraphs"></A><SUP></SUP>Filter Graphs</H1>
+
+<P>The basic building block of DirectShow is a software component called a <I>filter</I>. A filter generally performs a single operation on a multimedia stream. For example, there are DirectShow filters that 
+
+<UL type=disc>
+	<LI>read files</LI>
+
+	<LI>get video from a video capture device</LI>
+
+	<LI>decode a particular stream format, such as MPEG-1 video</LI>
+
+	<LI>pass data to the graphics or sound card</LI>
+</UL>
+
+<P>Filters receive input and produce output. For example, if a filter decodes MPEG-1 video, the input is the MPEG-encoded stream and the output is an uncompressed RGB video stream.</P>
+
+<P>To perform a given task, an application connects several filters so that the output from one filter becomes the input for another. A set of connected filters is called a <I>filter graph</I>. As an illustration of this concept, the following diagram shows a filter graph for playing an AVI file.</P>
+
+<P><IMG SRC="avi_filter_graph.gif" ALT="Filter Graph to play an AVI file " BORDER=0></P>
+
+<P>Your application does not have to manage the individual filters in a filter graph. Instead, DirectShow provides a high-level component called the <I>Filter Graph Manager</I>. The Filter Graph Manager controls the flow of data through the graph. Your application makes high-level API calls such as "Run" (to move data through the graph) or "Stop" (to stop the flow of data). If you require more direct control of stream operations, you can access the filters directly through COM interfaces. The Filter Graph Manager also passes event notifications to the application, so that your application can respond to events, such as the end of a stream. </P>
+
+<P>In addition, the Filter Graph Manager simplifies the process of building a filter graph. For example, you can specify a file name, and the Filter Graph Manager will build a graph to play that file.</P>
+
+</BODY>
+</HTML>

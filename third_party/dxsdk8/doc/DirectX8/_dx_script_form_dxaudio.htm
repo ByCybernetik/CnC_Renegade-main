@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Script Form</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_script_form_dxaudio"></A><SUP></SUP>Script Form</H1>
+
+<P>This section describes the organization of a chunk containing information about a DirectMusic script.</P>
+
+<PRE class=syntax><CODE>RIFF ( 'DMSC'
+  &lt;schd-ck&gt;   // Script header chunk.
+  [&lt;guid-ck&gt;]   // GUID for script.
+  [&lt;vers-ck&gt;]   // Optional version information.
+  [&lt;UNFO-list&gt;] // Name, author, copyright information, comments.
+  &lt;scve-ck&gt;   // Version of DirectMusic.
+  &lt;DMCN-form&gt;   // Container of content referenced by the script.
+  &lt;scla-ck&gt;   // Scripting language.
+  &lt;scsr-ck&gt; or &lt;DMRF&gt; // Source code.
+)
+</CODE></PRE>
+
+<P class=blue><B>&lt;schd-ck&gt;</B></P>
+
+<P>The header chunk contains flags in a <A HREF="_dx_dmus_io_script_header_dxaudio.htm"><B>DMUS_IO_SCRIPT_HEADER</B></A> structure.</P>
+
+<PRE class=syntax><CODE>&lt;schd-ck&gt; -&gt; schd( &lt;DMUS_IO_SCRIPT_HEADER&gt; )
+</CODE></PRE>
+
+<P class=blue><B>&lt;guid-ck&gt;, &lt;vers-ck&gt;, &lt;UNFO-list&gt;</B></P>
+
+<P>For information on these three chunks, see <A HREF="_dx_common_chunks_dxaudio.htm">Common Chunks</A>.</P>
+
+<P class=blue><B>&lt;scve-ck&gt;</B></P>
+
+<P>This chunk describes the version of DirectMusic against which the script was authored.</P>
+
+<PRE class=syntax><CODE>&lt;scve-ck&gt; -&gt; scve( &lt;<A HREF="_dx_dmus_io_version_dxaudio.htm">DMUS_IO_VERSION</A>&gt; )
+</CODE></PRE>
+
+<P class=blue><B>&lt;DMCN-form&gt;</B></P>
+
+<P>For information on this chunk, see <A HREF="_dx_container_form_dxaudio.htm">Container Form</A>.</P>
+
+<P class=blue><B>&lt;scla-ck&gt;</B></P>
+
+<P>This chunk consists of a null-terminated string describing the scripting language.</P>
+
+<PRE class=syntax><CODE>&lt;scla-ck&gt; -&gt; scla( &lt;WCHAR&gt;... )
+</CODE></PRE>
+
+<P class=blue><B>&lt;scsr-ck&gt; or &lt;DMRF&gt;</B></P>
+
+<P>The final chunk can contain the source code as a null-terminated array of <B>WCHAR </B>values.</P>
+
+<PRE class=syntax><CODE>&lt;scsr-ck&gt; -&gt; scsr( &lt;WCHAR&gt;... )
+</CODE></PRE>
+
+<P>Alternatively, the final chunk can be a <A HREF="_dx_reference_list_dxaudio.htm">Reference List</A> chunk pointing to a text file containing the script code. The <B>guidClassID</B> member of the <A HREF="_dx_dmus_io_reference_dxaudio.htm"><B>DMUS_IO_REFERENCE</B></A> must be GUID_NULL, because this text file is not a DirectMusic object.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::SetNotificationHandle</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_setnotificationhandle_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::SetNotificationHandle</H3>
+
+<P>The <B>SetNotificationHandle </B>method sets the event handle (created by the Microsoft Win32 <B>CreateEvent</B> function) for notifications. The application should use the Win32 <B>WaitForSingleObject</B> function on this handle. When signaled, the application should call the <A HREF="_dx_idirectmusicperformance8_getnotificationpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::GetNotificationPMsg</B></A> method to retrieve the notification event.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetNotificationHandle(
+  HANDLE </B><I>hNotification</I><B>,</B>
+<B>  REFERENCE_TIME </B><I>rtMinimum</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>hNotification</I></P>
+
+<P class=indent>Event handle created by <B>CreateEvent</B>, or 0 to clear out an existing handle.</P>
+
+<P class=dt><I>rtMinimum</I></P>
+
+<P class=indent>Minimum time that the performance should hold onto old notify events before discarding them. The value 0 means to use the default minimum time of 20,000,000 reference time units, which is 2 seconds, or the previous value if this method has been called previously. If the application has not called <B>GetNotificationPMsg</B> by this time, the event is discarded to free the memory.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>The method returns S_OK.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>It is the application's responsibility to call the Win32 <B>CloseHandle</B> function on the notification handle when it is no longer needed.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+
+	<LI><A HREF="_dx_notification_and_event_handling_dxaudio.htm">Notification and Event Handling</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

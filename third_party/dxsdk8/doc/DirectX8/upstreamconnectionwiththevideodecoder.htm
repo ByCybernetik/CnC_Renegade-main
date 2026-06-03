@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Upstream Connection with the Video Decoder</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="upstreamconnectionwiththevideodecoder"></A><SUP></SUP>Upstream Connection with the Video Decoder</H3>
+
+<P>The Overlay Mixer's input pins typically connect to an upstream video decoder (or decoders if a separate decoder is handling the line 21 or DVD subpicture data). The incoming video data must always connect to the Overlay Mixer's Pin 0. The line 21 or subpicture data streams, whether they come from the same video decoder or not, connect on Pin 1 or greater. If the decoder is a software decoder that uses the host CPU exclusively, then the connection between the decoder and the Overlay Mixer's Pin 0 is a standard <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface connection. If the decoder uses hardware acceleration, then its connection to Pin 0 on the Overlay Mixer must be an <A HREF="iamvideoacceleratorinterface.htm"><B>IAMVideoAccelerator</B></A> connection. These two types of connections are mutually exclusive. </P>
+
+<P>Filters that wrap a hardware decoder and connect to the Overlay Mixer through a video port must implement <A HREF="ivpconfiginterface.htm"><B>IVPConfig</B></A>. The Overlay Mixer implements the <A HREF="ivpnotifyinterface.htm"><B>IVPNotify</B></A> interface, which calls into <B>IVPConfig</B> on the decoder to set and retrieve various control information. This mechanism enables the decoder to specify information about the overlay surfaces it requires, and it enables the Overlay Mixer to inform the decoder of the location of those surfaces in the video memory. The Overlay Mixer is also responsible for ensuring that the video rectangle is scaled correctly. Video capture scenarios present certain issues with respect to scaling of the preview image and the capture of interleaved video frames. If you are developing a filter or WDM driver for a hardware video capture device, refer to the <A HREF="ivpconfiginterface.htm"><B>IVPConfig</B></A> and <A HREF="ivpnotifyinterface.htm"><B>IVPNotify</B></A> reference pages for more information on these topics. </P>
+
+<P>The Overlay Mixer is not used in 1394 or USB capture scenarios. It is used in video capture over the PCI bus. </P>
+
+</BODY>
+</HTML>

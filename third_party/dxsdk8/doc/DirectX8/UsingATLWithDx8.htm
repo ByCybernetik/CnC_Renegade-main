@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using ATL with DirectX 8.x COM Interfaces</TITLE>
+<META NAME="MS-HAID" CONTENT="using_atl_with_directx8.x_com_interfaces_dxintro"></META>
+<META NAME="MS-HKWD" CONTENT="Programming with CPP">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<devlang value="cpp">
+<H1><A NAME="using_atl_with_directx8.x_com_interfaces_dxintro"></A>Using ATL with DirectX 8.x COM Interfaces</H1>
+
+<P>To use the Active Template Library (ATL) with Microsoft&reg; DirectX&reg; 8.<i>x</i>, you must redeclare the interfaces for ATL compatibility. This will allow you to properly use the <b>CComQIPtr</b> class to obtain a pointer to an interface.</P>
+
+<P>If you do not redeclare the interfaces for ATL, you will get the following error message.</P>
+<PRE>C:\Program Files\Microsoft Visual Studio\VC98\ATL\INCLUDE\atlbase.h(566) :
+  error C2787: 'IDirectXFileData' : no GUID has been associated with this object</pre>
+  
+<P>The following code sample shows two ways to redeclare the <A HREF="../../../Graphics/Reference/CPP/XFile/Interfaces/IDirectXFileData/IDirectXFileData.htm"><b>IDirectXFileData</b></a> interface.</P>
+<PRE>// Method 1: Explicit declaration
+struct __declspec(uuid("{3D82AB44-62DA-11CF-AB39-0020AF71E433}")) IDirectXFileData;
+
+// Method 2: Macro method
+#define DECLARE_IID(iid_, name_) struct __declspec(uuid(iid_)) name_
+DECLARE_IID("{1DD9E8DA-1C77-4D40-B0CF-98FEFDFF9512}", IDirectXFileData);</PRE>
+
+<P>After redeclaring the interface, you must use the <b>Attach</b> method to attach the interface to the interface pointer returned by ::Direct3DCreate8. If you do not, the <b>IDirect3D8</b> interface will not be properly released by the smart pointer class.</P>
+
+<P>The <b>CComPtr</b> class internally calls <A HREF="iunknown_addref.htm"><b>AddRef</b></A> on the interface pointer when the object is created and when an interface is assigned to the <b>CComPtr</b> class. To avoid leaking the interface pointer, do not call <b>AddRef</b> on the interface returned from ::Direct3DCreate8.</P>
+
+<P>The following code properly releases the interface without doing <b>AddRef</b>.</P>
+
+<PRE>
+CComPtr&lt;IDirect3D8&gt; d3d;
+d3d.Attach(::Direct3DCreate8(D3D_SDK_VERSION));
+</pre>
+
+<P>Use the previous code. Do <i>not</i> use the following code, which calls <b>AddRef</b> followed by <A HREF="iunknown_release.htm"><b>Release</b></A> and does not release the reference added by ::Direct3DCreate8.</P>
+
+<PRE>
+CComPtr&lt;IDirect3D8&gt; d3d = ::Direct3DCreate8(D3D_SDK_VERSION);
+</PRE>
+
+<p>Note that this is the only place in Microsoft Direct3D&reg; where you will have to use the <b>Attach</b> method in this manner.</P>
+
+<p>For more information about the <b>CComPTR</b> and <b>CComQIPtr</b> classes, see their definitions in the Atlbase.h header file.
+
+</devlang>
+</BODY>
+</HTML>

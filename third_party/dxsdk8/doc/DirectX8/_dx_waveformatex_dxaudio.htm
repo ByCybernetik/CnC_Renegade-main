@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>WAVEFORMATEX</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_waveformatex_dxaudio"></A><SUP></SUP>WAVEFORMATEX</H1>
+
+<P>The <B>WAVEFORMATEX</B> structure defines the format of waveform-audio data. Only format information common to all waveform-audio data formats is included in this structure. For formats that require additional information, this structure is included as the first member in another structure, along with the additional information.</P>
+
+<P>This structure is part of the Platform SDK and is not declared in Dsound.h. It is documented here for convenience.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct { 
+  WORD  wFormatTag; 
+  WORD  nChannels; 
+  DWORD nSamplesPerSec; 
+  DWORD nAvgBytesPerSec; 
+  WORD  nBlockAlign; 
+  WORD  wBitsPerSample; 
+  WORD  cbSize; 
+} WAVEFORMATEX; 
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>wFormatTag</B> </P>
+
+<P class=indent>Waveform-audio format type. Format tags are registered with Microsoft Corporation for many compression algorithms. A complete list of format tags can be found in the Mmreg.h header file. For one- or two-channel <nobr><a ID="PopUp" HREF="#directxaudio:pulse_code_modulation__pcm_" CLASS="PopLink"><U>PCM</U></a></nobr> data, this value should be WAVE_FORMAT_PCM.</P>
+
+<P class=dt><B>nChannels</B> </P>
+
+<P class=indent>Number of channels in the waveform-audio data. Monaural data uses one channel and stereo data uses two channels. </P>
+
+<P class=dt><B>nSamplesPerSec</B> </P>
+
+<P class=indent>Sample rate, in samples per second (hertz). If <B>wFormatTag</B> is WAVE_FORMAT_PCM, then common values for <B>nSamplesPerSec</B> are 8.0 kHz, 11.025 kHz, 22.05 kHz, and 44.1 kHz. For non-PCM formats, this member must be computed according to the manufacturer's specification of the format tag. </P>
+
+<P class=dt><B>nAvgBytesPerSec</B> </P>
+
+<P class=indent>Required average data-transfer rate, in bytes per second, for the format tag. If <B>wFormatTag </B>is WAVE_FORMAT_PCM, <B>nAvgBytesPerSec</B> should be equal to the product of <B>nSamplesPerSec</B> and <B>nBlockAlign</B>. For non-PCM formats, this member must be computed according to the manufacturer's specification of the format tag. </P>
+
+<P class=dt><B>nBlockAlign</B> </P>
+
+<P class=indent>Block alignment, in bytes. The block alignment is the minimum atomic unit of data for the <B>wFormatTag</B> format type. If <B>wFormatTag</B> is WAVE_FORMAT_PCM or WAVE_FORMAT_EXTENSIBLE, <B>nBlockAlign</B> must be equal to the product of <B>nChannels</B> and <B>wBitsPerSample</B> divided by 8 (bits per byte). For non-PCM formats, this member must be computed according to the manufacturer's specification of the format tag. </P>
+
+<P class=indent>Software must process a multiple of <B>nBlockAlign</B> bytes of data at a time. Data written and read from a device must always start at the beginning of a block. For example, it is illegal to start playback of PCM data in the middle of a sample (that is, on a non-block-aligned boundary). </P>
+
+<P class=dt><B>wBitsPerSample</B> </P>
+
+<P class=indent>Bits per sample for the <B>wFormatTag</B> format type. If <B>wFormatTag</B> is WAVE_FORMAT_PCM, then <B>wBitsPerSample</B> should be equal to 8 or 16. If <B>wFormatTag</B> is WAVE_FORMAT_EXTENSIBLE, this value can be any integer multiple of 8.</P>
+
+<P class=dt><B>cbSize</B> </P>
+
+<P class=indent>Size, in bytes, of extra format information appended to the end of the <B>WAVEFORMATEX</B> structure. This information can be used by non-PCM formats to store extra attributes for the <B>wFormatTag</B>. If no extra information is required by the <B>wFormatTag</B>, this member must be set to zero. For WAVE_FORMAT_PCM formats, this member is ignored. </P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in Mmreg.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_waveformatextensible_dxaudio.htm"><B>WAVEFORMATEXTENSIBLE</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::AddPort</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_addport_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::AddPort</H3>
+
+<P>The <B>AddPort </B>method assigns a port to the performance. This method is valid only for performances that do not use audiopaths; that is, performances initialized by using <A HREF="_dx_idirectmusicperformance8_init_dxaudio.htm"><B>IDirectMusicPerformance8::Init</B></A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT AddPort(
+  IDirectMusicPort* </B><I>pPort</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pPort</I></P>
+
+<P class=indent>Address of a variable that contains the port to add. If NULL, the default port is added. See Remarks. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_cannot_open_port_dxaudio">DMUS_E_CANNOT_OPEN_PORT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_not_init_dxaudio">DMUS_E_NOT_INIT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_outofmemory_dxaudio">E_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When the default port is specified by passing NULL in <I>pPort</I>, it is assigned one channel group. If no <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr> have been set up for any other port, channels 0 through 15 are assigned to MIDI channels 0 through 15. </P>
+
+<P>If <I>pPort</I> is not NULL, it must be a port created by the same DirectMusic object that was passed to, or created by, <A HREF="_dx_idirectmusicperformance8_init_dxaudio.htm"><B>IDirectMusicPerformance8::Init</B></A>. The port must be activated by a call to <A HREF="_dx_idirectmusicport8_activate_dxaudio.htm"><B>IDirectMusicPort8::Activate</B></A>, and a block of channels must be assigned by a call to <A HREF="_dx_idirectmusicperformance8_assignpchannelblock_dxaudio.htm"><B>IDirectMusicPerformance8::AssignPChannelBlock</B></A>.</P>
+
+<P>This method creates a reference to <B>IDirectMusicPort8</B> that is released by <A HREF="_dx_idirectmusicperformance8_removeport_dxaudio.htm"><B>IDirectMusicPerformance8::RemovePort</B></A> or <A HREF="_dx_idirectmusicperformance8_closedown_dxaudio.htm"><B>IDirectMusicPerformance8::CloseDown</B></A>. However, if NULL is passed to <B>AddPort</B>, the port cannot be removed by <B>RemovePort</B>, because the application has no reference to pass to <B>RemovePort</B>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_default_port_dxaudio.htm">Default Port</A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_removeport_dxaudio.htm"><B>IDirectMusicPerformance8::RemovePort</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

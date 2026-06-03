@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3DDevice8::SetClipPlane</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3ddevice8_setclipplane_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+
+<META NAME="MS-HKWD" CONTENT="SetClipPlane (IDirect3DDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3ddevice8_setclipplane_graphics"></A>IDirect3DDevice8::SetClipPlane</H1>
+
+<P>Sets the coefficients of a user-defined clipping plane for the device.</P>
+
+<PRE class=syntax><B>HRESULT SetClipPlane(
+  DWORD</B><I> Index</I><B>,</B>
+<B>  CONST float*</B><I> pPlane</I> 
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>Index</I></DT>
+
+<DD>[in] Index of the clipping plane for which the plane equation coefficients are to be set. </DD>
+
+<DT><I>pPlane</I> </DT>
+
+<DD>[in] Pointer to an address of a four-element array of values that represent the clipping plane coefficients to be set, in the form of the general plane equation. See Remarks. 
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is <A HREF="../../returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P>If the method fails, the return value is <A HREF="../../returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A>. This error indicates that the value in <I>Index </I>exceeds the maximum clipping plane index supported by the device or that the array at <I>pPlane</I> is not large enough to contain four floating-point values.</P>
+
+<H4>Remarks</H4>
+
+<P>The coefficients that this method sets take the form of the general plane equation. If the values in the array at <I>pPlane</I> were labeled A, B, C, and D in the order that they appear in the array, they would fit into the general plane equation so that Ax + By + Cz + Dw = 0. A point with homogeneous coordinates (x, y, z, w) is visible in the half space of the plane if Ax + By + Cz + Dw &gt;= 0. Points that exist behind the clipping plane are clipped from the scene.</P>
+
+<P>When the fixed function pipeline is used the plane equations are assumed to be in world space. When the programmable pipeline is used the plane equations are assumed to be in the clipping space (the same space as output vertices).</P>
+
+<P>This method does not enable the clipping plane equation being set. To enable a clipping plane, set the corresponding bit in the <B>DWORD</B> value applied to the <A HREF="../../Enums/d3drenderstatetype.htm#d3drs_clipplaneenable_graphics">D3DRS_CLIPPLANEENABLE</A> render state.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="getclipplane.htm"><B>IDirect3DDevice8::GetClipPlane</B></A></P>
+
+</BODY>
+</HTML>

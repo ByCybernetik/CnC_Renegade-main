@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMDevMemoryControl Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="iamdevmemorycontrolinterface"></A><SUP></SUP>IAMDevMemoryControl Interface</H1>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>This interface has been deprecated. It was defined to support certain older hardware decoders that required AVI files to be read directly into hardware memory. The interface enables the AVI Parser to allocate memory from the downstream filter but still provide its own allocator. There should be no need for any newer devices to support this interface.</P>
+
+<P>A device memory control object supports <B>IAMDevMemoryControl</B>. This object is aggregated with an <A HREF="imemallocatorinterface.htm"><B>IMemAllocator</B></A> object that is used in the connection. Typically, filters will call the <A HREF="iamdevmemoryallocatorgetdevmemoryobject.htm"><B>IAMDevMemoryAllocator::GetDevMemoryObject</B></A> method to obtain a pointer to this interface.</P>
+
+<P>Implement this interface with the <A HREF="iamdevmemoryallocatorinterface.htm"><B>IAMDevMemoryAllocator</B></A> interface when pins need to have greater control of memory allocation. </P>
+
+<P>Use this interface to synchronize the completion of writing data to a memory allocator, and to get the device ID of the on-board memory allocator. </P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IAMDevMemoryControl</B>interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamdevmemorycontrolgetdevid.htm"><B>GetDevId</B></A> </TD>
+<TD width=50%>Retrieves the device ID of the on-board memory allocator. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamdevmemorycontrolquerywritesync.htm"><B>QueryWriteSync</B></A> </TD>
+<TD width=50%>Checks if the memory supported by the allocator requires the use of the <A HREF="iamdevmemorycontrolwritesync.htm">WriteSync</A> method. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamdevmemorycontrolwritesync.htm"><B>WriteSync</B></A> </TD>
+<TD width=50%>Used to synchronize with the completed write operation by returning when any data being written to the specified allocator region is fully written into the memory. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>clip Element</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="clipelement"></A><SUP></SUP>clip Element</H3>
+
+<P>The <B>clip</B> epecifies a media source.</P>
+
+<P class=blue><B>Example</B></P>
+
+<PRE class=syntax><CODE>&lt;clip src="sample.avi" start="1:05" stop="1:42.5" mstart="30" /&gt;
+</CODE></PRE>
+
+<P class=blue><B>Attributes</B></P>
+
+<P><A HREF="clsidattribute.htm"><B>clsid</B></A>, <A HREF="framerateattribute.htm"><B>framerate</B></A>, <A HREF="lockattribute.htm"><B>lock</B></A>, <A HREF="mlengthattribute.htm"><B>mlength</B></A>, <A HREF="mstartattribute.htm"><B>mstart</B></A>, <A HREF="mstopattribute.htm"><B>mstop</B></A>, <A HREF="muteattribute.htm"><B>mute</B></A>, <A HREF="srcattribute.htm"><B>src</B></A>, <A HREF="startattribute.htm"><B>start</B></A>, <A HREF="stopattribute.htm"><B>stop</B></A>, <A HREF="streamattribute.htm"><B>stream</B></A>, <A HREF="stretchmodeattribute.htm"><B>stretchmode</B></A>, <A HREF="userdataattribute.htm"><B>userdata</B></A>, <A HREF="useridattribute.htm"><B>userid</B></A>, <A HREF="usernameattribute.htm"><B>username</B></A></P>
+
+<P class=blue><B>Parent/Child Information</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Parent</B></TD>
+<TD width=51%><A HREF="trackelement.htm"><B>track</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Children</B></TD>
+<TD width=51%><A HREF="effectelement.htm"><B>effect</B></A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <B>clsid</B> attribute specifies the CLSID of a source filter to use as the source. Do not specify the <B>src</B> and <B>clsid</B> attributes within the same <B>clip</B> element.</P>
+
+<P>Specify at least one start-time attribute (<B>start</B> or <B>mstart</B>) and one stop-time attribute (<B>stop</B> or <B>mstop</B>). If one of the start-time attributes is unspecified, it defaults to 0 (the beginning of the timeline for <B>start</B>, or the beginning of the clip for <B>mstart</B>). If one of the stop-time attributes is unspecified, DES assumes a normal playback rate and calculates the unspecified stop time accordingly. If both stop times are specified, playback is faster or slower than normal, if necessary.</P>
+
+<P>In the following example, the timeline duration is seven seconds (<B>stop</B> minus <B>start</B>). Normal playback rate is assumed, so the media stop time defaults to 10 seconds (the duration plus <B>mstart</B>).</P>
+
+<PRE class=syntax><CODE>&lt;clip start="2" stop="9" mstart="3" /&gt;  
+</CODE></PRE>
+
+<P>In the next example, the media start time defaults to 0, forcing the media duration to be 10 seconds. The timeline duration is five seconds, so the clip plays back at twice the normal rate.</P>
+
+<PRE class=syntax><CODE>&lt;clip start="5" stop="10" mstop="10" /&gt;  
+</CODE></PRE>
+
+<P>If the <B>src</B> attribute specifies a still image, DES attempts to load a series of still images to create an animation. For example, if the <B>src</B> attribute is IMAGE001.BMP, DES looks for IMAGE002.BMP, IMAGE003.BMP, IMAGE004.BMP, and so on. Assuming they exist, they are displayed in sequential numerical order, at the rate specified by the <B>framerate</B> attribute.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="xtlelements.htm">XTL Elements</A></LI>
+</UL>
+
+</BODY>
+</HTML>

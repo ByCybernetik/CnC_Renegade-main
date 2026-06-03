@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Launching a Lobbied Application</TITLE>
+<META NAME="MS-HAID" CONTENT="launching_a_lobbied_application_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="lobby client">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="launching_a_lobbied_application_dplay"></A>Launching a Lobbied Application</H3>
+
+<devlang value="cpp">
+<P>When the user has selected an application and your lobby client has verified that it has been registered on the user's system, you can launch the application. To do so, call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient_connectapplication.htm"><B>IDirectPlay8LobbyClient::ConnectApplication</B></A>. The first parameter is a <A HREF="../../CPP_Ref/Structs/dpl_connect_info.htm"><B>DPL_CONNECT_INFO</B></A> structure that contains a variety of information needed to launch the application including the following:</P>
+
+<UL>
+	<LI>The GUID that identifies the application.</LI>
+
+	<LI>The connection settings, including the user's Microsoft&reg; DirectPlay&reg; address. See <A HREF="../../Understand/Networking/DPAddressing.htm">DirectPlay Addressing</A> for a discussion of DirectPlay addresses.</LI>
+
+	<LI>Whether the application will be a host.</LI>
+</UL>
+
+<p>When you call <b>ConnectApplication</b>, you can set a connection context value in the <i>pvUserApplicationContext</i> parameter.  If you do not set the connection context value when you call <b>ConnectApplication</b>, you can set the <i>pvConnectionContext</i> parameter when you handle the <a href="../../CPP_Ref/Messages/dpl_msgid_connect.htm">DPL_MSGID_CONNECT</a> message.  After this value has been set, the connection context value will be passed along in the <i>pvConnectionContext</i> parameter with any message you receive from that connection.  This is a useful parameter to set if you are receiving messages from multiple connections and using a common lobby client message handler.</p>
+
+<P>The <B>IDirectPlay8LobbyClient::ConnectApplication</B> method returns an application handle that is used to identify the application in all further communication. Once the application has launched and the connection successfully established, your message handler receives a <A HREF="../../CPP_Ref/Messages/dpl_msgid_connect.htm#dpl_message_connect_dplay">DPL_MESSAGE_CONNECT</A> message.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Your message handler may receive the DPL_MESSAGE_CONNECT before the <B>IDirectPlay8LobbyClient::ConnectApplication</B> method has confirmed the connection by returning a success code. Your message handler should be prepared to handle the message even if the method has not yet returned.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

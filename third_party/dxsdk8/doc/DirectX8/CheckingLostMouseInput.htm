@@ -1,0 +1,23 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Checking for Lost Mouse Input</TITLE>
+<META NAME="MS-HAID" CONTENT="checking_for_lost_mouse_input_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="using the mouse">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="checking_for_lost_mouse_input_dinput"></A>Checking for Lost Mouse Input</H4>
+
+<devlang value="cpp">
+<P>When you have set the cooperative level to DISCL_FOREGROUND and the focus switches to another application (or even to the menu in your own application), Microsoft® Windows® might force your application to unacquire the mouse. For this reason, you should check for the <A HREF="../../CPP_Ref/return_values.htm#dierr_inputlost_dinput">DIERR_INPUTLOST</A> return value from the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A> or the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicestate.htm"><B>IDirectInputDevice8::GetDeviceState</B></A> method, and attempt to reacquire the mouse if necessary. (See <A HREF="../Devices/AcquiringDevices.htm">Acquiring Devices</A>.)</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;You should not attempt to reacquire the mouse on getting a <A HREF="../../CPP_Ref/return_values.htm#dierr_notacquired_dinput">DIERR_NOTACQUIRED</A> error. If you do, you could get caught in an infinite loop—acquisition would again fail, you would get another DIERR_NOTACQUIRED error, and so on.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

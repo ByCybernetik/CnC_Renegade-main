@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>texreg2gb</TITLE>
+<META NAME="MS-HAID" CONTENT="texreg2gb_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="texreg2gb">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.0, 1.1, 1.2, 1.3</B>)</TD></TR>
+</TABLE>
+<H1><A NAME="texreg2gb_graphics"></A>texreg2gb</H1>
+
+<P>Interprets the green and blue color components of the source register as texture address data to sample the texture at the stage corresponding to the destination register number.</P>
+
+<PRE class=syntax>
+texreg2gb dest, src
+</PRE>
+
+<H4>Registers</H4>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Argument</TH> <TH ROWSPAN=2>Description</TH> <TH COLSPAN=4>Registers</TH><TH ROWSPAN=2>Version</TH></TR>
+
+<TR><TH>v<sub>n</sub></TH> <TH>c<sub>n</sub></TH> <TH>t<sub>n</sub></TH> <TH>r<sub>n</sub></TH> </TR>
+
+<TR> <TD>dest</TD> <TD>Destination register</TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD> </TD> <TD>1.0, 1.1, 1.2, 1.3</TD></TR>
+<TR> <TD>src</TD> <TD>Source register</TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD> </TD> <TD>1.0, 1.1, 1.2, 1.3</TD></TR>
+</TABLE>
+
+<p>To learn more about registers, see <A HREF="../Registers/Registers.htm">Registers</A>.</p>
+
+<H4>Remarks</H4>
+
+<P>This instruction is useful for color-space remapping operations.</P>
+
+<pre>
+// Here is an example of the sequence the instruction follows.
+tex t(n)
+texreg2gb t(m), t(n)     where m > n
+
+// Here is more detail about how the remapping is accomplished.
+// The first instruction loads the texture color (RGBA) into register tn.
+tex tn 
+// The second instruction remaps the color.
+t(m)<sub>RGBA</sub> = TextureSample(stage m)<sub>RGBA</sub> using t(n)<sub>GB</sub> as coordinates.
+</pre>
+
+<devlang value="cpp">
+<p>For this instruction, the source register must use unsigned data. Use of signed or mixed data in the source register will produce undefined results. For more information, see <A HREF="../../../CPP/D3D/enums/D3DFORMAT.htm">D3DFORMAT</A>.</p>
+</devlang>
+
+ 
+
+ 
+</BODY>
+</HTML>

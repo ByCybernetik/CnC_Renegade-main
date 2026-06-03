@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>A Sample Lobby Client Message Handler</TITLE>
+<META NAME="MS-HAID" CONTENT="a_sample_lobby_client_message_handler_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="lobby client">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="a_sample_lobby_client_message_handler_dplay"></A>A Sample Lobby Client Message Handler</H4>
+
+<devlang value="cpp">
+<P>The following code is a simplified version of the message handler from the SDK's LobbyClient sample. Error handling code has been removed for clarity. See the sample for a complete version.</P>
+
+<PRE>HRESULT WINAPI DirectPlayLobbyMessageHandler( PVOID pvUserContext, 
+                                              DWORD dwMessageId, 
+                                              PVOID pMsgBuffer )
+{
+  switch( dwMessageId )
+  {
+    case DPL_MSGID_DISCONNECT:
+    {
+      PDPL_MESSAGE_DISCONNECT pDisconnectMsg;
+      pDisconnectMsg = (PDPL_MESSAGE_DISCONNECT)pMsgBuffer;
+
+      // Free any data associated with the application and
+      // remove the connection from the list.
+      break;
+    }
+    case DPL_MSGID_RECEIVE:
+    {
+      PDPL_MESSAGE_RECEIVE pReceiveMsg;
+      pReceiveMsg = (PDPL_MESSAGE_RECEIVE)pMsgBuffer;
+
+      // The lobby application sent data. Process the data and
+      // respond appropriately.
+      break;
+    }
+    case DPL_MSGID_SESSION_STATUS:
+    {
+      PDPL_MESSAGE_SESSION_STATUS pStatusMsg;
+      pStatusMsg = (PDPL_MESSAGE_SESSION_STATUS)pMsgBuffer;
+
+      switch( pStatusMsg-&gt;dwStatus )
+      {
+        case DPLSESSION_CONNECTED: //Session connected.
+          break;
+        case DPLSESSION_COULDNOTCONNECT: //Session could not connect.
+          break;
+        case DPLSESSION_DISCONNECTED: //Session disconnected.
+          break;
+        case DPLSESSION_TERMINATED: //Session terminated.
+          break;
+        case DPLSESSION_HOSTMIGRATED: //Host migrated.
+          break;
+        case DPLSESSION_HOSTMIGRATEDHERE: //Host migrated here.
+          break;
+      }
+      case DPL_MSGID_CONNECTION_SETTINGS:
+      {
+        PDPL_MESSAGE_CONNECTION_SETTINGS pConnectionStatusMsg;
+        pConnectionStatusMsg = (PDPL_MESSAGE_CONNECTION_SETTINGS)pMsgBuffer;
+        // The application has changed the connection settings.  
+        break;
+      }
+  }
+  return S_OK;
+}
+</PRE>
+</devlang>
+
+</BODY>
+</HTML>

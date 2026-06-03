@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Implementing IAMErrorLog</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="implementingiamerrorlog"></A><SUP></SUP>Implementing IAMErrorLog</H3>
+
+<P>The <B>IAMErrorLog</B> interface contains a single method, <A HREF="iamerrorloglogerror.htm">LogError</A>. The parameters to the method contain information about the error that occurred.</P>
+
+<PRE class=syntax><CODE>STDMETHODIMP LogError(
+    LONG Severity,          // Reserved. Do not use.
+    BSTR ErrorString,       // Description.
+    LONG ErrorCode,         // Error code.
+    HRESULT hresult,        // HRESULT that caused the error.
+    VARIANT *pExtraInfo);   // Extra information about the error.
+</CODE></PRE>
+
+<P>The error code and the error string are defined by DirectShow Editing Services. For a list of errors, see <A HREF="renderingerrors.htm">Rendering Errors</A>.</P>
+
+<P>The <I>pExtraInfo</I> parameter contains a pointer to a VARIANT type that holds additional information about the error. The data type and contents of the VARIANT depend on the specific error that occurred. For example, if the error was caused by an incorrect file name, the VARIANT is a string with the bad file name. Some errors do not have extra information, so <I>pExtraInfo</I> might be NULL. The following code shows how to test the <B>vt</B> member of the VARIANT, which indicates the data type, and format a message accordingly. </P>
+
+<PRE class=syntax><CODE>if( pExtraInfo )    // Report extra information, if any. 
+{                           
+    printf("\tExtra info: ");
+    if( pExtraInfo-&gt;vt == VT_BSTR )      // Extra info is a BSTR.
+    {
+        char szExtra[256];
+        WideCharToMultiByte(CP_ACP, 0, pExtraInfo-&gt;bstrVal, -1, szExtra, 256, 0, 0);
+        printf("%s\n", szExtra);
+    } 
+    else if( pExtraInfo-&gt;vt == VT_I4 )   // Extra info is an integer.
+        printf("%d\n", pExtraInfo-&gt;lVal);
+
+    else if( pExtraInfo-&gt;vt == VT_R8 )   // Extra info is floating-point.
+        printf("%f\n", pExtraInfo-&gt;dblVal);
+}
+</CODE></PRE>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Do not free the VARIANT pointed to by <I>pExtraInfo</I>. Also, the VARIANT becomes invalid after the method returns, so do not reference it later.</P>
+
+</BODY>
+</HTML>

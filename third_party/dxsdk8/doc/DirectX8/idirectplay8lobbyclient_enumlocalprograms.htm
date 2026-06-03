@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8LobbyClient::EnumLocalPrograms</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8lobbyclient_enumlocalprograms_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="EnumLocalPrograms (IDirectPlay8LobbyClient) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8lobbyclient_enumlocalprograms_dplay"></A>IDirectPlay8LobbyClient::EnumLocalPrograms</H1>
+
+<P>Enumerates the lobbied applications that are registered on the system.</P>
+
+<PRE class=syntax><B>HRESULT EnumLocalPrograms(
+GUID *const</B> <I>pGuidApplication</I>,
+<B>BYTE *const</B> <I>pEnumData</I>,
+<B>DWORD *const</B> <I>pdwEnumData</I>,
+<B>DWORD *const</B> <I>pdwItems.</I>
+<B>const DWORD </B><I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pGuidApplication</I></DT>
+
+<DD>[in] Pointer to a variable of type <B>GUID</B> that specifies the lobbied application to enumerate. This parameter is optional, and passing NULL enumerates all available lobbied applications.</DD>
+
+<DT><I>pEnumData</I></DT>
+
+<DD>[out] Pointer to a variable of type <B>BYTE</B>, which is filled with a description of the lobbied application.</DD>
+
+<DT><I>pdwEnumData</I></DT>
+
+<DD>[in] Pointer to variable of type <B>DWORD</B> that specifies the number of bytes contained in the <I>pEnumData</I> buffer. If the buffer in <I>pEnumData</I> is too small, this method returns <A HREF="../../return_values.htm#dpnerr_buffertoosmall_dplay">DPNERR_BUFFERTOOSMALL</A> and sets this parameter to the size of the required buffer.</DD>
+
+<DT><I>pdwItems</I></DT>
+
+<DD>[out] Pointer to a variable of type <B>DWORD</B> that contains the number of <B>DPL_APPLICATION_INFO</B> structures in the <I>pEnumData</I> buffer. This parameter is filled only if the method succeeds.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Reserved. Must be 0.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_buffertoosmall_dplay">DPNERR_BUFFERTOOSMALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_doesnotexist_dplay">DPNERR_DOESNOTEXIST</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>This method is generally called twice—once to obtain the size of the required buffer, and then with the correct buffer size.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplobby8.h.</P>
+
+</BODY>
+</HTML>

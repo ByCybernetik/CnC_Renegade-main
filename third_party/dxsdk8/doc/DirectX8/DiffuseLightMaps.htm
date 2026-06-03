@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Diffuse Light Maps</TITLE>
+<META NAME="MS-HAID" CONTENT="diffuse_light_maps_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="diffuse_light_maps_graphics"></A>Diffuse Light Maps</H4>
+
+<P>When illuminated by a light source, matte surfaces display diffuse light reflection. The brightness of diffuse light depends on the distance from the light source and the angle between the surface normal and the light source direction vector. The diffuse lighting effects simulated by lighting calculations produce only general effects. </P>
+
+<devlang value="cpp">
+<P>Your application can simulate more complex diffuse lighting with texture light maps. Do this by adding the diffuse light map to the base texture, as shown in the following C++ code example.</P>
+
+<PRE>// This example assumes that d3dDevice is a valid pointer to an
+// IDirect3DDevice8 interface.
+// lptexBaseTexture is a valid pointer to a texture.
+// lptexDiffuseLightMap is a valid pointer to a texture that contains 
+// RGB diffuse light map data.
+ 
+// Set the base texture.
+d3dDevice-&gt;SetTexture(0,lptexBaseTexture );
+ 
+// Set the base texture operation and args.
+d3dDevice-&gt;SetTextureStageState(0,D3DTSS_COLOROP,
+       D3DTOP_MODULATE );
+d3dDevice-&gt;SetTextureStageState(0,D3DTSS_COLORARG1, D3DTA_TEXTURE );
+d3dDevice-&gt;SetTextureStageState(0,D3DTSS_COLORARG2, D3DTA_DIFFUSE );
+ 
+// Set the diffuse light map.
+d3dDevice-&gt;SetTexture(1,lptexDiffuseLightMap );
+ 
+// Set the blend stage.
+d3dDevice-&gt;SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE );
+d3dDevice-&gt;SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE );
+d3dDevice-&gt;SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT );</PRE>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

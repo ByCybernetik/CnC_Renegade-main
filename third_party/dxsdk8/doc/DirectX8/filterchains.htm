@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Filter Chains</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="filterchains"></A><SUP></SUP>Filter Chains</H1>
+
+<P>A <I>filter chain</I> is a sequence of filters that meets the following conditions:
+
+<UL type=disc>
+	<LI>Each filter in the chain has at most one connected input pin and one connected output pin.</LI>
+
+	<LI>It is possible to traverse every filter in the chain without traversing filters outside the chain.</LI>
+</UL>
+
+<P>For example, in the following diagram, filters A&#0150;B, C&#0150;D, and F&#0150;G&#0150;H are filter chains. Each subchain in F&#0150;G&#0150;H (F&#0150;G and G&#0150;H) is also a filter chain. A filter chain can consist of a single filter, so filters A, B, C, D, F, G, and H are also distinct filter chains. Filter E has two input connections, so any sequence of filters that includes filter E is not a filter chain.</P>
+
+<P><IMG SRC="filter_chain1.gif" ALT="Filter chain (Example 1) " BORDER=0></P>
+<P>The <A HREF="ifilterchaininterface.htm"><B>IFilterChain</B></A> interface provides the following methods for controlling filter chains:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="ifilterchainstartchain.htm"><B>IFilterChain::StartChain</B></A></TD>
+<TD width=51%>Starts a chain.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="ifilterchainstopchain.htm"><B>IFilterChain::StopChain</B></A></TD>
+<TD width=51%>Stops a chain.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="ifilterchainpausechain.htm"><B>IFilterChain::PauseChain</B></A></TD>
+<TD width=51%>Pauses a chain.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="ifilterchainremovechain.htm"><B>IFilterChain::RemoveChain</B></A></TD>
+<TD width=51%>Removes a chain from the graph.</TD>
+</TR>
+</TABLE><BR>
+
+<P>There is no specific method for adding a chain. To add a chain, insert the new filters using the <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A> method. Then connect the filters by calling <A HREF="igraphbuilderconnect.htm"><B>IGraphBuilder::Connect</B></A>, <A HREF="igraphbuilderrender.htm"><B>IGraphBuilder::Render</B></A>, or similar methods.</P>
+
+<P>When the graph is running, a filter chain can switch between running and stopped. When the graph is paused, it can switch between paused and stopped. These are the only state transitions possible with filter chains.</P>
+
+
+
+<H3><A NAME="filterchainguidelines"></A>Filter Chain Guidelines</H3>
+
+<P>When you use <B>IFilterChain</B> methods, it is important to make sure that the filters in the graph can support filter chaining operations. Otherwise, you might cause deadlocks or graph errors. Filters connected to the chain must function correctly after the chain changes state.</P>
+
+<P>The best way to use <B>IFilterChain</B> is with a set of filters that you have designed specifically for chaining. Use the following guidelines to ensure that your filters are safe for filter chain operations. These points refer to the following diagram:</P>
+
+<P><IMG SRC="filter_chain2.gif" ALT="Filter chain (Example 2) " BORDER=0>
+
+<UL type=disc>
+	<LI>Before the filter chain's state changes, all data processing calls at the boundary of the filter chain must be completed. This rule applies to the methods <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A>, <A HREF="ipinnewsegment.htm"><B>IPin::NewSegment</B></A>, and <A HREF="ipinendofstream.htm"><B>IPin::EndOfStream</B></A>. Filters in the chain must return from calls to these methods made by filters outside the chain; and filters outside the chain must return from calls made by filters within the chain. </LI>
+</UL>
+
+<P>For example, in the previous diagram, filter B must complete any data processing calls from filter A, and filter E must finish any calls from filter D. If the pins expose the <A HREF="ipinflowcontrolinterface.htm"><B>IPinFlowControl</B></A> and <A HREF="ipinconnectioninterface.htm"><B>IPinConnection</B></A> interfaces, you can push the data through the graph by calling the <A HREF="ipinflowcontrolblock.htm"><B>IPinFlowControl::Block</B></A> and <A HREF="igraphconfigpushthroughdata.htm"><B>IGraphConfig::PushThroughData</B></A> methods, as described in <A HREF="dynamicreconnection.htm">Dynamic Reconnection</A>. Filters might also support private methods for pushing the data.
+
+<UL type=disc>
+	<LI>Upstream filters must expect the chain's state to change. For example, in the previous diagram, suppose the chain is stopped but filter A calls <B>IMemInputPin::Receive</B>. The call fails and the response of filter A is to stop streaming. When the application restarts the chain, it has no effect because filter A is no longer streaming data.</LI>
+
+	<LI>Downstream filters must also expect the chain's state to change. If not, the downstream filter might block while it waits for samples that never arrive. For example, multiplexer (MUX) filters often require data from all of their input pins. Halting the flow of data from one input pin might block the other streams from processing. This can cause the graph to deadlock.</LI>
+
+	<LI>Each pin connection from a filter outside the chain to a filter within the chain should have its own allocator, which is not shared by other connections. When the chain changes state or is removed from the graph, the allocator might be decommitted. If other connections were using the same allocator, they can no longer process samples.</LI>
+
+	<LI>Do not remove a chain unless the filters connected to the chain support dynamic disconnection. Typically, the connected filters will support the <B>IPinConnection</B> or <B>IPinFlowControl</B> interface, but might support private interfaces instead.</LI>
+</UL>
+
+</BODY>
+</HTML>

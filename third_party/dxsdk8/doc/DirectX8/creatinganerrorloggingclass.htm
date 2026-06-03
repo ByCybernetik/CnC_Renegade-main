@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating an Error Logging Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="creatinganerrorloggingclass"></A><SUP></SUP>Creating an Error Logging Class</H3>
+
+<P>First, declare a class that will implement error logging. The class inherits the <B>IAMErrorLog</B> interface. It contains declarations for the three <B>IUnknown</B> methods, and for the single method in <B>IAMErrorLog</B>. The class declaration is as follows:</P>
+
+<PRE class=syntax><CODE>class CErrReporter : public IAMErrorLog
+{
+protected:
+    long    m_lRef; // Reference count.
+
+public:
+    CErrReporter() { m_lRef = 0; }
+
+    // IUnknown
+    STDMETHOD(QueryInterface(REFIID, void**));
+    STDMETHOD_(ULONG, AddRef());
+    STDMETHOD_(ULONG, Release());
+
+    // IAMErrorLog
+    STDMETHOD(LogError(LONG, BSTR, LONG, HRESULT, VARIANT*));
+};
+</CODE></PRE>
+
+<P>The only member variable in the class is m_lRef, which holds the object's reference count.</P>
+
+<P>Next, define the methods in <B>IUnknown</B>. For details, refer to the sample code at the end of this article. With the COM framework in place, you can now implement the <B>IAMErrorLog</B> interface. The next section describes how to do this.</P>
+
+</BODY>
+</HTML>

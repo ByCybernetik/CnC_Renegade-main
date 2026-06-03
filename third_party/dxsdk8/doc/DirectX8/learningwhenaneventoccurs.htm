@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Learning When an Event Occurs</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="learningwhenaneventoccurs"></A><SUP></SUP>Learning When an Event Occurs</H1>
+
+<P>To process DirectShow events, an application needs a way to find out when events are waiting in the queue. The Filter Graph Manager provides two ways to do this: 
+
+<UL type=disc>
+	<LI><B>Window notification:</B> The Filter Graph Manager sends a user-defined Windows message to an application window whenever there is a new event.</LI>
+
+	<LI><B>Event signaling:</B> The Filter Graph Manager signals a Windows event if there are DirectShow events in the queue, and reset the event if the queue is empty.</LI>
+</UL>
+
+<P>An application can use either technique. Window notification is usually simpler.</P>
+
+<P class=blue><B>Window Notification</B></P>
+
+<P>To set up window notification, call the <A HREF="imediaeventexsetnotifywindow.htm"><B>IMediaEventEx::SetNotifyWindow</B></A> method and specify a private message. Applications can use message numbers in the range from WM_APP through 0xBFFF as private messages. Whenever the Filter Graph Manager places a new event notification in the queue, it posts this message to the designated window. The application responds to the message from within the window's message loop.</P>
+
+<P>The following code example shows how to set the notification window.</P>
+
+<PRE class=syntax><CODE>#define WM_GRAPHNOTIFY WM_APP + 1   // Private message.
+pEvent-&gt;SetNotifyWindow((OAHWND)g_hwnd, WM_GRAPHNOTIFY, 0);
+</CODE></PRE>
+
+<P>The message is an ordinary Windows message, and is posted separately from the DirectShow event notification queue. The advantage of this approach is that most applications already implement a message loop. Therefore, you can incorporate DirectShow event handling without much additional work.</P>
+
+<P>The following code example shows an outline of how to respond to the notification message. For a complete example, see <A HREF="respondingtoevents.htm">Responding to Events</A>.</P>
+
+<PRE class=syntax><CODE>LRESULT CALLBACK WindowProc( HWND hwnd, UINT msg, UINT wParam, LONG lParam)
+{
+    switch (msg)
+    {
+        case WM_GRAPHNOTIFY:
+            HandleEvent();  // Application-defined function.
+            break;
+        // Handle other Windows messages here too.
+    }
+    return (DefWindowProc(hwnd, msg, wParam, lParam));
+}
+</CODE></PRE>
+
+<P>Because event notification and the message loop are both asynchronous, the queue might contain more than one event by the time your application responds to the message. Also, events can sometimes be cleared from the queue if they become invalid. Therefore, in your event handling code, call <B>GetEvent</B> until it returns a failure code, indicating that the queue is empty.</P>
+
+<P>Before you release the <B>IMediaEventEx</B> pointer, cancel event notification by calling <B>SetNotifyWindow</B> with a NULL pointer. In your event processing code, check whether your <B>IMediaEventEx</B> pointer is valid before calling <B>GetEvent</B>. These steps prevent a possible error, in which the application receives the event notification after it has released the <B>IMediaEventEx</B> pointer. </P>
+
+<P class=blue><B>Event Signaling</B></P>
+
+<P>The Filter Graph Manager keeps a manual-reset event that reflects the state of the event queue. If the queue contains pending event notifications, the Filter Graph Manager signals the manual-reset event. If the queue is empty, a call to the <B>IMediaEvent::GetEvent</B> method resets the event. An application can use this event to determine the state of the queue.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The terminology can be confusing here. The manual-reset event is the type of event created by the Windows <B>CreateEvent</B> function; it has nothing to do with the events defined by DirectShow.</P>
+
+<P>Call the <A HREF="imediaeventgeteventhandle.htm"><B>IMediaEvent::GetEventHandle</B></A> method to retrieve a handle to the manual-reset event. Wait for the event to be signaled by calling a function such as <B>WaitForMultipleObjects</B>. Once the event is signaled, call <B>IMediaEvent::GetEvent</B> to retrieve the DirectShow event. </P>
+
+<P>The following code example illustrates this approach. It retrieves the event handle, then waits in 100-millisecond intervals for the event to be signaled. If the event is signaled, it calls <B>GetEvent</B> and prints the event code and event parameters to the console window. The loop terminates when the <A HREF="ec_complete.htm">EC_COMPLETE</A> event occurs, indicating that playback has completed.</P>
+
+<PRE class=syntax><CODE>HANDLE  hEvent; 
+long    evCode, param1, param2;
+BOOLEAN bDone = FALSE;
+HRESULT hr = S_OK;
+hr = pEvent-&gt;GetEventHandle((OAEVENT*)&amp;hEvent);
+while(!bDone) 
+{
+    if (WAIT_OBJECT_0 == WaitForSingleObject(hEvent, 100))
+    { 
+        while (hr = pEvent-&gt;GetEvent(&amp;evCode, &amp;param1, &amp;param2, 0), SUCCEEDED(hr)) 
+        {
+            printf("Event code: %#04x\n    Params: %d, %d\n", evCode, param1, param2);
+            hr = pEvent-&gt;FreeEventParams(evCode, param1, param2);
+            bDone = (EC_COMPLETE == evCode);
+        }
+    }
+} 
+</CODE></PRE>
+
+<P>Because the filter graph automatically sets or resets the event when appropriate, your application should not do so. Also, when you release the filter graph, the filter graph closes the event handle, so do not use the event handle after that point.</P>
+
+</BODY>
+</HTML>

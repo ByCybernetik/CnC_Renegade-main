@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating the DirectSoundCapture Object</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_creating_the_directsoundcapture_object_dxaudio"></A><SUP></SUP>Creating the DirectSoundCapture Object</H3>
+
+<P>Create the <B>DirectSoundCapture</B> object by calling the <A HREF="_dx_directsoundcapturecreate8_dxaudio.htm"><B>DirectSoundCaptureCreate8</B></A> or <A HREF="_dx_directsoundfullduplexcreate8_dxaudio.htm"><B>DirectSoundFullDuplexCreate8</B></A> function. Both these functions retrieve a pointer to the <A HREF="_dx_idirectsoundcapture8_dxaudio.htm"><B>IDirectSoundCapture8</B></A> interface. </P>
+
+<P>The <I>lpcGUID</I> parameter to <B>DirectSoundCaptureCreate</B>, or the <I>pcGuidRenderDevice</I> parameter to <B>DirectSoundFullDuplexCreate8</B>, can be a GUID obtained by enumeration, or it can be one of the following predefined GUIDs:</P>
+
+<P class=dt>DSDEVID_DefaultCapture </P>
+
+<P class=indent>The default system capture device. You can also specify this device by passing a NULL pointer in the device GUID parameter.</P>
+
+<P class=dt>DSDEVID_DefaultVoiceCapture </P>
+
+<P class=indent>The default voice communications capture device. Typically, this is a secondary device such as a USB headset with microphone. </P>
+
+<P>If no device driver is present, the call fails.</P>
+
+<P>You can also use the <B>CoCreateInstance</B> function to create the object. The procedure is similar to that for the DirectSound object; see <A HREF="_dx_creating_the_directsound_object_dxaudio.htm">Creating the DirectSound Object</A>. If you use <B>CoCreateInstance</B>, then the object is created for the default capture device selected by the user in Control Panel. </P>
+
+<P>If you want DirectSound and DirectSoundCapture objects to coexist, then you should create and initialize the DirectSound object before creating and initializing the DirectSoundCapture object, or use <B>DirectSoundFullDuplexCreate8</B>. </P>
+
+<P>Some audio devices aren't configured for full duplex audio by default. If your application has problems with creating and initializing both a DirectSound object and a DirectSoundCapture object, you should advise the user to check the audio device properties to ensure that full duplex is enabled.</P>
+
+</BODY>
+</HTML>

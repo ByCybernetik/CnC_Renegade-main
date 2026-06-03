@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>In-Place DMOs</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="inplacedmos"></A><SUP></SUP>In-Place DMOs</H1>
+
+<P>Certain data transformations can be accomplished by directly modifying the data. This is known as <I>in-place</I> processing. Many audio and video effects can be done in place. In-place processing is more efficient than copying data to another buffer. To process data in-place, make a single call to the <A HREF="imediaobjectinplaceprocess.htm"><B>IMediaObjectInPlace::Process</B></A> method, rather than separate calls to <B>ProcessInput</B> and <B>ProcessOutput</B>. Pass an array of bytes that contains the input data. When the method returns, the byte array contains the output data.</P>
+
+<P>A DMO that supports <B>IMediaObjectInPlace</B> must still support all of the <B>IMediaObject</B> methods. You can choose whether to use in-place processing or create separate input and output buffers. However, do not mix the two types of processing. If you call <B>Process</B>, do not call <B>ProcessInput</B> or <B>ProcessOutput</B>, and vice-versa.</P>
+
+<P>An in-place DMO might create some additional output after the input stops. This is known as an <I>effect tail</I>. For example, a reverb effect continues after the input reaches silence. If the DMO produces an effect tail, the application must call the <B>Process</B> method with zeroed input buffers until the tail is completely processed. For more information, see <A HREF="imediaobjectinplaceprocess.htm"><B>IMediaObjectInPlace::Process</B></A>. </P>
+
+</BODY>
+</HTML>

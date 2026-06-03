@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Billboard Sample</TITLE>
+<META NAME="MS-HAID" CONTENT="billboard_sample_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Samples (Graphics)">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="billboard_sample_graphics"></A>Billboard Sample</H2>
+
+<H4>Description</H4>
+
+<P>The Billboard sample illustrates the billboarding technique. Rather than rendering complex 3-D models, such as a high-polygon tree model, billboarding renders a 2-D image of the model and rotates it to always face the eyepoint. This technique is commonly used to render trees, clouds, smoke, explosions, and more. For more information, see <A HREF="../../UsingDirect3D/Rendering/FogAlphaDepth/AlphaBlend/billboarding.htm">Billboarding</A>.</P>
+
+<P>In this sample, a camera flies around a 3-D scene with a tree-covered hill. The trees look like 3-D objects, but they are actually 2-D billboarded images that are rotated towards the eyepoint. The hilly terrain and the skybox, a six-sided cube containing sky textures, are objects loaded from .x files. They are used for visual effect and are unrelated to the billboarding technique.</P>
+
+<H4>Path</H4>
+
+<P>Source: (SDK root)\Samples\Multimedia\Direct3D\Billboard</P>
+
+<P>Executable: (SDK root)\Samples\Multimedia\Direct3D\Bin</P>
+
+<H4>User's Guide</H4>
+
+<P>The following table lists the keys that are implemented. You can use menu commands for the same controls.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=19%>Key</TH>
+<TH align=left width=81%>Action</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>ENTER</TD>
+<TD width=81%>Starts and stops the scene.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>SPACEBAR</TD>
+<TD width=81%>Advances the scene by a small increment.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>F2</TD>
+<TD width=81%>Prompts the user to select a new rendering device or display mode.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>ALT+ENTER</TD>
+<TD width=81%>Toggles between full-screen and windowed modes.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>ESC</TD>
+<TD width=81%>Exits the application.</TD>
+</TR>
+</TABLE><BR>
+
+<H4>Programming Notes</H4>
+
+<P>The billboarding technique is the focus of this sample. The camera is moved in each frame, so the viewpoint changes accordingly. As the viewpoint changes, a rotation matrix is generated to rotate the billboards about the y-axis so that they face the new viewpoint. The computation of the billboard matrix occurs in the <B>FrameMove</B> function. The trees are also sorted in this function, as required for proper alpha blending, because billboards typically have some transparent pixels. The trees are rendered from a vertex buffer in the <B>DrawTrees</B> function.</P>
+
+<P>The billboards in this sample are constrained to rotate about the y-axis only. Otherwise, the tree trunks would appear to not be fixed to the ground. For effects such as explosions in a 3-D flight simulator or space shooter, billboards are typically not constrained to one axis.</P>
+
+<P>This sample uses common Microsoft&reg; DirectX&reg; code that consists of programming elements such as helper functions. This code is shared with other samples in the DirectX SDK. You can find the source code in (SDK root)\Samples\Multimedia\VBSamples.</P>
+
+</BODY>
+</HTML>

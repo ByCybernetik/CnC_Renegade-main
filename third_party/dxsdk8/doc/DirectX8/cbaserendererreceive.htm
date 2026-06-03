@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::Receive</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserendererreceive"></A><SUP></SUP>CBaseRenderer::Receive</H3>
+
+<P>The <B>Receive</B> method receives the next media sample in the stream.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT Receive(
+</B>    <B>IMediaSample</B> <I>*pMediaSample</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pMediaSample</I></P>
+
+<P class=indent>Pointer to the sample's <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful, or an <B>HRESULT</B> value indicating the cause of the error.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The input pin calls this method when it receives a sample from the upstream filter.</P>
+
+<P>If the filter is running, this method performs the following steps:
+
+<OL>
+	<LI>Schedules the sample for rendering (<A HREF="cbaserendererpreparereceive.htm"><B>CBaseRenderer::PrepareReceive</B></A>).</LI>
+
+	<LI>Waits for the scheduled time (<A HREF="cbaserendererwaitforrendertime.htm"><B>CBaseRenderer::WaitForRenderTime</B></A>).</LI>
+
+	<LI>Renders the sample (<A HREF="cbaserendererrender.htm"><B>CBaseRenderer::Render</B></A>).</LI>
+
+	<LI>Releases the sample (<A HREF="cbaserendererclearpendingsample.htm"><B>CBaseRenderer::ClearPendingSample</B></A>).</LI>
+</OL>
+
+<P>If the filter is paused, the method performs the following steps: 
+
+<OL>
+	<LI>Notifies the derived class that a sample is available (<A HREF="cbaserendereronreceivefirstsample.htm"><B>CBaseRenderer::OnReceiveFirstSample</B></A>).</LI>
+
+	<LI>Waits for the scheduled time.</LI>
+
+	<LI>Renders the sample.</LI>
+
+	<LI>Releases the sample.</LI>
+</OL>
+
+<P>While paused, the method waits in step 2 until the filter switches to a running state. At that point, the filter schedules the sample.</P>
+
+<P>In the base class, the <B>OnReceiveFirstSample</B> method does nothing. The derived class can override it. For example, when a video renderer is paused, it displays the first sample as a still image.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

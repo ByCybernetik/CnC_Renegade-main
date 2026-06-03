@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::PlaySegmentEx</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_playsegmentex_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::PlaySegmentEx</H3>
+
+<P>The <B>PlaySegmentEx </B>method begins playback of a segment. The method offers greater functionality than <A HREF="_dx_idirectmusicperformance8_playsegment_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegment</B></A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT PlaySegmentEx(
+  IUnknown* </B><I>pSource</I><B>,</B>
+<B>  WCHAR *</B><I>pwzSegmentName,</I>
+<I>  </I><B>IUnknown* </B><I>pTransition,</I>
+<B>  DWORD </B><I>dwFlags</I><B>,</B>
+<B>  __int64 </B><I>i64StartTime</I><B>,</B>
+<B>  IDirectMusicSegmentState** </B><I>ppSegmentState,</I>
+<B>  IUnknown* </B><I>pFrom</I><B>, </B>
+  <B>IUnknown* </B><I>pAudioPath</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pSource</I></P>
+
+<P class=indent>Address of the <B>IUnknown</B> interface of the object to play.</P>
+
+<P class=dt><I>pwzSegmentName</I></P>
+
+<P class=indent>Not implemented in DirectX 8.1. Set to NULL.</P>
+
+<P class=dt><I>pTransition</I></P>
+
+<P class=indent><B>IUnknown</B> interface pointer of a <nobr><a ID="PopUp" HREF="#directxaudio:template" CLASS="PopLink"><U>template</U></a></nobr> segment to use in composing a transition to this segment. Can be NULL. See Remarks.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>Flags that modify the method's behavior. See <A HREF="_dx_dmus_segf_flags_dxaudio.htm"><B>DMUS_SEGF_FLAGS</B></A>.</P>
+
+<P class=dt><I>i64StartTime</I></P>
+
+<P class=indent>Performance time at which to begin playing the segment, adjusted to any resolution boundary specified in <I>dwFlags</I>. The time is in music time unless the DMUS_SEGF_REFTIME flag is set. A value of zero causes the segment to start playing as soon as possible.</P>
+
+<P class=dt><I>ppSegmentState</I></P>
+
+<P class=indent>Address of a variable that receives an <B>IDirectMusicSegmentState</B> interface pointer for this instance of the playing segment. Use <B>QueryInterface</B> to obtain <A HREF="_dx_idirectmusicsegmentstate8_dxaudio.htm"><B>IDirectMusicSegmentState8</B></A>. The reference count of the interface is incremented. This parameter can be NULL if no segment state pointer is wanted.</P>
+
+<P class=dt><I>pFrom</I></P>
+
+<P class=indent><B>IUnknown</B> interface pointer of a segment state or audiopath to stop when the new segment begins playing. If it is an audiopath, all segment states playing on that audiopath are stopped. This value can be NULL. See Remarks.</P>
+
+<P class=dt><I>pAudioPath</I></P>
+
+<P class=indent><B>IUnknown</B> interface pointer of an object that represents the audiopath on which to play, or NULL to play on the default path.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_audiopath_inactive_dxaudio">DMUS_E_AUDIOPATH_INACTIVE</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_audiopath_noport_dxaudio">DMUS_E_AUDIOPATH_NOPORT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_no_master_clock_dxaudio">DMUS_E_NO_MASTER_CLOCK</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_segment_init_failed_dxaudio">DMUS_E_SEGMENT_INIT_FAILED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_time_past_dxaudio">DMUS_E_TIME_PAST</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_outofmemory_dxaudio">E_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Segments should be greater than 250 milliseconds in length.</P>
+
+<P>The boundary resolutions in <I>dwFlags</I> are relative to the primary segment.</P>
+
+<P>If a primary segment is scheduled to play while another primary segment is playing, the first one stops unless you set the DMUS_SEGF_QUEUE flag for the second segment, in which case it plays as soon as the first one finishes. </P>
+
+<P>For more information on the exact start time of segments, see <A HREF="_dx_segment_timing_dxaudio.htm">Segment Timing</A>. For information on how the start time of segments can be affected by tempo changes, see <A HREF="_dx_clock_time_vs._music_time_dxaudio.htm">Clock Time vs. Music Time</A>.</P>
+
+<P>If DMUS_SEGF_AUTOTRANSITION is specified in <I>dwFlags</I> and a segment is already playing at <I>i64StartTime</I> and is being interrupted, the method composes a transition between the two segments and plays it before playing <I>pSource</I>. The transition is based a template provided at <I>pTransition</I>.</P>
+
+<P>The method can be used to play on a performance that does not use audiopaths; that is, one initialized by using <A HREF="_dx_idirectmusicperformance8_init_dxaudio.htm"><B>IDirectMusicPerformance8::Init</B></A>. In this case the <I>pAudioPath</I> parameter must be NULL.</P>
+
+<P>When the segment is being cued as a secondary segment, the <I>pFrom</I> parameter can be used to specify another secondary segment against which to cue the new segment. For example, the following code cues <I>pSegmentA</I> to play as soon as <I>pSegmentB</I> finishes playing:</P>
+
+<PRE class=syntax><CODE>g_pPerformance-&gt;PlaySegmentEx(
+    pSegmentA,  // Segment to play.
+    NULL, NULL,
+    DMUS_SEGF_QUEUE | DMUS_SEGF_SECONDARY,
+    0, NULL,
+    pSegmentB,  // Segment to cue against.
+    NULL        
+  );
+</CODE></PRE>
+
+<P>In the example, <I>pSegmentB</I> plays to the end before stopping because the DMUS_SEGF_QUEUE flag has been set. If you set a different flag such as DMUS_SEGF_MEASURE, <I>pSegmentB</I> stops as soon as the boundary is reached and the new secondary segment begins playing.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

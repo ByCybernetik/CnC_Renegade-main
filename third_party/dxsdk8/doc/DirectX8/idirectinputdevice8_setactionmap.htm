@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInputDevice8::SetActionMap</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinputdevice8_setactionmap_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="SetActionMap (IDirectInputDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinputdevice8_setactionmap_dinput"></A>IDirectInputDevice8::SetActionMap</H1>
+
+<P>Sets the data format for a device and maps application-defined actions to device objects. It also sets the buffer size for buffered data.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The device must be unacquired prior to calling this method.</P>
+
+<PRE class=syntax><B>HRESULT SetActionMap(
+</B>  <B>LPCDIACTIONFORMAT</B> <I>lpdiActionFormat</I>,
+  <B>LPCTSTR</B> <I>lptszUserName</I>,
+  <B>DWORD</B> <I>dwFlags</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>lpdiActionFormat</I></DT>
+
+<DD>Address of a <A HREF="../../Structs/diactionformat.htm"><B>DIACTIONFORMAT</B></A> structure containing information about the action map to be applied.</DD>
+
+<DT><I>lptszUserName</I></DT>
+
+<DD>Unicode string that specifies the name of the user for which the action map is being set. A value of NULL specifies the user currently logged into the system. </DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD><B>DWORD</B> value that specifies how the action map is applied. This can be one of the following values.
+
+<DL>
+<DT>DIDSAM_DEFAULT</DT>
+
+<DD>Set the action map for this user. If the map differs from the current map, the new settings are saved to disk.</DD>
+
+<DT>DIDSAM_FORCESAVE</DT>
+
+<DD>Always save the configuration to disk.</DD>
+
+<DT>DIDSAM_NOUSER</DT>
+
+<DD>Reset user ownership for this device in the default configuration property sheet. Resetting user ownership does not remove the current action map.
+</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value can be one of the following error values:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#di_ok_dinput">DI_OK</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#di_settingsnotsaved_dinput">DI_SETTINGSNOTSAVED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#di_writeprotect_dinput">DI_WRITEPROTECT</A></TD>
+</TR>
+</TABLE><BR>
+
+<P>If the method fails, the return value can be one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_acquired_dinput">DIERR_ACQUIRED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%> <A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>This method provides the mechanism to change action-to-control mapping from the device defaults. An application must use this method to map its in-game actions to virtual controls.</P>
+
+<P>The user name passed to this method binds a set of action mappings for a device to a specific user. Settings are automatically saved to disk when they differ from the currently applied map. Applications that accept input from multiple users should be very careful when applying action maps to the system mouse or keyboard, as the action maps for each user may conflict.</P>
+
+<P>The method can be called only when the device is not acquired.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="idirectinputdevice8_buildactionmap.htm"><B>IDirectInputDevice8::BuildActionMap</B></A></P>
+
+</BODY>
+</HTML>

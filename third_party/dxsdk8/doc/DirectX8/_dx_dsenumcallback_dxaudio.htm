@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DSEnumCallback</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dsenumcallback_dxaudio"></A><SUP></SUP>DSEnumCallback</H1>
+
+<P>The <B>DSEnumCallback</B> function is an application-defined callback function that enumerates the DirectSound drivers. The system calls this function in response to the application's previous call to the <A HREF="_dx_directsoundenumerate_dxaudio.htm"><B>DirectSoundEnumerate</B></A> or <A HREF="_dx_directsoundcaptureenumerate_dxaudio.htm"><B>DirectSoundCaptureEnumerate</B></A> function.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>BOOL CALLBACK DSEnumCallback(
+  LPGUID</B><I>  lpGuid</I><B>,    </B>
+<B>  LPCSTR</B><I>  lpcstrDescription</I><B>,  </B>
+<B>  LPCSTR</B><I>  lpcstrModule</I><B>,   </B>
+<B>  LPVOID </B><I> lpContext    </I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>lpGuid</I></P>
+
+<P class=indent>Address of the GUID that identifies the DirectSound driver being enumerated. This value can be passed to the <A HREF="_dx_directsoundcreate8_dxaudio.htm"><B>DirectSoundCreate8</B></A> function to create a DirectSound object for that driver.</P>
+
+<P class=dt><I>lpcstrDescription</I></P>
+
+<P class=indent>Address of a null-terminated string that provides a textual description of the DirectSound device.</P>
+
+<P class=dt><I>lpcstrModule</I></P>
+
+<P class=indent>Address of a null-terminated string that specifies the module name of the DirectSound driver corresponding to this device.</P>
+
+<P class=dt><I>lpContext</I></P>
+
+<P class=indent>Address of application-defined data. This is the pointer passed to <B>DirectSoundEnumerate</B> or <B>DirectSoundCaptureEnumerate</B> as the <I>lpContext</I> parameter.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns TRUE to continue enumerating drivers, or FALSE to stop.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The application can save the strings passed in the <I>lpcstrDescription</I> and <I>lpcstrModule</I> parameters by copying them to memory allocated from the heap. The memory used to pass the strings to this callback function is valid only while this callback function is running.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in Dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_directsoundenumerate_dxaudio.htm"><B>DirectSoundEnumerate</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

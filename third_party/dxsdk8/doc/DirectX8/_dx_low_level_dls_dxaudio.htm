@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Low-Level DLS</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_low_level_dls_dxaudio"></A><SUP></SUP>Low-Level DLS</H1>
+
+<P>If you are writing an application that edits <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> collections, you need to be able to download instrument data to the synthesizer without encapsulating it in a DirectMusic instrument object.</P>
+
+<P>Working with DLS data requires knowledge of the DLS specification and file structure. For detailed information on these topics, contact the MIDI Manufacturers Association.</P>
+
+<P>To download raw instrument data, you must first get a pointer to the <A HREF="_dx_idirectmusicportdownload8_dxaudio.htm"><B>IDirectMusicPortDownload8</B></A> interface, as shown in the following code example, where it is assumed that <I>pIPort</I> is a valid pointer to an <A HREF="_dx_idirectmusicport8_dxaudio.htm"><B>IDirectMusicPort8</B></A> interface:</P>
+
+<PRE class=syntax><CODE>IDirectMusicPortDownload **ppIDownloadPort;
+ 
+HRESULT hr = pIPort-&gt;QueryInterface(IID_IDirectMusicPortDownload8,
+    (void **) ppIDownloadPort);
+</CODE></PRE>
+
+<P>If the <B>HRESULT</B> is not S_OK, the port does not support DLS downloading.</P>
+
+<P>Next, identify the buffers that must be prepared and downloaded. To send an instrument to the synthesizer, create one instrument buffer that represents the entire instrument definition with all the regions and <nobr><a ID="PopUp" HREF="#directxaudio:articulation" CLASS="PopLink"><U>articulations</U></a></nobr>, and a series of wave buffers, one for each wave that the instrument references for its regions.</P>
+
+<P>Each buffer must be tagged with a unique identifier. Identifiers are used to resolve linkages between buffers, in particular the links between regions and waves. Tally the number of buffers that you need to download, and call <A HREF="_dx_idirectmusicportdownload8_getdlid_dxaudio.htm"><B>IDirectMusicPortDownload8::GetDLId</B></A> to allocate a range of identifiers. For example, if you are downloading an instrument with three waves, you must download four buffers in all, so request a set of four identifiers.</P>
+
+<P>For each buffer, calculate the size needed; then call <A HREF="_dx_idirectmusicportdownload8_allocatebuffer_dxaudio.htm"><B>IDirectMusicPortDownload8::AllocateBuffer</B></A> to allocate it. This method returns an <A HREF="_dx_idirectmusicdownload8_dxaudio.htm"><B>IDirectMusicDownload8</B></A> interface representing the buffer. Call <A HREF="_dx_idirectmusicdownload8_getbuffer_dxaudio.htm"><B>IDirectMusicDownload8::GetBuffer</B></A> to access the memory. </P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>There are two methods called GetBuffer:</P>
+
+<P><A HREF="_dx_idirectmusicportdownload8_getbuffer_dxaudio.htm"><B>IDirectMusicPortDownload8::GetBuffer</B></A> returns an <B>IDirectMusicDownload</B> interface pointer for a buffer object whose download identifier is known.</P>
+
+<P><B>IDirectMusicDownload::GetBuffer</B> returns a pointer to the memory in the buffer.</P>
+
+<P>Now write the data into the buffers. Each buffer starts with a <A HREF="_dx_dmus_downloadinfo_dxaudio.htm"><B>DMUS_DOWNLOADINFO</B></A> structure, which defines the size and functionality of the download. This structure must be prepared as follows:
+
+<UL type=disc>
+	<LI>Set the <B>dwDLType</B> member to either DMUS_DOWNLOADINFO_INSTRUMENT2 for an instrument or DMUS_DOWNLOADINFO_WAVE for a wave. </LI>
+
+	<LI>Set the <B>dwDLId</B> member to one of the unique identifiers that you obtained by using <B>IDirectMusicPortDownload::GetDLId</B>. </LI>
+
+	<LI>Set the <B>dwNumOffsetTableEntries</B> member to the number of entries in the <A HREF="_dx_dmus_offsettable_dxaudio.htm"><B>DMUS_OFFSETTABLE</B></A> structure.</LI>
+
+	<LI>Set the <B>cbSize</B> member to the size of the download chunk, including <B>DMUS_DOWNLOADINFO</B> and <B>DMUS_OFFSETTABLE</B>. </LI>
+</UL>
+
+<P>The <B>DMUS_DOWNLOADINFO</B> structure is always followed by a <B>DMUS_OFFSETTABLE</B> structure. This offset table is used to manage all links within the data. Whenever a structure in the data refers to another structure, it addresses it with an integer index instead of a pointer. For every structure within the data that can be referenced, there is a unique index. The <B>DMUS_OFFSETTABLE</B> translates this integer index into a byte offset into the data. </P>
+
+<P>The instrument or wave data follows the <B>DMUS_OFFSETTABLE</B>. If the download is an instrument, the data starts with the <A HREF="_dx_dmus_instrument_dxaudio.htm"><B>DMUS_INSTRUMENT</B></A> structure. Otherwise, it starts with the <A HREF="_dx_dmus_wave_dxaudio.htm"><B>DMUS_WAVE</B></A> structure.</P>
+
+<P>The instrument data that follows the <B>DMUS_INSTRUMENT</B> structure is organized in the following structures:
+
+<UL type=disc>
+	<LI><A HREF="_dx_dmus_articparams_dxaudio.htm"><B>DMUS_ARTICPARAMS</B></A> </LI>
+
+	<LI><A HREF="_dx_dmus_articulation_dxaudio.htm"><B>DMUS_ARTICULATION</B></A> </LI>
+
+	<LI><A HREF="_dx_dmus_articulation2_dxaudio.htm"><B>DMUS_ARTICULATION2</B></A></LI>
+
+	<LI><A HREF="_dx_dmus_copyright_dxaudio.htm"><B>DMUS_COPYRIGHT</B></A> </LI>
+
+	<LI><A HREF="_dx_dmus_extensionchunk_dxaudio.htm"><B>DMUS_EXTENSIONCHUNK</B></A> </LI>
+
+	<LI><A HREF="_dx_dmus_instrument_dxaudio.htm"><B>DMUS_INSTRUMENT</B></A> </LI>
+
+	<LI><A HREF="_dx_dmus_noterange_dxaudio.htm"><B>DMUS_NOTERANGE</B></A> </LI>
+
+	<LI><A HREF="_dx_dmus_region_dxaudio.htm"><B>DMUS_REGION</B></A> </LI>
+</UL>
+
+<P>The wave data pointed to by the <B>DMUS_WAVE</B> structure is organized in a <A HREF="_dx_dmus_wavedata_dxaudio.htm"><B>DMUS_WAVEDATA</B></A> structure. </P>
+
+<P>When the buffers are all ready, download them by using <A HREF="_dx_idirectmusicportdownload8_download_dxaudio.htm"><B>IDirectMusicPortDownload8::Download</B></A>. Download the wave buffers first so that they are in place and can be referenced when the instrument is downloaded.</P>
+
+<P>Once the buffers have been downloaded, the synthesizer is ready to play the instrument. The memory in the buffer is no longer accessible. </P>
+
+<P>Later, when done playing the instrument, unload the buffers and release them. First unload the instrument buffer, then all the wave buffers. To unload, pass the <B>IDirectMusicDownload8</B> pointers to <A HREF="_dx_idirectmusicportdownload8_unload_dxaudio.htm"><B>IDirectMusicPortDownload8::Unload</B></A>. Then release each buffer with a call to <B>IDirectMusicDownload8::Release</B>.</P>
+
+<P>To update an instrument that has already been downloaded, you cannot write over the previously downloaded buffer. Instead, replace the instrument, but not the waves. To do this, call <B>IDirectMusicPortDownload8::AllocateBuffer</B> to allocate a new <B>IDirectMusicDownload8</B> interface with a buffer of the correct size. Be sure to generate a new identifier for the buffer with a call to <B>IDirectMusicPortDownload8::GetDLId</B>. Write the new articulation information into the buffer; then download it. Then unload the previously downloaded buffer with a call to <B>IDirectMusicPortDownload8::Unload</B>.</P>
+
+<P>To update a wave buffer, take one extra step. Create both a new wave buffer and an updated instrument buffer that references it. Download the new wave, then the new instrument. Then unload the old instrument and the old wave.</P>
+
+</BODY>
+</HTML>

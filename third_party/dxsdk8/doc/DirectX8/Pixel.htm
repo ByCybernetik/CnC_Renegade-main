@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Pixel Shader Assembler Reference</TITLE>
+<META NAME="MS-HAID" CONTENT="Pixel_shader_Reference_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</b>)</TD></TR>
+</TABLE>
+<H2><A NAME="Pixel_shader_reference_graphics"></A>Pixel Shader Reference</H2>
+
+<P>The pixel shader assembler is made up of a set of instructions that operate on pixel data contained in registers. Operations are expressed as instructions comprised of an operator and one or more operands. Instructions use registers to transfer data in and out of the pixel shader arithmetic logic unit. Registers can also be used by some instructions to hold temporary results. </P> 
+
+<H3><A NAME="pixel_shader_architecture_graphics"></A>Architecture</H3>
+
+<p><A HREF="Architecture/PixelShaderArchitecture.htm">Architecture</A> contains a block diagram of the pixel shader arithmetic logic unit (ALU) and the shader registers.</P>
+
+<H3><A NAME="instructions_graphics"></A>Instructions</H3>
+
+<P>There are two main categories of pixel shader instructions: arithmetic instructions and texture addressing instructions. Arithmetic instructions modify color data. Texture addressing operations process texture coordinate data and in most cases, sample a texture. Pixel shader instructions are executed on a per-pixel basis, that is, they have no knowledge of other pixels in the pipeline. </p>
+
+<P>Texture addressing instructions each consume one slot, but arithmetic instructions can be paired to enable both color components(RGB) and an alpha component instruction in a single slot.</P>
+
+<p><A HREF="Instructions/Instructions.htm">Instructions</A> contains a list of the available instructions.</p>	
+
+<p>When multisampling is enabled, pixel shaders only get executed once per pixel, not once for every sub pixel. Multisampling only increases the resolution of polygon edges, as well as depth and stencil tests. For example, if 3&times;3 multisampling is enabled, and a triangle being rasterized is found to cover 5 of the 9 subpixels for a particular pixel, the pixel shader gets executed once and the same color result is applied to all 5 sub pixels.</P>
+
+<H3><A NAME="registers_graphics"></A>Registers</H3>
+
+<p><A HREF="Registers/Registers.htm">Registers</A> lists the different registers used by the shader arithmetic logic unit.</p>
+
+<H3><A NAME="ps_modifiers_graphics"></A>Modifiers</H3>
+
+<p><A HREF="Modifiers/Modifiers.htm">Modifiers</A> can be used to change the functionality of an instruction, or the data read from or written to a register.</p>
+
+<P>Microsoft&reg; DirectX&reg; 8.x requires intermediate computations to maintain at least 8-bit precision for all surface formats. Both higher precision (12-bit) for in-stage math, and saturation to 8-bits between texture stages are recommended. No modifiable rounding modes or exceptions are supported. Multiplication should be supported with a round-to-nearest precision to minimize precision loss.</P>
+
+
+</BODY>
+</HTML>

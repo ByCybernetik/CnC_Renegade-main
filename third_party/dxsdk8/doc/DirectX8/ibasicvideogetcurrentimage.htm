@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IBasicVideo::GetCurrentImage</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ibasicvideogetcurrentimage"></A><SUP></SUP>IBasicVideo::GetCurrentImage</H3>
+
+<P>The <B>GetCurrentImage</B> method retrieves the current image waiting at the renderer.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetCurrentImage(
+</B>  <B>long</B> <B>*</B><I>pBufferSize</I><B>,</B>
+  <B>long</B> <B>*</B><I>pDIBImage</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pBufferSize</I></P>
+
+<P class=indent>[in, out] Pointer to a variable that contains the size of the buffer that the caller is passing in. If <I>pDIBImage</I> is NULL, this parameter receives the required buffer size.</P>
+
+<P class=dt><I>pDIBImage</I></P>
+
+<P class=indent>[out] Pointer to a buffer where the complete image will be stored in device-independent bitmap (DIB) format. Cast the pointer to a long pointer type. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method behaves differently in the <A HREF="videorendererfilter.htm">Video Renderer Filter</A> and the newer <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer Filter</A>.</P>
+
+<P class=blue><B>Video Renderer only:</B></P>
+
+<P>This method fails if the renderer is using DirectDraw acceleration. Unfortunately, this depends on the end-user's hardware configuration, so in practice this method is not reliable. </P>
+
+<P>Pause the Video Renderer before calling this method. Otherwise, the method returns VFW_E_NOT_PAUSED. Make sure that the pause operation has completed by calling <A HREF="imediacontrolgetstate.htm"><B>IMediaControl::GetState</B></A>; if the pause operation has not completed, the <B>GetCurrentImage</B> method returns E_UNEXPECTED. Depending on what data the source filter has available, the video renderer is not guaranteed to service this request. If no image is available, it returns E_FAIL.</P>
+
+<P class=blue><B>Video Mixing Renderer only:</B></P>
+
+<P>This method is reliable regardless of whether the VMR is using DirectDraw acceleration and regardless of the current graph state (running, stopped, or paused).</P>
+
+<P><B>Both Video Renderer and Video Mixing Renderer</B>:</P>
+
+<P>To obtain the required buffer size to hold the image, call this method with a NULL pointer in the <I>pDIBImage</I> parameter. The method returns the required buffer size in the <I>pBufferSize</I> parameter. Allocate a buffer of that size and call the method again, with <I>pDIBImage</I> pointing to the buffer. On the second call, use <I>pBufferSize </I>to specify the buffer size. If the buffer is too small to hold the complete image, the method returns E_OUTOFMEMORY. </P>
+
+<P>If the method succeeds, the buffer is filled with the entire DIB image, including the <A HREF="bitmapinfoheaderstructure.htm"><B>BITMAPINFOHEADER</B></A> structure, plus any palette entries and bit masks as defined in the Win32 <B>BITMAPINFO</B> structure. The format of the image depends on the type provided by the source filter, and cannot be specified in advance.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ibasicvideointerface.htm"><B>IBasicVideo</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

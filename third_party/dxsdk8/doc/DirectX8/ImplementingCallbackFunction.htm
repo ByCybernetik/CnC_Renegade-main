@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Implementing a Callback Function in DirectPlay and DirectPlay Voice</TITLE>
+<META NAME="MS-HAID" CONTENT="implementing_a_callback_function_in_directplay_and_directplay_voice_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="callback functions (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="implementing_a_callback_function_in_directplay_and_directplay_voice_dplay"></A>Implementing a Callback Function in DirectPlay and DirectPlay Voice</H2>
+
+<devlang value="cpp">
+<P>Microsoft&reg; DirectPlay&reg; and DirectPlay Voice both require you to implement and register several callback functions to handle the events fired by DirectPlay. DirectPlay is multithreaded and will fire multiple events concurrently. Therefore, in order to correctly and reliably access data in DirectPlay callbacks, you are required to implement a method of multithreading synchronization. This is known as making your callback <I>re-entrant</I> or <I>threadsafe</I>.</P>
+
+<H4>Callback Function Structure</H4>
+
+<P>The structure of the callback follows standard Microsoft Windows Win32 API programming guidelines.</P>
+
+<PRE>HRESULT WINAPI Callback(
+  PVOID pvUserContext,
+  DWORD dwMessageType,
+  PVOID pMessage );
+</PRE>
+
+<P><I>pvUserContext</I> is the a context value you supply when you register the callback function with DirectPlay. If you pass this value to DirectPlay when you register your callback, the context value will be returned when DirectPlay invokes your callback.</P>
+
+<P><I>dwMessageType</I> is one of the ID values passed to your callback by DirectPlay.</P>
+
+<P><I>pMessage</I> will contain the message passed by DirectPlay.</P>
+
+<H4>Registering Your Callback</H4>
+
+<P>Microsoft DirectPlay networking callback functions are of type <A HREF="../CPP_Ref/Callbacks/pfndpnmessagehandler.htm">PFNDPNMESSAGEHANDLER</A>. Depending on the type of networking session, you register the address of your callback function with <A HREF="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_initialize.htm">IDirectPlay8Peer::Initialize</A>, <A HREF="../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_initialize.htm">IDirectPlay8Client::Initialize</A>, or <A HREF="../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_initialize.htm">IDirectPlay8Server::Initialize</A>. If you are registering a DirectPlay voice callback function, register the address of your callback with <A HREF="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_initialize.htm">IDirectPlayVoiceClient::Initialize</A> or <A HREF="../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_initialize.htm">IDirectPlayVoiceServer::Initialize</A>, depending on the type of DirectPlay voice session you want to create.</P>
+
+<P>The following code snippet demonstrates how to register a callback function with the IDirectPlay8Peer interface.</P>
+
+<PRE>HRESULT WINAPI Callback(PVOID, DWORD, PVOID);
+IDirectPlay8Peer* pdp8Peer;
+
+// Get the server interface
+hr = CoCreateInstance( CLSID_DirectPlay8Peer, ...)
+...
+
+// Register the callback
+hr = pdp8Peer-&gt;Initialize(NULL, Callback, 0);
+</PRE>
+</devlang>
+
+</BODY>
+</HTML>

@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Writing to the Primary Buffer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_writing_to_the_primary_buffer_dxaudio"></A><SUP></SUP>Writing to the Primary Buffer</H1>
+
+<P>For applications that require specialized mixing or other effects not supported by secondary buffers, DirectSound allows direct access to the <nobr><a ID="PopUp" HREF="#directxaudio:primary_buffer" CLASS="PopLink"><U>primary buffer</U></a></nobr>. </P>
+
+<P>When you obtain write access to the primary buffer, other DirectSound features become unavailable. Secondary buffers are not mixed, so hardware-accelerated mixing is unavailable.</P>
+
+<P>Most applications should use secondary buffers instead of directly accessing the primary buffer. Applications can write to a secondary buffer easily because the larger buffer size provides more time to write the next block of data, thereby minimizing the risk of gaps in the audio. Even if an application has simple audio requirements, such as using one stream of audio data that does not require mixing, it will achieve better performance by using a secondary buffer to play its audio data.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Writing directly to the primary buffer offers no advantages under the WDM driver model. Under WDM, the primary buffer is in effect a secondary buffer that is mixed by the kernel mixer. For more information on WDM, see <A HREF="_dx_directsound_driver_models_dxaudio.htm">DirectSound Driver Models</A>.</P>
+
+<P>You cannot specify the size of the primary buffer, and you must accept the returned size after the buffer is created. A primary buffer is typically very small, so if your application writes directly to this kind of buffer, it must write blocks of data at short intervals to prevent the previously written data from being replayed.</P>
+
+<P>You cannot obtain write access to a primary buffer unless it exists in hardware. To determine whether this is the case, call the <A HREF="_dx_idirectsoundbuffer8_getcaps_dxaudio.htm"><B>IDirectSoundBuffer8::GetCaps</B></A> method and check for the DSBCAPS_LOCHARDWARE flag in the <B>dwFlags</B> member of the <A HREF="_dx_dsbcaps_dxaudio.htm"><B>DSBCAPS</B></A> structure that is returned. If you attempt to lock a primary buffer that is emulated in software, the call will fail.</P>
+
+<P>You create an accessible primary buffer by specifying the DSBCAPS_PRIMARYBUFFER flag in the <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A> structure passed to the <A HREF="_dx_idirectsound8_createsoundbuffer_dxaudio.htm"><B>IDirectSound8::CreateSoundBuffer</B></A> method. If you want to write to the buffer, the cooperative level must be DSSCL_WRITEPRIMARY.</P>
+
+<P>Primary sound buffers must be played with looping. Ensure that the DSBPLAY_LOOPING flag is set.</P>
+
+<P>The following example shows how to obtain write access to the primary buffer. Note that the primary buffer supports only the <B>IDirectSoundBuffer</B> interface, not <B>IDirectSoundBuffer8</B>.</P>
+
+<PRE class=syntax><CODE>BOOL AppCreateWritePrimaryBuffer( 
+  LPDIRECTSOUND8 lpDirectSound, 
+  LPDIRECTSOUNDBUFFER *lplpDsb, 
+  LPDWORD lpdwBufferSize, 
+  HWND hwnd) 
+{ 
+  DSBUFFERDESC dsbdesc; 
+  DSBCAPS dsbcaps; 
+  HRESULT hr; 
+  WAVEFORMATEX wf;
+ 
+  // Set up wave format structure. 
+  memset(&amp;wf, 0, sizeof(WAVEFORMATEX)); 
+  wf.wFormatTag = WAVE_FORMAT_PCM; 
+  wf.nChannels = 2; 
+  wf.nSamplesPerSec = 22050; 
+  wf.nBlockAlign = 4; 
+  wf.nAvgBytesPerSec = 
+    wf.nSamplesPerSec * wf.nBlockAlign; 
+  wf.wBitsPerSample = 16; 
+ 
+  // Set up DSBUFFERDESC structure. 
+  memset(&amp;dsbdesc, 0, sizeof(DSBUFFERDESC));
+  dsbdesc.dwSize = sizeof(DSBUFFERDESC); 
+  dsbdesc.dwFlags = DSBCAPS_PRIMARYBUFFER; 
+  // Buffer size is determined by sound hardware. 
+  dsbdesc.dwBufferBytes = 0; 
+  dsbdesc.lpwfxFormat = NULL; // Must be NULL for primary buffers. 
+ 
+  // Obtain write-primary cooperative level. 
+  hr = lpDirectSound-&gt;SetCooperativeLevel(hwnd, DSSCL_WRITEPRIMARY); 
+  if SUCCEEDED(hr) 
+  { 
+    // Try to create buffer. 
+    hr = lpDirectSound-&gt;CreateSoundBuffer(&amp;dsbdesc, 
+      lplpDsb, NULL); 
+    if SUCCEEDED(hr) 
+    { 
+    // Set primary buffer to desired format. 
+    hr = (*lplpDsb)-&gt;SetFormat(&amp;wf); 
+    if SUCCEEDED(hr) 
+    { 
+      // If you want to know the buffer size, call GetCaps. 
+        dsbcaps.dwSize = sizeof(DSBCAPS); 
+      (*lplpDsb)-&gt;GetCaps(&amp;dsbcaps); 
+      *lpdwBufferSize = dsbcaps.dwBufferBytes; 
+      return TRUE; 
+    } 
+    } 
+  } 
+  // Failure. 
+  *lplpDsb = NULL; 
+  *lpdwBufferSize = 0; 
+  return FALSE; 
+} 
+ 
+</CODE></PRE>
+
+<P>The following example illustrates how an application might implement a custom mixer. The AppMixIntoPrimaryBuffer sample function would have to be called at regular intervals, frequently enough to prevent the sound device from repeating blocks of data. The CustomMixer function is an application-defined function that mixes several streams together, as specified in the application-defined AppStreamInfo structure, and writes the result to the specified pointer as follows:</P>
+
+<PRE class=syntax><CODE>BOOL AppMixIntoPrimaryBuffer( 
+    LPAPPSTREAMINFO lpAppStreamInfo, 
+    LPDIRECTSOUNDBUFFER lpDsbPrimary, 
+    DWORD dwDataBytes, 
+    DWORD dwOldPos, 
+    LPDWORD lpdwNewPos) 
+{ 
+  LPVOID lpvPtr1; 
+  DWORD dwBytes1; 
+  LPVOID lpvPtr2; 
+  DWORD dwBytes2; 
+  HRESULT hr; 
+  // Obtain write pointer. 
+  hr = lpDsbPrimary-&gt;Lock(dwOldPos, dwDataBytes, 
+          &amp;lpvPtr1, &amp;dwBytes1, 
+          &amp;lpvPtr2, &amp;dwBytes2, 0); 
+ 
+  // If DSERR_BUFFERLOST is returned, restore and retry lock. 
+ 
+  if (DSERR_BUFFERLOST == hr) 
+  { 
+    lpDsbPrimary-&gt;Restore(); 
+    hr = lpDsbPrimary-&gt;Lock(dwOldPos, dwDataBytes,
+            &amp;lpvPtr1, &amp;dwBytes1, 
+            &amp;lpvPtr2, &amp;dwBytes2, 0); 
+  } 
+  if SUCCEEDED(hr) 
+  { 
+    // Mix data into the returned pointers. 
+    CustomMixer(lpAppStreamInfo, lpvPtr1, dwBytes1); 
+    *lpdwNewPos = dwOldPos + dwBytes1; 
+    if (NULL != lpvPtr2) 
+    { 
+    CustomMixer(lpAppStreamInfo, lpvPtr2, dwBytes2); 
+    *lpdwNewPos = dwBytes2; // Because it wrapped around. 
+    } 
+    // Release the data back to DirectSound. 
+    hr = lpDsbPrimary-&gt;Unlock(lpvPtr1, dwBytes1, 
+            lpvPtr2, dwBytes2); 
+    if SUCCEEDED(hr) 
+    { 
+    return TRUE; 
+    } 
+  } 
+  // Lock or Unlock failed. 
+  return FALSE; 
+} 
+ </CODE></PRE>
+
+</BODY>
+</HTML>

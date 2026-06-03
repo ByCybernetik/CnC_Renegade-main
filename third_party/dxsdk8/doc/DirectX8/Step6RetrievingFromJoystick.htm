@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 6: Retrieving Data from the Joystick</TITLE>
+<META NAME="MS-HAID" CONTENT="step_6_retrieving_data_from_the_joystick_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_6_retrieving_data_from_the_joystick_dinput"></A>Step 6: Retrieving Data from the Joystick</H3>
+
+<P>Because your application is more likely concerned with the position of the joystick axes than with their movement, you probably want to retrieve immediate rather than buffered data from the device. You can do this by polling with <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicestate.htm"><B>IDirectInputDevice8::GetDeviceState</B></A>. Note that not all device drivers notify Microsoft® DirectInput® when the state of the device changes. Therefore, it is always good policy to call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_poll.htm"><B>IDirectInputDevice8::Poll</B></A> method before checking the device state.</P>
+
+<P>The Joystick application calls the following function from the Microsoft® Windows—&gt; message loop.</P>
+
+<PRE>HRESULT UpdateInputState(HWND hDlg)
+{
+    HRESULT     hr;
+    CHAR        strText[128]; // Device state text
+    DIJOYSTATE2 js;           // Direct Input joystick state 
+    CHAR*       str;
+
+    if (NULL == g_pJoystick) 
+        return S_OK;
+
+    // Poll the device to read the current state
+    hr = g_pJoystick-&gt;Poll(); 
+    if (FAILED(hr))  
+    {
+        // Attempt to reacquire joystick
+    }
+    hr = g_pJoystick-&gt;GetDeviceState(sizeof(DIJOYSTATE2), &amp;js);
+    if (FAILED(hr))
+        return hr; 
+</PRE>
+
+<P>Note the call to <B>GetDeviceState</B>. The first parameter is the size of the structure in which the data is returned, and the second parameter is the address of this structure, which is of type <A HREF="../../CPP_Ref/Structs/dijoystate2.htm"><B>DIJOYSTATE2</B></A>. This structure holds data for up to six axes, 128 buttons, and four point-of-view hats. The sample program proceeds to look at the state of all axes and buttons, and one slider. This information is then displayed in the main dialog window.</P>
+
+<P>Joystick buttons work just like keys or mouse buttons. If the high bit of the returned byte is 1, the button is pressed.</P>
+
+<P>For additional DirectInput tutorials, see <A HREF="../DirectinputCCTutorials.htm">DirectInput C/C++ Tutorials</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>D3DPOOL</TITLE>
+<META NAME="MS-HAID" CONTENT="d3dpool_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="D3DPOOL">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3dpool_graphics"></A>D3DPOOL</H1>
+
+<P>Defines the memory class that holds a resource's buffers. </P>
+
+<PRE class=syntax>typedef enum _D3DPOOL {
+    D3DPOOL_DEFAULT                 = 0,
+    D3DPOOL_MANAGED                 = 1,
+    D3DPOOL_SYSTEMMEM               = 2,
+    D3DPOOL_SCRATCH                 = 3,
+
+    D3DPOOL_FORCE_DWORD             = 0x7fffffff
+} D3DPOOL;
+</PRE>
+
+<H4>Constants</H4>
+
+<DL>
+<DT>D3DPOOL_DEFAULT</DT>
+<DD><p>Resources are placed in the memory pool most appropriate for the set of usages requested for the given resource. This is usually video memory, including both local video memory and AGP memory. The D3DPOOL_DEFAULT pool is separate from D3DPOOL_MANAGED and D3DPOOL_SYTEMMEM, and it specifies that the resource is placed in the preferred memory for device access. Note that D3DPOOL_DEFAULT never indicates that either D3DPOOL_MANAGED or D3DPOOL_SYSTEMMEM should be chosen as the memory pool type for this resource. Textures placed in the D3DPOOL_DEFAULT pool cannot be locked unless they are dynamic textures or they are private (FOURCC) driver formats. To access unlockable textures, you must use functions such as <A HREF="../Interfaces/IDirect3DDevice8/copyrects.htm"><B>IDirect3DDevice8::CopyRects</B></A> and <A HREF="../Interfaces/IDirect3DDevice8/updatetexture.htm"><B>IDirect3DDevice8::UpdateTexture</B></A>. D3DPOOL_MANAGED is probably a better choice than D3DPOOL_DEFAULT for most applications. Also note that some textures created in driver proprietary pixel formats, unknown to the Microsoft&reg; Direct3D&reg; runtime, can be locked. Also note that&mdash;unlike textures&mdash;swapchain back buffers, render targets, vertex buffers, and index buffers can be locked.</p>
+
+<p>When a device is lost, resources created using D3DPOOL_DEFAULT must be released before calling <A HREF="../Interfaces/IDirect3DDevice8/reset.htm"><B>IDirect3DDevice8::Reset</B></A>. See <A HREF="../../../../ProgrammersGuide/UsingDirect3D/AboutDevices/lostdevices.htm">Lost Devices</A> for more information.</p>
+</DD>
+
+<DT>D3DPOOL_MANAGED</DT>
+<DD>Resources are copied automatically to device-accessible memory as needed. Managed resources are backed by system memory and do not need to be recreated when a device is lost. See <A HREF="../../../../ProgrammersGuide/UsingDirect3D/AboutDevices/Resources/managingresources.htm">Managing Resources</A> for more information. Managed resources can be locked. Only the system-memory copy is directly modified. Direct3D copies your changes to driver-accessible memory as needed.</DD>
+
+<DT>D3DPOOL_SYSTEMMEM</DT>
+
+<DD>Memory that is not typically accessible by the 3-D device, but has all the same format/size restrictions as video memory. Consumes system RAM but does not reduce pageable RAM. These resources do not need to be recreated when a device is lost. Resources in this pool can be locked and can be used as the source for a <A HREF="../Interfaces/IDirect3DDevice8/copyrects.htm"><B>IDirect3DDevice8::CopyRects</B></A> or <A HREF="../Interfaces/IDirect3DDevice8/updatetexture.htm"><B>IDirect3DDevice8::UpdateTexture</B></A> operation to a memory resource created with D3DPOOL_DEFAULT.</DD>
+
+<DT>D3DPOOL_SCRATCH</DT>
+
+<DD>Resources are placed in system RAM, so you do not need to re-create them when a device is lost.  The driver does not know about these resources, therefore they are not bound by device size or format restrictions. Because of this, these resources cannot be accessed by the Direct3D device nor set as textures or render targets. However, these resources can always be created, locked, and copied.</DD>
+
+<DT>D3DPOOL_FORCE_DWORD</DT>
+
+<DD>Forces this enumeration to compile to 32 bits in size. This value is not used.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>Pools cannot be mixed for different objects contained within one resource (mip levels in a mipmap), and once a pool is chosen it cannot be changed.</P>
+
+<P>Applications should use D3DPOOL_MANAGED for most static resources because this saves the application from having to deal with lost devices. (Managed resources are restored by the runtime.) This is especially beneficial for UMA systems. Other dynamic resources are not a good match for D3DPOOL_MANAGED. In fact, index buffers and vertex buffers cannot be created using D3DPOOL_MANAGED together with D3DUSAGE_DYNAMIC.</P>
+
+<P>For dynamic textures, it is sometimes desirable to use a pair of video memory and system memory textures, allocating the video memory using D3DPOOL_DEFAULT and the system memory using D3DPOOL_SYSTEMMEM. You can lock and modify the bits of the system memory texture using a locking method. Then you can update the video memory texture using <A HREF="../Interfaces/IDirect3DDevice8/updatetexture.htm"><B>IDirect3DDevice8::UpdateTexture</B></A>.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8types.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../Interfaces/IDirect3DDevice8/createcubetexture.htm"><B>IDirect3DDevice8::CreateCubeTexture</B></A>, <A HREF="../Interfaces/IDirect3DDevice8/createindexbuffer.htm"><B>IDirect3DDevice8::CreateIndexBuffer</B></A>, <A HREF="../Interfaces/IDirect3DDevice8/createtexture.htm"><B>IDirect3DDevice8::CreateTexture</B></A>, <A HREF="../Interfaces/IDirect3DDevice8/createvolumetexture.htm"><B>IDirect3DDevice8::CreateVolumeTexture</B></A>, <A HREF="../Interfaces/IDirect3DDevice8/createvertexbuffer.htm"><B>IDirect3DDevice8::CreateVertexBuffer</B></A>, <A HREF="../Structures/d3dindexbuffer_desc.htm"><B>D3DINDEXBUFFER_DESC</B></A>, <A HREF="../Structures/d3dsurface_desc.htm"><B>D3DSURFACE_DESC</B></A>, <A HREF="../Structures/d3dvertexbuffer_desc.htm"><B>D3DVERTEXBUFFER_DESC</B></A>, <A HREF="../Structures/d3dvolume_desc.htm"><B>D3DVOLUME_DESC</B></A></P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,38 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>DDS File Layout for Volume Textures</TITLE>
+<META NAME="MS-HAID" CONTENT="dds_file_layout_for_volume_textures_graphics"></META>
+    <META NAME="MS-HKWD" CONTENT="DDS file format">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H1><A NAME="dds_file_layout_for_volume_textures_graphics"></A>DDS File Layout for Volume Textures</H1>
+
+<P>A volume texture is an extension of the standard texture for Microsoft&reg; DirectX&reg; 8.<i>x</i>, and can be defined with or without mipmaps.  If a file contains a volume texture, DDSCAPS_COMPLEX, DDSCAPS2_VOLUME, DDSD_DEPTH, and <i>dwDepth</i> should be set.   For volumes without mipmaps, each depth slice is written to the file in order.  If mipmaps are included, all depth slices for a given mipmap level are written together, with each level containing half as many slices as the previous level with a minimum of 1.  Volume textures do not support DXTn compression as of DirectX 8.0.</P>
+
+<P>For example, a 64 x 64 x 4 volume map, a pixel format of R8G8B8 (3 bytes per pixel), and all mipmap levels would contain:</P>
+
+<TABLE>
+<TR><TD>"DDS ",<BR>(64, 64, 4),<BR>(pitch=768),<BR>(pixel format=R8G8B8, bitcount=24),<BR>(mipmapcount=7),<BR>(DEPTH, TEXTURE, PITCH, COMPLEX, MIPMAP, VOLUME, RGB)</TD><TD>128 bytes</TD></TR>
+<TR><TD>64 x 64 slice 1 of 4 main image.</TD><TD>12288 bytes</TD></TR>
+<TR><TD>64 x 64 slice 2 of 4 main image.</TD><TD>12288 bytes</TD></TR>
+<TR><TD>64 x 64 slice 3 of 4 main image.</TD><TD>12288 bytes</TD></TR>
+<TR><TD>64 x 64 slice 4 of 4 main image.</TD><TD>12288 bytes</TD></TR>
+<TR><TD>32 x 32 slice 1 of 2 mipmap image.</TD><TD>3072 bytes</TD></TR>
+<TR><TD>32 x 32 slice 2 of 2 mipmap image.</TD><TD>3072 bytes</TD></TR>
+<TR><TD>16 x 16 slice 1 of 1 mipmap image.</TD><TD>768 bytes</TD></TR>
+<TR><TD>8 x 8 slice 1 of 1 mipmap image.</TD><TD>192 bytes</TD></TR>
+<TR><TD>4 x 4 slice 1 of 1 mipmap image.</TD><TD>48 bytes</TD></TR>
+<TR><TD>2 x 2 slice 1 of  1 mipmap image.</TD><TD>12 bytes</TD></TR>
+<TR><TD>1 x 1 slice 1 of 1 mipmap image.</TD><TD>4 bytes</TD></TR>
+</TABLE>
+
+</BODY>
+</HTML>

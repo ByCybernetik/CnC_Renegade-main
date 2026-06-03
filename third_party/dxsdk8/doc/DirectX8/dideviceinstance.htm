@@ -1,0 +1,407 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIDEVICEINSTANCE</TITLE>
+<META NAME="MS-HAID" CONTENT="dideviceinstance_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dideviceinstance_dinput"></A>DIDEVICEINSTANCE</H1>
+
+<P>Describes an instance of a Microsoft® DirectInput® device. This structure is used with the <A HREF="../Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A>, <A HREF="../Ifaces/IDirectInput8/idirectinput8_enumdevicesbysemantics.htm"><B>IDirectInput8::EnumDevicesBySemantics</B></A>, and <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getdeviceinfo.htm"><B>IDirectInputDevice8::GetDeviceInfo</B></A> methods.</P>
+
+<PRE class=syntax>typedef struct DIDEVICEINSTANCE { 
+    DWORD dwSize; 
+    GUID  guidInstance; 
+    GUID  guidProduct; 
+    DWORD dwDevType; 
+    TCHAR tszInstanceName[MAX_PATH]; 
+    TCHAR tszProductName[MAX_PATH];
+    GUID  guidFFDriver;
+    WORD  wUsagePage; 
+    WORD  wUsage;
+} DIDEVICEINSTANCE, *LPDIDEVICEINSTANCE; 
+ 
+typedef const DIDEVICEINSTANCE  *LPCDIDEVICEINSTANCE;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of this structure, in bytes. This member must be initialized before the structure is used.</DD>
+
+<DT><B>guidInstance</B></DT>
+
+<DD>Unique identifier for the instance of the device. An application can save the instance GUID into a configuration file and use it at a later time. Instance GUIDs are specific to a particular computer. An instance GUID obtained from one computer is unrelated to instance GUIDs on another.</DD>
+
+<DT><B>guidProduct</B></DT>
+
+<DD>Unique identifier for the product. This identifier is established by the manufacturer of the device.</DD>
+
+<DT><B>dwDevType</B></DT>
+
+<DD>Device type specifier. The least-significant byte of the device type description code specifies the device type. The next-significant byte specifies the device subtype. This value can also be combined with DIDEVTYPE_HID, which specifies a Human Interface Device (<A HREF="../../../Glossary/h.htm#hid_glos">HID</A>). </DD>
+
+<DT><B>tszInstanceName[MAX_PATH]</B></DT>
+
+<DD>Friendly name for the instance. For example, "Joystick 1."</DD>
+
+<DT><B>tszProductName[MAX_PATH]</B></DT>
+
+<DD>Friendly name for the product.</DD>
+
+<DT><B>guidFFDriver</B></DT>
+
+<DD>Unique identifier for the driver being used for force feedback. The driver's manufacturer establishes this identifier.</DD>
+
+<DT><B>wUsagePage</B></DT>
+
+<DD>If the device is a Human Interface Device (HID), this member contains the HID usage page code.</DD>
+
+<DT><B>wUsage</B></DT>
+
+<DD>If the device is a Human Interface Device (HID), this member contains the HID usage code.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>The following device types and subtypes are defined for use in the <B>dwDevType</B> member.
+
+<DL>
+<DT>DI8DEVTYPE_1STPERSON</DT>
+
+<DD>First-person action game device. The following subtypes are defined.
+
+<DL>
+<DT>DI8DEVTYPE1STPERSON_LIMITED</DT>
+
+<DD>Device that does not provide the minimum number of device objects for action mapping.</DD>
+
+<DT>DI8DEVTYPE1STPERSON_SHOOTER</DT>
+
+<DD>Device designed for first-person shooter games.</DD>
+
+<DT>DI8DEVTYPE1STPERSON_SIXDOF</DT>
+
+<DD>Device with six degrees of freedom; that is, three lateral axes and three rotational axes.</DD>
+
+<DT>DI8DEVTYPE1STPERSON_UNKNOWN</DT>
+
+<DD>Unknown subtype.
+</DD>
+</DL>
+</DD>
+
+<DT>DI8DEVTYPE_DEVICE</DT>
+
+<DD>Device that does not fall into another category.</DD>
+
+<DT>DI8DEVTYPE_DEVICECTRL</DT>
+
+<DD>Input device used to control another type of device from within the context of the application. The following subtypes are defined.
+
+<DL>
+<DT>DI8DEVTYPEDEVICECTRL_COMMSSELECTION</DT>
+
+<DD>Control used to make communications selections.</DD>
+
+<DT>DI8DEVTYPEDEVICECTRL_COMMSSELECTION_HARDWIRED</DT>
+
+<DD>Device that must use its default configuration and cannot be remapped.</DD>
+
+<DT>DI8DEVTYPEDEVICECTRL_UNKNOWN</DT>
+
+<DD>Unknown subtype.
+</DD>
+</DL>
+</DD>
+
+<DT>DI8DEVTYPE_DRIVING</DT>
+
+<DD>Device for steering. The following subtypes are defined.
+
+<DL>
+<DT>DI8DEVTYPEDRIVING_COMBINEDPEDALS</DT>
+
+<DD>Steering device that reports acceleration and brake pedal values from a single axis. </DD>
+
+<DT>DI8DEVTYPEDRIVING_DUALPEDALS</DT>
+
+<DD>Steering device that reports acceleration and brake pedal values from separate axes. </DD>
+
+<DT>DI8DEVTYPEDRIVING_HANDHELD</DT>
+
+<DD>Hand-held steering device. </DD>
+
+<DT>DI8DEVTYPEDRIVING_LIMITED</DT>
+
+<DD>Steering device that does not provide the minimum number of device objects for action mapping.</DD>
+
+<DT>DI8DEVTYPEDRIVING_THREEPEDALS</DT>
+
+<DD>Steering device that reports acceleration, brake, and clutch pedal values from separate axes. 
+</DD>
+</DL>
+</DD>
+
+<DT>DI8DEVTYPE_FLIGHT</DT>
+
+<DD>Controller for flight simulation. The following subtypes are defined.
+
+<DL>
+<DT>DI8DEVTYPEFLIGHT_LIMITED</DT>
+
+<DD>Flight controller that does not provide the minimum number of device objects for action mapping.</DD>
+
+<DT>DI8DEVTYPEFLIGHT_RC </DT>
+
+<DD>Flight device based on a remote control for model aircraft.</DD>
+
+<DT>DI8DEVTYPEFLIGHT_STICK</DT>
+
+<DD>Joystick. </DD>
+
+<DT>DI8DEVTYPEFLIGHT_YOKE</DT>
+
+<DD>Yoke.
+</DD>
+</DL>
+</DD>
+
+<DT>DI8DEVTYPE_GAMEPAD</DT>
+
+<DD>Gamepad. The following subtypes are defined.
+
+<DL>
+<DT>DI8DEVTYPEGAMEPAD_LIMITED</DT>
+
+<DD>Gamepad that does not provide the minimum number of device objects for action mapping.</DD>
+
+<DT>DI8DEVTYPEGAMEPAD_STANDARD</DT>
+
+<DD>Standard gamepad that provides the minimum number of device objects for action mapping.</DD>
+
+<DT>DI8DEVTYPEGAMEPAD_TILT</DT>
+
+<DD>Gamepad that can report x-axis and y-axis data based on the attitude of the controller.
+</DD>
+</DL>
+</DD>
+
+<DT>DI8DEVTYPE_JOYSTICK</DT>
+
+<DD>Joystick. The following subtypes are defined.
+
+<DL>
+<DT>DI8DEVTYPEJOYSTICK_LIMITED</DT>
+
+<DD>Joystick that does not provide the minimum number of device objects for action mapping.</DD>
+
+<DT>DI8DEVTYPEJOYSTICK_STANDARD</DT>
+
+<DD>Standard joystick that provides the minimum number of device objects for action mapping.
+</DD>
+</DL>
+</DD>
+
+<DT>DI8DEVTYPE_KEYBOARD</DT>
+
+<DD>Keyboard or keyboard-like device. The following subtypes are defined.
+
+<DL>
+<DT>DI8DEVTYPEKEYBOARD_UNKNOWN</DT>
+
+<DD>Subtype could not be determined.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_PCXT</DT>
+
+<DD>IBM PC/XT 83-key keyboard.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_OLIVETTI</DT>
+
+<DD>Olivetti 102-key keyboard.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_PCAT</DT>
+
+<DD>IBM PC/AT 84-key keyboard.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_PCENH</DT>
+
+<DD>IBM PC Enhanced 101/102-key or Microsoft Natural® keyboard.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_NOKIA1050</DT>
+
+<DD>Nokia 1050 keyboard.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_NOKIA9140</DT>
+
+<DD>Nokia 9140 keyboard.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_NEC98</DT>
+
+<DD>Japanese NEC PC98 keyboard.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_NEC98LAPTOP</DT>
+
+<DD>Japanese NEC PC98 laptop keyboard.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_NEC98106</DT>
+
+<DD>Japanese NEC PC98 106-key keyboard.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_JAPAN106</DT>
+
+<DD>Japanese 106-key keyboard.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_JAPANAX</DT>
+
+<DD>Japanese AX keyboard.</DD>
+
+<DT>DI8DEVTYPEKEYBOARD_J3100</DT>
+
+<DD>Japanese J3100 keyboard.
+</DD>
+</DL>
+</DD>
+
+<DT>DI8DEVTYPE_MOUSE</DT>
+
+<DD>A mouse or mouse-like device (such as a trackball). The following subtypes are defined.
+
+<DL>
+<DT>DI8DEVTYPEMOUSE_ABSOLUTE</DT>
+
+<DD>Mouse that returns absolute axis data.</DD>
+
+<DT>DI8DEVTYPEMOUSE_FINGERSTICK</DT>
+
+<DD>Fingerstick.</DD>
+
+<DT>DI8DEVTYPEMOUSE_TOUCHPAD</DT>
+
+<DD>Touchpad.</DD>
+
+<DT>DI8DEVTYPEMOUSE_TRACKBALL</DT>
+
+<DD>Trackball.</DD>
+
+<DT>DI8DEVTYPEMOUSE_TRADITIONAL</DT>
+
+<DD>Traditional mouse.</DD>
+
+<DT>DI8DEVTYPEMOUSE_UNKNOWN</DT>
+
+<DD>Subtype could not be determined.
+</DD>
+</DL>
+</DD>
+
+<DT>DI8DEVTYPE_REMOTE</DT>
+
+<DD>Remote-control device. The following subtype is defined.
+
+<DL>
+<DT>DI8DEVTYPEREMOTE_UNKNOWN</DT>
+
+<DD>Subtype could not be determined.
+</DD>
+</DL>
+</DD>
+
+<DT>DI8DEVTYPE_SCREENPOINTER</DT>
+
+<DD>Screen pointer. The following subtypes are defined.
+
+<DL>
+<DT>DI8DEVTYPESCREENPTR_UNKNOWN</DT>
+
+<DD>Unknown subtype.</DD>
+
+<DT>DI8DEVTYPESCREENPTR_LIGHTGUN</DT>
+
+<DD>Light gun.</DD>
+
+<DT>DI8DEVTYPESCREENPTR_LIGHTPEN</DT>
+
+<DD>Light pen.</DD>
+
+<DT>DI8DEVTYPESCREENPTR_TOUCH</DT>
+
+<DD>Touch screen.
+</DD>
+</DL>
+</DD>
+
+<DT>DI8DEVTYPE_SUPPLEMENTAL</DT>
+
+<DD>Specialized device with functionality unsuitable for the main control of an application, such as pedals used with a wheel. The following subtypes are defined.
+
+<DL>
+<DT>DI8DEVTYPESUPPLEMENTAL_2NDHANDCONTROLLER</DT>
+
+<DD>Secondary handheld controller.</DD>
+
+<DT>DI8DEVTYPESUPPLEMENTAL_COMBINEDPEDALS</DT>
+
+<DD>Device whose primary function is to report acceleration and brake pedal values from a single axis. </DD>
+
+<DT>DI8DEVTYPESUPPLEMENTAL_DUALPEDALS</DT>
+
+<DD>Device whose primary function is to report acceleration and brake pedal values from separate axes. </DD>
+
+<DT>DI8DEVTYPESUPPLEMENTAL_HANDTRACKER</DT>
+
+<DD>Device that tracks hand movement.</DD>
+
+<DT>DI8DEVTYPESUPPLEMENTAL_HEADTRACKER</DT>
+
+<DD>Device that tracks head movement.</DD>
+
+<DT>DI8DEVTYPESUPPLEMENTAL_RUDDERPEDALS</DT>
+
+<DD>Device with rudder pedals.</DD>
+
+<DT>DI8DEVTYPESUPPLEMENTAL_SHIFTER</DT>
+
+<DD>Device that reports gear selection from an axis. </DD>
+
+<DT>DI8DEVTYPESUPPLEMENTAL_SHIFTSTICKGATE</DT>
+
+<DD>Device that reports gear selection from button states. </DD>
+
+<DT>DI8DEVTYPESUPPLEMENTAL_SPLITTHROTTLE</DT>
+
+<DD>Device whose primary function is to report at least two throttle values. It may have other controls.</DD>
+
+<DT>DI8DEVTYPESUPPLEMENTAL_THREEPEDALS</DT>
+
+<DD>Device whose primary function is to report acceleration, brake, and clutch pedal values from separate axes. </DD>
+
+<DT>DI8DEVTYPESUPPLEMENTAL_THROTTLE</DT>
+
+<DD>Device whose primary function is to report a single throttle value. It may have other controls.</DD>
+
+<DT>DI8DEVTYPESUPPLEMENTAL_UNKNOWN</DT>
+
+<DD>Unknown subtype.
+</DD>
+</DL>
+</DD>
+</DL>
+
+<P>Versions of DirectInput earlier than Microsoft DirectX® 8.0 have a somewhat different scheme of device types and subtypes. See the DIDEVTYPExxx defines in Dinput.h.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

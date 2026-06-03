@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIACTION</TITLE>
+<META NAME="MS-HAID" CONTENT="diaction_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="diaction_dinput"></A>DIACTION</H1>
+
+<P>Describes a mapping of one game action to one device semantic. An array of <B>DIACTION</B> structures is contained by a <A HREF="diactionformat.htm"><B>DIACTIONFORMAT</B></A> structure.</P>
+
+<PRE class=syntax>typedef struct _DIACTION {
+    UINT_PTR    uAppData;
+    DWORD       dwSemantic;
+    DWORD       dwFlags;
+    union {
+        LPCTSTR lptszActionName;
+        UINT    uResIdString;
+    };
+    GUID        guidInstance;
+    DWORD       dwObjID;
+    DWORD       dwHow;
+} DIACTION, *LPDIACTION;
+ 
+typedef const DIACTION *LPCDIACTION;
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>uAppData</B></DT>
+
+<DD>Address of an application-defined <B>UINT</B> value to be returned to the application by <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A> when the state of the control associated with the action changes. This value is returned in the <B>uAppData</B> member of the <A HREF="dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structure. It is typically an identifier for the application-specific action associated with the device object, but can also be a function pointer. </DD>
+
+<DT><B>dwSemantic</B></DT>
+
+<DD>For a joystick, a predefined action mapping constant for this application genre representing a virtual control or a constant for a control not defined in the genre. For a keyboard, mouse, or Microsoft® DirectPlay® voice device, a constant that represents a particular device object. See <A HREF="../ActionMapConsts/action_mapping_constants.htm">Action Mapping Constants</A>.</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>Flags used to request specific attributes or processing. Can be zero or one or more of the following values.
+
+<DL>
+<DT>DIA_APPFIXED</DT>
+
+<DD>The action cannot be remapped by Microsoft DirectInput®.</DD>
+
+<DT>DIA_APPMAPPED</DT>
+
+<DD>The <B>dwObjID</B> member is valid, and <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_buildactionmap.htm"><B>IDirectInputDevice8::BuildActionMap</B></A> will not override the application-defined mapping.</DD>
+
+<DT>DIA_APPNOMAP</DT>
+
+<DD>This action is not to be mapped.</DD>
+
+<DT>DIA_FORCEFEEDBACK</DT>
+
+<DD>The action must be mapped to an actuator or trigger.</DD>
+
+<DT>DIA_NORANGE</DT>
+
+<DD>The default range is not to be set for this action. This flag can be set only for absolute axis actions.
+</DD>
+</DL>
+</DD>
+
+<DT><B>lptszActionName</B></DT>
+
+<DD>Application-defined name of the action. This string is displayed by the device property sheet when <A HREF="../Ifaces/IDirectInput8/idirectinput8_configuredevices.htm"><B>IDirectInput8::ConfigureDevices</B></A> is called.</DD>
+
+<DT><B>uResIdString</B></DT>
+
+<DD>Resource identifier for the string for this action. The module instance for this resource is specified in the <B>hInstString</B> member of the <A HREF="diactionformat.htm"><B>DIACTIONFORMAT</B></A> structure that contains this structure.</DD>
+
+<DT><B>guidInstance</B></DT>
+
+<DD>Device instance GUID if a specific device is requested. Otherwise GUID_NULL. </DD>
+
+<DT><B>dwObjID</B></DT>
+
+<DD>Control identifier. Use the <A HREF="../Macros/didft_getinstance.htm"><B>DIDFT_GETINSTANCE</B></A> and <A HREF="../Macros/didft_gettype.htm"><B>DIDFT_GETTYPE</B></A> macros to retrieve the instance and type from this value.</DD>
+
+<DT><B>dwHow</B> </DT>
+
+<DD>When the structure is returned by <B>IDirectInputDevice8::BuildActionMap</B>, this member receives a value to indicate the mapping mechanism used by DirectInput to configure the action. The following values are defined.
+
+<DL>
+<DT>DIAH_APPREQUESTED</DT>
+
+<DD>The mapping was configured by the application, which specified the device (<B>guidInstance</B>) and device object (<B>dwObjID</B>) when calling <B>BuildActionMap</B>. </DD>
+
+<DT>DIAH_DEFAULT</DT>
+
+<DD>The mapping was determined by DirectInput in the absence of other mapping information.</DD>
+
+<DT>DIAH_ERROR</DT>
+
+<DD>An error occurred. The action cannot be matched to a control on the device. The action will be ignored when the action map is set. </DD>
+
+<DT>DIAH_HWAPP</DT>
+
+<DD>The mapping was specified by the hardware manufacturer for this game.</DD>
+
+<DT>DIAH_HWDEFAULT</DT>
+
+<DD>The mapping was specified by the hardware manufacturer for this genre. </DD>
+
+<DT>DIAH_UNMAPPED</DT>
+
+<DD>No suitable device object was found.</DD>
+
+<DT>DIAH_USERCONFIG</DT>
+
+<DD>The mapping was configured by the user. 
+</DD>
+</DL>
+
+
+<P>This member is ignored when the action map is passed to <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setactionmap.htm"><B>IDirectInputDevice8::SetActionMap</B></A>.
+</DD>
+</DL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../Ifaces/IDirectInput8/idirectinput8_enumdevicesbysemantics.htm"><B>IDirectInput8::EnumDevicesBySemantics</B></A>, <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setactionmap.htm"><B>IDirectInputDevice8::SetActionMap</B></A>, <A HREF="../Ifaces/IDirectInput8/idirectinput8_configuredevices.htm"><B>IDirectInput8::ConfigureDevices</B></A>, <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_buildactionmap.htm"><B>IDirectInputDevice8::BuildActionMap</B></A>, <A HREF="../../Using/ActionMap/ActionMapping.htm">Action Mapping</A></P>
+
+</BODY>
+</HTML>

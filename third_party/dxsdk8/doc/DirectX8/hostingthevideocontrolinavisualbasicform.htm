@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Hosting the Video Control in a Visual Basic Form</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="hostingthevideocontrolinavisualbasicform"></A><SUP></SUP>Hosting the Video Control in a Visual Basic Form</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>This article shows how to use the Video Control to tune to a station using Visual Basic. First, create a project and add the following references:
+
+<UL type=disc>
+	<LI>MS Video Control 1.0 Type Library</LI>
+
+	<LI>Microsoft Tuner 1.0 Type Library</LI>
+</UL>
+
+<P>Also add the Video Control type library as a component. Draw the video control on your form and give it a name; for example, VidControl. To tune to a channel, do the following:
+
+<OL>
+	<LI>Obtain a tune request, as an <A HREF="itunerequestobjectvb.htm"><B>ITuneRequest</B></A> interface. This interface provides polymorphism across network types. Depending on the network, the underlying object may be an <A HREF="iatscchanneltunerequestobjectvb.htm"><B>IATSCChannelTuneRequest</B></A> object, an <A HREF="idvbtunerequestobjectvb.htm"><B>IDVBTuneRequest</B></A> object, or some other type.</LI>
+
+	<LI>Call the <B>View</B> method on the Video Control, using the tune request as the argument.</LI>
+
+	<LI>Call the <B>Run</B> method on the Video Control.</LI>
+</OL>
+
+<P>In step 1, it is preferable to get the tune request from the Guide Store. That way, the application does not need to handle any details related to the network type. However, you can construct a tune request from scratch if you know the particular network type that you want to support. Do the following:
+
+<OL>
+	<LI>Create the <A HREF="systemtuningspacesobjectvb.htm"><B>SystemTuningSpaces</B></A> collection.</LI>
+
+	<LI>Create a new tune request by calling <A HREF="ituningspacecreatetunerequestvb.htm"><B>ITuningSpace.CreateTuneRequest</B></A> on one of the tuning spaces in the collection. </LI>
+
+	<LI>For ATSC and DVB tuning, create a locator object, and assign it to the tune request’s <A HREF="itunerequestlocatorvb.htm"><B>ITuneRequest.Locator</B></A> property.</LI>
+
+	<LI>Set the appropriate properties on the tune request and the locator. These will depend on the network type.</LI>
+</OL>
+
+<P>For example, the following procedure tunes to ATSC channel 46 when the form loads:</P>
+
+<PRE class=syntax><CODE>Private Sub Form_Load()
+    Dim objTSContainer As New SystemTuningSpaces
+    Dim objTuneRequest As IATSCChannelTuneRequest
+    Dim objLocator As New ATSCLocator
+
+    Set objTuneRequest = objTSContainer("ATSC").CreateTuneRequest
+    objLocator.PhysicalChannel = 46
+    objTuneRequest.Locator = objLocator
+
+    VidControl.View objTuneRequest
+    VidControl.Run
+End Sub
+</CODE></PRE>
+
+<P>The previous example specifies a tuning space in the <B>SystemTuningSpaces</B> collection by its unique name (“ATSC” in this example). You can also use a <CODE>For...Each</CODE> loop to iterate through the collection. For example, the following code populates a list box with the names of all the available tuning spaces: </P>
+
+<PRE class=syntax><CODE>For Each tunespace In objTSContainer
+    TuneName = tunespace.UniqueName + " (" + tunespace.FriendlyName + ")"
+    List1.AddItem TuneName
+Next
+</CODE></PRE>
+
+<P>Analog cable does not require a locator object. The next example tunes to NTSC analog cable, channel 6: </P>
+
+<PRE class=syntax><CODE>Dim objTSContainer As New SystemTuningSpaces
+Dim objTuneRequest As IChannelTuneRequest
+
+Set objTuneRequest = objTSContainer("Cable").CreateTuneRequest
+objTuneRequest.Channel = 6
+
+VidControl.View objTuneRequest
+VidControl.Run
+</CODE></PRE>
+
+<P>As these examples show, when the application builds a tune request, it must target specific network types. If it always gets the tune request from the Guide Store, it will function with any supported network type. </P>
+
+<P>To change channels within the same network type, simply submit another tune request to the Video Control by calling <A HREF="vidctlview.htm"><B>MSVidCtl.View</B></A>. </P>
+
+<P>&nbsp;</P>
+
+</BODY>
+</HTML>

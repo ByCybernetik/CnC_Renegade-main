@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectDrawVideo::SetDirectDraw</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idirectdrawvideosetdirectdraw"></A><SUP></SUP>IDirectDrawVideo::SetDirectDraw</H3>
+
+<P>The <B>SetDirectDraw</B> method passes the <B>IDirectDraw</B> interface to a loaded driver. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetDirectDraw(
+</B>  <B>LPDIRECTDRAW</B> <I>pDirectDraw</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pDirectDraw</I></P>
+
+<P class=indent>Pointer to the <B>IDirectDraw</B> interface to be passed. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>To have the renderer release a DirectDraw interface previously passed in through <B>SetDirectDraw</B>, an application can call <B>SetDirectDraw</B> and pass in NULL. However, the renderer will continue using that DirectDraw interface until it is disconnected. Therefore, calling <B>SetDirectDraw</B> with a null parameter does not make the renderer stop using it immediately. </P>
+
+<P>This method was created because only one instance of <B>IDirectDraw</B> could be loaded per process in versions of DirectDraw prior to DirectX 7.0. If you are using DirectX 7.0 or later, you never need to call this method. If an application wanted to load <B>IDirectDraw</B> but allow the Video Renderer to also allocate surfaces, the application could open <B>IDirectDraw</B> itself and then pass the interface to the loaded driver through <B>IDirectDrawVideo::SetDirectDraw</B>. Alternatively, the application could let the renderer load DirectDraw and then obtain a reference-incremented interface to it through <A HREF="idirectdrawvideogetdirectdraw.htm"><B>IDirectDrawVideo::GetDirectDraw</B></A>. Because DirectShow ships with the most recently shipped version of DirectDraw, however, this method is not required unless the application wants to change display modes itself and pass in a DirectDraw object, which the renderer can then use to allocate surfaces. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idirectdrawvideointerface.htm"><B>IDirectDrawVideo</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

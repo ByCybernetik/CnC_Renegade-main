@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>About Compression Filters</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="aboutcompressionfilters"></A><SUP></SUP>About Compression Filters</H3>
+
+<P>A <I>compression filter</I> is a specialized type of transform filter. Compression filters (compressors) accept data, use a compression scheme to transform the data, and pass the compressed data downstream. </P>
+
+<P>Microsoft DirectShow includes an <A HREF="avicompressorfilter.htm">AVI Compressor</A> filter and an <A HREF="acmwrapperfilter.htm">ACM Wrapper</A> filter, which will use any Microsoft Video for Windows® video or audio <nobr><a ID="PopUp" HREF="#directshow:codec" CLASS="PopLink"><U>codec</U></a></nobr> to compress data. You can write your own compressor filter if you need to compress data in a format that isn't supported by the default filters that DirectShow provides. </P>
+
+<P>To begin writing a compression filter, write a transform filter that includes one input pin and one output pin. For more information about writing a transform filter, see the following sections: 
+
+<UL type=disc>
+	<LI><A HREF="creatingatransformfilter.htm">Creating a Transform Filter</A> </LI>
+
+	<LI><A HREF="usingthectransformfilterandctransinplacefilter.htm">Using the <B>CTransformFilter</B> and <B>CTransInPlaceFilter</B> Transform Base Classes</A> </LI>
+
+	<LI><A HREF="connectingtransformfilters.htm">Connecting Transform Filters</A> 
+<P class=tl>After you've written a transform filter, you should review the following points when completing your compression filter: </P></LI>
+
+	<LI>Register your filter. 
+<P class=tl>Register your compression filter by using the <A HREF="amoviedllregisterserver2.htm"><B>AMovieDllRegisterServer2</B></A> function. This enables applications to enumerate your filter with all the other compression filters on the system. </P></LI>
+
+	<LI>Implement the recommended compressor interfaces. 
+<P class=tl>It is strongly recommended that you implement the <A HREF="iamstreamconfiginterface.htm"><B>IAMStreamConfig</B></A> interface on the output pin of all compression filters and <A HREF="iamvideocompressioninterface.htm"><B>IAMVideoCompression</B></A> on the output pin of video compressors so that applications can access the compression features of your filter. </P></LI>
+</UL>
+
+<P class=indent><B>IAMStreamConfig</B> enables you to inform applications about the formats to which you can compress data, and enables the application to configure your compressor to compress to a particular data type. </P>
+
+<P class=indent><B>IAMVideoCompression</B> enables an application set video-specific settings, like key-frame frequency, that do not appear in the <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure. </P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Playing Karaoke Audio Streams</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="playingkaraokeaudiostreamsc"></A><SUP></SUP>Playing Karaoke Audio Streams</H3>
+
+<P>The DVD Navigator can play DVD-Video discs with karaoke audio streams, but karaoke playback also requires a decoder that supports multichannel karaoke mixing. Specifically, the decoder must support the <A HREF="dvdkaraokepropertyset.htm">DVD Karaoke Property Set</A> (AM_PROPERTY_DVDKARAOKE).</P>
+
+<P>Karaoke discs are a type of DVD-Video disc and have the same navigation structure. Songs are generally formatted as titles, and titles can be grouped into title sets based on performer, musical style, or other criteria. The main difference between karaoke and other types of DVD-Videos is the audio stream. Karaoke discs all contain multichannel audio, usually Dolby AC-3. Channels 0 and 1 always contain the background instrumental music, while channels 2 through 5 can each contain any combination of guide vocals, guide melodies, and sound effects. A karaoke application can control the volume and destination speaker for each auxiliary channel. </P>
+
+<P>When the DVD Navigator detects karaoke content on a disc and goes into karaoke mode, it informs the decoder, which then should mute the upper three channels (the auxiliary channels) until any or all of them are explicitly turned on by an application. The basic tasks of a karaoke application are to:
+
+<OL>
+	<LI>Determine the number of auxiliary channels and their contents using <A HREF="idvdinfo2interface.htm"><B>IDvdInfo2</B></A> methods. </LI>
+
+	<LI>Provide a user interface that displays the channel contents and enables users to turn any auxiliary channel on or off at any time, using <A HREF="idvdcontrol2selectkaraokeaudiopresentationmode.htm"><B>IDvdControl2::SelectKaraokeAudioPresentationMode</B></A>. </LI>
+</OL>
+
+<P>These steps are illustrated in the DVD Sample application in DVDCore.cpp in the <B>GetAudioAttributes</B> method. </P>
+
+</BODY>
+</HTML>

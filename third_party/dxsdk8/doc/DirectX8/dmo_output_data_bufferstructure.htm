@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMO_OUTPUT_DATA_BUFFER Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="dmo_output_data_bufferstructure"></A><SUP></SUP>DMO_OUTPUT_DATA_BUFFER Structure</H3>
+
+<P>The <B>DMO_OUTPUT_DATA_BUFFER</B> structure describes an output buffer used by a Microsoft DirectX Media Object (DMO).</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMO_OUTPUT_DATA_BUFFER {
+    IMediaBuffer *pBuffer;
+    DWORD dwStatus;
+    REFERENCE_TIME rtTimestamp; 
+    REFERENCE_TIME rtTimelength;
+} DMO_OUTPUT_DATA_BUFFER, *PDMO_OUTPUT_DATA_BUFFER;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>pBuffer</B></P>
+
+<P class=indent>[in] Pointer to the <A HREF="imediabufferinterface.htm"><B>IMediaBuffer</B></A> interface of a buffer allocated by the application.</P>
+
+<P class=dt><B>dwStatus</B></P>
+
+<P class=indent>[out] Status flags. After processing output, the DMO sets this member to a bitwise combination of zero or more <A HREF="dmo_output_data_buffer_flagsenumeration.htm"><B>DMO_OUTPUT_DATA_BUFFER_FLAGS</B></A> flags.</P>
+
+<P class=dt><B>rtTimestamp</B></P>
+
+<P class=indent>[out] Time stamp that specifies the start time of the data in the buffer. If the buffer has a valid time stamp, the DMO sets this member and also sets the <B>DMO_OUTPUT_DATA_BUFFER</B>F_TIME flag in the <B>dwStatus</B> member. Otherwise, ignore this member.</P>
+
+<P class=dt><B>rtTimelength</B></P>
+
+<P class=indent>[out] Reference time specifying the length of the data in the buffer. If the DMO sets this member to a valid value, it also sets the <B>DMO_OUTPUT_DATA_BUFFER</B>F_TIMELENGTH flag in the <B>dwStatus</B> member. Otherwise, ignore this member.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imediaobjectprocessoutput.htm"><B>IMediaObject::ProcessOutput</B></A> </LI>
+
+	<LI><A HREF="dmostructures.htm">DMO Structures</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

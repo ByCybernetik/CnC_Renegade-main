@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDMOVideoOutputOptimizations::GetCurrentSampleRequirements</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="idmovideooutputoptimizationsgetcurrentsamplerequirements"></A><SUP></SUP>IDMOVideoOutputOptimizations::GetCurrentSampleRequirements</H3>
+
+<P>The <B>GetCurrentSampleRequirements</B> method retrieves the optimization features required to process the next sample, given the features already agreed to by the application.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetCurrentSampleRequirements(
+</B>    <B>ULONG</B> <I>ulOutputStreamIndex</I><B>,</B>
+    <B>DWORD*</B> <I>pdwRequestedFeatures</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ulOutputStreamIndex</I></P>
+
+<P class=indent>Zero-based index of an output stream on the DMO.</P>
+
+<P class=dt><I>pdwRequestedFeatures</I></P>
+
+<P class=indent>Pointer to a variable that receives the required features. The returned value is a bitwise combination of zero or more flags from the <A HREF="dmo_video_output_stream_flagsenumeration.htm"><B>DMO_VIDEO_OUTPUT_STREAM_FLAGS</B></A> enumeration.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return Code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMO_E_INVALIDSTREAMINDEX</TD>
+<TD width=50%>Invalid stream index</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>After an application calls the <A HREF="idmovideooutputoptimizationssetoperationmode.htm"><B>IDMOVideoOutputOptimizations::SetOperationMode</B></A> method, it must provide all the features it has agreed to. However, the DMO might not require every feature on every sample. This method enables the DMO to waive an agreed-upon feature for one sample.</P>
+
+<P>Before processing a sample, the application can call this method. If the DMO does not require a given feature in order to process the next sample, it omits the corresponding flag from the <I>pdwRequestedFeatures</I> parameter. For the next sample only, the application can ignore the feature. The results of this method are valid only for the next call to the <A HREF="imediaobjectprocessoutput.htm"><B>IMediaObject::ProcessOutput</B></A> method.</P>
+
+<P>The DMO will return only the flags that were agreed to in the <B>SetOperationMode</B> method. In other words, you cannot dynamically enable new features with this method.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="idmovideooutputoptimizationsinterface.htm"><B>IDMOVideoOutputOptimizations</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

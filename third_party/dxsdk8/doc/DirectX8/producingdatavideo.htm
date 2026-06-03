@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Producing Data in a Capture Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="producingdatavideo"></A><SUP></SUP>Producing Data in a Capture Filter</H3>
+
+<P class=blue><B>State Changes</B></P>
+
+<P>A capture filter should produce data only when the filter is running. Do not send data from your pins when the filter is paused. Also, return VFW_S_CANT_CUE from the <A HREF="cbasefiltergetstate.htm"><B>CBaseFilter::GetState</B></A> method when the filter is paused. This return code informs the Filter Graph Manager that it should not wait for any data from your filter while the filter is paused. For more information, see <A HREF="filterstates.htm">Filter States</A>.</P>
+
+<P>The following code shows how to implement the <B>GetState</B> method:</P>
+
+<PRE class=syntax><CODE>CMyVidcapFilter::GetState(DWORD dw, FILTER_STATE *State)
+{
+    *State = m_State;
+    if (m_State == State_Paused)
+        return VFW_S_CANT_CUE;
+    else
+        return S_OK;
+}
+</CODE></PRE>
+
+<P class=blue><B>Controlling Individual Streams</B></P>
+
+<P>A capture filter's output pins should support the <A HREF="iamstreamcontrolinterface.htm"><B>IAMStreamControl</B></A> interface, so that an application can turn each pin on or off individually. For example, an application can preview without capturing, and then switch to capture mode without rebuilding the filter graph. You can use the <A HREF="cbasestreamcontrolclass.htm"><B>CBaseStreamControl</B></A> class to implement this interface.</P>
+
+<P class=blue><B>Time Stamps</B></P>
+
+<P>When the filter captures a sample, <nobr><a ID="PopUp" HREF="#directshow:time_stamp" CLASS="PopLink"><U>time stamp</U></a></nobr> the sample with the current reference time. The end time is the start time plus the duration. For example, if the filter is capturing at ten samples per second, and reference time is 200,000,000 units when the filter captures the sample, the time stamps should be 200000000 and 201000000. (There are 10,000,000 units per second.) Use the <A HREF="ireferenceclockgettime.htm"><B>IReferenceClock::GetTime</B></A> method to get the current reference time, and the <A HREF="imediasamplesettime.htm"><B>IMediaSample::SetTime</B></A> method to set the time stamps. </P>
+
+<P>Time stamps must always increase from one sample to the next. This is true even when the filter pauses. If the filter runs, pauses, and then runs again, the first sample after the pause must have a larger time stamp than the last sample before the pause.</P>
+
+<P>Samples from the preview pin should not have time stamps, however. Preview samples always reach the renderer slightly after the time of capture, so the renderer will treat them as late samples. This might cause the renderer to drop samples, in a futile attempt to catch up. Note that the <A HREF="iamstreamcontrolinterface.htm"><B>IAMStreamControl</B></A> interface requires the pin to keep track of sample times. For a preview pin, you might need to modify the implementation so that it does not rely on time stamps.</P>
+
+<P>Depending on the data you are capturing, it might be appropriate to set the media time on the samples. </P>
+
+<P>For more information, see <A HREF="timeandclocksindirectshow.htm">Time and Clocks in DirectShow</A>.</P>
+
+</BODY>
+</HTML>

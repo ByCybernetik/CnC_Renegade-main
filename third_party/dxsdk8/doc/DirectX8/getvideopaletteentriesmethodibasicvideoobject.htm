@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IBasicVideo2.GetVideoPaletteEntries</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="getvideopaletteentriesmethodibasicvideoobject"></A><SUP></SUP>IBasicVideo2.GetVideoPaletteEntries</H3>
+
+<P>The <B>GetVideoPaletteEntries</B> method retrieves the palette colors for the video. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><I>objVideo</I><B>.GetVideoPaletteEntries</B>(
+    <I>StartIndex <B>As</B> </I><B>Long</B><I>, </I>
+<I>    Entries <B>As</B> </I><B>Long</B><I>, </I>
+<I>    </I><B>ByRef </B><I>Retrieved <B>As</B> </I><B>Long</B><I>, </I>
+<I>    </I><B>ByRef </B><I>Palette <B>As</B> </I><B>Long)</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>StartIndex </I></P>
+
+<P class=indent>Start index for the palette. </P>
+
+<P class=dt><I>Entries </I></P>
+
+<P class=indent>Number of palette entries to retrieve. </P>
+
+<P class=dt><I>Retrieved </I></P>
+
+<P class=indent>Variable that receives the number of entries returned in <I>Palette</I>. </P>
+
+<P class=dt><I>Palette </I></P>
+
+<P class=indent>Variable that receives the palette entries. Set this parameter equal to the first element in an array of type <B>Long</B>. Treat the returned values as <B>PALETTEENTRY</B> structures. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>This method does not return a value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The method fails if no palette is available. This can occur if the bit depth of the display is too high.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<PRE class=syntax><CODE>Dim Retrieved As Long, Palette(16) As Long
+Dim blue As Byte, red As Byte, green As Byte
+iVideo.GetVideoPaletteEntries 0, 16, Retrieved, Palette(0)
+For i = 0 To Retrieved - 1
+    red = Palette(i) And &amp;HFF
+    green = (Palette(i) And &amp;HFF00&amp;) / 256
+    blue = (Palette(i) And &amp;HFF0000) / 65536
+Next
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="ibasicvideoobject.htm"><B>IBasicVideo2 </B>Object</A></LI>
+</UL>
+
+</BODY>
+</HTML>

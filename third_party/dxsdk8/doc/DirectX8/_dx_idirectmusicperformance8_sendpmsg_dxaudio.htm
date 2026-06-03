@@ -1,0 +1,263 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::SendPMsg</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_sendpmsg_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::SendPMsg</H3>
+
+<P>The <B>SendPMsg </B>method sends a performance message. This method is called by tracks when they are played. It might also be called by a tool to inject new data into a performance.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SendPMsg(
+  DMUS_PMSG* </B><I>pPMSG</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pPMSG</I></P>
+
+<P class=indent>Message allocated by <A HREF="_dx_idirectmusicperformance8_allocpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::AllocPMsg</B></A>.&nbsp; This structure is of a type derived from <A HREF="_dx_dmus_pmsg_dxaudio.htm"><B>DMUS_PMSG</B></A>.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_no_master_clock_dxaudio">DMUS_E_NO_MASTER_CLOCK</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_already_sent_dxaudio">DMUS_E_ALREADY_SENT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_invalidarg_dxaudio">E_INVALIDARG</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <B>dwFlag<I>s</I> </B>member (see <A HREF="_dx_dmus_pmsg_dxaudio.htm"><B>DMUS_PMSG</B></A>) must contain either DMUS_PMSGF_MUSICTIME or DMUS_PMSGF_REFTIME, depending on whether the time stamp is in <B>rtTime</B> or <B>mtTime</B>. The <B>dwFlags</B> member should also contain the appropriate delivery type&#0151;DMUS_PMSGF_TOOL_QUEUE, DMUS_PMSGF_TOOL_ATTIME, or DMUS_PMSGF_TOOL_IMMEDIATE&#0151;depending on the type of message. If none is selected, DMUS_PMSGF_TOOL_IMMEDIATE is used by default.</P>
+
+<P>If the time of the message is set to 0 and the <B>dwFlags</B> member contains DMUS_PMSGF_REFTIME, it is assumed that this message is cued to go out immediately.</P>
+
+<P>In most cases, the <A HREF="_dx_idirectmusicgraph8_stamppmsg_dxaudio.htm"><B>IDirectMusicGraph8::StampPMsg</B></A> method should be called on the message before <B>SendPMsg</B> is called. If the message is not stamped, it is not delivered to any tools implemented by the application, and might not play on the correct performance channel. If you want the message to pass only through the performance toolgraph, obtain the <A HREF="_dx_idirectmusicgraph8_dxaudio.htm"><B>IDirectMusicGraph8</B></A> interface by calling <B>IDirectMusicPerformance8::QueryInterface</B>. Otherwise, obtain it by calling <B>IDirectMusicSegment8::QueryInterface</B>. Do not attempt to obtain the interface by calling <A HREF="_dx_idirectmusicperformance8_getgraph_dxaudio.htm"><B>IDirectMusicPerformance8::GetGraph</B></A> or <A HREF="_dx_idirectmusicsegment8_getgraph_dxaudio.htm"><B>IDirectMusicSegment8::GetGraph</B></A>; these methods return a pointer to the graph object, rather than to the implementation of the <A HREF="_dx_idirectmusicgraph8_dxaudio.htm"><B>IDirectMusicGraph8</B></A> interface on the performance or segment.</P>
+
+<P>Normally, the performance frees the message after it has been processed. For more information, see the Remarks for <A HREF="_dx_idirectmusicperformance8_freepmsg_dxaudio.htm"><B>IDirectMusicPerformance8::FreePMsg</B></A>.</P>
+
+<P>The follow code example shows how to allocate and send a system exclusive message and a tempo message.</P>
+
+<PRE class=syntax><CODE>// Assume that pPerformance is a valid IDirectMusicPerformance8
+// pointer and that mtTime is an initialized MUSIC_TIME 
+// variable.
+ 
+IDirectMusicGraph* pGraph;
+ 
+// Get the graph pointer from the performance. If you wanted the 
+// message to go through a segment graph, you would 
+// QueryInterface a segment object instead. 
+ 
+if ( SUCCEEDED( pPerformance-&gt;QueryInterface( 
+    IID_IDirectMusicGraph, (void**)&amp;pGraph )))
+{
+  // Allocate a DMUS_SYSEX_PMSG of the appropriate size,
+  // and read the system exclusive data into it.
+ 
+  DMUS_SYSEX_PMSG* pSysEx;
+ 
+  if ( SUCCEEDED( pPerformance-&gt;AllocPMsg( 
+    sizeof(DMUS_SYSEX_PMSG) + m_dwSysExLength,
+    (DMUS_PMSG**)&amp;pSysEx )))
+  {
+    ZeroMemory(pSysEx, sizeof(DMUS_NOTE_PMSG));
+    pSysEx-&gt;dwSize = sizeof(DMUS_SYSEX_PMSG);
+    pSysEx-&gt;dwLen = dwSysExLength;
+    pSysEx-&gt;mtTime = mtTime;
+    pSysEx-&gt;dwFlags = DMUS_PMSGF_MUSICTIME;
+    pSysEx-&gt;dwType = DMUS_PMSGT_SYSEX;
+ 
+    // Assume that m_pbSysExData is a pointer to an array 
+    // containing data of length m_dwSysExLength.
+ 
+    memcpy( pSysEx-&gt;abData, m_pbSysExData, m_dwSysExLength );
+ 
+    pGraph-&gt;StampPMsg( (DMUS_PMSG*)pSysEx );
+    if (FAILED(pPerformance-&gt;SendPMsg( (DMUS_PMSG*)pSysEx )))
+    {
+    pPerformance-&gt;FreePMsg( (DMUS_PMSG*)pSysEx );
+    }
+  }
+ 
+  // Change the tempo at time mtTime to 120 bpm.
+ 
+  DMUS_TEMPO_PMSG* pTempo;
+ 
+  if( SUCCEEDED( pPerformance-&gt;AllocPMsg(
+    sizeof(DMUS_TEMPO_PMSG),
+    (DMUS_PMSG**)&amp;pTempo )))
+  {
+    pTempo-&gt;dwSize = sizeof(DMUS_TEMPO_PMSG);
+    pTempo-&gt;dblTempo = 120;
+    pTempo-&gt;mtTime = mtTime;
+    pTempo-&gt;dwFlags = DMUS_PMSGF_MUSICTIME;
+    pTempo-&gt;dwType = DMUS_PMSGT_TEMPO;
+    pGraph-&gt;StampPMsg( (DMUS_PMSG*)pTempo );
+    if (FAILED(pPerformance-&gt;SendPMsg( (DMUS_PMSG*)pTempo )))
+    {
+    pPerformance-&gt;FreePMsg( (DMUS_PMSG*)pTempo );
+    }
+  }
+ 
+  pGraph-&gt;Release();
+}
+</CODE></PRE>
+
+<P>The next code example shows a function that sends a note message associated with the track identified by <I>dwTrackID</I>. The virtual track ID should be 0 if the message is not being generated from a DirectMusicTrack object.</P>
+
+<PRE class=syntax><CODE>HRESULT CreateNotePMsg(IDirectMusicPerformance8* pPerformance,
+    MUSIC_TIME mtTime, DWORD dwTrackID) 
+{
+ 
+  // Allocate a Note PMessage.
+  DMUS_NOTE_PMSG* pNote = NULL;
+  HRESULT hr = pPerformance-&gt;AllocPMsg( sizeof(DMUS_NOTE_PMSG),
+    (DMUS_PMSG**) &amp;pNote);
+  if (FAILED(hr)) return hr;
+ 
+  pNote-&gt;dwSize = sizeof(DMUS_NOTE_PMSG); // Size of a Note Pmessage.
+  pNote-&gt;rtTime = 0;        // Ignored.
+  pNote-&gt;mtTime = mtTime;       // When to play the note.
+  pNote-&gt;dwFlags = DMUS_PMSGF_MUSICTIME;  // Use the mtTime field.
+  pNote-&gt;dwPChannel = 5;      // Play on PChannel 5.
+  pNote-&gt;dwVirtualTrackID = dwTrackID;  // Track ID from parameter.
+ 
+  // The following two fields should be set to NULL when a 
+  // message is initially sent. They will be updated in
+  // IDirectMusicGraph::StampPMsg.
+  pNote-&gt;pTool = NULL; 
+  pNote-&gt;pGraph = NULL;
+  pNote-&gt;dwType = DMUS_PMSGT_NOTE; 
+  pNote-&gt;dwVoiceID = 0;     // Always 0
+  pNote-&gt;dwGroupID = 0xFFFFFFFF;  // All track groups
+  pNote-&gt;punkUser = NULL;   // Always NULL
+ 
+  // Get the current time signature from the performance
+  // to compute measure and beat information.
+  DMUS_TIMESIGNATURE TimeSig;
+  MUSIC_TIME mtNext;
+  hr = pPerformance-&gt;GetParam(GUID_TimeSignature, 0xFFFFFFFF, 
+    0, mtTime, &amp;mtNext, &amp;TimeSig);
+  if (FAILED(hr)) return hr;
+ 
+  // Recompute TimeSig.mtTime to have the value expected 
+  // by pPerformance-&gt;TimeToRhythm.
+  TimeSig.mtTime += mtTime;
+ 
+  // Get the current chord from the performance 
+  // to create a note value.
+  DMUS_CHORD_KEY Chord;
+  hr = pPerformance-&gt;GetParam(GUID_ChordParam, 0xFFFFFFFF, 0, 
+    mtTime, &amp;mtNext, &amp;Chord);
+  if (FAILED(hr)) return hr;
+ 
+  // Create a note with octave 5, chord tone 2 (fifth), scale 
+  // offset 1 (=&gt; sixth), and no accidentals.
+  WORD wMusicValue = 0x5210;
+ 
+  // Use DMUS_PLAYMODE_PEDALPOINT as your play mode
+  // in pPerformance-&gt;MusicToMIDI.
+  BYTE bPlayModeFlags = DMUS_PLAYMODE_PEDALPOINT;
+ 
+  // Fill in the fields specific to DMUS_NOTE_PMSG.
+  pNote-&gt;wMusicValue = wMusicValue; 
+  hr = pPerformance-&gt;MusicToMIDI(
+    wMusicValue,
+    &amp;Chord,
+    bPlayModeFlags,
+    0,
+    &amp;(pNote-&gt;bMidiValue));
+  if (FAILED(hr)) return hr;
+ 
+  hr = pPerformance-&gt;TimeToRhythm(
+    TimeSig.mtTime,
+    &amp;TimeSig,
+    &amp;(pNote-&gt;wMeasure),
+    &amp;(pNote-&gt;bBeat),
+    &amp;(pNote-&gt;bGrid),
+    &amp;(pNote-&gt;nOffset));
+  if (FAILED(hr)) return hr;
+ 
+  pNote-&gt;mtDuration = DMUS_PPQ;   // Quarter note duration.
+  pNote-&gt;bVelocity = 120;     // MIDI velocity (0 to 127).
+  pNote-&gt;bFlags = DMUS_NOTEF_NOTEON;  // Always set to this value.
+  pNote-&gt;bTimeRange = 250;    // Randomize start time a lot.
+  pNote-&gt;bDurRange = 5;     // Randomize duration a little.
+  pNote-&gt;bVelRange = 0;     // Don't randomize velocity.
+  pNote-&gt;bPlayModeFlags = bPlayModeFlags; 
+  pNote-&gt;bSubChordLevel = 0;    // Note uses subchord level 0.
+  pNote-&gt;cTranspose = 0;      // No transposition.
+ 
+  // Stamp the message with the performance graph.
+  IDirectMusicGraph* pGraph;
+  hr = pPerformance-&gt;QueryInterface( IID_IDirectMusicGraph,
+    (void**)&amp;pGraph );
+  if (FAILED(hr)) return hr;
+ 
+  pGraph-&gt;StampPMsg( (DMUS_PMSG*)pNote );
+  pGraph-&gt;Release();
+
+  // Finally, send the message.
+  hr = pPerformance-&gt;SendPMsg( (DMUS_PMSG*)pNote);
+  if (FAILED(hr))
+  {
+    pPerformance-&gt;FreePMsg( (DMUS_PMSG*)pNote);
+    return hr;
+  }
+  return S_OK;
+}
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_directmusic_messages_dxaudio.htm">DirectMusic Messages</A></LI>
+
+	<LI><A HREF="_dx_directmusic_tools_dxaudio.htm">DirectMusic Tools</A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusictool8_processpmsg_dxaudio.htm"><B>IDirectMusicTool8::ProcessPMsg</B></A> </LI>
+
+	<LI><A HREF="_dx_messages_dxaudio.htm">Messages</A></LI>
+</UL>
+
+</BODY>
+</HTML>

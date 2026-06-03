@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectDrawVideo Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="idirectdrawvideointerface"></A><SUP></SUP>IDirectDrawVideo Interface</H1>
+
+<P>The <B>IDirectDrawVideo</B> interface is implemented on the <A HREF="videorendererfilter.htm">Video Renderer</A> and provides applications with information about DirectDraw surfaces and hardware capabilities. Applications use this interface to control what DirectDraw features the Video Renderer will take advantage of. For example, if you are positive that you don't want the Video Renderer to use a hardware overlay you can disable its use via the <A HREF="idirectdrawvideosetswitches.htm"><B>SetSwitches</B></A> method.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>You can't use this interface to force the Video Renderer to use a particular DirectDraw feature; you can only stop it from using that feature.</P>
+
+<P>There is some duplication in this interface with the <B>IDirectDraw</B> interface; however, this interface enables simple access to that information without calling the DirectDraw provider directly. </P>
+
+<P>The Video Renderer doesn't load DirectDraw until it is connected, and likewise DirectDraw is unloaded only when the renderer is disconnected. When the renderer has allocated the DirectDraw surfaces it will use for video playback, an application can obtain a <B>DDSURFACEDESC</B> structure describing it. By passing in a pointer to a <B>DDSURFACEDESC</B> structure, the renderer will fill in the structure with the details of the current surface. If DirectDraw has not been loaded, the renderer will return E_FAIL. If the renderer is using DCI (the predecessor to DirectDraw), the <B>DDSURFACEDESC</B> structure is not filled in but the call will return S_FALSE. The only type of DCI surfaces the renderer uses are primary surfaces. </P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IDirectDrawVideo</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideocanuseoverlaystretch.htm"><B>CanUseOverlayStretch</B></A> </TD>
+<TD width=50%>Determines whether the renderer will check overlay restrictions. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideocanusescanline.htm"><B>CanUseScanLine</B></A> </TD>
+<TD width=50%>Determines whether the renderer will check the current scan line when drawing. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideogetcaps.htm"><B>GetCaps</B></A> </TD>
+<TD width=50%>Retrieves a DirectDraw-defined DDCAPS structure containing the hardware capabilities. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideogetdirectdraw.htm"><B>GetDirectDraw</B></A> </TD>
+<TD width=50%>Retrieves the <B>IDirectDraw</B> interface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideogetemulatedcaps.htm"><B>GetEmulatedCaps</B></A> </TD>
+<TD width=50%>Retrieves a DirectDraw-defined DDCAPS structure containing the emulated capabilities. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideogetfourcccodes.htm"><B>GetFourCCCodes</B></A> </TD>
+<TD width=50%>Retrieves the multimedia format type <B>FOURCC</B> <B>DWORD</B>. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideogetsurfacedesc.htm"><B>GetSurfaceDesc</B></A> </TD>
+<TD width=50%>Retrieves a description of the DirectDraw surface in use. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideogetsurfacetype.htm"><B>GetSurfaceType</B></A> </TD>
+<TD width=50%>Retrieves the actual surface type. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideogetswitches.htm"><B>GetSwitches</B></A> </TD>
+<TD width=50%>Retrieves the surface types that the renderer is allowed to use. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideosetdefault.htm"><B>SetDefault</B></A> </TD>
+<TD width=50%>Makes the current property settings the global default. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideosetdirectdraw.htm"><B>SetDirectDraw</B></A> </TD>
+<TD width=50%>Passes the <B>IDirectDraw</B> interface to a loaded driver. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideosetswitches.htm"><B>SetSwitches</B></A> </TD>
+<TD width=50%>Sets the surface types that the renderer is allowed to use. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideouseoverlaystretch.htm"><B>UseOverlayStretch</B></A> </TD>
+<TD width=50%>Determines whether the renderer should check overlay stretch limitations. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideousescanline.htm"><B>UseScanLine</B></A> </TD>
+<TD width=50%>Determines whether the renderer should check the current scan line when drawing a video. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideousewhenfullscreen.htm"><B>UseWhenFullScreen</B></A> </TD>
+<TD width=50%>Determines whether DirectShow should change display mode when going to full-screen mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idirectdrawvideowillusefullscreen.htm"><B>WillUseFullScreen</B></A> </TD>
+<TD width=50%>Determines whether DirectShow will change display mode when going to full-screen mode. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

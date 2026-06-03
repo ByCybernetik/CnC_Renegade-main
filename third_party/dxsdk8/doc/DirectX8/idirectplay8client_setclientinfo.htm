@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Client::SetClientInfo</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8client_setclientinfo_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="SetClientInfo (IDirectPlay8Client) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8client_setclientinfo_dplay"></A>IDirectPlay8Client::SetClientInfo</H1>
+
+<P>Sets the static settings of a client with an application. Call this method before connecting to relay basic player information to the application. Once the client successfully connects with the application, the server can retrieve information obtained through this method by calling the <A HREF="../IDirectPlay8Server/idirectplay8server_getclientinfo.htm"><B>IDirectPlay8Server::GetClientInfo</B></A> method.</P>
+
+<PRE class=syntax><B>HRESULT SetClientInfo(
+const DPN_PLAYER_INFO *const</B> <I>pdpnPlayerInfo</I>,
+<B>PVOID const</B> <I>pvAsyncContext</I>,
+<B>DPNHANDLE *const</B> <I>phAsyncHandle</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pdpnPlayerInfo</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Structs/dpn_player_info.htm"><B>DPN_PLAYER_INFO</B></A> structure that contains the client information to set.</DD>
+
+<DT><I>pvAsyncContext</I></DT>
+
+<DD>[in] Pointer to the user-supplied context, which is returned in the <B>pvUserContext</B> member of the <A HREF="../../Messages/dpn_msgid_async_op_complete.htm"><B>DPN_MSGID_ASYNC_OP_COMPLETE</B></A> system message.</DD>
+
+<DT><I>phAsyncHandle</I></DT>
+
+<DD>[in,out] A <B>DPNHANDLE</B>. A value will be returned. However, Microsoft&reg; DirectPlay&reg; 8.1 does not permit cancellation of this operation, so the value cannot be used.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Flag that controls how this method is processed. The following flag can be set for this method.
+
+<DL>
+<DT>DPNSETCLIENTINFO_SYNC</DT>
+
+<DD>Causes the method to process synchronously.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if this method is processed synchronously and is successful. If the request is processed asynchronously, S_OK can return if the method is instantly processed. By default, this method is run asynchronously and generally returns <A HREF="../../return_values.htm#dpnsuccess_pending_dplay">DPNSUCCESS_PENDING</A> or one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_noconnection_dplay">DPNERR_NOCONNECTION</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>This method can be called at any time during the session.</P>
+
+<p> The <B>dwPlayerFlags</B> member of the <B>DPN_PLAYER_INFO</B> structure must be set to zero.</p>
+
+<P>Transmission of nonstatic information should be handled with the <A HREF="idirectplay8client_send.htm"><B>IDirectPlay8Client::Send</B></A> method because of the high cost of using the <B>IDirectPlay8Client::SetClientInfo</B> method.</P>
+
+<P>You can modify the client information with this method after connecting to the application. Calling this method after connection generates a <A HREF="../../Messages/dpn_msgid_client_info.htm"><B>DPN_MSGID_CLIENT_INFO</B></A> system message to all players, informing them that data has been updated.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

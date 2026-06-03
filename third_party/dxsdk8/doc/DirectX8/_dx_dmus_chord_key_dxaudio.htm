@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_CHORD_KEY</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_chord_key_dxaudio"></A><SUP></SUP>DMUS_CHORD_KEY</H1>
+
+<P>The <B>DMUS_CHORD_KEY</B> structure is used to describe a chord in the <A HREF="_dx_idirectmusicperformance8_miditomusic_dxaudio.htm"><B>IDirectMusicPerformance8::MIDIToMusic</B></A> and <A HREF="_dx_idirectmusicperformance8_musictomidi_dxaudio.htm"><B>IDirectMusicPerformance8::MusicToMIDI</B></A> methods.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_CHORD_KEY {
+  WCHAR   wszName[16];
+  WORD    wMeasure;
+  BYTE    bBeat;
+  BYTE    bSubChordCount;
+  DMUS_SUBCHORD SubChordList[DMUS_MAXSUBCHORD];
+  DWORD   dwScale; 
+  BYTE    bKey;
+  BYTE    bFlags;
+} DMUS_CHORD_KEY;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>wszName</B></P>
+
+<P class=indent>Name of the chord.</P>
+
+<P class=dt><B>wMeasure</B></P>
+
+<P class=indent>Measure that the chord falls on.</P>
+
+<P class=dt><B>bBeat</B></P>
+
+<P class=indent>Beat that the chord falls on.</P>
+
+<P class=dt><B>bSubChordCount</B></P>
+
+<P class=indent>Number of chords in the chord's list of subchords.</P>
+
+<P class=dt><B>SubChordList</B></P>
+
+<P class=indent>Array of <A HREF="_dx_dmus_subchord_dxaudio.htm"><B>DMUS_SUBCHORD</B></A> structures, describing the components that make up the chord.</P>
+
+<P class=dt><B>dwScale</B></P>
+
+<P class=indent>Scale underlying the entire chord.</P>
+
+<P class=dt><B>bKey</B></P>
+
+<P class=indent>Key underlying the entire chord.</P>
+
+<P class=dt><B>bFlags</B></P>
+
+<P class=indent>Can be zero, or DMUS_CHORDKEYF_SILENT if the chord is silent. See Remarks.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This structure is also defined as a <A HREF="_dx_dmus_chord_param_dxaudio.htm"><B>DMUS_CHORD_PARAM</B></A> structure for use in setting and retrieving the <A HREF="_dx_guid_chordparam_dxaudio.htm"><B>GUID_ChordParam</B></A> track parameter.</P>
+
+<P>If a chord is flagged as a silent chord, it is not taken into consideration when a <nobr><a ID="PopUp" HREF="#directxaudio:pattern" CLASS="PopLink"><U>pattern</U></a></nobr> is selected to be played. For instance, if there is a chord change on beat 1 and the silent chord is on beat 3, a pattern with a whole measure chord rhythm can still be played.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_getparam_dxaudio.htm"><B>IDirectMusicPerformance8::GetParam</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_setparam_dxaudio.htm"><B>IDirectMusicPerformance8::SetParam</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicsegment8_getparam_dxaudio.htm"><B>IDirectMusicSegment8::GetParam</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicsegment8_setparam_dxaudio.htm"><B>IDirectMusicSegment8::SetParam</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusictrack8_getparamex_dxaudio.htm"><B>IDirectMusicTrack8::GetParamEx</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusictrack8_setparamex_dxaudio.htm"><B>IDirectMusicTrack8::SetParamEx</B></A> </LI>
+
+	<LI><A HREF="_dx_performance_parameters_dxaudio.htm">Performance Parameters</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>View Transformation</TITLE>
+<META NAME="MS-HAID" CONTENT="view_transformation_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Transforms">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="view_transformation_graphics"></A>View Transformation</H4>
+
+<P>This section introduces the basic concepts of the view transformation and provides details on how to set up a view transformation matrix in a Microsoft&reg; Direct3D&reg; application. This information is organized into the following topics.</P>
+
+<H4><A NAME="what_is_a_view_transformation_graphics"></A>What Is a View Transformation?</H4>
+
+<P>The view transformation locates the viewer in world space, transforming vertices into <A HREF="../../../../Glossary/c.htm#camera_space_glos" CLASS="POPUP">camera space</A>. In camera space, the camera, or viewer, is at the origin, looking in the positive z-direction. Recall that Microsoft&reg; Direct3D&reg; uses a left-handed coordinate system, so z is positive into a scene. The view matrix relocates the objects in the world around a camera's position&mdash;the origin of camera space&mdash;and orientation.</P>
+
+<P>There are many ways to create a view matrix. In all cases, the camera has some logical position and orientation in world space that is used as a starting point to create a view matrix that will be applied to the models in a scene. The view matrix translates and rotates objects to place them in camera space, where the camera is at the origin. One way to create a view matrix is to combine a translation matrix with rotation matrices for each axis. In this approach, the following general matrix formula applies.</P>
+
+<P><IMG SRC="../../../../Art/viewtran.gif" ALT="" BORDER=0></P>
+
+<P>In this formula, <I>V</I> is the view matrix being created, <I>T</I> is a translation matrix that repositions objects in the world, and <I>R<SUB>x</SUB></I> through <I>R<SUB>z</SUB></I> are rotation matrices that rotate objects along the x-, y-, and z-axis. The translation and rotation matrices are based on the camera's logical position and orientation in world space. So, if the camera's logical position in the world is &lt;10,20,100&gt;, the aim of the translation matrix is to move objects -10 units along the x-axis, -20 units along the y-axis, and -100 units along the z-axis. The rotation matrices in the formula are based on the camera's orientation, in terms of how the much the axes of camera space are rotated out of alignment with world space. For example, if the camera mentioned earlier is pointing straight down, its z-axis is 90 degrees (pi/2 radians) out of alignment with the z-axis of world space, as shown in the following illustration.</P>
+
+<P><IMG SRC="../../../../Art/camtop.gif" ALT="" BORDER=0></P>
+
+<P>The rotation matrices apply rotations of equal, but opposite, magnitude to the models in the scene. The view matrix for this camera includes a rotation of -90 degrees around the x-axis. The rotation matrix is combined with the translation matrix to create a view matrix that adjusts the position and orientation of the objects in the scene so that their top is facing the camera, giving the appearance that the camera is above the model. </P>
+
+<devlang value="cpp">
+<P>Another approach involves creating the composite view matrix directly. The <A HREF="../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixlookatlh.htm"><B>D3DXMatrixLookAtLH</B></A> and <A HREF="../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixlookatrh.htm"><B>D3DXMatrixLookAtRH</B></A> helper functions use this technique. This approach uses the camera's world space position and a look-at point in the scene to derive vectors that describe the orientation of the camera space coordinate axes. The camera position is subtracted from the look-at point to produce a vector for the camera's direction vector (vector <I>n</I>). Then the cross product of the vector <I>n</I> and the y-axis of world space is taken and normalized to produce a right vector (vector <I>u</I>). Next, the cross product of the vectors <I>u</I> and <I>n</I> is taken to determine an up vector (vector <I>v</I>). The right (<I>u</I>), up (<I>v</I>), and view-direction (<I>n</I>) vectors describe the orientation of the coordinate axes for camera space in terms of world space. The x, y, and z translation factors are computed by taking the negative of the dot product between the camera position and the <I>u</I>, <I>v</I>, and <I>n</I> vectors.</P>
+</devlang>
+
+ 
+
+<P>These values are put into the following matrix to produce the view matrix.</P>
+
+<P><IMG SRC="../../../../Art/viewmatx.gif" ALT="" BORDER=0></P>
+
+<P>In this matrix, <I>u</I>, <I>v</I>, and<I> n </I>are the up, right, and view-direction vectors, and <I>c</I> is the camera's world space position. This matrix contains all the elements needed to translate and rotate vertices from world space to camera space. After creating this matrix, you can also apply a matrix for rotation around the z-axis to allow the camera to roll.</P>
+
+<P>For information on implementing this technique, see <A HREF="viewtranformation.htm#setting_up_a_view_matrix_graphics">Setting Up a View Matrix</A>.</P>
+
+<H4><A NAME="setting_up_a_view_matrix_graphics"></A>Setting Up a View Matrix</H4>
+
+<devlang value="cpp">
+<P>The <A HREF="../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixlookatlh.htm"><B>D3DXMatrixLookAtLH</B></A> and <A HREF="../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixlookatrh.htm"><B>D3DXMatrixLookAtRH</B></A> helper functions create a view matrix based on the camera location and a look-at point. They use the <A HREF="../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3cross.htm"><B>D3DXVec3Cross</B></A>, <A HREF="../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3dot.htm"><B>D3DXVec3Dot</B></A>, <A HREF="../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3normalize.htm"><B>D3DXVec3Normalize</B></A>, and <A HREF="../../../Reference/CPP/D3DX/Functions/Math/d3dxvec3subtract.htm"><B>D3DXVec3Subtract</B></A> helper functions.</P>
+
+<P>The following code example, illustrates the <B>D3DXMatrixLookAtLH</B> function.</P>
+
+<PRE>D3DXMATRIX* WINAPI D3DXMatrixLookAtLH
+    ( D3DXMATRIX *pOut, const D3DXVECTOR3 *pEye, const D3DXVECTOR3 *pAt,
+      const D3DXVECTOR3 *pUp )
+{
+#if DBG
+    if(!pOut || !pEye || !pAt || !pUp)
+        return NULL;
+#endif
+
+    D3DXVECTOR3 XAxis, YAxis, ZAxis;
+
+    // Get the z basis vector, which points straight ahead; the
+    // difference from the eye point to the look-at point. This is the 
+    // direction of the gaze (+z).
+    D3DXVec3Subtract(&amp;ZAxis, pAt, pEye);
+
+    // Normalize the z basis vector.
+    D3DXVec3Normalize(&amp;ZAxis, &amp;ZAxis);
+
+    // Compute the orthogonal axes from the cross product of the gaze 
+    // and the pUp vector.
+    D3DXVec3Cross(&amp;XAxis, pUp, &amp;ZAxis);
+    D3DXVec3Normalize(&amp;XAxis, &amp;XAxis);
+    D3DXVec3Cross(&amp;YAxis, &amp;ZAxis, &amp;XAxis);
+
+    // Start building the matrix. The first three rows contain the 
+    // basis vectors used to rotate the view to point at the look-at 
+    // point. The fourth row contains the translation values. 
+    // Rotations are still about the eyepoint.
+    pOut-&gt;_11 = XAxis.x;
+    pOut-&gt;_21 = XAxis.y;
+    pOut-&gt;_31 = XAxis.z;
+    pOut-&gt;_41 = -D3DXVec3Dot(&amp;XAxis, pEye);
+
+    pOut-&gt;_12 = YAxis.x;
+    pOut-&gt;_22 = YAxis.y;
+    pOut-&gt;_32 = YAxis.z;
+    pOut-&gt;_42 = -D3DXVec3Dot(&amp;YAxis, pEye);
+
+    pOut-&gt;_13 = ZAxis.x;
+    pOut-&gt;_23 = ZAxis.y;
+    pOut-&gt;_33 = ZAxis.z;
+    pOut-&gt;_43 = -D3DXVec3Dot(&amp;ZAxis, pEye);
+
+    pOut-&gt;_14 = 0.0f;
+    pOut-&gt;_24 = 0.0f;
+    pOut-&gt;_34 = 0.0f;
+    pOut-&gt;_44 = 1.0f;
+
+    return pOut;
+}
+</PRE>
+
+<P>As with the world transformation, you call the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settransform.htm"><B>IDirect3DDevice8::SetTransform</B></A> method to set the view transformation, specifying the D3DTS_VIEW flag in the first parameter. For more information, see <A HREF="../AboutDevices/UsingDevices/settingtransformations.htm">Setting Transformations</A>.</P>
+</devlang>
+
+ 
+
+<P class=note><B>Performance Optimization Note</B>&nbsp;&nbsp;Microsoft&reg; Direct3D&reg; uses the world and view matrices that you set to configure several internal data structures. Each time you set a new world or view matrix, the system recalculates the associated internal structures. Setting these matrices frequently&mdash;for example, 20,000 times per frame&mdash;is computationally expensive. You can minimize the number of required calculations by concatenating your world and view matrices into a world-view matrix that you set as the world matrix, and then setting the view matrix to the identity. Keep cached copies of individual world and view matrices that you can modify, concatenate, and reset the world matrix as needed. For clarity, Direct3D samples rarely employ this optimization.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_SYNTHSTATS8</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_synthstats8_dxaudio"></A><SUP></SUP>DMUS_SYNTHSTATS8</H1>
+
+<P>The <B>DMUS_SYNTHSTATS8</B> structure is used by the <A HREF="_dx_idirectmusicport8_getrunningstats_dxaudio.htm"><B>IDirectMusicPort8::GetRunningStats</B></A> method to return the current running status of a synthesizer.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct DMUS_SYNTHSTATS {
+  DWORD dwSize; 
+  DWORD dwValidStats;
+  DWORD dwVoices;
+  DWORD dwTotalCPU;
+  DWORD dwCPUPerVoice;
+  DWORD dwLostNotes;
+  DWORD dwFreeMemory;
+  long  lPeakVolume;
+  DWORD dwSynthMemUse;
+} DMUS_SYNTHSTATS8;
+<B> </B>
+typedef struct _DMUS_SYNTHSTATS8 *LPDMUS_SYNTHSTATS8;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of the structure, in bytes. This member must be initialized to <B>sizeof(DMUS_SYNTHSTATS)</B> before the structure is passed to a method.</P>
+
+<P class=dt><B>dwValidStats</B></P>
+
+<P class=indent>Flags that specify which fields in this structure have been filled in by the synthesizer. The following flags have been defined: </P>
+
+<P class=indent>DMUS_SYNTHSTATS_VOICES<BR>
+DMUS_SYNTHSTATS_TOTAL_CPU<BR>
+DMUS_SYNTHSTATS_CPU_PER_VOICE<BR>
+DMUS_SYNTHSTATS_FREE_MEMORY<BR>
+DMUS_SYNTHSTATS_LOST_NOTES<BR>
+DMUS_SYNTHSTATS_PEAK_VOLUME</P>
+
+<P class=dt><B>dwVoices</B></P>
+
+<P class=indent>Average number of voices playing.</P>
+
+<P class=dt><B>dwTotalCPU</B></P>
+
+<P class=indent>Total percentage of the CPU being consumed, multiplied by 100.</P>
+
+<P class=dt><B>dwCPUPerVoice</B></P>
+
+<P class=indent>Percentage of the CPU being consumed per voice, multiplied by 100.</P>
+
+<P class=dt><B>dwLostNotes</B></P>
+
+<P class=indent>Number of notes lost. Notes can be dropped because of voice-stealing or because too much of the CPU is being consumed.</P>
+
+<P class=dt><B>dwFreeMemory</B></P>
+
+<P class=indent>Amount of memory currently available to store <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> instruments. If the synthesizer is using system memory and the amount is therefore limited only by the available system memory, this value is set to DMUS_SYNTHSTATS_SYSTEMMEMORY.</P>
+
+<P class=dt><B>lPeakVolume</B></P>
+
+<P class=indent>Peak volume, measured in hundredths of decibels.</P>
+
+<P class=dt><B>dwSynthMemUse</B></P>
+
+<P class=indent>Memory used by synthesizer wave data.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>All the running status parameters, with the exception of <B>dwFreeMemory</B>, are refreshed every second. For example, <B>dwLostNotes</B> provides the total number of notes lost over a one-second period.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+</BODY>
+</HTML>

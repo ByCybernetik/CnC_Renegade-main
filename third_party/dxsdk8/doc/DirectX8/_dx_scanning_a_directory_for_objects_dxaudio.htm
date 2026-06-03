@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Scanning a Directory for Objects</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_scanning_a_directory_for_objects_dxaudio"></A><SUP></SUP>Scanning a Directory for Objects</H1>
+
+<P>The <A HREF="_dx_idirectmusicloader8_scandirectory_dxaudio.htm"><B>IDirectMusicLoader8::ScanDirectory</B></A> method scans the current search directory for objects of a given class. You can further narrow the search by providing a subclass and a file extension other than "*".</P>
+
+<P>The method compiles a list of all matching files and uses the <A HREF="_dx_idirectmusicobject8_parsedescriptor_dxaudio.htm"><B>IDirectMusicObject8::ParseDescriptor</B></A> method to extract the GUID and the name of the object. These identifiers are retained in an internal database so that the application can subsequently load objects by GUID or name rather than by file name. See <A HREF="_dx_loading_an_object_from_a_file_dxaudio.htm">Loading an Object from a File</A>.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>If you are working with DirectMusic Producer content, it is always a good idea to call <B>IDirectMusicLoader8::ScanDirectory</B> before loading any objects. Even though you may be loading objects explicitly by file name, those objects might contain references to other objects not identified by file name, and the loader will not be able to find these referenced objects if <B>ScanDirectory</B> has not been called on every directory in which the objects might be.</P>
+
+<P>If you include a pointer to a string in the <I>pwszScanFileName</I> parameter of the <B>ScanDirectory</B> method, the results of the scan are cached in a file by that name to speed up subsequent scans. When a cache file is available, the method updates object information only for files whose time stamps or sizes have changed.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>In the current version of DirectMusic, <B>ScanDirectory</B> does not use the cache file. However, implementing a cache file does no harm.</P>
+
+<P>For an example, see <A HREF="_dx_enumerating_objects_dxaudio.htm">Enumerating Objects</A>.</P>
+
+</BODY>
+</HTML>

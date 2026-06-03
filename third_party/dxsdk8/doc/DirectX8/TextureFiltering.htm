@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Texture Filtering</TITLE>
+<META NAME="MS-HAID" CONTENT="texture_filtering_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="Direct3D, textures">
+<META NAME="MS-HKWD" CONTENT="textures [Graphics]">
+<META NAME="MS-HKWD" CONTENT="texture filtering [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="texture_filtering_graphics"></A>Texture Filtering</H3>
+
+<P>When Microsoft&reg; Direct3D&reg; renders a primitive, it maps the 3-D primitive onto a 2-D screen. If the primitive has a texture, Direct3D must use that texture to produce a color for each pixel in the primitive's 2-D rendered image. For every pixel in the primitive's on-screen image, it must obtain a color value from the texture. This process is called <A HREF="../../../../../Glossary/t.htm#texture_filtering_glos">texture filtering</A>.</P>
+
+<P>When a texture filter operation is performed, the texture being used is typically also being magnified or minified. In other words, it is being mapped onto a primitive image that is larger or smaller than itself. Magnification of a texture can result in many pixels being mapped to one texel. The result can be a chunky appearance. Minification of a texture often means that a single pixel is mapped to many texels. The resulting image can be blurry or aliased. To resolve these problems, some blending of the texel colors must be performed to arrive at a color for the pixel.</P>
+
+<P>Direct3D simplifies the complex process of texture filtering. It provides you with three types of texture filtering&mdash;linear filtering, anisotropic filtering, and mipmap filtering. If you select no texture filtering, Direct3D uses a technique called nearest-point sampling. </P>
+
+<P>Each type of texture filtering has advantages and disadvantages. For instance, linear texture filtering can produce jagged edges or a chunky appearance in the final image. However, it is a computationally low-overhead method of texture filtering. Filtering with mipmaps usually produces the best results, especially when combined with anisotropic filtering. However, it requires the most memory of the techniques that Direct3D supports.</P>
+
+<devlang value="cpp">
+<P>Applications that use texture interface pointers should set the current texture filtering method by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settexturestagestate.htm"><B>IDirect3DDevice8::SetTextureStageState</B></A> method. Set the value of the first parameter to the integer index number (0-7) of the texture for which you are selecting a texture filtering method. Pass D3DTEXTUREMAGFILTER, D3DTEXTUREMINFILTER, or D3DTEXTUREMIPFILTER for the second parameter to set the magnification, minification, or mipmapping filter. Pass a member of the <A HREF="../../../../Reference/CPP/D3D/Enums/d3dtexturefiltertype.htm"><B>D3DTEXTUREFILTERTYPE</B></A> enumerated type as the value in the third parameter to set the magnification, minification, or mipmapping filter.</P>
+</devlang>
+
+ 
+
+<P>This section presents the texture filtering methods that Direct3D supports. It is organized into the following topics.</P>
+
+<UL>
+	<LI><A HREF="NearestPointSampling.htm">Nearest-Point Sampling</A></LI>
+
+	<LI><A HREF="LinearFiltering.htm">Linear Texture Filtering</A></LI>
+
+	<LI><A HREF="AnisotropicFiltering.htm">Anisotropic Texture Filtering</A></LI>
+
+	<LI><A HREF="TextureFilteringWithMipmaps.htm">Texture Filtering with Mipmaps</A></LI>
+</UL>
+
+<devlang value="cpp">
+<P class=note><B>Note</B>&nbsp;&nbsp;Although the texture-filtering render states present in the <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm"><B>D3DRENDERSTATETYPE</B></A> enumerated type are superseded by texture stage states, the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A>, as opposed to the <B>IDirect3DDevice2</B> version, does not fail if you attempt to use them. Rather, the system maps the effects of these render states to the first stage in the multitexture cascade, stage 0. Applications should not mix the legacy render states with their corresponding texture stage states, as unpredictable results can occur.</P>
+</devlang>
+
+</BODY>
+</HTML>

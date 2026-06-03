@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Declaring the Factory Template</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="declarethefactorytemplate"></A><SUP></SUP>Declaring the Factory Template</H3>
+
+<P>The next step is to declare the factory template for your filter. A factory template is a C++ class that contains information for the class factory. In your DLL, declare a global array of <A HREF="cfactorytemplateclass.htm"><B>CFactoryTemplate</B></A> objects, one for each filter or COM component in your DLL. The array must be named <B>g_Templates</B>. For more information about factory templates, see <A HREF="howtocreateadll.htm">How to Create a DLL</A>.</P>
+
+<P>The <B>m_pAMovieSetup_Filter</B> member of the factory template is a pointer to the AMOVIESETUP_FILTER structure described previously. The following example shows a factory template, using the structure given in the previous example:</P>
+
+<PRE class=syntax><CODE>CFactoryTemplate g_Templates[] = {
+    {
+        g_wszName,                      // Name.
+        &amp;CLSID_SomeFilter,              // CLSID.
+        CSomeFilter::CreateInstance,    // Creation function.
+        NULL,
+        &amp;sudFilterReg                   // Pointer to filter information.
+    }
+};
+int g_cTemplates = sizeof(g_Templates) / sizeof(g_Templates[0]);
+</CODE></PRE>
+
+<P>If you did not declare any filter information, <B>m_pAMoveSetup_Filter</B> can be NULL.</P>
+
+</BODY>
+</HTML>

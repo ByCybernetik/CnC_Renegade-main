@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMemInputPin::NotifyAllocator</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imeminputpinnotifyallocator"></A><SUP></SUP>IMemInputPin::NotifyAllocator</H3>
+
+<P>The <B>NotifyAllocator</B> method specifies an allocator for the connection.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT NotifyAllocator(
+</B>  <B>IMemAllocator</B> <B>*</B><I>pAllocator</I><B>,</B>
+  <B>BOOL</B> <I>bReadOnly</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pAllocator</I></P>
+
+<P class=indent>[in] Pointer to the allocator's <A HREF="imemallocatorinterface.htm"><B>IMemAllocator</B></A> interface. </P>
+
+<P class=dt><I>bReadOnly</I></P>
+
+<P class=indent>[out] Flag that specifies whether samples from this allocator are read-only. If TRUE, samples are read-only. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful, or an <B>HRESULT</B> value indicating the cause of the error.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>During the pin connection, the output pin chooses an allocator and calls this method to notify the input pin. The output pin might use the allocator that the input pin proposed in the <A HREF="imeminputpingetallocator.htm"><B>IMemInputPin::GetAllocator</B></A> method, or it might provide its own allocator.</P>
+
+<P>If the <I>bReadOnly</I> parameter is TRUE, all samples in the allocator are read-only. The filter must copy them to modify the data.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imeminputpininterface.htm"><B>IMemInputPin</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

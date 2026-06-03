@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CMsgThread::ThreadMessageProc</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cmsgthreadthreadmessageproc"></A><SUP></SUP>CMsgThread::ThreadMessageProc</H3>
+
+<P>Processes requests. This is a pure virtual member function. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual LRESULT ThreadMessageProc(
+</B>    <B>UINT</B> <I>uMsg</I><B>,</B>
+    <B>DWORD</B> <I>dwFlags</I><B>,</B>
+    <B>LPVOID</B> <I>lpParam</I><B>,</B>
+    <B>CAMEvent</B> <I>*pEvent</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>uMsg </I></P>
+
+<P class=indent>Request code. </P>
+
+<P class=dt><I>dwFlags </I></P>
+
+<P class=indent>Optional flag parameter to request. </P>
+
+<P class=dt><I>lpParam </I></P>
+
+<P class=indent>Optional pointer to extra data or a return data block. </P>
+
+<P class=dt><I>pEvent </I></P>
+
+<P class=indent>Optional pointer to an event object. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Any nonzero return causes the thread to exit. Returns zero unless an exit request has been processed recently. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This pure virtual function must be overridden in your derived class. It will be called once for each request queued by a call to the <A HREF="cmsgthreadputthreadmsg.htm"><B>CMsgThread::PutThreadMsg</B></A> member function. </P>
+
+<P>The member function defines the four parameters. Typically, use the <I>uMsg</I> parameter to indicate the request, and the other three parameters will be optional additional parameters. The calling application can supply a pointer to a <A HREF="cameventclass.htm"><B>CAMEvent</B></A> object in the <I>pEvent</I> parameter if your application requires it. You must set this event after processing the event by using an expression such as: </P>
+
+<PRE class=syntax><CODE>pEvent-&gt;SetEvent
+</CODE></PRE>
+
+<P>One request code must be set aside to tell the worker thread to exit. Upon receiving this request, return 1 from this member function. Return 0 if you do not want the worker thread to exit. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cmsgthreadclass.htm"><B>CMsgThread</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

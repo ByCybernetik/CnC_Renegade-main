@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <META NAME="MS-HAID" CONTENT="invert_graphics"></META>
+    <TITLE>Bias</TITLE>
+    <META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY topmargin="0">
+<table class="buttonbarshade" cellspacing=0><tr><td>&nbsp;</td></tr></table>
+<table class="buttonbartable" cellspacing=0><tr id="hdr"><td class="runninghead" nowrap>Microsoft Directx 8.1 (<b>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</b>)</td></tr></table>
+
+<H1><A NAME="bias_graphics"></A>Bias</H1>
+
+<PRE class=syntax>source register<B>_bias</b>
+</PRE>
+
+<P>Subtract 0.5 from all components.</P>
+
+<H4>Register</H4>
+
+<P>Source register. For more about register types, see <A HREF="../Registers/registers.htm">Registers</A>.</P>
+
+<H4>Remarks</H4>
+
+<p>The contents of the register are not changed. The modifier is applied only to the data read from the register. The bias is applied to all four color channels (RGBA) as follows:</p>
+<PRE>
+output = (input &ndash; 0.5)
+</pre> 
+
+<p>The effect is to modify data that was in the range 0 to 1 to be in the range -0.5 to 0.5. Applying bias to data outside this range may produce undefined results.</P>
+
+<P><b>Note</b>&nbsp;&nbsp;This modifier is mutually exclusive with <A HREF="invert.htm">Invert</A>, so it cannot be applied to the same register.</P>
+
+<P>This modifier is for use with the arithmetic instructions.</P>
+
+<H4>Example</H4>
+
+<P>This example performs the same operation as D3DTOP_ADDSIGNED in Microsoft&reg; DirectX&reg; 6.0 and 7.0 multiple texture syntax.</P>
+
+<PRE>
+add r0, r0, t0_bias    ; Shift down by 0.5.
+</PRE>
+
+</BODY>
+</HTML>
+

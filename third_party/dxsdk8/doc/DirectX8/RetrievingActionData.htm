@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Retrieving Action Data</TITLE>
+<META NAME="MS-HAID" CONTENT="retrieving_action_data_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="action mapping [DirectInput], action data">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="retrieving_action_data_dinput"></A>Retrieving Action Data</H3>
+
+<devlang value="cpp">
+<P>You retrieve buffered data from action-mapped devices just as you would from unmapped devices: by calling <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A>. However, instead of identifying device objects by examining the <B>dwOfs</B> member of the <B>DIDEVICEOBJECTDATA</B> structure, you obtain the action associated with the object from the <B>uAppData</B> member. This is the same value you passed to the device in the <A HREF="../../CPP_Ref/Structs/diaction.htm"><B>DIACTION</B></A> structure. It can be a simple identifier or a pointer to a function designed to handle the action.</P>
+</devlang>
+
+ 
+
+<P>Remember that an action can be associated with more than one device. You still have to obtain data from both devices independently, but you can use the same routine to handle the data regardless of where it comes from.</P>
+
+<devlang value="cpp">
+<P>The following sample code, which might be part of the game loop in a driving simulation, retrieves data from all devices in the <I>g_lpIdiDevices</I> array. This array contains <I>g_nDevices</I> elements. </P>
+
+<PRE>for (int iDevice = 0x0; iDevice &lt; g_nDevices; iDevice++)
+{
+    DIDEVICEOBJECTDATA didod;
+    DWORD dwObjCount = 1;
+ 
+    // Poll the device for data. 
+    g_lpDiDevices[iDevice]-&gt;Poll(); 
+    
+    // Retrieve the data.
+    g_lpDiDevices[iDevice]-&gt;GetDeviceData( sizeof(didod),
+                                           &amp;didod,
+                                           &amp;dwObjCount, 0 );
+ 
+    // Handle the actions regardless of what device returned them.
+    switch(didod.uAppData)
+    {
+        case eA_STEER:
+            SteerCar(didod.dwData);
+            break;
+        case eB_UPSHIFT
+            if (didod.dwData &amp; 0x80) ShiftGears(UPSHIFT);
+            break;
+        .
+        .
+        .
+ 
+        default:
+            break;
+    }
+}
+</PRE>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Axis constants for specific genres, such as DIAXIS_DRIVINGR_STEER or DIAXIS_SPACESIM_LATERAL, are used for absolute joystick data. The action mapper attempts to map this virtual control to a device object that returns absolute data. The data returned from that device should be processed accordingly in the application. Device constants such as DIMOUSE_XAXIS, however, are expected to return relative data.</P>
+
+<P>When retrieving data, each potential source of data should be processed separately to keep one device object from possibly overwriting the data from another. For instance, the following <A HREF="../../CPP_Ref/Structs/diaction.htm"><B>DIACTION</B></A> structures are used in an action map to control direction.</P>
+
+<PRE>{INPUT_LEFTRIGHT_ABS_AXIS, DIAXIS_SPACESIM_LATERAL, 0,   _T("Turn"),},
+{INPUT_LEFTRIGHT_REL_AXIS, DIMOUSE_XAXIS,           0,   _T("Turn"),},
+{INPUT_TURNLEFT,           DIKEYBOARD_LEFT,     0,  _T("Turn left"),},
+{INPUT_TURNRIGHT,          DIKEYBOARD_RIGHT,    0, _T("Turn right"),},
+</PRE>
+
+<P>The application's input loop processes data from these actions in the following case statement.</P>
+
+<PRE>switch (adod[j].uAppData)
+{
+    case INPUT_LEFTRIGHT_ABS_AXIS:
+        g_dwAbsLR = adod[j].dwData
+        break;
+    case INPUT_LEFTRIGHT_REL_AXIS:
+        g_dwRelLR = adod[j].dwData;
+        break;
+    case INPUT_TURNLEFT:
+        g_bLeft = (adod[j].dwData != 0);
+        break;
+    case INPUT_TURNRIGHT:
+        g_bRight = (adod[j].dwData != 0)
+        break;
+}
+</PRE>
+
+<P>Note that each data source is assigned to a separate variable rather than all data sources being assigned a generic "turn" variable. If they were to share a generic variable, holding down the LEFT ARROW key and then moving the joystick would cause the keyboard information to be lost. This is because the joystick data would overwrite the variable.</P>
+
+<P>In addition to individual variables, there are many ways to process the data. Whatever method is used, care should be taken in the processing of data to avoid unexpectedly lost information.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

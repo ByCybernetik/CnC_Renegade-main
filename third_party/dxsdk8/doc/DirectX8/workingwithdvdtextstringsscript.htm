@@ -1,0 +1,321 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Working with DVD Text Strings</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="workingwithdvdtextstringsscript"></A><SUP></SUP>Working with DVD Text Strings</H3>
+
+<P>DVD discs, especially karaoke discs, might contain a database of text information to supplement the video or audio content. Such text on karaoke discs might include song titles, artist names, record labels, and so on. Versions of this text can be present in more than one language. These strings are optional; discs are not required to have them. If present they are organized in a way that closely mirrors the logical hierarchy of the DVD volume. Each string is preceded by a number that identifies what part of the disc structure it belongs to or gives some clue as to the content of the string. </P>
+
+<P>There are two basic types of text strings: structure identifiers and content strings. Types with a value of 0x01 through 0x20 are structure identifiers. They are empty strings; the numerical code is used to identify the logical structure to which any following content strings belong. This structure corresponds very closely to the logical structure of a DVD disc contents: volume, title, chapter, and so on. The remaining types identify content strings that hold information that may be displayed to the viewer in a user interface. The exact way in which content strings are used is not closely defined, so DVD authors might use them in various ways.</P>
+
+<P>Historically, DVD text strings have been used almost exclusively on karaoke discs, and these discs mostly use the 0x01 and 0x02 structure identifiers and the 0x30 type content string. But it is reasonable to assume that as time goes by, (1) more types of DVD-Video discs will contain text strings and (2) these strings will be organized in more complex ways in order to provide fuller descriptions of disc contents.</P>
+
+<P>The following code shows how to determine the number of text string language blocks on the disc, and retrieve the human-readable string(s) that could be shown to the user to allow them to choose the language they are interested in. In this code the strings are added to an HTML SELECT element called "TextLanguageList." For more information on LCIDs and primary language IDs, see <A HREF="getlangfromlangidmethod.htm"><B>GetLangFromLangID</B></A></P>
+
+<PRE class=syntax><CODE>  function GetTextLanguages()
+  {
+    //get the number of text blocks
+    var numLangs = DVD.GetDVDTextNumberOfLanguages(); 
+      var iLCID;
+      var iPrimaryLang;
+      var sLanguage;
+      var oOption;
+
+    for (j = 0; j &lt; numLangs; j++)
+    {
+    //get the locale identifier for the language block
+        iLCID = DVD.GetDVDTextLanguageLCID(j);
+    
+    //get the primary language ID from the LCID
+        iPrimaryLang = iLCID &amp; 0x3FF;
+    
+    //get the human-readable string from the primary language ID
+        sLanguage = DVD.GetLangFromLangID(iPrimaryLang);
+    
+    //add it to the SELECT element on the HTML page
+        oOption = document.createElement("OPTION");
+        oOption.text = sLanguage;
+        document.all.TextLanguageList.add(oOption);
+    } 
+    
+  } //end function GetTextStrings
+</CODE></PRE>
+
+<P>The following test code demonstrates how to enumerate the strings and examine the text string type. It just dumps the results into an HTML TEXTAREA element called "myTextArea" so you can see how the numeric string types are used to organize the content strings. A real application would probably create its own data structure to hold the strings, or else would display them in a more useful way for the viewer.</P>
+
+<PRE class=syntax><CODE>  // iLanguage is the 0-based index for the language block
+   function GetTextStrings(iLanguage)
+   {
+    
+      var numStrings, stringType, j; 
+
+      numStrings = DVD.GetDVDTextNumberOfStrings(iLanguage);
+    
+      for( j = 0; j &lt; numStrings; j++)
+      {
+        stringType = DVD.GetDVDTextStringType(iLanguage, j);
+
+        if(stringType &gt; 0x20) //there is actually some text to read here
+        {
+          myTextArea.value += (stringType + ": " + DVD.GetDVDTextString(iLanguage, j) + "\n");
+        }
+        else // It's a node indicating what level of the volume structure
+            // the following strings will apply to
+        {
+          myTextArea.value += (stringType + "\n");
+        }
+            
+      }
+    } //end function GetTextStrings
+</CODE></PRE>
+
+
+
+<H3><A NAME="dvdtextstringtypesscript"></A>DVD Text String Types</H3>
+
+<P>This table lists a subset of the DVD text string types. All types with a value 0x20 and below are empty strings that merely indicate the node level in the disc's content data structure. The other strings are content strings. Most title and song names are type 0x30. The types in the Title, SubTitle and Original categories help to further identify the particular genre. The exact meaning and intended use of these categories is defined in a public document that can be downloaded from the DVD Forum's Web site at www.dvdforum.org.</P>
+
+<P class=blue><B>Structure Identifiers</B></P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=33%>Volume</TD>
+<TD width=33%>0x01</TD>
+<TD width=34%>Indicates that the strings that follow pertain to the DVD volume. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Title</TD>
+<TD width=33%>0x02</TD>
+<TD width=34%>Indicates that the strings that follow pertain to a title. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>ParentalID</TD>
+<TD width=33%>0x03</TD>
+<TD width=34%>Indicates that the strings that follow pertain to a particular parental ID. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Chapter</TD>
+<TD width=33%>0x04</TD>
+<TD width=34%>Indicates that the strings that follow pertain to a chapter. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Cell</TD>
+<TD width=33%>0x05</TD>
+<TD width=34%>Indicates that the strings that follow pertain to a cell (typically consisting of one scene from a movie). </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Stream Identifiers</B></P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=33%>Audio</TD>
+<TD width=33%>0x10</TD>
+<TD width=34%>Indicates that the strings that follow pertain to an audio stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Subpicture</TD>
+<TD width=33%>0x11</TD>
+<TD width=34%>Indicates that the strings that follow pertain to a subpicture stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Angle</TD>
+<TD width=33%>0x12</TD>
+<TD width=34%>Indicates that the strings that follow pertain to an angle block.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Audio Channel Identifiers</B></P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=33%>Channel</TD>
+<TD width=33%>0x20</TD>
+<TD width=34%>Indicates that the strings that follow pertain to one channel in an audio stream.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>General Content Strings</B></P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=33%>Name</TD>
+<TD width=33%>0x30</TD>
+<TD width=34%>The most common identifer for title names, chapter names, song names, etc.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Comments</TD>
+<TD width=33%>0x31</TD>
+<TD width=34%>General comments about the title, chapter, song, etc.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD colspan=3 width=100%>Title Content Strings</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Series</TD>
+<TD width=33%>0x38</TD>
+<TD width=34%>Additional information about the title, chapter, song, etc.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Movie</TD>
+<TD width=33%>0x39</TD>
+<TD width=34%>Additional information about the title or chapter if this is a movie.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Video</TD>
+<TD width=33%>0x3a</TD>
+<TD width=34%>Additional information about the title or chapter if this is a video.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Album</TD>
+<TD width=33%>0x3b</TD>
+<TD width=34%>Additional information about the title or chapter if this is an album.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Song</TD>
+<TD width=33%>0x3c</TD>
+<TD width=34%>Additional information about the title or chapter if this is a song.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Other</TD>
+<TD width=33%>0x3f</TD>
+<TD width=34%>Additional information about the title or chapter if this belongs to some other genre or category.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Secondary Title Content Strings</B></P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=33%>Series</TD>
+<TD width=33%>0x40</TD>
+<TD width=34%>Additional information about the title, chapter, song, etc.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Movie</TD>
+<TD width=33%>0x41</TD>
+<TD width=34%>Additional information about the title or chapter if this is a movie.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Video</TD>
+<TD width=33%>0x42</TD>
+<TD width=34%>Additional information about the title or chapter if this is a video.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Album</TD>
+<TD width=33%>0x43</TD>
+<TD width=34%>Additional information about the title or chapter if this is an album.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Song</TD>
+<TD width=33%>0x44</TD>
+<TD width=34%>Additional information about the title or chapter if this is a song.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Other</TD>
+<TD width=33%>0x45</TD>
+<TD width=34%>Additional information about the title or chapter if this is this belongs to some other genre or category.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Original Content Strings</B></P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=33%>Series</TD>
+<TD width=33%>0x48</TD>
+<TD width=34%>Additional information about the title, chapter, song, etc.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Movie</TD>
+<TD width=33%>0x49</TD>
+<TD width=34%>Additional information about the title or chapter if this is a movie.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Video</TD>
+<TD width=33%>0x4a</TD>
+<TD width=34%>Additional information about the title or chapter if this is a video.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Album</TD>
+<TD width=33%>0x4b</TD>
+<TD width=34%>Additional information about the title or chapter if this is an album.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Song</TD>
+<TD width=33%>0x4c</TD>
+<TD width=34%>Additional information about the title or chapter if this is a song.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Other</TD>
+<TD width=33%>0x4f</TD>
+<TD width=34%>Additional information about the title or chapter if this is this belongs to some other genre or category.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Other Info Content Strings</B></P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=33%>Other Scene</TD>
+<TD width=33%>0x50</TD>
+<TD width=34%>Additional information about an alternate scene in a movie title or chapter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Other Cut</TD>
+<TD width=33%>0x51</TD>
+<TD width=34%>Additional information about an alternate cut in a movie title or chapter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Other Take</TD>
+<TD width=33%>0x52</TD>
+<TD width=34%>Additional information about an alternate take in a movie title or chapter.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

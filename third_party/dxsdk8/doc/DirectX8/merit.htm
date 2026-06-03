@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Merit</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="merit"></A><SUP></SUP>Merit</H1>
+
+<P>Defines the order in which the filter graph manager tries filters during graph building. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>enum 
+{ 
+    MERIT_PREFERRED     = 0x800000,
+    MERIT_NORMAL        = 0x600000,
+    MERIT_UNLIKELY      = 0x400000,
+    MERIT_DO_NOT_USE    = 0x200000,
+    MERIT_SW_COMPRESSOR = 0x100000,
+    MERIT_HW_COMPRESSOR = 0x100050
+};
+</CODE></PRE>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Each filter is registered with a <I>merit</I> value. When the filter graph manager builds a graph, it enumerates all the filters registered with the correct media type. Then it tries them in order of merit, from highest to lowest. (It uses additional criteria to choose between filters with equal merit.) It never tries filters with a merit value less than or equal to MERIT_DO_NOT_USE.</P>
+
+<P>A filter that should never be considered for ordinary playback should have a merit of MERIT_DO_NOT_USE or less. Filters can be registered with intermediate values not defined by this enumeration, such as MERIT_NORMAL + 1.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="intelligentconnect.htm">Intelligent Connect</A></LI>
+
+	<LI><A HREF="guidelinesforregisteringfilters.htm">Guidelines for Registering Filters</A></LI>
+</UL>
+
+</BODY>
+</HTML>

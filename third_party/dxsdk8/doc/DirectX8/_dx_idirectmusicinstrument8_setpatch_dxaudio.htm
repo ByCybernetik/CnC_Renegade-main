@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicInstrument8::SetPatch</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicinstrument8_setpatch_dxaudio"></A><SUP></SUP>IDirectMusicInstrument8::SetPatch</H3>
+
+<P>The <B>SetPatch </B>method sets the patch number for the instrument. Although each instrument in a <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> collection has a predefined patch number, the patch number can be reassigned after the <A HREF="_dx_idirectmusiccollection8_getinstrument_dxaudio.htm"><B>IDirectMusicCollection8::GetInstrument</B></A> method has been used to retrieve the instrument from the collection. For more information on DirectMusic patch numbers, see <A HREF="_dx_idirectmusicinstrument8_getpatch_dxaudio.htm"><B>IDirectMusicInstrument8::GetPatch</B></A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetPatch(
+  DWORD </B><I>dwPatch</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwPatch</I></P>
+
+<P class=indent>New patch number to assign to instrument.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_not_init_dxaudio">DMUS_E_NOT_INIT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_invalidpatch_dxaudio">DMUS_E_INVALIDPATCH</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The following code example gets an instrument from a collection, remaps its MSB bank select to a different bank, and then downloads the instrument.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<PRE class=syntax><CODE>HRESULT myRemappedDownload(
+  IDirectMusicCollection8 *pCollection,
+  IDirectMusicPort8 *pPort,
+  IDirectMusicDownloadedInstrument8 **ppDLInstrument,
+  BYTE bMSB,   // Requested MIDI MSB for patch bank select
+  DWORD dwPatch) // Requested patch
+ 
+{
+  HRESULT hr;
+  IDirectMusicInstrument8* pInstrument;
+  hr = pCollection-&gt;GetInstrument(dwPatch, &amp;pInstrument);
+  if (SUCCEEDED(hr))
+  {
+    dwPatch &amp;= 0xFF00FFFF;  // Clear MSB.
+    dwPatch |= bMSB &lt;&lt; 16;  // Insert new MSB value.
+    pInstrument-&gt;SetPatch(dwPatch);
+    hr = pPort-&gt;DownloadInstrument(pInstrument, 
+      ppDLInstrument, 
+      NULL, 0);   // Download all regions.
+    pInstrument-&gt;Release();
+  }
+  return hr;
+}
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicc.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicinstrument8_dxaudio.htm"><B>IDirectMusicInstrument8</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

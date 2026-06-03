@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 1: Enumerating Force-Feedback Devices</TITLE>
+<META NAME="MS-HAID" CONTENT="step_1_enumerating_force_feedback_devices_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_1_enumerating_force_feedback_devices_dinput"></A>Step 1: Enumerating Force-Feedback Devices</H3>
+
+<P>The first step is to ensure that a force-feedback device is available on the system. You do this by calling the <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A> method. In the following example, the global pointer to the game device interface is initialized only if the enumeration has succeeded in finding at least one suitable device: </P>
+
+<PRE>LPDIRECTINPUTDEVICE8  g_lpDIDevice = NULL;   
+ 
+hr = g_lpDI-&gt;EnumDevices(DI8DEVTYPE_GAMECTRL, 
+                         DIEnumDevicesProc,
+                         NULL, 
+                         DIEDFL_FORCEFEEDBACK | DIEDFL_ATTACHEDONLY);
+if (FAILED(hr))
+{    
+  // No force-feedback joystick available; take appropriate action. 
+}
+ </PRE>
+
+<P>In the example, <I>g_lpDI</I> is an initialized pointer to the <B>IDirectInput8</B> interface. The first parameter to <B>EnumDevices</B> restricts the enumeration to joystick-type devices. The second parameter is the callback function that is called whenever Microsoft® DirectInput® identifies a device that qualifies for enumeration. The third parameter is for user-defined data to be passed in or out of the callback function; in this case it is not used. Finally, the flags further restrict the enumeration to devices attached to the system that support force feedback.</P>
+
+<P>The callback function is a convenient place to initialize the device as soon as it has been found. (It is assumed that the first device found is the one you want to use.) You do this in <A HREF="Step2CreatingForceDevice.htm">Step 2: Creating the DirectInput Force-Feedback Device</A>.</P>
+
+</BODY>
+</HTML>

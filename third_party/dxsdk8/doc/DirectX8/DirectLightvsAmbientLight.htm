@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Direct Light vs. Ambient Light</TITLE>
+<META NAME="MS-HAID" CONTENT="direct_light_vs._ambient_light_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Lights and materials">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="direct_light_vs._ambient_light_graphics"></A>Direct Light vs. Ambient Light</H3>
+
+
+
+<P>Although both direct and ambient light illuminate objects in a scene, they are independent of one another, they have very different effects, and they require that you work with them in completely different ways. </P>
+
+<devlang value="cpp">
+<P>Direct light is just that: direct. Direct light always has direction and color, and it is a factor for shading algorithms, such as Gouraud shading. Different types of lights emit direct light in different ways, creating special attenuation effects. You create a set of light parameters for direct light by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setlight.htm"><B>IDirect3DDevice8::SetLight</B></A> method.</P>
+
+<P>Ambient light is effectively everywhere in a scene. You can think of it as a general level of light that fills an entire scene, regardless of the objects and their locations in that scene. Ambient light has no position or direction, only color and intensity. Each light adds to the overall ambient light in a scene. Set the ambient light level with a call to the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A> method, specifying <A HREF="../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_ambient_graphics">D3DRS_AMBIENT</A> as the <I>State</I> parameter, and the desired RGBA color as the <I>Value</I> parameter. </P>
+</devlang>
+
+<P>Ambient light color takes the form of an RGBA value, where each component is an integer value from 0 to 255. This is unlike most color values in Microsoft&reg; Direct3D&reg;. For more information, see <A HREF="ColorSForLightsMaterials.htm">Color Values for Lights and Materials</A>.</P>
+
+<devlang value="cpp">
+<P>You can use the <A HREF="../../../Reference/CPP/D3D/Macros/d3dcolor_rgba.htm"><B>D3DCOLOR_RGBA</B></A> macro to generate RGBA values. The red, green, and blue components combine to make the final color of the ambient light. The alpha component controls the transparency of the color. When using hardware acceleration or RGB emulation, the alpha component is ignored.</P>
+</devlang>
+
+</BODY>
+</HTML>

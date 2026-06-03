@@ -1,0 +1,1 @@
+../../../Scripts/ScriptRegistrar.h

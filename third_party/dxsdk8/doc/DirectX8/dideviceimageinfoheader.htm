@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIDEVICEIMAGEINFOHEADER</TITLE>
+<META NAME="MS-HAID" CONTENT="dideviceimageinfoheader_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dideviceimageinfoheader_dinput"></A>DIDEVICEIMAGEINFOHEADER</H1>
+
+<P>Contains information about device images. Used in the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getimageinfo.htm"><B>IDirectInputDevice8::GetImageInfo</B></A> method.</P>
+
+<PRE class=syntax>typedef struct _DIDEVICEIMAGEINFOHEADER{
+    DWORD  dwSize; 
+    DWORD  dwSizeImageInfo;
+    DWORD  dwcViews;
+    DWORD  dwcButtons;
+    DWORD  dwcAxes;
+    DWORD  dwcPOVs;
+    DWORD  dwBufferSize;
+    DWORD  dwBufferUsed;
+    DIDEVICEIMAGEINFO *lprgImageInfoArray;
+} DIDEVICEIMAGEINFOHEADER, * LPDIDEVICEIMAGEINFOHEADER;
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD><B>DWORD</B> value that specifies the size of this structure, in bytes. Must be initialized before the structure can be used.</DD>
+
+<DT><B>dwSizeImageInfo</B></DT>
+
+<DD><B>DWORD</B> value that specifies the size of the <A HREF="dideviceimageinfo.htm"><B>DIDEVICEIMAGEINFO</B></A> structure, in bytes. Must be initialized before this structure can be used.</DD>
+
+<DT><B>dwcViews</B></DT>
+
+<DD><B>DWORD</B> variable that receives the number of views of this device.</DD>
+
+<DT><B>dwcButtons</B></DT>
+
+<DD><B>DWORD</B> variable that receives the number of buttons on the device. </DD>
+
+<DT><B>dwcAxes</B></DT>
+
+<DD><B>DWORD</B> variable that receives the number of axes on the device.</DD>
+
+<DT><B>dwcPOVs</B></DT>
+
+<DD><B>DWORD</B> variable that receives the number of point-of-view controllers on the device.</DD>
+
+<DT><B>dwBufferSize</B></DT>
+
+<DD><B>DWORD</B> value that specifies the size, in bytes, of the buffer at <B>lprgImageInfo</B>. When set to zero, the <B>IDirectInputDevice8::GetImageInfo</B> method ignores all other members and returns the minimum buffer size required to hold information for all images.</DD>
+
+<DT><B>dwBufferUsed</B></DT>
+
+<DD><B>DWORD</B> value that receives the size, in bytes, of the memory used in the buffer at <B>lprgImageInfo</B>. When <B>dwBufferSize</B> is set to zero, the <B>IDirectInputDevice8::GetImageInfo</B> method sets this member to the minimum size needed to hold information for all images. </DD>
+
+<DT><B>lprgImageInfoArray</B></DT>
+
+<DD>Pointer to a buffer that receives an array of <B>DIDEVICEIMAGEINFO</B> structures describing all the device images and views, overlay images, and callout-string coordinates. 
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>The buffer at <B>lprgImageInfoArray</B> must be large enough to hold all required image information structures. Applications can query for the required size by calling the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getimageinfo.htm"><B>IDirectInputDevice8::GetImageInfo</B></A><B> </B>method with the <B>dwBufferSize </B>member set to zero. After the call, <B>dwBufferUsed</B> contains the amount of memory, in bytes, that was modified.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

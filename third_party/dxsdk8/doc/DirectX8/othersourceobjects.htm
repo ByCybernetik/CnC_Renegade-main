@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Other Source Objects</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="othersourceobjects"></A><SUP></SUP>Other Source Objects</H3>
+
+<P>In addition to video and audio sources, DirectShow Editing Sources (DES) supports the following source objects.</P>
+
+<P class=blue><B>Still Images</B></P>
+
+<P>DES supports the following file formats for still images:
+
+<UL type=disc>
+	<LI>Bitmap (.bmp)</LI>
+
+	<LI>GIF (Graphics Interchange Format)</LI>
+
+	<LI>JPEG (Joint Photographic Experts Group)</LI>
+
+	<LI>Targa or Truevision Graphics Adapter (.tga): Mode 2 (uncompressed RGB) in 16-bit, 24,-bit, or 32-bit format.</LI>
+</UL>
+
+<P>These files can be used as still images or to create animations. For bitmap, JPEG, and Targa files, if you are using the file as a still image, call the <A HREF="iamtimelinesrcsetdefaultfps.htm"><B>IAMTimelineSrc::SetDefaultFPS</B></A> method to set the frame rate to zero.</P>
+
+<P class=blue><B>DIB Sequences</B></P>
+
+<P>Given a series of bitmap, JPEG, or Targa files, the render engine can construct a <nobr><a ID="PopUp" HREF="#directshow:dib_sequence" CLASS="PopLink"><U>DIB sequence</U></a></nobr>. To create a DIB sequence, give the files numerically sequential names, such as Image001.bmp, Image002.bmp, Image003.bmp, and so on. Use the first file in the sequence as the source. Set the frame rate for the sequence by calling <A HREF="iamtimelinesrcsetdefaultfps.htm"><B>IAMTimelineSrc::SetDefaultFPS</B></A>. The render engine cycles through the images in the sequence at the specified frame rate.</P>
+
+<P>If the sequence is too short to fill the duration, given the frame rate, the rest of the duration is solid black. No error occurs during rendering.</P>
+
+<P class=blue><B>GIF Sources</B></P>
+
+<P>DES supports GIF sources, including animated and transparent GIFs, using the GIF89a specification. With an animated GIF, unlike the other file types, you do not need to set the frame rate. The GIF file specifies the delay between each image in the animation.</P>
+
+<P>To support transparent GIFs, DES converts transparent regions in the image to the RGB triplet RGB(0,0,0). You can then use the <A HREF="keytransition.htm">Key Transition</A> to key on RGB(0,0,0).</P>
+
+<P>DES also converts any black regions that fall within the range RGB(0&#0150;7,0&#0150;7,0&#0150;7) to the value RGB(8,8,8)&#0151;except for the transparency index, if it falls in that range. This conversion is not detectable to the eye.</P>
+
+<P class=blue><B>Video Color Source</B></P>
+
+<P>The <A HREF="videocolorsource2.htm">Video Color Source</A> object creates a continuous video image of a solid color. One use for this object is to make it a layer in a transition. For example, use it in a video fade-in or fade-out.</P>
+
+<P class=blue><B>Custom Source Filters</B></P>
+
+<P>DES can use any DirectShow source filter or parser filter that supports seeking and produces a format that DES supports. (It can be a compressed format if DirectShow filters exist to decode it.) Specify the CLSID of the filter as the subobject GUID of the source object. For more information, see <A HREF="subobjects.htm">Subobjects</A>.</P>
+
+</BODY>
+</HTML>

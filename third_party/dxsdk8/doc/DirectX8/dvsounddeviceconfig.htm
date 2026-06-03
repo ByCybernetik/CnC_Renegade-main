@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVSOUNDDEVICECONFIG</TITLE>
+<META NAME="MS-HAID" CONTENT="dvsounddeviceconfig_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectPlay)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dvsounddeviceconfig_dplay"></A>DVSOUNDDEVICECONFIG</H1>
+
+<P>Used to set and retrieve information about the sound device configuration and cannot be changed once a connection has been made. After a connection is made, you can retrieve the current sound device configuration by calling <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_getsounddeviceconfig.htm"><B>IDirectPlayVoiceClient::GetSoundDeviceConfig</B></A>.</P>
+
+<PRE class=syntax>typedef struct {
+    DWORD                dwSize;
+    DWORD                dwFlags;
+    GUID                 guidPlaybackDevice;
+    LPDIRECTSOUND        lpdsPlaybackDevice;
+    GUID                 guidCaptureDevice;
+    LPDIRECTSOUNDCAPTURE lpdsCaptureDevice;
+    HWND                 hwndAppWindow;
+    LPDIRECTSOUNDBUFFER  lpdsMainBuffer;
+    DWORD                dwMainBufferFlags;
+    DWORD                dwMainBufferPriority;
+} DVSOUNDDEVICECONFIG, *LPDVSOUNDDEVICECONFIG, *PDVSOUNDDEVICECONFIG;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Must be set the to size of this structure, in bytes, before using this structure.</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>A combination of the following flags.
+
+<DL>
+<DT>DVSOUNDCONFIG_AUTOSELECT</DT>
+
+<DD>Tells Microsoft&reg; DirectPlay&reg; Voice to attempt to automatically select (or unmute) the microphone line in the mixer for the specified recording device.</DD>
+
+<DT>DVSOUNDCONFIG_HALFDUPLEX</DT>
+
+<DD>Tells DirectPlay Voice to initialize itself in half-duplex mode. In half-duplex mode no recording takes place. If the initialization of the sound system fails in full-duplex mode, this flag will be set by the system.</DD>
+
+<DT>DVSOUNDCONFIG_NORMALMODE</DT>
+
+<DD>Tells DirectPlay Voice to use Microsoft&reg; DirectSound&reg; Normal Mode when initializing the DirectSound object. If this flag is not specified, the DirectSound object is initialized with DirectSound Priority Mode. See documentation for <B>IDirectSound8::SetCooperativeLevel</B> for more information. If a valid DirectSound object is specified in the <B>lpdsPlaybackDevice</B> member, this flag is ignored.</DD>
+
+<DT>DVSOUNDCONFIG_SETCONVERSIONQUALITY</DT>
+
+<DD>Enables better quality audio at the expense of higher CPU usage.</DD>
+
+<DT>DVSOUNDCONFIG_NORECVOLAVAILABLE</DT>
+
+<DD>Set by DirectPlay Voice if there are no volume controls available on the recording device you specified. You cannot set this flag.</DD>
+
+<DT>DVSOUNDCONFIG_NOFOCUS</DT>
+
+<DD>The voice application will never go out of focus. In other words, the application will never release the sound capture device. Use of this flag is not recommended.</DD>
+
+<DT>DVSOUNDCONFIG_STRICTFOCUS</DT>
+
+<DD>The voice application will lose focus whenever its window is not the foreground window.
+</DD>
+</DL>
+
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Applications should set the DVSOUNDCONFIG_NOFOCUS or DVSOUNDCONFIG_STRICTFOCUS flags only when strictly necessary. Instead, you should normally use the default behavior that results when neither flag is set.
+</DD>
+
+<DT><B>guidPlaybackDevice</B></DT>
+
+<DD>When this structure is used in the <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm"><B>IDirectPlayVoiceClient::Connect</B></A> method, this member specifies the GUID of the device used for playback. This must be specified even if the <B>lpdsPlaybackDevice</B> member is used. You can also specify the following default GUIDs provided by DirectSound.
+
+<DL>
+<DT>DSDEVID_DefaultPlayback</DT>
+
+<DD>The system default playback device.</DD>
+
+<DT>DSDEVID_DefaultVoicePlayback</DT>
+
+<DD>The default voice playback device.</DD>
+</DL>
+
+
+<P>When this structure is used in the <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_getsounddeviceconfig.htm"><B>IDirectPlayVoiceClient::GetSoundDeviceConfig</B></A> method, this member contains the actual device GUID used for playback.
+</DD>
+
+<DT><B>lpdsPlaybackDevice</B></DT>
+
+<DD>When this structure is used in the <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm"><B>IDirectPlayVoiceClient::Connect</B></A> method, this member specifies the DirectSound object you want DirectPlay Voice to use for playback. The GUID specified in <B>guidPlaybackDevice</B> must match the one used to create the device specified by this parameter. If you used NULL when specifying the device when you created your DirectSound object, pass DSDEVID_DefaultPlayback for this member.
+
+<P>When this structure is used in the <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_getsounddeviceconfig.htm"><B>IDirectPlayVoiceClient::GetSoundDeviceConfig</B></A> method, this member contains a pointer to the DirectSound object being used by DirectPlay Voice. This will either be a pointer to the object specified when <B>Connect</B> was called or a pointer to a newly created and initialized DirectSound object. If you want to use this DirectSound object, you must store the pointer and increment the reference count by calling <B>AddRef</B> on the DirectSound interface.
+</DD>
+
+<DT><B>guidCaptureDevice</B></DT>
+
+<DD>When this structure is used in <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm"><B>IDirectPlayVoiceClient::Connect</B></A> method, this member specifies the GUID of the device used for capture. This must be specified even if the <B>lpdsCaptureDevice</B> member is used. If you used NULL when specifying the device when you created your DirectSoundCapture object, pass DSDEVID_DefaultCapture for this member.
+
+<P>When this structure is used in the <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_getsounddeviceconfig.htm"><B>IDirectPlayVoiceClient::GetSoundDeviceConfig</B></A> method, this member will contain the actual device GUID used for capture.
+</DD>
+
+<DT><B>lpdsCaptureDevice</B></DT>
+
+<DD>When this structure is used in the <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm"><B>IDirectPlayVoiceClient::Connect</B></A> method, this member specifies the DirectSound object you want DirectPlay Voice to use for capture. The GUID specified in <B>guidCaptureDevice</B> must match the one used to create the device specified by this parameter. If you want to have DirectPlay Voice create the DirectSoundCapture object for you, specify NULL for this member.
+
+<P>When this structure is used in the <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_getsounddeviceconfig.htm"><B>IDirectPlayVoiceClient::GetSoundDeviceConfig</B></A> method, this member contains a pointer to the DirectSoundCapture object being used by DirectPlay Voice. This will either be a pointer to the object specified when <B>Connect</B> was called or a pointer to a newly created and initialized DirectSoundCapture object. If you want to use this DirectSoundCapture object, you must store the pointer and increment the reference count by calling <B>AddRef</B> on the <B>IDirectSoundCapture8</B> interface. If the DirectPlay Voice object is operating in half duplex mode, this member will be NULL.
+</DD>
+
+<DT><B>hwndAppWindow</B></DT>
+
+<DD>Must be set to the handle of the window that will be used to determine focus for sound playback. See <B>IDirectSound8::SetCooperativeLevel</B> for information on DirectSound focus. If you do not have a window to use for focus, use <B>GetDesktopWindow</B> to use the desktop window.</DD>
+
+<DT><B>lpdsMainBuffer</B></DT>
+
+<DD>Pointer to an <B>IDirectSoundBuffer8</B> interface, which is used to create the DirectPlay Voice main buffer. This can be either NULL or a user-created DirectSound buffer. If this member is set to NULL, DirectPlay Voice will create a buffer for the main voice buffer. If users specify a buffer here, DirectPlay Voice will use their buffer for the main voice buffer. User-created buffers have the following restrictions.
+
+<UL>
+	<LI>The buffer must be 22 kilohertz, 16-bit, Mono format.</LI>
+
+	<LI>The buffer must be at least 1 second in length.</LI>
+
+	<LI>The buffer must have been created with the DSBCAPS_GETCURRENTPOSITION2 and DSBCAPS_CTRL3D flags.</LI>
+
+	<LI>The buffer must not be a primary buffer.</LI>
+
+	<LI>The buffer must not be playing when it is passed to the DirectPlay Voice software. </LI>
+
+	<LI>The buffer must not be locked when it is passed to the DirectPlay Voice software.</LI>
+</UL>
+</DD>
+
+<DT><B>dwMainBufferFlags</B></DT>
+
+<DD>Passed directly to the <I>dwFlags</I> parameter of the <B>IDirectSoundBuffer8::Play</B><I> </I>method when <B>Play</B> is called for the main buffer. The DSBPLAY_LOOPING flag is automatically added to this field. See the documentation on <B>IDirectSoundBuffer8::Play</B> for details. This parameter must be 0 if the <B>lpdsMainBufferDesc</B> member of this structure is NULL.</DD>
+
+<DT><B>dwMainBufferPriority</B></DT>
+
+<DD>Passed directly to the <I>dwPriority</I> parameter of the <B>IDirectSoundBuffer8::Play</B> method when <B>Play</B> is called on the main buffer. See documentation for <B>IDirectSoundBuffer8::Play</B> for more information. This member must be set to 0 if <B>lpdsMainBufferDesc</B> is NULL.
+</DD>
+</DL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice8.h.</P>
+
+<P></P>
+
+</BODY>
+</HTML>

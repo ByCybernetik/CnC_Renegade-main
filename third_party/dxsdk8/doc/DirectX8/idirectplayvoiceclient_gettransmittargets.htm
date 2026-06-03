@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlayVoiceClient::GetTransmitTargets</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplayvoiceclient_gettransmittargets_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="GetTransmitTargets (IDirectPlayVoiceClient) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplayvoiceclient_gettransmittargets_dplay"></A>IDirectPlayVoiceClient::GetTransmitTargets</H1>
+
+<P>Retrieves the transmit targets, if any, of the voice stream from this client. </P>
+
+<PRE class=syntax><B>HRESULT GetTransmitTargets(
+PDVID</B> <I>pdvIDTargets</I>,
+<B>PDWORD</B> <I>pdwNumTargets</I>,
+<B>DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pdvIDTargets</I></DT>
+
+<DD>[out] Member to fill with an array of DVIDs that specify the targets that were set by the <A HREF="idirectplayvoiceclient_settransmittargets.htm"><B>IDirectPlayVoiceClient::SetTransmitTargets</B></A> or <A HREF="../IDirectPlayVoiceServer/idirectplayvoiceserver_settransmittargets.htm"><B>IDirectPlayVoiceServer::SetTransmitTargets</B></A> method. You can retrieve the number of targets by specifying NULL for this parameter. </DD>
+
+<DT><I>pdwNumTargets</I></DT>
+
+<DD>[in,out] Number of DVIDs in the <I>pdvIDTargets</I> array. If the call is successful, when the method returns, this parameter will be set to the number of elements in the <I>pdvIDTargets</I> array. If the array is too small, the method returns DVERR_BUFFERTOOSMALL, and <I>pdwNumTargets</I> will be set to the required number of elements.
+
+<P>If <I>pdvIDTargets</I> is NULL, this must be 0.
+</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Reserved. Must be 0. </DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns DV_OK if successful, or one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_buffertoosmall_dplay">DVERR_BUFfERTOOSMALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidflags_dplay">DVERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidparam_dplay">DVERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidpointer_dplay">DVERR_INVALIDPOINTER</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_notallowed_dplay">DVERR_NOTALLOWED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_notconnected_dplay">DVERR_NOTCONNECTED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_notinitialized_dplay">DVERR_NOTINITIALIZED</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>The value returned in the <I>pdvIDTargets</I> parameter can be player or group DVIDs or the DVID_ALLPLAYERS constant.</P>
+
+<P>If the buffer specified in <I>pdvIDTargets</I> is not large enough to store the list of targets, this method returns DVERR_BUFFERTOOSMALL and <I>pdwNumTargets</I> is set to the required number of elements.</P>
+
+<P>If there is no target specified, <I>pdwNumTargets</I> is set to 0 and the return value is DV_OK.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice.h.</P>
+
+</BODY>
+</HTML>

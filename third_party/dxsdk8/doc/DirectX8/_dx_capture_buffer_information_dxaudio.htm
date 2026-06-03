@@ -1,0 +1,29 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Capture Buffer Information</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_capture_buffer_information_dxaudio"></A><SUP></SUP>Capture Buffer Information</H3>
+
+<P>Use the <A HREF="_dx_idirectsoundcapturebuffer8_getcaps_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::GetCaps</B></A> method to retrieve the size of a capture buffer. Be sure to initialize the <B>dwSize</B> member of the <A HREF="_dx_dscbcaps_dxaudio.htm"><B>DSCBCAPS</B></A> structure before passing it as a parameter. </P>
+
+<P>You can also retrieve information about the format of the data in the buffer, as set when the buffer was created. Call the <A HREF="_dx_idirectsoundcapturebuffer8_getformat_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::GetFormat</B></A> method, which returns the format information in a <A HREF="_dx_waveformatex_dxaudio.htm"><B>WAVEFORMATEX</B></A> structure.</P>
+
+<P>Note that your application can allow for extra format information in the <B>WAVEFORMATEX</B> structure by first calling the <B>GetFormat</B> method with NULL as the <I>lpwfxFormat</I> parameter. In this case the <B>DWORD</B> pointed to by the <I>lpdwSizeWritten</I> parameter will receive the size of the structure needed to receive complete format information.</P>
+
+<P>To find out what a capture buffer is currently doing, call the <A HREF="_dx_idirectsoundcapturebuffer8_getstatus_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::GetStatus</B></A> method. This method fills a <B>DWORD</B> variable with a combination of flags that indicate whether the buffer is busy capturing, and if so, whether it is looping; that is, whether the DSCBSTART_LOOPING flag was set in the last call to <A HREF="_dx_idirectsoundcapturebuffer8_start_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::Start</B></A>.</P>
+
+<P>Finally, the <A HREF="_dx_idirectsoundcapturebuffer8_getcurrentposition_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::GetCurrentPosition</B></A> method returns the offsets of the read and capture cursors within the buffer. The read cursor is at the end of the data that has been fully captured into the buffer at this point. The capture cursor is at the end of the block of data that is currently being copied from the hardware. You can safely copy data from the buffer only up to the read cursor.</P>
+
+</BODY>
+</HTML>

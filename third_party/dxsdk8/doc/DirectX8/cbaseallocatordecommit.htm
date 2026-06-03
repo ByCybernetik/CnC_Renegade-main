@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseAllocator::Decommit</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaseallocatordecommit"></A><SUP></SUP>CBaseAllocator::Decommit</H3>
+
+<P>The <B>Decommit</B> method decommits the allocator. This method implements the <A HREF="imemallocatordecommit.htm"><B>IMemAllocator::Decommit</B></A> method.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>HRESULT Decommit(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>After this method is called, calls to the <A HREF="cbaseallocatorgetbuffer.htm"><B>CBaseAllocator::GetBuffer</B></A> method will fail. As samples are released, they get returned to the free list. When the last sample is returned, the allocator calls the <A HREF="cbaseallocatorfree.htm"><B>CBaseAllocator::Free</B></A> method, which releases the allocated memory. (In the base class, <B>Free</B> is a pure virtual method.)</P>
+
+<P>In addition, this method releases any threads that are blocked on <B>GetBuffer</B> calls. The calls to <B>GetBuffer</B> fail.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaseallocatorclass.htm"><B>CBaseAllocator</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

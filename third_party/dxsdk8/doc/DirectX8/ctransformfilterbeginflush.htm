@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CTransformFilter::BeginFlush</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="ctransformfilterbeginflush"></A><SUP></SUP>CTransformFilter::BeginFlush</H3>
+
+<P>The <B>BeginFlush</B> method begins a flush operation.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>virtual HRESULT BeginFlush(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK or another <B>HRESULT</B> value.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>At the start of a flush operation, the input pin's <A HREF="ctransforminputpinbeginflush.htm"><B>CTransformInputPin::BeginFlush</B></A> method calls this method. This method passes the <B>BeginFlush</B> call downstream.</P>
+
+<P>If the derived class uses a worker thread to deliver samples, it should discard any queued data during a flush operation. That can be done either in the <B>BeginFlush</B> method, or in the <A HREF="ctransformfilterendflush.htm">EndFlush</A> method. However, note that calls to <B>BeginFlush</B> are not synchronized with the streaming thread. If the <B>BeginFlush</B> method discards the queued data, the filter must be careful not to process any more data between the <B>BeginFlush</B> and <B>EndFlush</B> calls. For more information, see <A HREF="dataflowforfilterdevelopers.htm">Data Flow for Filter Developers</A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

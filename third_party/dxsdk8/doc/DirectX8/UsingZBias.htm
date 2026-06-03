@@ -1,0 +1,23 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Z-Bias</TITLE>
+<META NAME="MS-HAID" CONTENT="using_z_bias_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Rendering">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="using_z_bias_graphics"></A>Using Z-Bias</H4>
+
+<P>Polygons that are coplanar in your 3-D space can be made to appear as if they are not coplanar by adding a z-bias to each one. This is a technique commonly used to ensure that shadows in a scene are displayed properly. For instance, a shadow on a wall will likely have the same depth value as the wall does. If you render the wall first and then the shadow, the shadow might not be visible, or depth artifacts might be visible. You can reverse the order in which you render the coplanar objects in hopes of reversing the effect, but depth artifacts are still likely.</P>
+
+<devlang value="cpp">
+<P>A C++ application can help ensure that coplanar polygons are rendered properly by adding a bias to the z-values that the system uses when rendering the sets of coplanar polygons. To add a z-bias to a set of polygons, call the <A HREF="../../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A> method just before rendering them, setting the <I>State </I>parameter to <A HREF="../../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_zbias_graphics">D3DRS_ZBIAS</A>, and the <I>Value</I> parameter to a value between 0-16 inclusive. A higher z-bias value increases the likelihood that the polygons you render will be visible when displayed with other coplanar polygons. </P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

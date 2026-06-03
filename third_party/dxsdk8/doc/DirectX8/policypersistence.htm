@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Policy Persistence</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="policypersistence"></A><SUP></SUP>Policy Persistence</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>Policies are either <I>persistent</I> or <I>dynamic</I>: 
+
+<UL type=disc>
+	<LI>The CA Manager automatically loads persistent policies from storage. Also, if you add a persistent policy to an instance of the CA Manager, DirectShow automatically adds it to every other instance of the CA Manager. (Each Video Control instance has exactly one CA Manager instance, but there can be multiple instances of the Video Control.) To support persistence, a policy must expose one of the following interfaces: <B>IPersistStream</B>, <B>IPersistStorage</B>, or <B>IPersistPropertyBag</B>. Also, its <A HREF="icapolicyget_oktopersist.htm"><B>ICAPolicy::get_OkToPersist</B></A> method must return TRUE.</LI>
+
+	<LI>A dynamic policy exists only on the CA Manager instance where it was added. When that instance disappears, the policy also disappears. A dynamic policy must return FALSE in its <B>ICAPolicy::get_OkToPersist</B> method. </LI>
+</UL>
+
+<P>Typically, standalone software policies are persistent, and DirectShow filter policies are dynamic. Filters create policies when they are first added to the filter graph. They remove their policies when they leave the graph.</P>
+
+</BODY>
+</HTML>

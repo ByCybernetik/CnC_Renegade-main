@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DICONDITION</TITLE>
+<META NAME="MS-HAID" CONTENT="dicondition_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dicondition_dinput"></A>DICONDITION</H1>
+
+<P>Contains type-specific information for effects that are marked as DIEFT_CONDITION.</P>
+
+<P>A pointer to an array of <B>DICONDITION</B> structures for an effect is passed in the <B>lpvTypeSpecificParams</B> member of the <A HREF="dieffect.htm"><B>DIEFFECT</B></A> structure. The number of elements in the array must be either one, or equal to the number of axes associated with the effect.</P>
+
+<PRE class=syntax>typedef struct DICONDITION { 
+    LONG  lOffset; 
+    LONG  lPositiveCoefficient; 
+    LONG  lNegativeCoefficient; 
+    DWORD dwPositiveSaturation; 
+    DWORD dwNegativeSaturation; 
+    LONG  lDeadBand; 
+} DICONDITION, *LPDICONDITION; 
+ 
+typedef const DICONDITION *LPCDICONDITION;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>lOffset</B></DT>
+
+<DD>Offset for the condition, in the range from –10,000 through 10,000.</DD>
+
+<DT><B>lPositiveCoefficient</B></DT>
+
+<DD>Coefficient constant on the positive side of the offset, in the range from –10,000 through 10,000.</DD>
+
+<DT><B>lNegativeCoefficient</B></DT>
+
+<DD>Coefficient constant on the negative side of the offset, in the range from –10,000 through 10,000.
+
+<P>If the device does not support separate positive and negative coefficients, the value of <B>lNegativeCoefficient</B> is ignored, and the value of <B>lPositiveCoefficient</B> is used as both the positive and negative coefficients.
+</DD>
+
+<DT><B>dwPositiveSaturation</B></DT>
+
+<DD>Maximum force output on the positive side of the offset, in the range from 0 through 10,000.
+
+<P>If the device does not support force <A HREF="../../../Glossary/s.htm#saturation_glos" CLASS="POPUP">saturations</A>, the value of this member is ignored.
+</DD>
+
+<DT><B>dwNegativeSaturation</B></DT>
+
+<DD>Maximum force output on the negative side of the offset, in the range from 0 through 10,000.
+
+<P>If the device does not support force saturation, the value of this member is ignored.
+
+
+<P>If the device does not support separate positive and negative saturation, the value of <B>dwNegativeSaturation</B> is ignored, and the value of <B>dwPositiveSaturation</B> is used as both the positive and negative saturation.
+</DD>
+
+<DT><B>lDeadBand</B></DT>
+
+<DD>Region around <B>lOffset</B> in which the condition is not active, in the range from 0 through 10,000. In other words, the condition is not active between <B>lOffset </B>minus <B>lDeadBand</B> and <B>lOffset </B>plus <B>lDeadBand</B>.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>Different types of conditions interpret the parameters differently, but the basic idea is that force resulting from a condition is equal to <I>A(q - q0)</I> where <I>A</I> is a scaling coefficient, <I>q</I> is some metric, and <I>q0</I> is the neutral value for that metric.</P>
+
+<P>The preceding simplified formula must be adjusted if a nonzero deadband is provided. If the metric is less than <B>lOffset </B>- <B>lDeadBand</B>, the resulting force is given by the following formula:</P>
+
+<P><I>force</I> = <B>lNegativeCoefficient</B> * (<I>q</I> - (<B>lOffset </B>- <B>lDeadBand</B>))</P>
+
+<P>Similarly, if the metric is greater than <B>lOffset </B>+ <B>lDeadBand</B>, the resulting force is given by the following formula:</P>
+
+<P><I>force</I> = <B>lPositiveCoefficient</B> * (<I>q</I> - (<B>lOffset </B>+ <B>lDeadBand</B>))</P>
+
+<P>A spring condition uses axis position as the metric.</P>
+
+<P>A damper condition uses axis velocity as the metric.</P>
+
+<P>An inertia condition uses axis acceleration as the metric.</P>
+
+<P>If the number of <B>DICONDITION</B> structures in the array is equal to the number of axes for the effect, the first structure applies to the first axis, the second applies to the second axis, and so on. For example, a two-axis spring condition with <B>lOffset</B> set to 0 in both <B>DICONDITION</B> structures would have the same effect as the joystick self-centering spring. When a condition is defined for each axis in this way, the effect must not be rotated.</P>
+
+<P>If there is a single <B>DICONDITION</B> structure for an effect with more than one axis, the direction along which the parameters of the <B>DICONDITION</B> structure are in effect is determined by the direction parameters passed in the <B>rglDirection</B> field of the <B>DIEFFECT</B> structure. For example, a friction condition rotated 45 degrees (in polar coordinates) would resist joystick motion in the northeast-southwest direction but would have no effect on joystick motion in the northwest-southeast direction. </P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

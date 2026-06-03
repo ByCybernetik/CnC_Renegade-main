@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IUnknown Interface</TITLE>
+<META NAME="MS-HAID" CONTENT="iunknown_interface_dxintro"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="IUnknown interface">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<devlang value="cpp">
+<H3><A NAME="iunknown_interface_dxintro"></A>IUnknown Interface</H3>
+
+<P>All COM objects support an interface called <B>IUnknown</B>. This interface provides Microsoft&reg; DirectX&reg; with control of the object's lifetime and the ability to retrieve other interfaces implemented by the object. <B>IUnknown</B> has three methods.
+
+<UL>
+	<LI><A HREF="iunknown_addref.htm"><B>AddRef</B></A> increments the object's reference count by 1 when an interface or another application binds itself to the object.</LI>
+
+	<LI><A HREF="iunknown_queryinterface.htm"><B>QueryInterface</B></A> queries the object about the features that it supports by requesting pointers to a specific interface.</LI>
+
+	<LI><A HREF="iunknown_release.htm"><B>Release</B></A> decrements the object's reference count by 1. When the count reaches 0, the object is deallocated.</LI>
+</UL>
+
+<P>The <B>AddRef</B> and <B>Release</B> methods maintain an object's reference count. For example, if you create a Microsoft Direct3D&reg; object, the object's reference count is set to 1. Every time a function returns a pointer to an interface for that object, the function must call <B>AddRef</B> through that pointer to increment the reference count. Match each <B>AddRef</B> call with a call to <B>Release</B>. Before the pointer can be destroyed, you must call <B>Release</B> through that pointer. After an object's reference count reaches 0, the object is destroyed, and all interfaces to it become invalid.</P>
+
+<P>The <B>QueryInterface</B> method determines whether an object supports a specific interface. If an object supports an interface, <B>QueryInterface</B> returns a pointer to that interface. You then can use the methods of that interface to communicate with the object. If <B>QueryInterface</B> successfully returns a pointer to an interface, it implicitly calls <B>AddRef</B> to increment the reference count, so your application must call <B>Release</B> to decrement the reference count before destroying the pointer to the interface.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows NT 3.1 or later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Unknwn.h.</P>
+</devlang>
+</BODY>
+</HTML>

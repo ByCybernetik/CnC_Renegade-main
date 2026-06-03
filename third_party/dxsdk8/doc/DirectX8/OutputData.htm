@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Output Data</TITLE>
+<META NAME="MS-HAID" CONTENT="output_data_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectInput, output data">
+<META NAME="MS-HKWD" CONTENT="output data [DirectInput]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="output_data_dinput"></A>Output Data</H3>
+
+<devlang value="cpp">
+<P>Some Human Interface Devices both generate input and accept output. The <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_senddevicedata.htm"><B>IDirectInputDevice8::SendDeviceData</B></A> method is used to send packets of data to such devices.</P>
+
+<P><B>SendDeviceData</B> may be viewed as <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A> in reverse. As with that method, it uses the <A HREF="../../CPP_Ref/Structs/dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structure as the basic unit of data. In this case, however, the <B>dwOfs</B> member contains the instance ID of the device object associated with the data rather than its offset in the data format for the device. (Because offset identifiers exist only for device objects that provide input in the selected data format, an object that accepts only output might not even have an offset.) The <B>dwData</B> member contains whatever data is appropriate for the object. The <B>dwTimeStamp</B> and <B>dwSequence</B> members are not used and must be set to 0.</P>
+
+<P>To send data to the device, set up an array of <B>DIDEVICEOBJECTDATA</B> structures, fill the required number of elements with data, and then pass the array address and the number of elements used to <B>SendDeviceData</B>. Data for different device objects is combined into a single packet that is then sent to the device.</P>
+
+<P>The form of the data packet is specific to the device, as is the treatment of unused fields in the packet. Some devices may treat fields as optional. In other words, if no data is supplied, the state of the object remains unchanged. More commonly, all fields are significant, even when you do not specifically supply data for them. For example, if you send data to a single keyboard LED, it is assumed that the data for the other two LEDs is 0 and that they are turned off. However, you can override this behavior by using the DISDD_CONTINUE flag. In this case, the data for the other two LEDs is the value you most recently sent them.</P>
+
+<P>The device object type identifiers are obtained from the <B>dwType</B> member of the <A HREF="../../CPP_Ref/Structs/dideviceobjectinstance.htm"><B>DIDEVICEOBJECTINSTANCE</B></A> structure after passing the HID usage page and usage code to <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getobjectinfo.htm"><B>IDirectInputDevice8::GetObjectInfo</B></A>. For example, the type identifier of the Scroll Lock LED can be obtained by using the following code, where <I>pdev</I> is an <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8.htm"><B>IDirectInputDevice8</B></A> interface pointer representing the keyboard.</P>
+
+<PRE>DIDEVICEOBJECTINSTANCE didoi;
+DWORD NumLockID;
+ 
+HRESULT hr = pdev-&gt;GetObjectInfo(&amp;didoi, 
+        DIMAKEUSAGEDWORD(0x07,0x53), DIPH_BYUSAGE);
+NumLockID = didoi.dwType;
+ </PRE>
+
+<P>The following sample function, when called repeatedly, causes the LEDs on the keyboard to flash in a recurring pattern. It is assumed that the high bit of the data byte determines the state of the LED. The <B>DWORD</B>s <I>NumLockID</I>, <I>CapsLockID</I>, and <I>ScrollLockID</I> have all been obtained as shown above.</P>
+
+<PRE>#define ARRAYSIZE 4
+void FlashLEDs(void)
+    {
+    static int         rgiBits[] = { 1, 2, 4, 2 };
+    static int         iLooper = 0; 
+    DWORD              cdod = 3;                  // Number of items
+    DIDEVICEOBJECTDATA rgdod[ARRAYSIZE-1];
+    HRESULT            hres;
+ 
+    // Must clear dwTimeStamp and dwSequence
+    ZeroMemory(rgdod, sizeof(rgdod));
+ 
+    rgdod[0].dwOfs = NumLockID; 
+    rgdod[1].dwOfs = CapsLockID; 
+    rgdod[2].dwOfs = ScrollLockID;
+ 
+    rgdod[0].dwData = (rgiBits[iLooper] &amp; 1) ? 0x80 : 0; 
+                                           // NumLock light on/off
+    rgdod[1].dwData = (rgiBits[iLooper] &amp; 2) ? 0x80 : 0; 
+                                           // CapsLock light on/off
+    rgdod[2].dwData = (rgiBits[iLooper] &amp; 4) ? 0x80 : 0; 
+                                           // ScrollLock light on/off
+ 
+    iLooper = (iLooper + 1) % ARRAYSIZE; // Loops from 0 to 3
+ 
+    hres = pdev-&gt;SendDeviceData(sizeof(DIDEVICEOBJECTDATA), 
+            rgdod, &amp;cdod, 0);
+    }
+</PRE>
+
+<P></P>
+
+<P></P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

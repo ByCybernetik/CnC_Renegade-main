@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Material Properties</TITLE>
+<META NAME="MS-HAID" CONTENT="material_properties_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Lights and materials">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="material_properties_graphics"></A>Material Properties</H3>
+
+<devlang value="cpp">
+<P>Material properties detail a material's diffuse reflection, ambient reflection, light emission, and specular highlight characteristics. Microsoft&reg; Direct3D&reg; uses the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dmaterial8.htm"><B>D3DMATERIAL8</B></A> structure to carry all material property information. Material properties affect the colors that Direct3D uses to rasterize polygons that use the material. With the exception of the specular property, each property is described as an RGBA color that represents how much of the red, green, and blue parts of a given type of light it reflects, and an alpha blending factor&mdash;the alpha component of the RGBA color. The material's specular property is described in two parts: color and power. For more information, see <A HREF="../ColorsForLightsMaterials.htm">Color Values for Lights and Materials</A>.</P>
+
+<P><B>Diffuse and Ambient Reflection</B></P>
+
+<P>The <B>Diffuse</B> and <B>Ambient</B> members of the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dmaterial8.htm"><B>D3DMATERIAL8</B></A> structure describe how a material reflects the ambient and diffuse light in a scene. Because most scenes contain much more diffuse light than ambient light, diffuse reflection plays the largest part in determining color. Additionally, because diffuse light is directional, the angle of incidence for diffuse light affects the overall intensity of the reflection. Diffuse reflection is greatest when the light strikes a vertex parallel to the vertex normal. As the angle increases, the effect of diffuse reflection diminishes. The amount of light reflected is the cosine of the angle between the incoming light and the vertex normal, as shown here.</P>
+</devlang>
+
+ 
+
+
+<P><IMG SRC="../../../../../Art/incident.gif" ALT="" BORDER=0></P>
+
+<devlang value="cpp">
+<P>Ambient reflection, like ambient light, is nondirectional. Ambient reflection has a lesser impact on the apparent color of a rendered object, but it does affect the overall color and is most noticeable when little or no diffuse light reflects off the material. A material's ambient reflection is affected by the ambient light set for a scene by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A> method with the <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_ambient_graphics">D3DRS_AMBIENT</A> flag.</P>
+</devlang>
+
+ 
+
+<P>Diffuse and ambient reflection work together to determine the perceived color of an object, and are usually identical values. For example, to render a blue crystalline object, you create a material that reflects only the blue component of diffuse and ambient light. When placed in a room with a white light, the crystal appears to be blue. However, in a room that has only red light, the same crystal would appear to be black, because its material doesn't reflect red light. </P>
+
+<P><B>Emission</B></P>
+
+<P>Materials can be used to make a rendered object appear to be self-luminous. The <B>Emissive</B> member of the <B>D3DMATERIAL8</B> structure is used to describe the color and transparency of the emitted light. Emission affects an object's color and can, for example, make a dark material brighter and take on part of the emitted color. </P>
+
+<P>You can use a material's emissive property to add the illusion that an object is emitting light, without incurring the computational overhead of adding a light to the scene. In the case of the blue crystal, the emissive property is useful if you want to make the crystal appear to light up, but not cast light on other objects in the scene. Remember, materials with emissive properties don't emit light that can be reflected by other objects in a scene. To achieve this reflected light, you need to place an additional light within the scene.</P>
+
+<P><B>Specular Reflection</B></P>
+
+<P>Specular reflection creates highlights on objects, making them appear shiny. The <B>D3DMATERIAL8</B> structure contains two members that describe the specular highlight color as well as the material's overall shininess. You establish the color of the specular highlights by setting the <B>Specular</B> member to the desired RGBA color&mdash;the most common colors are white or light gray. The values you set in the <B>Power</B> member control how sharp the specular effects are. </P>
+
+<P>Specular highlights can create dramatic effects. Drawing again on the blue crystal analogy: a larger <B>Power</B> value creates sharper specular highlights, making the crystal appear to be quite shiny. Smaller values increase the area of the effect, creating a dull reflection that make the crystal look frosty. To make an object truly matte, set the <B>Power</B> member to zero and the color in <B>Specular</B> to black. Experiment with different levels of reflection to produce a realistic appearance for your needs. The following illustration shows two identical models. The one on the left uses a specular reflection power of 10; the model on the right has no specular reflection.</P>
+
+<P><IMG SRC="../../../../../Art/spechigh.gif" ALT="" BORDER=0></P>
+
+</BODY>
+</HTML>

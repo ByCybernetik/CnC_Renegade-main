@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectXSetupGetVersion</TITLE>
+<META NAME="MS-HAID" CONTENT="directxsetupgetversion_dsetup"></META>
+<META NAME="MS-HKWD" CONTENT="DirectSetup">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H1><A NAME="directxsetupgetversion_dsetup"></A>DirectXSetupGetVersion</H1>
+
+<P>Retrieves the version number of the Microsoft&reg; DirectX&reg; components that are currently installed.</P>
+
+<PRE class=syntax><B>INT WINAPI DirectXSetupGetVersion(
+  DWORD </B><I> *pdwVersion,</I>
+<B>  DWORD </B><I> *pdwRevision</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pdwVersion</I></DT>
+
+<DD>Pointer to the address of a variable to receive the version number. This parameter can be NULL if the version number is not wanted.</DD>
+
+<DT><I>pdwRevision</I></DT>
+
+<DD>Pointer to the address of a variable to receive the revision number. This parameter can be NULL if the revision number is not wanted.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the function succeeds, it returns nonzero.</P>
+
+<P>If it fails, it returns 0.</P>
+
+<H4>Remarks</H4>
+
+<P>The <B>DirectXSetupGetVersion</B> function can be used to retrieve the version and revision numbers before or after the <B>DirectXSetup</B> function is called. If it is called before <B>DirectXSetup</B> is invoked, it gives the version and revision numbers of the DirectX components that are currently installed. If it is called after <B>DirectXSetup</B> is called, but before the computer is restarted, it gives the version and revision numbers of the DirectX components that take effect after the computer is restarted.</P>
+
+<P>The version number in the <I>pdwVersion</I> parameter is composed of the major version number and the minor version number. The major version number is in the 16 most significant bits of the <B>DWORD</B> when this function returns. The minor version number is in the 16 least significant bits of the <B>DWORD</B> when this function returns. The version numbers can be interpreted as follows:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=30%>DirectX version</TH>
+<TH align=left width=70%>Value pointed to by <I>pdwVersion</I></TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>DirectX 1.0</TD>
+<TD width=70%>0x00000000</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>DirectX 2.0</TD>
+<TD width=70%>0x00000000</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>DirectX 3.0</TD>
+<TD width=70%>0x00000000</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>DirectX 5.0</TD>
+<TD width=70%>0x00040005</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>DirectX 6.0</TD>
+<TD width=70%>0x00040006</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>DirectX 7.0</TD>
+<TD width=70%>0x00040007</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>DirectX 8.1</TD>
+<TD width=70%>0x00040008</TD>
+</TR>
+</TABLE>
+
+<P>There is no version 4 of DirectX. </P>
+
+<P>The version number in the <I>pdwRevision </I>parameter is composed of the release number and the build number. The release number is in the 16 most significant bits of the <B>DWORD</B> when this function returns. The build number is in the 16 least significant bits of the <B>DWORD</B> when this function returns.</P>
+
+<P>The following sample code fragment demonstrates how the information returned by <B>DirectXSetupGetVersion</B> can be extracted and used.</P>
+
+<PRE>DWORD dwVersion;
+DWORD dwRevision;
+if (DirectXSetupGetVersion(&amp;dwVersion, &amp;dwRevision))
+{
+    printf("DirectX version is %d.%d.%d.%d\n",
+           HIWORD(dwVersion), LOWORD(dwVersion),
+           HIWORD(dwRevision), LOWORD(dwRevision));
+}
+</PRE>
+
+<P>Version and revision numbers can be concatenated into a 64-bit quantity for comparison. The version number is in the 32 most significant bits and the revision number is in the 32 least significant bits.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows NT 4.0 SP3 or later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dsetup.h.<BR>
+<B>&nbsp;&nbsp;Import Library: </B>Use Dsetup.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="directxsetup.htm"><B>DirectXSetup</B></A> </P>
+
+
+</BODY>
+</HTML>

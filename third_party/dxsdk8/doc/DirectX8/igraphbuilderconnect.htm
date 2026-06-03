@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IGraphBuilder::Connect</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="igraphbuilderconnect"></A><SUP></SUP>IGraphBuilder::Connect</H3>
+
+<P>The <B>Connect</B> method connects the two pins, using intermediates if necessary. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Connect(
+</B>  <B>IPin</B> <B>*</B><I>ppinOut</I><B>,</B>
+  <B>IPin</B> <B>*</B><I>ppinIn</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppinOut</I></P>
+
+<P class=indent>[in] Pointer to the <A HREF="ipininterface.htm"><B>IPin</B></A> interface on the output pin. </P>
+
+<P class=dt><I>ppinIn</I></P>
+
+<P class=indent>[in] Pointer to the <B>IPin</B> interface on the input pin. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B>. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_PARTIAL_RENDER</TD>
+<TD width=50%>Partial success; some of the streams from this pin use an unsupported format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_ABORT</TD>
+<TD width=50%>Operation aborted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_CANNOT_CONNECT</TD>
+<TD width=50%>No combination of intermediate filters could be found to make the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_IN_GRAPH</TD>
+<TD width=50%>One or more of the fitlers is not in the filter graph.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method connects two pins directly or indirectly, adding intermediate filters if necessary. The method starts by attempting a direct connection. If that fails, it tries to use any filters that are already in the filter graph and have unconnected input pins. (It enumerates these in an arbitrary order.) If that fails, it searches for filters in the registry, and tries them in order of merit. For more information, see <A HREF="intelligentconnect.htm">Intelligent Connect</A>.</P>
+
+<P>During the connection process, the Filter Graph Manager ignores pins on intermediate filters if the pin name begins with a tilde (~). For more information, see <A HREF="pin_infostructure.htm"><B>PIN_INFO</B></A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="igraphbuilderinterface.htm"><B>IGraphBuilder</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

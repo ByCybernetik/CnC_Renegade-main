@@ -1,0 +1,30 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Envelopes and Offsets</TITLE>
+<META NAME="MS-HAID" CONTENT="envelopes_and_offsets_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="force feedback [DirectInput], envelopes">
+<META NAME="MS-HKWD" CONTENT="force feedback [DirectInput], offsets">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="envelopes_and_offsets_dinput"></A>Envelopes and Offsets</H3>
+
+<P>You can modify the basic magnitude of some effects by applying an <A HREF="../../../Glossary/e.htm#envelope_glos" CLASS="POPUP">envelope</A> and an offset. For an overview, see <A HREF="BasicConceptsForceFeedback.htm">Basic Concepts of Force Feedback</A>. </P>
+
+<devlang value="cpp">
+<P>To apply an envelope when creating or modifying an effect, initialize a <A HREF="../../CPP_Ref/Structs/dienvelope.htm"><B>DIENVELOPE</B></A> structure and put a pointer to it in the <B>lpEnvelope</B> member of the <A HREF="../../CPP_Ref/Structs/dieffect.htm"><B>DIEFFECT</B></A> structure.</P>
+
+<P>The device driver determines which effects support envelopes. Typically, you can apply an envelope to a constant force, a ramp force, or a periodic effect, but not to a condition. To determine whether a particular effect supports an envelope, call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_geteffectinfo.htm"><B>IDirectInputDevice8::GetEffectInfo</B></A> method and check for the DIEP_ENVELOPE flag in the <B>dwStaticParams</B> member of the <A HREF="../../CPP_Ref/Structs/dieffectinfo.htm"><B>DIEFFECTINFO</B></A> structure.</P>
+
+<P>To apply an offset, set the <B>lOffset</B> member of the <A HREF="../../CPP_Ref/Structs/diperiodic.htm"><B>DIPERIODIC</B></A> or <A HREF="../../CPP_Ref/Structs/dicondition.htm"><B>DICONDITION</B></A> structure pointed to by the <B>lpvTypeSpecificParams</B> member of the <B>DIEFFECT</B> structure. For periodic effects, the absolute value of the offset plus the magnitude of the effect must not exceed DI_FFNOMINALMAX.</P>
+</devlang>
+
+ 
+
+<P>You cannot apply an offset to a constant force or ramp force. In these cases, you can achieve the same effect by altering the magnitude.</P>
+
+</BODY>
+</HTML>

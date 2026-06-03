@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 1. Query for Stream Information</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="step1querythedmo"></A><SUP></SUP>Step 1. Query for Stream Information</H3>
+
+<P>First, query the DMO for the number of streams it supports and the preferred media types for each stream. To retrieve the number of input streams and output streams, call the <A HREF="imediaobjectgetstreamcount.htm"><B>IMediaObject::GetStreamCount</B></A> method.</P>
+
+<P>For each stream, the DMO ranks its preferred media types in order of preference and assigns each type an index, starting from zero. To retrieve a preferred media type for a particular stream, call the <A HREF="imediaobjectgetinputtype.htm"><B>IMediaObject::GetInputType</B></A> method or <A HREF="imediaobjectgetoutputtype.htm"><B>IMediaObject::GetOutputType</B></A> method. Specify a stream number and a media-type index. To enumerate all the media types on a stream, use a loop that increments the media-type index until the method returns DMO_E_NO_MORE_ITEMS, as shown in the following pseudo-code:</P>
+
+<PRE class=syntax><CODE>DWORD cInputs, cOutputs, type = 0
+DMO_MEDIA_TYPE mt
+
+pDMO-&gt;GetStreamCount(&amp;cInputs, &amp;cOutputs)
+
+for (DWORD i = 0; i &lt; cInputs; i++)
+{
+    while (pDMO-&gt;GetInputType(i, type, &amp;mt) != DMO_E_NO_MORE_ITEMS)
+    {
+        if ( this media type is one you want )
+            break
+        MoFreeMediaType(&amp;mt)
+        type++
+    }
+}
+</CODE></PRE>
+
+<P>The <B>GetInputType</B> and <B>GetOutputType</B> methods return a <A HREF="dmo_media_typestructure.htm"><B>DMO_MEDIA_TYPE</B></A> structure with the media type. The following structure members are relevant:
+
+<UL type=disc>
+	<LI><B>majortype:</B> A globally unique identifier (GUID) that specifies the <I>major type</I> of the stream. The major type is the general classification, such as video or audio. For a list of major types, see <A HREF="mediatypes.htm">Media Types</A>.</LI>
+
+	<LI><B>subtype:</B> A GUID that specifies the <I>subtype</I> of the stream. The subtype further classifies the type. For example, MEDIASUBTYPE_RGB24 specifies 24-bit RGB video. For a list of subtypes, see <A HREF="mediatypes.htm">Media Types</A>.</LI>
+
+	<LI><B>pbFormat:</B> Pointer to a structure that describes the format in detail. The format structure specifies information such as the width and height of a video image, or the sample rate of an audio sample. Different media types use different format structures. Most video data uses the <A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A> structure. Audio data uses the <A HREF="waveformatexstructure.htm"><B>WAVEFORMATEX</B></A> structure.</LI>
+
+	<LI><B>formattype:</B> Specifies the format structure contained in <B>pbFormat</B>. 
+<P class=tl>The media type might have a NULL format structure, indicated by a value of GUID_NULL for the <B>formattype</B> member. A NULL format indicates that the DMO can accept a range of formats within the specified media type. For example, a stream that requires PCM audio might accept a range of sample rates. Therefore, it returns MEDIATYPE_Audio for the major type, MEDIASUBTYPE_PCMAudio for the subtype, and a NULL format.</P></LI>
+</UL>
+
+<P>The application must call the <A HREF="mofreemediatype.htm"><B>MoFreeMediaType</B></A> function to free the <B>pbFormat</B> member.</P>
+
+</BODY>
+</HTML>

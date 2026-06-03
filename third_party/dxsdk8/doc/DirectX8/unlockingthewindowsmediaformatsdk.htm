@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Unlocking the Windows Media Format SDK</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="unlockingthewindowsmediaformatsdk"></A><SUP></SUP>Unlocking the Windows Media Format SDK</H3>
+
+<P>To access the Windows Media Format SDK, an application must provide a software certificate, also called a key, at run time. For details on obtaining the certificate, see the Windows Media Format SDK. A DirectShow application provides its certificate to the ASF Writer when it is added to the filter graph. The application must register as a key provider using the Component Object Model (COM) <B>IServiceProvider</B> and <B>IObjectWithSite</B> interfaces. Using this technique, the application implements a key provider class derived from <B>IServiceProvider</B>. This class implements the three standard COM methods&#0151;<B>AddRef</B>, <B>QueryInterface</B>, and <B>Release</B>&#0151;along with one additional method, <B>QueryService</B>, which is called by the filter graph manager. <B>QueryService</B> calls the Windows Media Format SDK method <B>WMCreateCertificate</B> and returns to the filter graph manager a pointer to the certificate that was created. If the certificate is valid, the filter graph manager allows the graph-building process to proceed.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>To build an application, include Wmsdkidl.h for the prototype for <B>WMCreateCertificate</B>, and link to the Wmstub.lib that you received from Microsoft.</P>
+
+<P>The following code example illustrates the basic steps in this process:</P>
+
+<PRE class=syntax><CODE>// Declare and implement a key provider class derived from IServiceProvider.
+
+class CKeyProvider : public IServiceProvider {
+public:
+    // IUnknown interface
+    STDMETHODIMP QueryInterface(REFIID riid, void ** ppv);
+    STDMETHODIMP_(ULONG) AddRef();
+    STDMETHODIMP_(ULONG) Release();
+
+    CKeyProvider();
+
+    // IServiceProvider
+    STDMETHODIMP QueryService(REFIID siid, REFIID riid, void **ppv);
+    
+private:
+    ULONG m_cRef;
+};
+
+CKeyProvider::CKeyProvider() : m_cRef(0)
+{
+}
+
+//////////////////////////////////////////////////////////////////////////
+//
+// IUnknown methods
+//
+//////////////////////////////////////////////////////////////////////////
+
+ULONG CKeyProvider::AddRef()
+{
+    return ++m_cRef;
+}
+
+ULONG CKeyProvider::Release()
+{
+    ASSERT(m_cRef &gt; 0);
+
+    m_cRef--;
+
+    if (m_cRef == 0) {
+        delete this;
+
+        // Don't return m_cRef, because the object doesn't exist anymore.
+        return((ULONG) 0);
+    }
+
+    return(m_cRef);
+}
+
+
+// We only support IUnknown and IServiceProvider.
+HRESULT CKeyProvider::QueryInterface(REFIID riid, void ** ppv)
+{
+    if (riid == IID_IServiceProvider || riid == IID_IUnknown) {
+        *ppv = (void *) static_cast&lt;IServiceProvider *&gt;(this);
+        AddRef();
+        return NOERROR;
+    }
+    
+    return E_NOINTERFACE;
+}
+
+STDMETHODIMP CKeyProvider::QueryService(REFIID siid, REFIID riid, void **ppv)
+{
+    if (siid == __uuidof(IWMReader) &amp;&amp; riid == IID_IUnknown) {
+        IUnknown *punkCert;
+        
+        HRESULT hr = WMCreateCertificate(&amp;punkCert);
+
+        if (SUCCEEDED(hr)) {
+            *ppv = (void *) punkCert;
+        }
+
+        return hr;
+    }
+    return E_NOINTERFACE;
+}
+
+////////////////////////////////////////////////////////////////////
+//
+// These examples illustrate the sequence of method calls
+// in your application. Error checking is omitted for brevity.
+//
+///////////////////////////////////////////////////////////////////
+
+// Create the filter graph manager, but don't add any filters.
+IGraphBuilder *pGraph;
+hr = CreateFilterGraph(&amp;pGraph);
+
+...
+
+// Instantiate the key provider class, and AddRef it
+// so that COM doesn't try to free our static object.
+
+CKeyProvider prov;
+prov.AddRef();  // Don't let COM try to free our static object.
+
+// Give the graph an IObjectWithSite pointer to us for callbacks &amp; QueryService.
+IObjectWithSite* pObjectWithSite = NULL;
+
+hr = pGraph-&gt;QueryInterface(IID_IObjectWithSite, (void**)&amp;pObjectWithSite);
+if (SUCCEEDED(hr))
+   {
+// Use the IObjectWithSite pointer to specify our key provider object.
+// The filter graph manager will use this pointer to call
+// QueryService to do the unlocking.
+// If the unlocking succeeds, then we can build our graph.
+
+pObjectWithSite-&gt;SetSite((IUnknown *) (IServiceProvider *) &amp;prov);
+pObjectWithSite-&gt;Release();
+   }
+
+// Now build the graph as described above in "Building A Graph."</CODE></PRE>
+
+</BODY>
+</HTML>

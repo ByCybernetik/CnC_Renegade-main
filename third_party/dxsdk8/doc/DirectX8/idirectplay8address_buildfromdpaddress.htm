@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Address::BuildFromDPADDRESS</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8address_buildfromdpaddress_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="BuildFromDPADDRESS (IDirectPlay8Address) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8address_buildfromdpaddress_dplay"></A>IDirectPlay8Address::BuildFromDPADDRESS</H1>
+
+<P>Sets the current object's internal address to be the DirectPlay 8 equivalent of the specified DirectPlay 4 address. The purpose of this method is to allow lobby developers to launch games with the new Microsoft&reg; DirectPlay&reg; interface using the old lobby code.</P>
+
+<P>This method enumerates the address components in the specified address and adds the corresponding element to the DirectPlay 8 address.</P>
+
+<PRE class=syntax><B>HRESULT BuildFromDPADDRESS(
+LPVOID</B> <I>pvAddress</I>,
+<B>DWORD</B> <I>dwDataSize</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pvAddress</I></DT>
+
+<DD>[in] Pointer to a DirectPlay4 address that will be converted to the DirectPlay 8 address format.</DD>
+
+<DT><I>dwDataSize</I></DT>
+
+<DD>[in] Size of data contained in the <I>pvAddress</I> parameter.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidaddressformat_dplay">DPNERR_INVALIDADDRESSFORMAT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidobject_dplay">DPNERR_INVALIDOBJECT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidpointer_dplay">DPNERR_INVALIDPOINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>This method builds a DirectPlay 8 address from a DirectPlay4 address. This method will clear the current address of all elements before building the new address.</P>
+
+<P>This method has the following limitations.
+
+<UL>
+	<LI>The method cannot map the DPAID_Modem address element because DirectPlay 4 used modem names, while DirectPlay 8 uses GUIDs to identify modems.</LI>
+
+	<LI>Elements of the DirectPlay 4 address that are not part of the predefined DirectPlay 4 address elements will result in an error and a return value of DPNERR_INVALIDADDRESSFORMAT. See DirectPlay 4 documentation on DirectPlay addresses for a complete list of the DirectPlay 4 address elements.</LI>
+</UL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dpaddr.h.</P>
+
+</BODY>
+</HTML>

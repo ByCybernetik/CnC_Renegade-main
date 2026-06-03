@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPN_GROUP_INFO</TITLE>
+<META NAME="MS-HAID" CONTENT="dpn_group_info_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectPlay)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpn_group_info_dplay"></A>DPN_GROUP_INFO</H1>
+
+<P>Describes static group information. </P>
+
+<PRE class=syntax>typedef struct _DPN_GROUP_INFO{
+    DWORD  dwSize;
+    DWORD  dwInfoFlags;
+    PWSTR  pwszName;
+    PVOID  pvData;
+    DWORD  dwDataSize;
+    DWORD  dwGroupFlags;
+} DPN_GROUP_INFO, *PDPN_GROUP_INFO;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Variable of type <B>DWORD</B> describing the size of this structure.</DD>
+
+<DT><B>dwInfoFlags</B></DT>
+</DL>
+
+<P>Variable of type <B>DWORD</B> containing flags that specify the type of information contained in this structure. When a <B>GetGroupInfo</B> method returns, the <B>dwInfoFlags</B> member of the <B>DPN_GROUP_INFO</B> will always have both flags set, even if the corresponding pointers are set to NULL. These flags are used when calling <A HREF="../Ifaces/IDirectPlay8Peer/idirectplay8peer_setgroupinfo.htm"><B>IDirectPlay8Peer::SetGroupInfo</B></A><B>, </B>to notify Microsoft&reg; DirectPlay&reg; of which values have changed.
+
+<DL>
+<DT>DPNINFO_NAME</DT>
+
+<DD>The <B>pwszName</B> member contains valid data.</DD>
+
+<DT>DPNINFO_DATA</DT>
+
+<DD>The <B>pvData</B> member contains valid data.</DD>
+
+<DT><B>pwszName</B></DT>
+
+<DD>Pointer to a variable of type <B>PWSTR</B> specifying the Unicode name of the group.</DD>
+
+<DT><B>pvData</B></DT>
+
+<DD>Pointer to the data describing the group.</DD>
+
+<DT><B>dwDataSize</B></DT>
+
+<DD>Variable of type <B>DWORD</B> that specifies the size of the data contained in the <B>pvData</B> member.</DD>
+
+<DT><B>dwGroupFlags</B></DT>
+
+<DD>Variable of type <B>DWORD</B> that can be set to the following description flag.</DD>
+
+<DT>DPNGROUP_AUTODESTRUCT</DT>
+
+<DD>Causes the group to be automatically destroyed when the group creator leaves the group.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>When using this structure in the <A HREF="../Ifaces/IDirectPlay8Peer/idirectplay8peer_getgroupinfo.htm"><B>IDirectPlay8Peer::GetGroupInfo</B></A> and <A HREF="../Ifaces/IDirectPlay8Server/idirectplay8server_getgroupinfo.htm"><B>IDirectPlay8Server::GetGroupInfo</B></A> methods, <B>dwInfoFlags</B> must be set to 0.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

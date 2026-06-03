@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicSegment8::GetTrack</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicsegment8_gettrack_dxaudio"></A><SUP></SUP>IDirectMusicSegment8::GetTrack</H3>
+
+<P>The <B>GetTrack </B>method searches the list of tracks for the one with the supplied type, group, and index, and retrieves a pointer to the DirectMusicTrack object.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetTrack(
+  REFGUID</B><I> rguidType</I><B>,</B>
+<B>  DWORD </B><I>dwGroupBits</I>,
+<B>  DWORD </B><I>dwIndex</I><B>,</B>
+<B>  IDirectMusicTrack** </B><I>ppTrack</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>rguidType</I></P>
+
+<P class=indent>Reference to (C++) or address of (C) the class identifier of the track to find. A value of GUID_NULL retrieves any track. For track identifiers, see <A HREF="_dx_standard_track_types_dxaudio.htm">Standard Track Types</A>.</P>
+
+<P class=dt><I>dwGroupBits</I></P>
+
+<P class=indent>Track groups in which to scan for the track. A value of 0 is invalid. Each bit in <I>dwGroupBits</I> corresponds to a track group. To scan all tracks, regardless of groups, set this parameter to 0xFFFFFFFF.</P>
+
+<P class=dt><I>dwIndex</I></P>
+
+<P class=indent>Zero-based index into the list of tracks of type <I>rguidType</I> and in group <I>dwGroupBits</I> to return. If multiple groups are selected in <I>dwGroupBits</I>, this index indicates the <I>n</I>th track of type <I>rguidType</I> encountered in the union of the groups selected. See Remarks.</P>
+
+<P class=dt><I>ppTrack</I></P>
+
+<P class=indent>Address of a variable that receives a pointer to the track. The variable is set to NULL if the track is not found.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_not_found_dxaudio">DMUS_E_NOT_FOUND</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_fail_dxaudio">E_FAIL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>To enumerate all tracks, use GUID_NULL for the <I>rguidType</I> and 0xFFFFFFFF for <I>dwGroupBits</I>. Call <B>GetTrack</B> starting with 0 for <I>dwIndex</I>, incrementing <I>dwIndex</I> until the method no longer returns a success code.</P>
+
+<P>Tracks in segments created by DirectMusic Producer are not necessarily in the same order as they were in that application. Do not rely on <I>dwIndex</I> alone to find a particular track. </P>
+
+<P>For more information on track groups, see <A HREF="_dx_identifying_the_track_dxaudio.htm">Identifying the Track</A>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicsegment8_inserttrack_dxaudio.htm"><B>IDirectMusicSegment8::InsertTrack</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

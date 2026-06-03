@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Reading Wave Data from a Resource</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_reading_wave_data_from_a_resource_dxaudio"></A><SUP></SUP>Reading Wave Data from a Resource</H3>
+
+<P>The DirectSound API does not include methods for reading a wave from a resource. However, the Dsutil.cpp file used by many of the SDK sample applications implements a <B>CWaveFile</B> class that can read waves stored as resources as well as wave files. </P>
+
+<P>To store wave sounds in an executable, import your wave files as resources and give them string names. Note that <B>CWaveFile</B> expects these resources to be of type "WAVE" or "WAV", and expects to find them in the executable module rather than a DLL.</P>
+
+<P>The following code opens a resource identified as "mywave":</P>
+
+<PRE class=syntax><CODE>CWaveFile waveFile;
+ 
+if (FAILED(waveFile.Open("mywave", NULL, WAVEFILE_READ)))
+{
+  waveFile.Close();
+}</CODE></PRE>
+
+<P>Once the resource has been opened, it can be read from just as if it were a file. For more information on how to do this by using the <B>CWaveFile</B> class, see <A HREF="_dx_reading_wave_files_dxaudio.htm">Reading Wave Files</A>.</P>
+
+</BODY>
+</HTML>

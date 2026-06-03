@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMAudioInputMixer Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="iamaudioinputmixerinterface"></A><SUP></SUP>IAMAudioInputMixer Interface</H1>
+
+<P>The <B>IAMAudioInputMixer</B> interface controls audio capture properties, such as panning and loudness; and enables or disables specific audio inputs, such as the line in or the microphone.</P>
+
+<P>The <A HREF="audiocapturefilter.htm">Audio Capture</A> filter exposes this interface on each input pin, as well as on the filter itself. The input pins on the Audio Capture Filter represent physical hardware connections; they are not connected to other DirectShow filters. The pin name indicates the input type; for example, "Line In" or "Microphone." Use the <B>IAMAudioInputMixer</B> interface as follows:
+
+<UL type=disc>
+	<LI>To control the settings on a particular input, use the interface on the pin. </LI>
+
+	<LI>To set the overall properties when multiple inputs are enabled, use the interface on the filter.</LI>
+
+	<LI>To enable or disable an input, call that pin's <A HREF="iamaudioinputmixerput_enable.htm"><B>IAMAudioInputMixer::put_Enable</B></A> method. </LI>
+</UL>
+
+<P>Some methods on this interface might fail, depening on the capabilities of the underlying hardware.</P>
+
+<P><B>Filter Developers:</B> Implement this interface on each input pin of an audio capture filter. You can also implement this interface on the audio capture filter itself to control the overall audio settings after mixing.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IAMAudioInputMixer</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerput_enable.htm"><B>put_Enable</B></A></TD>
+<TD width=50%>Enables or disables an input. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerget_enable.htm"><B>get_Enable</B></A></TD>
+<TD width=50%>Queries whether an input is enabled. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerput_mono.htm"><B>put_Mono</B></A></TD>
+<TD width=50%>Combines all channels of an input into a mono signal. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerget_mono.htm"><B>get_Mono</B></A></TD>
+<TD width=50%>Queries whether all the channels of an input are combined into a mono signal. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerput_mixlevel.htm"><B>put_MixLevel</B></A></TD>
+<TD width=50%>Sets the recording level. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerget_mixlevel.htm"><B>get_MixLevel</B></A></TD>
+<TD width=50%>Retrieves the recording level. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerput_pan.htm"><B>put_Pan</B></A></TD>
+<TD width=50%>Sets the pan level. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerget_pan.htm"><B>get_Pan</B></A></TD>
+<TD width=50%>Retrieves the pan level. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerput_loudness.htm"><B>put_Loudness</B></A></TD>
+<TD width=50%>Sets the loudness control. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerget_loudness.htm"><B>get_Loudness</B></A></TD>
+<TD width=50%>Retrieves the loudness control setting. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerput_treble.htm"><B>put_Treble</B></A></TD>
+<TD width=50%>Sets the treble equalization. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerget_treble.htm"><B>get_Treble</B></A></TD>
+<TD width=50%>Retrieves the treble equalization. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerget_treblerange.htm"><B>get_TrebleRange</B></A></TD>
+<TD width=50%>Retrieves the treble range. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerput_bass.htm"><B>put_Bass</B></A></TD>
+<TD width=50%>Sets the bass equalization. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerget_bass.htm"><B>get_Bass</B></A></TD>
+<TD width=50%>Retrieves the bass equalization. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamaudioinputmixerget_bassrange.htm"><B>get_BassRange</B></A></TD>
+<TD width=50%>Retrieves the bass range. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

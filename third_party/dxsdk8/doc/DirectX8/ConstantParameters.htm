@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Constants and Parameters</TITLE>
+<META NAME="MS-HAID" CONTENT="effect_file_format_graphics"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="constant_parameters_graphics"></A>Constants and Parameters</H1>
+
+<P>Parameter declarations have the following syntax. If a <I>const</I> value is provided as an initial value for the parameter, its type must match <I>type</I>.</P>
+
+<PRE>type id;
+type id = const;
+</PRE>
+
+<P>The following table lists the valid parameter types that are used for effect file parameter declarations.</P>
+
+<TABLE>
+
+<TR> <TH>Type</TH> <TH>Example id</TH> </TR>
+
+<TR> <TD>DWORD</TD> <TD> <PRE>DWORD minVertices;</PRE> </TD> </TR>
+<TR> <TD>FLOAT</TD> <TD> <PRE>FLOAT fRotationAdvances;</PRE> </TD> </TR>
+<TR> <TD>VECTOR</TD> <TD> <PRE>VECTOR vecPoint;</PRE> </TD> </TR>
+<TR> <TD>MATRIX</TD> <TD> <PRE>MATRIX matIndentity;</PRE> </TD> </TR>
+<TR> <TD>TEXTURE</TD> <TD> <PRE>TEXTURE tex1;</PRE> </TD> </TR>
+<TR> <TD>VERTEXSHADER</TD> <TD> <PRE>VERTEXSHADER v1;</PRE> </TD> </TR>
+<TR> <TD>PIXELSHADER</TD> <TD> <PRE>PIXELSHADER p1;</PRE> </TD> </TR>
+</TABLE><BR>
+
+<TABLE>
+
+<p>Here is an example from exercise 2.</p>
+
+<PRE>
+vector lhtR;	// Light Direction from app.
+vector matD; 	// Object Diffuse Material Color
+
+matrix mWld;	// World
+matrix mTot;	// Total
+
+// Load model
+string XFile = "f40.x";
+
+// Background Color
+DWORD  BCLR = 0xff000000;
+
+// No pixel shader
+pixelshader pNIL; 
+
+// Technique names for display in viewer window:
+string tec0 = "Exercise 2: Vertex Shader Diffuse Lighting";
+
+</pre>
+
+
+<p>This table lists all the possible data formats for each data type.</p>
+
+<TR> <TH>Type</TH> <TH>Syntax</TH> <TH>Example</TH> </TR>
+
+<TR> <TD><B>DWORD</B></TD> <TD> <PRE>* <PRE>0x*</PRE> </PRE></TD> <TD> <PRE>54573153
+<PRE>0xff12a1fa</PRE> </PRE> </TD> </TR>
+
+<TR> <TD><B>FLOAT</B></TD> <TD> <PRE>*f <PRE>*.f .*f *.*f</PRE> </PRE> </TD>
+<TD><PRE>5f <PRE>5.f .4f 4.5f</PRE> </PRE> </TD> </TR>
+
+<TR> <TD><B>VECTOR</B></TD> <TD>
+<PRE>float
+<PRE>float, float
+float, float, float
+float, float, float, float</PRE>
+</PRE>
+</TD>
+<TD>
+<PRE> 4.5f 
+<PRE> 4.5f, 1.0f 
+ 4.5f, 1.0f, 2.0f 
+ 4.5f, 1.0f, 2.0f, 3.4f </PRE>
+</PRE>
+</TD>
+</TR>
+
+<TR> <TD><B>MATRIX</B></TD> <TD>
+<PRE>float, float, float, float,
+<PRE>float, float, float, float,
+float, float, float, float,
+float, float, float, float </PRE>
+</PRE>
+</TD> <TD>
+<PRE>1.0f, 0.0f, 0.0f, 0.0f,
+<PRE> 0.0f, 1.0f, 0.0f, 0.0f,
+0.0f, 0.0f, 1.0f, 0.0f,
+0.0f, 0.0f, 0.0f, 1.0f </PRE>
+</PRE>
+</TD> </TR>
+
+<TR> <TD><B>VERTEXSHADER</B></TD>
+<TD> <PRE>DECL { ... } DECL { ... }, ASM { ... }</PRE> </TD>
+<TD> <PRE>decl
+<PRE>
+{
+   stream 0;
+   float v0[3];
+   float v3[3];
+   ubyte v5[4];
+   float v7[2];
+}
+
+decl
+{
+   stream 1;
+   float v1[1];
+   float v2[2];
+   ubyte v6[3];
+   float v8[4];
+}
+asm
+{
+    ps.1.0
+    tex t0
+    mov r0, t0
+}</PRE>
+</PRE>
+</TD> </TR>
+
+<TR> <TD><B>PIXELSHADER</B></TD> 
+<TD>
+<PRE>ASM { ... }</PRE>
+</TD>
+<TD>
+<PRE>asm
+<PRE>
+{
+    ps.1.0
+    tex t0
+    mov r0, t0
+}</PRE>
+</PRE>
+</TD>
+</TR>
+</TABLE><BR>
+
+
+</BODY>
+</HTML>

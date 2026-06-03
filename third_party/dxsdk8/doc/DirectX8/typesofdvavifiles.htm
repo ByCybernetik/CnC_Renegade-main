@@ -1,0 +1,174 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Types of DV AVI Files</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="typesofdvavifiles"></A><SUP></SUP>Types of DV AVI Files</H1>
+
+<P>There are two types of DV AVI files: AVI files containing one DV data stream, and AVI files containing DV video as a 'vids' stream and DV audio as 'auds' streams.</P>
+
+<P class=blue><B>AVI Files Containing One DV Data Stream</B></P>
+
+<P>Interleaved DV data can be stored in its native format as a single stream within an AVI RIFF file. This has the advantage of using the minimum amount of data storage for DV. The primary disadvantage is that this file format is not backward-compatible with Video for Windows, because it doesn't contain either a video 'vids' or an audio 'auds' stream. Support is provided for the interleaved DV stream through the <A HREF="dvmuxerfilter.htm">DV Muxer</A> and <A HREF="dvsplitterfilter.htm">DV Splitter</A> filters provided with DirectShow. </P>
+
+<P>DV data can be stored in a single stream within an AVI RIFF file by specifying the 'iavs' (interleaved audio and video stream) FOURCC (four-character code) in the <B>fccType</B> member and either of the 'dvsd', 'dvhd', or 'dvsl' FOURCCs in the <B>fccHandler</B> member of the 'strh' stream header chunk. The frames per second of the video stream must be specified in the <B>dwRate</B> and <B>dwScale</B> members and the total number of video blocks in the 'movi' chunk in the <B>dwLength</B> member. </P>
+
+<P>The 'dvsd' stream handler FOURCC specifies that the DV data is as defined in Part 2 of the <I>Specification of Consumer-use Digital VCRs</I>. Video is in the format of 525 lines at 29.97 Hz (525-60) or 625 lines at 25.00 Hz (625-50). </P>
+
+<P>The 'dvhd' stream handler FOURCC specifies that the DV data is as defined in Part 3 of the <I>Specification of Consumer-use Digital VCRs</I>. Video is in the format of 1125 lines at 30.00 Hz (1125-60) or 1250 lines at 25.00 Hz (1250-50). </P>
+
+<P>The 'dvsl' stream handler FOURCC specifies that the DV data is as defined in Part 6 of <I>Specification of Consumer-use Digital VCRs</I>. Video is in the format of high-compression SD (SDL). </P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The remainder of this article provides definitions for 'dvsd' streams. </P>
+
+<P>The stream header chunk must be followed by a <A HREF="dvinfostructure.htm"><B>DVINFO</B></A> stream format chunk. </P>
+
+<P>The actual DV data is stored as '##dc' chunks in the 'movi' chunk (the ## in the format represents the stream identifier). Each chunk contains one frame of data, either 10 or 12 DV DIF sequences for 525-60 or 625-50 systems, respectively. The DV SD ('dvsd') DIF sequence format is defined in Part 2 of the <I>Specification of Consumer-use Digital VCRs</I>. </P>
+
+<P>The following example shows the AIFF RIFF form for an AVI file with one DV data stream, expanded with completed header chunks. </P>
+
+<PRE class=syntax><CODE>00000000 RIFF (0FAE35D4) 'AVI '
+0000000C     LIST (00000106) 'hdrl'
+00000018         avih (00000038)
+                     dwMicroSecPerFrame    : 33367
+                     dwMaxBytesPerSec      : 3728000
+                     dwPaddingGranularity  : 0
+                     dwFlags               : 0x810 HASINDEX | TRUSTCKTYPE
+                     dwTotalFrames         : 2192
+                     dwInitialFrames       : 0
+                     dwStreams             : 1
+                     dwSuggestedBufferSize : 120000
+                     dwWidth               : 720
+                     dwHeight              : 480
+                     dwReserved            : 0x0
+00000058         LIST (0000006C) 'strl'
+00000064             strh (00000038)
+                         fccType               : 'iavs'
+                         fccHandler            : 'dvsd'
+                         dwFlags               : 0x0
+                         wPriority             : 0
+                         wLanguage             : 0x0 undefined
+                         dwInitialFrames       : 0
+                         dwScale               : 100 (29.970 Frames/Sec)
+                         dwRate                : 2997
+                         dwStart               : 0
+                         dwLength              : 2192
+                         dwSuggestedBufferSize : 120000
+                         dwQuality             : 0
+                         dwSampleSize          : 0
+                         rcFrame               : 0,0,720,480
+000000A4             strf (00000020)
+                         dwDVAAuxSrc     : 0x........
+                         dwDVAAuxCtl     : 0x........
+                         dwDVAAuxSrc1    : 0x........
+                         dwDVAAuxCtl1    : 0x........
+                         dwDVVAuxSrc     : 0x........
+                         dwDVVAuxCtl     : 0x........
+                         dwDVReserved[2] : 0,0
+000000CC     LIST (0FADAC00) 'movi'
+0FADACD4     idx1 (00008900)
+</CODE></PRE>
+
+<P class=blue><B>AVI Files Containing DV Video as a 'vids' Stream and DV Audio as 'auds' Streams</B></P>
+
+<P>Interleaved DV data can be split into a video stream and one to four audio streams within an AVI RIFF file. This has the advantage of being backward-compatible with Video for Windows, because it contains a standard video 'vids' stream and at least one standard audio 'auds' stream The primary disadvantage is that this file format requires the audio data to be redundantly stored as audio streams. The "video" stream is actually the native interleaved DV data stream. However, as a standard 'vids' stream with a handler type of 'dvsd', the <A HREF="dvvideodecoderfilter.htm">DV Video Decoder</A> is used. This format also requires using the <A HREF="dvsplitterfilter.htm">DV Splitter</A> filter to split "captured" files before writing them as AVI files. </P>
+
+<P>DV data can be stored as a video stream with a separate number of audio streams in an AVI RIFF file. The video stream is specified with a standard video stream header (the <B>fccType</B> member value is 'vids'). The <B>fccHandler</B> member is specified as 'dvsd', 'dvhd', or 'dvsl'. The frames per second of the video stream must be specified in the <B>dwRate</B> and <B>dwScale</B> members and the total number of video blocks in the 'movi' chunk in the <B>dwLength</B> member. </P>
+
+<P>In this AVI file containing DV video as a 'vids' stream and DV audio as 'auds' streams form of DV, the video stream format chunk is a standard <A HREF="bitmapinfoheaderstructure.htm"><B>BITMAPINFOHEADER</B></A> structure. The stream format chunk can be optionally extended to include the DVINFO chunk, by increasing the stream format chunk size from 40 bytes (size of the <B>BITMAPINFOHEADER</B> structure) to 72 bytes (size of <B>BITMAPINFOHEADER</B> plus <B>DVINFO</B> structures) and immediately following the <B>BITMAPINFOHEADER</B> data structure with a <B>DVINFO</B> data structure. </P>
+
+<P>The audio stream(s) is specified with a standard audio stream header (the <B>fccType</B> member value is 'auds'). The <B>fccHandler</B> member is not used for audio streams. </P>
+
+<P>The DV video data is stored as '##dc' chunks, as defined in the preceding description of an AVI file with one DV data, and the audio data is stored as '##wb' chunks in the 'movi' chunk. </P>
+
+<P>The following example shows the AIFF RIFF form for an AVI file containing DV video as a 'vids' stream and DV audio as 'auds' streams expanded with completed header chunks (including optional DVINFO data following the <B>BITMAPINFO</B> in the 'strf' sub-chunk for the 'vids' stream). </P>
+
+<PRE class=syntax><CODE>00000000 RIFF (103E2920) 'AVI '
+0000000C     LIST (00000146) 'hdrl'
+00000018         avih (00000038)
+                     dwMicroSecPerFrame    : 33367
+                     dwMaxBytesPerSec      : 3728000
+                     dwPaddingGranularity  : 0
+                     dwFlags               : 0x810 HASINDEX | TRUSTCKTYPE
+                     dwTotalFrames         : 2192
+                     dwInitialFrames       : 0
+                     dwStreams             : 2
+                     dwSuggestedBufferSize : 120000
+                     dwWidth               : 720
+                     dwHeight              : 480
+                     dwReserved            : 0x0
+00000058         LIST (00000094) 'strl'
+00000064             strh (00000038)
+                         fccType               : 'vids'
+                         fccHandler            : 'dvsd'
+                         dwFlags               : 0x0
+                         wPriority             : 0
+                         wLanguage             : 0x0 undefined
+                         dwInitialFrames       : 0
+                         dwScale               : 100 (29.970 Frames/Sec)
+                         dwRate                : 2997
+                         dwStart               : 0
+                         dwLength              : 2192
+                         dwSuggestedBufferSize : 120000
+                         dwQuality             : 0
+                         dwSampleSize          : 0
+                         rcFrame               : 0,0,720,480
+000000A4             strf (00000048)
+                         biSize          : 40
+                         biWidth         : 720
+                         biHeight        : 480
+                         biPlanes        : 1
+                         biBitCount      : 24
+                         biCompression   : 0x64737664 'dvsd'
+                         biSizeImage     : 120000
+                         biXPelsPerMeter : 0
+                         biYPelsPerMeter : 0
+                         biClrUsed       : 0
+                         biClrImportant  : 0
+                         dwDVAAuxSrc     : 0x........
+                         dwDVAAuxCtl     : 0x........
+                         dwDVAAuxSrc1    : 0x........
+                         dwDVAAuxCtl1    : 0x........
+                         dwDVVAuxSrc     : 0x........
+                         dwDVVAuxCtl     : 0x........
+                         dwDVReserved[2] : 0,0
+000000F4         LIST (0000005E) 'strl'
+00000100             strh (00000038)
+                         fccType               : 'auds'
+                         fccHandler            : '    '
+                         dwFlags               : 0x0
+                         wPriority             : 0
+                         wLanguage             : 0x0 undefined
+                         dwInitialFrames       : 0
+                         dwScale               : 1 (32000.000 Samples/Sec)
+                         dwRate                : 32000
+                         dwStart               : 0
+                         dwLength              : 2340474
+                         dwSuggestedBufferSize : 4272
+                         dwQuality             : 0
+                         dwSampleSize          : 4
+                         rcFrame               : 0,0,0,0
+00000140             strf (00000012)
+                         wFormatTag      : 1 PCM
+                         nChannels       : 2
+                         nSamplesPerSec  : 32000
+                         nAvgBytesPerSec : 128000
+                         nBlockAlign     : 4
+                         wBitsPerSample  : 16
+                         cbSize          : 0
+00000814     LIST (103D0EF4) 'movi'
+103D1710     idx1 (00011210)
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Style Form</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_style_form_dxaudio"></A><SUP></SUP>Style Form</H1>
+
+<P>The following notation shows the organization of the top-level chunk of a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> file. This form can also be contained within a <A HREF="_dx_container_form_dxaudio.htm">Container Form</A>.</P>
+
+<PRE class=syntax><CODE>RIFF( 'DMST'
+  &lt;styh-ck&gt;   // Style header chunk
+  &lt;guid-ck&gt;   // Unique identifier
+  [&lt;UNFO-list&gt;] // Name, author, copyright information, comments
+  [&lt;vers-ck&gt;]   // Version chunk
+  &lt;part-list&gt;...  // Array of parts in the style, used by patterns
+  &lt;pttn-list&gt;...  // Array of patterns in the style
+  &lt;DMBD-form&gt;...  // List of bands in the style
+  [&lt;prrf-list&gt;] // List of chordmap references in the style
+)
+</CODE></PRE>
+
+<P class=blue><B>&lt;styh-ck&gt;</B></P>
+
+<P>This chunk contains the basic header information for a style. </P>
+
+<PRE class=syntax><CODE>&lt;styh-ck&gt; -&gt; styh( &lt;<A HREF="_dx_dmus_io_style_dxaudio.htm">DMUS_IO_STYLE</A>&gt; )
+</CODE></PRE>
+
+<P class=blue><B>&lt;guid-ck&gt;,&lt;UNFO-list&gt;, &lt;vers-ck&gt; </B></P>
+
+<P>For information on these three chunks, see <A HREF="_dx_common_chunks_dxaudio.htm">Common Chunks</A>.</P>
+
+<P class=blue><B>&lt;part-list&gt;</B></P>
+
+<P>Each musical part in the style is described in a chunk with the following format.</P>
+
+<PRE class=syntax><CODE>&lt;part-list&gt; -&gt; LIST('part'
+  &lt;prth-ck&gt;   // Part header chunk
+  [&lt;UNFO-list&gt;]
+  [&lt;note-ck&gt;]   // Notes in part.
+  [&lt;crve-ck&gt;]   // Curves in part.
+  [&lt;mrkr-ck&gt;]   // Markers in part.
+  [&lt;rsln-ck&gt;]   // Variation resolutions in part.
+  [&lt;anpn-ck&gt;]   // Resolution anticipations in part.
+  )
+</CODE></PRE>
+
+<P>The part list includes a header, an optional UNFO chunk, and a list of elements, as shown in the following notation. (For the UNFO list, see <A HREF="_dx_common_chunks_dxaudio.htm">Common Chunks</A>.)</P>
+
+<PRE class=syntax><CODE>&lt;prth-ck&gt; -&gt; prth( &lt;<A HREF="_dx_dmus_io_stylepart_dxaudio.htm">DMUS_IO_STYLEPART</A>&gt; )
+ 
+&lt;note-ck&gt; -&gt; note(
+  &lt; DWORD &gt;  // Size of DMUS_IO_STYLENOTE
+  &lt; <A HREF="_dx_dmus_io_stylenote_dxaudio.htm">DMUS_IO_STYLENOTE</A> &gt;...
+  )
+ 
+&lt;crve-ck&gt; -&gt; crve(
+  &lt; DWORD &gt;  // Size of DMUS_IO_STYLECURVE.
+  &lt; <A HREF="_dx_dmus_io_stylecurve_dxaudio.htm">DMUS_IO_STYLECURVE</A> &gt;...
+  )
+ 
+&lt;mrkr-ck&gt; -&gt; mrkr(
+  &lt; DWORD &gt; // Size of DMUS_IO_STYLEMARKER.
+  &lt; <A HREF="_dx_dmus_io_stylemarker_dxaudio.htm">DMUS_IO_STYLEMARKER</A> &gt;...
+  )
+ 
+&lt;rsln-ck&gt; -&gt; rsln(
+  &lt; DWORD &gt; // Size of DMUS_IO_STYLERESOLUTION.
+  &lt; <A HREF="_dx_dmus_io_styleresolution_dxaudio.htm">DMUS_IO_STYLERESOLUTION</A> &gt;...
+  )
+
+&lt;anpn-ck&gt; -&gt; anpn(
+  &lt; DWORD &gt; Size of DMUS_IO_STYLE_ANTICIPATION.
+  &lt; <A HREF="_dx_dmus_io_style_anticipation_dxaudio.htm">DMUS_IO_STYLE_ANTICIPATION</A> &gt;...
+  )
+</CODE></PRE>
+
+<P class=blue><B>&lt;pttn-list&gt;</B></P>
+
+<P>Each pattern is described in a chunk with the following format.</P>
+
+<PRE class=syntax><CODE>&lt;pttn-list&gt; -&gt; LIST( 'pttn'
+  &lt;ptnh-ck&gt;   // Pattern header chunk.
+  &lt;rhtm-ck&gt;   // List of rhythms for chord matching.
+  [&lt;UNFO-list&gt;]
+  [&lt;mtfs-ck&gt;]   // Motif settings chunk.
+  [&lt;DMBD-form&gt;] // Band to be associated with the pattern 
+                //   (for motifs).
+  &lt;pref-list&gt;...  // Array of part reference Ids.
+  )
+</CODE></PRE>
+
+<P>The first chunk of the pattern list is a header:</P>
+
+<PRE class=syntax><CODE>&lt;ptnh-ck&gt; -&gt; ptnh( &lt;<A HREF="_dx_dmus_io_pattern_dxaudio.htm">DMUS_IO_PATTERN</A>&gt; )
+</CODE></PRE>
+
+<P>The second chunk is a rhythm list:</P>
+
+<PRE class=syntax><CODE>&lt;rhtm-ck&gt; -&gt; rhtm( &lt;DWORD&gt;... )
+</CODE></PRE>
+
+<P>This chunk consists of an array of <B>DWORD</B>s, one for each measure, giving the rhythm pattern. For information on the arrangement of the bits, see the <B>dwRhythmPattern</B> member of <A HREF="_dx_dmus_rhythm_param_dxaudio.htm"><B>DMUS_RHYTHM_PARAM</B></A>. </P>
+
+<P>For the optional UNFO list, see <A HREF="_dx_common_chunks_dxaudio.htm">Common Chunks</A>. </P>
+
+<P>The next chunk of the pattern list describes the motif settings:</P>
+
+<PRE class=syntax><CODE>&lt;mtfs-ck&gt; -&gt; mtfs( &lt;<A HREF="_dx_dmus_io_motifsettings_dxaudio.htm">DMUS_IO_MOTIFSETTINGS</A>&gt; )
+ </CODE></PRE>
+
+<P>For the &lt;DMBD-form&gt; chunk of the pattern list, see <A HREF="_dx_band_form_dxaudio.htm">Band Form</A>.</P>
+
+<P>The last chunk of the pattern list is a part reference list.</P>
+
+<PRE class=syntax><CODE><B>&lt;</B>pref-list&gt; -&gt; LIST( 'pref'
+  &lt;prfc-ck&gt; // Part reference chunk
+  )
+</CODE></PRE>
+
+<P>The only element is a part reference.</P>
+
+<PRE class=syntax><CODE>&lt;prfc-ck&gt; -&gt; prfc( &lt;<A HREF="_dx_dmus_io_partref_dxaudio.htm">DMUS_IO_PARTREF</A>&gt; )
+</CODE></PRE>
+
+<P class=blue><B>&lt;DMBD-form&gt;</B></P>
+
+<P>The next chunk in the style form is a <A HREF="_dx_band_form_dxaudio.htm">Band Form</A>. </P>
+
+<P class=blue><B>&lt;prrf-list&gt;</B></P>
+
+<P>The final chunk contains an array of <nobr><a ID="PopUp" HREF="#directxaudio:chordmap" CLASS="PopLink"><U>chordmap</U></a></nobr> references:</P>
+
+<PRE class=syntax><CODE>&lt;prrf-list&gt; -&gt; LIST( 'prrf'
+  &lt;DMRF-list&gt;...
+  )
+</CODE></PRE>
+
+<P>For more information on &lt;DMRF-list&gt;, see <A HREF="_dx_reference_list_dxaudio.htm">Reference List</A>.</P>
+
+</BODY>
+</HTML>

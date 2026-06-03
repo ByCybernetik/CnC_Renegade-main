@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_IO_TRANSITION_DEF</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_io_transition_def_dxaudio"></A><SUP></SUP>DMUS_IO_TRANSITION_DEF</H1>
+
+<P><B>Not implemented in DirectX 8.1.</B></P>
+
+<P>The <B>DMUS_IO_TRANSITION_DEF</B> structure describes a transition. Used in the <A HREF="_dx_song_form_dxaudio.htm">Song Form</A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_IO_TRANSITION_DEF {
+  DWORD  dwSegmentID;
+  DWORD  dwTransitionID;
+  DWORD  dwPlayFlags;
+} DMUS_IO_TRANSITION_DEF;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSegmentID</B></P>
+
+<P class=indent>Segment after the transition, or one of the constants shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_SONG_ANYSEG</TD>
+<TD width=50%>Any segment.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_SONG_NOFROMSEG</TD>
+<TD width=50%>No preceding segment; the transition is an intro.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_SONG_NOSEG</TD>
+<TD width=50%>No following segment; the transition is an ending.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwTransitionID</B></P>
+
+<P class=indent><nobr><a ID="PopUp" HREF="#directxaudio:template" CLASS="PopLink"><U>Template</U></a></nobr> segment to use for the transition.</P>
+
+<P class=dt><B>dwPlayFlags</B></P>
+
+<P class=indent>Flags that control how the transition is played. See <A HREF="_dx_dmus_segf_flags_dxaudio.htm"><B>DMUS_SEGF_FLAGS</B></A>.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This structure describes a valid transition from another segment to this segment. When a song segment is played with the DMUS_SEGF_AUTOTRANSITION flag, a transition segment is composed and played. To find the appropriate transition segment, the performance looks at the currently playing segment and sees if it is a segment in the song. If it is, it gets the ID of that segment and then searches for it in the transition table of the destination segment. When it finds a match in <B>dwSourceSegment</B>, the performance composes <B>dwTransitionSegment</B> and plays it, using the <B>dwPlayFlags</B>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicf.h.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IResourceManager Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="iresourcemanagerinterface"></A><SUP></SUP>IResourceManager Interface</H1>
+
+<P>The <B>IResourceManager</B> interface resolves contentions for system resources.</P>
+
+<P>The filter graph manager exposes this interface. Filters can use this interface to request resources that other objects are likely to use. For example, audio renderers use this interface to resolve contentions for the wave-output device, to enable sound to follow focus.</P>
+
+<P>Applications will typically not use this interface.</P>
+
+<P>An object can use this interface to resolve possible contentions between existing resources. The object registers the resource with the interface and then requests it whenever needed. The object should notify the filter graph manager whenever the user focus changes. The filter graph manager can then switch contended resources to the objects that have the focus of the user.</P>
+
+<P>An object that uses this interface must implement the <A HREF="iresourceconsumerinterface.htm"><B>IResourceConsumer</B></A> interface. <B>IResourceConsumer</B> provides a callback mechanism for the filter graph manager to notify the object when a resource becomes available, or when the object should release a resource that it acquired.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IResourceConsumer</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iresourcemanagerregister.htm"><B>Register</B></A> </TD>
+<TD width=50%>Registers a single named resource with the resource manager. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iresourcemanagerregistergroup.htm"><B>RegisterGroup</B></A> </TD>
+<TD width=50%>Registers a named resource group with the resource manager. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iresourcemanagerrequestresource.htm"><B>RequestResource</B></A> </TD>
+<TD width=50%>Requests the use of a given registered resource. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iresourcemanagernotifyacquire.htm"><B>NotifyAcquire</B></A> </TD>
+<TD width=50%>Notifies the resource manager that an attempt to acquire a resource has completed. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iresourcemanagernotifyrelease.htm"><B>NotifyRelease</B></A> </TD>
+<TD width=50%>Notifies the resource manager that a resource consumer has released a resource. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iresourcemanagercancelrequest.htm"><B>CancelRequest</B></A> </TD>
+<TD width=50%>Cancels the request for a resource. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iresourcemanagersetfocus.htm"><B>SetFocus</B></A> </TD>
+<TD width=50%>Notifies the resource manager that a specified object has been given the focus of the user. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iresourcemanagerreleasefocus.htm"><B>ReleaseFocus</B></A> </TD>
+<TD width=50%>Sets the focus object to NULL in the resource manager if the object of the current focus object is the one specified in this method. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

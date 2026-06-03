@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Debugging</TITLE>
+<META NAME="MS-HAID" CONTENT="debugging"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="Direct3D, Pixel Shaders">
+<META NAME="MS-HKWD" CONTENT="Pixel Shaders [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="debugging"></A>Debugging</H2>
+
+<devlang value="cpp">
+
+<h4>MFC Pixel Shader Sample Application</h4>
+
+<P>You can use the <A HREF="../../Samples/CPP/MFCPixelShader.htm">MFCPixelShader Sample</a> application to learn pixel shader instructions interactively. Programmed into this application are diffuse vertex colors and two texture images. The application has five working pixel shaders that you can select by pushing the buttons in the <b>Shaders</b> box. It includes a view window on the left to show the rendered result, an instruction window on the right to allow users to enter instructions for validation, and a third window to view debug output.</P>
+
+</devlang>
+
+
+
+<P>As an example, run the application and type the following instructions in the instruction window. </P>
+
+<PRE>
+ps.1.0
+tex t0
+mov r0, t0
+</pre>
+
+<P>This results in the Microsoft&reg; DirectX&reg; 5 logo image in the rendered view window.</P>
+<IMG SRC="../../../../Art/PStex.jpg">
+<p>This shader applies a texture map. Notice that the compilation result text window says <b>Success</b>, which indicates that all the instructions are valid.</P>
+
+<P>Next, remove the second instruction, which is the texture declaration. Once this is deleted, the compilation result says:</p>
+<p>
+&nbsp;&nbsp;(Statement 2) (Validation Error) Read of uninitialized components(*) in t0: *R/X/0 *G/Y/1 *B/Z/2 *A/W/3
+</p>
+
+<p>This error identifies the statement that fails, <I>Statement 2</I>, and why it fails <I>Uninitialized component in t0</I>. You can fix this problem by adding Statement 2 again. When you do this, the shader works again.</P>
+
+<P>This is a simple example but it illustrates the usefulness of the tool. By trying different instructions, registers, and instruction sequences, you can better understand pixel shaders and vertex shaders. The sample application also has an <b>Open</b> button, which supports loading of a shader file so that you can load any shader files you have already created.
+
+
+<H4>Shader Debuggers</h4>
+<P>Some graphics chip companies provide a shader debugging tool on their Web sites. Find these tools by searching the Web or by reading the article listed below.  You can attach a debugger to a program while it is running and use the debugger to step through a shader. By setting breakpoints, you can step through the shader code one line at a time and watch register state changes. For more information about vertex shaders and debugging tips, see <A HREF="http://msdn.microsoft.com/voices/directx02192001.asp">Using Vertex Shaders: Part 1.</a></P>
+
+<H4>Texture Blending Debugging</h4>
+<P>Another sample application that is part of the software development kit (SDK) installation is MFCTex. This Microsoft Foundation Classes (MFC) application is a good way to learn how to perform multi-texture blending operations in the fixed function pipeline.</P>
+
+
+<H4>Diagnostic Support</h4>
+<p>Another option for help with debugging DirectX problems is to use the DirectX Diagnostic Viewer (DXDiag.exe) to create a dump of your machine. This is done by running DxDiag.exe after your machine has crashed and sending the dump to Microsoft, using either the <b>Report</b> button on the <b>More Help</b> tab or by sending it to directx@microsoft.com. The dump can be used to track down and reproduce the problem.</p>
+
+<p>Additional debug information can be found at <A HREF="http://msdn.microsoft.com/directx.htm">http://msdn.microsoft.com/directx</p>
+
+
+</BODY>
+</HTML>

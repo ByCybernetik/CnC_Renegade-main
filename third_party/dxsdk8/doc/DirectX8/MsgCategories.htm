@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Message Categories</TITLE>
+<META NAME="MS-HAID" CONTENT="message_categories_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="networking">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="message_categories_dplay"></A>Message Categories</H4>
+
+<P>The Microsoft&reg; DirectPlay&reg; protocol is designed to handle the following two basic types of network messaging.</P>
+
+<UL>
+	<LI><I>Reliable</I> versus <I>unreliable</I> messaging determines whether messages are guaranteed to be delivered to the target application.</LI>
+
+	<LI><I>Non-sequential</I> versus <I>sequential</I> messaging determines whether messages are received by the target application in the same order they are sent.</LI>
+</UL>
+
+<P>Games use messaging for a variety of purposes, each with different demands. To support this range of messaging needs, the DirectPlay protocol enables you to designate a message as belonging to one of four categories:</P>
+
+<UL>
+	<LI>Reliable and sequential</LI>
+
+	<LI>Unreliable and sequential</LI>
+
+	<LI>Reliable and non-sequential</LI>
+
+	<LI>Unreliable and non-sequential</LI>
+</UL>
+
+<P>The DirectPlay protocol enables you to optimize your messaging strategy by assigning categories on a message-by-message basis.</P>
+
+<H4>Reliable and Unreliable Messaging</H4>
+
+<P>Messages are sometimes lost in transit. <I>Reliable</I> messaging provides a guarantee that the target will receive every message. This type of messaging is required when data loss cannot be tolerated. Most reliable messaging schemes require the target to acknowledge receipt of each message. If the sender does not receive an acknowledgment within a specified timeout period, it resends the message. This process typically continues until the sender receives an acknowledgment, confirming that the message has arrived.</P>
+
+<P>The DirectPlay protocol imposes a limit on the number of resend attempts. If no acknowledgment is received after a reasonable number of attempts, DirectPlay assumes that the connection has been lost, and closes it.</P>
+
+<P>Unreliable messaging is the simplest form of network communication. It might be faster than reliable messaging because there is no guarantee that the message will be delivered to the target. The sender transmits the message. If the target does not receive the message, the sender will not transmit the message again, and the packet is lost.</P>
+
+<P>Unreliable messaging is used primarily when speed or bandwidth is more important than an occasional lost message. For example, high-bandwidth streaming media applications often use unreliable messaging. They cannot afford to take up bandwidth with acknowledgments and retransmissions, nor can they wait for a lost message to be retransmitted. An occasional lost message normally has only a minor impact on quality, so it can be ignored.</P>
+
+<H4>Sequential and Non-Sequential Messaging</H4>
+
+<P>Messages leave the sender in a particular sequence. However, there is no guarantee that messages will arrive at the target's computer in the same order that they are sent. For example, if a message is lost and must be retransmitted, that message will typically arrive later than messages that followed it in the original sequence.</P>
+
+<P>Sequential messaging uses sequencing information embedded in the message to ensure that the messages are presented to the target application in the correct order. This type of messaging is required when the target application must receive messages in the correct order. Out-of-order messages are buffered until the missing messages arrive.</P>
+
+<P>Non-sequential messaging presents the received messages to the target as soon as they arrive at the target computer, regardless of the order in which they were sent. Because there is no need to wait for a missing packet, applications often use non-sequential messaging when speed is more important than an occasional out-of-order message. The out-of-order message is ignored.</P>
+
+<H4>Choosing the Best Message Category</H4>
+
+<P>Choosing the best category for messages is a core issue for multiplayer game developers. While DirectPlay provides the tools to manage your messaging, the choice of a message category ultimately depends on the semantic content of the message and the nature of the game.</P>
+
+<P>The following are general guidelines for choosing the best message category.</P>
+
+<UL>
+	<LI>Use non-guaranteed messaging whenever the content permits. For example, your game might send frequent player-location updates. Each update is independent, and it supersedes any previous updates. If an update is lost, the next update is sufficient to maintain the player's game state. A lost and retransmitted message might arrive later than the subsequent update message.</LI>
+
+	<LI>Use guaranteed messaging when data loss cannot be tolerated. For example, a text-based chat feature depends on every character being delivered to its target.</LI>
+
+	<LI>Use sequential messaging when the order of the messages is important. For example, streaming media typically uses sequential-unreliable messaging. An occasional dropped message can be tolerated, but an out-of-order message would cause problems.</LI>
+</UL>
+
+</BODY>
+</HTML>

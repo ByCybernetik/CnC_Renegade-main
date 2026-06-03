@@ -1,0 +1,160 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMStreamConfig::GetStreamCaps</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamstreamconfiggetstreamcaps"></A><SUP></SUP>IAMStreamConfig::GetStreamCaps</H3>
+
+<P>The <B>GetStreamCaps</B> method retrieves a set of format capabilities.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetStreamCaps(
+</B>  <B>int</B> <I>iIndex</I><B>,</B>
+  <B>AM_MEDIA_TYPE</B> <B>**</B><I>pmt</I><B>,</B>
+  <B>BYTE</B> <B>*</B><I>pSCC</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>iIndex</I></P>
+
+<P class=indent>[in] Specifies the format capability to retrieve, indexed from zero. To determine the number of capabilities that the pin supports, call the <A HREF="iamstreamconfiggetnumberofcapabilities.htm"><B>IAMStreamConfig::GetNumberOfCapabilities</B></A> method. </P>
+
+<P class=dt><I>pmt</I></P>
+
+<P class=indent>[out] Address of a pointer to an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure. </P>
+
+<P class=dt><I>pSCC</I></P>
+
+<P class=indent>[out] Pointer to a byte array allocated by the caller. For a video pin, this parameter receives a <A HREF="video_stream_config_capsstructure.htm"><B>VIDEO_STREAM_CONFIG_CAPS</B></A> structure. For an audio pin, it receives an <A HREF="audio_stream_config_capsstructure.htm"><B>AUDIO_STREAM_CONFIG_CAPS</B></A> structure. To determine the required size, call the <B>GetNumberOfCapabilities</B> method.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT </B>value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>Specified index is too high.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>Invalid index.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer value.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_CONNECTED</TD>
+<TD width=50%>The input pin is not connected.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method returns two pieces of information:
+
+<UL type=disc>
+	<LI>The <I>pmt</I> parameter receives a filled-in <B>AM_MEDIA_TYPE</B> structure, which describes one supported output format.</LI>
+
+	<LI>The <I>pSCC</I> parameter receives a structure that contains additional format information. For video, <I>pSCC</I> receives a <B>VIDEO_STREAM_CONFIG_CAPS</B> structure. For audio, it receives an <B>AUDIO_STREAM_CONFIG_CAPS</B> structure.</LI>
+</UL>
+
+<P>To configure the output pin so that it uses this format, call the <A HREF="iamstreamconfigsetformat.htm"><B>IAMStreamConfig::SetFormat</B></A> method and pass in the value of <I>pmt</I>. </P>
+
+<P>Before calling <B>SetFormat</B>, you can modify the <B>AM_MEDIA_TYPE</B> structure in <I>pmt</I>, using the information in <I>pSCC</I>. For example, an audio pin might return a default media type of 44-kHz, 16-bit stereo in the <I>pmt</I> parameter. Based on the values returned in the <B>AUDIO_STREAM_CONFIG_CAPS</B> structure, you might change this format to 8-bit mono before calling <B>SetFormat</B>.</P>
+
+<P>The method allocates the memory for the <B>AM_MEDIA_TYPE</B> structure that is returned in the <I>pmt</I> parameter. The caller must release the memory, including the format block. You can use the <A HREF="deletemediatype.htm"><B>DeleteMediaType</B></A> helper function in the base class library. The caller must allocate the memory for the <I>pSCC</I> parameter.</P>
+
+<P>On some compression filters, this method fails if the filter's input pin is not connected.</P>
+
+<P><B>Filter Developers: </B>For more information on implementing this method, see <A HREF="exposingcaptureandcompressionformats.htm">Exposing Capture and Compression Formats</A>.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following example retrieves the first supported format (index zero) on a video output pin. Then it configures the pin to use the smallest output size for that format. To do so, it modifies the format block's <A HREF="bitmapinfoheaderstructure.htm"><B>BITMAPINFOHEADER</B></A> structure with the new width and height; and sets the <B>lSampleSize</B> member of the <B>AM_MEDIA_TYPE</B> structure to the new sample size. The sample size depends partly on the bit depth, which can be determined from the media subtype. (For brevity, this example shows only the case for UYVY format. Also, it assumes that the caller already knows the pin produces video output.) </P>
+
+<PRE class=syntax><CODE>int iCount, iSize;
+VIDEO_STREAM_CONFIG_CAPS scc;
+AM_MEDIA_TYPE *pmt;
+
+hr = pConfig-&gt;GetNumberOfCapabilities(&amp;iCount, &amp;iSize);
+ASSERT(sizeof(scc) &lt;= iSize);  // Make sure the structure is big enough.
+
+// Get the first format.
+hr = pConfig-&gt;GetStreamCaps(0, &amp;pmt, reinterpret_cast&lt;BYTE*&gt;(&amp;scc));
+if (hr == S_OK)
+{
+    // Is it VIDEOINFOHEADER and UYVY?
+    if (pmt-&gt;formattype == FORMAT_VideoInfo &amp;&amp; 
+        pmt-&gt;subtype == MEDIASUBTYPE_UYVY)
+    {
+        // Find the smallest output size.
+        LONG width = scc.MinOutputSize.cx;
+        LONG height = scc.MinOutputSize.cy;
+        LONG cbPixel = 2;  // Bytes per pixel in UYVY
+        
+        // Modify the format block.
+        VIDEOINFOHEADER *pVih = 
+            reinterpret_cast&lt;VIDEOINFOHEADER*&gt;(pmt-&gt;pbFormat);
+        pVih-&gt;bmiHeader.biWidth = width;
+        pVih-&gt;bmiHeader.biHeight = height;
+    
+        // Set the sample size and image size. 
+        // (Be sure to round the image width up to four.)
+        pmt-&gt;lSampleSize = pVih-&gt;bmiHeader.biSizeImage = 
+            ((width + 3) &amp; ~3) * height * cbPixel; 
+        
+        // Now set the format.
+        hr = pConfig-&gt;SetFormat(pmt);
+        if (FAILED(hr))
+        {
+            MessageBox(NULL, TEXT("SetFormat() Failed!\n"), NULL, MB_OK);
+        }
+        DeleteMediaType(pmt);
+    }
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamstreamconfiginterface.htm"><B>IAMStreamConfig</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

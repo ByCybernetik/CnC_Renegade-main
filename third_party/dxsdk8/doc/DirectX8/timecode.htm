@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Timecode</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="timecode"></A><SUP></SUP>Timecode</H3>
+
+<P>While a DV tape is playing or is in record-pause mode, you can retrieve the SMPTE timecode or the absolute track number. To do this, call the <A HREF="iamtimecodereadergettimecode.htm"><B>IAMTimecodeReader::GetTimecode</B></A> method. This method takes a pointer to a <A HREF="timecode_samplestructure.htm"><B>TIMECODE_SAMPLE</B></A> structure, which describes the timecode. Before calling the method, initialize the <B>dwFlags</B> member of the structure. Use the value ED_DEVCAP_TIMECODE_READ to retrieve the timecode or the value ED_DEVCAP_ATN_READ to retrieve the absolute track number.</P>
+
+<P>The <B>timecode</B> member of the TIMECODE_SAMPLE structure is a <A HREF="timecodestructure.htm"><B>TIMECODE</B></A> structure. When the method returns, the <B>dwFrames</B> member of the TIMECODE structure contains the timecode or track number. For timecode, the hours, minutes, seconds, and frames are packed into a DWORD as binary coded decimal (BCD) values, with the format <I>hhmmssff</I>. Use bitmasks to extract the individual values.</P>
+
+<P>The following example retrieves the timecode and track number. The functions DisplayTimecode and DisplayTrackNum are assumed to be application-defined functions that display the information. </P>
+
+<PRE class=syntax><CODE>if (MyDevCap.bHasTimecode)
+{
+    TIMECODE_SAMPLE TimecodeSample;
+    TimecodeSample.timecode.dwFrames = 0;
+    char szBuf[32];
+
+    TimecodeSample.dwFlags = ED_DEVCAP_TIMECODE_READ;
+    if (hr = MyDevCap.pTimecode-&gt;GetTimecode(&amp;TimecodeSample),  SUCCEEDED(hr)) 
+    {
+        wsprintf(szBuf, "TIMECODE %.2x : %.2x : %.2x : %.2x", 
+                (TimecodeSample.timecode.dwFrames &amp; 0xFF000000) &gt;&gt; 24,
+                (TimecodeSample.timecode.dwFrames &amp; 0x00FF0000) &gt;&gt; 16,
+                (TimecodeSample.timecode.dwFrames &amp; 0x0000FF00) &gt;&gt; 8,
+                (TimecodeSample.timecode.dwFrames &amp; 0x000000FF));
+        DisplayTimecode(szBuf);
+    }
+
+    TimecodeSample.dwFlags = ED_DEVCAP_ATN_READ;
+    if (hr = MyDevCap.pTimecode-&gt;GetTimecode(&amp;TimecodeSample), SUCCEEDED(hr)) 
+    {
+        wsprintf(szBuf, "%d", TimecodeSample.timecode.dwFrames);
+        DisplayTrackNum(szBuf);
+    }
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

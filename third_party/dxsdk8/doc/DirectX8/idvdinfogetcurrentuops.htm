@@ -1,0 +1,243 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdInfo::GetCurrentUOPS</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdinfogetcurrentuops"></A><SUP></SUP>IDvdInfo::GetCurrentUOPS</H3>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;The <B>IDvdInfo </B>interface is deprecated.</P>
+
+<P>Retrieves which <A HREF="idvdcontrolinterface.htm"><B>IDvdControl</B></A> methods are currently valid. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetCurrentUOPS(
+</B>    <B>VALID_UOP_SOMTHING_OR_OTHER</B> <I>*pUOP</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pUOP </I></P>
+
+<P class=indent>[out] Pointer to a <B>DWORD</B> value containing bits for all user operations (UOP). Each bit in the <B>DWORD</B> represents the state (valid or not valid) of a user operation. If the bit corresponding to a user operation is set, then that user operation is prohibited. For more information, see Remarks. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_UNEXPECTED </TD>
+<TD width=50%>DVD is not initialized or domain is not DVD_DOMAIN_Title. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Success. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_DVD_INVALIDDOMAIN </TD>
+<TD width=50%>Requested action is not supported on this domain (<A HREF="dvd_domainenumeration.htm"><B>DVD_DOMAIN</B></A>). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_DVD_OPERATION_INHIBITED </TD>
+<TD width=50%>Requested action cannot occur at this point in the movie due to the authoring of the current DVD-Video disc. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method is valid in any domain. For more information, see <A HREF="dvd_domainenumeration.htm"><B>DVD_DOMAIN</B></A>.</P>
+
+<P>The value of <I>pUOP</I> is a bit field defined as follows.</P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Bit</B></TD>
+<TD class=blue width=33%><B>Flag</B></TD>
+<TD class=blue width=34%><B>User function</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>0</TD>
+<TD width=33%>UOP_FLAG_Title_Or_Time_Play</TD>
+<TD width=34%><A HREF="idvdcontroltitleplay.htm">TitlePlay</A>, <A HREF="idvdcontroltimeplay.htm">TimePlay</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>1</TD>
+<TD width=33%>UOP_FLAG_Chapter_Search_Or_Play</TD>
+<TD width=34%><A HREF="idvdcontrolchaptersearch.htm">ChapterSearch</A>, <A HREF="idvdcontrolchapterplay.htm">ChapterPlay</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>2</TD>
+<TD width=33%>UOP_FLAG_Title_Play</TD>
+<TD width=34%>TitlePlay</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>3</TD>
+<TD width=33%>UOP_FLAG_Stop</TD>
+<TD width=34%><A HREF="idvdcontrolstopforresume.htm">StopForResume</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>4</TD>
+<TD width=33%>UOP_FLAG_GoUp</TD>
+<TD width=34%><A HREF="idvdcontrolgoup.htm">GoUp</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>5</TD>
+<TD width=33%>UOP_FLAG_Time_Or_Chapter_Search</TD>
+<TD width=34%><A HREF="idvdcontroltimesearch.htm">TimeSearch</A>, <B>ChapterSearch</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>6</TD>
+<TD width=33%>UOP_FLAG_Prev_Or_Top_PG_Search</TD>
+<TD width=34%><A HREF="idvdcontrolprevpgsearch.htm">PrevPGSearch</A>, <A HREF="idvdcontroltoppgsearch.htm">TopPGSearch</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>7</TD>
+<TD width=33%>UOP_FLAG_Next_PG_Search</TD>
+<TD width=34%><A HREF="idvdcontrolnextpgsearch.htm">NextPGSearch</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>8</TD>
+<TD width=33%>UOP_FLAG_Forward_Scan</TD>
+<TD width=34%><A HREF="idvdcontrolforwardscan.htm">ForwardScan</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>9</TD>
+<TD width=33%>UOP_FLAG_Backward_Scan</TD>
+<TD width=34%><A HREF="idvdcontrolbackwardscan.htm">BackwardScan</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>10</TD>
+<TD width=33%>UOP_FLAG_Title_Menu_Call</TD>
+<TD width=34%><A HREF="idvdcontrolmenucall.htm">MenuCall</A> with a parameter value of <CODE>2 (DVD_MENU_Title)</CODE></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>11</TD>
+<TD width=33%>UOP_FLAG_Root_Menu_Call</TD>
+<TD width=34%><B>MenuCall</B> with a parameter value of <CODE>3 (DVD_MENU_Root)</CODE></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>12</TD>
+<TD width=33%>UOP_FLAG_SubPic_Menu_Call</TD>
+<TD width=34%><B>MenuCall</B> with a parameter value of <CODE>4 (DVD_MENU_Subpicture)</CODE></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>13</TD>
+<TD width=33%>UOP_FLAG_Audio_Menu_Call</TD>
+<TD width=34%><B>MenuCall</B> with a parameter value of <CODE>5 (DVD_MENU_Audio)</CODE></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>14</TD>
+<TD width=33%>UOP_FLAG_Angle_Menu_Call</TD>
+<TD width=34%><B>MenuCall</B> with a parameter value of <CODE>6 (DVD_MENU_Angle)</CODE></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>15</TD>
+<TD width=33%>UOP_FLAG_Chapter_Menu_Call</TD>
+<TD width=34%><B>MenuCall</B> with a parameter value of <CODE>7 (DVD_MENU_Chapter)</CODE></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>16</TD>
+<TD width=33%>UOP_FLAG_Resume</TD>
+<TD width=34%><A HREF="idvdcontrolresume.htm">Resume</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>17</TD>
+<TD width=33%>UOP_FLAG_Button_Select_Or_Activate</TD>
+<TD width=34%><A HREF="idvdcontrolupperbuttonselect.htm">UpperButtonSelect</A>, <A HREF="idvdcontrollowerbuttonselect.htm">LowerButtonSelect</A>, <A HREF="idvdcontrolleftbuttonselect.htm">LeftButtonSelect</A>, <A HREF="idvdcontrolrightbuttonselect.htm">RightButtonSelect</A>, <A HREF="idvdcontrolbuttonactivate.htm">ButtonActivate</A>, <A HREF="idvdcontrolbuttonselectandactivate.htm">ButtonSelectAndActivate</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>18</TD>
+<TD width=33%>UOP_FLAG_Still_Off</TD>
+<TD width=34%><A HREF="idvdcontrolstilloff.htm"><B>StillOff</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>19</TD>
+<TD width=33%>UOP_FLAG_Pause_On</TD>
+<TD width=34%><A HREF="idvdcontrolpauseon.htm"><B>PauseOn</B></A>, <A HREF="idvdcontrolmenulanguageselect.htm">MenuLanguageSelect</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>20</TD>
+<TD width=33%>UOP_FLAG_Audio_Stream_Change</TD>
+<TD width=34%><A HREF="idvdcontrolaudiostreamchange.htm">AudioStreamChange</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>21</TD>
+<TD width=33%>UOP_FLAG_SubPic_Stream_Change</TD>
+<TD width=34%><A HREF="idvdcontrolsubpicturestreamchange.htm">SubpictureStreamChange</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>22</TD>
+<TD width=33%>UOP_FLAG_Angle_Change</TD>
+<TD width=34%><A HREF="idvdcontrolanglechange.htm">AngleChange</A>, <A HREF="idvdcontrolparentallevelselect.htm">ParentalLevelSelect</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>23</TD>
+<TD width=33%>UOP_FLAG_Karaoke_Audio_Pres_Mode_Change</TD>
+<TD width=34%><A HREF="idvdcontrolkaraokeaudiopresentationmodechange.htm"><B>KaraokeAudioPresentationMode</B>Change</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>24</TD>
+<TD width=33%>UOP_FLAG_Video_Pres_Mode_Change</TD>
+<TD width=34%><A HREF="idvdcontrolvideomodepreferrence.htm">VideoModePreferrence</A></TD>
+</TR>
+</TABLE><BR>
+
+<P>This method is useful because DVD titles can enable or disable individual user operations at almost any point during playback.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdinfointerface.htm"><B>IDvdInfo</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

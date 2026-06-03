@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Constant Forces</TITLE>
+<META NAME="MS-HAID" CONTENT="constant_forces_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="force feedback">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="constant_forces_dinput"></A>Constant Forces</H4>
+
+<P>A constant force is a force with a defined magnitude and duration. </P>
+
+<P>You can apply an <A HREF="../../../Glossary/e.htm#envelope_glos" CLASS="POPUP">envelope</A> to a constant force to give it shape. For example, suppose you have an effect with a nominal magnitude of 2,000 and a duration of 2 seconds. Then you apply an envelope with the following values:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=27%>Parameter</TH>
+<TH align=left width=73%>Value</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%>Attack time</TD>
+<TD width=73%>0.5 second</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%>Initial attack level</TD>
+<TD width=73%>5,000</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%>Fade time</TD>
+<TD width=73%>1 second</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%>Fade level</TD>
+<TD width=73%> 0</TD>
+</TR>
+</TABLE><BR>
+
+<P>When you play the effect, you get the following:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=30%>Elapsed time</TH>
+<TH align=left width=70%>Magnitude</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>0.0</TD>
+<TD width=70%>5,000</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>0.1</TD>
+<TD width=70%>4,400</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>0.2</TD>
+<TD width=70%>3,800</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>0.3</TD>
+<TD width=70%>3,200</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>0.4</TD>
+<TD width=70%>2,600</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>0.5</TD>
+<TD width=70%>2,000</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>(Duration of sustain)</TD>
+<TD width=70%>2,000</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>1.0:</TD>
+<TD width=70%>2,000</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>1.1</TD>
+<TD width=70%>1,800</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>1.2</TD>
+<TD width=70%>1,600</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>1.3</TD>
+<TD width=70%>1,400</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>1.4</TD>
+<TD width=70%>1,200</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>1.5</TD>
+<TD width=70%>1,000</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>1.6</TD>
+<TD width=70%>800</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>1.7</TD>
+<TD width=70%>600</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>1.8</TD>
+<TD width=70%>400</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>1.9</TD>
+<TD width=70%>200</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>2.0</TD>
+<TD width=70%>0</TD>
+</TR>
+</TABLE><BR>
+
+<P>You cannot apply an offset to a constant force.</P>
+
+<devlang value="cpp">
+<P>To create a constant force, pass GUID_ConstantForce to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_createeffect.htm"><B>IDirectInputDevice8::CreateEffect</B></A> method. You can also pass any other GUID obtained by the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> method, provided the low byte of the <B>dwEffType</B> member of the <A HREF="../../CPP_Ref/Structs/dieffectinfo.htm"><B>DIEFFECTINFO</B></A> structure (<B>DIEFT_GETTYPE</B>(<B>dwEfftype</B>)) is equal to DIEFT_CONSTANTFORCE. In this way, you can use hardware-specific forces designed by the manufacturer such as a "constant" force that actually varies in magnitude in a seemingly random fashion to simulate turbulence.</P>
+
+<P>A constant force uses a <A HREF="../../CPP_Ref/Structs/diconstantforce.htm"><B>DICONSTANTFORCE</B></A> structure to define the magnitude. A negative magnitude has the effect of reversing the direction of the force. </P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

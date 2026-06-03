@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMTimelineSrc::SetMediaTimes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamtimelinesrcsetmediatimes"></A><SUP></SUP>IAMTimelineSrc::SetMediaTimes</H3>
+
+<P>The <B>SetMediaTimes</B> method sets the media stop and start times.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetMediaTimes(
+</B>    <B>REFERENCE_TIME </B><I>Start</I>,
+    <B>REFERENCE_TIME</B> <I>Stop</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>Start</I></P>
+
+<P class=indent>Media start time, in 100-nanosecond units.</P>
+
+<P class=dt><I>Stop</I></P>
+
+<P class=indent>Media stop time, in 100-nanosecond units.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The media times are the stop and start times relative to the original media file. Always set the media times when you add a video or audio source to the timeline. Otherwise, rendering problems might occur. The stop time must be greater than the start time.</P>
+
+<P>To use a still frame from a video source, set the stop time to a fractional amount more than the start time, such as 100 nanoseconds. Setting them to the same value causes a rendering error.</P>
+
+<P>If the timeline duration does not match the media duration, the source stretches or shrinks accordingly. This causes the clip to play slower or faster than the authored rate. (Pitch shifting will occur in an audio source.) For more information, see <A HREF="timeindirectshoweditingservices.htm">Time in DirectShow Editing Services</A>.</P>
+
+<P>You can specify the duration of the source file by calling the <A HREF="iamtimelinesrcsetmedialength.htm"><B>SetMediaLength</B></A> method. If you set a media stop time that exceeds the duration, DES truncates the stop time.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="iamtimelinesrcinterface.htm"><B>IAMTimelineSrc</B> Interface</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

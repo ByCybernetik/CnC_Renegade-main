@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBasePropertyPage::OnActivate</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasepropertypageonactivate"></A><SUP></SUP>CBasePropertyPage::OnActivate</H3>
+
+<P>The <B>OnActivate</B> method is called when the property page is activated. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>virtual HRESULT OnActivate(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>The base-class implementation returns S_OK. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <A HREF="cbasepropertypageactivate.htm"><B>CBasePropertyPage::Activate</B></A> method calls the <B>OnActivate</B> method. In your derived class, override <B>OnActivate</B> to initialize the dialog box.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following example initializes a trackbar control. This example assumes that <I>m_pOwningFilter</I> is a pointer to a custom interface on the filter associated with the property page. (Use the <A HREF="cbasepropertypageonconnect.htm"><B>CBasePropertyPage::OnConnect</B></A> method to initialize such pointers.) </P>
+
+<PRE class=syntax><CODE>HRESULT CMyProp::OnActivate(void)
+{
+    ASSERT(m_pOwningFilter != NULL);
+    m_pOwningFilter-&gt;GetSomeProperty(&amp;m_lOldVal);
+    
+    SendDlgItemMessage(m_Dlg, IDC_SLIDER1, TBM_SETRANGE, 0, MAKELONG(0, 100));
+    SendDlgItemMessage(m_Dlg, IDC_SLIDER1, TBM_SETTICFREQ, 10, 0);
+    SendDlgItemMessage(m_Dlg, IDC_SLIDER1, TBM_SETPOS, 1, m_lOldVal);
+    return S_OK;
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasepropertypageclass.htm"><B>CBasePropertyPage</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

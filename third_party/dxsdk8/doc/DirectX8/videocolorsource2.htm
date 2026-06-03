@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Video Color Source</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="videocolorsource2"></A><SUP></SUP>Video Color Source</H1>
+
+<P>The Video Color Source creates a continuous video image of a solid color.</P>
+
+<P><B>Class ID (CLSID):</B> {0CFDD070-581A-11D2-9EE6-006008039E37}</P>
+
+<P><B>CLSID Variable Name:</B> CLSID_ColorSource</P>
+
+<P class=blue><B>Properties</B></P>
+
+<TABLE border=0 cellpadding=5 cols=4 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=25%><B>Property</B></TD>
+<TD class=blue width=25%><B>Type</B></TD>
+<TD class=blue width=25%><B>Default</B></TD>
+<TD class=blue width=25%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>Color</TD>
+<TD width=25%>DWORD</TD>
+<TD width=25%>0</TD>
+<TD width=25%>Specifies the color to generate. See Remarks.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The Video Color Source is used with source objects. First, create a new source object. Then set the source object's subobject GUID to CLSID_ColorSource, by calling the <A HREF="iamtimelineobjsetsubobjectguid.htm"><B>IAMTimelineObj::SetSubObjectGUID</B></A> method.</P>
+
+<P>To set the color, create a <A HREF="propertysetter.htm">Property Setter</A> object and apply the <B>Color</B> property at time zero. The value of this property is a hexadecimal number with the format <I>0xAARRGGBB</I>, where <I>AA</I> is the alpha value, <I>RR</I> is the red value, <I>GG</I> is the green value, and <I>BB</I> is the blue value. Alpha values range from 0x00 (transparent) to 0xFF (opaque). The property is static and must be applied at time zero. </P>
+
+<P>If you do not specify the alpha value, it defaults to zero (transparent). In a 32-bit-color video project, this will cause transitions or effects that use alpha to render the Video Color Source as completely transparent. To be safe, always specify the alpha. For example, opaque black is 0xFF000000.</P>
+
+<P>The following code example shows how to use this object. For more information about using <B>IPropertySetter</B>, see <A HREF="settingpropertiesoneffectsandtransitions.htm">Setting Properties on Effects and Transitions</A>:</P>
+
+<PRE class=syntax><CODE>DWORD           dwYellow = 0xFFFF00;
+IAMTimelineObj  *pSource = NULL;
+IPropertySetter *pProp = NULL;
+
+pTimeline-&gt;CreateEmptyNode(&amp;pSourceObj, TIMELINE_MAJOR_TYPE_SOURCE);
+pSource-&gt;SetStartStop(0, 50000000);
+pSource-&gt;SetSubObjectGUID(CLSID_ColorSource);
+
+// Create a property setter.
+CoCreateInstance(CLSID_PropertySetter, NULL, CLSCTX_INPROC_SERVER, 
+    IID_IPropertySetter, (void**) &amp;pProp);
+
+// Set the color.
+DEXTER_PARAM param;
+DEXTER_VALUE val;
+
+param.Name = SysAllocString(L"Color");
+param.dispID = 0;
+param.nValues = 1;
+
+val.v.vt = VT_I4;
+val.v.lVal = dwYellow;
+val.rt = 0;  // Time must be zero.
+val.dwInterp = DEXTERF_JUMP;
+
+pProp-&gt;AddProp(param, &amp;val);
+pSource-&gt;SetPropertySetter(pProp);
+
+// Clean up.
+SysFreeString(param.Name);
+VariantClear(&amp;val.v);
+pProp-&gt;Release();
+</CODE></PRE>
+
+<P>The following example shows the XML representation of the object created in the previous example. In this case the <A HREF="paramelement.htm"><B>param</B></A> element does not support <A HREF="atelement.htm"><B>at</B></A> or <A HREF="linearelement.htm"><B>linear</B></A> elements, because the object does not support dynamic properties:</P>
+
+<PRE class=syntax><CODE>&lt;clip start="0" stop="5" clsid="{0CFDD070-581A-11D2-9EE6-006008039E37}"&gt;
+    &lt;param name="Color" value="16776960"/&gt;
+&lt;/clip&gt;
+</CODE></PRE>
+
+</BODY>
+</HTML>

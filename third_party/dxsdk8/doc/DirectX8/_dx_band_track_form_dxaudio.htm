@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Band Track Form</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_band_track_form_dxaudio"></A><SUP></SUP>Band Track Form</H3>
+
+<P>The band track form can be a top-level form but is also found as the data part of a <A HREF="_dx_track_form_dxaudio.htm">Track Form</A>. It is organized as follows:</P>
+
+<PRE class=syntax><CODE>RIFF( 'DMBT'
+  [&lt;bdth-ck&gt;]   // Band track header.
+  [&lt;guid-ck&gt;]   // GUID for band track.
+  [&lt;vers-ck&gt;]   // Version information.
+  [&lt;UNFO-list&gt;] // Name, author, copyright information, comments.
+  &lt;lbdl-list&gt;   // List of band lists.
+  )
+</CODE></PRE>
+
+<P class=blue><B>&lt;bdth-ck&gt;</B></P>
+
+<P>This optional chunk contains header information for a band track. The only data in the structure is a flag for automatic downloading.</P>
+
+<PRE class=syntax><CODE>&lt;bnth-ck&gt; -&gt; bdth( &lt;<A HREF="_dx_dmus_io_band_track_header_dxaudio.htm">DMUS_IO_BAND_TRACK_HEADER</A>&gt; )
+</CODE></PRE>
+
+<P class=blue><B>&lt;guid-ck&gt;, &lt;vers-ck&gt;, &lt;UNFO-list&gt;</B></P>
+
+<P>For information on these three chunks, see <A HREF="_dx_common_chunks_dxaudio.htm">Common Chunks</A>.</P>
+
+<P class=blue><B>&lt;lbdl-list&gt;</B></P>
+
+<P>The last chunk contains one or more bands.</P>
+
+<PRE class=syntax><CODE>&lt;lbdl-list&gt; -&gt; LIST( 'lbdl'
+  &lt;lbnd-list&gt;...
+  )
+</CODE></PRE>
+
+<P>Each band is encapsulated in a list of the following type.</P>
+
+<PRE class=syntax><CODE>&lt;lbnd-list&gt; -&gt; LIST( 'lbnd'
+  &lt;bdih-ck&gt; or &lt;bd2h-ck&gt;
+  &lt;DMBD-form&gt;
+  )
+</CODE></PRE>
+
+<P>The band list begins with a header. In older files, this is &lt;bdih-ck&gt;; newer content uses &lt;bd2h-ck&gt;.</P>
+
+<PRE class=syntax><CODE>&lt;bdih-ck&gt; -&gt; ( &lt;<A HREF="_dx_dmus_io_band_item_header_dxaudio.htm">DMUS_IO_BAND_ITEM_HEADER</A>&gt; )
+ 
+&lt;bd2h-ck&gt; -&gt; ( &lt;<A HREF="_dx_dmus_io_band_item_header2_dxaudio.htm">DMUS_IO_BAND_ITEM_HEADER2</A>&gt; )
+</CODE></PRE>
+
+<P>The header is followed by a <A HREF="_dx_band_form_dxaudio.htm">Band Form</A> containing information about the instruments in the band.</P>
+
+</BODY>
+</HTML>

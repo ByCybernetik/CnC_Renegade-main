@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Writing Applications for WDM Analog TV Devices</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="writinganalogtvapplications"></A><SUP></SUP>Writing Applications for WDM Analog TV Devices</H1>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The techniques described here no longer represent the recommended method for developing analog TV applications. With Windows<B><B>&nbsp;</B></B>XP Home Edition and Windows<B><B>&nbsp;</B></B>XP Professional, the <A HREF="videocontrolprogrammingguide.htm">Video Control</A> greatly simplifies TV application development. It handles the complexities of building analog WDM TV filter graphs as well as digital BDA filter graphs, provides support for applications written in scripting languages or Visual Basic&reg;, and enables additional features such as Conditional Access.</P>
+
+<P class=indent>It is also important to note that some of the filters discussed here are available on Windows<B><B>&nbsp;</B></B>XP Home Edition and Windows&nbsp;XP Professional only, and so any application based on these filters will only run on that operating system. If you wish to create an analog or digital TV application that runs on earlier versions of Windows, use the DirectX&reg; 8.1 SDK.</P>
+
+<P>This article contains the following sections:
+
+<UL type=disc>
+	<LI><A HREF="classesofanalogtvhardwaredevices.htm">Classes of Analog TV Hardware Devices</A></LI>
+
+	<LI><A HREF="analogtvfiltergraph.htm">Analog TV Filter Graph</A></LI>
+
+	<LI><A HREF="buildingananalogtvgraph.htm">Building An Analog TV Graph</A></LI>
+
+	<LI><A HREF="capturingvbidata.htm">Capturing VBI Data</A></LI>
+
+	<LI><A HREF="analogtvtuning.htm">Analog TV Tuning</A></LI>
+</UL>
+
+<P>Analog TV filter graphs are based on analog television tuner-capture cards. A single card will generally contain several devices: the tuner, zero or more crossbars for routing the signal, the analog-to-digital converter (also called the analog video decoder), and possibly a separate device for TV audio. The Microsoft® Windows Driver Model® (WDM) device drivers for each device on the card are supplied by the manufacturer or other third parties. These drivers work together with filters and plug-ins supplied by Microsoft to enable the devices to participate in a filter graph. The Microsoft-supplied components are the TV Tuner filter, the TV Audio filter, the Analog Video Crossbar filter, and the WDM Video Capture plug-in. In GraphEdit, these filters appear in the "WDM Streaming" categories; the friendly name of the filter will vary depending on the driver. Applications discover these filters using the System Device Enumerator. For details on how to discover these devices programmatically, see <A HREF="enumeratingdevicesandfilters.htm">Enumerating Devices and Filters</A>. For general information on using hardware devices in DirectShow, see <A HREF="howhardwaredevicesparticipateinthefiltergraph.htm">How Hardware Devices Participate in the Filter Graph</A>.</P>
+
+<P>In addition to the device filters mentioned previously, an analog TV filter graph will also include kernel mode (KsProxy-based) and user mode filters supplied by Microsoft as part of DirectShow. These filters include the <A HREF="teesinktosinkconverter.htm">Tee/Sink-to-Sink Converter</A>, <A HREF="videoportmanager.htm">Video Port Manager</A>, <A HREF="ccdecoderfilter.htm">CC Decoder</A>, <A HREF="line21decoder2filter.htm">Line 21 Decoder 2</A>, <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A>, and possibly others. These filters are discussed in more detail in a later section. </P>
+
+</BODY>
+</HTML>

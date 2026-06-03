@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMovieSetup Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="iamoviesetupinterface"></A><SUP></SUP>IAMovieSetup Interface</H1>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>This interface has been deprecated. It is used by two obsolete functions, <A HREF="amoviedllregisterserver.htm"><B>AMovieDllRegisterServer</B></A> and <A HREF="amoviedllunregisterserver.htm"><B>AMovieDllUnregisterServer</B></A>. These functions are now replaced by <A HREF="amoviedllregisterserver2.htm"><B>AMovieDllRegisterServer2</B></A>, which does not require <B>IAMovieSetup</B>. However, <B>IAMovieSetup</B> will continue to be supported for backward compatibility with existing applications.</P>
+
+<P>In Microsoft® ActiveMovie® 1.0, filters implemented self-registration as follows:
+
+<UL type=disc>
+	<LI>Inside the <B>DllRegisterServer</B> function, the filter's DLL called the <B>AMovieDllRegisterServer</B> function. This function queries each filter for its <B>IAMovie</B> interface and calls the <A HREF="iamoviesetupregister.htm"><B>IAMovieSetup::Register</B></A> method.</LI>
+
+	<LI>Inside the <B>DllUnregisterServer</B> function, the filter's DLL called the <B>AMovieDllUnregisterServer</B> function. This function also queries each filter for its <B>IAMovie</B> interface, but calls the <A HREF="iamoviesetupunregister.htm"><B>IAMovieSetup::Unregister</B></A> method. </LI>
+</UL>
+
+<P>As noted, you should now use the <B>AMovieDllRegisterServer2</B> function. Filters registered with this function do not need to implement <B>IAMovieSetup</B>. For more information, see <A HREF="howtoregisterdirectshowfilters.htm">How to Register DirectShow Filters</A>.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IAMovieSetup</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Method</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="iamoviesetupregister.htm"><B>Register</B></A> </TD>
+<TD width=51%>Adds the filter to the registry. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="iamoviesetupunregister.htm"><B>Unregister</B></A> </TD>
+<TD width=51%>Removes the filter from the registry. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

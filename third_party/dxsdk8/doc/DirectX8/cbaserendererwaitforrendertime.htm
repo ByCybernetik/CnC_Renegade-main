@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::WaitForRenderTime</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserendererwaitforrendertime"></A><SUP></SUP>CBaseRenderer::WaitForRenderTime</H3>
+
+<P>The <B>WaitForRenderTime</B> method waits for the current sample's presentation time.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>virtual HRESULT WaitForRenderTime(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the following <B>HRESULT</B> values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_STATE_CHANGED</TD>
+<TD width=50%>The filter state changed before the presentation time arrived.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method waits until one of the following occurs:
+
+<UL type=disc>
+	<LI>The sample's presentation time arrives, at which point the sample can be rendered.</LI>
+
+	<LI>The filter stops or begins flushing data.</LI>
+</UL>
+
+<P>If the presentation time arrives, the <A HREF="cbaserendererm_renderevent.htm"><B>CBaseRenderer::m_RenderEvent</B></A> event is signaled. If the state changes, the <A HREF="cbaserendererm_threadsignal.htm"><B>CBaseRenderer::m_ThreadSignal</B></A> event is signaled. This method waits on both events. The derived class can override this method to wait on additional events, if necessary.</P>
+
+<P>This method calls the <A HREF="cbaserendereronwaitstart.htm"><B>CBaseRenderer::OnWaitStart</B></A> method when the wait begins, and the <A HREF="cbaserendereronwaitend.htm"><B>CBaseRenderer::OnWaitEnd</B></A> method when the wait is done. Neither method does anything in the base class, but the derived class can override them.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

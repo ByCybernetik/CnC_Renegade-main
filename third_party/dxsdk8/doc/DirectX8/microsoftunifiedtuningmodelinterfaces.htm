@@ -1,0 +1,211 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Microsoft Unified Tuning Model Interfaces</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="microsoftunifiedtuningmodelinterfaces"></A><SUP></SUP>Microsoft Unified Tuning Model Interfaces</H1>
+
+<P>These interfaces are used primarily by (1) the Guide Store Loader to create tune requests for storage in the Guide Store, and (2) programs that install custom tuning spaces on a system. Applications use these interfaces in the following scenarios to:
+
+<UL type=disc>
+	<LI>Create or modify a tune request dynamically.</LI>
+
+	<LI>Test the validity of a tuning space.</LI>
+
+	<LI>Create a default preferred components list that indicates user preferences for options such as the audio stream language.</LI>
+
+	<LI>Examine the components (such as audio substreams) available on a specified service.</LI>
+</UL>
+
+<P>For more information, see <A HREF="themicrosoftunifiedtuningmodel.htm">The Microsoft Unified Tuning Model</A>.</P>
+
+<P class=blue><B>Tuning Space Interfaces</B></P>
+
+<P>These interfaces manage tuning space objects. You will never use the base class <A HREF="ituningspaceinterface.htm"><B>ITuningSpace</B></A> interface directly; you will always use a derived interface that is specific to a particular network type.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><B>Interface</B></TD>
+<TD width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ianalogradiotuningspaceinterface.htm"><B>IAnalogRadioTuningSpace</B></A></TD>
+<TD width=50%>Represents a tuning space specific to analog radio networks. (Not implemented in this release.)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ianalogtvtuningspaceinterface.htm"><B>IAnalogTVTuningSpace</B></A></TD>
+<TD width=50%>Represents a tuning space specific to analog TV networks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iatsctuningspaceinterface.htm"><B>IATSCTuningSpace</B></A></TD>
+<TD width=50%>Represents a tuning space specific to ATSC networks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><A HREF="icreatepropbagonregkeyinterface.htm"><B>ICreatePropBagOnRegKey</B></A></TD>
+<TD width=50%>Creates a property bag for saving a default tune request to the system registry.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idvbstuningspaceinterface.htm"><B>IDVBSTuningSpace</B></A></TD>
+<TD width=50%>Represents a tuning space for satellite DVB (DVB-S) networks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idvbtuningspaceinterface.htm"><B>IDVBTuningSpace</B></A></TD>
+<TD width=50%>Represents a tuning space specific to DVB networks. <B>IDVBTuningSpace2</B> has replaced this interface.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idvbtuningspace2interface.htm"><B>IDVBTuningSpace2</B></A></TD>
+<TD width=50%>Represents a tuning space specific to DVB networks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ienumtuningspacesinterface.htm"><B>IEnumTuningSpaces</B></A></TD>
+<TD width=50%>Standard COM enumeration interface for tuning spaces.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ituningspaceinterface.htm"><B>ITuningSpace</B></A></TD>
+<TD width=50%>Base class for the other tuning space interfaces in this table.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ituningspacecontainerinterface.htm"><B>ITuningSpaceContainer</B></A></TD>
+<TD width=50%>Provides access to all tuning spaces installed on the host system.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Tune Request Interfaces</B></P>
+
+<P>Tune requests are not co-created directly. They are obtained through a call to <A HREF="ituningspacecreatetunerequest.htm"><B>CreateTuneRequest</B></A> on a network-specific tuning space interface, such as <A HREF="idvbtuningspaceinterface.htm"><B>IDVBTuningSpace</B></A>. The base class <A HREF="itunerequestinterface.htm"><B>ITuneRequest</B></A> interface is never used directly; its methods are only used through the derived interfaces.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><B>Interface</B></TD>
+<TD width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iatscchanneltunerequestinterface.htm"><B>IATSCChannelTuneRequest</B></A></TD>
+<TD width=50%>Provides tuning information specific to ATSC TV networks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ichanneltunerequestinterface.htm"><B>IChannelTuneRequest</B></A></TD>
+<TD width=50%>Provides tuning information specific to analog TV networks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idvbtunerequestinterface.htm"><B>IDVBTuneRequest</B></A></TD>
+<TD width=50%>Provides tuning information specific to DVB TV networks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="itunerequestinterface.htm"><B>ITuneRequest</B></A></TD>
+<TD width=50%>Provides tuning information relevant for all network types.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Stream Component Interfaces</B></P>
+
+<P>A "component" in this context refers to a substream within a broadcast. Applications create a default preferred components collection based on user input, in order to specify, for example, a preferred audio stream language. When an audio stream is specified in this way, the Network Provider will always attempt to use it for all tune request in the tuning space (See <A HREF="ituningspaceput_defaultpreferredcomponenttypes.htm"><B>ITuningSpace::put_DefaultPreferredComponentTypes</B></A>.) In some cases the actual components of a broadcast stream can only be discovered after reception begins, or the actual components may differ from what was advertised in the EPG information. At that time the <A HREF="bdanetworkprovider.htm"><B>BDA Network Provider</B></A> will fill in the <B>Component</B> information in the tune request, and the application can then retrieve it and use it, for example, to change the audio stream or determine which audio streams are currently available.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><B>Interface</B></TD>
+<TD width=50%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iatsccomponenttypeinterface.htm"><B>IATSCComponentType</B></A></TD>
+<TD width=50%>Provides a method that indicates whether the audio substream is in AC-3 format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="icomponentinterface.htm"><B>IComponent</B></A></TD>
+<TD width=50%>Base class for all derived component interfaces.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="icomponentsinterface.htm"><B>IComponents</B></A></TD>
+<TD width=50%>Provides a standard COM enumeration of components.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="icomponenttypeinterface.htm"><B>IComponentType</B></A></TD>
+<TD width=50%>Base class for all derived component type interfaces.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="icomponenttypesinterface.htm"><B>IComponentTypes</B></A></TD>
+<TD width=50%>Provides a standard COM enumeration of component types.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ienumcomponentsinterface.htm"><B>IEnumComponents</B></A></TD>
+<TD width=50%>Implemented on a standard COM collection object containing all the active or inactive components on the current broadcast stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ilanguagecomponenttypeinterface.htm"><B>ILanguageComponentType</B></A></TD>
+<TD width=50%>Provides methods that describe the language of the substream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="impeg2componenttypeinterface.htm"><B>IMPEG2ComponentType</B></A></TD>
+<TD width=50%>Provides methods that describe a component type associated with an MPEG-2 stream type.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Locator Interfaces</B></P>
+
+<P>Locators are used by the Network Provider and other filters in the graph to determine how to locate a specified program. These interfaces are not used by applications except possibly for debugging purposes. Third parties that install new tuning spaces should also provide a default locator for the tuning space. An individual tune request contains a locator, which can be different from the default locator. If present, the locator in the tune request takes precedence over the default locator</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><B>Interface</B></TD>
+<TD width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iatsclocatorinterface.htm"><B>IATSCLocator</B></A></TD>
+<TD width=50%>Provides methods and properties for tuning on an ATSC network.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idvbslocatorinterface.htm"><B>IDVBSLocator</B></A></TD>
+<TD width=50%>Provides methods and properties for tuning on a DVB-S network.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idvbtlocatorinterface.htm"><B>IDVBTLocator</B></A></TD>
+<TD width=50%>Provides methods and properties for tuning on a DVB-T network.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ilocatorinterface.htm"><B>ILocator</B></A></TD>
+<TD width=50%>Base class for all derived locator interfaces. Not used directly.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

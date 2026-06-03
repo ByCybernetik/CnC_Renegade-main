@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Register Write Masks</TITLE>
+<META NAME="MS-HAID" CONTENT="register_write_masks_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT>
+ <SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<b>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</b>)</TD></TR>
+</TABLE>
+
+<H1><A NAME="destination_register_write_masks_graphics"></A>Destination Register Write Masks</H1>
+
+<PRE class=syntax>destination register.<B>writemask</B>
+</PRE>
+
+<p>Write masks control which channels (red, green, blue, alpha) are updated in the destination register.</p>
+
+<H4>Register</H4>
+
+<P>Destination register. For more about register types, see <A HREF="../Registers/registers.htm">Registers</A>.</P>
+
+<H4>Remarks</H4>
+<p>The following destination write masks are available.</p>
+<TABLE>
+<TR><TH ROWSPAN=2>Write Mask</TH><TH ROWSPAN=2>Syntax</TH><TH COLSPAN=5>Version</TH></TR>
+<TR><TH>1.0</TH> <TH>1.1</TH> <TH>1.2</TH> <TH>1.3</TH> <TH>1.4</TH></TR>
+
+<TR><TD>red, green, blue, alpha</TD>        <TD>destination register.rgba</TD>      <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+<TR><TD>none </TD>        <TD>destination register</TD>      <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+<TR><TD>color (red, green, blue)</TD> <TD>destination register.rgb </TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+<TR><TD>alpha</TD>          <TD>destination register.a</TD>    <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+<TR><TD>red</TD>            <TD>destination register.r</TD>    <TD> </TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>X</TD></TR>
+<TR><TD>green</TD>          <TD>destination register.g</TD>    <TD> </TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>X</TD></TR>
+<TR><TD>blue</TD>           <TD>destination register.b</TD>    <TD> </TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>X</TD></TR>
+<TR><TD>arbitrary</TD>      <TD>destination register.rgba</TD>    <TD> </TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>See note below.</TD></TR>
+
+</TABLE><BR>
+
+<p><b>Note</b>&nbsp;&nbsp;The arbitrary mask allows any set of channels to be combined to produce a mask.  The channels must be listed in the order r, g, b, a&mdash;for example, register.rba, which updates the red, blue, and alpha channels of the destination. The arbitrary mask is available only in version 1.4.</p>
+
+
+<p>If no destination write mask is specified, the destination write mask defaults to the rgba case. In other words, all channels in the destination register are updated.</p>
+
+<p>An alternate syntax for the r,g,b,a channels is x,y,z,w.</p>
+
+<p>For versions 1.0 to 1.3, the dp3 arithmetic instruction can use only the .rgb or .rgba output write masks.</p>
+
+
+<P>Destination register write masks are supported for arithmetic operations only. They cannot be used on texture addressing instructions, with the exception of the version 1.4 instructions, <a href="../Instructions/texcrd.htm">texcrd</a> and <a href="../Instructions/texld.htm">texld</a>.</P>
+
+<H2>Examples</H2>
+
+<H3>default</H3>
+
+<p>The default is to write all four color channels.</p>
+
+<PRE>
+// All four color channels can be written by explicitly listing them.
+mul r0.rgba, t0, v0
+
+// Or, the default mask can be used to write all four channels.
+mul r0, t0, v0
+</PRE>
+
+<H3>alpha write mask</H3>
+
+<p>The alpha write mask is used to control writing to the alpha channel.</p>
+<PRE>
+// The alpha write mask is also referred to as the scalar write mask, 
+// because it uses the scalar pipeline.
+add r0.a, t1, v1
+</PRE>
+<p>So this instruction effectively puts the sum of the alpha component of t1 and the alpha component of v1 into r0.a.</p>
+
+<H3>color write mask</H3>
+
+<p>The color write mask is used to control writing to the color channels.</p>
+
+<PRE>
+// The color write mask is also referred to as the vector write mask, 
+// because it uses the vector pipeline.
+mul r0.rgb, t0, v0
+</PRE>
+
+<H3>arbitrary write mask</H3>
+<p>For version 1.4, destination write masks can be used in any combination as long as the masks are ordered r,g,b,a.</p>
+
+<PRE>
+// This example updates the red, blue, and alpha channels.
+mov r0.rba, r1
+</pre>
+
+<H3>co-issued instructions</H3>
+
+<p>A co-issued instruction allows two potentially different instructions to be issued simultaneously. This is accomplished by executing the instructions in the alpha pipeline and the RGB pipeline.</p>
+
+<PRE>
+// For example, the default example shown above:
+mul r0, t0, v0
+
+// is also equivalent to the following co-issued instruction
+  mul r0.rgb, t0, v0
++ mul r0.a,   t0, v0
+</PRE>
+
+<p>The advantage of pairing instructions this way is that it allows different operations to be performed in the vector and scalar pipeline in parallel.</p>
+
+</BODY>
+</HTML>

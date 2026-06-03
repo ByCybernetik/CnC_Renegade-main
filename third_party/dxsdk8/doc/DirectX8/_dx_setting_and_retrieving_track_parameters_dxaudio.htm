@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting and Retrieving Track Parameters</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_setting_and_retrieving_track_parameters_dxaudio"></A><SUP></SUP>Setting and Retrieving Track Parameters</H1>
+
+<P>The following methods are used for setting and retrieving track parameters:
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_getparam_dxaudio.htm"><B>IDirectMusicPerformance8::GetParam</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_setparam_dxaudio.htm"><B>IDirectMusicPerformance8::SetParam</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicsegment8_getparam_dxaudio.htm"><B>IDirectMusicSegment8::GetParam</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicsegment8_setparam_dxaudio.htm"><B>IDirectMusicSegment8::SetParam</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusictrack8_getparam_dxaudio.htm"><B>IDirectMusicTrack8::GetParam</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusictrack8_setparam_dxaudio.htm"><B>IDirectMusicTrack8::SetParam</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusictrack8_getparamex_dxaudio.htm"><B>IDirectMusicTrack8::GetParamEx</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusictrack8_setparamex_dxaudio.htm"><B>IDirectMusicTrack8::SetParamEx</B></A></LI>
+</UL>
+
+<P>When calling one of these methods on the performance or segment, you can identify the track by setting the <I>dwGroupBits</I> and <I>dwIndex</I> parameters. Usually, however, you can let DirectMusic find the appropriate track for you. For more information, see <A HREF="_dx_identifying_the_track_dxaudio.htm">Identifying the Track</A>.</P>
+
+<P>The track parameter that is being set or retrieved is identified by a GUID in the <I>rguidType</I> parameter of the method. Each parameter that requires data is associated with a particular data type, and <I>pParam</I> must point to a variable or structure of this type. In some cases, part of the data structure must be initialized even when retrieving the parameter. For some parameters, you must also specify the time within the track at which the change is to take effect or for which the parameter is to be retrieved.</P>
+
+<P>For reference information on the data associated with the standard parameter types, see <A HREF="_dx_standard_track_parameters_dxaudio.htm">Standard Track Parameters</A>.</P>
+
+<P>Some parameter changes might not appear to take effect immediately. For example, changing the <nobr><a ID="PopUp" HREF="#directxaudio:groove_level" CLASS="PopLink"><U>groove level</U></a></nobr> does not make a difference until the current <nobr><a ID="PopUp" HREF="#directxaudio:pattern" CLASS="PopLink"><U>pattern</U></a></nobr> is about to finish playing and the next pattern is chosen. If you want the change to take effect sooner, you can force the current pattern to be discarded by calling the <A HREF="_dx_idirectmusicperformance8_invalidate_dxaudio.htm"><B>IDirectMusicPerformance8::Invalidate</B></A> method.</P>
+
+<P>To determine whether a particular parameter is supported by a track, use the <A HREF="_dx_idirectmusictrack8_isparamsupported_dxaudio.htm"><B>IDirectMusicTrack8::IsParamSupported</B></A> method and check for an S_OK result.</P>
+
+<P>More information is given in the following topic:
+
+<UL type=disc>
+	<LI><A HREF="_dx_identifying_the_track_dxaudio.htm">Identifying the Track</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

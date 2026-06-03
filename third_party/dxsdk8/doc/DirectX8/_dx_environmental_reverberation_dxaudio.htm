@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Environmental Reverberation</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_environmental_reverberation_dxaudio"></A><SUP></SUP>Environmental Reverberation</H3>
+
+<P>DirectX supports environmental reverberation in accordance with the Interactive 3-D Audio, Level 2 (I3DL2) specification, published by the Interactive Audio Special Interest Group.</P>
+
+<P>The DirectX environmental reverb effect is an implementation of the listener properties in the I3DL2 specification. Source properties are not supported in this release.</P>
+
+<P>Sounds reaching the listener have three temporal components:
+
+<UL type=disc>
+	<LI>The <I>direct path</I> is the audio signal that goes straight from the sound source to the listener, without bouncing off any surface. There is therefore only one direct path signal.</LI>
+
+	<LI><I>Early reflections</I> are the audio signals that reach the listener after one or two reflections off surfaces such as the walls, floor, and ceiling. If a signal is the result of the sound hitting only one wall on its way to the listener, it is called a first-order reflection. If it bounces off two walls before reaching the listener, it is called a second-order reflection. Humans can typically perceive individual reflections only of the first or second order.</LI>
+
+	<LI><I>Late reverberation</I>, or simply <I>reverb</I>, consists of the combined lower-order reflections, usually a dense succession of echoes of diminishing intensity.</LI>
+</UL>
+
+<P>The combination of early reflections and late reverberation is sometimes called the room effect.</P>
+
+<P>Reverb properties include the following:
+
+<UL type=disc>
+	<LI>Attenuation of the early reflections and late reverberation.</LI>
+
+	<LI>Rolloff factor, or the rate at which reflected signals become attenuated with distance. The rolloff factor for the direct path is managed by the DirectSound listener.</LI>
+
+	<LI>Reflections delay. This is the interval between the arrival of the direct-path signals and the arrival of the first early reflections.</LI>
+
+	<LI>Reverb delay. This is the interval between the first of the early reflections and the onset of late reverberation.</LI>
+
+	<LI>Decay time. This is the interval between the onset of late reverberation and the time when its intensity has been reduced by 60 dB.</LI>
+
+	<LI>Diffusion, which is proportional to the number of echos per second in the late reverberation. Depending on the implementation, the density can change as the reverberation decays. In DirectX, the application can control this property by setting a percentage of the range allowed by the implementation.</LI>
+
+	<LI>Density, which is is proportional to the number of resonances per hertz in the late reverberation. Lower densities produce hollower sounds like those found in small rooms. In DirectX, the application can control this property by setting a percentage of the range allowed by the implementation.</LI>
+</UL>
+
+<P>Reverb properties are represented by an <A HREF="_dx_idirectsoundfxi3dl2reverb8_dxaudio.htm"><B>IDirectSoundFXI3DL2Reverb8</B></A> interface, and the parameters of the environment are contained in a <A HREF="_dx_dsfxi3dl2reverb_dxaudio.htm"><B>DSFXI3DL2Reverb</B></A> structure. </P>
+
+<P>DirectX supports many sets of default parameters, or presets, that describe the reverb properties of audio environments ranging from mountains to sewer pipes. Most applications can simply choose one of these environments by using <A HREF="_dx_idirectsoundfxi3dl2reverb8_setpreset_dxaudio.htm"><B>IDirectSoundFXI3DL2Reverb8::SetPreset</B></A>. </P>
+
+<P>To set custom properties, use <A HREF="_dx_idirectsoundfxi3dl2reverb8_setallparameters_dxaudio.htm"><B>IDirectSoundFXI3DL2Reverb8::SetAllParameters</B></A>. You can retrieve the current properties by using <A HREF="_dx_idirectsoundfxi3dl2reverb8_getallparameters_dxaudio.htm"><B>IDirectSoundFXI3DL2Reverb8::GetAllParameters</B></A>. </P>
+
+</BODY>
+</HTML>

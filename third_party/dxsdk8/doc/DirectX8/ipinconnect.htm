@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IPin::Connect</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ipinconnect"></A><SUP></SUP>IPin::Connect</H3>
+
+<P>The <B>Connect</B> method connects the pin to another pin.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Connect(
+</B>  <B>IPin</B> <B>*</B><I>pReceivePin</I><B>,</B>
+  <B>const AM_MEDIA_TYPE *</B><I>pmt</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pReceivePin</I></P>
+
+<P class=indent>[in] Pointer to the receiving pin's <B>IPin</B> interface. </P>
+
+<P class=dt><I>pmt</I></P>
+
+<P class=indent>[in] Pointer to an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure that specifies the media type for the connection. Can be NULL. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_ALREADY_CONNECTED</TD>
+<TD width=50%>The pin is already connected.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NO_ACCEPTABLE_TYPES</TD>
+<TD width=50%>Cannot find an acceptable media type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NO_TRANSPORT</TD>
+<TD width=50%>Pins cannot agree on a transport, or there is no allocator for the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_STOPPED</TD>
+<TD width=50%>The filter is active and the pin does not support dynamic reconnection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_TYPE_NOT_ACCEPTED</TD>
+<TD width=50%>The specified media type is not acceptable.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <I>pmt</I> parameter can be NULL. It can also specify a partial media type, with a value of GUID_NULL for the major type, subtype, or format.</P>
+
+<P>This method verifies that the connection is possible. If the pin rejects the connection, the method fails. The connecting pin proposes media types by calling <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A> on the receiving pin.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="dataflowinthefiltergraph.htm">Data Flow in the Filter Graph</A> </LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ipininterface.htm"><B>IPin</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

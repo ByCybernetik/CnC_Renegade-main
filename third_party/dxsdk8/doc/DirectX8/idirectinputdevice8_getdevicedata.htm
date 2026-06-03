@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInputDevice8::GetDeviceData</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinputdevice8_getdevicedata_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="GetDeviceData (IDirectInputDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinputdevice8_getdevicedata_dinput"></A>IDirectInputDevice8::GetDeviceData</H1>
+
+<P>Retrieves buffered data from the device.</P>
+
+<PRE class=syntax><B>HRESULT GetDeviceData(
+  DWORD</B><I> cbObjectData</I><B>,          </B>
+<B>  LPDIDEVICEOBJECTDATA</B><I> rgdod</I><B>,  </B>
+<B>  LPDWORD</B><I> pdwInOut</I><B>,            </B>
+<B>  DWORD</B><I> dwFlags                </I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>cbObjectData</I></DT>
+
+<DD>Size of the <A HREF="../../Structs/dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structure, in bytes.</DD>
+
+<DT><I>rgdod</I></DT>
+
+<DD>Array of <B>DIDEVICEOBJECTDATA</B> structures to receive the buffered data. The number of elements in this array must be equal to the value of the <I>pdwInOut</I> parameter. If this parameter is NULL, the buffered data is not stored anywhere, but all other side-effects take place.</DD>
+
+<DT><I>pdwInOut</I></DT>
+
+<DD>On entry, the number of elements in the array pointed to by the <I>rgdod</I> parameter. On exit, the number of elements actually obtained.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>Flags that control the manner in which data is obtained. This value can be 0 or the following flag.
+
+<DL>
+<DT>DIGDD_PEEK</DT>
+
+<DD>Do not remove the items from the buffer. A subsequent <B>IDirectInputDevice8::GetDeviceData</B> call will read the same data. Normally, data is removed from the buffer after it is read.
+</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK or <A HREF="../../return_values.htm#di_bufferoverflow_dinput">DI_BUFFEROVERFLOW</A>.</P>
+
+<P>If the method fails, the return value can be one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_inputlost_dinput">DIERR_INPUTLOST</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notacquired_dinput">DIERR_NOTACQUIRED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notbuffered_dinput">DIERR_NOTBUFFERED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notinitialized_dinput">DIERR_NOTINITIALIZED</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<p>In the debug version of Microsoft&reg; DirectInput&reg;, if a call is made to <b>IDirectInputDevice8::GetDeviceData</b> and the device has been unacquired, then random bytes will be sent to the device data buffer.  To make sure you are not using random device data, always check for the DIERR_UNACQUIRED return code.</p>
+
+<P>Before device data can be obtained, you must set the data format and the buffer size by using the <A HREF="idirectinputdevice8_setdataformat.htm"><B>IDirectInputDevice8::SetDataFormat</B></A> and <A HREF="idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A> methods, or by using the <A HREF="idirectinputdevice8_setactionmap.htm"><B>IDirectInputDevice8::SetActionMap</B></A> method. You must also acquire the device by using the <A HREF="idirectinputdevice8_acquire.htm"><B>IDirectInputDevice8::Acquire</B></A> method.  The maximum number of events that the buffer will hold is one less than the buffer size set with the <a href="idirectinputdevice8_setproperty.htm"><b>IDirectInputDevice8::SetProperty</b></a> method.</P>
+
+<P>The following code example reads up to ten buffered data elements, removing them from the device buffer as they are read.</P>
+
+<PRE>DIDEVICEOBJECTDATA rgdod[10]; 
+DWORD dwItems = 10; 
+hres = IDirectInputDevice8_GetDeviceData( 
+    sizeof(DIDEVICEOBJECTDATA), 
+    rgdod, 
+    &amp;dwItems, 
+    0); 
+if (SUCCEEDED(hres)) { 
+    // dwItems = number of elements read (could be zero)
+    if (hres == DI_BUFFEROVERFLOW) { 
+    // Buffer had overflowed. 
+    } 
+} 
+</PRE>
+
+<P>Your application can flush the buffer and retrieve the number of flushed items by specifying NULL for the <I>rgdod</I> parameter and a pointer to a variable containing INFINITE for the <I>pdwInOut</I> parameter. The following code example illustrates how this can be done.</P>
+
+<PRE>dwItems = INFINITE; 
+hres = IDirectInputDevice8_GetDeviceData( 
+            pdid, 
+            sizeof(DIDEVICEOBJECTDATA), 
+            NULL, 
+            &amp;dwItems, 
+            0); 
+if (SUCCEEDED(hres)) { 
+    // Buffer successfully flushed 
+    // dwItems = number of elements flushed 
+    if (hres == DI_BUFFEROVERFLOW) { 
+        // Buffer had overflowed. 
+    } 
+} 
+</PRE>
+
+<P>Your application can query for the number of elements in the device buffer by setting the <I>rgdod</I> parameter to NULL, setting <I>pdwInOut</I> to INFINITE and setting <I>dwFlags</I> to DIGDD_PEEK. The following code example illustrates how this can be done.</P>
+
+<PRE>dwItems = INFINITE; 
+hres = IDirectInputDevice8_GetDeviceData( 
+            pdid, 
+            sizeof(DIDEVICEOBJECTDATA), 
+            NULL, 
+            &amp;dwItems, 
+            DIGDD_PEEK); 
+if (SUCCEEDED(hres)) { 
+    // dwItems = number of elements in buffer 
+    if (hres == DI_BUFFEROVERFLOW) { 
+        // Buffer overflow occurred; not all data 
+        // was successfully captured. 
+    } 
+} 
+</PRE>
+
+<P>To query about whether a buffer overflow has occurred, set the <I>rgdod</I> parameter to NULL and the <I>pdwInOut</I> parameter to 0. The following code example illustrates how this can be done.</P>
+
+<PRE>dwItems = 0; 
+hres = IDirectInputDevice8_GetDeviceData( 
+            pdid, 
+            sizeof(DIDEVICEOBJECTDATA), 
+            NULL, 
+            &amp;dwItems, 
+            0); 
+if (hres == DI_BUFFEROVERFLOW) { 
+    // Buffer overflow occurred. 
+} 
+</PRE>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="idirectinputdevice8_poll.htm"><B>IDirectInputDevice8::Poll</B></A>, <A HREF="../../../Using/DeviceData/PollingEventNotification.htm">Polling and Event Notification</A> </P>
+
+</BODY>
+</HTML>

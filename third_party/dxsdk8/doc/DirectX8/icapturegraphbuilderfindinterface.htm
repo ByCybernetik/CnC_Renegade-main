@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICaptureGraphBuilder::FindInterface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icapturegraphbuilderfindinterface"></A><SUP></SUP>ICaptureGraphBuilder::FindInterface</H3>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;The <B>ICaptureGraphBuilder </B>interface is deprecated.</P>
+
+<P>Looks for the specified interface on the filter, upstream and downstream from the filter, and, optionally, only on the output pin of the given category. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT FindInterface(
+</B>    <B>const</B> <B>GUID</B> <I>*pCategory</I><B>,</B>
+    <B>IBaseFilter</B> <I>*pf</I>,
+    <B>REFIID</B> <I>riid</I><B>,</B>
+    <B>void</B> <I>**ppint</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pCategory </I></P>
+
+<P class=indent>[in] Pointer to a GUID specifying the output pin category. See <A HREF="pinpropertyset.htm">Pin Property Set</A> for a list of all pin categories. NULL indicates search all the output pins regardless of category. </P>
+
+<P class=dt><I>pf </I></P>
+
+<P class=indent>[in] Pointer to the <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface of the filter. </P>
+
+<P class=dt><I>riid </I></P>
+
+<P class=indent>[in] Reference ID of the desired interface. </P>
+
+<P><I>ppint </I></P>
+
+<P class=indent>[out] Address of a void pointer. If the interface was found, this method initializes <I>ppint</I> so that it contains the address of a pointer to the found interface. Call the <B>Release</B> method to decrement the reference count when you're done with the interface. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method looks for the interface on the filter, and upstream and downstream of the filter, unless a category is given. If a category is given, it only looks downstream of the output pin of that category. It can be used to find interfaces on renderers, multiplexers, TV tuners, crossbars, and so forth. </P>
+
+<P>If <I>pCategory</I> equals &amp;LOOK_UPSTREAM_ONLY, then the graph builder will look upstream of the filter given in parameter <I>pf</I>, but not on the filter itself, nor downstream of the filter. </P>
+
+<P>If <I>pCategory</I> equals &amp;LOOK_DOWNSTREAM_ONLY, then the graph builder will look downstream of the filter given in parameter <I>pf</I>, but not on the filter itself, nor upstream of the filter. </P>
+
+<P>For example, capture graphs can have two crossbars in them, a video crossbar (upstream of the video capture filter) and an audio crossbar (upstream of the video crossbar). You can find the video crossbar filter that implements the <A HREF="iamcrossbarinterface.htm"><B>IAMCrossbar</B></A> interface, as shown in the following code. </P>
+
+<PRE class=syntax><CODE>IAMCrossbar *pVideoCrossbar;
+FindInterface(NULL, pVideoCaptureFilter, IID_IAMCrossbar, (void **)&amp;pVideoCrossbar);
+</CODE></PRE>
+
+<P>You can then find the <B>IAMCrossbar</B> filter of the audio crossbar, as shown in the following code. </P>
+
+<PRE class=syntax><CODE>IBaseFilter *pBaseFilter;
+IAMCrossbar *pAudioCrossbar;
+pVideoCrossbar-&gt;QueryInterface(IID_IBaseFilter, (void **)pBaseFilter);
+FindInterface(
+    &amp;LOOK_UPSTREAM_ONLY, pBaseFilter, IID_IAMCrossbar, (void **)&amp;pAudioCrossbar);
+pBaseFilter-&gt;Release();
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="icapturegraphbuilderinterface.htm"><B>ICaptureGraphBuilder</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

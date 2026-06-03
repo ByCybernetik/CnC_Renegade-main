@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3D8::GetAdapterIdentifier</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3d8_getadapteridentifier_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="GetAdapterIdentifier (IDirect3D8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3d8_getadapteridentifier_graphics"></A>IDirect3D8::GetAdapterIdentifier</H1>
+
+<P>Describes the physical display adapters present in the system when the <A HREF="idirect3d8.htm"><B>IDirect3D8</B></A> interface was instantiated.</P>
+
+<PRE class=syntax><B>HRESULT GetAdapterIdentifier(
+  UINT</B><I> Adapter</I><B>,</B>
+<B>  DWORD</B><I> Flags</I><B>,</B>
+<B>  D3DADAPTER_IDENTIFIER8*</B><I> pIdentifier</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>Adapter</I></DT>
+
+<DD>[in] Ordinal number that denotes the display adapter. D3DADAPTER_DEFAULT is always the primary display adapter. The minimum value for this parameter is 0, and the maximum value for this parameter is one less than the value returned by <A HREF="getadaptercount.htm"><B>IDirect3D8::GetAdapterCount</B></A>.</DD>
+
+<DT><I>Flags</I></DT>
+
+<DD>[in] Parameter that is typically set to zero. However, you can specify the following value.
+
+<DL>
+<DT>D3DENUM_NO_WHQL_LEVEL</DT>
+
+<DD>Forces the <B>WHQLLevel</B> member of the <A HREF="../../Structures/d3dadapter_identifier8.htm"><B>D3DADAPTER_IDENTIFIER8</B></A> structure to be zero, meaning that no information is returned for the WHQL digitally-signed date. Setting this flag will avoid the one- or two-second time penalty incurred to determine the WHQL certification date.</DD>
+</DL>
+</DD>
+
+<DT><I>pIdentifier</I></DT>
+
+<DD>[out] Pointer to a <A HREF="../../Structures/d3dadapter_identifier8.htm"><B>D3DADAPTER_IDENTIFIER8</B></A> structure to be filled with information describing this adapter. If <I>Adapter </I>is greater than or equal to the number of adapters in the system, this structure will be zeroed.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is <A HREF="../../returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P><A HREF="../../returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A> is returned if <I>Adapter</I> is out of range, if <I>Flags</I> contains unrecognized parameters, or if <I>pIdentifier</I> is NULL or points to unwriteable memory.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="getadaptercount.htm"><B>IDirect3D8::GetAdapterCount</B></A></P>
+
+</BODY>
+</HTML>

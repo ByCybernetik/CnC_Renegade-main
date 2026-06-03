@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IFileSourceFilter::Load</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ifilesourcefilterload"></A><SUP></SUP>IFileSourceFilter::Load</H3>
+
+<P>The <B>Load</B> method loads a media file. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Load(
+</B>  <B>LPCOLESTR</B> <I>pszFileName</I><B>,</B>
+  <B>const AM_MEDIA_TYPE *</B><I>pmt</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pszFileName</I></P>
+
+<P class=indent>[in] Pointer to the absolute path of the file to open. </P>
+
+<P class=dt><I>pmt</I></P>
+
+<P class=indent>[in] Pointer to the media type of the file. This can be NULL. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This is an initialization method for the interface. It is not designed to load multiple files, and any calls to this method after the first call will fail. </P>
+
+<P>You should implement this method to load the file specified by <I>pszFileName</I>. </P>
+
+<P>The name in <I>pszFileName</I> need not actually be a disk file name (that is, one you could pass to the Microsoft® Win32® <B>CreateFile</B> function, for example). It could also be a URL name. The URL <B>moniker</B> filter uses <A HREF="#ifilesourcefilterload"><B>IFileSourceFilter::Load</B></A> to retrieve its URL name, and <A HREF="igraphbuilderaddsourcefilter.htm"><B>IGraphBuilder::AddSourceFilter</B></A> (and hence <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A>) handles this correctly. <B>IGraphBuilder::AddSourceFilter</B> returns a specific error (ERROR_FILE_NOT_FOUND) upon not finding the file, which indicates that the file specified does not exist and not that the filter does not exist. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ifilesourcefilterinterface.htm"><B>IFileSourceFilter</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

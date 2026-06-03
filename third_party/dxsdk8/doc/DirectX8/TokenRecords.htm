@@ -1,0 +1,241 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Token Records</TITLE>
+<META NAME="MS-HAID" CONTENT="token_records_graphicsxof"></META>
+<META NAME="MS-HKWD" CONTENT="X Files">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="token_records_graphicsxof"></A>Token Records</H3>
+
+<P>This section describes the format of the records for each of the record-bearing tokens. Information is divided into the following sections.
+
+<H4><A NAME="token_name_graphicsxof"></A>TOKEN_NAME</H4>
+
+<P>A variable-length record. The token is followed by a <I>count</I> value that specifies the number of bytes that follow in the <I>name</I> field. An ASCII name of length <I>count</I> completes the record. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=20%>Field</TH>
+<TH align=left width=21%>Type</TH>
+<TH align=left width=23%>Size (bytes)</TH>
+<TH align=left width=36%>Contents</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>token</B> </TD>
+<TD width=21%><B>WORD</B> </TD>
+<TD width=23%>2</TD>
+<TD width=36%><B>TOKEN_NAME</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>count</B> </TD>
+<TD width=21%><B>DWORD</B> </TD>
+<TD width=23%>4</TD>
+<TD width=36%>Length of name field, in bytes</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>name</B> </TD>
+<TD width=21%><B>BYTE</B> array </TD>
+<TD width=23%><B>count</B></TD>
+<TD width=36%>ASCII name</TD>
+</TR>
+</TABLE><BR>
+
+<H4><A NAME="token_string_graphicsxof"></A>TOKEN_STRING</H4>
+
+<P>A variable-length record. The token is followed by a count value that specifies the number of bytes that follow in the string field. An ASCII string of length count continues the record, which is completed by a terminating token. The choice of terminator is determined by syntax issues discussed elsewhere.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=20%>Field</TH>
+<TH align=left width=15%>Type</TH>
+<TH align=left width=16%>Size (bytes)</TH>
+<TH align=left width=49%>Contents</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>token</B> </TD>
+<TD width=15%><B>WORD</B> </TD>
+<TD width=16%>2</TD>
+<TD width=49%><B>TOKEN_STRING</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>count</B> </TD>
+<TD width=15%><B>DWORD</B> </TD>
+<TD width=16%>4</TD>
+<TD width=49%>Length of string field in bytes</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>string</B> </TD>
+<TD width=15%><B>BYTE</B> array</TD>
+<TD width=16%><B>count</B></TD>
+<TD width=49%>ASCII string </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>terminator</B> </TD>
+<TD width=15%><B>DWORD</B> </TD>
+<TD width=16%>4</TD>
+<TD width=49%><B>TOKEN_SEMICOLON</B> or <B>TOKEN_COMMA</B> </TD>
+</TR>
+</TABLE><BR>
+
+<H4><A NAME="token_integer_graphicsxof"></A>TOKEN_INTEGER</H4>
+
+<P>A fixed length record. The token is followed by the integer value required. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=20%>Field</TH>
+<TH align=left width=21%>Type</TH>
+<TH align=left width=27%>Size (bytes)</TH>
+<TH align=left width=32%>Contents</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>token</B> </TD>
+<TD width=21%><B>WORD</B> </TD>
+<TD width=27%>2</TD>
+<TD width=32%><B>TOKEN_INTEGER</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>value</B> </TD>
+<TD width=21%><B>DWORD</B> </TD>
+<TD width=27%>4</TD>
+<TD width=32%>Single integer</TD>
+</TR>
+</TABLE><BR>
+
+<H4><A NAME="token_guid_graphicsxof"></A>TOKEN_GUID</H4>
+
+<P>A fixed-length record. The token is followed by the four data fields as defined by the OSF DCE standard.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=20%>Field</TH>
+<TH align=left width=21%>Type</TH>
+<TH align=left width=27%>Size (bytes)</TH>
+<TH align=left width=32%>Contents</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>token</B> </TD>
+<TD width=21%><B>WORD</B> </TD>
+<TD width=27%>2</TD>
+<TD width=32%><B>TOKEN_GUID</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>data1</B> </TD>
+<TD width=21%><B>DWORD</B> </TD>
+<TD width=27%>4</TD>
+<TD width=32%>UUID data field 1</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>data2</B></TD>
+<TD width=21%><B>WORD</B> </TD>
+<TD width=27%>2</TD>
+<TD width=32%>UUID data field 2</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>data3</B> </TD>
+<TD width=21%><B>WORD</B> </TD>
+<TD width=27%>2</TD>
+<TD width=32%>UUID data field 3</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>data4</B> </TD>
+<TD width=21%><B>BYTE</B> array</TD>
+<TD width=27%>8</TD>
+<TD width=32%>UUID data field 4</TD>
+</TR>
+</TABLE><BR>
+
+<H4><A NAME="token_integer_list_graphicsxof"></A>TOKEN_INTEGER_LIST</H4>
+
+<P>A variable-length record. The token is followed by a count value that specifies the number of integers that follow in the list field. For efficiency, consecutive integer lists should be compounded into a single list.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=20%>Field</TH>
+<TH align=left width=21%>Type</TH>
+<TH align=left width=20%>Size (bytes)</TH>
+<TH align=left width=39%>Contents</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>token</B> </TD>
+<TD width=21%><B>WORD</B> </TD>
+<TD width=20%>2</TD>
+<TD width=39%><B>TOKEN_INTEGER_LIST</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>count</B> </TD>
+<TD width=21%><B>DWORD</B> </TD>
+<TD width=20%>4</TD>
+<TD width=39%>Number of integers in list field</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%><B>list</B> </TD>
+<TD width=21%><B>DWORD</B> </TD>
+<TD width=20%>4 &times; <B>count</B> </TD>
+<TD width=39%>Integer list </TD>
+</TR>
+</TABLE><BR>
+
+<H4><A NAME="token_float_list_graphicsxof"></A>TOKEN_FLOAT_LIST</H4>
+
+<P>A variable-length record. The token is followed by a count value that specifies the number of floats or doubles that follow in the list field. The size of the floating point value (float or double) is determined by the value of float size specified in the file header. For efficiency, consecutive <B>TOKEN_FLOAT_LIST</B>s should be compounded into a single list.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=11%>Field</TH>
+<TH align=left width=23%>Type</TH>
+<TH align=left width=23%>Size (bytes)</TH>
+<TH align=left width=43%>Contents</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=11%><B>token</B> </TD>
+<TD width=23%><B>WORD</B> </TD>
+<TD width=23%>2</TD>
+<TD width=43%><B>TOKEN_FLOAT_LIST</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=11%><B>count</B> </TD>
+<TD width=23%><B>DWORD</B> </TD>
+<TD width=23%>4</TD>
+<TD width=43%>Number of floats or doubles in list field </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=11%><B>list</B> </TD>
+<TD width=23%>float/double array</TD>
+<TD width=23%> 4 or 8 &times; <B>count</B></TD>
+<TD width=43%>Float or double list </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDistributorNotify::NotifyGraphChange</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idistributornotifynotifygraphchange"></A><SUP></SUP>IDistributorNotify::NotifyGraphChange</H3>
+
+<P>The <B>NotifyGraphChange</B> method is called when the set of filters in the filter graph changes or any pin connections change. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>HRESULT NotifyGraphChange(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P>This methods takes no parameters.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method is called whenever the <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A>, <A HREF="ifiltergraphremovefilter.htm"><B>IFilterGraph::RemoveFilter</B></A>, or <A HREF="ifiltergraphconnectdirect.htm"><B>IFilterGraph::ConnectDirect</B></A> method is called or a method is called that will lead to one of these being called (such as <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A>). </P>
+
+<P>Make sure you call <B>Release</B> on any held filters that have been removed at this point. For performance reasons, PIDs might choose not to rescan the filters until the PIDs actually need the interfaces, because there might be several separate notifications sent. However, it is important to release any cached interfaces immediately. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idistributornotifyinterface.htm"><B>IDistributorNotify</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

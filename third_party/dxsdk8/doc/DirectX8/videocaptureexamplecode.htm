@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Video Capture Example Code</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="videocaptureexamplecode"></A><SUP></SUP>Video Capture Example Code</H3>
+
+<P>The following example shows the basic steps needed for a capture application. This is not a robust application. The limitations of this example include:
+
+<UL type=disc>
+	<LI>For simplicity, the example shows a console application, rather than a Windows application.</LI>
+
+	<LI>The example renders video streams only, not audio or interleaved (DV). </LI>
+
+	<LI>There is no error checking.</LI>
+
+	<LI>The friendly name of the device and the name of the output file are both hard-coded into the application.</LI>
+</UL>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;This example uses the ATL <B>CComPtr</B> class, which automatically manages reference counts. If you prefer to use raw interface pointers, remember to release every interface when you are done with it. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="playcapsample.htm">PlayCap Sample</A></LI>
+
+	<LI><A HREF="amcapsample.htm">AmCap Sample</A></LI>
+</UL>
+
+<PRE class=syntax><CODE>#include &lt;dshow.h&gt;
+#include &lt;atlbase.h&gt;
+#include &lt;stdio.h&gt;
+
+HRESULT FindMyCaptureDevice(IBaseFilter **pF, BSTR bstrName)
+{
+    HRESULT hr = E_FAIL;
+    CComPtr&lt;IBaseFilter&gt; pFilter;
+    CComPtr&lt;ICreateDevEnum&gt; pSysDevEnum;
+    CComPtr&lt;IEnumMoniker&gt; pEnumCat = NULL;
+    
+    // Create the System Device Enumerator.
+    pSysDevEnum.CoCreateInstance(CLSID_SystemDeviceEnum);
+    // Obtain a class enumerator for the video compressor category.
+    pSysDevEnum-&gt;CreateClassEnumerator(CLSID_VideoInputDeviceCategory, &amp;pEnumCat, 0);
+    
+    // Enumerate the monikers.
+    CComPtr&lt;IMoniker&gt; pMoniker;
+    ULONG cFetched;
+    while(pEnumCat-&gt;Next(1, &amp;pMoniker, &amp;cFetched) == S_OK)
+    {
+        CComPtr&lt;IPropertyBag&gt; pProp;
+        pMoniker-&gt;BindToStorage(0, 0, IID_IPropertyBag, (void **)&amp;pProp);
+        VARIANT varName;
+        VariantInit(&amp;varName); // Try to match the friendly name.
+        hr = pProp-&gt;Read(L"FriendlyName", &amp;varName, 0); 
+        if (SUCCEEDED(hr) &amp;&amp; (wcscmp(bstrName, varName.bstrVal) == 0))
+        {
+            hr = pMoniker-&gt;BindToObject(0, 0, IID_IBaseFilter, (void**)&amp;pFilter);
+            break;
+        }
+        VariantClear(&amp;varName);
+        pMoniker = NULL; // Release for the next loop.
+    }
+    *pF = pFilter;
+    (*pF)-&gt;AddRef();  // Add ref on the way out.
+    return hr;
+}
+
+void DoCapture()
+{
+    HRESULT hr;
+    CComBSTR bstrName("My Camera Device");
+    CComPtr&lt;IBaseFilter&gt; pSrc;
+    CComPtr&lt;IGraphBuilder&gt; pGraph;
+    CComPtr&lt;ICaptureGraphBuilder2&gt; pBuilder;
+    
+    // Create the filter graph.
+    hr = pGraph.CoCreateInstance(CLSID_FilterGraph);
+    
+    // Create the capture graph builder.
+    hr = pBuilder.CoCreateInstance(CLSID_CaptureGraphBuilder2);
+    pBuilder-&gt;SetFiltergraph(pGraph);    
+    
+    hr = FindMyCaptureDevice(&amp;pSrc, bstrName);
+    hr = pGraph-&gt;AddFilter(pSrc, L"Capture");
+    
+    // Create the file-writing portion.
+    CComPtr&lt;IBaseFilter&gt; ppf;
+    hr = pBuilder-&gt;SetOutputFileName(&amp;MEDIASUBTYPE_Avi, 
+             L"C:\\Example.avi", &amp;ppf, NULL);
+
+    // Render streams.
+    hr = pBuilder-&gt;RenderStream(
+        &amp;PIN_CATEGORY_CAPTURE,  // Pin category
+        &amp;MEDIATYPE_Video,       // Media type
+        pSrc,                   // Capture filter
+        NULL,                   // Compression filter (optional)
+        ppf                     // Multiplexer or renderer filter
+    );
+    hr = pBuilder-&gt;RenderStream(
+        &amp;PIN_CATEGORY_PREVIEW,  // Pin category
+        &amp;MEDIATYPE_Video,       // Media type
+        pSrc,                   // Capture filter
+        NULL,                   // Compression filter (optional)
+        NULL                     // Default renderer
+    );
+
+    // Run the graph.
+    const long ONE_SECOND = 10000000; 
+    REFERENCE_TIME rtStart = 5 * ONE_SECOND , rtStop = 10 * ONE_SECOND;
+    hr = pBuilder-&gt;ControlStream(&amp;PIN_CATEGORY_CAPTURE, &amp;MEDIATYPE_Video, 
+        pSrc, &amp;rtStart, &amp;rtStop, 0, 0);
+    if (FAILED(hr)) 
+    {
+        printf("Failed ControlStream.\n");
+        return;
+    }
+    CComQIPtr&lt;IMediaControl&gt; pControl(pGraph);
+    CComQIPtr&lt;IMediaEventEx&gt; pEvent(pGraph);
+    hr = pControl-&gt;Run();
+    while (1)
+    {
+        long evCode, lParam1, lParam2;
+        hr = pEvent-&gt;GetEvent(&amp;evCode, &amp;lParam1, &amp;lParam2, 100);
+        if (hr == S_OK)
+        {
+            hr = pEvent-&gt;FreeEventParams(evCode, lParam1, lParam2);
+            if (evCode == EC_STREAM_CONTROL_STARTED)
+            {
+                printf("Starting capture...\n");
+            }
+            else if (evCode == EC_STREAM_CONTROL_STOPPED)
+            {
+                break;
+            }
+        }
+    }
+    pControl-&gt;Stop();
+    printf("... Done\n");
+}
+
+int __cdecl main()
+{
+    CoInitialize(NULL);
+    DoCapture();        
+    CoUninitialize();
+    return 0;
+}</CODE></PRE>
+
+</BODY>
+</HTML>

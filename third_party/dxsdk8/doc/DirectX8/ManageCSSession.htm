@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Managing a Client/Server Session</TITLE>
+<META NAME="MS-HAID" CONTENT="managing_a_client_server_session_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="client/server">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="managing_a_client_server_session_dplay"></A>Managing a Client/Server Session</H3>
+
+<P>As host, the server is responsible for managing the course of the session. The details will depend on how the application is designed, but a session host's duties include, at a minimum,:</P>
+
+<UL>
+	<LI>Managing the list of session members and their network addresses. Microsoft&reg; DirectPlay&reg; handles some of this task, but server applications typically need to manage more player data than is provided by DirectPlay.</LI>
+
+	<LI>Deciding whether a new user is allowed to join the session.</LI>
+
+	<LI>Providing new users with the current game state.</LI>
+</UL>
+
+<devlang value="cpp">
+<P>When a player attempts to join a session, the host receives a <A HREF="../../CPP_Ref/Messages/dpn_msgid_indicate_connect.htm"><B>DPN_MSGID_INDICATE_CONNECT</B></A> message. To accept the player into the session return S_OK. Returning any other value rejects the connection request. In either case, the player will receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_connect_complete.htm"><B>DPN_MSGID_CONNECT_COMPLETE</B></A> message that contains your response.</P>
+
+<P>The host can remove a player from the session by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_destroyclient.htm"><B>IDirectPlay8Server::DestroyClient</B></A>. </P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>
+
+
+
+
+
+
+

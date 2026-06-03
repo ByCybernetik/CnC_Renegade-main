@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using the Filter Mapper</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="usingthefiltermapper"></A><SUP></SUP>Using the Filter Mapper</H1>
+
+<P>The Filter Mapper is a COM object that enumerates filters based on various search criteria. The Filter Mapper is less efficient than the System Device Enumerator, so if you need filters from a particular category, you should use the System Device Enumerator. But if you need to locate a filter that supports a certain combination of media types, but does not fall into a clear-cut category, you might need to use the Filter Mapper. (An example would be a renderer filter or a decoder filter.)</P>
+
+<P>The Filter Mapper exposes the <A HREF="ifiltermapper2interface.htm"><B>IFilterMapper2</B></A> interface. To search for a filter, call the <A HREF="ifiltermapper2enummatchingfilters.htm"><B>IFilterMapper2::EnumMatchingFilters</B></A> method. This method takes several parameters that define the search criteria, and returns an enumerator for the matching filters. The enumerator supports the <B>IEnumMoniker</B> interface, and supplies a unique moniker for each matching filter.</P>
+
+<P>The following example enumerates filters that accept digital video (DV) input and have at least one output pin, of any media type. (The <A HREF="dvvideodecoderfilter.htm">DV Video Decoder</A> filter matches these criteria.)</P>
+
+<PRE class=syntax><CODE>IFilterMapper2 *pMapper = NULL;
+IEnumMoniker *pEnum = NULL;
+
+CoCreateInstance(CLSID_FilterMapper2, 
+    NULL, CLSCTX_INPROC, IID_IFilterMapper2, 
+    (void **) &amp;pMapper);
+    
+GUID arrayInTypes[2];
+arrayInTypes[0] = MEDIATYPE_Video;
+arrayInTypes[1] = MEDIASUBTYPE_dvsd;
+
+hr = pMapper-&gt;EnumMatchingFilters(
+        &amp;pEnum,
+        0,                  // Reserved.
+        TRUE,               // Use exact match?
+        MERIT_DO_NOT_USE+1, // Minimum merit.
+        TRUE,               // At least one input pin?
+        1,                  // Number of major type/subtype pairs for input.
+        arrayInTypes,       // Array of major type/subtype pairs for input.
+        NULL,               // Input medium.
+        NULL,               // Input pin category.
+        FALSE,              // Must be a renderer?
+        TRUE,               // At least one output pin?
+        0,                  // Number of major type/subtype pairs for output.
+        NULL,               // Array of major type/subtype pairs for output.
+        NULL,               // Output medium.
+        NULL);              // Output pin category.
+
+// Enumerate the monikers.
+IMoniker *pMoniker;
+ULONG cFetched;
+while(pEnumCat-&gt;Next(1, &amp;pMoniker, &amp;cFetched) == S_OK)
+{
+    IPropertyBag *pPropBag;
+    pMoniker-&gt;BindToStorage(0, 0, IID_IPropertyBag, (void **)&amp;pPropBag);
+
+    // To retrieve the friendly name of the filter, do the following:
+    VARIANT varName;
+    VariantInit(&amp;varName);
+    HRESULT hr = pPropBag-&gt;Read(L"FriendlyName", &amp;varName, 0);
+    if (SUCCEEDED(hr))
+    {
+        // Display the name in your UI somehow.
+    }
+    VariantClear(&amp;varName);
+
+    // To create an instance of the filter, do the following:
+    IBaseFilter *pFilter;
+    pMoniker-&gt;BindToObject(NULL, NULL, IID_IBaseFilter, (void**)&amp;pFilter);
+    // Now add the filter to the graph. Remember to release pFilter later.
+    
+    // Clean up.
+    pPropBag-&gt;Release();
+    pMoniker-&gt;Release();
+}
+
+// Clean up
+pMapper-&gt;Release();
+pEnum-&gt;Release();
+</CODE></PRE>
+
+<P>The <B>EnumMatchingFilters</B> method has a fairly large number of parameters, which are commented in the example. The significant ones for this example include:
+
+<UL type=disc>
+	<LI>Minimum merit value: The filter must have a merit value above MERIT_DO_NOT_USE.</LI>
+
+	<LI>Input types: The caller passes an array containing pairs of major types and subtypes. Only filters that support at least one of these pairs will match.</LI>
+
+	<LI>Exact match: A filter can register NULL values for major type, subtype, pin category, or medium. Unless you specify exact matching, a NULL value acts as a wildcard, matching any value that you specify. With exact matching, the filter must exactly match your criteria. However, if you give a NULL parameter in the search criteria, it always acts as a wildcard or "don't care" value, matching any filter.</LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>cmp</TITLE>
+<META NAME="MS-HAID" CONTENT="cmp_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+<META NAME="MS-HKWD" CONTENT="cmp">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.2, 1.3, 1.4</B>)</TD></TR>
+
+</TABLE>
+<H1><A NAME="cmp_graphics"></A>cmp</H1>
+
+<P>Conditionally chooses between src1 and src2, based on the comparison src0 >= 0.</P>
+
+<PRE class=syntax>
+cmp dest, src0, src1, src2
+</PRE>
+
+<H4>Registers</H4>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Argument</TH> <TH ROWSPAN=2>Description</TH> <TH COLSPAN=4>Registers</TH><TH ROWSPAN=2>Version</TH></TR>
+
+<TR><TH>v<sub>n</sub></TH> <TH>c<sub>n</sub></TH> <TH>t<sub>n</sub></TH> <TH>r<sub>n</sub></TH> </TR>
+
+<TR> <TD ROWSPAN=2>dest</TD> <TD ROWSPAN=2>Destination register</TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD>x</TD> <TD>1.2, 1.3</TD></TR>
+<TR> <TD> </TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD>1.4</TD></TR>
+<TR> <TD ROWSPAN=3>src0, src1, src2</TD> <TD ROWSPAN=3>Source register</TD> <TD>x</TD> <TD>x</TD> <TD>x</TD> <TD>x</TD> <TD>1.2, 1.3</TD></TR>
+<TR> <TD> </TD> <TD>x</TD> <TD> </TD> <TD>x</TD> <TD>1.4 <A HREF="Phase.htm">phase</A> 1</TD></TR>
+<TR> <TD>x</TD> <TD>x</TD> <TD> </TD> <TD>x</TD> <TD>1.4 <B>phase</b> 2</TD></TR>
+</TABLE>
+
+<p>To learn more about registers, see <A HREF="../Registers/Registers.htm">Registers</A>.</p>
+
+<H4>Remarks</H4>
+
+<p>The comparison is done per channel.</p>
+
+<p>For pixel shader version 1.2 and 1.3, <B>cmp</B> counts as <B>two</b> arithmetic instructions. Unfortunately, this was discovered too late in the development cycle, and therefore is not validated properly when calling CreatePixelShader. It is incorrectly being counted as consuming only one arithmetic instruction. Be sure to manually count this instruction as two arithmetic instructions toward the maximum instruction count. For more information about instruction counts, see <A HREF="../Architecture/CountingInstructions.htm">Counting Instructions</A>.</p>
+
+<p>In addition, for pixel shader version 1.2 and 1.3, the destination register for cmp cannot be the same as any of the source registers.  Validation does not catch this, so be sure to keep this in mind.</p>
+
+
+<H4>Example</H4>
+
+<p>This example does a four-channel comparison.</p>
+
+<PRE>
+// Compares all four components.
+ps.1.4
+def c0, -0.6, 0.6, 0, 0.6
+def c1  0,0,0,0
+def c2  1,1,1,1
+
+cmp r0, c0, c1, c2   // r0 is assigned 1,0,0,0 based on the following:
+// r0.x = c2.x because c0.x <  0
+// r0.y = c1.y because c0.y >= 0
+// r0.z = c1.z because c0.z >= 0
+// r0.w = c1.w because c0.w >= 0
+
+</pre>
+
+</BODY>
+</HTML>

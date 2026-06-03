@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Timeline Objects</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="timelineobjects"></A><SUP></SUP>Timeline Objects</H3>
+
+<P>Each type of object in the timeline&#0151;source, track, effect, and so forth&#0151;is a distinct COM object. However, an application does not create them using the <B>CoCreateInstance</B> function. Instead, it calls the <A HREF="iamtimelinecreateemptynode.htm"><B>IAMTimeline::CreateEmptyNode</B></A> method. This method creates an object of the requested type, initializes it, and returns a pointer to the object. For details, see <A HREF="constructingatimeline.htm">Constructing a Timeline</A>.</P>
+
+<P>Every timeline object exposes the <A HREF="iamtimelineobjinterface.htm"><B>IAMTimelineObj</B></A> interface. In addition, the various object types support their own specialized interfaces:
+
+<UL type=disc>
+	<LI>Source: <A HREF="iamtimelinesrcinterface.htm"><B>IAMTimelineSrc</B></A></LI>
+
+	<LI>Track: <A HREF="iamtimelinetrackinterface.htm"><B>IAMTimelineTrack</B></A></LI>
+
+	<LI>Composition: <A HREF="iamtimelinecompinterface.htm"><B>IAMTimelineComp</B></A></LI>
+
+	<LI>Group: <B>IAMTimelineComp</B>, <A HREF="iamtimelinegroupinterface.htm"><B>IAMTimelineGroup</B></A></LI>
+
+	<LI>Effect: <A HREF="iamtimelineeffectinterface.htm"><B>IAMTimelineEffect</B></A></LI>
+
+	<LI>Transition: <A HREF="iamtimelinetransinterface.htm"><B>IAMTimelineTrans</B></A></LI>
+</UL>
+
+<P>Note that groups are a type of composition, so they support <B>IAMTimelineComp</B>, as well as their own <B>IAMTimelineGroup</B> interface.</P>
+
+<P>In addition to the interfaces listed previously, timeline objects expose other, secondary interfaces. These interfaces determine the relationships between the object types.</P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Interface</B></TD>
+<TD class=blue width=33%><B>Meaning</B></TD>
+<TD class=blue width=34%><B>Exposed By</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%><A HREF="iamtimelinevirtualtrackinterface.htm"><B>IAMTimelineVirtualTrack</B></A></TD>
+<TD width=33%>The object is a <nobr><a ID="PopUp" HREF="#directshow:virtual_track" CLASS="PopLink"><U>virtual track</U></a></nobr>. Virtual tracks can reside inside compositions and hold other timeline objects.</TD>
+<TD width=34%>Composition, Track</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%><A HREF="iamtimelineeffectableinterface.htm"><B>IAMTimelineEffectable</B></A></TD>
+<TD width=33%>The object can have effects.</TD>
+<TD width=34%>Composition, Track, Source</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%><A HREF="iamtimelinetransableinterface.htm"><B>IAMTimelineTransable</B></A></TD>
+<TD width=33%>The object can have transitions.</TD>
+<TD width=34%>Composition, Track</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%><A HREF="iamtimelinesplittableinterface.htm"><B>IAMTimelineSplittable</B></A></TD>
+<TD width=33%>The object can be split into two objects.</TD>
+<TD width=34%>Track, Source, Effect, Transition</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

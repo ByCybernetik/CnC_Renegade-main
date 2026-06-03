@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ID3DXSkinMesh</TITLE>
+<META NAME="MS-HAID" CONTENT="id3dxskinmesh_graphicsd3dx"></META>
+<META NAME="MS-HKWD" CONTENT="Interfaces (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="id3dxskinmesh_graphicsd3dx"></A>ID3DXSkinMesh</H1>
+
+<P>Applications use the methods of the <B>ID3DXSkinMesh</B> interface to manipulate skin mesh objects. </P>
+
+<P>The <B>ID3DXSkinMesh</B> interface is obtained by calling one of the following functions.
+
+<UL>
+	<LI><A HREF="../../Functions/Mesh/d3dxcreateskinmesh.htm"><B>D3DXCreateSkinMesh</B></A></LI>
+
+	<LI><A HREF="../../Functions/Mesh/d3dxcreateskinmeshfrommesh.htm"><B>D3DXCreateSkinMeshFromMesh</B></A></LI>
+
+	<LI><A HREF="../../Functions/Mesh/d3dxcreateskinmeshfvf.htm"><B>D3DXCreateSkinMeshFVF</B></A></LI>
+</UL>
+
+<P>To load a skin mesh from a Microsoft&reg; DirectX&reg; .x file data object, use the <A HREF="../../Functions/Mesh/d3dxloadskinmeshfromxof.htm"><B>D3DXLoadSkinMeshFromXof</B></A> function.</P>
+
+<P>Skinning is the technique of having different vertices of a mesh be transformed by multiple transform matrices and the results of the vertex being transformed with each individual matrix blended together to obtain the final transformed vertex.</P>
+
+<P>This process is commonly called skinning because it is used to deform a mesh defining a skin of some character based on the animation of a skeleton of bones. In the simplest case of rigid animation, different parts of the character mesh are associated with a unique skeleton bone and vertices are transformed using the transform of that bone. </P>
+
+<P>When discussing skinning, it is useful to define the following terms.
+
+<UL>
+	<LI><I>Skin</I>. The triangle mesh being rendered using deformations. Typically this is the model of the character in some convenient pose.</LI>
+
+	<LI><I>Bone</I>. A transform matrix that affects one or more vertices of the skin.</LI>
+
+	<LI><I>Skeleton</I>. A hierarchy of all the bones that affect a skin mesh.</LI>
+
+	<LI><I>Pose</I>. A set of bone transforms that completely defines the transforms for all the bones that affect a given skin mesh.</LI>
+
+	<LI><I>Initial Pose</I>. This is the pose in which the mesh was associated with the skeleton. When the skeleton is in this pose, the deformed mesh is identical to the original undeformed mesh.</LI>
+
+	<LI><I>Bone Space Transform</I>. This transform transforms the mesh into the local space of a particular bone.</LI>
+
+	<LI><I>Bone Weight</I>. The amount of influence a bone has on a given vertex. A weight of 1 means that the vertex is only affected by that bone and 0 means it is unaffected by the bone. The sum of weights of all the bones that affect a vertex should add up to 1 for all vertices.</LI>
+</UL>
+
+<P>A skinned character is defined by a set of meshes and a set of bones that affect the vertices of the meshes. The bones are represented as a transform hierarchy. For each mesh, there is a matrix for every bone that affects it that transforms the mesh into the local coordinate space of the bone. This matrix is the bone space transform of the bone for the mesh. This is defined at the time the skeleton is associated with the mesh in the authoring process.</P>
+
+<P>The methods of the <B>ID3DXSkinMesh</B> interface can be organized into the following groups. </P>
+
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=50% rowspan=2><B>Buffers</B></TD>
+<TD width=50%><A HREF="getindexbuffer.htm"><B>GetIndexBuffer</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getvertexbuffer.htm"><B>GetVertexBuffer</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50% rowspan=2><B>Conversion</B></TD>
+<TD width=50%><A HREF="converttoblendedmesh.htm"><B>ConvertToBlendedMesh</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="converttoindexedblendedmesh.htm"><B>ConvertToIndexedBlendedMesh</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50% rowspan=7><B>Information</B></TD>
+<TD width=50%><A HREF="getboneinfluence.htm"><B>GetBoneInfluence</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getdevice.htm"><B>GetDevice</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getmaxfaceinfluences.htm"><B>GetMaxFaceInfluences</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getmaxvertexinfluences.htm"><B>GetMaxVertexInfluences</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getnumboneinfluences.htm"><B>GetNumBoneInfluences</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getnumbones.htm"><B>GetNumBones</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getoptions.htm"><B>GetOptions</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><B>Faces</B></TD>
+<TD width=50%><A HREF="getnumfaces.htm"><B>GetNumFaces</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50% rowspan=6><B>Locking</B></TD>
+<TD width=50%><A HREF="lockattributebuffer.htm"><B>LockAttributeBuffer</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="lockindexbuffer.htm"><B>LockIndexBuffer</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="lockvertexbuffer.htm"><B>LockVertexBuffer</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="unlockattributebuffer.htm"><B>UnlockAttributeBuffer</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="unlockindexbuffer.htm"><B>UnlockIndexBuffer</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="unlockvertexbuffer.htm"><B>UnlockVertexBuffer</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50% rowspan=4><B>Miscellaneous</B></TD>
+<TD width=50%><A HREF="generateskinnedmesh.htm"><B>GenerateSkinnedMesh</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getoriginalmesh.htm"><B>GetOriginalMesh</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="setboneinfluence.htm"><B>SetBoneInfluence</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="updateskinnedmesh.htm"><B>UpdateSkinnedMesh</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50% rowspan=3><B>Vertices</B></TD>
+<TD width=50%><A HREF="getdeclaration.htm"><B>GetDeclaration</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getfvf.htm"><B>GetFVF</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getnumvertices.htm"><B>GetNumVertices</B></A></TD>
+</TR>
+</TABLE><BR>
+  
+ 
+ 
+<P>The <B>ID3DXSkinMesh</B> interface, like all COM interfaces, inherits the <A HREF="../../../../../../Intro/ProgramCPP/COM/iunknown_interface.htm"><B>IUnknown Interface</B></A>.</P>
+
+
+<P>The <B>LPD3DXSKINMESH</B> type is defined as a pointer to the <B>ID3DXSkinMesh</B> interface. </P>
+
+<PRE>typedef struct ID3DXSkinMesh* LPD3DXSKINMESH;
+</PRE>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3dx8mesh.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3dx8.lib.</P>
+
+</BODY>
+</HTML>

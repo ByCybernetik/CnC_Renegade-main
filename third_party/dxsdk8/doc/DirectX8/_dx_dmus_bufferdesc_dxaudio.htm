@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_BUFFERDESC</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_bufferdesc_dxaudio"></A><SUP></SUP>DMUS_BUFFERDESC</H1>
+
+<P>The <B>DMUS_BUFFERDESC</B> structure is used to describe a buffer for the <A HREF="_dx_idirectmusic8_createmusicbuffer_dxaudio.htm"><B>IDirectMusic8::CreateMusicBuffer</B></A> method.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_BUFFERDESC {
+  DWORD dwSize;
+  DWORD dwFlags;
+  GUID  guidBufferFormat;
+  DWORD cbBuffer;
+} DMUS_BUFFERDESC, *LPDMUS_BUFFERDESC;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of this structure, in bytes. This member must be initialized before the structure is used.</P>
+
+<P class=dt><B>dwFlags</B></P>
+
+<P class=indent>No flags are defined.</P>
+
+<P class=dt><B>guidBufferFormat</B></P>
+
+<P class=indent>Identifier of the KS format of the buffer. The value GUID_NULL represents KSDATAFORMAT_SUBTYPE_DIRECTMUSIC.</P>
+
+<P class=indent>If <B>guidBufferFormat</B> represents a KS format other than KSDATAFORMAT_SUBTYPE_DIRECTMUSIC, the application must verify that the port playing back the data understands the specified format; if not, the buffer is ignored. To find out whether the port supports a specific KS format, use the <A HREF="_dx_ikscontrol_ksproperty_dxaudio.htm"><B>IKsControl::KsProperty</B></A> method.</P>
+
+<P class=dt><B>cbBuffer</B></P>
+
+<P class=indent>Minimum size of the buffer, in bytes. The amount of memory allocated can be slightly higher because the system pads the buffer to a multiple of 4 bytes. The buffer must be at least 32 bytes to accommodate a single MIDI channel message, and at least 28 bytes plus the size of the data to accommodate a system exclusive message or other unstructured data.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_dmus_eventheader_dxaudio.htm"><B>DMUS_EVENTHEADER</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicbuffer8_packstructured_dxaudio.htm"><B>IDirectMusicBuffer8::PackStructured</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicbuffer8_packunstructured_dxaudio.htm"><B>IDirectMusicBuffer8::PackUnstructured</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

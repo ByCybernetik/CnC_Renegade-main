@@ -1,0 +1,29 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Connecting to a Peer-to-Peer Session</TITLE>
+<META NAME="MS-HAID" CONTENT="connecting_to_a_peer_to_peer_session_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="peer-to-peer">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="connecting_to_a_peer_to_peer_session_dplay"></A>Connecting to a Peer-to-Peer Session</H3>
+
+<devlang value="cpp">
+<P>Unless you are the session host, you will need to connect your player to the session. To do so, you must have the address of the session host. If your application was connected by a lobby client, you can obtain the host's address by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_getconnectionsettings.htm"><B>IDirectPlay8LobbiedApplication::GetConnectionSettings</B></A>. You can also obtain the address by enumerating the available hosts. The information returned by the enumeration includes each host's addresses, and a <A HREF="../../CPP_Ref/Structs/dpn_application_desc.htm"><B>DPN_APPLICATION_DESC</B></A> structure that describes the associated session.</P>
+
+<P>To ask to join a session, call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_setpeerinfo.htm"><B>IDirectPlay8Peer::SetPeerInfo</B></A> to set your player's name, and then call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_connect.htm"><B>IDirectPlay8Peer::Connect</B></A> with the selected host's address to connect to the session.</P>
+
+<P>When a player attempts to join a session, the host receives a <A HREF="../../CPP_Ref/Messages/dpn_msgid_indicate_connect.htm"><B>DPN_MSGID_INDICATE_CONNECT</B></A> message. To accept the player into the session, return S_OK. Returning any other value rejects the request. In either case, the player will receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_connect_complete.htm"><B>DPN_MSGID_CONNECT_COMPLETE</B></A> message that contains your response. If the host accepted the connection, the <B>hResultCode</B> member of the associated structure will be set to S_OK. If not, <B>hResultCode</B> will be set to DPNERR_HOSTREJECTEDCONNECTION.</P>
+
+<P>The host can define a player context value when it receives the <B>DPN_MSGID_INDICATE_CONNECT </B>message, however the player ID will not yet be defined. The host can also wait to define a player context value until it receives a <A HREF="../../CPP_Ref/Messages/dpn_msgid_create_player.htm"><B>DPN_MSGID_CREATE_PLAYER</B></A> message, which includes the player ID. Ordinary players to not receive a <B>DPN_MSGID_INDICATE_CONNECT </B>message.</P>
+
+<P>Once the new player is connected, each member of the session, including the host, receives a <A HREF="../../CPP_Ref/Messages/dpn_msgid_create_player.htm"><B>DPN_MSGID_CREATE_PLAYER</B></A> message announcing the new player. The structure associated with the message contains the player ID that you will use to send messages to that player. Peers that are not hosts must define the player context value when they handle this message. Once a peer or host has returned from handling this message, that player context value is set for the session, and cannot be changed. See <A HREF="../../Using/ContextValues/PlayerContextValue.htm">Using Player Context Values</A> for more discussion of player context values.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

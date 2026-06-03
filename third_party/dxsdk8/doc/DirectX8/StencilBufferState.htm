@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Stencil Buffer State</TITLE>
+<META NAME="MS-HAID" CONTENT="stencil_buffer_state_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Render states">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="stencil_buffer_state_graphics"></A>Stencil Buffer State</H4>
+
+<P>Applications use the stencil buffer to determine whether a pixel is written to the rendering target surface. </P>
+
+<P>For details, see <A HREF="../../../AdvancedTopics/StencilBuffer/stencilbuffertechniques.htm">Stencil Buffer Techniques</A>. </P>
+
+<devlang value="cpp">
+<P>Applications written in C++ enable or disable stenciling by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A> method. Pass <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_stencilenable_graphics">D3DRS_STENCILENABLE</A> as the value of the first parameter. Set the value of the second parameter to TRUE or FALSE to enable or disable stenciling, respectively.</P>
+
+<P>Set the comparison function that Microsoft&reg; Direct3D&reg; uses to perform the stencil test by calling <B>SetRenderState</B>. Set the value of the first parameter to <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_stencilfunc_graphics">D3DRS_STENCILFUNC</A>. Pass a member of the <A HREF="../../../../Reference/CPP/D3D/Enums/d3dcmpfunc.htm"><B>D3DCMPFUNC</B></A><B> </B>enumerated type as the value of the second parameter.</P>
+
+<P>The stencil reference value is the value in the stencil buffer that the stencil function uses for its test. By default, the stencil reference value is zero. Your application can set the value by calling <B>SetRenderState</B>. Pass <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_stencilref_graphics">D3DRS_STENCILREF</A> as the value of the first parameter. Set the value of the second parameter to the new reference value.</P>
+
+<P>Before the Direct3D module performs the stencil test for any pixel, it performs a bitwise <B>AND</B> operation of the stencil reference value and a stencil mask value. The result is compared against the contents of the stencil buffer using the stencil comparison function. Your application can set the stencil mask by calling <B>SetRenderState</B>. Pass <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_stencilmask_graphics">D3DRS_STENCILMASK</A> as the value of the first parameter. Set the value of the second parameter to the new stencil mask.</P>
+
+<P>To set the action that Direct3D takes when the stencil test fails, call <B>SetRenderState</B> and pass <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_stencilfail_graphics">D3DRS_STENCILFAIL</A> as the first parameter. The second parameter must be a member of the <A HREF="../../../../Reference/CPP/D3D/Enums/d3dstencilop.htm"><B>D3DSTENCILOP</B></A> enumerated type.</P>
+
+<P>Your application can also control how Direct3D responds when the stencil test passes but the z-buffer test fails. Call <B>SetRenderState</B> and pass <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_stencilzfail_graphics">D3DRS_STENCILZFAIL</A> as the first parameter and use a member of the <B>D3DSTENCILOP</B> enumerated type for the second parameter.</P>
+
+<P>In addition, your application can control what Direct3D does when both the stencil test and the z-buffer test pass. Call <B>SetRenderState</B> and pass <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_stencilpass_graphics">D3DRS_STENCILPASS</A> as the first parameter. Again, the second parameter must be a member of the <B>D3DSTENCILOP</B> enumerated type.</P>
+
+<p>A write mask can be applied to the values written into the stencil buffer.  To set a stencil buffer write mask, call <B>SetRenderState</B> and pass <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_stencilwritemask_graphics">D3DRS_STENCILWRITEMASK</A> as the first parameter. Pass the value of the write mask as the second parameter.</p>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

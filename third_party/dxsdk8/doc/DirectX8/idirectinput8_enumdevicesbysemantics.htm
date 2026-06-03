@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInput8::EnumDevicesBySemantics</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinput8_enumdevicesbysemantics_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="EnumDevicesBySemantics (IDirectInput8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinput8_enumdevicesbysemantics_dinput"></A>IDirectInput8::EnumDevicesBySemantics</H1>
+
+<P>Enumerates devices that most closely match the application-specified action map.</P>
+
+<PRE class=syntax><B>HRESULT EnumDevicesBySemantics(
+</B>  <B>LPCTSTR</B> <I>ptszUserName</I><B>,</B>
+<B>  LPDIACTIONFORMAT </B><I>lpdiActionFormat</I><B>,</B>
+<B>  LPDIENUMDEVICESBYSEMANTICSCB </B><I>lpCallback,</I>
+<B>  LPVOID </B><I>pvRef,</I><B> </B>
+<B>  DWORD </B><I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>ptszUserName</I></DT>
+
+<DD>String identifying the current user, or NULL to specify the user logged onto the system. The user name is taken into account when enumerating devices. A device with user mappings is preferred to a device without any user mappings. By default, devices in use by other users are not enumerated for this user.</DD>
+
+<DT><I>lpdiActionFormat</I></DT>
+
+<DD>Address of a <A HREF="../../Structs/diactionformat.htm"><B>DIACTIONFORMAT</B></A> structure that specifies the action map for which suitable devices are enumerated.</DD>
+
+<DT><I>lpCallback</I></DT>
+
+<DD>Address of a callback function to be called once for each device enumerated. See <A HREF="../../Callback/dienumdevicesbysemanticscallback.htm"><B>DIEnumDevicesBySemanticsCallback</B></A>.</DD>
+
+<DT><I>pvRef</I></DT>
+
+<DD>Application-defined 32-bit value to pass to the enumeration callback each time it is called.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>Flag value that specifies the scope of the enumeration. This parameter can be one or more of the following values.
+
+<DL>
+<DT>DIEDBSFL_ATTACHEDONLY</DT>
+
+<DD>Only attached and installed devices are enumerated.</DD>
+
+<DT>DIEDBSFL_AVAILABLEDEVICES</DT>
+
+<DD>Only unowned, installed devices are enumerated. </DD>
+
+<DT>DIEDBSFL_FORCEFEEDBACK</DT>
+
+<DD>Only devices that support force feedback are enumerated.</DD>
+
+<DT>DIEDBSFL_MULTIMICEKEYBOARDS</DT>
+
+<DD>Only secondary (non-system) keyboard and mouse devices.</DD>
+
+<DT>DIEDBSFL_NONGAMINGDEVICES</DT>
+
+<DD>Only HID-compliant devices whose primary purpose is not as a gaming device. Devices such as USB speakers and multimedia buttons on some keyboards would fall within this value.</DD>
+
+<DT>DIEDBSFL_THISUSER</DT>
+
+<DD>All installed devices for the user identified by <I>ptszUserName</I>, and all unowned devices, are enumerated.
+</DD>
+</DL>
+
+
+<P>DIEDBSFL_VALID is also defined in Dinput.h, but is not used by applications.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK.</P>
+
+<P>If the method fails, the return value can be one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notinitialized_dinput">DIERR_NOTINITIALIZED</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>The keyboard and mouse are enumerated last.</P>
+
+<p class="note"><b>Note</b>&nbsp;&nbsp;The order in which devices are enumerated by DirectInput is not guaranteed.</p>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A>, <A HREF="../../../Using/ActionMap/ActionMapping.htm">Action Mapping</A>.</P>
+
+</BODY>
+</HTML>

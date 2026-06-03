@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Override the Transform Function</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="overridethetransformfunction"></A><SUP></SUP>Override the Transform Function</H3>
+
+<P>To perform the desired transformation on your input media, your must override the <B>Transform</B> function of your transform base class, or implement your own transformation functions. (This does not apply to filter classes derived from <A HREF="cbasefilterclass.htm"><B>CBaseFilter</B></A>.) </P>
+
+<P>For example, consider the following code from the Contrast sample. You override the CContrast::Transform function as follows: </P>
+
+<PRE class=syntax><CODE>    HRESULT CContrast::Transform(IMediaSample *pIn, IMediaSample *pOut)
+    {
+            HRESULT hr = Copy(pIn, pOut);
+        if (FAILED(hr)) {
+            return hr;
+        }
+            return Transform(pOut);
+
+    }
+</CODE></PRE>
+
+<P>The first CContrast::Transform function copies the media data, and then passes the copy (pointed to by the <I>pOut</I> parameter) to a second Transform function. The first Transform function in the Contrast sample is an overloaded function, and the second form of the Transform function performs an in-place transform on the copy of the input media, as shown in the following code fragment: </P>
+
+<PRE class=syntax><CODE>    HRESULT CContrast::Transform(IMediaSample *pMediaSample)
+    {
+        signed char ContrastLevel;
+        ContrastLevel = m_ContrastLevel;    
+        AM_MEDIA_TYPE *pAdjustedType = NULL;
+
+        pMediaSample-&gt;GetMediaType(&amp;pAdjustedType);
+      HRESULT hr = Transform(&amp;AdjustedType, ContrastLevel);
+        pMediaSample-&gt;SetMediaType(&amp;AdjustedType);
+        return NOERROR;
+    }
+</CODE></PRE>
+
+<P>Note that the second form of the overloaded Transform function calls a third form of the overloaded Transform function. </P>
+
+</BODY>
+</HTML>

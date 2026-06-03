@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Guide Store Data Architecture</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="guidestoredataarchitecture"></A><SUP></SUP>Guide Store Data Architecture</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The Guide Store is a COM in-process server, contained in Mstvgs.dll, which has many interfaces. Each interface manages a single object, and objects are often related to, or contain references to, other objects. For example, a ChannelLineup object is related to one or more Channel objects. </P>
+
+<P>Except for the GuideStore object, which is the overall manager of the application's view of the repository, objects are gathered in collections. All collection objects belong to an Objects collection. Most applications don't need to work with the Objects collection directly.</P>
+
+<P>Collections are views of data in the repository. From the collection of all Program objects, you could retrieve a subset containing only those with certain metaproperties. The Program objects in the new collection are not copied from the parent collection; they are the same objects. If you use a method of any collection to remove the object, it is removed from the repository and is no longer available in any collection.</P>
+
+<P>The following table shows the objects that are gathered in collections.</P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Object</B></TD>
+<TD class=blue width=33%><B>Collection</B></TD>
+<TD class=blue width=34%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Channel</TD>
+<TD width=33%>Channels</TD>
+<TD width=34%>A named service; for example, a broadcast service associated with a particular channel. See the Note following this table.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>ChannelLineup</TD>
+<TD width=33%>ChannelLineups</TD>
+<TD width=34%>A named set of channels; for example, a list of the user's favorite channels.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>GuideDataProvider</TD>
+<TD width=33%>GuideDataProviders</TD>
+<TD width=34%>A source of EPG data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>MetaProperty</TD>
+<TD width=33%>MetaProperties</TD>
+<TD width=34%>Data of any type associated with another object; for example, the rating of a program.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>MetaPropertySet</TD>
+<TD width=33%>MetaPropertySets</TD>
+<TD width=34%>A named set of MetaPropertyType objects. For example, the "Ratings" set could contain MetaPropertyType objects called "Language", "Violence", and so on.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>MetaPropertyType</TD>
+<TD width=33%>MetaPropertyTypes</TD>
+<TD width=34%>Prototype for a MetaProperty; for example, "Violence" without an associated value.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Program</TD>
+<TD width=33%>Programs</TD>
+<TD width=34%>A unique program, such as a particular episode of a series.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>ScheduleEntry</TD>
+<TD width=33%>ScheduleEntries</TD>
+<TD width=34%>A program on a particular service at a scheduled time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Service</TD>
+<TD width=33%>Services</TD>
+<TD width=34%>A broadcast service associated with a TuneRequest; for example, a television channel. See the Note following this table.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Typically, a Service is associated with a particular broadcast service such as a television station. The provider name of the Service might be a call-letter sequence or some other identifier. A Channel object associates a Service with a name such as "Channel 4" or "Preset 1". Services can be related to multiple channels.</P>
+
+<P>From the client's point of view, the most important object is the ScheduleEntry object. This entry contains start and stop times for a single broadcast program, along with references to a Program object and a Service object. These objects contain certain fixed properties as well as metaproperties, which contain miscellaneous information determined by the implementation.</P>
+
+<P>The following diagram shows the object hierarchy within a ScheduleEntry object.</P>
+
+<P><IMG SRC="gs_objectdiagrama.gif" ALT="Guide Store Object Hierarchy " BORDER=0></P>
+
+<P>A ScheduleEntry object provides the time of the broadcast and refers to one Program object and one Service object. The Program object provides the name and duration of the program. The Service object provides information about the broadcaster. A client application can obtain a tune request from the Service object and, at the correct time, send the tune request to the Video Control.</P>
+
+<P>For information on the objects discussed in this topic, see the following:</P>
+
+<P class=blue><B>C++</B>
+
+<UL type=disc>
+	<LI><A HREF="guidestoreobjectscpp.htm">Guide Store Objects</A> </LI>
+
+	<LI><A HREF="guidestoreinterfaces.htm">Guide Store Interfaces</A> </LI>
+</UL>
+
+<P class=blue><B>Visual Basic</B>
+
+<UL type=disc>
+	<LI><A HREF="guidestoreobjectsvb.htm">Guide Store Objects (Visual Basic)</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 3. Allocate Buffers</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="step3allocatebuffers"></A><SUP></SUP>Step 3. Allocate Buffers</H3>
+
+<P>After you set the media types, query the DMO for each stream's buffer requirements. These can change depending on the media type. For each stream, call the <A HREF="imediaobjectgetinputsizeinfo.htm"><B>IMediaObject::GetInputSizeInfo</B></A> or <A HREF="imediaobjectgetoutputsizeinfo.htm"><B>IMediaObject::GetOutputSizeInfo</B></A> method. These methods return three values:
+
+<UL type=disc>
+	<LI>Minimum buffer size, in bytes.</LI>
+
+	<LI>Alignment requirements, if any. A buffer is <I>aligned</I> if the start address is a multiple of some specified integer.</LI>
+
+	<LI>For input buffers, the maximum amount of data that the DMO will hold for <nobr><a ID="PopUp" HREF="#directshow:lookahead" CLASS="PopLink"><U>lookahead</U></a></nobr>. Some DMOs need to hold multiple input buffers to process the data; the lookahead value specifies this requirement.</LI>
+</UL>
+
+<P>You must allocate sufficient buffers to handle these requirements.</P>
+
+<P>In addition to the size requirements, an input stream might require that each buffer contain only whole samples, or contain exactly one sample, or use a fixed sample size. To determine these requirements, call the <A HREF="imediaobjectgetinputstreaminfo.htm"><B>IMediaObject::GetInputStreamInfo</B></A> method.</P>
+
+</BODY>
+</HTML>

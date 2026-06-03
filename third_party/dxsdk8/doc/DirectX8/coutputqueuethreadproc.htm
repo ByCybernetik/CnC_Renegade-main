@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>COutputQueue::ThreadProc</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="coutputqueuethreadproc"></A><SUP></SUP>COutputQueue::ThreadProc</H3>
+
+<P>The <B>ThreadProc</B> method retrieves samples from the queue and delivers them to the input pin.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>DWORD ThreadProc(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns zero.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <A HREF="coutputqueueinitialthreadproc.htm"><B>COutputQueue::InitialThreadProc</B></A> method calls this method, which implements the main thread loop. Within the loop, the method performs the following steps:
+
+<OL>
+	<LI>Retrieves a sample for the queue. </LI>
+
+	<LI>If the sample is a control message, the thread executes the control action. Otherwise, it places the sample into the <A HREF="coutputqueuem_ppsamples.htm"><B>COutputQueue::m_ppSamples</B></A> array.</LI>
+
+	<LI>When the array is full (or if <A HREF="coutputqueuem_bbatchexact.htm"><B>COutputQueue::m_bBatchExact</B></A> is FALSE), the thread calls the <A HREF="imeminputpinreceivemultiple.htm"><B>IMemInputPin::ReceiveMultiple</B></A> method to deliver the samples.</LI>
+
+	<LI>If no samples are queued, the thread waits on the <A HREF="coutputqueuem_hsem.htm"><B>COutputQueue::m_hSem</B></A> semaphore.</LI>
+</OL>
+
+<P>The thread terminates when the <A HREF="coutputqueuem_bterminate.htm"><B>COutputQueue::m_bTerminate</B></A> member variable becomes TRUE.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="coutputqueueclass.htm"><B>COutputQueue</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

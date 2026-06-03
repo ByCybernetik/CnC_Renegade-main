@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting Properties on Effects and Transitions</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="settingpropertiesoneffectsandtransitions"></A><SUP></SUP>Setting Properties on Effects and Transitions</H3>
+
+<P>Many effects and transitions support properties that control their appearance. For example, the <A HREF="volumeenvelopeeffect.htm"><B>Volume</B> Envelope</A> effect has a property that specifies the volume level. Using the <A HREF="ipropertysetterinterface.htm"><B>IPropertySetter</B></A> interface, an application can set the value of a property across a range of times.</P>
+
+<P>To set a property, perform the following steps.
+
+<OL>
+	<LI>Create an instance of the property setter (CLSID_PropertySetter).</LI>
+
+	<LI>Fill <A HREF="dexter_paramstructure.htm"><B>DEXTER_PARAM</B></A> and <A HREF="dexter_valuestructure.htm"><B>DEXTER_VALUE</B></A> structures with the property data. These structures are discussed below.</LI>
+
+	<LI>Pass the DEXTER_PARAM and DEXTER_VALUE structures to the <A HREF="ipropertysetteraddprop.htm"><B>IPropertySetter::AddProp</B></A> method. </LI>
+
+	<LI>Repeat steps 2 and 3 for each property you want to set.</LI>
+
+	<LI>Pass the <B>IPropertySetter</B> interface pointer to the <A HREF="iamtimelineobjsetpropertysetter.htm"><B>IAMTimelineObj::SetPropertySetter</B></A> method.</LI>
+</OL>
+
+<P>The DEXTER_PARAM structure specifies which property is being set. It contains the following members.
+
+<UL type=disc>
+	<LI><B>Name:</B> Name of the property</LI>
+
+	<LI><B>dispID:</B> Reserved, must be zero</LI>
+
+	<LI><B>nValues:</B> Number of values</LI>
+</UL>
+
+<P>The DEXTER_VALUE structure specifies the value of a property at a given time. It contains the following members.
+
+<UL type=disc>
+	<LI><B>v:</B> VARIANT type that specifies a new value for the property. The <B>vt</B> member of this VARIANT defines the data type of the property. For more information on the VARIANT type, see the Platform SDK.</LI>
+
+	<LI><B>rt:</B> Reference time when the property assumes this value, relative to the starting time of the effect or transition. The start time of the effect or transition is relative to the start time of its parent object.</LI>
+
+	<LI><B>dwInterp:</B> Flag that specifies how the property changes from the previous value to the new value. With the DEXTERF_JUMP flag, the property jumps instantly to the new value at the specified time. With the DEXTERF_INTERPOLATE flag, the property is interpolated linearly from the previous value.</LI>
+</UL>
+
+<P>If you set the <B>vt</B> member to VT_BSTR, the property setter makes any necessary conversions. For floating-point values, include the leading zero before the decimal place. For example, 0.3, not .3.</P>
+
+<P>The value of a property can change over time, so the <B>IPropertySetter::AddProp</B> method takes a single DEXTER_PARAM structure and a pointer to an array of DEXTER_VALUE structures. The array defines a set of time-based values for the property. The members of the array must be in ascending time order, and the <B>nValues</B> member of the DEXTER_PARAM structure must equal the length of the array.</P>
+
+<P>The following code example creates property data for the <A HREF="smptewipetransition.htm">SMPTE Wipe</A> transition. It sets the wipe code to 120, which creates an oval wipe. It sets the reference time to zero, indicating the start of the transition.</P>
+
+<PRE class=syntax><CODE>IPropertySetter     *pProp;   // Property setter
+IAMTimelineObj      *pTransObj;  // Transition object
+// Create an SMPTE Wipe transition object. (Not shown)
+
+CoCreateInstance(CLSID_PropertySetter, 
+    NULL, CLSCTX_INPROC_SERVER, 
+    IID_IPropertySetter, (void**) &amp;pProp);
+
+DEXTER_PARAM param;
+DEXTER_VALUE *pValue = (DEXTER_VALUE *)CoTaskMemAlloc(sizeof(DEXTER_VALUE));
+
+// Initialize the parameter. 
+param.Name = SysAllocString(L"MaskNum");
+param.dispID = 0;
+param.nValues = 1;
+
+// Initialize the value.
+pValue-&gt;v.vt = VT_BSTR;
+pValue-&gt;v.bstrVal = SysAllocString(L"120"); // Oval
+pValue-&gt;rt = 0;
+pValue-&gt;dwInterp = DEXTERF_JUMP;
+
+pProp-&gt;AddProp(param, pValue);
+
+// Free allocated resources.
+SysFreeString(param.Name);
+VariantClear(&amp;(pValue-&gt;v));
+CoTaskMemFree(pValue);
+
+// Set the property on the transition.
+pTransObj-&gt;SetPropertySetter(pProp);
+pProp-&gt;Release();
+</CODE></PRE>
+
+</BODY>
+</HTML>

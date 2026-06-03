@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_WAVE_PMSG</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_wave_pmsg_dxaudio"></A><SUP></SUP>DMUS_WAVE_PMSG</H1>
+
+<P>The <B>DMUS_TRANSPOSE_PMSG</B> structure contains message data for a wave sound.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>typedef struct _DMUS_WAVE_PMSG {
+  DMUS_PMSG_PART
+  REFERENCE_TIME rtStartOffset;
+  REFERENCE_TIME rtDuration;
+  long  lOffset;
+  long  lVolume;
+  long  lPitch;
+  BYTE  bFlags;
+} DMUS_WAVE_PMSG;
+;
+</CODE></B></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>DMUS_PMSG_PART</B></P>
+
+<P class=indent>Macro for common message members. See <A HREF="_dx_dmus_pmsg_dxaudio.htm"><B>DMUS_PMSG</B></A>. The <B>punkUser</B> member contains the address of the <B>IUnknown</B> interface of the voice object associated with the wave.</P>
+
+<P class=dt><B>rtStartOffset</B></P>
+
+<P class=indent>How far into the wave to start, in reference time units only.</P>
+
+<P class=dt><B>rtDuration</B></P>
+
+<P class=indent>Duration of the wave. If DMUS_PMSGF_LOCKTOREFTIME is present in the <B>dwFlags</B> member of <B>DMUS_PMSG_PART</B>, this value is in reference time units. Otherwise it is in music time.</P>
+
+<P class=dt><B>lOffset</B></P>
+
+<P class=indent>Offset from actual time to logical time, in either reference or music time.</P>
+
+<P class=dt><B>lVolume</B></P>
+
+<P class=indent>Initial volume, in hundredths of a decibel.</P>
+
+<P class=dt><B>lPitch</B></P>
+
+<P class=indent>Transposition of the pitch, in hundredths of a semitone.</P>
+
+<P class=dt><B>bFlags</B></P>
+
+<P class=indent>Can be zero or one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_WAVEF_NOINVALIDATE</TD>
+<TD width=50%>Do not invalidate this wave.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_WAVEF_OFF</TD>
+<TD width=50%>This message is stopping playback of the wave.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_WAVEF_STREAMING</TD>
+<TD width=50%>Wave is streaming.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Applications cannot send messages of this type by using <A HREF="_dx_idirectmusicperformance8_sendpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::SendPMsg</B></A>, because they have no way of obtaining a pointer to a wave object. However, tools can process wave messages.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+</BODY>
+</HTML>

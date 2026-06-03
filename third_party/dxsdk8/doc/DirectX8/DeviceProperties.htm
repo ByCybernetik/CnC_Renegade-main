@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Device Properties</TITLE>
+<META NAME="MS-HAID" CONTENT="device_properties_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="devices [DirectInput], properties">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="device_properties_dinput"></A>Device Properties</H3>
+
+<devlang value="cpp">
+<P>Properties of Microsoft® DirectInput® devices include the size of the data buffer, the range and granularity of values returned from an axis, whether axis data is relative or absolute, and the <A HREF="../../../Glossary/d.htm#dead_zone_glos" CLASS="POPUP">dead zone</A> and <A HREF="../../../Glossary/s.htm#saturation_glos" CLASS="POPUP">saturation</A> values for a joystick axis. Specialized devices can have other properties as well. For a list of properties defined by DirectInput, see <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getproperty.htm"><B>IDirectInputDevice8::GetProperty</B></A>.</P>
+
+<P>With one exception—the gain property of a force-feedback device—properties can be changed only when the device is in an unacquired state.</P>
+
+<P>Before calling the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A> or the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getproperty.htm"><B>IDirectInputDevice8::GetProperty</B></A> method you must set up a property structure that consists of a <A HREF="../../CPP_Ref/Structs/dipropheader.htm"><B>DIPROPHEADER</B></A> structure and one or more elements for data. There is potentially a great variety of properties for input devices, and <B>SetProperty</B> must be able to work with all sorts of structures defining those properties. The purpose of the <B>DIPROPHEADER</B> structure is to define the size of the property structure and how the data is to be interpreted.</P>
+
+<P>DirectInput includes the following predefined property structures:
+
+<UL>
+	<LI><A HREF="../../CPP_Ref/Structs/dipropdword.htm"><B>DIPROPDWORD</B></A> defines a structure containing a <B>DIPROPHEADER</B> and a <B>DWORD</B> data member for properties that require a single value, such as a buffer size.</LI>
+
+	<LI><A HREF="../../CPP_Ref/Structs/diproprange.htm"><B>DIPROPRANGE</B></A> is for range properties, which require two values (maximum and minimum). It consists of a <B>DIPROPHEADER</B> and two <B>LONG</B> data members.</LI>
+
+	<LI><A HREF="../../CPP_Ref/Structs/dipropguidandpath.htm"><B>DIPROPGUIDANDPATH</B></A> is a specialized property structure that enables applications to perform operations on a Human Interface Device (HID) that is not supported by DirectInput. The structure consists of a <B>DIPROPHEADER</B>, a <B>GUID</B>, and a Unicode string for the path.</LI>
+
+	<LI><A HREF="../../CPP_Ref/Structs/dipropstring.htm"><B>DIPROPSTRING</B></A> is for Unicode string properties. The structure comprises a <B>DIPROPHEADER</B> and a Unicode string.</LI>
+</UL>
+
+<P>For <B>SetProperty</B>, the data members of the property structure are the values that you want to set. For <B>GetProperty</B>, the current value is returned in these members.</P>
+
+<P>Before the call to <B>GetProperty</B> or <B>SetProperty</B>, the <B>DIPROPHEADER</B> structure must be initialized with the following:
+
+<UL>
+	<LI>The size of the property structure.</LI>
+
+	<LI>The size of the <B>DIPROPHEADER</B> structure itself.</LI>
+
+	<LI>An object identifier.</LI>
+
+	<LI>A value indicating how the object identifier should be interpreted.</LI>
+</UL>
+
+<P>When getting or setting properties for a whole device, the object identifier <B>dwObj</B> is 0, and the <B>dwHow</B> member is DIPH_DEVICE. If you want to get or set properties for a device object (for example, a particular axis), the combination of <B>dwObj</B> and <B>dwHow</B> values identifies the object. For details, see <A HREF="../../CPP_Ref/Structs/dipropheader.htm"><B>DIPROPHEADER</B></A>.</P>
+
+<P>After setting up the property structure, pass the address of its header into <B>GetProperty</B> or <B>SetProperty</B>, along with an identifier for the property that you want to obtain or change.</P>
+
+<P>The following values are used to identify the property passed to <B>SetProperty</B> and <B>GetProperty.</B> For more information, see <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getproperty.htm"><B>IDirectInputDevice8::GetProperty</B></A>.
+
+<UL>
+	<LI>DIPROP_BUFFERSIZE. See also <A HREF="../DeviceData/BufferedImmediateData.htm">Buffered and Immediate Data</A>. The buffer size can also be set by using the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setactionmap.htm"><B>IDirectInputDevice8::SetActionMap</B></A> method.</LI>
+
+	<LI>DIPROP_AXISMODE. See also <A HREF="../DeviceData/RelativeAbsoluteAxisCoordinates.htm">Relative and Absolute Axis Coordinates</A>.</LI>
+
+	<LI>DIPROP_CALIBRATIONMODE </LI>
+
+	<LI>DIPROP_GRANULARITY </LI>
+
+	<LI>DIPROP_FFGAIN </LI>
+
+	<LI>DIPROP_FFLOAD </LI>
+
+	<LI>DIPROP_AUTOCENTER </LI>
+
+	<LI>DIPROP_RANGE </LI>
+
+	<LI>DIPROP_DEADZONE </LI>
+
+	<LI>DIPROP_SATURATION </LI>
+</UL>
+
+<P>For more information about the last three properties, see also <A HREF="../DeviceData/InterpretingJoystickAxisData.htm">Interpreting Joystick Axis Data</A>.</P>
+
+<P>The following code example sets the buffer size for a device to hold up to 10 data items:</P>
+
+<PRE>DIPROPDWORD  dipdw; 
+HRESULT      hr; 
+dipdw.diph.dwSize = sizeof(DIPROPDWORD); 
+dipdw.diph.dwHeaderSize = sizeof(DIPROPHEADER); 
+dipdw.diph.dwObj = 0; 
+dipdw.diph.dwHow = DIPH_DEVICE; 
+dipdw.dwData = 10; 
+hr = lpdiDevice-&gt;SetProperty(DIPROP_BUFFERSIZE, &amp;dipdw.diph); 
+</PRE>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

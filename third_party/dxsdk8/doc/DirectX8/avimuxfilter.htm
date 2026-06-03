@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>AVI Mux Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="avimuxfilter"></A><SUP></SUP>AVI Mux Filter</H1>
+
+<P>The AVI Mux filter accepts multiple input streams and interleaves them into AVI format. The filter uses separate input pins for each input stream, and one output in for the AVI stream.</P>
+
+<P>Video capture or authoring applications can use this filter to save files to disk in AVI format. The filter is typically connected to the <A HREF="filewriterfilter.htm">File Writer</A> filter, but it can connect to any filter whose input pin supports the <B>IStream</B> and <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interfaces. </P>
+
+<P>When the AVI Mux filter is created, it has one input pin. As each input pin is connected, the filter creates a new input pin.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>Filter Interfaces</TD>
+<TD width=50%><A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A>, <A HREF="iconfigavimuxinterface.htm"><B>IConfigAviMux</B></A>, <A HREF="iconfiginterleavinginterface.htm"><B>IConfigInterleaving</B></A>, <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A>, <A HREF="ipersistmediapropertybaginterface.htm"><B>IPersistMediaPropertyBag</B></A>, <B>ISpecifyPropertyPages</B> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Media Types</TD>
+<TD width=50%>Any major type that corresponds to an old-style FOURCC, or MEDIATYPE_AUXLine21Data. (For more information, see <A HREF="fourccmapclass.htm"><B>FOURCCMap</B> Class</A>.) 
+<UL type=disc>
+	<LI>If the major type is MEDIATYPE_Audio, the format must be FORMAT_WaveFormatEx.</LI>
+
+	<LI>If the major type is MEDIATYPE_Video, the format must be FORMAT_VideoInfo or FORMAT_DvInfo.</LI>
+
+	<LI>If the major type is MEDIATYPE_Interleaved, the format must be FORMAT_DvInfo.</LI>
+</UL>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Interfaces</TD>
+<TD width=50%><A HREF="iamstreamcontrolinterface.htm"><B>IAMStreamControl</B></A>, <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A>, <A HREF="ipininterface.htm"><B>IPin</B></A>, <B>IPropertyBag</B>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Media Types</TD>
+<TD width=50%>MEDIATYPE_Stream, MEDIASUBTYPE_avi </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Interfaces</TD>
+<TD width=50%><A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="ipinflowcontrolinterface.htm"><B>IPinFlowControl</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Filter CLSID</TD>
+<TD width=50%>CLSID_AviDest </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Property Page CLSID</TD>
+<TD width=50%>CLSID_AviMuxProptyPage, CLSID_AviMuxProptyPage1</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Executable</TD>
+<TD width=50%>qcap.dll</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="merit.htm">Merit</A></TD>
+<TD width=50%>MERIT_DO_NOT_USE </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="directshowfiltercategories.htm">Filter Category</A></TD>
+<TD width=50%>CLSID_LegacyAmFilterCategory</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The input pins support the <B>IPropertyBag </B>interface for setting properties on individual streams. </P>
+
+<P>Currently, the following property is defined.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Property</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>name</TD>
+<TD width=50%>The name of the stream. This property is written as a <CODE>'strn'</CODE> chunk. </TD>
+</TR>
+</TABLE><BR>
+
+<P>If the filter is running or paused, the <B>IPropertyBag::Write</B> method returns VFW_E_WRONG_STATE.</P>
+
+<P class=blue><B>AVI 2.0 File Format Extensions</B></P>
+
+<P>DirectShow currently supports the following AVI 2.0 file format extensions: 
+
+<UL type=disc>
+	<LI>Increased AVI file size (greater than 1 GB) </LI>
+
+	<LI>Hierarchical indexing </LI>
+</UL>
+
+<P>For more information, see version 1.02 of the <I>OpenDML AVI File Format Extensions</I> published by the OpenDML AVI M-JPEG File Format Subcommittee, February 28, 1996. </P>
+
+</BODY>
+</HTML>

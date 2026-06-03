@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MediaLocator.FindMediaFile Method</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="findmediafilemedialocatorobject"></A><SUP></SUP>MediaLocator.FindMediaFile Method</H3>
+
+<P>The <B>MediaLocator.FindMediaFile</B> method searches for a file and, if successful, retrieves the path to the file.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><I>object.</I>FindMediaFile(
+    <I>Input</I> <B><I>As</I></B> <B>String,</B>
+    FilterString <B>As</B> <B>String,</B>
+    <I>pOutput</I> <B><I>As</I></B> <B>String,</B>
+    <I>Flags</I> <B><I>As</I></B> <B>Long</B>
+)
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>Input</I></P>
+
+<P class=indent>File name, including path, where the file was last known to reside. For source objects in the timeline, use the current media name.</P>
+
+<P class=dt><I>FilterString</I></P>
+
+<P class=indent>String containing pairs of filter strings formatted as required by the <B>lpstrFilter</B> member of the Microsoft® Win32® <B>OPENFILENAME</B> structure. The media locator uses this filter if it displays an <B>Open</B> dialog box.</P>
+
+<P class=dt><I>pOutput</I></P>
+
+<P class=indent>Variable that receives the actual path to the file, if it differs from the value contained in <I>Input</I> and if the method successfully locates the file.</P>
+
+<P class=dt><I>Flags</I></P>
+
+<P class=indent>Bitwise combination of zero or more of the following flags, from the <A HREF="filenamevalidationflags.htm">File Name Validation Flags</A>: 
+
+<UL type=disc>
+	<LI>SFN_VALIDATEF_NOFIND</LI>
+
+	<LI>SFN_VALIDATEF_POPUP</LI>
+
+	<LI>SFN_VALIDATEF_TELLME</LI>
+
+	<LI>SFN_VALIDATEF_USELOCAL</LI>
+</UL>
+
+<P class=blue><B>Error Codes</B></P>
+
+<P>If the method fails, an error is raised, and <B>Err.Number</B> can be set to one of the following values:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_FAIL</TD>
+<TD width=51%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_INVALIDARG</TD>
+<TD width=51%>Argument is invalid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the SFN_VALIDATEF_POPUP flag is specified and the media locator cannot locate the file, this method displays an <B>Open</B> dialog box for the user to locate the file. If the user cancels the dialog box, the method raises an E_FAIL error. Your application should catch this error using an On Error statement:</P>
+
+<PRE class=syntax><CODE>If Err.Number = &amp;H80004005 Then
+    ' Did not locate the file.
+End If
+</CODE></PRE>
+
+<P>If the SFN_VALIDATEF_POPUP flag is <I>not</I> specified, and the media locator cannot locate the file, the method raises an E_FAIL error without displaying the dialog box.</P>
+
+<P>The filter string for the <B>Open</B> dialog box, which is specified by the <I>FilterString</I> parameter, contains internal Null characters. For example, <CODE>Video\0*.avi\0\0</CODE>. You can use <B>Chr</B>(0) to specify the Null characters:</P>
+
+<PRE class=syntax><CODE>sNullStr = Chr(0)
+sFilterStr = "Video" + sNullStr + "*.avi" + sNullStr + sNullStr
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="medialocatorobject.htm"><B>MediaLocator</B> Object</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

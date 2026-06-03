@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Volume Texture Resources</TITLE>
+<META NAME="MS-HAID" CONTENT="volume_texture_resources_graphics"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="Direct3D, textures">
+<META NAME="MS-HKWD" CONTENT="textures [Graphics]">
+<META NAME="MS-HKWD" CONTENT="texture resources [Graphics]">
+<META NAME="MS-HKWD" CONTENT="volume texture resources [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="volume_texture_resources_graphics"></A>Volume Texture Resources</H3>
+
+<P>Volume textures are three-dimensional collections of pixels (texels) that can be used to paint a two-dimensional primitive such as a triangle or a line. Three-element texture coordinates are required for each vertex of a primitive that is to be textured with a volume. As the primitive is drawn, each contained pixel is filled with the color value from some pixel within the volume, in accordance with rules analogous to the two-dimensional texture case. Volumes are not rendered directly because there are no three-dimensional primitives that can be painted with them.</P>
+
+<P>You can use volume textures for special effects such as patchy fog, explosions, and so on.</P>
+
+<P>Volumes are organized into slices and can be thought of as <I>width </I>x <I>height</I> 2-D surfaces stacked to make a <I>width</I> x <I>height</I> x<I> depth</I> volume. Each slice is a single row. Volumes can have subsequent levels, in which the dimensions of each level are truncated to half the dimensions of the previous level. The illustration below gives an idea of what a volume texture with multiple levels looks like.</P>
+
+<P><IMG SRC="../../../../Art/level123.gif" ALT="" BORDER=0></P>
+
+
+<H4>Creating a Volume Texture</H4>
+<P>The code examples below show the steps required to use a volume texture.</P>
+
+<P>First, specify a custom vertex type that has three texture coordinates for each vertex, as shown in this code example.</P>
+
+<devlang value="cpp">
+<PRE>struct VOLUMEVERTEX
+{
+    FLOAT x, y, z;
+    DWORD color;
+    FLOAT tu, tv, tw;
+};
+
+#define D3DFVF_VOLUMEVERTEX (D3DFVF_XYZ|D3DFVF_DIFFUSE|
+                             D3DFVF_TEX1|D3DFVF_TEXCOORDSIZE3(0))
+</PRE>
+
+<P>Next, fill the vertices with data.</P>
+
+<PRE>VOLUMEVERTEX g_vVertices[4] =
+{
+    { 1.0f, 1.0f, 0.0f, 0xffffffff, 1.0f, 1.0f, 0.0f },
+    {-1.0f, 1.0f, 0.0f, 0xffffffff, 0.0f, 1.0f, 0.0f },
+    { 1.0f,-1.0f, 0.0f, 0xffffffff, 1.0f, 0.0f, 0.0f },
+    {-1.0f,-1.0f, 0.0f, 0xffffffff, 0.0f, 0.0f, 0.0f }
+};
+</PRE>
+
+<P>Now, create a vertex buffer and fill it with data from the vertices.</P>
+
+<P>The next step is to use the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvolumetexture.htm"><B>IDirect3DDevice8::CreateVolumeTexture</B></A> method to create a volume texture, as shown in this code example.</P>
+
+<PRE>LPDIRECT3DVOLUMETEXTURE8 volTexture;
+
+d3dDevice-&gt;CreateVolumeTexture( 8, 4, 4, 1, 0, D3DFMT_R8G8B8,
+                                D3DPOOL_MANAGED, &amp;volTexture );
+</PRE>
+
+<P>Before rendering the primitive, set the current texture to the volume texture created above. The code example below shows the entire rendering process for a strip of triangles.</P>
+
+<PRE>if( SUCCEEDED( d3dDevice-&gt;BeginScene() ) )
+{
+    // Draw the quad, with the volume texture.
+    d3dDevice-&gt;SetTexture( 0, pVolumeTexture );
+    d3dDevice-&gt;SetVertexShader( D3DFVF_VOLUMEVERTEX );
+    d3dDevice-&gt;SetStreamSource( 0, pVB, sizeof(VOLUMEVERTEX) );
+    d3dDevice-&gt;DrawPrimitive( D3DPT_TRIANGLESTRIP, 0, 2);
+
+   // End the scene.
+   d3dDevice-&gt;EndScene();
+}
+</PRE>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

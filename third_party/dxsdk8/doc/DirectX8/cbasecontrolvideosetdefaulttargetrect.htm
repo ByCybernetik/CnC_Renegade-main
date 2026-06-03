@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseControlVideo::SetDefaultTargetRect</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasecontrolvideosetdefaulttargetrect"></A><SUP></SUP>CBaseControlVideo::SetDefaultTargetRect</H3>
+
+<P>The <B>SetDefaultTargetRect</B> method sets the default target video rectangle (pure virtual). This is an internal member function that gets called when the source rectangle is reset. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>virtual HRESULT SetDefaultTargetRect(void) PURE;
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Derived classes should override this to reset the destination video rectangle. It is called from the <A HREF="cbasecontrolvideosetdefaultdestinationposition.htm"><B>CBaseControlVideo::SetDefaultDestinationPosition</B></A> member function. </P>
+
+<P>The following example demonstrates an implementation of this function in a derived class. </P>
+
+<PRE class=syntax><CODE>// This is called when you reset the default target rectangle.
+HRESULT CVideoText::SetDefaultTargetRect()
+{
+    VIDEOINFO *pVideoInfo = (VIDEOINFO *) m_pRenderer-&gt;m_mtIn.Format();
+    BITMAPINFOHEADER *pHeader = HEADER(pVideoInfo);
+    RECT TargetRect = {0,0,m_Size.cx,m_Size.cy};
+    m_pRenderer-&gt;m_DrawImage.SetTargetRect(&amp;TargetRect);
+    return NOERROR;
+}
+</CODE></PRE>
+
+<P>In this example, CVideoText is a class derived from <A HREF="cbasecontrolvideoclass.htm"><B>CBaseControlVideo</B></A>, m_pRenderer holds an object of a class derived from <A HREF="cbasevideorendererclass.htm"><B>CBaseVideoRenderer</B></A>, and the m_DrawImage data member, defined in the derived class, holds a <A HREF="cdrawimageclass.htm"><B>CDrawImage</B></A> object. The m_mtIn data member, also defined in the derived class, holds a <A HREF="cmediatypeclass.htm"><B>CMediaType</B></A> object with the media type of the input pin. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasecontrolvideoclass.htm"><B>CBaseControlVideo</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

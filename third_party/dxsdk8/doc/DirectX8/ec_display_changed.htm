@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>EC_DISPLAY_CHANGED</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ec_display_changed"></A><SUP></SUP>EC_DISPLAY_CHANGED</H3>
+
+<P>The display mode has changed.</P>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>lParam1 </I></P>
+
+<P class=indent>Pointer to the <A HREF="ipininterface.htm"><B>IPin</B></A> interface of the video renderer's input pin, or zero. </P>
+
+<P class=dt><I>lParam2 </I></P>
+
+<P class=indent>Zero. </P>
+
+<P class=blue><B>Default Action</B></P>
+
+<P>The filter graph manager temporarily stops the graph, and then disconnects and reconnects the video renderer. It does not pass the event to the application.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Video renderers can send this event in response to a WM_DISPLAYCHANGE message. The WM_DISPLAYCHANGE message indicates that the user has changed the display resolution.</P>
+
+<P>During pin connection, most video renderers pick a format based on the current display mode. If the display mode changes, the video renderer might need to choose another format. By sending this message, the renderer signals to the filter graph manager that it needs to be reconnected. During the reconnection, the renderer can select a new format. If the reconnection fails, the filter graph manager sends an <A HREF="ec_errorabort.htm">EC_ERRORABORT</A> event to the application.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="eventnotificationcodes.htm">Event Notification Codes</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

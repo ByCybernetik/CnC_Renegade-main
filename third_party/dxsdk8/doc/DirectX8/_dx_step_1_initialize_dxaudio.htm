@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 1: Initialize</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_step_1_initialize_dxaudio"></A><SUP></SUP>Step 1: Initialize</H1>
+
+<P>The following includes are needed for any application that uses the DirectMusic API. Including Dmusici.h also cause the other necessary header files for DirectMusic and DirectSound to be included.</P>
+
+<PRE class=syntax><CODE>#define INITGUID
+#include &lt;dmusici.h&gt;
+</CODE></PRE>
+
+<P>The tutorial uses three interface pointers, which are declared as follows:</P>
+
+<PRE class=syntax><CODE>IDirectMusicLoader8*  g_pLoader   = NULL;
+IDirectMusicPerformance8* g_pPerformance  = NULL;
+IDirectMusicSegment8*   g_pSegment  = NULL;
+</CODE></PRE>
+
+<P>All the code in this simple application is included in the <B>WinMain</B> function. The application has no main window, so it can proceed straight to the creation of COM and two objects: the loader and the performance:.</P>
+
+<PRE class=syntax><CODE>INT APIENTRY WinMain( HINSTANCE hInst, HINSTANCE hPrevInst, 
+  LPSTR pCmdLine, INT nCmdShow )
+{
+  CoInitialize(NULL);
+  
+  CoCreateInstance(CLSID_DirectMusicLoader, NULL, 
+       CLSCTX_INPROC, IID_IDirectMusicLoader8,
+       (void**)&amp;g_pLoader);
+
+  CoCreateInstance(CLSID_DirectMusicPerformance, NULL,
+       CLSCTX_INPROC, IID_IDirectMusicPerformance8,
+       (void**)&amp;g_pPerformance );
+</CODE></PRE>
+
+<P>The next step is to initialize the performance and the synthesizer. The <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A> method performs the following tasks:
+
+<UL type=disc>
+	<LI>Creates a DirectMusic and a DirectSound object. In most cases you don't need an interface to those objects, and you can pass NULL in the first two parameters.</LI>
+
+	<LI>Associates an application window with the DirectSound object. Normally the handle of the main application window is passed as the third parameter, but the tutorial application doesn't have a window, so it passes NULL instead.</LI>
+
+	<LI>Sets up a default audiopath of a standard type. The tutorial requests a path of type DMUS_APATH_SHARED_STEREOPLUSREVERB, which is suitable for music.</LI>
+
+	<LI>Allocates a number of <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr> to the audiopath. Wave files require only a single performance channel, and MIDI files require up to 16. Segments created in DirectMusic Producer might need more. No harm is done by asking for extra channels.</LI>
+
+	<LI>Specifies capabilities and resources of the synthesizer. This can be done in one of two ways: by setting flags or by supplying a <A HREF="_dx_dmus_audioparams_dxaudio.htm"><B>DMUS_AUDIOPARAMS</B></A> structure with more detailed information. Most applications set the DMUS_AUDIOF_ALL flag and let DirectMusic create the synthesizer with default parameters.</LI>
+</UL>
+
+<P>In the tutorial, the call to <B>InitAudio</B> is very simple:</P>
+
+<PRE class=syntax><CODE>  g_pPerformance-&gt;InitAudio( 
+    NULL,      // IDirectMusic interface not needed.
+    NULL,      // IDirectSound interface not needed.
+    NULL,      // Window handle.
+    DMUS_APATH_SHARED_STEREOPLUSREVERB,  // Default audiopath type.
+    64,        // Number of performance channels.
+    DMUS_AUDIOF_ALL,   // Features on synthesizer.
+    NULL       // Audio parameters; use defaults.
+  );
+</CODE></PRE>
+
+<P>Next: <A HREF="_dx_step_2_load_a_file_dxaudio.htm">Step 2: Load a File</A></P>
+
+</BODY>
+</HTML>

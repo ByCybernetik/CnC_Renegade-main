@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Media Buffer Objects</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="mediabufferobjects"></A><SUP></SUP>Media Buffer Objects</H1>
+
+<P>DirectX Media Objects (DMOs) manage buffer memory using a COM object that supports the <A HREF="imediabufferinterface.htm"><B>IMediaBuffer</B></A> interface, called a media buffer. </P>
+
+<P>Media buffers serve a function similar to media samples in DirectShow, except that media samples are created and managed by an allocator object, which itself is provided by a filter. With DMOs, the client of the DMO is responsible for creating the media buffer object. </P>
+
+<P>The following code show an minimal implementation of a media buffer object. </P>
+
+<PRE class=syntax><CODE>//  CMediaBuffer object
+#include &lt;new&gt;
+#include &lt;dmo.h&gt;
+class CMediaBuffer : public IMediaBuffer
+{
+private:
+    DWORD        m_cbLength;
+    const DWORD  m_cbMaxLength;
+    LONG         m_cRef;
+    BYTE         *m_pbData;
+
+public:
+    CMediaBuffer(DWORD cbMaxLength) :
+        m_cRef(0),
+        m_cbMaxLength(cbMaxLength),
+        m_cbLength(0),
+        m_pbData(NULL)
+    {
+        m_pbData = new BYTE[cbMaxLength];
+        if (!m_pbData) throw std::bad_alloc();
+    }
+
+    ~CMediaBuffer()
+    {
+        if (m_pbData) {
+            delete [] m_pbData;
+        }
+    }
+
+    // Creation function
+    static HRESULT CreateBuffer(long cbMaxLength, REFIID iid, void **ppUnk)
+    {
+        try {
+            CMediaBuffer *pBuffer = new CMediaBuffer(cbMaxLength);
+            return pBuffer-&gt;QueryInterface(iid, ppUnk);
+        }
+        catch (std::bad_alloc)
+        {
+            return E_OUTOFMEMORY;
+        }
+    }
+
+    // IUnknown methods
+    STDMETHODIMP QueryInterface(REFIID riid, void **ppv)
+    {
+        if (ppv == NULL) {
+            return E_POINTER;
+        }
+        if (riid == IID_IMediaBuffer || riid == IID_IUnknown) {
+            *ppv = static_cast&lt;IMediaBuffer *&gt;(this);
+            AddRef();
+            return S_OK;
+        }
+        *ppv = NULL;
+        return E_NOINTERFACE;
+    }
+
+    STDMETHODIMP_(ULONG) AddRef()
+    {
+        return InterlockedIncrement(&amp;m_cRef);
+    }
+
+    STDMETHODIMP_(ULONG) Release()
+    {
+        LONG lRef = InterlockedDecrement(&amp;m_cRef);
+        if (lRef == 0) {
+            delete this;
+        }
+        return lRef;
+    }
+
+    // IMediaBuffer methods
+    STDMETHODIMP SetLength(DWORD cbLength)
+    {
+        if (cbLength &gt; m_cbMaxLength) {
+            return E_INVALIDARG;
+        } else {
+            m_cbLength = cbLength;
+            return S_OK;
+        }
+    }
+
+    STDMETHODIMP GetMaxLength(DWORD *pcbMaxLength)
+    {
+        if (pcbMaxLength == NULL) {
+            return E_POINTER;
+        }
+        *pcbMaxLength = m_cbMaxLength;
+        return S_OK;
+    }
+
+    STDMETHODIMP GetBufferAndLength(BYTE **ppbBuffer, DWORD *pcbLength)
+    {
+        if (ppbBuffer == NULL || pcbLength == NULL) {
+            return E_POINTER;
+        }
+        *ppbBuffer = m_pbData;
+        *pcbLength = m_cbLength;
+        return S_OK;
+    }
+};
+</CODE></PRE>
+
+</BODY>
+</HTML>

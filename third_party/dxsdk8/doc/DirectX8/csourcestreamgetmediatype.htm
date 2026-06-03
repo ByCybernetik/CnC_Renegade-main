@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CSourceStream::GetMediaType</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="csourcestreamgetmediatype"></A><SUP></SUP>CSourceStream::GetMediaType</H3>
+
+<P>The <B>GetMediaType</B> method retrieves a preferred media type.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT GetMediaType(
+</B>    <B>int</B> <I>iPosition</I><B>,</B>
+    <B>CMediaType</B> <I>*pMediaType</I>
+<B>);</B>
+
+<B>virtual HRESULT GetMediaType(</B>
+    <B>CMediaType</B> <I>*pMediaType</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>iPosition</I></P>
+
+<P class=indent>Zero-based index value.</P>
+
+<P class=dt><I>pMediaType</I></P>
+
+<P class=indent>Pointer to a <A HREF="cmediatypeclass.htm"><B>CMediaType</B></A> object that receives the media type.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the <B>HRESULT</B> values shown in the following table. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_S_NO_MORE_ITEMS</TD>
+<TD width=51%>Index out of range.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_INVALIDARG</TD>
+<TD width=51%>Index less than zero.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_UNEXPECTED</TD>
+<TD width=51%>Unexpected error.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>There are two versions of this method. One version overrides the <A HREF="cbasepingetmediatype.htm"><B>CBasePin::GetMediaType</B></A> method and takes an index value as a parameter. The other version is designed to retrieve a single media type, so it lacks the index parameter.</P>
+
+<P>The single-parameter method returns E_UNEXPECTED. The two-parameter method checks that the <I>iPosition</I> parameter is 1, and then calls the single-parameter version. Depending on the number of media types the pin supports, you must override one of these methods:
+
+<UL type=disc>
+	<LI>If the pin supports exactly one media type, override the single-parameter version. Fill in the media type that the pin supports.</LI>
+
+	<LI>If the pin supports more than one media type, override the two-parameter version. Also override the <A HREF="csourcestreamcheckmediatype.htm"><B>CSourceStream::CheckMediaType</B></A> method.</LI>
+</UL>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="csourcestreamclass.htm"><B>CSourceStream</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DSEFFECTDESC</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dseffectdesc_dxaudio"></A><SUP></SUP>DSEFFECTDESC</H1>
+
+<P>The <B>DSEFFECTDESC</B> structure describes an effect associated with a buffer.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DSEFFECTDESC {
+  DWORD      dwSize;
+  DWORD      dwFlags;
+  GUID       guidDSFXClass;
+  DWORD_PTR  dwReserved1;
+  DWORD_PTR  dwReserved2
+} DSEFFECTDESC, *LPDSEFFECTDESC;
+ 
+typedef const DSEFFECTDESC *LPCDSEFFECTDESC;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of the structure, in bytes.</P>
+
+<P class=dt><B>dwFlags</B></P>
+
+<P class=indent>Flags. Can be zero or one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Value</B></TD>
+<TD class=blue width=65%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=35%>DSFX_LOCHARDWARE</TD>
+<TD width=65%>Effect must be in hardware. If the effect is not available in hardware, <A HREF="_dx_idirectsoundbuffer8_setfx_dxaudio.htm"><B>IDirectSoundBuffer8::SetFX</B></A> raises an error. Because DirectX 8.0 does not support hardware acceleration of effects, this flag should not be used.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=35%>DSFX_LOCSOFTWARE</TD>
+<TD width=65%>Effect must be in software, even if the hardware supports acceleration of <B>guidDSFXClass</B>. If the effect is not available in software, <B>SetFX</B> raises an error. In DirectX 8.0, all effects are in software regardless of whether this flag is set.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>guidDSFXClass</B></P>
+
+<P class=indent>Class identifier of the effect. The following standard effect classes are defined.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Value</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>GUID_DSFX_STANDARD_CHORUS</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>GUID_DSFX_STANDARD_COMPRESSOR</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>GUID_DSFX_STANDARD_DISTORTION</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>GUID_DSFX_STANDARD_ECHO</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>GUID_DSFX_STANDARD_FLANGER</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>GUID_DSFX_STANDARD_GARGLE</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>GUID_DSFX_STANDARD_I3DL2REVERB</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>GUID_DSFX_STANDARD_PARAMEQ</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>GUID_DSFX_WAVES_REVERB </TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwReserved1</B></P>
+
+<P class=indent>Reserved for future use.</P>
+
+<P class=dt><B>dwReserved2</B></P>
+
+<P class=indent>Reserved for future use.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If <B>dwFlags</B> is zero, the effect is placed in hardware if possible. If the hardware does not support the effect, software is used. If the effect is not available at all, the call to <B>SetFX</B> fails.</P>
+
+<P>An effect of class GUID_DSFX_WAVES_REVERB can be set only on a buffer that has a 16-bit audio format.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in Dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_dsbcaps_dxaudio.htm"><B>DSBCAPS</B></A></LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_setfx_dxaudio.htm"><B>IDirectSoundBuffer8::SetFX</B></A></LI>
+
+	<LI><A HREF="_dx_using_effects_dxaudio.htm">Using Effects</A></LI>
+</UL>
+
+</BODY>
+</HTML>

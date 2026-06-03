@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMTimecodeReader::GetTCRMode</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamtimecodereadergettcrmode"></A><SUP></SUP>IAMTimecodeReader::GetTCRMode</H3>
+
+<P>The <B>GetTCRMode</B> method retrieves the timecode reader's properties. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetTCRMode(
+  long</B> <I>Param</I><B>,</B>
+<B>  long</B> <B>*</B><I>pValue</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>Param</I></P>
+
+<P class=indent>[in] Timecode reader property to get (either ED_TCR_SOURCE or ED_TCR_NOTIFY_ENABLE). </P>
+
+<P class=dt><I>pValue</I></P>
+
+<P class=indent>[out] Pointer to the value of the requested timecode reader property. If <I>Param</I> is set to ED_TCR_NOTIFY_ENABLE, then this parameter will return OATRUE&#0151;meaning that notifications are enabled&#0151;or OAFALSE. If <I>Param</I> is set to ED_TCR_SOURCE, then this value must be one of the following. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TCR_CT </TD>
+<TD width=50%>Control track </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TCR_LTC </TD>
+<TD width=50%>Linear timecode </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TCR_VITC </TD>
+<TD width=50%>Vertical interval timecode </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TCR_LAST_VALUE </TD>
+<TD width=50%>Last read value </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT </B>value that depends on the implementation of the interface.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Linear timecode is recorded on an analog audio track as a bi-phase mark -encoded signal. Each timecode frame is one video frame time in duration. </P>
+
+<P>Vertical timecode is usually stored in two lines of a video signal's vertical interval, somewhere between lines 11 and 20. </P>
+
+<P>Control track is a once-per-frame signal recorded on a special track on a tape. The head and drive servo mechanisms use it to keep everything locked. It is also used to drive the counter on machines without timecode capability, and can optionally be used on machines equipped with a timecode reader.</P>
+
+<P>Note that ED_TCR_LAST_VALUE is used when implementing timecode notification because the application does not want to initiate another timecode request to the external device. This method is not recommended for frame-accurate applications because of multithreading issues. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamtimecodereaderinterface.htm"><B>IAMTimecodeReader</B> Interface</A></LI>
+
+	<LI><A HREF="iamtimecodereadersettcrmode.htm"><B>IAMTimecodeReader::SetTCRMode</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

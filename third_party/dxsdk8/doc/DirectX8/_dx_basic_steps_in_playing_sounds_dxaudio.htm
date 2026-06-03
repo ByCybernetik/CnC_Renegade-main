@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Basic Steps in Playing Sounds</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_basic_steps_in_playing_sounds_dxaudio"></A><SUP></SUP>Basic Steps in Playing Sounds</H1>
+
+<P>If you understand the fundamentals outlined in <A HREF="_dx_basic_concepts_of_directx_audio_dxaudio.htm">Basic Concepts of DirectX Audio</A>, you're ready to implement a rudimentary soundtrack in an application. After learning these few simple steps, you can go on to explore other parts of the API that will give you as much control over the soundtrack as you need.</P>
+
+<P>This topic gives an overview of the necessary steps, without getting into the coding details. For sample code, see <A HREF="_dx_tutorial_1_playing_audio_files_dxaudio.htm">Tutorial 1: Playing Audio Files</A>.</P>
+
+<P>To produce a sound, an application needs to do the following:</P>
+
+<H3>1. Initialize COM</H3>
+
+<P>There are no helper functions for creating DirectMusic objects, so you need to call <B>CoInitializeEx</B> to initialize COM.</P>
+
+<H3>2. Create and initialize the performance</H3>
+
+<P>Most applications have a single performance object. You create it by calling <B>CoCreateInstance</B> and obtaining the <A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A> interface. Then call <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A>. This method can set up a default audiopath.</P>
+
+<H3>3. Create the loader</H3>
+
+<P>Using <B>CoCreateInstance</B>, obtain an <A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A> interface. You need to do this only once, and you should keep the same loader object for the life of the application.</P>
+
+<H3>4. Load a segment</H3>
+
+<P>Call <A HREF="_dx_idirectmusicloader8_setsearchdirectory_dxaudio.htm"><B>IDirectMusicLoader8::SetSearchDirectory</B></A> so the loader can find the data files. Then call <A HREF="_dx_idirectmusicloader8_getobject_dxaudio.htm"><B>IDirectMusicLoader8::GetObject</B></A> to load a segment from a file or resource and obtain its <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> interface. </P>
+
+<H3>5. Download the band</H3>
+
+<P>Download <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> data to the synthesizer so that instruments can play. Wave files also must be downloaded. The simplest way to do this is by calling <A HREF="_dx_idirectmusicsegment8_download_dxaudio.htm"><B>IDirectMusicSegment8::Download</B></A>.</P>
+
+<H3>6. Play the segment</H3>
+
+<P>Pass the segment pointer to <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A>.</P>
+
+<P>For a more detailed look at this process, see the following topics:
+
+<UL type=disc>
+	<LI><A HREF="_dx_loading_audio_data_dxaudio.htm">Loading Audio Data</A></LI>
+
+	<LI><A HREF="_dx_playing_sounds_dxaudio.htm">Playing Sounds</A></LI>
+</UL>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>It is also possible to play wave sounds using only the DirectSound interfaces. However, doing so requires you to parse the data source yourself and handle the streaming of data to buffers. For more information, see <A HREF="_dx_wave_playback_in_directsound_dxaudio.htm">Wave Playback in DirectSound</A>.</P>
+
+</BODY>
+</HTML>

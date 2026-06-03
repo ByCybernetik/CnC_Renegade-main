@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_IO_STYLECURVE</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_io_stylecurve_dxaudio"></A><SUP></SUP>DMUS_IO_STYLECURVE</H1>
+
+<P>The <B>DMUS_IO_STYLECURVE</B> structure contains information about a <nobr><a ID="PopUp" HREF="#directxaudio:curve" CLASS="PopLink"><U>curve</U></a></nobr> in a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr>. Used in the <A HREF="_dx_style_form_dxaudio.htm">Style Form</A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_IO_STYLECURVE {
+  MUSIC_TIME  mtGridStart;
+  DWORD   dwVariation;
+  MUSIC_TIME  mtDuration;
+  MUSIC_TIME  mtResetDuration;
+  short   nTimeOffset;
+  short   nStartValue;
+  short   nEndValue;
+  short   nResetValue; 
+  BYTE    bEventType;
+  BYTE    bCurveShape;
+  BYTE    bCCData;
+  BYTE    bFlags;
+  WORD    wParamType;
+  WORD    wMergeIndex;
+} DMUS_IO_STYLECURVE;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>mtGridStart</B></P>
+
+<P class=indent>Offset, in grids, at which the curve occurs.</P>
+
+<P class=dt><B>dwVariation</B></P>
+
+<P>Variations that this curve belongs to. Each bit corresponds to one of 32 variations. </P>
+
+<P class=dt><B>mtDuration</B></P>
+
+<P class=indent>Duration of the curve.</P>
+
+<P class=dt><B>mtResetDuration</B></P>
+
+<P class=indent>Time after the curve is finished during which a reset can occur.</P>
+
+<P class=dt><B>nTimeOffset</B></P>
+
+<P class=indent>Offset from <B>mtGridStart</B> at which the curve occurs. See the Remarks for <A HREF="_dx_dmus_io_style_anticipation_dxaudio.htm"><B>DMUS_IO_STYLE_ANTICIPATION</B></A>.</P>
+
+<P class=dt><B>nStartValue</B></P>
+
+<P class=indent>Start value.</P>
+
+<P class=dt><B>nEndValue</B></P>
+
+<P class=indent>End value.</P>
+
+<P class=dt><B>nResetValue</B></P>
+
+<P class=indent>Reset value, set upon a flush or invalidation during the time specified by <B>mtResetDuration</B>.</P>
+
+<P class=dt><B>bEventType</B></P>
+
+<P class=tl>Type of curve. See <A HREF="_dx_dmus_io_curve_item_dxaudio.htm"><B>DMUS_IO_CURVE_ITEM</B></A>.</P>
+<P class=dt><B>bCurveShape</B></P>
+
+<P class=indent>Shape of curve. See <A HREF="_dx_dmus_io_curve_item_dxaudio.htm"><B>DMUS_IO_CURVE_ITEM</B></A>.</P>
+
+<P class=dt><B>bCCData</B></P>
+
+<P class=indent>CC number if this is a control change type.</P>
+
+<P class=dt><B>bFlags</B></P>
+
+<P class=indent>Set to DMUS_CURVE_RESET if the <B>nResetValue</B> must be set when an invalidation occurs because of a transition. If 0, the curve stays permanently at the new value. All other bits are reserved.</P>
+
+<P class=dt><B>wParamType</B></P>
+
+<P class=indent><nobr><a ID="PopUp" HREF="#directxaudio:registered_parameter_number__rpn_" CLASS="PopLink"><U>RPN</U></a></nobr> or <nobr><a ID="PopUp" HREF="#directxaudio:nonregistered_parameter_number__nrpn_" CLASS="PopLink"><U>NRPN</U></a></nobr> parameter number.</P>
+
+<P class=dt><B>wMergeIndex</B></P>
+
+<P class=indent>Merge index. Supported for mod wheel, reverb send, chorus send, pitch bend, volume, and expression controllers.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicf.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_dmus_curve_pmsg_dxaudio.htm"><B>DMUS_CURVE_PMSG</B></A></LI>
+
+	<LI><A HREF="_dx_dmus_io_curve_item_dxaudio.htm"><B>DMUS_IO_CURVE_ITEM</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

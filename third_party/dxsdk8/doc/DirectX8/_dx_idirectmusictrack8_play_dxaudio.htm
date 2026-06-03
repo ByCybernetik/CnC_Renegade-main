@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicTrack8::Play</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusictrack8_play_dxaudio"></A><SUP></SUP>IDirectMusicTrack8::Play</H3>
+
+<P>The <B>Play </B>method causes the track to play. It performs any work that the track must do when the segment is played, such as creating and sending messages.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Play(
+  void*</B> <I>pStateData</I><B>, </B>
+<B>  MUSIC_TIME</B> <I>mtStart</I><B>,</B>
+<B>  MUSIC_TIME</B> <I>mtEnd</I><B>,</B>
+<B>  MUSIC_TIME</B> <I>mtOffset</I>
+<B>  DWORD</B> <I>dwFlags</I><B>, </B>
+<B>  IDirectMusicPerformance*</B> <I>pPerf</I><B>, </B>
+<B>  IDirectMusicSegmentState*</B> <I>pSegSt</I><B>,</B>
+<B>  DWORD</B> <I>dwVirtualID</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pStateData</I></P>
+
+<P class=indent>Pointer to state data from the <A HREF="_dx_idirectmusictrack8_initplay_dxaudio.htm"><B>IDirectMusicTrack8::InitPlay</B></A> method. The format and use of the data is specific to the track.</P>
+
+<P class=dt><I>mtStart</I></P>
+
+<P class=indent>Start time.</P>
+
+<P class=dt><I>mtEnd</I></P>
+
+<P class=indent>End time.</P>
+
+<P class=dt><I>mtOffset</I></P>
+
+<P class=indent>Offset to add to all messages sent to <A HREF="_dx_idirectmusicperformance8_sendpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::SendPMsg</B></A>.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>Flags that indicate the state of this call. See <A HREF="_dx_dmus_trackf_flags_dxaudio.htm"><B>DMUS_TRACKF_FLAGS</B></A>. A value of 0 indicates that this call to <B>Play</B> continues playback from the previous call.</P>
+
+<P class=dt><I>pPerf</I></P>
+
+<P class=indent>Performance used to allocate and send messages.</P>
+
+<P class=dt><I>pSegSt</I></P>
+
+<P class=indent>Segment state that this track belongs to. The <B>IDirectMusicSegmentState8::QueryInterface</B> method can be called to obtain an <A HREF="_dx_idirectmusicgraph8_dxaudio.htm"><B>IDirectMusicGraph8</B></A> interface&#0151;to call <A HREF="_dx_idirectmusicgraph8_stamppmsg_dxaudio.htm"><B>IDirectMusicGraph8::StampPMsg</B></A>, for instance.</P>
+
+<P class=dt><I>dwVirtualID</I></P>
+
+<P class=indent>Virtual identifier of the track. This value must be put in the <B>dwVirtualTrackID</B> member of any message (see <A HREF="_dx_dmus_pmsg_dxaudio.htm"><B>DMUS_PMSG</B></A>) that is sent by <A HREF="_dx_idirectmusicperformance8_sendpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::SendPMsg</B></A>.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value can be S_OK or <A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_s_end_dxaudio">DMUS_S_END</A>.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_not_init_dxaudio">DMUS_E_NOT_INIT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the track is empty, the method returns DMUS_S_END.</P>
+
+<P>Tracks generate messages in a medium-priority thread. You can call time-consuming functions, such as code to stream data from a file, from within a track's <B>Play</B> method. However, be sure to follow the guidelines for safe multithreading.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmplugin.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusictrack8_dxaudio.htm"><B>IDirectMusicTrack8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusictrack8_playex_dxaudio.htm"><B>IDirectMusicTrack8::PlayEx</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

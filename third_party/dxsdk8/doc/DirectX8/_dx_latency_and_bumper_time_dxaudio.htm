@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Latency and Bumper Time</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_latency_and_bumper_time_dxaudio"></A><SUP></SUP>Latency and Bumper Time</H3>
+
+<P>Latency is the delay between the time at which the port receives a message and the time at which it has synthesized enough of a wave to play. The <A HREF="_dx_idirectmusicperformance8_getlatencytime_dxaudio.htm"><B>IDirectMusicPerformance8::GetLatencyTime</B></A> method retrieves the current time plus the latency for the performance as a whole. This is the largest value returned by any of the ports' latency clocks. </P>
+
+<P>The bumper is an extra amount of time allotted for code to run between the time that an event is put into the port buffer and the time that the port starts to process it. By default, the bumper length is 50 milliseconds. An application can change this value by using the <A HREF="_dx_idirectmusicperformance8_setbumperlength_dxaudio.htm"><B>IDirectMusicPerformance8::SetBumperLength</B></A> method, and retrieve the current value by calling <A HREF="_dx_idirectmusicperformance8_getbumperlength_dxaudio.htm"><B>IDirectMusicPerformance8::GetBumperLength</B></A>.</P>
+
+<P>Here's an example of how latency time and bumper time are combined. Suppose an event is supposed to play at 10,000 milliseconds (ms). The latency of the port is known to be 100 ms, and the bumper length is at its default value of 50 ms. The performance therefore places the message into the port buffer at 9,850 ms.</P>
+
+<P>Any tools that alter the time of messages must take latency and bumper time into account. If a tool stamps a message with a time that is already past the latency time, the note or other event will not play at the correct time.</P>
+
+<P>Once a message has been placed in the port buffer, it no longer belongs to the performance and cannot be stopped from playing by using the <A HREF="_dx_idirectmusicperformance8_invalidate_dxaudio.htm"><B>IDirectMusicPerformance8::Invalidate</B></A> method or by stopping the segment. The first message that can be invalidated has a time stamp equal to or greater than the current time plus the latency time and the bumper time. This value can be retrieved by using the <A HREF="_dx_idirectmusicperformance8_getqueuetime_dxaudio.htm"><B>IDirectMusicPerformance8::GetQueueTime</B></A> method.</P>
+
+<P>The following diagram, not to scale, illustrates the relationship of the times and durations retrieved by various methods. The current time is at the left, and the last time for which messages have been prepared is at the right. Remember that prepare time is only an approximation of the total timespan of messages in the queue at any given moment.</P>
+
+<P><IMG SRC="dmtiming.gif" ALT="Playback times" BORDER=0></P>
+
+</BODY>
+</HTML>

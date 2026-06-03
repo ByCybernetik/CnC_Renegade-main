@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8LobbyClient::ConnectApplication</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8lobbyclient_connectapplication_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="ConnectApplication (IDirectPlay8LobbyClient) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8lobbyclient_connectapplication_dplay"></A>IDirectPlay8LobbyClient::ConnectApplication</H1>
+
+<P>Connects a lobby-enabled application to the session specified in the <A HREF="../../Structs/dpl_connect_info.htm"><B>DPL_CONNECT_INFO</B></A> structure. If the application is not running, this method can be used to launch the application.</P>
+
+<P>When the connection is successfully established, the lobbied application generates a <A HREF="../../Messages/dpl_msgid_connect.htm"><B>DPL_MSGID_CONNECT</B></A> system message to the message handler.</P>
+
+<PRE class=syntax><B>HRESULT ConnectApplication(
+DPL_CONNECT_INFO *const</B> <I>pdplConnectionInfo</I>,
+<B>const PVOID</B> <I>pvUserApplicationContext</I>,
+<B>DPNHANDLE *const</B> <I>phApplication</I>,
+<B>const DWORD</B> <I>dwTimeOut</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pdplConnectionInfo</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Structs/dpl_connect_info.htm"><B>DPL_CONNECT_INFO</B></A> structure, which describes the connection parameters, including the globally unique identifier (GUID) of the application to connect to.</DD>
+
+<DT><I>pvUserApplicationContext</I></DT>
+
+<DD>[in] Pointer to a context value, defined for the lobby client, that is passed in calls to the lobby client's message handler.</DD>
+
+<DT><I>phApplication</I></DT>
+
+<DD>[out] Pointer to a <B>DPNHANDLE</B> that specifies the application connect handle that is set if this method succeeds. This handle is used for further communication with the application. Additionally, this handle is used in the <I>phApplication</I> parameter in the <A HREF="idirectplay8lobbyclient_releaseapplication.htm"><B>IDirectPlay8LobbyClient::ReleaseApplication</B></A> method.</DD>
+
+<DT><I>dwTimeOut</I></DT>
+
+<DD>[in] Variable of type <B>DWORD</B> that specifies the number of milliseconds to wait for the connection to process.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Reserved. Must be 0.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_cantlaunchapplication_dplay">DPNERR_CANTLAUNCHAPPLICATION</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_timedout_dplay">DPNERR_TIMEDOUT</A></TD>
+</TR>
+
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_noconnection_dplay">DPNERR_NOCONNECTION</A></TD>
+</TR>
+
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_doesnotexist_dplay">DPNERR_DOESNOTEXIST</A></TD>
+</TR>
+</TABLE><BR>
+
+<h4>Remarks</h4>
+<p>When this method returns DPNERR_NOCONNECTION, the reason is usually that the application described in the <i>pdplConnectionInfo</i> parameter has not called <a href="../IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_setappavailable.htm">IDirectPlay8LobbiedApplication::SetAppAvailable</a>.</p>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplobby8.h.</P>
+
+</BODY>
+</HTML>

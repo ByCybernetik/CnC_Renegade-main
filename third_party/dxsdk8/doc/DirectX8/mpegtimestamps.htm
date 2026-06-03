@@ -1,0 +1,23 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MPEG Time Stamps</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="mpegtimestamps"></A><SUP></SUP>MPEG Time Stamps</H3>
+
+<P>When playing back MPEG-2 program streams, the MPEG-2 Splitter filter treats the first system clock reference it encounters as the time origin of any stream. This differs from the <A HREF="mpeg1streamsplitterfilter.htm">MPEG-1 Stream Splitter</A>, which uses presentation time stamps. The <A HREF="iamparsegetparsetime.htm"><B>IAMParse::GetParseTime</B></A> method returns the (possibly estimated) stream system clock time for the data it has processed. </P>
+
+<P>If the MPEG-2 splitter filter encounters an input sample with the discontinuity property set (the discontinuity property can be set by using <A HREF="imediasamplesetdiscontinuity.htm"><B>IMediaSample::SetDiscontinuity</B></A> or <A HREF="imediasample2setproperties.htm"><B>IMediaSample2::SetProperties</B></A>), it skips data until it finds the first pack in the data and adjusts its time stamps so that the system clock reference (SCR) for that pack is considered identical to the SCR time before the discontinuity. If the SCR clock appears either to jump backward or to jump forward by more than a second, then (in line with the MPEG-2 program stream specification), this is also treated as a clock discontinuity and the apparent clock discrepancy is subtracted from the time stamps passed to downstream filters. </P>
+
+</BODY>
+</HTML>

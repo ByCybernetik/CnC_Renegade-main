@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 2. Select a Capture Device</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="step2selectacapturedevice"></A><SUP></SUP>Step 2. Select a Capture Device</H3>
+
+<P>The second step is to select a capture device, by using the <A HREF="systemdeviceenumerator.htm">System Device Enumerator</A>. For more information, see <A HREF="usingthesystemdeviceenumerator.htm">Using the System Device Enumerator</A>. The following code example enumerates the video capture devices and chooses the first device in the enumeration sequence:</P>
+
+<PRE class=syntax><CODE>// Create the system device enumerator.
+ICreateDevEnum *pDevEnum = NULL;
+CoCreateInstance(CLSID_SystemDeviceEnum, NULL, CLSCTX_INPROC, 
+    IID_ICreateDevEnum, (void **)&amp;pDevEnum);
+
+// Create an enumerator for video capture devices.
+IEnumMoniker *pClassEnum = NULL;
+pDevEnum-&gt;CreateClassEnumerator(CLSID_VideoInputDeviceCategory, &amp;pClassEnum, 0);
+
+ULONG cFetched;
+IMoniker *pMoniker = NULL;
+IBaseFilter *pSrc = NULL;
+if (pClassEnum-&gt;Next(1, &amp;pMoniker, &amp;cFetched) == S_OK)
+{
+    // Bind the first moniker to a filter object.
+    pMoniker-&gt;BindToObject(0, 0, IID_IBaseFilter, (void**)&amp;pSrc);
+    pMoniker-&gt;Release();
+}
+pClassEnum-&gt;Release();
+pDevEnum-&gt;Release();
+</CODE></PRE>
+
+<P>It would be more typical to have the user choose a device&#0151;for example, by displaying a list box with the names of available devices. To do this, call the <B>IMoniker::BindToStorage</B> method to obtain a property bag for the device moniker, and call the <B>IPropertyBag::Read</B> method to retrieve the device's friendly name. For more information, see <A HREF="usingthesystemdeviceenumerator.htm">Using the System Device Enumerator</A>.</P>
+
+<P>Now add the capture filter to the graph:</P>
+
+<PRE class=syntax><CODE>// pSrc is the capture filter from the previous code example.
+pGraph-&gt;AddFilter(pSrc, L"Video Capture");
+</CODE></PRE>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>A device that captures both audio and video appears in two categories: Audio Capture Sources and Video Capture Sources. After you select a device from one category, check the media types on the filter's output pins. If the device falls into both categories, don't add a second device. This also applies to digital video (DV) cameras that produce interleaved audio/video. </P>
+
+</BODY>
+</HTML>

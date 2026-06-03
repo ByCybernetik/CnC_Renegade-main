@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Declaring Filter Information</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="declarefilterinformation"></A><SUP></SUP>Declaring Filter Information</H3>
+
+<P>The first step is to declare the filter information, if needed. DirectShow defines the following structures for describing filters, pins, and media types: </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Structure</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="amoviesetup_filterstructure.htm"><B>AMOVIESETUP_FILTER</B></A></TD>
+<TD width=51%>Describes a filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="amoviesetup_pinstructure.htm"><B>AMOVIESETUP_PIN</B></A></TD>
+<TD width=51%>Describes a pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="amoviesetup_mediatypestructure.htm"><B>AMOVIESETUP_MEDIATYPE</B></A></TD>
+<TD width=51%>Describes a media type.</TD>
+</TR>
+</TABLE><BR>
+
+<P>These structures are nested. The <B>AMOVEIESETUP_FILTER</B> structure has a pointer to an array of <B>AMOVIESETUP_PIN</B> structures, and each of these has a pointer to an array of <B>AMOVEIESETUP_MEDIATYPE</B> structures. Taken together, these structures provide enough information for the <B>IFilterMapper2</B> interface to locate a filter. They are not a complete description of a filter. For example, if the filter creates multiple instances of the same pin, you should declare only one AMOVIESETUP_PIN structure for that pin. Also, a filter is not required to support every combination of media types that it registers; nor is required to register every media type that it supports.</P>
+
+<P>Declare the set-up structures as global variables within your DLL. The following example shows a filter with one output pin:</P>
+
+<PRE class=syntax><CODE>static const WCHAR g_wszName[] = L"Some Filter";
+
+AMOVIESETUP_MEDIATYPE sudMediaTypes[] = {
+    { &amp;MEDIATYPE_Video, &amp;MEDIASUBTYPE_RGB24 },
+    { &amp;MEDIATYPE_Video, &amp;MEDIASUBTYPE_RGB32 },
+};
+
+AMOVIESETUP_PIN sudOutputPin = {
+    L"",            // Obsolete, not used.
+    FALSE,          // Is this pin rendered?
+    TRUE,           // Is it an output pin?
+    FALSE,          // Can the filter create zero instances?
+    FALSE,          // Does the filter create multiple instances?
+    &amp;GUID_NULL,     // Obsolete.
+    NULL,           // Obsolete.
+    2,              // Number of media types.
+    sudMediaTypes   // Pointer to media types.
+};
+
+AMOVIESETUP_FILTER sudFilterReg = {
+    &amp;CLSID_SomeFilter,      // Filter CLSID.
+    g_wszName,              // Filter name.
+    MERIT_NORMAL,           // Merit.
+    1,                      // Number of pin types.
+    &amp;sudOutputPin           // Pointer to pin information.
+};
+</CODE></PRE>
+
+<P>The filter name is declared as a static global variable, because it will be used again elsewhere.</P>
+
+</BODY>
+</HTML>

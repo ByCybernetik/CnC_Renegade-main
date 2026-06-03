@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Making Band Changes Programmatically</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_making_band_changes_programmatically_dxaudio"></A><SUP></SUP>Making Band Changes Programmatically</H3>
+
+<P>Usually, the band track in a loaded segment will perform program changes. However, you can also do so manually. </P>
+
+<P>First create a secondary segment with a call to the<B> <A HREF="_dx_idirectmusicband8_createsegment_dxaudio.htm">IDirectMusicBand8::CreateSegment</A></B> method, and then play that segment by calling <A HREF="_dx_idirectmusicperformance8_playsegment_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegment</B></A> or <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A>. Typically, you would use DMUS_SEGF_MEASURE or DMUS_SEGF_GRID in the <I>dwFlags</I> parameter to ensure that the band change takes effect on an appropriate boundary.</P>
+
+<P>The following sample function creates a segment from a band and plays it. It is presumed that the instruments have been downloaded or that automatic downloading has been enabled.</P>
+
+<PRE class=syntax><CODE>HRESULT myPlayBand(
+  IDirectMusicBand8 *pBand,    // Pointer to a band object.
+  IDirectMusicPerformance8 *pPerf, // Performance to use the band.
+  REFERENCE_TIME rfTime,     // Time to play at.
+  DWORD dwFlags)       // Performance flags.
+{
+  IDirectMusicSegment *pSegment;
+ 
+// We don't need IDirectMusicSegment8, which we'd have to QI for. 
+ 
+  HRESULT hr = pBand-&gt;CreateSegment(&amp;pSegment);
+  if (SUCCEEDED(hr))
+  {
+    hr = pPerf-&gt;PlaySegment(pSegment,
+      dwFlags | DMUS_SEGF_SECONDARY,
+      rfTime,
+      NULL);
+    pSegment-&gt;Release();
+  }
+  return hr;
+}
+</CODE></PRE>
+
+<P>A performance can be playing instruments from more than one band at a time. For example, suppose your application is playing a primary segment using one band, and then plays a motif from a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> that has a different band. As long as the instruments in the two bands are mapped to different <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr>, no conflict arises. Note, though, that motif segments don't always have their own band tracks, so you might get silence from the motif's channels unless you first create a band segment and play it.</P>
+
+</BODY>
+</HTML>

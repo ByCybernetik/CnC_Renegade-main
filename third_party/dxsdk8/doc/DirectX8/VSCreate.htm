@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>Create a Vertex Shader</TITLE>
+    <META NAME="MS-HAID" CONTENT="create_a_vertex_shader_graphics"></META>
+    <SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+    <META NAME="MS-HKWD" CONTENT="Direct3D, VertexShaders">
+    <META NAME="MS-HKWD" CONTENT="VertexShaders [Graphics]">
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (version 1.0, 1.1)</TD></TR></TABLE>
+
+<H2><A NAME="create_a_vertex_shader_graphics"></A>Create a Vertex Shader</H2>
+
+<P>This example creates a vertex shader that applies a constant color to an object. The example will show the contents of the shader file as well as the code required in the application to set up the Microsoft&reg; Direct3D&reg; pipeline for the shader data.
+</P>
+
+<p><b>To create a vertex shader</b></p>
+<UL>
+	<LI>Step 1: Declare the vertex data</LI>	
+	<LI>Step 2: Design the shader functionality</LI>
+	<LI>Step 3: Check for vertex shader support</LI>
+	<LI>Step 4: Declare the shader registers</LI>	
+	<LI>Step 5: Create the shader</LI>
+	<LI>Step 6: Render the output pixels</LI>
+</UL>
+
+<P>If you already know how to build and run Direct3D samples, you can cut and paste code from this example into your existing application.
+</P>
+
+<H4>Step 1: Declare the vertex data</H4>
+<P>This example uses a quadrilateral that is made up of two triangles.  The vertex data will contain (x,y,z) position and a diffuse color. The <b>D3DFVF_CUSTOMVERTEX</b> macro is defined to match the vertex data. The vertex data is declared in a global array of vertices (g_Vertices). The four vertices are centered about the origin, and each vertex is given a different diffuse color.</P>
+
+<PRE>
+// Declare vertex data structure. 
+struct CUSTOMVERTEX
+{
+    FLOAT x, y, z;
+    DWORD diffuseColor;
+};
+// Declare custom FVF macro.
+#define D3DFVF_CUSTOMVERTEX (D3DFVF_XYZ|D3DFVF_DIFFUSE)
+
+// Declare the vertex position and diffuse color data.
+CUSTOMVERTEX g_Vertices[]=
+{
+    //  x        y      z     diffuse color
+    { -1.0f, -1.0f, 0.0f, 0xffff0000 },   // red   - bottom right
+    { +1.0f, -1.0f, 0.0f, 0xff00ff00 },   // green - bottom left
+    { +1.0f, +1.0f, 0.0f, 0xff0000ff },   // blue  - top left
+    { -1.0f, +1.0f, 0.0f, 0xffffff00 },   // red and green = yellow - top right
+};
+</PRE>
+
+<H4>Step 2: Design the shader functionality</H4>
+
+<P>This shader applies a constant color to each vertex. The shader file VertexShader.vsh follows:</P>
+
+<PRE>
+vs.1.0              // version instruction
+m4x4 oPos, v0, c0   // transform vertices by view/projection matrix
+mov oD0, c4         // load constant color
+</PRE>
+
+<P>This file contains three instructions.</P> 
+<P>The first instruction in a shader file must be the shader version declaration. This instruction (vs) declares the vertex shader version, which is 1.0 in this case.</P> 
+<P>The second instruction (m4x4) transforms the object vertices using the view/projection matrix. The matrix is loaded into four constant registers c0, c1, c2, c3 (as shown below).</P> 
+<P>The third instruction (mov) copies the  constant color in register c4 to the output diffuse color register oD0. This results in coloring the output vertices. 
+</P>
+
+<H4>Step 3: Check for vertex shader support</H4>
+
+<P>The device capability can be queried for vertex shader support before using a vertex shader.</P>
+
+<PRE>
+D3DCAPS8 caps;
+m_pd3dDevice->GetDeviceCaps(&caps);       // initialize m_pd3dDevice before using
+if( D3DSHADER_VERSION_MAJOR( caps.VertexShaderVersion ) < 1 )
+	return E_FAIL;
+</PRE>
+
+<P>
+The caps structure returns the functional capabilities of the hardware after <b>GetDeviceCaps</b> is called. Use the <b>D3DSHADER_VERSION_MAJOR</b> macro to test the supported version number. If the version number is less than 1.0, this call will fail. The result of this method should be used to control whether or not vertex shaders are invoked by an application.</P>
+
+<H4>Step 4: Declare the shader registers</H4>
+
+<P>The shader is created by declaring the shader registers and compiling the shader file. Once created, Direct3D returns a shader handle, which is an integer number that is used to identify the shader.</P>
+
+<PRE>
+// Create the shader declaration.
+DWORD dwDecl[] =
+{
+    D3DVSD_STREAM(0),
+    D3DVSD_REG(D3DVSDE_POSITION,  D3DVSDT_FLOAT3),
+    D3DVSD_REG( D3DVSDE_DIFFUSE, D3DVSDT_D3DCOLOR ),
+    D3DVSD_END()
+};
+</PRE>
+<devlang value="cpp">
+<p>The vertex declaration declares the mapping between input data streams and vertex buffers. Multiple streams can be declared in the shader declaration, up to the number specified in the <A HREF="../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>MaxStreams</B></A> cap. Vertex buffers are associated with input streams using <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/SetStreamSource.htm"><B>SetStreamSource</B></A> as illustrated in step 5.</p>
+</devlang>
+
+ 
+
+<H4>Step 5: Create the shader</H4>
+
+<P>The shader is assembled and created next.</P>
+
+<PRE>
+// Create the vertex shader.
+TCHAR        strPath[512];                      // location of the shader file
+LPD3DXBUFFER pCode;                             // assembled shader code
+DXUtil_FindMediaFile( strPath, _T("VertexShader.vsh") );
+D3DXAssembleShaderFromFile( strPath, 0, NULL, &pCode, NULL );  // assemble shader code
+m_pd3dDevice->CreateVertexShader( dwDecl, (DWORD*)pCode->GetBufferPointer(), &m_hVertexShader, 0 )))
+pCode->Release();
+</PRE>
+
+<devlang value="cpp">
+<P>Once the shader file is located, <A HREF="../../../Reference/CPP/D3DX/Functions/Shader/D3DXAssembleShaderFromFile.htm"><B>D3DXAssembleShaderFromFile</B></A> reads  and validates the shader instructions. <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/CreateVertexShader.htm"><B>CreateVertexShader</B></A> takes the shader declaration and the assembled instructions and creates the shader. It returns the shader handle, which is used to render the output.</P>
+</devlang>
+
+ 
+
+<p><B>CreateVertexShader</b> can be used to create programmable or fixed function shaders. Programmable shaders are generated if a pointer to a shader declaration is passed as the second parameter. Otherwise, a fixed function vertex shader is generated if NULL is passed as the second parameter.</p>
+
+<H4>Step 6: Render the output pixels</H4>
+
+<P>Here is an example of the code that could be used in the render loop to render the object, using the vertex shader. The render loop updates the vertex shader constants as a result of changes in the 3-D scene and draws the output vertices with a call to DrawPrimitive.</P>
+
+<PRE>
+// Turn lighting off. This is included for clarity but is not required.
+m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
+
+// Update vertex shader constants from view projection matrix data.
+D3DXMATRIX mat, matView, matProj;
+D3DXMatrixMultiply( &mat, &matView, &matProj );
+D3DXMatrixTranspose( &mat, &mat );
+m_pd3dDevice->SetVertexShaderConstant( 0, &mat, 4 );
+
+// Declare and define the constant vertex color.
+float color[4] = {0,1,0,0};
+m_pd3dDevice->SetVertexShaderConstant( 4, &color, 1 );
+
+// Render the output.
+m_pd3dDevice->SetStreamSource( 0, m_pQuadVB, sizeof(CUSTOMVERTEX) );
+m_pd3dDevice->SetVertexShader( m_hVertexShader );
+m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2 );
+</PRE>
+
+<P>Lighting is turned off just to make it clear that the vertex color is from the shader only. This statement is optional in this example.</P>
+
+<P>The view and projection matrixes contain camera position and orientation data. Getting updated data and updating the shader constant registers is included in the render loop because the scene might change between rendered frames.</P>
+
+<P>As usual, DrawPrimitive renders the output data using the vertex data provided from <b>SetStreamSource</b>. SetVertexShader is called to tell Direct3D to use the vertex shader. The result of the vertex shader is shown in the following image. It shows the constant color on the plane object.</P>
+
+<IMG SRC="../../../../Art/VSC4.jpg"></IMG>
+
+</BODY>
+</HTML>

@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Enumerating Effects and Transitions</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="enumeratingeffectsandtransitions"></A><SUP></SUP>Enumerating Effects and Transitions</H3>
+
+<P>DirectShow provides a <A HREF="systemdeviceenumerator.htm">System Device Enumerator</A> object for enumerating devices. You can use it to retrieve monikers for effects or transitions installed on the user's system.</P>
+
+<P>The system device enumerator exposes the <A HREF="icreatedevenuminterface.htm"><B>ICreateDevEnum</B></A> interface. It returns category enumerators for specified device categories. A category enumerator, in turn, exposes the <B>IEnumMoniker</B> interface and returns monikers for each device in the category. For a detailed discussion of using <B>ICreateDevEnem</B>, see <A HREF="enumeratingdevicesandfilters.htm">Enumerating Devices and Filters</A>. The following is a brief summary, specific to DirectShow Editing Services.</P>
+
+<P>To enumerate effects or transitions, perform the following steps.
+
+<OL>
+	<LI>Create an instance of the system device enumerator.</LI>
+
+	<LI>Call the <A HREF="icreatedevenumcreateclassenumerator.htm"><B>ICreateDevEnum::CreateClassEnumerator</B></A> method to retrieve a category enumerator. Categories are defined by class identifiers (CLSIDs). Use <B>CLSID_VideoEffects1Category</B> for effects or <B>CLSID_VideoEffects2Category</B> for transitions. </LI>
+
+	<LI>Call <B>IEnumMoniker::Next</B> to retrieve each moniker in the enumeration.</LI>
+
+	<LI>For each moniker, call <B>IMoniker::BindToStorage</B> to retrieve its associated property bag.</LI>
+</OL>
+
+<P>The property bag contains the friendly name and the globally unique identifier (GUID) for the effect or transition. An application can display a list of friendly names and then obtain the corresponding GUID.</P>
+
+<P>The following code example illustrates these steps.</P>
+
+<PRE class=syntax><CODE>ICreateDevEnum *pCreateDevEnum;
+IEnumMoniker *pEm;
+CoCreateInstance(CLSID_SystemDeviceEnum, NULL, CLSCTX_INPROC_SERVER,
+        IID_ICreateDevEnum, (void**)&amp;pCreateDevEnum);
+
+pCreateDevEnum-&gt;CreateClassEnumerator(
+        CLSID_VideoEffects1Category,  // Effects category. 
+        &amp;pEnumMoniker, 0);            // Use CLSID_VideoEffects2Category for transitions.   
+
+ULONG cFetched;
+IMoniker *pMoniker;
+while(S_OK == pEnumMoniker-&gt;Next(1, &amp;pMoniker, &amp;cFetched))
+{
+    HRESULT hr;
+    IPropertyBag *pBag;
+    hr = pMoniker-&gt;BindToStorage(0, 0, IID_IPropertyBag, (void **)&amp;pBag);
+    if(SUCCEEDED(hr))
+    {
+        VARIANT var;
+        var.vt = VT_BSTR;
+        hr = pBag-&gt;Read(OLESTR("FriendlyName"), &amp;var, NULL);
+        if (SUCCEEDED(hr))
+        {
+            if ( ... )  // Check whether var.bstrVal is the name you want.
+            {
+                VARIANT var2;
+                GUID guid;
+                pBag-&gt;Read(OLESTR("guid"), &amp;var2, NULL);
+                CLSIDFromString(var2.bstrVal, &amp;guid);
+                SysFreeString(var2.bstrVal);        
+                // GUID is now the CLSID for the effect.
+                break;
+            }
+            SysFreeString(var.bstrVal);
+        }
+        pBag-&gt;Release();
+    }
+    pMoniker-&gt;Release();
+}
+pEnumMoniker-&gt;Release();
+pCreateDevEnum-&gt;Release();
+</CODE></PRE>
+
+</BODY>
+</HTML>

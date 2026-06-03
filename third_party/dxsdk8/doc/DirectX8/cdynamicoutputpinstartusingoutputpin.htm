@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CDynamicOutputPin::StartUsingOutputPin</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cdynamicoutputpinstartusingoutputpin"></A><SUP></SUP>CDynamicOutputPin::StartUsingOutputPin</H3>
+
+<P>The <B>StartUsingOutputPin</B> method obtains access to the pin for a streaming operation.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>virtual HRESULT StartUsingOutputPin(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_UNEXPECTED</TD>
+<TD width=51%>Unexpected error.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_STATE_CHANGED</TD>
+<TD width=51%>The filter was stopped, or the pin has begun flushing.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Call this method before calling any methods that deliver data to the connected input pin or that change the connection's media type. For example, this rule applies to the following methods:
+
+<UL type=disc>
+	<LI><A HREF="cdynamicoutputpinchangeoutputformat.htm"><B>CDynamicOutputPin::ChangeOutputFormat</B></A></LI>
+
+	<LI><A HREF="cdynamicoutputpinchangemediatype.htm"><B>CDynamicOutputPin::ChangeMediaType</B></A></LI>
+
+	<LI><A HREF="cdynamicoutputpindynamicreconnect.htm"><B>CDynamicOutputPin::DynamicReconnect</B></A></LI>
+
+	<LI><A HREF="cbaseoutputpindeliver.htm"><B>CBaseOutputPin::Deliver</B></A></LI>
+
+	<LI><A HREF="cbaseoutputpindeliverendofstream.htm"><B>CBaseOutputPin::DeliverEndOfStream</B></A></LI>
+
+	<LI><A HREF="cbaseoutputpindelivernewsegment.htm"><B>CBaseOutputPin::DeliverNewSegment</B></A></LI>
+
+	<LI><A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A></LI>
+
+	<LI><A HREF="imeminputpinreceivemultiple.htm"><B>IMemInputPin::ReceiveMultiple</B></A></LI>
+
+	<LI><A HREF="ipinendofstream.htm"><B>IPin::EndOfStream</B></A></LI>
+
+	<LI><A HREF="ipinnewsegment.htm"><B>IPin::NewSegment</B></A></LI>
+</UL>
+
+<P>Afterward, call the <A HREF="cdynamicoutputpinstopusingoutputpin.htm"><B>CDynamicOutputPin::StopUsingOutputPin</B></A> method to release the access to the pin.</P>
+
+<P>If the pin is blocked, <B>StartUsingOutputPin</B> waits for the pin to become unblocked. If the filter stops while the method is waiting, the method immediately returns VFW_E_STATE_CHANGED. The pin maintains a count of how many times <B>StartUsingOutputPin</B> has been called without a corresponding call to <B>StopUsingOutputPin</B>. If another thread tries to block the pin while this count is non-zero, the pin sets its blocking status to "pending." The pin becomes blocked once all of the streaming operations have completed, in the final call to <B>StopUsingOutputPin</B>.</P>
+
+<P>Do not hold the <A HREF="cdynamicoutputpinm_blockstatelock.htm"><B>CDynamicOutputPin::m_BlockStateLock</B></A> critical section when you call this method. Otherwise, if the pin is blocked, it can never become unblocked, causing a deadlock.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cdynamicoutputpinclass.htm"><B>CDynamicOutputPin</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

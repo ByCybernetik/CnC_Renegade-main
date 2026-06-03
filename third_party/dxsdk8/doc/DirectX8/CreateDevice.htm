@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR">
+<HEAD>
+    <TITLE>IDirect3D8::CreateDevice</TITLE>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <META NAME="MS-HAID" CONTENT="idirect3d8_createdevice_graphics"></META>
+    <META NAME="MS-HKWD" CONTENT="CreateDevice (IDirect3D8) [C++]">
+    <SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H1><A NAME="idirect3d8_createdevice_graphics"></A>IDirect3D8::CreateDevice</H1>
+
+<P>Creates a device to represent the display adapter.</P>
+
+<PRE class=syntax><B>HRESULT CreateDevice(
+  UINT</B><I> Adapter</I><B>,</B>
+<B>  D3DDEVTYPE</B> <I>DeviceType</I><B>,</B>
+<B>  HWND</B> <I> hFocusWindow</I>,
+<B>  DWORD</B> <I>BehaviorFlags</I><B>,</B>
+<B>  D3DPRESENT_PARAMETERS*</B> <I>pPresentationParameters</I>,
+<B>  IDirect3DDevice8**</B><I> ppReturnedDeviceInterface</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>Adapter</I></DT>
+
+<DD>[in] Ordinal number that denotes the display adapter. D3DADAPTER_DEFAULT is always the primary display adapter.</DD>
+
+<DT><I>DeviceType</I></DT>
+
+<DD>[in] Member of the <A HREF="../../Enums/d3ddevtype.htm"><B>D3DDEVTYPE</B></A> enumerated type. Denotes the desired device type. If the desired device type is not available, the method will fail.</DD>
+
+<DT><I>hFocusWindow</I></DT>
+
+<DD>[in] Window handle to which focus belongs for this Microsoft&reg; Direct3D&reg; device. The window specified must be a top-level window for full-screen.</DD>
+
+<DT><I>BehaviorFlags</I></DT>
+
+<DD>[in] A combination of one or more flags that control global behaviors of the Direct3D device.
+
+<DL>
+<DT>D3DCREATE_FPU_PRESERVE</DT>
+
+<DD>Indicates that the application needs either double precision floating-point unit (FPU) or FPU exceptions enabled. Direct3D sets the FPU state each time it is called. Setting the flag will reduce Direct3D performance. </DD>
+
+<DT>D3DCREATE_HARDWARE_VERTEXPROCESSING</DT>
+
+<DD>Specifies hardware vertex processing. See Remarks.</DD>
+
+<DT>D3DCREATE_MIXED_VERTEXPROCESSING</DT>
+
+<DD>Specifies mixed (both software and hardware) vertex processing. See Remarks.</DD>
+
+<DT>D3DCREATE_MULTITHREADED</DT>
+
+<DD>Indicates that the application requests Direct3D to be multithread safe. This makes Direct3D take its global critical section more frequently, which can degrade performance.</DD>
+
+<DT>D3DCREATE_PUREDEVICE</DT>
+
+<DD>Specifies that Direct3D does not support Get* calls for anything that can be stored in state blocks. It also tells Direct3D not to provide any emulation services for vertex processing. This means that if the device does not support vertex processing, then the application can use only post-transformed vertices.</DD>
+
+<DT>D3DCREATE_SOFTWARE_VERTEXPROCESSING </DT>
+
+<DD>Specifies software vertex processing. See Remarks.</DD>
+
+<DT>D3DCREATE_DISABLE_DRIVER_MANAGEMENT</DT>
+<DD>Specifies that Direct3D should manage resources instead of the driver.</DD>
+
+</DL>
+</DD>
+
+<DT><I>pPresentationParameters</I></DT>
+
+<DD>[in, out] Pointer to a <A HREF="../../Structures/d3dpresent_parameters.htm"><B>D3DPRESENT_PARAMETERS</B></A> structure, describing the presentation parameters for the device to be created. Calling <B>CreateDevice</B> can change the value of the <B>BackBufferCount</B> member of <B>D3DPRESENT_PARAMETERS</B>; the back buffer count is changed to reflect a corrected number of back buffers.</DD>
+
+<DT><I>ppReturnedDeviceInterface</I></DT>
+
+<DD>[out, retval] Address of a pointer to the returned <A HREF="../IDirect3DDevice8/idirect3ddevice8.htm"><B>IDirect3DDevice8</B></A> interface, representing the created device.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is <A HREF="../../returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P>If the method fails, the return value can be one of the following values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../returnvalues.htm#d3derr_notavailable_graphics">D3DERR_NOTAVAILABLE</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../returnvalues.htm#d3derr_outofvideomemory_graphics">D3DERR_OUTOFVIDEOMEMORY</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>This method returns a fully working device interface, set to the required display mode (or windowed), and allocated with the appropriate back buffers. The application only needs to create and set a depth buffer, if desired, to begin rendering.</P>
+
+
+<P>This method should not be executed during the handling of WM_CREATE. Therefore, the application should never pass a window handle to Direct3D while handling WM_CREATE. Microsoft&reg; DirectX&reg; 8.1 applications can expect messages to be sent to them during this call&mdash;that is, before this call is returned. Applications should take precautions not to call into Direct3D at this time. In addition, note that a call to create, release, or reset the device can only happen on the same thread as the window procedure of the focus window. </P>
+
+<P>Note that D3DCREATE_HARDWARE_VERTEXPROCESSING, D3DCREATE_MIXED_VERTEXPROCESSING, and D3DCREATE_SOFTWARE_VERTEXPROCESSING are mutually exclusive flags, and that at least one of these vertex processing flags must be specified when calling <B>CreateDevice</B>.</P>
+
+<P>Back buffers created as part of the device are only lockable if D3DPRESENTFLAG_LOCKABLE_BACKBUFFER is specified in the presentation parameters. (Multisampled back buffers and depth surfaces are never lockable.)</P>
+
+<P>The methods <A HREF="../IDirect3DDevice8/reset.htm"><B>IDirect3DDevice8::Reset</B></A>, <B>Release</B>, and <A HREF="../IDirect3DDevice8/testcooperativelevel.htm"><B>IDirect3DDevice8::TestCooperativeLevel</B></A> must be called from the same thread that used <B>CreateDevice</B> to create a device.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../../Functions/direct3dcreate8.htm"><B>Direct3DCreate8</B></A>, <A HREF="../IDirect3DDevice8/reset.htm"><B>IDirect3DDevice8::Reset</B></A>, <A HREF="../../Structures/d3ddevice_creation_parameters.htm"><B>D3DDEVICE_CREATION_PARAMETERS</B></A></P>
+
+</BODY>
+</HTML>

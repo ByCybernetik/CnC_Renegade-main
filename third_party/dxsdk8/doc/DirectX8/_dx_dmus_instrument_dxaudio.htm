@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_INSTRUMENT</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_instrument_dxaudio"></A><SUP></SUP>DMUS_INSTRUMENT</H1>
+
+<P>The <B>DMUS_INSTRUMENT</B> structure contains an instrument definition in a <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> download chunk.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct {
+  ULONG ulPatch;
+  ULONG ulFirstRegionIdx;
+  ULONG ulGlobalArtIdx;
+  ULONG ulFirstExtCkIdx;
+  ULONG ulCopyrightIdx;
+  ULONG ulFlags;
+} DMUS_INSTRUMENT;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>ulPatch</B></P>
+
+<P class=indent>Patch number of instrument.</P>
+
+<P class=dt><B>ulFirstRegionIdx</B></P>
+
+<P class=indent>Index of first region chunk (see <A HREF="_dx_dmus_region_dxaudio.htm"><B>DMUS_REGION</B></A>) within the instrument. There should always be a region, but for compatibility with future synthesizer architectures, it is acceptable to have 0 in this member.</P>
+
+<P class=dt><B>ulGlobalArtIdx</B></P>
+
+<P class=indent>Index, in the <A HREF="_dx_dmus_offsettable_dxaudio.htm"><B>DMUS_OFFSETTABLE</B></A> structure, of the global articulation chunk (see <A HREF="_dx_dmus_articulation_dxaudio.htm"><B>DMUS_ARTICULATION</B></A> and <A HREF="_dx_dmus_articulation2_dxaudio.htm"><B>DMUS_ARTICULATION2</B></A>) for the instrument. If 0, the instrument does not have global articulation.</P>
+
+<P class=dt><B>ulFirstExtCkIdx</B></P>
+
+<P class=indent>Index, in the <A HREF="_dx_dmus_offsettable_dxaudio.htm"><B>DMUS_OFFSETTABLE</B></A> structure, of the first extension chunk (see <A HREF="_dx_dmus_extensionchunk_dxaudio.htm"><B>DMUS_EXTENSIONCHUNK</B></A>) within the instrument. This is used to add new chunks that DirectMusic is unaware of. If 0, no third-party extension chunks are associated with the instrument.</P>
+
+<P class=dt><B>ulCopyrightIdx</B></P>
+
+<P class=indent>Index, in the <A HREF="_dx_dmus_offsettable_dxaudio.htm"><B>DMUS_OFFSETTABLE</B></A> structure, of an optional copyright chunk (see <A HREF="_dx_dmus_copyright_dxaudio.htm"><B>DMUS_COPYRIGHT</B></A>). If 0, no copyright information is associated with the instrument.</P>
+
+<P class=dt><B>ulFlags</B></P>
+
+<P class=indent>Additional flags for the instrument. The following flag is defined:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_INSTRUMENT_GM_INSTRUMENT</TD>
+<TD width=50%>The instrument is a standard General MIDI instrument. In the case of patch overlap, GM instruments always have lower priority than other DLS instruments. For example, if a GM instrument is downloaded with patch 0 and a non-GM instrument is also downloaded at patch 0, the non-GM instrument is always selected for playback.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmdls.h.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMTimecodeGenerator Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="iamtimecodegeneratorinterface"></A><SUP></SUP>IAMTimecodeGenerator Interface</H1>
+
+<P>The <B>IAMTimecodeGenerator</B> interface contains properties and methods that specify how an external SMPTE/MIDI <nobr><a ID="PopUp" HREF="#directshow:timecode" CLASS="PopLink"><U>timecode</U></a></nobr> generator should supply data to the filter graph and the formats in which timecode should be supplied. You should implement this interface in combination with the <A HREF="iamextdeviceinterface.htm"><B>IAMExtDevice</B></A> and <A HREF="iamexttransportinterface.htm"><B>IAMExtTransport</B></A> interfaces to control an external device, such as a VCR. This interface provides methods that enable applications to specify various SMPTE/MIDI timecode modes or formats that an external device should use in the generation of timecode, and methods that verify that the generator is working properly. </P>
+
+<P>SMPTE timecode is a frame addressing system that identifies video and audio sources, makes automatic track synchronization possible, and provides a container for additional data related to the production. SMPTE timecode's main purpose is to provide a machine-readable address for video and audio. It is displayed in hh:mm:ss:ff format and is thoroughly defined in ANSI/SMPTE 12-1986. </P>
+
+<P>For more information on SMPTE timecode see <A HREF="smptetimecode.htm">SMPTE Timecode</A>. </P>
+
+<P>For more information on methods that access an external timecode reader, see the <A HREF="iamtimecodereaderinterface.htm"><B>IAMTimecodeReader</B></A> interface. </P>
+
+<P>Implement this interface on an external device filter when you want to control how an external timecode generator produces SMPTE/MIDI timecode information. </P>
+
+<P>Expose the <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> interface on your filter to enable applications to convert timecode to Microsoft® DirectShow® <nobr><a ID="PopUp" HREF="#directshow:reference_time" CLASS="PopLink"><U>reference time</U></a></nobr> (by using <A HREF="imediaseekingconverttimeformat.htm"><B>IMediaSeeking::ConvertTimeFormat</B></A>). </P>
+
+<P>Your external device must be able to read timecode and send it to the computer over its control interface. If this is not the case, you must either have a timecode reader card in your computer, or you can write a software decoder that converts VITC embedded in captured video frames or LTC captured as an audio signal into DirectShow timecode samples. </P>
+
+<P>Use this interface when you want to generate SMPTE timecode in an external device. </P>
+
+<P class=blue><B>Hardware Requirements</B></P>
+
+<P class=indent>For hardware requirements, see the <A HREF="iamexttransportinterface.htm"><B>IAMExtTransport</B></A>  interface. </P>
+
+<P>In addition to the methods inherited from <B>IUnknown, </B>the <B>IAMTimecodeGenerator</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamtimecodegeneratorgettcgmode.htm"><B>GetTCGMode</B></A></TD>
+<TD width=50%>Retrieves the SMPTE timecode generator properties. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamtimecodegeneratorsettcgmode.htm"><B>SetTCGMode</B></A></TD>
+<TD width=50%>Sets the SMPTE timecode generator properties. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamtimecodegeneratorput_vitcline.htm"><B>put_VITCLine</B></A></TD>
+<TD width=50%>Specifies which line(s) to insert the vertical interval timecode information into. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamtimecodegeneratorget_vitcline.htm"><B>get_VITCLine</B></A></TD>
+<TD width=50%>Retrieves which line(s) the vertical interval timecode information has been inserted into. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamtimecodegeneratorsettimecode.htm"><B>SetTimecode</B></A></TD>
+<TD width=50%>Sets the timecode, userbit value, or both. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamtimecodegeneratorgettimecode.htm"><B>GetTimecode</B></A></TD>
+<TD width=50%>Retrieves the most recent timecode and/or userbit value available in the stream. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

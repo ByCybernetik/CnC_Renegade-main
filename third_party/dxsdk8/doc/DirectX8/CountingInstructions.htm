@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Counting Instructions</TITLE>
+<META NAME="MS-HAID" CONTENT="counting_instructions_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT>
+ <SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</b>)</TD></TR>
+</TABLE>
+
+<H2><A NAME="counting_instructions_graphics"></A>Counting Instructions</H2>
+
+<p>Each shader has a maximum number of instructions allowed. Five types of instructions can be used in a shader: version, constant definition, phase, arithmetic, and texture address. Arithmetic and texture addressing instructions count toward the total number of instructions allowed. Phase, def, and version instructions do not count.  These are summarized in the following table.</p>
+
+<TABLE>
+<TR><TH rowspan=2>Instruction type</TH><TH colspan=6>Version</th></tr>
+                           <tr><TH>1.0</TH> <TH>1.1</TH> <TH>1.2</TH> <TH>1.3</TH> <TH>1.4 phase 1</TH> <TH>1.4 phase 2</TH></TR>
+<TR><TD>Version</TD>         <TD>*</TD>  <TD>*</TD>   <TD>*</TD>   <TD>*</TD>   <TD>*</TD> <TD>N/A</TD></TR>
+<TR><TD>Constant definition</TD> <TD>*</TD>  <TD>*</TD>   <TD>*</TD>   <TD>*</TD>   <TD>*</TD> <TD>N/A</TD></TR>
+<TR><TD>Phase</TD>         <TD>N/A</TD>  <TD>N/A</TD>   <TD>N/A</TD>   <TD>N/A</TD>   <TD>*</TD> <TD>*</TD></TR>
+<TR><TD>Arithmetic</TD>         <TD>8</TD>  <TD>8</TD>   <TD>8</TD>   <TD>8</TD>   <TD>8</TD> <TD>8</TD></TR>
+<TR><TD>Texture address</TD> <TD>4</TD>  <TD>4</TD>   <TD>4</TD>   <TD>4</TD>   <TD>6</TD> <TD>6</TD></TR>
+<TR><TD>Total</TD>              <TD>8</TD>  <TD>12</TD>  <TD>12</TD>   <TD>12</TD> <TD>14 </TD> <TD>14</TD></TR>
+
+</TABLE><BR>
+
+<p>*Version, constant definition, and phase instructions do not count toward instruction limits.</p>
+<p>N/A&nbsp;&nbsp;Not applicable. The phase instruction applies only to pixel shader version 1.4. The version and constant definition instructions can be used only in phase 1. </p>
+
+
+<p>&nbsp;</p>
+
+<p><b>Instruction count exceptions for pixel shader version 1.0, 1.1, 1.2, 1.3</b></p>
+<UL>
+<li>For version 1.0 only, the <A HREF="../Instructions/tex.htm">tex</A> instruction does not count toward the total number of instructions, although it does count toward the total number of texture address instructions.</li>
+
+<li>In version 1.0, <A HREF="../Instructions/texbem.htm">texbem</A> counts as two texture address instructions. In versions 1.1, 1.2, and 1.3, texbem counts as one texture address instruction.</li>
+<li>In version 1.0, <A HREF="../Instructions/texbeml.htm">texbeml</A> counts as two texture address instructions plus one arithmetic instruction. In versions 1.1, 1.2, and 1.3, texbeml counts as one texture address instruction plus one arithmetic instruction.</li>
+<li>For pixel shader version 1.2 and 1.3, both <A HREF="../Instructions/cmp.htm">cmp</A> and <A HREF="../Instructions/dp4.htm">dp4</A> count as <B>two</b> instructions. Unfortunately, this was discovered too late in the development cycle and therefore is not validated properly when calling CreatePixelShader. They are incorrectly being counted as only consuming one instruction. Be sure to manually count each of these instructions as two instructions toward the maximum instruction count. For more information about instruction counts, see <A HREF="../Architecture/CountingInstructions.htm">Counting Instructions</A>.</li>
+
+</UL>
+
+
+
+<p><b>Instruction count exceptions for pixel shader version 1.4</b></p>
+<UL>
+<li>In version 1.4, only one <A HREF="../Instructions/Phase.htm">phase</A> instruction (also commonly called the phase marker) can be used per shader.</li>
+<li>In version 1.4, <A HREF="../Instructions/bem.htm">bem</A> counts as two arithmetic instructions.</li>
+<li>Version 1.4 allows 14 instructions in both phase 1 and phase 2, for a total of 28 instructions. If no phase marker is specified, the default is phase 2 and the total instruction count is 14.</li>
+</ul>
+
+
+</BODY>
+</HTML>

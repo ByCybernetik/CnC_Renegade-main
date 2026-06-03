@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>PlayMotif</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_playmotif_dxaudio"></A><SUP></SUP>PlayMotif</H1>
+
+<P class=blue><B>Description</B></P>
+
+<P>The PlayMotif sample demonstrates how a motif played as a secondary segment can be aligned to the rhythm of the primary segment in various ways.</P>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectMusic\PlayMotif</P>
+
+<P>Executable: <I>(SDK root)</I>\Samples\Multimedia\DirectMusic\Bin</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>Play the default segment, or load another DirectMusic segment based on a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> that contains motifs. Select one of the patterns in the list box and one of the <B>Align Option</B> buttons, and then click <B>Play Motif</B>. Note how the motif does not begin playing until an appropriate boundary in the primary segment has been reached.</P>
+
+<P class=blue><B>Programming Notes</B></P>
+
+<P>The PlayMotif sample is very similar in form to the PlayAudio sample. For detailed programming notes on the basics of this sample, see <A HREF="_dx_playaudio_dxaudio.htm">PlayAudio</A>.</P>
+
+<P>When loading the file, PlayMotif performs the same steps as PlayAudio, with the following additions in the <B>LoadSegmentFile</B> function:
+
+<OL>
+	<LI>Loops through styles in the segment, searching it for motifs. It calls <A HREF="_dx_idirectmusicsegment8_getparam_dxaudio.htm"><B>IDirectMusicSegment8::GetParam</B></A>, passing GUID_IDirectMusicStyle and an incrementing index to get each of the styles in turn. The method fails when there are no more styles.</LI>
+
+	<LI>For each style, it calls <A HREF="_dx_idirectmusicstyle8_enummotif_dxaudio.htm"><B>IDirectMusicStyle8::EnumMotif</B></A>, passing an incrementing motif index. This call retrieves the motif name at that index. When the call returns S_FALSE, there are no more motifs in the style.</LI>
+</OL>
+
+<P>Passes the motif name to <A HREF="_dx_idirectmusicstyle8_getmotif_dxaudio.htm"><B>IDirectMusicStyle8::GetMotif</B></A> to get an <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> interface pointer to the motif, and stores this as data associated with the item in the list box.</P>
+
+<P>When <B>Play Motif</B> is clicked, the <B>OnPlayMotif</B> function performs the following tasks:
+
+<OL>
+	<LI>Retrieves the desired alignment option from the interface.</LI>
+
+	<LI>Gets the selected motif from the listbox, along with its MOTIF_NODE item data.&nbsp; The MOTIF_NODE structure keeps a count of the number of plays currently occurring, as well as a pointer to the <B>IDirectMusicSegment</B> interface of the motif. </LI>
+
+	<LI>Calls <A HREF="_dx_idirectmusicperformance8_playsegment_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegment</B></A>, passing the motif's <B>IDirectMusicSegment</B> and flags including DMUS_SEGF_SECONDARY as well as any alignment option.</LI>
+</OL>
+
+<P>DirectMusic notifications are handled much as in PlayAudio, but this application also takes note of any motif starting or stopping and updates the play count in the MOTIF_NODE structure. If the play count is greater than zero then it updates the user interface to show that the motif is playing.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_using_motifs_dxaudio.htm">Using Motifs</A></LI>
+</UL>
+
+</BODY>
+</HTML>

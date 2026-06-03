@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::PrepareReceive</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserendererpreparereceive"></A><SUP></SUP>CBaseRenderer::PrepareReceive</H3>
+
+<P>The <B>PrepareReceive</B> method prepares the filter to render a sample.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT PrepareReceive(
+</B>    <B>IMediaSample</B> <I>*pMediaSample</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pMediaSample</I></P>
+
+<P class=indent>Pointer to the sample's <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_FAIL</TD>
+<TD width=51%>Failed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_UNEXPECTED</TD>
+<TD width=51%>Unexpected error.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_SAMPLE_REJECTED</TD>
+<TD width=51%>Filter is dropping this sample.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The filter calls this method from inside the <A HREF="cbaserendererreceive.htm"><B>CBaseRenderer::Receive</B></A> method, before it renders a sample. If the filter is running, this method schedules the sample for rendering.</P>
+
+<P>If the filter already has a pending sample, or if the end-of-stream was already reached, the method returns E_UNEXPECTED. Possibly the upstream filter is not serializing its streaming calls correctly.</P>
+
+<P>If the scheduling algorithm determines that the sample should be dropped (see <A HREF="cbaserendererschedulesample.htm"><B>CBaseRenderer::ScheduleSample</B></A>), the method returns VFW_E_SAMPLE_REJECTED. However, the input pin's <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> method does not pass this error code to the upstream filter, because dropping a sample is not an error.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

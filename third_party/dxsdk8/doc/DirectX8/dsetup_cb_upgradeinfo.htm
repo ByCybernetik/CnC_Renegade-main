@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DSETUP_CB_UPGRADEINFO</TITLE>
+<META NAME="MS-HAID" CONTENT="dsetup_cb_upgradeinfo_dsetup"></META>
+<META NAME="MS-HKWD" CONTENT="DirectSetup">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H1><A NAME="dsetup_cb_upgradeinfo_dsetup"></A>DSETUP_CB_UPGRADEINFO</H1>
+
+<P>Passed as a parameter to the application-defined <A HREF="../Functions/directxsetupcallbackfunction.htm"><B>DirectXSetupCallbackFunction</B></A>. It contains valid information only when the <I>Reason </I>parameter is DSETUP_CB_MSG_CHECK_DRIVER_UPGRADE. Callback functions can use it to get status information on the upgrade that is about to be done.</P>
+
+<PRE class=syntax>typedef struct _DSETUP_CB_UPGRADEINFO {
+    DWORD UpgradeFlags;
+} DSETUP_CB_UPGRADEINFO;
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>UpgradeFlags</B></DT>
+
+<DD>One or more flags indicating the status of the upgrade. The following values are defined.
+
+<DL>
+<DT>DSETUP_CB_UPGRADE_CANTBACKUP</DT>
+
+<DD>The old system components cannot be backed up. Upgrade can be performed, but the components or drivers cannot be restored later.</DD>
+
+<DT>DSETUP_CB_UPGRADE_DEVICE_ACTIVE </DT>
+
+<DD>The device is currently in use. </DD>
+
+<DT>DSETUP_CB_UPGRADE_DEVICE_DISPLAY </DT>
+
+<DD>The device driver being upgraded is for a display device. </DD>
+
+<DT>DSETUP_CB_UPGRADE_DEVICE_MEDIA </DT>
+
+<DD>The device driver being upgraded is for a media device. </DD>
+
+<DT>DSETUP_CB_UPGRADE_FORCE </DT>
+
+<DD>Microsoft&reg; Windows&reg; might not function correctly if the component is not upgraded. The upgrade will be performed. </DD>
+
+<DT>DSETUP_CB_UPGRADE_HASWARNINGS </DT>
+
+<DD>Microsoft DirectSetup can upgrade the driver for this device, but doing so might affect one or more programs on the system<I>.</I> The <I>szMessage </I>parameter contains the names of the programs that might be affected. Upgrade not recommended. </DD>
+
+<DT>DSETUP_CB_UPGRADE_KEEP</DT>
+
+<DD>The system might fail if this device driver is upgraded. Upgrade not allowed. </DD>
+
+<DT>DSETUP_CB_UPGRADE_SAFE </DT>
+
+<DD>DirectSetup can safely upgrade this device driver. Upgrade recommended. A safe upgrade will not adversely affect the operation of Windows. Some hardware-dependent programs might be adversely affected.</DD>
+
+<DT>DSETUP_CB_UPGRADE_UNKNOWN </DT>
+
+<DD>DirectSetup does not recognize the existing driver for this device. This value occurs frequently. Upgrading might adversely affect the use of the device. It is strongly recommended that the upgrade not be performed. 
+</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>Use the DSETUP_CB_UPGRADE_TYPE_MASK value to extract the upgrade type (FORCE, KEEP, SAFE, or UNKNOWN) from <B>UpgradeFlags</B>.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dsetup.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../Functions/directxsetupcallbackfunction.htm"><B>DirectXSetupCallbackFunction</B></A> </P>
+</BODY>
+</HTML>

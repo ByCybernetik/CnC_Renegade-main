@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Dinstall Sample</TITLE>
+<META NAME="MS-HAID" CONTENT="dinstall_sample_dsetup"></META>
+<META NAME="MS-HKWD" CONTENT="DirectSetup">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<devlang value="cpp">
+<H2><A NAME="dinstall_sample_dsetup"></A>Dinstall Sample</H2>
+
+<H4>Description</H4>
+
+<P>Dinstall is an example of how to use Microsoft&reg; DirectSetup functions to install the Microsoft&reg; DirectX&reg; subsystem. It shows how to use a callback function to present messages and get user input through a custom interface, in this case a simple modeless dialog box.</P>
+
+<H4>Path</H4>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\Misc\DXInstall</P>
+
+<H4>User's Guide</H4>
+
+<OL>
+	<LI>Copy the entire contents of the \Redist\DirectX8 folder from the DirectX SDK CD into the same folder as Dinstall.exe.</LI>
+
+	<LI>In your development environment, set the working directory to this folder as well. (In Microsoft&reg; Visual C++&reg;, this setting is on the <B>Debug</B> page of the <B>Project Settings</B> dialog box.)</LI>
+
+	<LI>Run the program and, on the <B>File</B> menu, click <B>Start Install</B>. DirectSetup performs a simulated installation of DirectX (see Programming Notes below) and advises you of its progress in a modeless dialog box. You can use the <B>Options</B> menu to change the level of messages shown. However, if you are performing only a simulated installation, you will never see problem or update messages.</LI>
+
+	<LI>On the <B>File</B> menu, click <B>GET Version</B>. The program shows the version and revision number of DirectX currently installed on the system.</LI>
+</OL>
+
+<H4>Programming Notes</H4>
+
+<P>By default, the program passes DSETUP_TESTINSTALL to the <A HREF="../Reference/Functions/directxsetup.htm">DirectXSetup</A> function. This means that no files are copied and the registry is not modified. To perform a real installation, delete this flag from the call.</P>
+
+<P>Dinstall employs a callback function to monitor the progress of installation and intercept messages. Depending on the user's preferred warning level, as tracked in<I> g_fStatus</I>, messages may be ignored or presented to the user in a modeless dialog box. If user input is required, the appropriate buttons are displayed and the GetReply function monitors the message queue until one of the buttons is pressed.</P>
+
+<P>Although DirectX samples include Microsoft Visual C++ project workspace files, you might need to verify other settings in your development environment to ensure that the samples compile properly. For more information, see <A HREF="../../Intro/ProgramCPP/Compiling/CompilingDX8.htm">Compiling DirectX Samples and Other DirectX Applications</A>.</P>
+</devlang>
+</BODY>
+</HTML>

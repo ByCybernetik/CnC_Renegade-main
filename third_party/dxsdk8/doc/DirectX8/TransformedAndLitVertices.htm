@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Transformed and Lit Vertices</TITLE>
+<META NAME="MS-HAID" CONTENT="transformed_and_lit_vertices_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="transformed_and_lit_vertices_graphics"></A>Transformed and Lit Vertices</H3>
+
+<P>If you include the D3DFVF_XYZRHW flag in your vertex format description, you are telling the system that your application is using transformed and lit vertices. This means that Microsoft&reg; Direct3D&reg; doesn't transform your vertices with the world, view, or projection matrices, nor does it perform any lighting calculations. It assumes that your application has taken care of these steps. This fact makes transformed and lit vertices common when porting existing 3-D applications to Direct3D. In short, Direct3D does not modify transformed and lit vertices at all. It passes them directly to the driver to be rasterized.</P>
+
+<devlang value="cpp">
+<P>The vertex format flags associated with untransformed vertices and lighting (D3DFVF_XYZ and D3DFVF_NORMAL) are not allowed if D3DFVF_XYZRHW is present. For more about flag dependencies and exclusions, see the description for each of the <A HREF="../../../../../Reference/CPP/D3D/flexiblevertexformatflags.htm">Flexible Vertex Format Flags</A>.</P>
+</devlang>
+
+ 
+
+<P>The system requires that the vertex position you specify be already transformed. The x and y values must be in screen coordinates, and z must be the depth value of the pixel to be used in the z-buffer. Z values can range from 0.0 to 1.0, where 0.0 is the closest possible position to the user, and 1.0 is the farthest position still visible within the viewing area. Immediately following the position, transformed and lit vertices must include a reciprocal of homogeneous W (RHW) value. RHW is the reciprocal of the W coordinate from the homogeneous point (x,y,z,w) at which the vertex exists in <A HREF="../../../../../../Glossary/p.htm#projection_space_glos" CLASS="POPUP"><I>projection space</I></A>. This value often works out to be the distance from the eyepoint to the vertex, taken along the z-axis.</P>
+
+<P>Other than the position and RHW requirements, this vertex format is similar to an untransformed and lit vertex. To recap:</P>
+
+<UL>
+	<LI>The system doesn't do any lighting calculations with this format, so it doesn't need a vertex normal.</LI>
+
+	<LI>You can specify a diffuse or specular color. If you don't, the system uses 0x0 for specular color and 0xFFFFFFFF for diffuse color.</LI>
+
+	<LI>You can use up to eight sets of texture coordinates, or none at all.</LI>
+</UL>
+
+<P>When you define your own vertex format, remember which vertex components your application needs, and make sure they appear in the required order by declaring a properly ordered structure. The following code example declares a valid transformed and lit vertex, with diffuse and specular vertex colors, and one set of texture coordinates.</P>
+
+<devlang value="cpp">
+<PRE>//
+// The vertex format description for this vertex would be
+// (D3DFVF_XYZRHW | D3DFVF_DIFFUSE |  D3DFVF_SPECULAR | D3DFVF_TEX1)
+//
+typedef struct _TRANSLITVERTEX {
+    float x, y;      // screen position    
+    float z;         // Z-buffer depth    
+    float rhw;       // reciprocal homogeneous W    
+    DWORD Diffuse;   // diffuse color    
+    DWORD Specular;  // specular color    
+    float tu1, tv1;  // texture coordinates
+} TRANSLITVERTEX, *LPTRANSLITVERTEX; 
+</PRE>
+</devlang>
+
+ 
+
+
+<P>The vertex description for the preceding structure would be a combination of the D3DFVF_XYZRHW, D3DFVF_DIFFUSE, D3DFVF_SPECULAR, and D3DFVF_TEX1 flexible vertex format flags. </P>
+
+<P>For more information, see <A HREF="vformats.htm">Vertex Formats</A>.</P>
+
+</BODY>
+</HTML>

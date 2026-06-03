@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Templates</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_using_templates_dxaudio"></A><SUP></SUP>Using Templates</H1>
+
+<P>A template is a segment that can be used in composing a playable segment of music at run time. The template sets the length of the segment and any loop points. It can provide the command track, which controls changes in the <nobr><a ID="PopUp" HREF="#directxaudio:groove_level" CLASS="PopLink"><U>groove level</U></a></nobr> and the choice of embellishment <nobr><a ID="PopUp" HREF="#directxaudio:pattern" CLASS="PopLink"><U>patterns</U></a></nobr>. It also prescribes how the <nobr><a ID="PopUp" HREF="#directxaudio:chordmap" CLASS="PopLink"><U>chordmap</U></a></nobr> is used in composing the segment, by specifying from which signpost group each new chord must come.</P>
+
+<P>For a conceptual overview, see <A HREF="_dx_templates_dxaudio.htm">Templates</A>.</P>
+
+<P>A template is represented by a DirectMusic segment object.</P>
+
+<P>There are two ways to obtain a template: 
+
+<UL type=disc>
+	<LI>Load it from a segment file or resource. You load it as a DirectMusicObject and query for the <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> interface. For more information, see <A HREF="_dx_loading_audio_data_dxaudio.htm">Loading Audio Data</A>.</LI>
+
+	<LI>Create it from a shape, using the <A HREF="_dx_idirectmusiccomposer8_composetemplatefromshape_dxaudio.htm"><B>IDirectMusicComposer8::ComposeTemplateFromShape</B></A> method. You choose the length, the overall shape, whether intro and end embellishment patterns are to be played, and how long the ending is to be. You get back a pointer to the <B>IDirectMusicSegment</B> interface.</LI>
+</UL>
+
+<P>Once you have obtained a template segment object, you can pass it to the <A HREF="_dx_idirectmusiccomposer8_composesegmentfromtemplate_dxaudio.htm"><B>IDirectMusicComposer8::ComposeSegmentFromTemplate</B></A> method, along with pointers to a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> and a chordmap. You also supply a rate of harmonic motion, which sets the frequency of chord changes. The <B>ComposeSegmentFromTemplate </B>method creates a segment and returns a pointer to its <B>IDirectMusicSegment8</B> interface. You pass this pointer to the <A HREF="_dx_idirectmusicperformance8_playsegment_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegment</B></A> or <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A> method. </P>
+
+</BODY>
+</HTML>

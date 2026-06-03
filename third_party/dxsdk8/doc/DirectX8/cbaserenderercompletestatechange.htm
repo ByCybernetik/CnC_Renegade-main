@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::CompleteStateChange</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserenderercompletestatechange"></A><SUP></SUP>CBaseRenderer::CompleteStateChange</H3>
+
+<P>The <B>CompleteStateChange</B> method determines whether a transition to the paused state is complete.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT CompleteStateChange(
+</B>    <B>FILTER_STATE</B> <I>OldState</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>OldState</I></P>
+
+<P class=indent>State prior to the transition.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if the transition is complete. Otherwise, returns S_FALSE.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <A HREF="cbaserendererpause.htm"><B>CBaseRenderer::Pause</B></A> method calls this method to update the state-transition status. In general, the transition to paused does not finish until the filter receives a sample. However, in some situations the transition completes immediately: for example, if the filter is unconnected, or if the end of the stream was reached. This method checks the various criteria and then calls the <A HREF="cbaserendererready.htm"><B>CBaseRenderer::Ready</B></A> method or the <A HREF="cbaserenderernotready.htm"><B>CBaseRenderer::NotReady</B></A> method to update the transition status.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

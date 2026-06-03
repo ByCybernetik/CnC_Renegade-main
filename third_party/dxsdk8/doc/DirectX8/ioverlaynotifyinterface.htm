@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IOverlayNotify Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="ioverlaynotifyinterface"></A><SUP></SUP>IOverlayNotify Interface</H1>
+
+<P>The <B>IOverlayNotify</B> interface provides an upstream filter, such as a decoder, with notifications of changes to the rendering window. This includes notifications of changes to the palette, color key, and window position, and visible region (clipping) changes. </P>
+
+<P>Most software video decoders let the video renderer draw the decompressed images they produce by passing the media samples to the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface on the renderer's input pin. </P>
+
+<P>However, some video decoding filters (typically hardware decompression boards) handle the drawing of the images themselves, perhaps by using a VGA connector. These filters do not need to use <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A>, but can instead use the <A HREF="ioverlayinterface.htm"><B>IOverlay</B></A> interface provided by the renderer input pin. Through this interface, the decoder can be notified when the window position or size changes, or when the current system palette changes in order to install and change color keys and palettes. </P>
+
+<P>To get notifications of when the window size or position changes, when the current system palette changes, or when a different color key is used, decoders that do their own drawing should implement an <A HREF="#ioverlaynotifyinterface"><B>IOverlayNotify</B></A> interface. A pointer to this interface can then be passed to the <A HREF="ioverlayinterface.htm"><B>IOverlay</B></A> interface on the renderer's input pin, through the method, to set up an advise link (essentially a callback mechanism). After the advise link is established, the renderer calls the decoder's <B>IOverlayNotify</B> methods when the appropriate events occur. An advise link can be canceled by calling <A HREF="ioverlayunadvise.htm"><B>IOverlay::Unadvise</B></A>. </P>
+
+<P>The video renderer is the only filter that calls the methods on this interface. This is done automatically by the default video renderer. If you are writing a replacement video renderer, you will need to use the methods on this interface if your filter supports <A HREF="ioverlayinterface.htm"><B>IOverlay</B></A> and this interface is passed to your filter in an <A HREF="ioverlayadvise.htm"><B>IOverlay::Advise</B></A> call. </P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IOverlayNotify</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaynotifyonpalettechange.htm"><B>OnPaletteChange</B></A> </TD>
+<TD width=50%>Provides notification that the palette of the window has changed. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaynotifyonclipchange.htm"><B>OnClipChange</B></A> </TD>
+<TD width=50%>Provides notification that the window's visible region has changed. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaynotifyoncolorkeychange.htm"><B>OnColorKeyChange</B></A> </TD>
+<TD width=50%>Provides notification that the chroma key has changed. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaynotifyonpositionchange.htm"><B>OnPositionChange</B></A> </TD>
+<TD width=50%>Provides notification that the position has changed. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

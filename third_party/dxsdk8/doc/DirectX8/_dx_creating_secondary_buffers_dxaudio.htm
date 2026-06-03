@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating Secondary Buffers</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_creating_secondary_buffers_dxaudio"></A><SUP></SUP>Creating Secondary Buffers</H3>
+
+<P>To create a sound buffer, call the <A HREF="_dx_idirectsound8_createsoundbuffer_dxaudio.htm"><B>IDirectSound8::CreateSoundBuffer</B></A> method. This method returns a pointer to an <B>IDirectSoundBuffer</B> interface, from which the application can obtain an <A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> interface.</P>
+
+<P>The following example shows how to create a secondary sound buffer: </P>
+
+<PRE class=syntax><CODE>BOOL AppCreateBasicBuffer( 
+    LPDIRECTSOUND8 lpDirectSound, 
+    LPDIRECTSOUNDBUFFER *lplpDsb) 
+{ 
+  PCMWAVEFORMAT pcmwf; 
+  DSBUFFERDESC dsbdesc; 
+  HRESULT hr; 
+ 
+  // Set up wave format structure. 
+  memset(&amp;pcmwf, 0, sizeof(PCMWAVEFORMAT)); 
+  pcmwf.wf.wFormatTag = WAVE_FORMAT_PCM; 
+  pcmwf.wf.nChannels = 2; 
+  pcmwf.wf.nSamplesPerSec = 22050; 
+  pcmwf.wf.nBlockAlign = 4; 
+  pcmwf.wf.nAvgBytesPerSec = 
+    pcmwf.wf.nSamplesPerSec * pcmwf.wf.nBlockAlign; 
+  pcmwf.wBitsPerSample = 16; 
+ 
+  // Set up DSBUFFERDESC structure. 
+ 
+  memset(&amp;dsbdesc, 0, sizeof(DSBUFFERDESC)); 
+  dsbdesc.dwSize = sizeof(DSBUFFERDESC); 
+  dsbdesc.dwFlags = 
+    DSBCAPS_CTRLPAN | DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLFREQUENCY; 
+ 
+  dsbdesc.dwBufferBytes = 3 * pcmwf.wf.nAvgBytesPerSec; 
+  dsbdesc.lpwfxFormat = (LPWAVEFORMATEX)&amp;pcmwf; 
+ 
+  // Create buffer. 
+ 
+  hr = lpDirectSound-&gt;CreateSoundBuffer(&amp;dsbdesc, lplpDsb, NULL); 
+  if SUCCEEDED(hr) 
+  { 
+    // IDirectSoundBuffer interface is in *lplpDsb. 
+    // Use QueryInterface to obtain IDirectSoundBuffer8.
+    return TRUE; 
+  } 
+  else 
+  { 
+    // Failed. 
+    *lplpDsb = NULL; 
+    return FALSE; 
+  } 
+} 
+ </CODE></PRE>
+
+<P>The example creates a <nobr><a ID="PopUp" HREF="#directxaudio:streaming_buffer" CLASS="PopLink"><U>streaming buffer</U></a></nobr> large enough to hold 3 seconds of streaming data. Nonstreaming buffers should be made just large enough to accommodate the entire sound.</P>
+
+<P>DirectSound allocates hardware resources to the first buffer that can take advantage of them. Because hardware buffers are mixed by the sound card processor, they have much less impact on application performance.</P>
+
+<P>If you wish to specify the location of a buffer rather than letting DirectSound decide where it belongs, set either the DSBCAPS_LOCHARDWARE or DSBCAPS_LOCSOFTWARE flag in the <B>DSBUFFERDESC</B> structure. If the DSBCAPS_LOCHARDWARE flag is set and there are insufficient hardware resources, the buffer creation request fails. </P>
+
+<P>To take advantage of the voice management features of DirectSound, specify the DSBCAPS_LOCDEFER flag when creating the buffer. This flag defers the allocation of resources for the buffer until it is played. For more information, see <A HREF="_dx_dynamic_voice_management_dxaudio.htm">Dynamic Voice Management</A>.</P>
+
+<P>You can ascertain the location of an existing buffer by using the <A HREF="_dx_idirectsoundbuffer8_getcaps_dxaudio.htm"><B>IDirectSoundBuffer8::GetCaps</B></A> method and checking the <B>dwFlags</B> member of the <A HREF="_dx_dsbcaps_dxaudio.htm"><B>DSBCAPS</B></A> structure for either the DSBCAPS_LOCHARDWARE or DSBCAPS_LOCSOFTWARE flags. One or the other is always specified.</P>
+
+<P>Setting the DSBCAPS_STATIC flag lets DirectSound know that the buffer should be created in on-board hardware memory if possible. The <B>IDirectSound::CreateSoundBuffer</B> method does not fail if a hardware buffer is not available. This flag has no effect on most modern sound cards, which use system memory for their buffers. Hardware static buffers should be used only for short sounds that are to be played repeatedly. For more information, see <A HREF="_dx_voice_management_on_isa_and_pci_cards_dxaudio.htm">Voice Management on ISA and PCI Cards</A>.</P>
+
+<P>Buffer objects are owned by the DirectSound object that created them. When the DirectSound object is released, all buffers created by that object also will be released and should not be referenced.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Changing an Effect</TITLE>
+<META NAME="MS-HAID" CONTENT="changing_an_effect_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="force feedback [DirectInput], changing effects">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="changing_an_effect_dinput"></A>Changing an Effect</H3>
+
+<devlang value="cpp">
+<P>You can modify the parameters of an effect, in some cases even while the effect is playing. Do this by using the <A HREF="../../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect_setparameters.htm"><B>IDirectInputEffect::SetParameters</B></A> method.</P>
+
+<P>The <B>dwDynamicParams</B> member of the <A HREF="../../CPP_Ref/Structs/dieffectinfo.htm"><B>DIEFFECTINFO</B></A> structure tells you which effect parameters can be changed while an effect is playing. If you attempt to modify an effect parameter that cannot be modified while the effect is playing, and the effect is still playing, Microsoft® DirectInput® normally stops the effect, updates the parameters, and restarts the effect. You can override this default behavior by passing the DIEP_NORESTART flag.</P>
+
+<P>The following code example changes the magnitude of the constant force that was set in the example under <A HREF="CreatingAnEffect.htm">Creating an Effect</A>.</P>
+
+<PRE>DIEFFECT        diEffect;           // Parameters for effect
+DICONSTANTFORCE diConstantForce;    // Type-specific parameters
+ 
+diConstantForce.lMagnitude = 5000;
+diEffect.dwSize = sizeof(DIEFFECT); 
+diEffect.cbTypeSpecificParams = sizeof(DICONSTANTFORCE); 
+diEffect.lpvTypeSpecificParams = &amp;diConstantForce;
+hr = lpdiEffect-&gt;SetParameters(&amp;diEffect, DIEP_TYPESPECIFICPARAMS);
+</PRE>
+
+<P>The DIEP_TYPESPECIFICPARAMS flag ensures that the transfer of data from the <A HREF="../../CPP_Ref/Structs/dieffect.htm"><B>DIEFFECT</B></A> structure is restricted to the relevant members, so that you do not have to initialize the entire structure and so that the minimum possible amount of data needs to be sent to the device.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

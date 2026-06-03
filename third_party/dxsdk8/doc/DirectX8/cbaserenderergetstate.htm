@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::GetState</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserenderergetstate"></A><SUP></SUP>CBaseRenderer::GetState</H3>
+
+<P>The <B>GetState</B> method retrieves the filters's state (running, stopped, or paused).</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetState(
+</B>    <B>DWORD</B> <I>dwMilliSecsTimeout</I><B>,</B>
+    <B>FILTER_STATE</B> <I>*State</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwMilliSecsTimeout </I></P>
+
+<P class=indent>Time-out interval, in milliseconds. </P>
+
+<P class=dt><I>State </I></P>
+
+<P class=indent>Pointer to a variable that receives a member of the <A HREF="filter_stateenumeration.htm"><B>FILTER_STATE</B></A> enumerated type, indicating the filter's state. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the <B>HRESULT</B> values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_S_STATE_INTERMEDIATE</TD>
+<TD width=51%>The filter is transitioning to the indicated state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method overrides the <A HREF="cbasefiltergetstate.htm"><B>CBaseFilter::GetState</B></A> method. When the renderer is paused, it does not complete the state transition until it receives a sample to render. If the time-out expires before the state transition is complete, the method returns VFW_S_STATE_INTERMEDIATE.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

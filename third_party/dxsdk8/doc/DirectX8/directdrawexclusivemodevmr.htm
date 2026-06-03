@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectDraw Exclusive Mode</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="directdrawexclusivemodevmr"></A><SUP></SUP>DirectDraw Exclusive Mode</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>In DirectDraw Exclusive Mode, an application takes exclusive control of the graphics hardware. This is useful for applications such as games, or perhaps full-screen video applications. Normally, the VMR itself creates the DirectDraw objects and sets the cooperative level to normal. To run the VMR in DirectDraw Exclusive Mode, the application itself must create the DirectDraw object and the primary surface and call <B>SetCooperativeLevel</B> to specify exclusive mode. The VMR has a special allocator-presenter that enables it to run in DirectDraw Exclusive Mode. To configure the VMR to use this allocator-presenter:
+
+<OL>
+	<LI>Create the Filter Graph and add the VMR to it using the <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A> method. For a code example, see <A HREF="configuringforwindowlessmode.htm">Configuring For Windowless Mode</A>.</LI>
+
+	<LI>Create the Exclusive Mode Allocator-Presenter: </LI>
+</OL>
+
+<PRE class=syntax><CODE>IVMRImagePresenterExclModeConfig* pExclModeConfig;
+CoCreateInstance(
+        CLSID_AllocPresenterDDXclMode,
+        NULL,
+        CLSCTX_INPROC_SERVER,
+        IID_IVMRImagePresenterExclModeConfig,
+        (void**)&amp;pIVMRImagePresenterExclModeConfig
+        );
+</CODE></PRE>
+
+<OL start=3>
+	<LI>Configure the new Allocator-Presenter: </LI>
+</OL>
+
+<PRE class=syntax><CODE>pIVMRImagePresenterExclModeConfig-&gt;SetXlcModeDDObjAndPrimarySurface(…);
+</CODE></PRE>
+
+<OL start=4>
+	<LI>Plug the new Allocator-Presenter into the VMR.</LI>
+
+	<LI>Build the rest of the filter graph in the usual ways.</LI>
+</OL>
+
+</BODY>
+</HTML>

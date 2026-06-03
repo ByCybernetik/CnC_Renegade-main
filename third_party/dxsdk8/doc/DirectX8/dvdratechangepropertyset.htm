@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVD Rate Change Property Set</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dvdratechangepropertyset"></A><SUP></SUP>DVD Rate Change Property Set</H1>
+
+<P>The DVD Time Stamp Rate Change property set enables you to change DVD playback rates by modifying time stamps between input and output pins on two filters. </P>
+
+<P>Time stamp remapping is a linear relationship given by the equation y = r(x - xi), where y is the new time stamp, r is the rate (or slope), x is the original time stamp, and xi is the x-intercept. This is shown graphically in the following diagram, with the time stamps that are input to the filter shown along the x-axis and the output time stamps shown along the y-axis.</P>
+
+<P><IMG SRC="dvd_ratechange.gif" ALT="DVD time stamp conversion graph " BORDER=0></P>
+
+<P class=blue><B>Variable definitions for the time stamp conversion graph:</B>
+
+<UL type=disc>
+	<LI>x = input time stamp </LI>
+
+	<LI>y = output time stamp </LI>
+
+	<LI>xi = current x-axis intercept </LI>
+
+	<LI>xs = start time of the current rate </LI>
+
+	<LI>xi2 = x-axis intercept for new rate </LI>
+
+	<LI>xs2 = start time of the new rate </LI>
+
+	<LI>r = current rate </LI>
+
+	<LI>r2 = new rate </LI>
+</UL>
+
+<P>The decoder filter handles DVD rate changes, by reading the original time stamp on the media sample (x). The remaining variables, r and xi, must either be supplied or internally calculated to determine the new time stamp for the sample. The Time Stamp Rate Change property set supports two mechanisms for setting these parameters: 
+
+<UL type=disc>
+	<LI>The <B>AM_RATE_ExactRateChange</B> property accepts the OutputZeroTime parameter as the x-axis intercept for the new rate, and the Rate parameter as the new rate (xi2 and r2). However, you must supply the upstream filter setting this property with the equation <I>(y = r(x - xi))</I> that the downstream filter is using to do the rate change. </LI>
+
+	<LI>The <B>AM_RATE_SimpleRateChange</B> property specifies two parameters that an upstream filter already knows: the new rate (r2) and the start time of the new rate (xs2). This requires the filter doing the rate change to calculate the x-axis intercept (xi2). You can calculate the new x-axis intercept with the following formula: <I>xi2 = (r/r2)(xi - xs2) + xs2</I>. Now that you have the input time stamp (<I>x</I>), the new rate (<I>r2</I>), and x-axis intercept (<I>xi2</I>), you can plug these variables into the original equation <I>y = r2(x - xi2) </I>to calculate the new time stamp. </LI>
+</UL>
+
+<P>Specifying the <B>AM_RATE_SimpleRateChange</B> property is the easiest way to change the rate, but requires the filter to do some additional calculation. </P>
+
+<P>The <B>AM_RATE_MaxFullDataRate</B> property enables an upstream filter to query for the maximum rate at which it can process the data. It uses the <B>AM_MaxFullDataRate </B>data type, which is a LONG value. </P>
+
+<P>The following information presents the necessary constants and data types to use for this property set in calls to <B>IKsPropertySet</B> methods. It provides values for the GUID (guidPropSet), property ID (dwPropID), and property data type (pPropData) parameters. </P>
+
+<H3>Property Set GUID: AM_KSPROPSETID_TSRateChange</H3>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Property ID</B></TD>
+<TD class=blue width=50%><B>Data type used by the specified property</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_RATE_ExactRateChange</TD>
+<TD width=50%>AM_ExactRateChange</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_RATE_MaxFullDataRate</TD>
+<TD width=50%>AM_MaxFullDataRate</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_RATE_SimpleRateChange</TD>
+<TD width=50%>AM_SimpleRateChange</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_RATE_Step</TD>
+<TD width=50%>AM_Step</TD>
+</TR>
+</TABLE><BR>
+
+<P>The following list provides the Time Stamp Rate Change property set IDs and descriptions: </P>
+
+<P class=dt><B>AM_RATE_ExactRateChange </B></P>
+
+<P class=indent>Use the AM_ExactRateChange structure to change rate. </P>
+
+<P class=dt><B>AM_RATE_MaxFullDataRate </B></P>
+
+<P class=indent>Use the AM_MaxFullDataRate Long value to process at maximum rate. </P>
+
+<P class=dt><B>AM_RATE_SimpleRateChange </B></P>
+
+<P class=indent>Use the AM_SimpleRateChange structure to change rate. </P>
+
+<P class=dt><B>AM_RATE_Step </B></P>
+
+<P class=indent>Indicates the number of frames to step over. (Obsolete. See DVD Framestep property set.)</P>
+
+<P>Use the <A HREF="ikspropertysetinterface.htm"><B>IKsPropertySet</B></A> interface to set, retrieve, and query for support of these properties. </P>
+
+<P>This property set uses the following data types.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Data type</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="am_exactratechange.htm"><B>AM_ExactRateChange</B></A></TD>
+<TD width=50%>Changes the rate of DVD playback based on the new rate and the time at which the output time stamps are zero.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="am_simpleratechange.htm"><B>AM_SimpleRateChange</B></A></TD>
+<TD width=50%>Changes the rate of DVD playback, based on starting time and the new rate.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

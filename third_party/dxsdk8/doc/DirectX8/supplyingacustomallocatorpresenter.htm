@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Supplying a Custom Allocator-Presenter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="supplyingacustomallocatorpresenter"></A><SUP></SUP>Supplying a Custom Allocator-Presenter</H1>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The Allocator-Presenter is responsible for allocating DirectDraw surfaces and “presenting” the video frames for rendering. In the vast majority of scenarios, the functionality of the default Allocator-Presenter will be more than sufficient for an application’s needs. But by plugging in a custom Allocator-Presenter, an application can obtain direct access to the video bits and completely control the rendering process.&nbsp; (This is referred to as “renderless mode” above, since the application, and not the VMR, is now doing the rendering.) The trade-off for this increased power is that the application must manage the added complexity DirectDraw surface management.</P>
+
+<P><IMG SRC="custom_ap.gif" ALT="Using a custom allocator-presenter " BORDER=0></P>
+
+<P>The preceding figure shows the communication interfaces used by the VMR and the Allocator Presenter. A custom&nbsp; Allocator Presenter that overrides all of the default allocation and presentation functionality must implement <A HREF="ivmrimagepresenterinterface.htm"><B>IVMRImagePresenter</B></A> and <B>IVMRSurfaceAllocator</B>, and optionally <A HREF="ivmrwindowlesscontrolinterface.htm"><B>IVMRWindowlessControl</B></A>. To replace the default Allocator Presenter, an application calls <A HREF="ivmrsurfaceallocatornotifyadvisesurfaceallocator.htm"><B>IVMRSurfaceAllocatorNotify::AdviseSurfaceAllocator</B></A> method and passes in a pointer to the new Allocator Presenter in response to this call, the VMR will call the Allocator Presenter's <A HREF="ivmrsurfaceallocatoradvisenotify.htm"><B>IVMRSurfaceAllocator::AdviseNotify</B></A> method to provide the pointer to the VMR's <A HREF="ivmrsurfaceallocatornotifyinterface.htm"><B>IVMRSurfaceAllocatorNotify</B></A> interface. The Allocator Presenter will use this interface pointer when passing events to the VMR with the <A HREF="ivmrsurfaceallocatornotifynotifyevent.htm"><B>IVMRSurfaceAllocatorNotify::NotifyEvent</B></A> method. This technique is demonstrated in the <A HREF="txtplayersample.htm">TxtPlayer Sample</A> application.</P>
+
+<P>As an alternate solution, an application can use both its own Allocator Presenter <U>and</U> the default Allocator Presenter. In this scenario, the custom Allocator Presenter handles only those calls where custom functionality is needed, and passes the rest of the calls from the VMR through to the default Allocator Presenter. In many cases, an application is probably most interested in overriding the <B>IVMRImagePresenter</B> interface.</P>
+
+<P><IMG SRC="custom_ap2.gif" ALT="Using two allocator-presenters " BORDER=0></P>
+
+<P>To use both a custom Allocator Presenter and the default Allocator Presenter, an application would first call <B>IVMRSurfaceAllocatorNotify::AdviseSurfaceAllocator</B> to provide a pointer to the new Allocator Presenter. This causes the default Allocator Presenter to be destroyed, so the application must create another instance of it by calling <B>QueryInterface</B> on the VMR and requesting the <A HREF="ivmrsurfaceallocatorinterface.htm"><B>IVMRSurfaceAllocator</B></A> interface.&nbsp; As shown in the figure above, the custom Allocator Presenter overrides the <B>IVMRImagePresenter</B> interface methods, and simply passes all calls to the <B>IVMRSurfaceAllocator</B> interface through to the default implementation. The figure also shows the <B>IVMRWindowlessControl</B> interface as being implemented on the Allocator Presenter. This technique is demonstrated in the <A HREF="renderlesssample.htm">Renderless Sample</A> application.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Writing an Alternative Renderer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="writinganalternativerenderer"></A><SUP></SUP>Writing an Alternative Renderer</H3>
+
+<P>Microsoft DirectShow provides a window-based video renderer; it also provides a full-screen renderer in the run-time installation. You can use the DirectShow base classes to write alternative video renderers. For alternative renderers to interact correctly with DirectShow-based applications, the renderers must adhere to the guidelines outlined in this article. You can use the <A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B></A> and <A HREF="cbasevideorendererclass.htm"><B>CBaseVideoRenderer</B></A> classes to help follow these guidelines when implementing an alternative video render. Because of the ongoing development of DirectShow, review your implementation periodically to ensure that the renderers are compatible with the most recent version of DirectShow. </P>
+
+<P>This article discusses many notifications that a renderer is responsible for handling. A brief review of DirectShow notifications might help to set the stage. There are essentially three kinds of notifications that occur in DirectShow: 
+
+<UL type=disc>
+	<LI><I>Stream notifications</I>, which are events that occur in the media stream and are passed from one filter to the next. These can be begin-flushing, end-flushing or end-of-stream notifications and are sent by calling the appropriate method on the downstream filter's input pin (for example <A HREF="ipinbeginflush.htm"><B>IPin::BeginFlush</B></A>). </LI>
+
+	<LI><I>Filter graph manager notifications</I>, which are events sent from a filter to the Filter Graph Manager such as <A HREF="ec_complete.htm">EC_COMPLETE</A>. This is accomplished by calling the <A HREF="imediaeventsinknotify.htm"><B>IMediaEventSink::Notify</B></A> method on the Filter Graph Manager. </LI>
+
+	<LI>Application notifications, which are retrieved from the Filter Graph Manager by the controlling application. An application calls the <A HREF="imediaeventgetevent.htm"><B>IMediaEvent::GetEvent</B></A> method on the Filter Graph Manager to retrieve these events. Often, the Filter Graph Manager passes through the events it receives to the application. </LI>
+</UL>
+
+<P>This article discusses the responsibility of the renderer filter in handling stream notifications it receives and in sending appropriate Filter Graph Manager notifications. </P>
+
+</BODY>
+</HTML>

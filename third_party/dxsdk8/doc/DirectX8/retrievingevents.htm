@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Retrieving Events</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="retrievingevents"></A><SUP></SUP>Retrieving Events</H1>
+
+<P>The Filter Graph Manager exposes three interfaces that support event notification.
+
+<UL type=disc>
+	<LI><A HREF="imediaeventsinkinterface.htm"><B>IMediaEventSink</B></A> contains the method for filters to post events.</LI>
+
+	<LI><A HREF="imediaeventinterface.htm"><B>IMediaEvent</B></A> contains methods for applications to retrieve events.</LI>
+
+	<LI><A HREF="imediaeventexinterface.htm"><B>IMediaEventEx</B></A> inherits from and extends the <B>IMediaEvent</B> interface.</LI>
+</UL>
+
+<P>Filters post event notifications by calling the <A HREF="imediaeventsinknotify.htm"><B>IMediaEventSink::Notify</B></A> method on the Filter Graph Manager. An event notification consists of an event code, which defines the type of event, and two DWORD parameters that give additional information. Depending on the event code, the parameters might contain pointers, return codes, reference times, or other information. For a complete list of event codes and parameters, see <A HREF="eventnotificationcodes.htm">Event Notification Codes</A>.</P>
+
+<P>To retrieve an event from the queue, the application calls the <A HREF="imediaeventgetevent.htm"><B>IMediaEvent::GetEvent</B></A> method on the Filter Graph Manager. This method blocks until there is an event to return or until a specified time elapses. Assuming there is a queued event, the method returns with the event code and the two event parameters. After calling <B>GetEvent</B>, an application should always call the <A HREF="imediaeventfreeeventparams.htm"><B>IMediaEvent::FreeEventParams</B></A> method to release any resources associated with the event parameters. For example, a parameter might be a BSTR value that was allocated by the filter graph. </P>
+
+<P>The following code example provides an outline of how to retrieve events from the queue.</P>
+
+<PRE class=syntax><CODE>long evCode, param1, param2;
+HRESULT hr;
+while (hr = pEvent-&gt;GetEvent(&amp;evCode, &amp;param1, &amp;param2, 0), SUCCEEDED(hr))
+{
+    switch(evCode) 
+    { 
+        // Call application-defined functions for each 
+        // type of event that you want to handle.
+    } 
+    hr = pEvent-&gt;FreeEventParams(evCode, param1, param2);
+}
+</CODE></PRE>
+
+<P>To override the Filter Graph Manager's default handling for an event, call the <A HREF="imediaeventcanceldefaulthandling.htm"><B>IMediaEvent::CancelDefaultHandling</B></A> method with the event code as a parameter. You can reinstate the default handling by calling the <A HREF="imediaeventrestoredefaulthandling.htm"><B>IMediaEvent::RestoreDefaultHandling</B></A> method. If the filter graph performs no default handling for the specified event code, calling these methods has no effect.</P>
+
+</BODY>
+</HTML>

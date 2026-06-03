@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>VIDEOINFOHEADER2 Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="videoinfoheader2structure"></A><SUP></SUP>VIDEOINFOHEADER2 Structure</H1>
+
+<P>The <B>VIDEOINFOHEADER2</B> structure describes the bitmap and color information for a video image, including interlace, copy protection, and pixel aspect ratio information. </P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent>Include Dvdmedia.h.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct tagVIDEOINFOHEADER2 {
+    RECT                rcSource;
+    RECT                rcTarget;
+    DWORD               dwBitRate;
+    DWORD               dwBitErrorRate;
+    REFERENCE_TIME      AvgTimePerFrame;
+    DWORD               dwInterlaceFlags;
+    DWORD               dwCopyProtectFlags;
+    DWORD               dwPictAspectRatioX; 
+    DWORD               dwPictAspectRatioY; 
+    DWORD               dwReserved1;        
+    DWORD               dwReserved2;        
+    BITMAPINFOHEADER    bmiHeader;
+} VIDEOINFOHEADER2;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>rcSource</B></P>
+
+<P class=indent><B>RECT</B> structure that specifies what part of the source stream should be used to fill the destination buffer. Renderers can use this field to ask the decoders to stretch or clip. For more information, see <A HREF="sourceandtargetrectanglesinvideorenderers.htm">Source and Target Rectangles in Video Renderers</A></P>
+
+<P class=dt><B>rcTarget</B></P>
+
+<P class=indent><B>RECT</B> structure that specifies that specifies what part of the destination buffer should be used</P>
+
+<P class=dt><B>dwBitRate</B></P>
+
+<P class=indent>Approximate data rate of the video stream, in bits per second.</P>
+
+<P class=dt><B>dwBitErrorRate</B></P>
+
+<P class=indent>Data error rate of the video stream, in bits per second.</P>
+
+<P class=dt><B>AvgTimePerFrame</B></P>
+
+<P class=indent>The video frame's average display time, in 100-nanosecond units.</P>
+
+<P class=dt><B>dwInterlaceFlags</B></P>
+
+<P class=indent>Bit-wise combination of zero or more of the following flags. See the table at the bottom of this page for more information about these flags. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMINTERLACE_IsInterlaced</TD>
+<TD width=50%>The stream is interlaced. If this flag is absent, the other bits are irrelevant.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMINTERLACE_1FieldPerSample</TD>
+<TD width=50%>One field per media sample. If this flag is absent, there are two fields per media sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMINTERLACE_Field1First</TD>
+<TD width=50%>Field 1 is first. If this flag is absent, Field 2 is first. (Top field in PAL is field 1, top field in NTSC is field 2.)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMINTERLACE_FieldPatField1Only </TD>
+<TD width=50%>Stream never contains a Field 2.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMINTERLACE_FieldPatField2Only </TD>
+<TD width=50%>Stream never contains a Field 1.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMINTERLACE_FieldPatBothRegular </TD>
+<TD width=50%>One Field 2 for every Field 1.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMINTERLACE_FieldPatBothIrregular </TD>
+<TD width=50%>Random pattern of Field 1 and Field 2.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMINTERLACE_DisplayModeBobOnly </TD>
+<TD width=50%><nobr><a ID="PopUp" HREF="#directshow:bob" CLASS="PopLink"><U>Bob</U></a></nobr> display mode only.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMINTERLACE_DisplayModeWeaveOnly </TD>
+<TD width=50%><nobr><a ID="PopUp" HREF="#directshow:weave" CLASS="PopLink"><U>Weave</U></a></nobr> display mode only.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMINTERLACE_DisplayModeBobOrWeave </TD>
+<TD width=50%>Either bob or weave mode.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent>Set undefined flags to zero, or the connection will be rejected. </P>
+
+<P class=dt><B>dwCopyProtectFlags</B></P>
+
+<P class=indent>Flag set with the AMCOPYPROTECT_RestrictDuplication value to indicate duplication of stream should be restricted. If undefined, specify zero or connection will be rejected.</P>
+
+<P class=dt><B>dwPictAspectRatioX</B></P>
+
+<P class=indent>The X dimension of picture aspect ratio. For example, 16 for a 16-inch × 9-inch display.</P>
+
+<P class=dt><B>dwPictAspectRatioY</B></P>
+
+<P class=indent>The Y dimension of picture aspect ratio. For example, 9 for a 16-inch × 9-inch display.</P>
+
+<P class=dt><B>dwReserved1</B></P>
+
+<P class=indent>Reserved. Must be zero.</P>
+
+<P class=dt><B>dwReserved2</B></P>
+
+<P class=indent>Reserved for future use. Must be zero.</P>
+
+<P class=dt><B>bmiHeader</B></P>
+
+<P class=indent>Microsoft® Win32® BITMAPINFO structure that contains color and dimension information for the video image bitmap.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Use the bit mask AMINTERLACE_FieldPatternMask to check the field pattern flags in dwInterlaceFlags:</P>
+
+<PRE class=syntax><CODE>switch (dwInterlaceFlags &amp; AMINTERLACE_FieldPatternMask)
+{
+    case AMINTERLACE_FieldPatField1Only:
+        // Stream never contains a Field 2.
+
+    case AMINTERLACE_FieldPatField2Only:
+        // Stream never contains a Field 1.
+
+    case AMINTERLACE_FieldPatBothRegular:
+        // One Field 2 for every Field 1.
+
+    case AMINTERLACE_FieldPatBothIrregular:
+        // Random pattern of Field 1 and Field 2.
+}
+</CODE></PRE>
+
+<P>Use the bit mask AMINTERLACE_DisplayModeMask to check the display mode flags in dwInterlaceFlags:</P>
+
+<PRE class=syntax><CODE>switch (dwInterlaceFlags &amp; AMINTERLACE_DisplayModeMask)
+{
+    case AMINTERLACE_DisplayModeBobOnly:
+        // Bob display mode only.
+
+    case AMINTERLACE_DisplayModeWeaveOnly:
+        // Weave display mode only.
+
+    case AMINTERLACE_DisplayModeBobOrWeave:
+        // Either bob or weave mode.
+}
+</CODE></PRE>
+
+<P>The following table describes the valid combinations of interlace flags and sample properties, for displaying interlaced fields/frames on the <A HREF="overlaymixerfilter.htm">Overlay Mixer</A> filter and Video Mixing Renderer filter (Microsoft® Windows® XP only). Sample properties are specified in the <B>dwTypeSpecificFlags</B> member of each sample's <A HREF="am_sample2_propertiesstructure.htm"><B>AM_SAMPLE2_PROPERTIES</B></A> structure.</P>
+<table><tr><th colspan=2>Display Mode</th><th>Interlace Flags</th><th>Media Sample Properties</th></tr><tr><td colspan=2>Frame</td><td>0</td><td>0</td></tr><tr>    <td colspan=2>Non-Interleaved Bob</td>    <td>AMINTERLACE_IsInterlaced | <BR>AMINTERLACE_1FieldPerSample | <BR> AMINTERLACE_DisplayModeBobOnly</td>    <td>AM_VIDEO_FLAG_FIELD1 <I>or</I> AM_VIDEO_FLAG_FIELD2</td></tr><tr>    <td colspan=2>Weave Only</td>    <td>AMINTERLACE_IsInterlaced |<BR>AMINTERLACE_FieldPatBothRegular |<BR>AMINTERLACE_DisplayModeWeaveOnly</td>    <td>AM_VIDEO_FLAG_WEAVE</td></tr><tr>    <td rowspan=2>Interleaved Bob Only</td>    <td>Field 1 First</td><td>AMINTERLACE_IsInterlaced |<BR>AMINTERLACE_DisplayModeBobOnly</td>    <td>AM_VIDEO_FLAG_FIELD1FIRST</td>    </tr>    <tr><td>Field 2 First</td><td>AMINTERLACE_IsInterlaced |<BR>AMINTERLACE_DisplayModeBobOnly</td>    <td>0</td></tr><tr>    <td rowspan=3>Bob or Weave<BR>(Interchangeable)</td>      <td>Bob, Field 1 First</td><td>AMINTERLACE_IsInterlaced |<BR>AMINTERLACE_DisplayModeBobOrWeave</td>    <td>AM_VIDEO_FLAG_FIELD1FIRST</td>    </tr>        <tr><td>Bob, Field 2 First</td><td>AMINTERLACE_IsInterlaced |<BR>AMINTERLACE_DisplayModeBobOrWeave</td>    <td>0</td></tr>    <tr><td>Weave</td><td>AMINTERLACE_IsInterlaced |</BR>AMINTERLACE_DisplayModeBobOrWeave</td>    <td>AM_VIDEO_FLAG_WEAVE</td></tr></table>
+</BODY>
+</HTML>

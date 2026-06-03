@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//pD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>What's New in DirectX Graphics</TITLE>
+<META NAME="MS-HAID" CONTENT="what_s_new_in_directx_graphics_graphics"></META>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectX Graphics, new features">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H1><A NAME="what_s_new_in_directx_graphics_graphics"></A>What's New in DirectX Graphics</H1>
+<p>This section describes Microsoft&reg; DirectX&reg; graphics features that are new in DirectX 8.x.</p>
+
+<p>To see what's new in all of DirectX, see <A HREF="../Intro/DX8WhatsNew.htm">What's new in DirectX 8.1</A>.</p>
+
+
+<H2>New Features in DirectX 8.1</h2>
+
+<p><b>Pixel Shaders</b></p>
+<ul>
+
+<li>Added pixel shader versions 1.2, 1.3, and 1.4. These new versions expand existing functionality through a more powerful set of <A HREF="Reference/Shader/Pixel/Instructions/Instructions.htm">instructions</A>, <A HREF="Reference/Shader/Pixel/Registers/Registers.htm">registers</A>, and <A HREF="Reference/Shader/Pixel/Modifiers/Modifiers.htm">modifiers</A> for programming pixel shaders.</li>
+</ul>
+
+<H3>New D3DX Functionality</h3>
+<devlang value="cpp">
+<p><b>Mesh API</b></p>
+
+<ul>
+<li>Added mesh functionality to improve performance using <A HREF="Reference/CPP/D3DX/Functions/Mesh/D3DXConvertMeshSubsetToStrips.htm">D3DXConvertMeshSubsetToStrips</A> and <A HREF="Reference/CPP/D3DX/Functions/Mesh/D3DXConvertMeshSubsetToSingleStrip.htm">D3DXConvertMeshSubsetToSingleStrip</A>. Use the <A HREF="ProgrammersGuide/Samples/CPP/OptimizedMesh.htm">OptimizedMesh</A> sample to understand improving mesh performance.</li>
+
+<li>Improved support for progressive meshes with <A HREF="Reference/CPP/D3DX/Interfaces/ID3DXPMESH/OptimizeBaseLOD.htm">OptimizeBaseLOD</A>, 
+<A HREF="Reference/CPP/D3DX/Interfaces/ID3DXPMESH/TrimByVertices.htm">TrimByVertices</A> and <A HREF="Reference/CPP/D3DX/Interfaces/ID3DXPMESH/TrimByFaces.htm">TrimByFaces</A>.</li>
+
+<li>Added <A HREF="Reference/CPP/D3DX/Functions/Mesh/D3DXSplitMesh.htm">D3DXSplitMesh</A> to help split meshes into smaller meshes.</li>
+</ul>
+</devlang>
+<devlang value="cpp">
+<p><b>Bump Mapping</b></p>
+
+<ul>
+<li>Added <A HREF="Reference/CPP/D3DX/Functions/Mesh/D3DXComputeTangent.htm">D3DXComputeTangent</A> to create a per-vertex coordinate system based on texture coordinate gradients.</li>
+
+<li><A HREF="Reference/CPP/D3DX/Functions/Texture/D3DXComputeNormalMap.htm">D3DXComputeNormalMap</A> converts a height field to a normal map.</li>
+</ul>
+</devlang>
+
+<p><b>MeshView Tool</b></p>
+
+<ul>
+<li>This tool provides an easy way to load, view, and modify meshes, and generally exercise Direct3DX (D3DX) functionality on progressive meshes. This tool is installed as part of the software development kit (SDK) install and can be accessed from Start/Programs/Microsoft DirectX 8.1 SDK/DirectX Utilities/DirectX MeshView. For more information about the tool, see <A HREF="ProgrammersGuide/Appendix/MeshView/MeshView.htm">Mesh View Help</A>.</li>
+
+</ul>
+
+
+<p><b>Effect Framework</b></p>
+
+<ul>
+<li>Effects. Added string support, added comments, and removed FourCC constraints.</li> 
+
+<devlang value="cpp">
+<li>Effect framework API. Support for state saving and restoring, support for handling OnLost and OnReset, support Set*() after Begin(). All of the ID3DXTechnique functionality has been moved into the <A HREF="Reference/CPP/D3DX/Interfaces/ID3DXEffect/ID3DXEffect.htm">ID3DXEffect</A> interface to simplify the effect interface.</li>
+</devlang>
+</ul>
+
+<p><b>Texture Library</b></p>
+
+<ul>
+<li>Implemented a higher quality DXTn encoding algorithm.</li>
+
+<li>Use D3DXGetImageInfoFrom to get image information before loading it.</li>
+
+<li>Includes support for dynamic textures.</li>
+
+<devlang value="cpp">
+<li><A HREF="Reference/CPP/D3DX/Functions/Texture/D3DXSaveSurfaceToFile.htm">D3DXSaveSurfaceToFile</A> supports 8-bit paletted .bmp files and 24-bit RGB .dds files in all formats: mipmaps, cube maps, volumes.</li>
+</devlang>
+
+<li>D3DPOOL_SCRATCH allows creation of resources that are not limited by device capabilities.
+They can be created and destroyed, locked and unlocked. These resources can be set to a device and used in rendering. Use with D3DX to convert to something useable such as loading a high-precision height field and converting to a normal map.</li>
+
+<devlang value="cpp">
+<li>Texture fill functions, <A HREF="Reference/CPP/D3DX/Functions/Texture/D3DXFillTexture.htm">D3DXFillTexture</A>, <A HREF="Reference/CPP/D3DX/Functions/Texture/D3DXFillCubeTexture.htm">D3DXFillCubeTexture</A>, and <A HREF="Reference/CPP/D3DX/Functions/Texture/D3DXFillVolumeTexture.htm">D3DXFillVolumeTexture</A>.</li></devlang>
+</ul>
+
+
+<p><b>Math Library</b></p>
+
+<ul>
+<devlang value="cpp">
+<li>New math functions: Additional support for spherical quadratic quaternion interpolation using <A HREF="Reference/CPP/D3DX/Functions/Math/D3DXQuaternionSquadSetup.htm">D3DXQuaternionSquadSetup</A>. Use it with <A HREF="Reference/CPP/D3DX/Functions/Math/D3DXQuaternionSquad.htm">D3DXQuaternionSquad</A>. <A HREF="Reference/CPP/D3DX/Functions/Math/D3DXMatrixMultiplyTranspose.htm">D3DXMatrixMultiplyTranspose</A> for matrices in vertex shaders  and <A HREF="Reference/CPP/D3DX/Functions/Math/D3DXFresnelTerm.htm">D3DXFresnelTerm</A>.</li>
+</devlang>
+
+<li>Math library. Added CPU specific optimizations for most important functions for 3DNow, SSE, and SSE2.</li>
+
+<li>Support for 16-byte aligned matrices using D3DXMATRIXA16.</li>
+</ul>
+
+<p><b>Samples</b></p>
+
+
+<ul>
+<li>Several new <A HREF="ProgrammersGuide/Samples/CPP/SamplesCPP.htm">samples</A> have been included to demonstrate culling, lighting, volume fog, and self-shadowing using a shadow volume.</li>
+
+<li>A new <A HREF="ProgrammersGuide/Samples/CPP/Moire.htm">screen saver sample</A> is included that is built on the screen saver sample framework. The new framework includes support for multiple monitors.</li>
+
+</ul>
+</devlang>
+
+<p><b>Documentation Upgrades</b></p>
+
+<ul>
+<li><A HREF="DXGraphics.htm">DXGraphics SDK Docs</A>. The graphics SDK documentation has been reorganized into two sections: a <A HREF="Reference/Reference.htm">Reference</a> section and a <A HREF="ProgrammersGuide/ProgrammersGuide.htm">Programmers Guide</A>.</li>
+
+<devlang value="cpp">
+<li>New sections for creating programmable <A HREF="ProgrammersGuide/ProgrammablePipeline/VertexShaders/VertexShaders.htm">vertex shaders</A>,  <A HREF="ProgrammersGuide/ProgrammablePipeline/PixelShaders/PixelShaders.htm">pixel shaders</A>, and <A HREF="ProgrammersGuide/ProgrammablePipeline/Effects/ovwEffects.htm">effects</A>  have been added to the Programmers Guide.</li>
+</devlang>
+
+<li>The global illumination equations and the <A HREF="ProgrammersGuide/UsingDirect3D/LightsAndMaterials/MathematicsOfLights/MathematicsOfLights.htm">Mathematics of Lighting</A> section have been rewritten and examples included.</li>
+</ul>
+
+ 
+<H2>New Features in DirectX 8.0</h2>
+
+<P>This version maintains backward compatibility by exposing and supporting objects and interfaces offered by previous releases of DirectX. However, many new features and performance enhancements have also been added to the Microsoft Direct3D&reg; API interfaces.
+
+<p><B>Pixel and Vertex Shaders</B></p>
+
+<ul><li>The two programmable sections of the Direct3D architecture are vertex shaders and pixel shaders. Vertex shaders are invoked prior to vertex assembly and operate on vertices. Pixel shaders are invoked after any DrawPrimitive or DrawIndexedPrimitive calls and generate the pixels that are written to the render target. The addition of programmable shaders for vertex and pixel operations provides the framework for real-time programmable effects that rival movie quality. The innovative freedom that this programmability gives back to game developers&mdash;by allowing them to implement whatever effect they see fit with the programmable pipeline&mdash;has the potential to unlock a new round of incredible games.  Pixel and vertex shaders can be written using ASCII files, thus the shader files can be updated at runtime without recompiling the source application.</DD></ul>
+
+<devlang value="cpp">
+<p><B>Effects</B></p>
+
+<ul><li>Allows you to change how an object is rendered, based on the hardware capabilities of the machine your application is running on. Effects are written using ASCII files, thus the effect file can be updated at runtime without recompiling the source application.</li></ul>
+</devlang>
+
+<p><B>Complete Integration of DirectDraw and Direct3D</B></p>
+
+<ul><li>Simplifies application initialization and improves data allocation and management performance, which reduces the memory footprint. Also, the integration of the graphics APIs enable parallel vertex input streams for more flexible rendering.</li></ul>
+
+<p><B>Multisampling Rendering Support</B></p>
+
+<ul><li>Enables full-scene antialiasing and multisampling effects, such as motion blur and depth-of-field.</li></ul>
+
+<p><B>Point Sprites</B></p>
+
+<ul><li>Enables high-performance rendering of particle systems for sparks, explosions, rain, snow, and so on.</li></ul>
+
+<p><B>3-D Volumetric Textures</B></p>
+
+<ul><li>Enables range-attenuation in per-pixel lighting and volumetric atmospheric effects, and can be applied to more intricate geometry.</li></ul>
+
+<p><B>Higher-Order Primitive Support</B></p>
+
+<ul><li>Enhances the appearance of three-dimensional (3-D) content and facilitates the mapping of content from major 3-D authoring tools.</li></ul>
+
+<p><B>Higher-Level Technologies</B></p>
+
+<ul><li>Includes 3-D content-creation tool plug-ins (for export to Direct3D) for skinned meshes that use a variety of Direct3D techniques, multiresolution level-of-detail (LOD) geometry, and higher-order surface data.</li></ul>
+
+<p><B>Indexed Vertex Blending</B></p>
+
+<ul><li>Extends geometry blending support to allow the matrices used for vertex blending to be referred to using a matrix index. </li></ul>
+
+<p><B>Expansion of the Direct3DX Utility Library</B></p>
+
+<ul><li>Contains a wealth of new functionality. The Direct3DX utility library is a helper layer that sits on top of Direct3D to simplify common tasks encountered by 3-D graphics developers. Includes a skinning library, support for working with meshes, and functions to assemble vertex and pixel shaders. About 20 new functions have been added for DirectX 8.1. Note that the functionality supplied by D3D_OVERLOADS, first introduced with DirectX 5.0, has been moved to the Direct3DX utility library.
+</li></ul>
+
+</BODY>
+</HTML>

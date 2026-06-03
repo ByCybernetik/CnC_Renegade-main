@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating an Audio Capture Graph</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="creatinganaudiocapturegraph"></A><SUP></SUP>Creating an Audio Capture Graph</H1>
+
+<P>The first step for an audio capture application is to build a filter graph. The configuration of the graph depends on the type of file that you want to create. 
+
+<UL type=disc>
+	<LI>Audio-only AVI file: Audio Capture Filter to <A HREF="avimuxfilter.htm">AVI Mux Filter</A> to <A HREF="filewriterfilter.htm">File Writer Filter</A> </LI>
+
+	<LI>WAV file: Audio Capture Filter to <A HREF="wavdestfiltersample.htm">WavDest Filter Sample</A> to File Writer Filter</LI>
+
+	<LI>Windows Media Audio (.wma) file: Audio Capture Filter to <A HREF="asfwriterfilter.htm">ASF Writer Filter</A> </LI>
+</UL>
+
+<P>The WavDest filter is provided as an SDK sample. To use it, you must build and register the filter. </P>
+
+<P>To use the ASF Writer filter, you must install the Windows Media SDK and obtain a software key to unlock the filter. For more information, see <A HREF="windowsmediaapplications.htm">Windows Media Applications</A>.</P>
+
+<P>You can build the filter graph using the <A HREF="capturegraphbuilder.htm">Capture Graph Builder</A> object, or you can build the graph "manually"; that is, have the application programmatically add and connect each filter. This article describes the manual approach. For more information about using the Capture Graph Builder, see <A HREF="howtowriteacaptureapplication.htm">How to Write a Capture Application</A>. Much of the information in that article applies to audio-only graphs.</P>
+
+<P class=blue><B>Adding the Audio Capture Device</B></P>
+
+<P>Because the Audio Capture Filter communicates with a specific hardware device, you cannot simply call <B>CoCreateInstance</B> to create the filter. Instead, use the <A HREF="systemdeviceenumerator.htm">System Device Enumerator</A> to enumerate all of the devices in the "Audio Capture Sources" category, which is identified by the class identifier CLSID_AudioInputDeviceCategory. </P>
+
+<P>The System Device Enumerator returns a list of monikers for the devices; each moniker's friendly name corresponds to the name of the device. Choose one of the returned monikers and use it to create an instance of the Audio Capture Filter for that device. Add the filter to the filter graph. The user's preferred audio recording device appears first in the moniker list. (The user selects a preferred device by clicking <B>Sounds and Multimedia</B> in Control Panel.) </P>
+
+<P>For more information, see <A HREF="usingthesystemdeviceenumerator.htm">Using the System Device Enumerator</A>. </P>
+
+<P class=blue><B>Adding the Multiplexer and the File Writer</B></P>
+
+<P>An audio capture graph must contain a multiplexer and a file writer.</P>
+
+<P>A <I>multiplexer</I> is a filter that combines one or more streams into a single stream with a particular format. For example, the AVI Mux filter combines audio and video streams into an interleaved AVI stream. For audio capture, there is typically only a single audio stream, but the audio data must still be packaged into a format that can be saved to disk, which requires a multiplexer. The choice of multiplexer depends on the target format:
+
+<UL type=disc>
+	<LI>AVI: AVI Multiplexer</LI>
+
+	<LI>WAV: WavDest</LI>
+
+	<LI>WMA: ASF Writer</LI>
+</UL>
+
+<P>A <I>file writer</I> is a filter that writes incoming data to a file. For AVI or WAV files, use the <A HREF="filewriterfilter.htm">File Writer Filter</A>. For WMA files, the ASF Writer acts as both multiplexer and file writer. </P>
+
+<P>After you create the filters and add them to the graph, connect the Audio Capture Filter's output pin to the multiplexer's input pin, and connect the multiplexer's output pin to the filter writer's input pin (assuming these are separate filters). To specify the file name, query the file writer for the <A HREF="ifilesinkfilterinterface.htm"><B>IFileSinkFilter</B></A> interface and call the <A HREF="ifilesinkfiltersetfilename.htm"><B>IFileSinkFilter::SetFileName</B></A> method.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following example shows how to build an audio capture graph using the WavDest filter. The same principles apply for the other file types.</P>
+
+<PRE class=syntax><CODE>IPin *GetPin(IBaseFilter *pFilter, PIN_DIRECTION PinDir);
+// The GetPin function is shown in the article "Enumerating Pins."
+
+// ConnectTwoFilters: Connects two filters using the first pin on each.
+HRESULT ConnectTwoFilters(IGraphBuilder *pGraph, IBaseFilter *pSrc,
+    IBaseFilter *pDest)
+{
+    IPin *pOut = GetPin(pSrc, PINDIR_OUTPUT); 
+    if (!pOut) return E_FAIL;
+    IPin *pIn = GetPin(pDest, PINDIR_INPUT);
+    if (!pOut) {
+        pIn-&gt;Release();
+        return E_FAIL;
+    }
+    HRESULT hr = pGraph-&gt;ConnectDirect(pOut, pIn, NULL);
+    pIn-&gt;Release();
+    pOut-&gt;Release();
+    return hr;
+}
+
+// AddFilterByClsid: Given a CLSID, adds a filter to the graph. 
+// Returns a pointer to the filter in ppF.
+HRESULT AddFilterByClsid(IGraphBuilder *pGraph, LPCWSTR wszName, 
+    const GUID&amp; clsid, IBaseFilter **ppF)
+{
+    *ppF = NULL;
+    HRESULT hr = CoCreateInstance(clsid, NULL, CLSCTX_INPROC_SERVER,
+       IID_IBaseFilter, (void**)ppF);
+    if (SUCCEEDED(hr))
+    {
+        hr = pGraph-&gt;AddFilter((*ppF), wszName);
+    }
+    return hr;
+}
+
+void BuildAudioCaptureGraph()  // Warning! No error checking here.
+{
+    IBaseFilter *pSrc = NULL, *pWaveDest = NULL, *pWriter = NULL;
+    IFileSinkFilter *pSink= NULL;
+    IGraphBuilder *pGraph;
+    // Create the Filter Graph Manager.
+    CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC_SERVER,
+        IID_IGraphBuilder, (void**)&amp;pGraph);
+
+    // Add the audio capture filter. 
+    FindAudioCapture(&amp;pSrc); // Assume that this function enumerates 
+                             // audio capture devices and picks one.
+    pGraph-&gt;AddFilter(pSrc, L"Capture");
+
+    // Add the WavDest and the File Writer.
+    AddFilterByClsid(pGraph, L"WavDest", CLSID_WavDest, &amp;pWavDest);
+    AddFilterByClsid(pGraph, L"File Writer", CLSID_FileWriter, &amp;pWriter);
+
+    // Set the file name.
+    pWriter-&gt;QueryInterface(IID_IFileSinkFilter, (void**)&amp;pSink);
+    pSink-&gt;SetFileName(L"C:\\MyWackyWav.wav", NULL);
+
+    // Hook everything up.
+    ConnectTwoFilters(pGraph, pSrc, pWavDest);
+    ConnectTwoFilters(pGraph, pWavDest, pWriter);
+}
+</CODE></PRE>
+
+<P>This example takes advantage of the fact that each filter involved has exactly one pin to connect in each direction. Therefore, for each pair of filters, it simply finds the first output pin on the upstream filter and the first input pin on the downstream filter, and connects them. The GetPin function used here is shown in the article <A HREF="enumeratingpins.htm">Enumerating Pins</A>. </P>
+
+</BODY>
+</HTML>

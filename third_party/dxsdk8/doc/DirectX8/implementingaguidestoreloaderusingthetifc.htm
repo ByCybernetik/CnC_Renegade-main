@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Implementing a Guide Store Loader Using the TIF (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="implementingaguidestoreloaderusingthetifc"></A><SUP></SUP>Implementing a Guide Store Loader Using the TIF (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>This topic describes a typical implementation of a <A HREF="guidestoreloader.htm">Guide Store Loader</A> that obtains its data from the <A HREF="bdampeg2transportinformationfilter.htm">BDA MPEG-2 Transport Information Filter</A> (TIF). </P>
+
+<P>The loader object implements the following interfaces:
+
+<UL type=disc>
+	<LI><A HREF="iguidedataloaderinterface.htm"><B>IGuideDataLoader</B></A>. Methods of this interface are called by the application to connect and disconnect the TIF and the loader. The loader can also perform other necessary initialization in the <A HREF="iguidedataloaderinit.htm"><B>IGuideDataLoader::Init</B></A> method.</LI>
+
+	<LI><A HREF="iguidedataeventinterface.htm"><B>IGuideDataEvent</B></A>. Methods of this interface are called by the TIF to respond to changes in data.</LI>
+</UL>
+
+<P>The loader also creates a GuideStore object for writing data to the repository.</P>
+
+<P>An application can use the loader with the TIF by taking the following steps:
+
+<OL>
+	<LI>Load the video control.</LI>
+
+	<LI>Create the loader object and pass it a pointer to the <A HREF="imsvidctlinterface.htm"><B>IMSVidCtl</B></A> interface. If your application is written in Visual Basic, the loader will require an automation-compatible interface to receive the <A HREF="msvidctlobjectvb.htm"><B>MSVidCtl</B></A> object.</LI>
+
+	<LI>The loader uses the <A HREF="imsvidctlinterface.htm"><B>IMSVidCtl</B></A> interface to obtain <A HREF="imsvidgraphsegmentcontainerinterface.htm"><B>IMSVidGraphSegmentContainer</B></A> using <B>QueryInterface</B> and calls the <A HREF="imsvidgraphsegmentcontainerget_graph.htm"><B>get_Graph</B></A> method to obtain a pointer to the filter graph. Enumerate the filters in the usual way (see <A HREF="enumeratingdevicesandfilters.htm">Enumerating Devices and Filters</A>) and call <B>QueryInterface</B> using each returned <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> pointer until you find the one that supports <A HREF="iguidedatainterface.htm"><B>IGuideData</B></A>. </LI>
+
+	<LI>Obtain the <A HREF="iguidedataloaderinterface.htm"><B>IGuideDataLoader</B></A> interface.</LI>
+
+	<LI>Initialize the loader by calling <A HREF="iguidedataloaderinit.htm"><B>IGuideDataLoader::Init</B></A>, passing in a pointer to the <B>IGuideData</B> interface.</LI>
+</OL>
+
+<P>The TIF now sends events to the loader when data changes occur, and the loader responds in its implementation of the <B>IGuideDataEvent</B> interface by updating the Guide Store database. To obtain current data, the loader uses the methods of the <B>IGuideData</B> interface it obtained during initialization.</P>
+
+<P>For example, when new schedule entries are reported by the TIF, the loader's <A HREF="iguidedataeventscheduleentrychanged.htm"><B>IGuideDataEvent::ScheduleEntryChanged</B></A> method is called. The loader might then take the following steps:
+
+<OL>
+	<LI>Call<B> <A HREF="iguidedatagetscheduleentryids.htm">IGuideData::GetScheduleEntryIDs</A></B> to retrieve a collection of all schedule entry identifiers. This collection supports the COM <B>IEnumVARIANT</B> interface for enumeration.</LI>
+
+	<LI>For each schedule entry in the collection, call <A HREF="iguidedatagetscheduleentryproperties.htm"><B>IGuideData::GetScheduleEntryProperties</B></A> to retrieve the <A HREF="ienumguidedatapropertiesinterface.htm"><B>IEnumGuideDataProperties</B></A> interface of a collection of metaproperties for that entry.</LI>
+
+	<LI>Iterate through the collection of metaproperties to find the value of the "Description.ID" metaproperty.</LI>
+
+	<LI>Call <A HREF="ischeduleentriesget_itemwithkey.htm"><B>IScheduleEntries::get_ItemWithKey</B></A> to find an object in the Guide Store repository that has a matching "Description.ID" metaproperty value. (This method is called on an ordered ScheduleEntries collection previously obtained by using <A HREF="ischeduleentriesget_itemsbykey.htm"><B>IScheduleEntries::get_ItemsByKey</B></A>, where the key was the "Description.ID" metaproperty type.)</LI>
+
+	<LI>If a matching ScheduleEntry object exists, update its properties; if it does not, create it.</LI>
+</OL>
+
+</BODY>
+</HTML>

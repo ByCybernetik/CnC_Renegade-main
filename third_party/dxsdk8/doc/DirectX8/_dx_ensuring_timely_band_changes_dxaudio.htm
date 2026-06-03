@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Ensuring Timely Band Changes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_ensuring_timely_band_changes_dxaudio"></A><SUP></SUP>Ensuring Timely Band Changes</H3>
+
+<P>A consideration in playing band segments is the randomness in the timing of notes played by a style track. For instance, a note that is on measure 1, beat 1 might actually play somewhat earlier or later than the actual beat boundary. The band segment isn't aware of this, with the result that some of the notes might play with the incorrect instrument.</P>
+
+<P>To prevent this problem, an application should cue the band segment early. Suppose, for example, that you have a style-based segment <I>pStyleSeg</I> and a band segment <I>pBandSeg</I>. You want to play both the style segment and the band segment on the next measure boundary of the performance (<I>pPerf</I>). You know that the style contains notes that could go out up to 30 ticks earlier, in music time, than the start time of the segment. The following code example ensures that the band segment is played 31 ticks before the style segment, so all instruments are in place before any note is played:</P>
+
+<PRE class=syntax><CODE>// First get the time of the next measure, and convert it to 
+// music time. 
+ 
+REFERENCE_TIME rtResolved;
+MUSIC_TIME mtResolved;
+ 
+pPerf-&gt;GetResolvedTime( 0, &amp;rtResolved, DMUS_TIME_RESOLVE_MEASURE );
+pPerf-&gt;ReferenceToMusicTime( rtResolved, &amp;mtResolved );
+ 
+// Now play the band segment 31 ticks before the measure boundary.
+ 
+mtResolved -= 31; 
+pPerf-&gt;PlaySegment(pBandSeg, 0, mtResolved, NULL);
+ 
+// Play the style segment on the measure boundary.
+ 
+pPerf-&gt;PlaySegment(pStyleSeg, DMUS_TIME_RESOLVE_MEASURE, 0, NULL);
+</CODE></PRE>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>If there is no randomness in the notes played by a segment (for example, one loaded from a MIDI file), you don't need to worry about the timeliness of a band segment played at the same time. By default, all band segments start 1 tick early.</P>
+
+</BODY>
+</HTML>

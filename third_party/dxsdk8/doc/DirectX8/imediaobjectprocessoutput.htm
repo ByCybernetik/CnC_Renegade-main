@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaObject::ProcessOutput</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="imediaobjectprocessoutput"></A><SUP></SUP>IMediaObject::ProcessOutput</H3>
+
+<P>The <B>ProcessOutput</B> method generates output from the current input data.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT ProcessOutput(
+</B>    <B>DWORD</B> <I>dwFlags</I><B>,</B>
+    <B>DWORD</B> <I>cOutputBufferCount</I><B>,</B>
+    <B>DMO_OUTPUT_DATA_BUFFER*</B><I> pOutputBuffers</I>,
+    <B>DWORD*</B><I> pdwStatus</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>Bitwise combination of zero or more flags from the <A HREF="dmo_process_output_flagsenumeration.htm"><B>DMO_PROCESS_OUTPUT_FLAGS</B></A> enumeration.</P>
+
+<P class=dt><I>cOutputBufferCount</I></P>
+
+<P class=indent>Number of output buffers.</P>
+
+<P class=dt><I>pOutputBuffers</I></P>
+
+<P class=indent>[in, out] Pointer to an array of <A HREF="dmo_output_data_bufferstructure.htm"><B>DMO_OUTPUT_DATA_BUFFER</B></A> structures containing the output buffers. Specify the size of the array in the <I>cOutputBufferCount</I> parameter.</P>
+
+<P class=dt><I>pdwStatus</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives a reserved value (zero). The application should ignore this value.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Return Code</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_FAIL</TD>
+<TD width=51%>Failure</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_INVALIDARG</TD>
+<TD width=51%>Invalid argument</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>NULL pointer argument</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_FALSE</TD>
+<TD width=51%>No output was generated</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <I>pOutputBuffers</I> parameter points to an array of DMO_OUTPUT_DATA_BUFFER structures. The application must allocate one structure for each output stream. To determine the number of output streams, call the <A HREF="imediaobjectgetstreamcount.htm"><B>IMediaObject::GetStreamCount</B></A> method. Set the <I>cOutputBufferCount</I> parameter to this number.</P>
+
+<P>Each DMO_OUTPUT_DATA_BUFFER structure contains a pointer to a buffer's <A HREF="imediabufferinterface.htm"><B>IMediaBuffer</B></A> interface. The application allocates these buffers. The other members of the structure are status fields. The DMO sets these fields if the method succeeds. If the method fails, their values are undefined.</P>
+
+<P>When the application calls <B>ProcessOutput</B>, the DMO processes as much input data as possible. It writes the output data to the output buffers, starting from the end of the data in each buffer. (To find the end of the data, call the <A HREF="imediabuffergetbufferandlength.htm"><B>IMediaBuffer::GetBufferAndLength</B></A> method.) The DMO never holds a reference count on an output buffer.</P>
+
+<P>If the DMO fills an entire output buffer and still has input data to process, the DMO returns the <B>DMO_OUTPUT_DATA_BUFFER</B>F_INCOMPLETE flag in the DMO_OUTPUT_DATA_BUFFER structure. The application should check for this flag by testing the <B>dwStatus</B> member of each structure.</P>
+
+<P>If the method returns S_FALSE, no output was generated. However, a DMO is not required to return S_FALSE in this situation; it might return S_OK.</P>
+
+<P><B>Discarding data:</B></P>
+
+<P>You can discard data from a stream by setting the DMO_PROCESS_OUTPUT_DISCARD_WHEN_NO_BUFFER flag in the <I>dwFlags</I> parameter. For each stream that you want to discard, set the <B>pBuffer</B> member of the DMO_OUTPUT_DATA_BUFFER structure to NULL.</P>
+
+<P>For each stream in which <B>pBuffer</B> is NULL:
+
+<UL type=disc>
+	<LI>If the DMO_PROCESS_OUTPUT_DISCARD_WHEN_NO_BUFFER flag is set, <I>and</I> the stream is discardable or optional, the DMO discards the data.</LI>
+
+	<LI>If the flag is set but the stream is neither discardable nor optional, the DMO discards the data if possible. It is not guaranteed to discard the data.</LI>
+
+	<LI>If the flag is not set, the DMO does not produce output data for that stream, but does not discard the data.</LI>
+</UL>
+
+<P>To check whether a stream is discardable or optional, call the <A HREF="imediaobjectgetoutputstreaminfo.htm"><B>IMediaObject::GetOutputStreamInfo</B></A> method.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imediaobjectinterface.htm"><B>IMediaObject</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

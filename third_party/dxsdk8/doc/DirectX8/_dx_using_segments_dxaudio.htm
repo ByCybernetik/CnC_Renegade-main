@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Segments</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_using_segments_dxaudio"></A><SUP></SUP>Using Segments</H1>
+
+<P>Segments are the basic units of playable data in the DirectMusic performance. A segment is represented by an <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> interface. </P>
+
+<P>You can create a segment object in an application by any of the following means:
+
+<UL type=disc>
+	<LI>Load a file or resource object that supports the <B>IDirectMusicSegment8</B> interface. For more information, see <A HREF="_dx_loading_audio_data_dxaudio.htm">Loading Audio Data</A>.</LI>
+
+	<LI>Get a motif from a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> by using the <A HREF="_dx_idirectmusicstyle8_getmotif_dxaudio.htm"><B>IDirectMusicStyle8::GetMotif</B></A> method.</LI>
+
+	<LI>Use methods of the <A HREF="_dx_idirectmusiccomposer8_dxaudio.htm"><B>IDirectMusicComposer8</B></A> interface to create a composition or transition at run time. See <A HREF="_dx_overview_of_programming_for_composition_dxaudio.htm">Overview of Programming for Composition</A> and <A HREF="_dx_using_transitions_dxaudio.htm">Using Transitions</A>.</LI>
+
+	<LI>Make a copy of an existing segment by using the <A HREF="_dx_idirectmusicsegment8_clone_dxaudio.htm"><B>IDirectMusicSegment8::Clone</B></A> method.</LI>
+
+	<LI>Use the <A HREF="_dx_idirectmusicband8_createsegment_dxaudio.htm"><B>IDirectMusicBand8::CreateSegment</B></A> method. This creates a special type of secondary segment that is used only for making band changes. See <A HREF="_dx_making_band_changes_programmatically_dxaudio.htm">Making Band Changes Programmatically</A>. </LI>
+
+	<LI>Use the <A HREF="_dx_idirectmusicpatterntrack8_createsegment_dxaudio.htm"><B>IDirectMusicPatternTrack8::CreateSegment</B></A> method to create a segment from a pattern track object. Most applications don't do this, because pattern track objects usually come from segments in the first place.</LI>
+
+	<LI>Construct a segment from existing tracks. Create a segment object by calling <B>CoCreateInstance</B>, and then add tracks by calling <A HREF="_dx_idirectmusicsegment8_inserttrack_dxaudio.htm"><B>IDirectMusicSegment8::InsertTrack</B></A>. This technique is not used by most applications.</LI>
+</UL>
+
+<P>Each segment consists of one or more tracks, each represented by an <A HREF="_dx_idirectmusictrack8_dxaudio.htm"><B>IDirectMusicTrack8</B></A> interface. Tracks contain most of the data for the segment, whether that data consists of note events, band changes, tempo changes, or other timed events. Applications generally don't need to use this interface, because the tracks are managed through the segment object. For more information, see <A HREF="_dx_directmusic_tracks_dxaudio.htm">DirectMusic Tracks</A>.</P>
+
+<P>Segments can perform different roles in the performance. There must always be a <I>primary segment</I>, which provides the main content of the soundtrack and normally serves as the control segment. S<I>econdary segments</I> play along with the primary segment and might provide sound effects or short musical themes. A special type of secondary segment is the <I>motif</I>, which is always obtained from a DirectMusic style object.</P>
+
+<P>In addition there are three kinds of segments with special roles:
+
+<UL type=disc>
+	<LI><I>Transition segment</I>. A short musical transition created at run time by the DirectMusic composer object and normally played as a primary segment leading from one segment to another, or from a segment to silence.</LI>
+
+	<LI><I>Band segment</I>. A set of instruments and instrument settings for the various channels in the performance. The application can play a band segment as a secondary segment to execute changes in the band performing the music.</LI>
+
+	<LI><I>Template segment</I>. A guide to chord progressions, <nobr><a ID="PopUp" HREF="#directxaudio:groove_level" CLASS="PopLink"><U>groove levels</U></a></nobr>, and embellishments, used in conjunction with a style and <nobr><a ID="PopUp" HREF="#directxaudio:chordmap" CLASS="PopLink"><U>chordmap</U></a></nobr> to compose music at run time.</LI>
+</UL>
+
+<P>The playback of segments is controlled by the performance object and begins with a call to <A HREF="_dx_idirectmusicperformance8_playsegment_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegment</B></A> or <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A>.</P>
+
+<P>Only one primary segment can play inside a performance. When you cue a primary segment for playback, you can specify that it is to be played after the currently playing segment is finished, or you can use it to replace the current primary segment. </P>
+
+<P>Secondary segments, on the other hand, play over the current primary segment, and any number of secondary segments can be playing simultaneously.</P>
+
+<P>Secondary segments do not normally alter the performance of the primary segment. For example, a secondary segment can be based on a different style without affecting the style of the primary segment. However, a secondary segment can be designated as the control segment, in which case it takes over certain tasks normally handled by the primary segment.</P>
+
+<P>More information on segments is contained in the following topics:
+
+<UL type=disc>
+	<LI><A HREF="_dx_segment_states_dxaudio.htm">Segment States</A></LI>
+
+	<LI><A HREF="_dx_control_segments_dxaudio.htm">Control Segments</A></LI>
+
+	<LI><A HREF="_dx_self_controlling_segments_dxaudio.htm">Self-Controlling Segments</A></LI>
+
+	<LI><A HREF="_dx_wave_segments_dxaudio.htm">Wave Segments</A></LI>
+</UL>
+
+<P>See also <A HREF="_dx_segment_timing_dxaudio.htm">Segment Timing</A>.</P>
+
+</BODY>
+</HTML>

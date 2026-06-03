@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICaptureGraphBuilder2::RenderStream</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icapturegraphbuilder2renderstream"></A><SUP></SUP>ICaptureGraphBuilder2::RenderStream</H3>
+
+<P>The <B>RenderStream</B> method connects an output pin on a source filter to a sink filter, optionally through an intermediate filter.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT RenderStream(
+</B>  <B>const</B> <B>GUID</B> <B>*</B><I>pCategory</I><B>,</B>
+  <B>const GUID</B> <B>*</B><I>pType</I><B>,</B>
+  <B>IUnknown</B> <B>*</B><I>pSource</I><B>,</B>
+  <B>IBaseFilter</B> <B>*</B><I>pIntermediate</I><B>,</B>
+  <B>IBaseFilter</B> <B>*</B><I>pSink</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pCategory</I></P>
+
+<P class=indent>[in] Pointer to a member of the <B>AMPROPERTY_PIN_CATEGORY</B> structure of the <A HREF="pinpropertyset.htm">Pin Property Set</A> property set, specifying a pin category; or NULL to use any pin, regardless of category. Typical values include the following. 
+
+<UL type=disc>
+	<LI>PIN_CATEGORY_CAPTURE </LI>
+
+	<LI>PIN_CATEGORY_PREVIEW </LI>
+
+	<LI>PIN_CATEGORY_CC</LI>
+</UL>
+
+<P class=dt><I>pType</I></P>
+
+<P class=indent>[in] Pointer to a major-type GUID that specifies the media type of the output pin; or NULL to use any pin, regardless of media type. For a list of possible values, see <A HREF="majortypes.htm">Major Types</A>.</P>
+
+<P class=dt><I>pSource</I></P>
+
+<P class=indent>[in] Specifies a pointer either to the <B>IUnknown</B> interface on the starting filter, or the <B>IUnknown</B> interface on an output pin.</P>
+
+<P class=dt><I>pIntermediate</I></P>
+
+<P class=indent>[in] Pointer to the <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface of an intermediate filter, such as a compression filter. Can be NULL.</P>
+
+<P class=dt><I>pSink</I></P>
+
+<P class=indent>[in] Pointer to the <B>IBaseFilter</B> interface of a sink filter, such as a renderer or mux filter. If the value is NULL, the method uses a default renderer (see Remarks).</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible return values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Return code</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_S_NOPREVIEWPIN</TD>
+<TD width=51%>Preview was rendered through the <A HREF="smartteefilter.htm">Smart Tee Filter</A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_FAIL</TD>
+<TD width=51%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_INVALIDARG</TD>
+<TD width=51%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method renders a stream by connecting two or more filters together in a chain:
+
+<UL type=disc>
+	<LI>The <I>pSource</I> parameter specifies the start of the chain, either a filter or an output pin.</LI>
+
+	<LI>The <I>pIntermediate</I> parameter specifies an intermediate filter, typically a compression filter. This parameter can be NULL.</LI>
+
+	<LI>The <I>pSink</I> parameter specifies the filter at the end of the chain. Typically, this filter is either a renderer for preview, or a mux for file capture. </LI>
+</UL>
+
+<P>The method connects <I>pSource</I> to <I>pIntermediate</I>, and then connects <I>pIntermediate</I> to <I>pSink</I>. If <I>pIntermediate</I> is NULL, the method just connects <I>pSource</I> to <I>pSink</I>. All connections use <A HREF="intelligentconnect.htm">Intelligent Connect</A>, so additional filters are automatically added to the graph if needed. </P>
+
+<P>If the <I>pSink</I> parameter is NULL, the method tries to use a default renderer. For video it uses the <A HREF="videorendererfilter.htm">Video Renderer</A>, and for audio it uses the <A HREF="defaultdirectsounddevicefilter.htm">DirectSound Renderer</A>. </P>
+
+<P>If <I>pSource</I> is a filter, the method searches for an output pin on that filter. In that case, use the <I>pCategory</I> and <I>pType</I> parameters to narrow the search. For example, if a filter has separate pins for preview and capture, you can specify either PIN_CATEGORY_CAPTURE or PIN_CATEGORY_PREVIEW. If <I>pSource</I> is an output pin, set the <I>pCategory</I> and <I>pType</I> to NULL. </P>
+
+<P>In all cases, the method searches for unconnected pins. If more than one pin meets the specified criteria, the method uses the first such pin that it finds. </P>
+
+<P>Note that for DV capture, if the media type is MEDIATYPE_Interleaved and the <I>pSink</I> parameter is NULL, the method splits the interleaved stream into its audio and video components, and renders both components. </P>
+
+<P>The <B>RenderStream</B> method handles many of the details required for capture graphs. The following paragraphs describe these details: </P>
+
+<P><B>Smart Tee.</B> Some capture filters have a capture pin but no preview pin. To preview, the capture pin must be connected to the <A HREF="smartteefilter.htm">Smart Tee Filter</A>. This filter splits the data into two streams, a capture stream and a preview stream. When you specify PIN_CATEGORY_PREVIEW or PIN_CATEGORY_CAPTURE, the method inserts a Smart Tee filter if one is needed. Then it renders the specified stream on the Smart Tee filter. If you render a preview stream and the method uses a Smart Tee filter, it returns VFW_S_NOPREVIEWPIN.</P>
+
+<P><B>Closed Captioning.</B> You can use this method to capture or preview closed captioning. Some capture filters deliver Vertical Blanking Interval (VBI) data, others deliver closed captioning data. To handle either case, call the method twice, once using PIN_CATEGORY_VBI and once using PIN_CATEGORY_CC. The method inserts any filters needed to convert VBI data to closed captioning. To preview the data, set the <I>pSink</I> parameter to NULL. To capture the data to a file, use the multiplexer filter's <B>IBaseFilter</B> interface pointer. You can capture and preview the data in the same graph. Call the method once using NULL and again using the multiplexer. Set the <I>pIntermediate</I> parameter to NULL.</P>
+
+<P><B>Video Port Pins.</B> Filters that work with video port extension (VPE) video capture hardware might have video port pins (PIN_CATEGORY_VIDEOPORT) instead of preview pins. For preview or capture to work, a video port pin must connect to the <A HREF="overlaymixerfilter.htm">Overlay Mixer Filter</A>. The method handles this detail. You do not have to specify PIN_CATEGORY_VIDEOPORT. Specify PIN_CATEGORY_PREVIEW or PIN_CATEGORY_CAPTURE, and the method will connect the pin correctly. In a similar way, some filters deliver VBI data using video port pins (PIN_CATEGORY_VIDEOPORT_VBI). As with PIN_CATEGORY_VIDEOPORT, the method handles this detail. You do not have to specify PIN_CATEGORY_VIDEOPORT_VBI.</P>
+
+<P><B>Supporting Filters.</B> If a capture device uses a Windows Driver Model (WDM) driver, the graph may require certain filters upstream from the <A HREF="wdmvideocapturefilter.htm">WDM Video Capture Filter</A>, such as a <A HREF="tvtunerfilter.htm">TV Tuner Filter</A> or an <A HREF="analogvideocrossbarfilter.htm">Analog Video Crossbar Filter</A>. If this method successfully renders the stream, it also inserts any WDM filters that are required in your graph. The method queries the input pins on the capture filter to determine what mediums they support, and connects them to matching filters.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>For a typical capture graph, connect the preview pin to the default renderer, with no intermediate filter: </P>
+
+<PRE class=syntax><CODE>// Video: 
+pBuilder-&gt;RenderStream(&amp;PIN_CATEGORY_PREVIEW, &amp;MEDIATYPE_Video, 
+    pCaptureFilter, NULL, NULL); 
+// Audio:
+pBuilder-&gt;RenderStream(&amp;PIN_CATEGORY_PREVIEW, &amp;MEDIATYPE_Audio, 
+    pCaptureFilter, NULL, NULL); 
+</CODE></PRE>
+
+<P>Connect the capture pin to a mux filter or file writer filter, depending on what type of file you wish to output. For AVI files, use the <A HREF="avimuxfilter.htm">AVI Mux</A> filter. For ASF files, use the <A HREF="asfwriterfilter.htm">ASF Writer</A> filter. Typically, you will get a pointer to this filter from the <I>ppf</I> parameter of the <A HREF="icapturegraphbuilder2setoutputfilename.htm"><B>ICaptureGraphBuilder2::SetOutputFileName</B></A> method. </P>
+
+<PRE class=syntax><CODE>pBuilder-&gt;SetOutputFileName(&amp;MEDIASUBTYPE_Avi, L"C:\\Example.avi", 
+    &amp;ppf, &amp;pSink);
+pBuilder-&gt;RenderStream(&amp;PIN_CATEGORY_CAPTURE, &amp;MEDIATYPE_Video,
+    pCaptureFilter, NULL, ppf);
+</CODE></PRE>
+
+<P>For complete examples, see <A HREF="howtowriteacaptureapplication.htm">How to Write a Capture Application</A>.</P>
+
+<P><B>File Sources.</B> You can use this method to transcode or recompress a file. The following discussion assumes that the file has at most one video stream and one audio stream, or else a single interleaved stream. Otherwise, the method will not work correctly. </P>
+
+<P>A file source has one output pin, so set <I>pCategory</I> and <I>pType</I> to NULL. Call the method twice&#0151;once to render the video stream, and once to render the audio stream. The first call connects the source filter to a parser filter and renders one of the parser filter's output pins. The second call renders the parser's remaining output pin. If you are compressing one stream but not the other, make sure to specify the compressor filter in the first call. The method will automatically pick the correct stream based on the compression type.</P>
+
+<PRE class=syntax><CODE>pBuilder-&gt;RenderStream(NULL, NULL, pSrc, pCompressor, pMux);
+pBuilder-&gt;RenderStream(NULL, NULL, pSrc, NULL, pMux);
+</CODE></PRE>
+
+<P>For a complete example, see <A HREF="recompressinganavifile.htm">Recompressing an AVI File</A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="icapturegraphbuilder2interface.htm"><B>ICaptureGraphBuilder2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

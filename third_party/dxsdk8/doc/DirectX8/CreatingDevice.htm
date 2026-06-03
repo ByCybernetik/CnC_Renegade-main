@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating a DirectInput Device</TITLE>
+<META NAME="MS-HAID" CONTENT="creating_a_directinput_device_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="devices [DirectInput], creating">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="creating_a_directinput_device_dinput"></A>Creating a DirectInput Device</H3>
+
+<P>To get input data from a device, you first have to create an object to represent that device.</P>
+
+
+<devlang value="cpp">
+<P>The <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_createdevice.htm"><B>IDirectInput8::CreateDevice</B></A> method is used to obtain a pointer to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8.htm"><B>IDirectInputDevice8</B></A> interface. Methods of this interface are then used to manipulate the device and obtain data.</P>
+
+<P>The following code example, where <I>lpdi</I> is a pointer to the <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8.htm"><B>IDirectInput8</B></A> interface, creates a keyboard device:</P>
+
+<PRE>LPDIRECTINPUTDEVICE8  lpdiKeyboard; 
+lpdi-&gt;CreateDevice(GUID_SysKeyboard, &amp;lpdiKeyboard, NULL); 
+</PRE>
+
+<P>The first parameter in <B>CreateDevice</B> is an instance GUID that identifies the instance of the device for which the interface is to be created. Microsoft® DirectInput® has two predefined GUIDs, <I>GUID_SysMouse</I> and <I>GUID_SysKeyboard</I>, which represent the system mouse and keyboard. You can pass one of these identifiers into the <B>CreateDevice</B> method. The global variable <I>GUID_Joystick</I> should not be used as a parameter for <B>CreateDevice</B> because it is a product GUID, not an instance GUID. </P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;If the computer has more than one mouse, input from all of them is combined to form the system device. The same is true for multiple keyboards.</P>
+
+<P class=note>DirectInput provides four other predefined GUIDs primarily for testing.</P>
+
+<P class=note>&bull;&nbsp;&nbsp;&nbsp;&nbsp;GUID_SysKeyboardEm</P>
+
+<P class=note>&bull;&nbsp;&nbsp;&nbsp;&nbsp;GUID_SysKeyboardEm2</P>
+
+<P class=note>&bull;&nbsp;&nbsp;&nbsp;&nbsp;GUID_SysMouseEm</P>
+
+<P class=note>&bull;&nbsp;&nbsp;&nbsp;&nbsp;GUID_SysMouseEm2.</P>
+
+<P class=note>Passing one of these GUIDs to <B>CreateDevice</B> grants access to the system keyboard or mouse through an emulation layer, at either level 1 or level 2. These GUIDs always represent the system mouse or keyboard. They are aliases for GUID_SysKeyboard and GUID_SysMouse, so they are not enumerated by <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A> or <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevicesbysemantics.htm"><B>IDirectInput8::EnumDevicesBySemantics</B></A> unless the DIEDFL_INCLUDEALIASES flag is passed. </P>
+
+<P>For devices other than the system mouse or keyboard, use the instance GUID for the device returned by <B>EnumDevices</B> or <B>EnumDevicesBySemantics</B>. The instance GUID for a device is always the same. You can allow the user to select a device from a list of those enumerated, then save the GUID to a configuration file and use it again in later sessions.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

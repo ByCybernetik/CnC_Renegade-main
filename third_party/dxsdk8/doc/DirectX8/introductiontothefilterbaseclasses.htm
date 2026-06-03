@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Introduction to the Filter Base Classes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="introductiontothefilterbaseclasses"></A><SUP></SUP>Introduction to the Filter Base Classes</H1>
+
+<P>This article describes the Microsoft DirectShow base class library. This library is intended for filter developers, but application writers might find some of the helper classes and debugging utilities useful. The base class library is not required for DirectShow programming, however.</P>
+
+<P>The following sections summarize the most important base classes in the library.</P>
+
+<P class=blue><B>COM Object Classes</B></P>
+
+<P>The following classes support the creation of COM objects:
+
+<UL type=disc>
+	<LI><A HREF="cbaseobjectclass.htm"><B>CBaseObject</B></A><B>:</B> Most of the DirectShow classes derive from this class. It provides debugging assistance by keeping a count of all the active objects in the DLL at run time. In debug builds, the DLL will assert if it is unloaded while the object count is greater than zero. This makes it easier to track down leaks caused by reference-counting problems.</LI>
+
+	<LI><A HREF="cunknownclass.htm"><B>CUnknown</B></A>: Implements <B>IUnknown</B>. All of the base classes that support COM interfaces derive from this class. This class derives from <B>CBaseObject</B>. It supports reference counting, <B>QueryInterface</B>, and aggregration. For more information, see <A HREF="howtoimplementiunknown.htm">How to Implement <B>IUnknown</B></A>.</LI>
+</UL>
+
+<P class=blue><B>Filter and Pin Classes</B></P>
+
+<P>The following classes support the creation of DirectShow filter and pin objects:
+
+<UL type=disc>
+	<LI><A HREF="cbasefilterclass.htm"><B>CBaseFilter</B></A>:<B> </B>The base class for filters. Implements the <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface.</LI>
+
+	<LI><A HREF="cbasepinclass.htm"><B>CBasePin</B></A><B>:</B> The base class for pins. Implements the <A HREF="ipininterface.htm"><B>IPin</B></A> and <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A> interfaces.</LI>
+
+	<LI><A HREF="cbaseinputpinclass.htm"><B>CBaseInputPin</B></A>: The base class for input pins that use local memory transport. Implements the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface. This class derives from <B>CBasePin</B>.</LI>
+
+	<LI><A HREF="cbaseoutputpinclass.htm"><B>CBaseOutputPin</B></A>: The base class for output pins that use <B>IMemInputPin</B> connections. This class derives from <B>CBasePin</B>.</LI>
+</UL>
+
+<P>The following classes are useful for creating more specialized types of filters:
+
+<UL type=disc>
+	<LI><A HREF="csourceclass.htm"><B>CSource</B></A>: Base class for source filters. This class is designed for creating push sources. It is not suitable for pull sources, such as file readers. To create output pins for this class, use the <A HREF="csourcestreamclass.htm"><B>CSourceStream</B></A> class. </LI>
+
+	<LI><A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A>: Base class for transform filters. This class performs a copy on the data. The pins for this class are <A HREF="ctransforminputpinclass.htm"><B>CTransformInputPin</B></A> and <A HREF="ctransformoutputpinclass.htm"><B>CTransformOutputPin</B></A>. </LI>
+
+	<LI><A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A>: Base class for transform filters that do not copy data. This class performs the data processing directly on the input data before passing it downstream. The pins for this class are <A HREF="ctransinplaceinputpinclass.htm"><B>CTransInPlaceInputPin</B></A> and <A HREF="ctransinplaceoutputpinclass.htm"><B>CTransInPlaceOutputPin</B></A>.</LI>
+
+	<LI><A HREF="cvideotransformfilterclass.htm"><B>CVideoTransformFilter</B></A>: Base class for video transform filters. This class derives from <B>CTransformFilter</B> and adds support for quality control.</LI>
+
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B></A>: Base class for renderer filters. The input pin for this class is <B>CRendererInputPin</B>.</LI>
+
+	<LI><A HREF="cbasevideorendererclass.htm"><B>CBaseVideoRenderer</B></A>: Base class for video renderers. This class derives from <B>CBaseRenderer</B>.</LI>
+</UL>
+
+<P>To use these classes, you must derive your own class and write code to support the functionality that is specific to your filter. The more specialized the base class, the less code you will need to write in your derived class.</P>
+
+<P class=blue><B>Helper Objects</B></P>
+
+<P>The following classes implement helper objects that are used by filters and pins. For the most part, you can use these classes without deriving new classes from them:
+
+<UL type=disc>
+	<LI><A HREF="cpullpinclass.htm"><B>CPullPin</B></A>: This class is a helper object for input pins on parser filters. It supports <A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B></A> connections with pull sources.</LI>
+
+	<LI><A HREF="coutputqueueclass.htm"><B>COutputQueue</B></A>: This class is a helper object for output pins that queue samples for delivery on a worker thread.</LI>
+
+	<LI><A HREF="csourceseekingclass.htm"><B>CSourceSeeking</B></A>: This class can be used to support seeking in a source filter with exactly one output pin. Filters with multiple pins (such as parsers) cannot use this class.</LI>
+
+	<LI><A HREF="cenumpinsclass.htm"><B>CEnumPins</B></A>: Enumerator object for enumerating pins on a filter. Implements the <A HREF="ienumpinsinterface.htm"><B>IEnumPins</B></A> interface.</LI>
+
+	<LI><A HREF="cenummediatypesclass.htm"><B>CEnumMediaTypes</B></A>: Enumerator object for enumerating preferred media types on a pin. Implements the <A HREF="ienummediatypesinterface.htm"><B>IEnumMediaTypes</B></A> interface.</LI>
+
+	<LI><A HREF="cmemallocatorclass.htm"><B>CMemAllocator</B></A>: Memory allocator object. Implements the <A HREF="imemallocatorinterface.htm"><B>IMemAllocator</B></A> interface.</LI>
+
+	<LI><A HREF="cmediasampleclass.htm"><B>CMediaSample</B></A>: Media sample object. Implements the <A HREF="imediasample2interface.htm"><B>IMediaSample2</B></A> interface. The <A HREF="cimagesampleclass.htm"><B>CImageSample</B></A> class is a specialization of <B>CMediaSample</B> for video renderers.</LI>
+
+	<LI><A HREF="cbasereferenceclockclass.htm"><B>CBaseReferenceClock</B></A>: Base class for reference clocks. Implements the <A HREF="ireferenceclockinterface.htm"><B>IReferenceClock</B></A> interface. The <A HREF="csystemclockclass.htm"><B>CSystemClock</B></A> class derives from <B>CBaseReferenceClock</B> and implements a system clock.</LI>
+
+	<LI><A HREF="cmediatypeclass.htm"><B>CMediaType</B></A>: Helper object for manipulating <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structures.</LI>
+</UL>
+
+</BODY>
+</HTML>

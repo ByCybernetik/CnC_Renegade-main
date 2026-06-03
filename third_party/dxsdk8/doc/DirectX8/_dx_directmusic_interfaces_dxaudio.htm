@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectMusic Interfaces</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_directmusic_interfaces_dxaudio"></A><SUP></SUP>DirectMusic Interfaces</H1>
+
+<P>This section contains references for DirectMusic COM interfaces.</P>
+
+<P>Interfaces in the current version are either declared or defined with names ending in <B>8.</B> To be sure of using the latest version of an interface, always include this suffix when declaring the pointer. </P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B>IKsControl</B> and <B>IReferenceClock</B> are exceptions to this rule.</P>
+
+<P>Interfaces retrieved by methods are always the base version. Where a newer version exists, you must call <B>QueryInterface</B> to obtain it, as in the following example, where <I>lpdmBand</I> is an <A HREF="_dx_idirectmusicband8_dxaudio.htm"><B>IDirectMusicBand8</B></A> interface pointer.</P>
+
+<PRE class=syntax><CODE>IDirectMusicSegment * lpdmseg;
+IDirectMusicSegment8 * lpdmseg8;
+ 
+HRESULT hr = lpdmBand-&gt;CreateSegment(&amp;lpdmseg);
+if (SUCCEEDED(hr)) 
+{
+  hr = lpdmseg-&gt;QueryInterface(IID_IDirectMusicSegment8, 
+    (LPVOID *)&amp;lpdmseg8);
+}
+</CODE></PRE>
+
+<P>Where there is no new version of an interface, the interface name with the suffix <B>8</B> is only a define. For example, <B>IDirectMusicGraph8</B> is equivalent in all respects to <B>IDirectMusicGraph</B>. In such cases it is not necessary to query for a new interface, but doing so does no harm and can make your code easier to maintain for future versions of DirectX.</P>
+
+<P>When a method takes an interface pointer as an IN parameter, you can pass in the newer version even where the method is declared as accepting the older version. For example, a pointer to either <B>IDirectMusicSegment</B> or <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> can be passed to <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A>. </P>
+
+<P>This documentation contains full reference topics only for the latest versions of interfaces. Where a define exists, such as <B>IDirectMusicGraph8</B>, the interface is documented under that name.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Interface</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusic8_dxaudio.htm"><B>IDirectMusic8</B></A> </TD>
+<TD width=50%>Provides methods for managing buffers, ports, and the master clock.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicaudiopath8_dxaudio.htm"><B>IDirectMusicAudioPath8</B></A></TD>
+<TD width=50%>Represents the stages of data flow from the performance to the primary sound buffer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicband8_dxaudio.htm"><B>IDirectMusicBand8</B></A> </TD>
+<TD width=50%>Represents a DirectMusic band object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicbuffer8_dxaudio.htm"><B>IDirectMusicBuffer8</B></A> </TD>
+<TD width=50%>Represents a buffer containing time stamped data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicchordmap8_dxaudio.htm"><B>IDirectMusicChordMap8</B></A> </TD>
+<TD width=50%>Represents a <nobr><a ID="PopUp" HREF="#directxaudio:chordmap" CLASS="PopLink"><U>chordmap</U></a></nobr>. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusiccollection8_dxaudio.htm"><B>IDirectMusicCollection8</B></A> </TD>
+<TD width=50%>Manages an instance of a <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> file. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusiccomposer8_dxaudio.htm"><B>IDirectMusicComposer8</B></A> </TD>
+<TD width=50%>Permits access to the composition engine. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusiccontainer8_dxaudio.htm"><B>IDirectMusicContainer8</B></A> </TD>
+<TD width=50%>Provides access to objects in a container, which is a collection of objects used by a segment or performance. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicdownload8_dxaudio.htm"><B>IDirectMusicDownload8</B></A> </TD>
+<TD width=50%>Represents a contiguous memory chunk used for downloading to a DLS synthesizer port.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicdownloadedinstrument8_dxaudio.htm"><B>IDirectMusicDownloadedInstrument8</B></A> </TD>
+<TD width=50%>Used to identify an instrument that has been downloaded to the synthesizer by using the <A HREF="_dx_idirectmusicport8_downloadinstrument_dxaudio.htm"><B>IDirectMusicPort8::DownloadInstrument</B></A> or the <A HREF="_dx_idirectmusicperformance8_downloadinstrument_dxaudio.htm"><B>IDirectMusicPerformance8::DownloadInstrument</B></A> method. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicgetloader8_dxaudio.htm"><B>IDirectMusicGetLoader8</B></A> </TD>
+<TD width=50%>Used by an object parsing a stream when the object needs to load another object referenced by the stream. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicgraph8_dxaudio.htm"><B>IDirectMusicGraph8</B></A> </TD>
+<TD width=50%>Manages the loading and message flow of tools.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicinstrument8_dxaudio.htm"><B>IDirectMusicInstrument8</B></A> </TD>
+<TD width=50%>Represents an individual instrument from a DLS collection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A> </TD>
+<TD width=50%>Used for finding, enumerating, caching, and loading objects. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicobject8_dxaudio.htm"><B>IDirectMusicObject8</B></A> </TD>
+<TD width=50%>Represents an object that can be loaded from a file. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicpatterntrack8_dxaudio.htm"><B>IDirectMusicPatternTrack8</B></A></TD>
+<TD width=50%>Represents a track that contains a single <nobr><a ID="PopUp" HREF="#directxaudio:pattern" CLASS="PopLink"><U>pattern</U></a></nobr>. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A> </TD>
+<TD width=50%>Manages playback. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicport8_dxaudio.htm"><B>IDirectMusicPort8</B></A> </TD>
+<TD width=50%>Provides access to a DirectMusicPort object, which represents a device that sends or receives music data. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicportdownload8_dxaudio.htm"><B>IDirectMusicPortDownload8</B></A> </TD>
+<TD width=50%>Enables an application to communicate directly with a port that supports DLS downloading and to download memory chunks directly to the port. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicscript8_dxaudio.htm"><B>IDirectMusicScript8</B></A></TD>
+<TD width=50%>Represents a script that contains variables that can be set and retrieved by the application, and routines that can be called by the application. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> </TD>
+<TD width=50%>Represents a segment, a piece of music made up of multiple tracks. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicsegmentstate8_dxaudio.htm"><B>IDirectMusicSegmentState8</B></A> </TD>
+<TD width=50%>Represents a playing instance of a segment.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicsong8_dxaudio.htm"><B>IDirectMusicSong8</B></A></TD>
+<TD width=50%>Not implemented in DirectX 8.1.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicstyle8_dxaudio.htm"><B>IDirectMusicStyle8</B></A> </TD>
+<TD width=50%>Represents a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusicthru8_dxaudio.htm"><B>IDirectMusicThru8</B></A> </TD>
+<TD width=50%>Supports thruing of music messages from a capture port to another port. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusictool8_dxaudio.htm"><B>IDirectMusicTool8</B></A> </TD>
+<TD width=50%>Represents a tool object that processes messages. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_idirectmusictrack8_dxaudio.htm"><B>IDirectMusicTrack8</B></A> </TD>
+<TD width=50%>Represents a track object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_ikscontrol_dxaudio.htm"><B>IKsControl</B></A> </TD>
+<TD width=50%>Used to get, set, or query the support of properties, events, and methods. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="_dx_ireferenceclock_dxaudio.htm"><B>IReferenceClock</B></A> </TD>
+<TD width=50%>Represents a system reference clock. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

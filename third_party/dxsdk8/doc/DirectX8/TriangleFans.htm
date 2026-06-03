@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Triangle Fans</TITLE>
+<META NAME="MS-HAID" CONTENT="triangle_fans_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="triangle_fans_graphics"></A>Triangle Fans</H4>
+
+<P>A triangle fan is similar to a triangle strip, except that all the triangles share one vertex, as shown in the following illustration. </P>
+
+<P><IMG SRC="../../../../../Art/trifan.gif" ALT="" BORDER=0></P>
+
+<P>The system uses vertices v2, v3, and v1 to draw the first triangle, v3, v4, and v1 to draw the second triangle, v4, v5, and v1 to draw the third triangle, and so on. When flat shading is enabled, the system shades a triangle with the color from its second vertex.</P>
+
+<P>This illustration depicts a rendered triangle fan.</P>
+
+<P><IMG SRC="../../../../../Art/tfan2.gif" ALT="" BORDER=0></P>
+
+<P>The following code shows how to create vertices for this triangle fan.</P>
+
+<devlang value="cpp">
+<PRE>struct CUSTOMVERTEX
+{
+    float x,y,z;
+};
+
+CUSTOMVERTEX Vertices[] = 
+{
+    { 0.0, 0.0, 0.0},
+    {-5.0, 5.0, 0.0},
+    {-3.0,  7.0, 0.0},
+    { 0.0, 10.0, 0.0},
+    { 3.0,  7.0, 0.0},
+    { 5.0,  5.0, 0.0},
+};
+</PRE>
+
+<P>The code example below shows how to use <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawprimitive.htm"><B>IDirect3DDevice8::DrawPrimitive</B></A> to render this triangle fan.</P>
+
+<PRE>//
+// It is assumed that d3dDevice is a valid
+// pointer to a IDirect3DDevice8 interface.
+//
+d3dDevice-&gt;DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 4 );
+</PRE>
+</devlang>
+
+ 
+
+
+</BODY>
+</HTML>

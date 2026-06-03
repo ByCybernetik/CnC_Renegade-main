@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Manually Downloading Bands</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3 class=proclabel><A NAME="_dx_manually_downloading_bands_dxaudio"></A><SUP></SUP>Manually Downloading Bands</H3>
+
+<P>You can manually download a band in one of the following ways:
+
+<UL type=disc>
+	<LI>Call <A HREF="_dx_idirectmusicsegment8_download_dxaudio.htm"><B>IDirectMusicSegment8::Download</B></A> to download the bands and waves in a segment to either an audiopath or a performance. </LI>
+
+	<LI>Obtain an <A HREF="_dx_idirectmusicband8_dxaudio.htm"><B>IDirectMusicBand8</B></A> interface from a loaded object, and call the <A HREF="_dx_idirectmusicband8_download_dxaudio.htm"><B>IDirectMusicBand8::Download</B></A> method.</LI>
+
+	<LI>Call the <A HREF="_dx_idirectmusicsegment8_setparam_dxaudio.htm"><B>IDirectMusicSegment8::SetParam</B></A> method with the <A HREF="_dx_guid_download_dxaudio.htm">GUID_Download</A> or <A HREF="_dx_guid_downloadtoaudiopath_dxaudio.htm">GUID_DownloadToAudioPath</A> parameter to download the band in the segment's first band track. You can also use <A HREF="_dx_idirectmusicperformance8_setparam_dxaudio.htm"><B>IDirectMusicPerformance8::SetParam</B></A> to set this parameter on the primary segment, or <A HREF="_dx_idirectmusictrack8_setparamex_dxaudio.htm"><B>IDirectMusicTrack8::SetParamEx</B></A> to set it directly on a band track. See <A HREF="_dx_setting_and_retrieving_track_parameters_dxaudio.htm">Setting and Retrieving Track Parameters</A>.</LI>
+</UL>
+
+<P>If your application creates audiopaths that use more than one synthesizer, or port, you must download bands to the individual audiopaths, not to the performance. However, most applications use only a single synthesizer, and it is safe to download all instrument data to the performance. </P>
+
+<P>Multiple audiopaths usually share the same synthesizer. When a band is downloaded to an audiopath, the instrument data is downloaded to the port on that audiopath and is then available to any audiopath using the same port. The data does not have to be downloaded to each audiopath. </P>
+
+<P>For example, suppose you have a segment that uses a <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> instrument for the sound of a car engine in a race game. To manipulate the 3-D parameters independently for each car in the race, you play the sound on multiple audiopaths. The instrument has to be downloaded only once.</P>
+
+<P>There is no danger in downloading the same instrument multiple times. If an instrument appears in one band multiple times or if it appears in multiple bands that are all opened and downloaded at the same time, only one copy of the instrument is sent to the synthesizer.</P>
+
+<P>The following function loads a band from disk and downloads it to the performance:</P>
+
+<PRE class=syntax><CODE>HRESULT myDownloadBand(
+  IDirectMusicLoader8 *pILoader,  // Loader interface.
+  IDirectMusicBand8 **ppBand,   // To retrieve pointer.
+  IDirectMusicPerformance8 *pPerf,  // Performance to use band.
+  WCHAR *pwszFile)        // File to load.
+{
+  HRESULT hr;
+  DMUS_OBJECTDESC Desc;
+ 
+  // Start by initializing Desc with the file name 
+  // and GUID for the band object.
+ 
+  wcscpy(Desc.wszFileName,pwszFile);
+  Desc.dwSize = sizeof(Desc);
+  Desc.guidClass = CLSID_DirectMusicBand; 
+  Desc.dwValidData = DMUS_OBJ_CLASS | 
+    DMUS_OBJ_FILENAME | DMUS_OBJ_FULLPATH;
+ 
+  hr = pILoader-&gt;GetObject(&amp;Desc, IID_IDirectMusicBand8,
+    (void **) ppBand);
+  if (SUCCEEDED(hr))
+  {
+    hr = (*ppBand)-&gt;Download(pPerf);
+  }
+  return hr;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Working with Guide Store Collections (Visual Basic)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="workingwithguidestorecollectionsvisualbasic"></A><SUP></SUP>Working with Guide Store Collections (Visual Basic)</H3>
+
+<P>All objects in the Guide Store are organized in top-level collections that can be retrieved by using the following properties of the <A HREF="guidestoreobjectvb.htm"><B>GuideStore</B></A> object:
+
+<UL type=disc>
+	<LI><A HREF="guidestorechannellineups.htm"><B>GuideStore.ChannelLineups</B></A></LI>
+
+	<LI><A HREF="guidestorechannels.htm"><B>GuideStore.Channels</B></A></LI>
+
+	<LI><A HREF="guidestoreguidedataproviders.htm"><B>GuideStore.GuideDataProviders</B></A></LI>
+
+	<LI><A HREF="guidestoremetapropertysets.htm"><B>GuideStore.MetaPropertySets</B></A></LI>
+
+	<LI><A HREF="guidestoreobjectsproperty.htm"><B>GuideStore.Objects</B></A></LI>
+
+	<LI><A HREF="guidestoreprograms.htm"><B>GuideStore.Programs</B></A></LI>
+
+	<LI><A HREF="guidestorescheduleentries.htm"><B>GuideStore.ScheduleEntries</B></A></LI>
+
+	<LI><A HREF="guidestoreservices.htm"><B>GuideStore.Services</B></A></LI>
+</UL>
+
+<P>In addition, many different properties of objects and collections can be used to retrieve collections that are subsets of the top-level collections. For example, you can use <A HREF="channellineupchannels.htm"><B>ChannelLineup.Channels</B></A> to retrieve a collection of channels associated with a particular channel lineup. The objects in this collection are not new objects; they are simply a subset of the collection retrieved by <B>GuideStore.Channels</B>.</P>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;Do not use any of the <B>Remove</B> methods to narrow down collections of objects. These methods permanently delete the specified object from the database. To remove unwanted objects from a collection, obtain a subset of the collection.</P>
+
+<P>Most collection objects have an<B> ItemsByKey</B> method that can be used to retrieve a sorted collection of objects sharing a common <A HREF="metapropertytypeobjectvb.htm"><B>MetaPropertyType</B></A>. For example, you might use <A HREF="programsitemsbykey.htm"><B>Programs.ItemsByKey</B></A> to display a list of programs sorted by title, as shown in the following Visual Basic example, where <I>g_gs</I> is the initialized <B>GuideStore</B> object.</P>
+
+<PRE class=syntax><CODE>' Visual Basic
+Private Function ProgramsByTitle() As Programs
+  Dim allPrograms As Programs
+  Dim mpSets As MetaPropertySets
+  Dim mpType As MetaPropertyType
+ 
+  ' Find the standard MetaPropertyType for the key.
+  Set mpSets = g_gs.MetaPropertySets
+  Set mpType = mpSets.Lookup("Description.Title")
+ 
+  ' Retrieve the complete collection of programs.
+  Set allPrograms = g_gs.Programs
+ 
+  ' Retrieve a subset, sorted by title.
+  Set ProgramsByTitle = allPrograms.ItemsByKey(mpType, Nothing, _
+    0, vbVString)
+ 
+End Function
+</CODE></PRE>
+
+<P>The ProgramsByTitle function in the following scripting example returns a collection of programs sorted by title. It also displays the name and description of the first ten items in the unsorted collection of programs, and then does the same for the sorted collection. Assume that <I>myGuideStore</I> is an initialized <B>GuideStore</B> object.</P>
+
+<PRE class=syntax><CODE>&lt;SCRIPT LANGUAGE = "VBScript"&gt;
+&lt;!--
+Function ProgramsByTitle()
+  Dim allPrograms
+  Dim mpSets
+  Dim mpType
+ 
+  ' Find the standard MetaPropertyType for the key.
+  Set mpSets = myGuideStore.MetaPropertySets
+  Set mpType = mpSets.Lookup("Description.Title")
+ 
+  ' Retrieve the complete collection of programs.
+  Set allPrograms = myGuideStore.Programs
+  
+  document.write "&lt;h2&gt;All programs, unsorted&lt;/h2&gt;"
+  for x = 0 to 9 
+    document.write allPrograms.Item(x).Title
+    document.write "&lt;br&gt;"
+    document.write allPrograms.Item(x).Description
+    document.write "&lt;p&gt;"
+  next
+ 
+  ' Retrieve a subset, sorted by title.
+  Set ProgramsByTitle = allPrograms.ItemsByKey(mpType, Nothing, 0, 8)
+  document.write "&lt;h2&gt;Programs by title&lt;/h2&gt;"
+  for x = 0 to 9 
+    document.write ProgramsByTitle.Item(x).Title
+    document.write "&lt;br&gt;"
+    document.write ProgramsByTitle.Item(x).Description
+    document.write "&lt;p&gt;"
+  next
+  
+End Function
+--&gt;
+&lt;/SCRIPT&gt;
+</CODE></PRE>
+
+<P>In most cases, the metaproperties of the type specified by the first parameter to <B>ItemsByKey</B> will all contain values of the same variant type. Nonetheless, you must specify the variant type in the last parameter. Any objects that have a different variant type in the metaproperty value are not included in the retrieved collection.</P>
+
+<P>All collections that have an <B>ItemsByKey</B> property also have an <B>ItemWithKey</B> property. This method can be called only on collections created by using <B>ItemsByKey</B>. It retrieves the first item whose key metaproperty has a value exactly matching the one specified in the parameter. For example, the following code retrieves a <B>Program</B> object from the collection created in the previous example, where the key metaproperty is of type "Title".</P>
+
+<PRE class=syntax><CODE>Dim prog As Program
+Set prog = ProgramsByTitle.ItemWithKey("Evening News")
+</CODE></PRE>
+
+<P>The following script example retrieves the same <B>Program</B> object and displays its description.</P>
+
+<PRE class=syntax><CODE>&lt;SCRIPT LANGUAGE = "VBScript"&gt;
+&lt;!--
+Dim prog
+Set prog = ProgramsByTitle.ItemWithKey("Evening News")
+document.write prog.Description
+--&gt;
+&lt;/SCRIPT&gt;
+</CODE></PRE>
+
+<P>An error is raised if no matching item is found.</P>
+
+<P>The <B>ItemWithKey</B> property retrieves only the first matching item. To locate multiple matching items, such as different episodes of a program, you must iterate through the collection by using the <B>Item</B> property. Alternatively, you can create a subset of objects that meet a certain condition. For more information, see <A HREF="comparingmetapropertiesvisualbasic.htm">Comparing Metaproperties (Visual Basic)</A>.</P>
+
+</BODY>
+</HTML>

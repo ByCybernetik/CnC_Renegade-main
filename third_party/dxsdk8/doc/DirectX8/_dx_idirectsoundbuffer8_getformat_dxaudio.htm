@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectSoundBuffer8::GetFormat</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectsoundbuffer8_getformat_dxaudio"></A><SUP></SUP>IDirectSoundBuffer8::GetFormat</H3>
+
+<P>The <B>GetFormat </B>method retrieves a description of the format of the sound data in the buffer, or the buffer size needed to retrieve the format description.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetFormat(
+  LPWAVEFORMATEX</B><I> pwfxFormat</I><B>, </B>
+<B>  DWORD</B><I> dwSizeAllocated</I><B>, </B>
+<B>  LPDWORD</B><I> pdwSizeWritten </I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pwfxFormat</I></P>
+
+<P class=indent>Address of a <A HREF="_dx_waveformatex_dxaudio.htm"><B>WAVEFORMATEX</B></A> structure that receives a description of the sound data in the buffer. To retrieve the buffer size needed to contain the format description, specify NULL. In this case the variable at <I>pdwSizeWritten</I> receives the size of the structure needed to receive the data.</P>
+
+<P class=dt><I>dwSizeAllocated</I></P>
+
+<P class=indent>Size, in bytes, of the structure at <I>pwfxFormat</I>. If <I>pwfxFormat</I> is not NULL, this value must be equal to or greater than the size of the expected data.</P>
+
+<P class=dt><I>pdwSizeWritten</I></P>
+
+<P class=indent>Address of a variable that receives the number of bytes written to the structure at <I>pwfxFormat</I>. This parameter can be NULL.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is DS_OK.</P>
+
+<P>If the method fails, the return value may be <A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidparam_dxaudio">DSERR_INVALIDPARAM</A>.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <B>WAVEFORMATEX</B> structure can have a variable length that depends on the format. Before retrieving the format description, the application should query the DirectSoundBuffer object for the size of the format by calling this method and specifying NULL for the <I>pwfxFormat</I> parameter. The necessary size of the structure is returned in the <I>pdwSizeWritten</I> parameter. The application can then allocate sufficient memory and call <B>IDirectSoundBuffer8::GetFormat</B> again to retrieve the format description.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_setformat_dxaudio.htm"><B>IDirectSoundBuffer8::SetFormat</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

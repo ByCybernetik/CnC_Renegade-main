@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>Point Sprites</TITLE>
+<META NAME="MS-HAID" CONTENT="point_sprites_graphics"></META>
+    <META NAME="MS-HKWD" CONTENT="Vertex buffers">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H2><A NAME="point_sprites_graphics"></A>Point Sprites</H2>
+
+<P>Support for point sprites in Microsoft&reg; Direct3D&reg; for Microsoft DirectX&reg; 8.1 enables the high-performance rendering of points (particle systems). Point sprites are generalizations of generic points that enable arbitrary shapes to be rendered as defined by textures.</P>
+
+<H3>Point Primitive Rendering Controls</H3>
+
+<devlang value="cpp">
+<P>Microsoft&reg; Direct3D&reg; for Microsoft DirectX&reg; 8.1 supports additional parameters to control the rendering of point sprites (point primitives). These parameters enable points to be of variable size and have a full texture map applied. The size of each point is determined by an application-specified size combined with a distance-based function computed by Direct3D. The application can specify point size either as per-vertex or by setting <A HREF="../../../../Reference/CPP/D3D/Enums/D3DRENDERSTATETYPE.htm#d3drs_pointsize_graphics">D3DRS_POINTSIZE</A>, which applies to points without a per-vertex size. The point size is expressed in camera space units, with the exception of when the application is passing post-transformed flexible vertex format (FVF) vertices. In this case, the distance-based function is not applied and the point size is expressed in units of pixels on the render target. </P>
+
+<P>The texture coordinates computed and used when rendering points depends on the setting of <A HREF="../../../../Reference/CPP/D3D/Enums/D3DRENDERSTATETYPE.htm#d3drs_pointspriteenable_graphics">D3DRS_POINTSPRITEENABLE</A>. When this value is set to TRUE, the texture coordinates are set so that each point displays the full-texture. In general, this is only useful when points are significantly larger than one pixel. When D3DRS_POINTSPRITEENABLE is set to FALSE, each point's vertex texture coordinate is used for the entire point.</P>
+</devlang>
+
+ 
+
+<H3><A NAME="point_size_computations_graphics"></A>Point Size Computations</H3>
+
+<devlang value="cpp">
+<P>Point size is determined by <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_pointscaleenable_graphics">D3DRS_POINTSCALEENABLE</A>. If this value is set to FALSE, the application-specified point size is used as the screen-space (post-transformed) size. Vertices that are passed to Microsoft&reg; Direct3D&reg; in screen space do not have point sizes computed; the specified point size is interpreted as screen-space size.</P>
+
+<P>If D3DRS_POINTSCALEENABLE is TRUE, Direct3D computes the screen-space point size according to the following formula. The application-specified point size is expressed in camera space units.</P>
+
+<P><B><I>S<SUB>s</SUB></I></B> = <B><I>V<SUB>h</SUB> * S<SUB>i</SUB></I></B> * sqrt(1/(<B><I>A</I></B> + <B><I>B</I></B>*<B><I>D</I><SUB>e</SUB></B> + <B><I>C</I></B>*(<I><B>D<SUB>e</SUB><SUP>2</SUP></B>)))</I></P>
+
+<P>In this formula, the input point size, <B><I>S<SUB>i</SUB></I></B>, is either per-vertex or the value of the <A HREF="../../../../Reference/CPP/D3D/Enums/D3DRENDERSTATETYPE.htm#d3drs_pointsize_graphics">D3DRS_POINTSIZE</A> render state. The point scale factors, <A HREF="../../../../Reference/CPP/D3D/Enums/D3DRENDERSTATETYPE.htm#d3drs_pointscale_a_graphics">D3DRS_POINTSCALE_A</A>, <A HREF="../../../../Reference/CPP/D3D/Enums/D3DRENDERSTATETYPE.htm#d3drs_pointscale_b_graphics">D3DRS_POINTSCALE_B</A>, and <A HREF="../../../../Reference/CPP/D3D/Enums/D3DRENDERSTATETYPE.htm#d3drs_pointscale_c_graphics">D3DRS_POINTSCALE_C</A>, are represented by the points <B><I>A</I></B>, <B><I>B</I></B>, and <B><I>C</I></B>. The height of the viewport, <B><I>V<SUB>h</SUB></I></B>, is the <B>Height</B> member of the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dviewport8.htm"><B>D3DVIEWPORT8</B></A> structure representing the viewport. <B><I>D<SUB>e</SUB></I></B>, the distance from the eye to the position (the eye at the origin), is computed by taking the eye space position of the point (<B><I>X<SUB>e</SUB></I></B>, <B><I>Y<SUB>e</SUB></I></B>, <B><I>Z<SUB>e</SUB></I></B>) and performing the following operation.</P>
+
+<P><B><I>D<SUB>e</SUB></I></B> = sqrt (<B><I>X<SUB>e</SUB><SUP>2</SUP></I></B> + <B><I>Y<SUB>e</SUB><SUP>2</SUP></I></B> + <B><I>Z<SUB>e</SUB><SUP>2</SUP></I></B>)</P>
+
+<P>The maximum point size, <B><I>P<SUB>max</SUB></I></B>, is determined by taking the smaller of either the <B>MaxPointSize</B> member of <A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> or the <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_pointsize_max_graphics">D3DRS_POINTSIZE_MAX</A> render state. The minimum point size, <B><I>P<SUB>min</SUB></I></B>, is determined by querying the value of <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_pointsize_min_graphics">D3DRS_POINTSIZE_MIN</A>. Thus the final screen-space point size, <B><I>S</I></B>, is determined in the following manner.</P>
+
+<UL>
+	<LI>If<B><I> S<SUB>s</SUB></I></B> &gt; <B><I>P<SUB>max </SUB></I></B>, then <B><I>S</I></B> = <B><I>P<SUB>max</SUB></I></B></LI>
+
+	<LI>if <B><I>S<SUB>s</SUB></I></B> &lt; <B><I>P<SUB>min</SUB></I></B>, then <B><I>S</I></B> = <B><I>P<SUB>min</SUB></I></B></LI>
+
+	<LI>Otherwise, <B><I>S</I></B> = <B><I>S<SUB>s</SUB></I></B></LI>
+</UL>
+</devlang>
+
+ 
+
+<H3>Point Rendering</H3>
+
+<devlang value="cpp">
+<P>A screen-space point,</P>
+
+<P><B>P</B> = (<B>X</B>, <B>Y</B>, <B>Z</B>, <B>W</B>) </P>
+
+<P>of screen-space size <B>S</B> is rasterized as a quadrilateral of the following four vertices.</P>
+
+<P>((<B>X</B>+<B>S</B>/2, <B>Y</B>+<B>S</B>/2, <B>Z</B>, <B>W</B>), (<B>X</B>+<B>S</B>/2, <B>Y</B>-<B>S</B>/2, <B>Z</B>, <B>W</B>), (<B>X</B>-<B>S</B>/2, <B>Y</B>-<B>S</B>/2, <B>Z</B>, <B>W</B>), (<B>X</B>-<B>S</B>/2, <B>Y</B>+<B>S</B>/2, <B>Z</B>, <B>W</B>))</P>
+
+<P>The vertex color attributes are duplicated at each vertex; thus each point is always rendered with constant colors.</P>
+
+<P>The assignment of texture indices is controlled by the <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_pointspriteenable_graphics">D3DRS_POINTSPRITEENABLE</A> render state setting. If D3DRS_POINTSPRITEENABLE is set to FALSE, then the vertex texture coordinates are duplicated at each vertex. If D3DRS_POINTSPRITEENABLE is set to TRUE, then the texture coordinates at the four vertices are set to the following values.</P>
+
+<P>(0.F, 0.F), (0.F, 1.F), (1.F, 0.F), (1.F, 1.F)</P>
+
+<P>This is shown in the following diagram.</P>
+
+<P><IMG SRC="../../../../../Art/spritepoint.gif" ALT="" BORDER=0></P>
+
+<P>When clipping is enabled, points are clipped in the following manner. If the vertex exceeds the range of depth values&mdash;<B>MinZ</B> and <B>MaxZ</B> of the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dviewport8.htm"><B>D3DVIEWPORT8</B></A> structure&mdash;into which a scene is to be rendered, the point exists outside of the view frustum and is not rendered. If the point, taking into account the point size, is completely outside the viewport in <B>X</B> and <B>Y</B>, then the point is not rendered; the remaining points are rendered. It is possible for the point position to be outside the viewport in <B>X</B> or <B>Y</B> and still be partially visible.</P>
+
+<P>Points may or may not be correctly clipped to user-defined clip planes. If D3DPMISCCAPS_CLIPPLANESCALEDPOINTS is not set in the <B>PrimitiveMiscCaps</B> member of <A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A>, then points are clipped to user-defined clip planes based only on the vertex position, ignoring the point size. In this case, scaled points are fully rendered when the vertex position is inside the clip planes, and discarded when the vertex position is outside a clip plane. Applications can prevent potential artifacts by adding a border geometry to clip planes that is as large as the maximum point size.</P>
+
+<P>If the D3DPMISCCAPS_CLIPPLANESCALEDPOINTS bit is set, then the scaled points are correctly clipped to user-defined clip planes.</P>
+
+<P>Hardware vertex processing may or may not support point size. For example, if a device is created with D3DCREATE_HARDWARE_VERTEXPROCESSING on a HAL Device(D3DDEVTYPE_HAL) that has the <B>MaxPointSize</B> member of its <B>D3DCAPS8</B> structure set to 1.0 or 0.0, then all points are a single pixel. To render pixel point sprites less than 1.0, you must use either flexible vertex format (FVF) TL (transformed and lit) vertices or software vertex processing (D3DCREATE_SOFTWARE_VERTEXPROCESSING), in which case the Microsoft&reg; Direct3D&reg; run time emulates the point sprite rendering. For details on FVF TL vertices, see <A HREF="../../../UsingDirect3D/VertexData/FixedFunction/VertexFormats/TransformedAndLitVFunctionality.htm">Transformed and Lit Vertex Functionality</A>.</P>
+
+<P>A hardware device that does vertex processing and supports point sprites&mdash;<B>MaxPointSize</B> set to greater than 1.0f&mdash;is required to perform the size computation for nontransformed sprites and is required to properly set the per-vertex or <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_pointsize_graphics">D3DRS_POINTSIZE</A> for TL vertices.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

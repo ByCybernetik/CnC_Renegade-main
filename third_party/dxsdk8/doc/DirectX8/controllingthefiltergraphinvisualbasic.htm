@@ -1,0 +1,341 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Controlling the Filter Graph in Visual Basic</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="controllingthefiltergraphinvisualbasic"></A><SUP></SUP>Controlling the Filter Graph in Visual Basic</H3>
+
+<P>This section contains the following topics. 
+
+<UL type=disc>
+	<LI><A HREF="#installingthefiles">Installing the Files</A> </LI>
+
+	<LI><A HREF="#registeringquartzdllwithvisualbasic">Registering Quartz.dll with Visual Basic</A> </LI>
+
+	<LI><A HREF="#preparingtousethedirectshowobjects">Preparing to Use the DirectShow Objects</A> </LI>
+
+	<LI><A HREF="#instantiatingthefiltergraph">Instantiating the Filter Graph</A> </LI>
+
+	<LI><A HREF="#renderingvideo">Rendering Video</A> </LI>
+
+	<LI><A HREF="#controllingaudio">Controlling Audio</A> </LI>
+
+	<LI><A HREF="#scalingandtranslatingthevideooutput">Scaling and Translating the Video Output</A> </LI>
+
+	<LI><A HREF="#trackingstatus">Tracking Status</A> </LI>
+
+	<LI><A HREF="#gettingandsettingthestartposition">Getting and Setting the Start Position</A> </LI>
+
+	<LI><A HREF="#gettingandsettingtherate">Getting and Setting the Rate</A> </LI>
+
+	<LI><A HREF="#cleaningup">Cleaning Up</A> </LI>
+</UL>
+
+
+
+<H3><A NAME="installingthefiles"></A>Installing the Files</H3>
+
+<P>Before using the DirectShow objects in your Visual Basic-based application, you must install Quartz.dll in the Windows\System directory and ensure that the appropriate entries are made in your system's registry database. Currently, the Microsoft® DirectX® Software Development Kit (SDK) Setup program automates this process. To install, start Setup.exe and choose the Runtime option. The dynamic-link library (DLL) will be copied to the correct location, and the registry will be automatically updated. </P>
+
+
+
+<H3><A NAME="registeringquartzdllwithvisualbasic"></A>Registering Quartz.dll with Visual Basic</H3>
+
+<P>To verify that the files were installed successfully, open the Visual Basic application and choose the <B>References</B> command from the <B>View</B> menu. (At startup, Visual Basic examines the registry database for registered automation controls and adds their names to the list that appears in this dialog box.) To use the filter graph manager, select the <B>ActiveMovie control type library</B> box. </P>
+
+<P>After Visual Basic registers the type information, you can use the filter graph manager and its associated interfaces in your application. </P>
+
+
+
+<H3><A NAME="preparingtousethedirectshowobjects"></A>Preparing to Use the DirectShow Objects</H3>
+
+<P>Visual Basic initializes all objects using the FilgraphManager object, which implements the following interfaces. 
+
+<UL type=disc>
+	<LI><A HREF="ibasicaudioobject.htm"><B>IBasicAudio</B></A></LI>
+
+	<LI><A HREF="ibasicvideoobject.htm"><B>IBasicVideo2</B></A></LI>
+
+	<LI><A HREF="imediacontrolobject.htm"><B>FilgraphManager</B></A></LI>
+
+	<LI><A HREF="imediaeventobject.htm"><B>IMediaEvent</B></A> </LI>
+
+	<LI><A HREF="imediapositionobject.htm"><B>IMediaPosition</B></A> </LI>
+
+	<LI><A HREF="ivideowindowobject.htm"><B>IVideoWindow</B></A> </LI>
+</UL>
+
+<P>Each of the interfaces is accessed by a Visual Basic programmable object defined to be of that interface type. You can define the objects as global variables in the general declarations section, as shown in the following example. </P>
+
+<PRE class=syntax><CODE>Dim g_objVideoWindow As IVideoWindow    
+Dim g_objMediaControl As FilgraphManager
+Dim g_objMediaPosition As IMediaPosition
+Dim g_objBasicAudio  As IBasicAudio     
+Dim g_objBasicVideo As IBasicVideo2      
+</CODE></PRE>
+
+<P>Initialize all the programmable objects using FilgraphManager, as shown in the following example. </P>
+
+<PRE class=syntax><CODE>    Set g_objMediaControl = New FilgraphManager
+    g_objMediaControl.RenderFile (g_strFileName)    ' name of input file
+    ...
+    Set g_objBasicAudio = g_objMediaControl
+    Set g_objVideoWindow = g_objMediaControl
+    Set g_objMediaEvent = g_objMediaControl
+    Set g_objMediaPosition = g_objMediaControl
+</CODE></PRE>
+
+<P>Obtain the other interfaces by calling methods that explicitly return the desired interface. The following table summarizes how to obtain these interfaces. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Interface</B></TD>
+<TD class=blue width=50%><B>Methods that return the interface pointer</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamcollectionobject.htm"><B>IAMCollection</B></A></TD>
+<TD width=50%><A HREF="mediatypespropertyipininfoobject.htm"><B>IPinInfo.MediaTypes</B></A>, <A HREF="pinspropertyifilterinfoobject.htm"><B>IFilterInfo.Pins</B></A>, <A HREF="filtercollectionpropertyimediacontrolobject.htm"><B>FilgraphManager.FilterCollection</B></A>, <A HREF="regfiltercollectionpropertyimediacontrolobject.htm"><B>FilgraphManager.RegFilterCollection</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifilterinfoobject.htm"><B>IFilterInfo</B></A> </TD>
+<TD width=50%>First <B>FilgraphManager.FilterCollection</B>, then <A HREF="itemmethodiamcollectionobject.htm"><B>IAMCollection.Item</B></A> or <A HREF="filterinfopropertyipininfoobject.htm"><B>IPinInfo.FilterInfo</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediatypeinfoobject.htm"><B>IMediaTypeInfo</B></A> </TD>
+<TD width=50%><A HREF="connectionmediatypepropertyipininfoobject.htm"><B>IPinInfo.ConnectionMediaType</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ipininfoobject.htm"><B>IPinInfo</B></A> </TD>
+<TD width=50%><A HREF="findpinmethodifilterinfoobject.htm"><B>IFilterInfo.FindPin</B></A>, <B>IAMCollection.Item</B> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iregfilterinfoobject.htm"><B>IRegFilterInfo</B></A> </TD>
+<TD width=50%>First <B>FilgraphManager.RegFilterCollection</B>, then <B>IAMCollection.Item</B> </TD>
+</TR>
+</TABLE><BR>
+
+<P>For a sample that shows how to manipulate these filter and pin interfaces, see <A HREF="constructingfiltergraphsusingvisualbasic.htm">Constructing Filter Graphs Using Visual Basic</A>. </P>
+
+
+
+<H3><A NAME="instantiatingthefiltergraph"></A>Instantiating the Filter Graph</H3>
+
+<P>You can use the filter graph manager to render existing files of the following types. 
+
+<UL type=disc>
+	<LI>.avi (Audio-Video Interleaved) </LI>
+
+	<LI>.mov (Apple® QuickTime®) </LI>
+
+	<LI>.mpg (Motion Picture Experts Group) </LI>
+</UL>
+
+<P>In addition, you can use the filter graph manager to render an existing filter graph by specifying the file that contains that graph as a parameter to the <A HREF="renderfilemethodimediacontrolobject.htm"><B>FilgraphManager.RenderFile</B></A> method. </P>
+
+<P>Because the filters in a filter graph are dependent on the type of file being rendered, do not instantiate a filter graph until the user selects a file. The filter graph manager is instantiated when the Visual Basic keyword <I>New</I> is used to create the AUTOMATION object. The filter graph object is created when the <B>RenderFile </B>method is called, as shown in the following example. </P>
+
+<PRE class=syntax><CODE>'Instantiate a filter graph for the requested
+'file format.
+    
+Set g_objMediaControl = New FileGraphManager
+g_objMediaControl.RenderFile (g_strFileName)
+</CODE></PRE>
+
+
+
+<H3><A NAME="renderingvideo"></A>Rendering Video</H3>
+
+<P>The <A HREF="imediacontrolobject.htm"><B>FilgraphManager</B></A> object supports three methods that an application can call to control the video stream: <B>Run</B>, <B>Pause</B>, and <B>Stop</B>. After the filter graph object is instantiated, your application can call these methods. </P>
+
+<P>The following code example calls these methods in response to the user clicking a button. </P>
+
+<PRE class=syntax><CODE>Private Sub Toolbar1_ButtonClick(ByVal Button As Button)
+' handle buttons on the toolbar
+
+    ' if the objects aren't defined, avoid errors
+    If g_objMediaControl Is Nothing Then
+        Exit Sub
+    End If
+    
+    If Button.Index = 1 Then 'PLAY
+        'Invoke the MediaControl Run() method
+        'and play the video through the predefined
+        'filter graph.
+    
+        g_objMediaControl.Run
+        g_fVideoRun = True
+            
+    ElseIf Button.Index = 2 Then  'PAUSE
+        'Invoke the MediaControl Pause() method
+        'and pause the video that is being
+        'displayed through the predefined
+        'filter graph.
+    
+        g_objMediaControl.Pause
+        g_fVideoRun = False
+    
+    ElseIf Button.Index = 3 Then  'STOP
+    
+        'Invoke the MediaControl Stop() method
+        'and stop the video that is being
+        'displayed through the predefined
+        'filter graph.
+    
+        g_objMediaControl.Stop
+        g_fVideoRun = False
+        ' reset to the beginning of the video
+        g_objMediaPosition.CurrentPosition = 0
+        txtElapsed.Text = "0.0"
+</CODE></PRE>
+
+
+
+<H3><A NAME="controllingaudio"></A>Controlling Audio</H3>
+
+<P>The <A HREF="ibasicaudioobject.htm"><B>IBasicAudio</B></A> interface supports two properties: the <A HREF="volumepropertyibasicaudioobject.htm"><B>Volume</B></A> property and the <A HREF="balancepropertyibasicaudioobject.htm"><B>Balance</B></A> property. The <B>Volume</B> property retrieves or sets the volume. In the sample application, this property is bound to the slider control slVolume. The <B>Balance</B> property retrieves or sets the stereo balance. In the sample application, this property is bound to the slider control slBalance. </P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The volume is a linear volume scale, so only the far right side of the slider is useful. </P>
+
+<P>The following example adjusts the volume by setting the <B>Volume</B> property. </P>
+
+<PRE class=syntax><CODE>Private Sub slVolume_Change()
+    
+    'Set the volume on the slider
+
+    If Not g_objMediaControl Is Nothing Then
+    'if g_objMediaControl has been assigned
+
+       g_objBasicAudio.Volume = slVolume.Value
+
+    End If
+    
+End Sub
+</CODE></PRE>
+
+
+
+<H3><A NAME="scalingandtranslatingthevideooutput"></A>Scaling and Translating the Video Output</H3>
+
+<P>The <A HREF="ivideowindowobject.htm"><B>IVideoWindow</B></A> interface supports the methods and properties you can use to alter the size, state, owner, palette, visibility, and so on, for the destination window. If you are not concerned with the location or appearance of the destination window, you can render output in the default window (which appears in the upper-left corner of the desktop) without calling any of these methods or properties. </P>
+
+<P>You can also change the window style by removing the caption, border, and dialog box frame. To do this, set the <A HREF="windowstylepropertyivideowindowobject.htm"><B>IVideoWindow.WindowStyle</B></A> property to 0x06000000. This corresponds to the logical OR operation of the values WS_DLGFRAME (0x04000000) and WS_VSCROLL (0x02000000). For a complete list of window styles and corresponding values, see the Winuser.h file in the Microsoft® Platform SDK. </P>
+
+<P>To move the destination window onto the form, specify a new position by setting the <A HREF="toppropertyivideowindowobject.htm"><B>IVideoWindow.Top</B></A> and <A HREF="leftpropertyivideowindowobject.htm"><B>IVideoWindow.Left</B></A> properties of g_objVideoWindow. The <B>Top</B> and <B>Left</B> properties are set to correspond to the upper-left corner of a blank control with a rectangular shape, a placeholder of sorts, that appears on the form. The ScaleMode property for the form was set to 3, which specifies units of pixels. This allows the form properties and DirectShow object properties to be used without conversion. The DirectShow object properties are also expressed in pixels. The default units for a Visual Basic form are twips. </P>
+
+<P>Determine the required size of the rectangle by retrieving the source video width and height. These values correspond to the <A HREF="videowidthpropertyibasicvideoobject.htm"><B>IBasicVideo2.VideoWidth</B></A> and <A HREF="videoheightpropertyibasicvideoobject.htm"><B>IBasicVideo2.VideoHeight</B></A> properties. </P>
+
+<P>In addition to setting the <B>Top</B> and <B>Left</B> properties, it is necessary to identify the form of the application as the new parent window by passing the window handle of the form, <I>hWnd</I>, to the object's <A HREF="ownerpropertyivideowindowobject.htm"><B>IVideoWindow.Owner</B></A> property. If the handle is not passed, the destination window will appear relative to the desktop and not the form. </P>
+
+<P>The following example shows these tasks. </P>
+
+<PRE class=syntax><CODE>    Set g_objVideoWindow = g_objMediaControl
+    g_objVideoWindow.WindowStyle = CLng(&amp;H6000000)   ' WS_DLGFRAME | WS_VSCROLL
+    g_objVideoWindow.Left = CLng(Shape1.Left)   ' shape is a placeholder on the form
+    g_objVideoWindow.Top = CLng(Shape1.Top)
+    Shape1.Width = g_objVideoWindow.Width    ' resize the shape given the input video
+    Shape1.Height = g_objVideoWindow.Height
+    g_objVideoWindow.Owner = frmMain.hWnd    ' set the form as the parent
+</CODE></PRE>
+
+<P>The following example shows how to initialize the <B>ScaleMode</B> property. </P>
+
+<PRE class=syntax><CODE>' ...
+    frmMain.ScaleMode = 3    ' pixels
+' ...
+</CODE></PRE>
+
+<P>Avoid attempting to scale the destination window by setting the <A HREF="widthpropertyivideowindowobject.htm"><B>IVideoWindow.Width</B></A> and <A HREF="heightpropertyivideowindowobject.htm"><B>IVideoWindow.Height</B></A> properties for the <B>IVideoWindow</B> object, because performance suffers considerably. </P>
+
+
+
+<H3><A NAME="trackingstatus"></A>Tracking Status</H3>
+
+<P>The <A HREF="imediapositionobject.htm"><B>IMediaPosition</B></A> object exposes a number of properties that you can use to retrieve or set the current position, stop point, duration, and rate. The following code examples shows how to do this. </P>
+
+<PRE class=syntax><CODE>Set g_objMediaPosition = g_objMediaControl
+g_dblRunLength = g_objMediaPosition.Duration
+txtDuration.Text = CStr(g_dblRunLength)   ' display the duration
+g_dblStartPosition = 0.0
+txtStart.Text = CDbl(g_dblStartPosition)   ' display the start time
+g_dblRate = g_objMediaPosition.Rate
+txtRate.Text = CStr(g_dblRate)
+</CODE></PRE>
+
+
+
+<H3><A NAME="gettingandsettingthestartposition"></A>Getting and Setting the Start Position</H3>
+
+<P>Use the <A HREF="currentpositionpropertyimediapositionobject.htm"><B>IMediaPosition.CurrentPosition</B></A> property to let the user adjust the point at which the video begins rendering. The following code example changes the current position in response to the user pressing a key. </P>
+
+<PRE class=syntax><CODE> Private Sub txtStart_KeyDown(KeyCode As Integer, Shift As Integer)
+' handle user input to change the start position
+If KeyCode = vbKeyReturn Then
+    If g_objMediaPosition Is Nothing Then
+        Exit Sub
+    ElseIf CDbl(txtStart.Text) &gt; g_dblRunLength Then
+        MsgBox "Specified position invalid: re-enter new position."
+    ElseIf CDbl(txtStart.Text) &lt; 0 Then
+        MsgBox "Specified position invalid: re-enter new position."
+    ElseIf CDbl(txtStart.Text) &lt;&gt; "" Then
+        g_dblStartPosition = CDbl(txtStart.Text)
+        g_objMediaPosition.CurrentPosition = g_dblStartPosition
+    End If
+End If
+End Sub
+</CODE></PRE>
+
+
+
+<H3><A NAME="gettingandsettingtherate"></A>Getting and Setting the Rate</H3>
+
+<P>Use the <A HREF="ratepropertyimediapositionobject.htm"><B>IMediaPosition.Rate</B></A> property to let the user adjust the rate at which the video is rendered. This rate is a ratio with respect to typical playback speed. For example, a rate of 0.5 causes the video to be rendered at one-half its typical speed, and a rate of 2.0 causes the video to be rendered at twice its typical speed. </P>
+
+<P>Unlike the <A HREF="currentpositionpropertyimediapositionobject.htm"><B>CurrentPosition</B></A> property, which can be set while the video is being rendered, the <B>Rate</B> property must be set prior to rendering. </P>
+
+<P class=indent><B>Note</B>&nbsp;&nbsp;The sound track can be disabled for some videos when the rate is less than 1.0. </P>
+
+<P>The following code example changes the rate in response to the user pressing a key. </P>
+
+<PRE class=syntax><CODE>Private Sub txtRate_KeyDown(KeyCode As Integer, Shift As Integer)
+' DirectShow VB sample
+' handle user updates to the Rate value
+If KeyCode = vbKeyReturn Then
+    If g_objMediaPosition Is Nothing Then
+        Exit Sub
+    ElseIf CDbl(txtRate.Text) &lt; 0# Then
+        MsgBox "Negative values invalid: re-enter value between 0 and 2.0"
+    ElseIf CStr(txtRate.Text) &lt;&gt; "" Then
+        g_dblRate = CDbl(txtRate.Text)
+        g_objMediaPosition.Rate = g_dblRate
+    End If
+End If
+End Sub
+</CODE></PRE>
+
+
+
+<H3><A NAME="cleaningup"></A>Cleaning Up</H3>
+
+<P>Each time your application uses the Visual Basic <B>Set</B> statement to create an instance of a new DirectShow object, it must include a corresponding <B>Set</B> statement to remove that object (and its corresponding resources) from memory prior to shutdown, as shown in the following code. </P>
+
+<PRE class=syntax><CODE>Set g_objBasicAudio = Nothing
+</CODE></PRE>
+
+</BODY>
+</HTML>

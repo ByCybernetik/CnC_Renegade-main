@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMTimeline::ValidateSourceNames</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamtimelinevalidatesourcenames"></A><SUP></SUP>IAMTimeline::ValidateSourceNames</H3>
+
+<P>The <B>ValidateSourceNames</B> method validates source names in the timeline, using the media locator. Optionally, this method also updates any source object for which it locates a file.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT ValidateSourceNames(
+</B>    <B>long</B> ValidateFlags<B>,</B>
+    <B>IMediaLocator</B> <I>*pOverride</I><B>,</B>
+    <B>long</B> <I>NotifyEventHandle</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ValidateFlags</I></P>
+
+<P class=indent>Bitwise combination of <A HREF="filenamevalidationflags.htm">File Name Validation Flags</A> specifying the behavior of the media locator. The SFN_VALIDATEF_REPLACE and SFN_VALIDATEF_CHECK flags must be present, or the method returns E_INVALIDARG.</P>
+
+<P class=dt><I>pOverride</I></P>
+
+<P class=indent>Optional pointer to the <A HREF="imedialocatorinterface.htm"><B>IMediaLocator</B></A> interface of a media locator to use in place of the default. To use the default media locator, set the value of this parameter to NULL. See Remarks for more information.</P>
+
+<P class=dt><I>NotifyEventHandle</I></P>
+
+<P class=indent>Handle to an event. The method signals the event after it has completed the validation.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. Otherwise, returns E_INVALIDARG or another error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Using the <I>pOverride</I> parameter, you can supply your own custom implementation of the <B>IMediaLocator</B> interface. For example, the default media locator will not notify your application about the files that it finds (or cannot find). To get around this limitation, you could implement a custom media locator, making it a wrapper for the default version. In your custom version, pass <A HREF="imedialocatorfindmediafile.htm"><B>IMediaLocator::FindMediaFile</B></A> calls directly to the default version, and examine the return value.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="iamtimelineinterface.htm"><B>IAMTimeline</B> Interface</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

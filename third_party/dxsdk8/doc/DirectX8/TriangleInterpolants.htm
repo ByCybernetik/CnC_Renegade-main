@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Triangle Interpolants</TITLE>
+<META NAME="MS-HAID" CONTENT="triangle_interpolants_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="triangle_interpolants_graphics"></A>Triangle Interpolants</H4>
+
+<P>During rendering, the pipeline interpolates vertex data across each triangle. Five possible types of data can be interpolated: </P>
+
+<UL>
+	<LI>Diffuse color</LI>
+	<LI>Specular color</LI>
+	<LI>Diffuse alpha (triangle opacity)</LI>
+	<LI>Specular alpha</LI>
+	<LI>Fog factor (taken from specular alpha for fixed function vertex pipeline and from fog register for programmable vertex pipeline)</LI>
+</UL>
+
+
+<P>The interpolation of the vertex data is dependent on the current shading mode, as shown in the following table. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=29%>Shading mode</TH>
+<TH align=left width=71%>Description</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=29%>Flat </TD>
+<TD width=71%>Only the fog factor is interpolated in flat shade mode. For all other interpolants, the color of the first vertex in the triangle is applied across the entire face. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=29%>Gouraud </TD>
+<TD width=71%>Linear interpolation is performed between all three vertices. </TD>
+</TR>
+</TABLE><BR>
+
+<P>The color and specular interpolants are treated differently, depending on the color model. In the RGB color model, the system uses the red, green, and blue color components in the interpolation.</P>
+
+<P>The alpha component of a color is treated as a separate interpolant because device drivers can implement transparency in two different ways: by using texture blending or by using stippling. </P>
+
+<devlang value="cpp">
+<P>Use the <B>ShadeCaps</B> member of the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> structure to determine what forms of interpolation the current device driver supports. </P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

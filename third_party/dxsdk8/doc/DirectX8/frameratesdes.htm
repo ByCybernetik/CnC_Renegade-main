@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Frame Rates</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="frameratesdes"></A><SUP></SUP>Frame Rates</H3>
+
+<P>Frame rate is the "speed" of a media stream, measured in frames per second. As with time values, the meaning of a frame rate depends on the context:
+
+<UL type=disc>
+	<LI><I>Output frame rate</I>: The frame rate of the final rendered project, defined by the <nobr><a ID="PopUp" HREF="#directshow:group" CLASS="PopLink"><U>group</U></a></nobr>. When you render the project, each group becomes a separate media stream with its own frame rate.</LI>
+
+	<LI><I>Source frame rate</I>: The frame rate in which the source file was originally authored. The authored frame rate does not have to match the group's output frame rate. DES will automatically <nobr><a ID="PopUp" HREF="#directshow:upsample" CLASS="PopLink"><U>upsample</U></a></nobr> or <nobr><a ID="PopUp" HREF="#directshow:downsample" CLASS="PopLink"><U>downsample</U></a></nobr> the file as needed. For most media formats, DES can determine the frame rate by examining the format. A <nobr><a ID="PopUp" HREF="#directshow:dib_sequence" CLASS="PopLink"><U>DIB sequence</U></a></nobr> is an exception; you must specify the frame rate of a DIB sequence. (For more information, see <A HREF="workingwithsources.htm">Working with Sources</A>.)</LI>
+</UL>
+
+<P><I>Playback rate</I>: The apparent speed of a source clip when it appears in the project. For example, 10 seconds' of video can be fit into 5 seconds on the timeline. As a result, the speed of the clip increases by a factor of 2, as the following diagram illustrates. </P>
+
+<P><IMG SRC="des_time2.gif" ALT="Making a source play faster " BORDER=0></P>
+<P>(With an audio source, the pitch would shift as well.) The following formula determines a source clip's playback rate: 
+
+<UL type=disc>
+	<LI>Playback rate = (Media Stop &#0150; Media Start) / (Timeline Stop &#0150; Timeline Start)</LI>
+</UL>
+
+<P>Note that each of these three rates is independent of the others:
+
+<UL type=disc>
+	<LI>You can speed up or slow down a clip by adjusting the media times; this does not affect the frame rate of the final output.</LI>
+
+	<LI>You can increase or decrease the output frame rate without affecting how fast a file plays.</LI>
+
+	<LI>You can mix, within the same group, source files that have different authored frame rates, and DES will upsample or downsample each clip to match the group's frame rate. </LI>
+</UL>
+
+<P>When you render a project, all times are rounded to the nearest frame boundary, as determined by the group frame rate. For example, suppose a video group has a frame rate of 30 fps. Each frame is roughly 33 milliseconds (ms). Suppose you add a 1.68-second source clip to the timeline, starting at time zero. The source does not end exactly on a frame boundary, so DES rounds the stop time to 1.6666 seconds (50 frames). If you seek to 1.68 seconds in the rendered project, you will actually seek <I>past</I> the end of the source, to the 51st frame.</P>
+
+<P>However, DES does not overwrite the source's stop time. You might later change the group frame rate, or move the source to a new spot in the timeline where it rounds differently. Therefore, DES preserves the original stop time and rounds only when necessary. For more information, see <A HREF="iamtimelineobjfixtimes.htm"><B>IAMTimelineObj::FixTimes</B></A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_DOWNLOADINFO</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_downloadinfo_dxaudio"></A><SUP></SUP>DMUS_DOWNLOADINFO</H1>
+
+<P>The <B>DMUS_DOWNLOADINFO</B> structure is used as a header for <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> data to be downloaded to a port. It defines the size and functionality of the download and is always followed by a <A HREF="_dx_dmus_offsettable_dxaudio.htm"><B>DMUS_OFFSETTABLE</B></A> chunk.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_DOWNLOADINFO {
+  DWORD dwDLType;
+  DWORD dwDLId;
+  DWORD dwNumOffsetTableEntries;
+  DWORD cbSize;
+} DMUS_DOWNLOADINFO;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwDLType</B></P>
+
+<P class=indent>Type of data being downloaded. The following types are defined:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_DOWNLOADINFO_INSTRUMENT</TD>
+<TD width=50%>Instrument definition, starting with the <A HREF="_dx_dmus_instrument_dxaudio.htm"><B>DMUS_INSTRUMENT</B></A> structure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_DOWNLOADINFO_INSTRUMENT2</TD>
+<TD width=50%>Instrument definition supporting DLS level 2 <nobr><a ID="PopUp" HREF="#directxaudio:articulation" CLASS="PopLink"><U>articulation</U></a></nobr>, starting with the <A HREF="_dx_dmus_instrument_dxaudio.htm"><B>DMUS_INSTRUMENT</B></A> structure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_DOWNLOADINFO_WAVE</TD>
+<TD width=50%>PCM wave data, starting with the <A HREF="_dx_dmus_wave_dxaudio.htm"><B>DMUS_WAVE</B></A> structure.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwDLId</B></P>
+
+<P class=indent>Unique 32-bit identifier for the object. See Remarks.</P>
+
+<P class=dt><B>dwNumOffsetTableEntries</B></P>
+
+<P class=indent>Number of entries in the <A HREF="_dx_dmus_offsettable_dxaudio.htm"><B>DMUS_OFFSETTABLE</B></A> structure that follows.</P>
+
+<P class=dt><B>cbSize</B></P>
+
+<P class=indent>Total size of <B>DMUS_DOWNLOADINFO</B>, <B>DMUS_OFFSETTABLE</B>, and the actual data chunk.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The identifier in <B>dwDLId</B> is used to connect objects and is obtained by using the <A HREF="_dx_idirectmusicportdownload8_getdlid_dxaudio.htm"><B>IDirectMusicPortDownload8::GetDLId</B></A> method. Primarily it connects the regions in an instrument to wave chunks. For example, if a wave download is given a <B>dwDLId</B> of 3, an instrument chunk downloads with the value 3 placed in the <B>WaveLink.ulTableIndex</B> member of one of its <A HREF="_dx_dmus_region_dxaudio.htm"><B>DMUS_REGION</B></A> structures. This indicates that the region is connected to the wave chunk.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmdls.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_low_level_dls_dxaudio.htm">Low-Level DLS</A></LI>
+</UL>
+
+</BODY>
+</HTML>

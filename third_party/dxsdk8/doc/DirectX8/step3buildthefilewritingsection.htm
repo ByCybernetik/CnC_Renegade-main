@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 3. Build the File-Writing Section</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="step3buildthefilewritingsection"></A><SUP></SUP>Step 3. Build the File-Writing Section</H3>
+
+<P>To perform file capture, add a file-writing section to the filter graph. (If you just want preview functionality, skip this step.) Use the <A HREF="icapturegraphbuilder2setoutputfilename.htm"><B>ICaptureGraphBuilder2::SetOutputFileName</B></A> method. This method adds the required mux and file-writing filters to the graph. It takes input parameters that specify the name and format of the output file. For the format, you can use any of the following values:
+
+<UL type=disc>
+	<LI>MEDIASUBTYPE_Avi: Writes an AVI file.</LI>
+
+	<LI>MEDIASUBTYPE_Asf: Writes an ASF file.</LI>
+
+	<LI>Class identifier (CLSID) of a multiplexer or file-writer filter.</LI>
+</UL>
+
+<P>The third option is for using third-party filters. For example, some capture devices deliver MPEG data. DirectShow does not include an MPEG writer filter, so you would need a third-party filter to write an MPEG file.</P>
+
+<P>The following example sets the output file name to Example.avi and sets the format to AVI:</P>
+
+<PRE class=syntax><CODE>IBaseFilter     *ppf = NULL;
+IFileSinkFilter *pSink = NULL;
+pBuilder-&gt;SetOutputFileName(&amp;MEDIASUBTYPE_Avi, L"C:\\Example.avi", &amp;ppf, &amp;pSink);
+</CODE></PRE>
+
+<P>When the method returns, it sets the <I>ppf</I> parameter to the multiplexer's <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface, and it sets the <I>pSink</I> parameter to the file writer's <A HREF="ifilesinkfilterinterface.htm"><B>IFileSinkFilter</B></A> interface. These might be the same filter. For example, the <A HREF="asfwriterfilter.htm">ASF Writer</A> filter does both file writing and multiplexing.</P>
+
+<P>The following diagram shows the filters used to write an AVI file (left) and an ASF file (right).</P>
+
+<P><IMG SRC="file_writing_section.gif" ALT="Filters used to write AVI and ASF files " BORDER=0></P>
+
+<P>The AVI Mux filter exposes the <A HREF="iconfigavimuxinterface.htm"><B>IConfigAviMux</B></A> and <A HREF="iconfiginterleavinginterface.htm"><B>IConfigInterleaving</B></A> interfaces, and the ASF Writer filter exposes the <A HREF="iconfigasfwriterinterface.htm"><B>IConfigAsfWriter</B></A> interface. You can use these interfaces to configure the output file format. For ASF files, you must also provide a software certificate. For more information, see <A HREF="creatingasffilesindirectshow.htm">Creating ASF Files in DirectShow</A>.</P>
+
+<P class=indent><B><B>Note&nbsp; </B></B>It is recommended that you preallocate your capture file using the <A HREF="icapturegraphbuilder2alloccapfile.htm"><B>ICaptureGraphBuilder2::AllocCapFile</B></A> method. Capturing to a large preallocated file can improve capture performance.</P>
+
+</BODY>
+</HTML>

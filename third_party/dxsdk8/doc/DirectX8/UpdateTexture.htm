@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3DDevice8::UpdateTexture</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3ddevice8_updatetexture_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="UpdateTexture (IDirect3DDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3ddevice8_updatetexture_graphics"></A>IDirect3DDevice8::UpdateTexture</H1>
+
+<P>Updates the dirty portions of a texture.</P>
+
+<PRE class=syntax><B>HRESULT UpdateTexture(
+  IDirect3DBaseTexture8*</B><I> pSourceTexture</I><B>,</B>
+<B>  IDirect3DBaseTexture8*</B><I> pDestinationTexture</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pSourceTexture</I></DT>
+
+<DD>[in] Pointer to an <A HREF="../IDirect3DBaseTexture8/idirect3dbasetexture8.htm"><B>IDirect3DBaseTexture8</B></A> interface, representing the source texture. The source texture must be in system memory (D3DPOOL_SYSTEMMEM).</DD>
+
+<DT><I>pDestinationTexture</I></DT>
+
+<DD>[in] Pointer to an <B>IDirect3DBaseTexture8</B> interface, representing the destination texture. The destination texture must be in the D3DPOOL_DEFAULT memory pool.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is <A HREF="../../returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P>If the method fails, the return value can be <A HREF="../../returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A>.</P>
+
+<H4>Remarks</H4>
+
+<P>You can dirty a portion of a texture by locking it, or by calling one of the following methods.
+
+<UL>
+	<LI><A HREF="../IDirect3DCubeTexture8/adddirtyrect.htm"><B>IDirect3DCubeTexture8::AddDirtyRect</B></A></LI>
+
+	<LI><A HREF="../IDirect3DTexture8/adddirtyrect.htm"><B>IDirect3DTexture8::AddDirtyRect</B></A></LI>
+
+	<LI><A HREF="../IDirect3DVolumeTexture8/adddirtybox.htm"><B>IDirect3DVolumeTexture8::AddDirtyBox</B></A></LI>
+
+	<LI><A HREF="copyrects.htm"><B>IDirect3DDevice8::CopyRects</B></A></LI>
+</UL>
+
+<P><B>UpdateTexture</B> retrieves the dirty portions of the texture by calculating what has been accumulated since the last update operation.</P>
+
+<P>For performance reasons, dirty regions are only recorded for level zero of a texture. For sublevels, it is assumed that the corresponding (scaled) rectangle or box is also dirty. Dirty regions are automatically recorded when <B>LockRect</B> or <B>LockBox</B> is called without D3DLOCK_NO_DIRTY_UPDATE or D3DLOCK_READONLY. Also, the destination surface of a <B>CopyRects</B> call is marked dirty.</P>
+
+<P>This method fails if the textures are of different types, if their bottom-level buffers are of different sizes, and also if their matching levels do not match. For example, consider a six level source texture with the following dimensions.</P>
+
+<PRE>32&times;16, 16&times;8, 8&times;4, 4&times;2, 2&times;1, 1&times;1
+</PRE>
+
+<P>This six level source texture could be the source for the following one level destination.</P>
+
+<PRE>1&times;1
+</PRE>
+
+<P>For the following two level destination.</P>
+
+<PRE>2&times;1, 1&times;1
+</PRE>
+
+<P>Or, for the following three level destination.</P>
+
+<PRE>4&times;2, 2&times;1, 1&times;1
+</PRE>
+
+<P>In addition, this method will fail if the textures are of different formats. If the destination texture has fewer levels than the source, only the matching levels are copied.</P>
+
+<P>If the source texture has dirty regions, the copy may be optimized by restricting the copy to only those regions. It is not guaranteed that only those bytes marked dirty will be copied.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../IDirect3D8/createdevice.htm"><B>IDirect3D8::CreateDevice</B></A></P>
+
+</BODY>
+</HTML>

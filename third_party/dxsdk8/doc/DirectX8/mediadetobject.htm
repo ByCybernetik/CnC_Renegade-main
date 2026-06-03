@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MediaDet Object</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="mediadetobject"></A><SUP></SUP>MediaDet Object</H1>
+
+<P>Retrieves information about a media file, such as the number of streams and the type, duration, and frame rate of each stream. This object also contains methods for retrieving poster frames from a video stream.</P>
+
+<P>To obtain information about a file, perform the following steps:
+
+<OL>
+	<LI>Create a new instance of the <B>MediaDet</B> object.</LI>
+
+	<LI>Set the <A HREF="filenamepropertymediadetobject.htm"><B>Filename</B></A> property to specify the name of the source file.</LI>
+
+	<LI>Retrieve the <A HREF="outputstreamspropertymediadetobject.htm"><B>OutputStreams</B></A> property to obtain the number of output streams in the source.</LI>
+
+	<LI>Set the <A HREF="currentstreampropertymediadetobject.htm"><B>CurrentStream</B></A> property to specify a particular stream.</LI>
+
+	<LI>Retrieve any of the following properties: <A HREF="streamtypepropertymediadetobject.htm"><B>StreamType</B></A>, <A HREF="streammediatypepropertymediadetobject.htm"><B>StreamMediaType</B></A>, <A HREF="streamlengthpropertymediadetobject.htm"><B>StreamLength</B></A>, or <A HREF="frameratepropertymediadetobject.htm"><B>FrameRate</B></A>.</LI>
+</OL>
+
+<P>To retrieve poster frames, call <A HREF="writebitmapbitsmethodmediadetobject.htm"><B>WriteBitmapBits</B></A>. This method puts the <B>MediaDet</B> object into a new mode, called <I>bitmap grab mode</I>. The informational methods described previously do not work in this mode. Therefore, obtain any information you need before retrieving poster frames, or else create new instances of the <B>MediaDet</B> object for each stream.</P>
+
+<P class=blue><B>Code Example</B></P>
+
+<PRE class=syntax><CODE>Dim Det As New MediaDet
+Const VideoGUID As String = "{73646976-0000-0010-8000-00AA00389B71}"
+bFoundVidStream = False
+
+Det.FileName = "C:\Media\Example.avi"
+
+' Look for a video stream.
+For i = 0 To Det.OutputStreams - 1
+    Det.CurrentStream = i
+    StreamType = Det.StreamTypeB
+    If StrComp(StreamType, VideoGUID, vbTextCompare) = 0 Then
+        bFoundVidStream = True
+        Exit For
+    End If
+Next
+
+If bFoundVidStream Then
+    ' Update the label with the duration.
+    VideoInfo.Caption = Det.FileName + ": " + Str(Det.StreamLength) + " seconds"
+    
+    ' Load a poster frame.
+    TempFile = "C:\Temp.bmp"
+    Preview.ScaleMode = vbPixels  ' Scale twips to pixels.
+    Det.WriteBitmapBits 0, Preview.ScaleWidth, Preview.ScaleHeight, TempFile
+    Preview.Picture = LoadPicture(TempFile)
+End If
+</CODE></PRE>
+
+<P>This object has the following properties and methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Property</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="currentstreampropertymediadetobject.htm"><B>CurrentStream</B></A></TD>
+<TD width=50%>Stream number currently used by the <B>MediaDet</B> object.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="filenamepropertymediadetobject.htm"><B>Filename</B></A></TD>
+<TD width=50%>Name of the source file currently used by the <B>MediaDet</B> object.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="filterpropertymediadetobject.htm"><B>Filter</B></A></TD>
+<TD width=50%>Not supported for Visual Basic.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="outputstreamspropertymediadetobject.htm"><B>OutputStreams</B></A></TD>
+<TD width=50%>Number of output streams contained in the media source.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="frameratepropertymediadetobject.htm"><B>FrameRate</B></A></TD>
+<TD width=50%>Frame rate of the current stream, in frames per second.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="streamlengthpropertymediadetobject.htm"><B>StreamLength</B></A></TD>
+<TD width=50%>Duration of the current stream, in seconds.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="streammediatypepropertymediadetobject.htm"><B>StreamMediaType</B></A></TD>
+<TD width=50%>Not supported for Visual Basic.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="streamtypepropertymediadetobject.htm"><B>StreamType</B></A></TD>
+<TD width=50%>Not supported for Visual Basic.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="streamtypebpropertymediadetobject.htm"><B>StreamTypeB</B></A></TD>
+<TD width=50%>String representing the GUID of the media type for the current stream.</TD>
+</TR>
+</TABLE><BR>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="enterbitmapgrabmodemethodmediadetobject.htm"><B>EnterBitmapGrabMode</B></A></TD>
+<TD width=50%>Switches the <B>MediaDet</B> object to bitmap grab mode and seeks the filter graph to a specified time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getbitmapbitsmethodmediaobject.htm"><B>GetBitmapBits</B></A></TD>
+<TD width=50%>Not supported for Visual Basic.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getsamplegrabbermethodmediadetobject.htm"><B>GetSampleGrabber</B></A></TD>
+<TD width=50%>Not supported for Visual Basic.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="writebitmapbitsmethodmediadetobject.htm"><B>WriteBitmapBits</B></A></TD>
+<TD width=50%>Retrieves a poster frame at the specified media time and writes it to a file.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Requirements</B></P>
+
+<P>Include a reference in your project to "Dexter 1.0 Type Library" (Qedit.dll).</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,38 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::WaitForReceiveToComplete</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserendererwaitforreceivetocomplete"></A><SUP></SUP>CBaseRenderer::WaitForReceiveToComplete</H3>
+
+<P>The <B>WaitForReceiveToComplete</B> method waits for the <A HREF="cbaserendererreceive.htm"><B>CBaseRenderer::Receive</B></A> method to complete. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>void WaitForReceiveToComplete(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <A HREF="cbaserendererstop.htm"><B>CBaseRenderer::Stop</B></A> and <A HREF="cbaserendererbeginflush.htm"><B>CBaseRenderer::BeginFlush</B></A> methods call this method to synchronize the state change with the <B>Receive</B> method.</P>
+
+<P>Specifically, this method dispatches messages while it waits for the <A HREF="cbaserendererm_binreceive.htm"><B>CBaseRenderer::m_bInReceive</B></A> flag to become FALSE. The flag becomes TRUE in the <A HREF="cbaserendererpreparereceive.htm"><B>CBaseRenderer::PrepareReceive</B></A> method and switches back to FALSE after the <B>Receive</B> method calls the <A HREF="cbaserendererpreparerender.htm"><B>CBaseRenderer::PrepareRender</B></A> method. The derived class can use <B>PrepareRender</B> to set the palette. Waiting for <B>PrepareRender</B> to complete ensures that palette-change messages are dispatched before the state change occurs. This avoids a potential deadlock.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

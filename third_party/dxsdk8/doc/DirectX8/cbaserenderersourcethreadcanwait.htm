@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::SourceThreadCanWait</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserenderersourcethreadcanwait"></A><SUP></SUP>CBaseRenderer::SourceThreadCanWait</H3>
+
+<P>The <B>SourceThreadCanWait</B> method holds or releases the streaming thread.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT SourceThreadCanWait(
+</B>    <B>BOOL</B> <I>bCanWait</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>bCanWait</I></P>
+
+<P class=indent>Boolean value indicating whether to hold the streaming thread. If TRUE, the streaming thread is blocked while the filter waits to render the next samples. If FALSE, the streaming thread is released.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Calling the <B>SourceThreadCanWait</B> method with the value FALSE forces the filter to return from a blocked <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> call. When the filter is running, it blocks <B>Receive</B> calls until the current sample's presentation time. When the filter is paused, it blocks <B>Receive</B> calls indefinitely. This behavior regulates the flow of data in the stream. When the filter is stopped or flushing, however, it should not block. </P>
+
+<P>The blocking is controlled by the <A HREF="cbaserendererwaitforrendertime.htm"><B>CBaseRenderer::WaitForRenderTime</B></A> method, which waits on two events: <A HREF="cbaserendererm_renderevent.htm"><B>CBaseRenderer::m_RenderEvent</B></A> and <A HREF="cbaserendererm_threadsignal.htm"><B>CBaseRenderer::m_ThreadSignal</B></A>. The <B>m_RenderEvent</B> event is signaled when the presentation time arrives. The <B>m_ThreadSignal</B> event is signaled when <B>SourceThreadCanWait</B> is called with the value FALSE. Calling <B>SourceThreadCanWait</B> with the value TRUE resets the event.</P>
+
+<P>The <A HREF="cbaserendererstop.htm"><B>CBaseRenderer::Stop</B></A> and <A HREF="cbaserendererbeginflush.htm"><B>CBaseRenderer::BeginFlush</B></A> methods call <B>SourceThreadCanWait</B> with the value FALSE (releasing the streaming thread). The <A HREF="cbaserendererpause.htm"><B>CBaseRenderer::Pause</B></A>, <A HREF="cbaserendererrun.htm"><B>CBaseRenderer::Run</B></A>, and <A HREF="cbaserendererendflush.htm"><B>CBaseRenderer::EndFlush</B></A> methods call <B>SourceThreadCanWait</B> with the value TRUE.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

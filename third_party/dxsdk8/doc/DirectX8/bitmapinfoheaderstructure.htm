@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>BITMAPINFOHEADER Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="bitmapinfoheaderstructure"></A><SUP></SUP>BITMAPINFOHEADER Structure</H1>
+
+<P>The <B>BITMAPINFOHEADER</B> structure contains information about the dimensions and color format of a device-independent bitmap (DIB). </P>
+
+<P class=indent><B>Note</B>&nbsp;&nbsp;&nbsp;This structure is fully described in the Microsoft&reg; Platform SDK. This entry is included in the DirectShow documentation for quick reference.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct tagBITMAPINFOHEADER {
+    DWORD  biSize;
+    LONG   biWidth;
+    LONG   biHeight;
+    WORD   biPlanes;
+    WORD   biBitCount;
+    DWORD  biCompression;
+    DWORD  biSizeImage;
+    LONG   biXPelsPerMeter;
+    LONG   biYPelsPerMeter;
+    DWORD  biClrUsed;
+    DWORD  biClrImportant;
+} BITMAPINFOHEADER;</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>biSize </B></P>
+
+<P class=indent>Specifies the number of bytes required by the structure.</P>
+
+<P class=dt><B>biWidth </B></P>
+
+<P class=indent>Specifies the width of the bitmap, in pixels. </P>
+
+<P class=dt><B>biHeight </B></P>
+
+<P class=indent>Specifies the height of the bitmap, in pixels. If <B>biHeight</B> is positive, the bitmap is a bottom-up DIB with the origin at the lower left corner. If <B>biHeight</B> is negative, the bitmap is a top-down DIB with the origin at the upper left corner. </P>
+
+<P class=dt><B>biPlanes </B></P>
+
+<P class=indent>Specifies the number of planes for the target device. This value must be set to 1. </P>
+
+<P class=dt><B>biBitCount </B></P>
+
+<P class=indent>Specifies the number of bits per pixel.&nbsp; </P>
+
+<P class=dt><B>biCompression </B></P>
+
+<P class=indent>Specifies the type of compression for a compressed bottom-up bitmap. </P>
+
+<P class=dt><B>biSizeImage </B></P>
+
+<P class=indent>Specifies the size, in bytes, of the image. This can be set to 0 for uncompressed RGB bitmaps. </P>
+
+<P class=dt><B>biXPelsPerMeter </B></P>
+
+<P class=indent>Specifies the horizontal resolution, in pixels per meter, of the target device for the bitmap.</P>
+
+<P class=dt><B>biYPelsPerMeter </B></P>
+
+<P class=indent>Specifies the vertical resolution, in pixels per meter, of the target device for the bitmap. </P>
+
+<P class=dt><B>biClrUsed </B></P>
+
+<P class=indent>Specifies the number of color indices in the color table that are actually used by the bitmap.</P>
+
+<P class=dt><B>biClrImportant </B></P>
+
+<P class=indent>Specifies the number of color indices that are considered important for displaying the bitmap. If this value is zero, all colors are important. </P>
+
+<P>When the value in the <B>biBitCount</B> member is greater than eight, video drivers can assume bitmaps are true color and do not use a color table. </P>
+
+<P>When the value is less than or equal to eight, video drivers can assume the bitmap uses a palette or color table defined in the <B>BITMAPINFO</B> data structure. This data structure has the following members: </P>
+
+<PRE class=syntax><CODE>typedef struct tagBITMAPINFO {
+    BITMAPINFOHEADER bmiHeader;
+    RGBQUAD          bmiColors[1];
+} BITMAPINFO;
+</CODE></PRE>
+
+<P>The BITMAPINFO <B>bmiheader</B> member specifies a <B>BITMAPINFOHEADER</B> structure. The BITMAPINFO <B>bmiColors</B> member specifies an array of <B>RGBQUAD</B> data types that define the colors in the bitmap. </P>
+
+</BODY>
+</HTML>

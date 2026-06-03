@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>VMRALPHABITMAP Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="vmralphabitmapstructure"></A><SUP></SUP>VMRALPHABITMAP Structure</H1>
+
+<P>The <B>VMRALPHABITMAP</B> structure is used in the Video Mixing Renderer’s <A HREF="ivmrmixerbitmapinterface.htm"><B>IVMRMixerBitmap</B></A> methods when the application is providing a static alpha-blended bitmap to be displayed on the composited video frame.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P>Requires Microsoft® Windows® XP.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _VMRALPHABITMAP {
+    DWORD dwFlags;
+    HDC hdc;
+    LPDIRECTDRAWSURFACE7 pDDS;
+    RECT rSrc;
+    NORMALIZEDRECT rDest;
+    FLOAT fAlpha;
+    COLORREF clrSrcKey;
+    }  VMRALPHABITMAP;
+ 
+typedef struct _VMRALPHABITMAP *PVMRALPHABITMAP;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwFlags</B></P>
+
+<P class=indent>Flags that instruct the mixer where to find the bitmap.The following values are defined.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VMRBITMAP_DISABLE</TD>
+<TD width=50%>Disable the bitmap for now.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VMRBITMAP_HDC</TD>
+<TD width=50%>Obtain the bitmap from the HDC.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VMRBITMAP_ENTIREDDS</TD>
+<TD width=50%>Take the entire DirectDraw surface. When this flag is specified, <I>rSrc</I> is ignored.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VMRBITMAP_SRCCOLORKEY</TD>
+<TD width=50%>The <I>clrSrcKey</I> value is valid and should be used when blending.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>hdc</B></P>
+
+<P class=indent>Specifies the handle to the device context for the bitmap. Specify NULL if the bitmap is located in a DirectDraw surface.</P>
+
+<P class=dt><B>pDDS</B></P>
+
+<P class=indent>Pointer to a DirectDraw surface that contains the bitmap. Specify NULL if the bitmap is to be obtained from a GDI device context.</P>
+
+<P class=dt><B>rSrc</B></P>
+
+<P class=indent>Specifies the source rectangle in either the GDI device context or the DirectDraw surface.</P>
+
+<P class=dt><B>rDest</B></P>
+
+<P class=indent>Specifies the destination rectangle in composition space.</P>
+
+<P class=dt><B>fAlpha</B></P>
+
+<P class=indent>Specifies the alpha blending value; must be a value from 0.0 to 1.0 (inclusive).</P>
+
+<P class=dt><B>clrSrcKey</B></P>
+
+<P class=indent>Specifies the source color key.</P>
+
+</BODY>
+</HTML>

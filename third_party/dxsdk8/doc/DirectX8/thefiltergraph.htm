@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Filter Graphs and the Filter Graph Manager</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="thefiltergraph"></A><SUP></SUP>Filter Graphs and the Filter Graph Manager</H1>
+
+<P>To accomplish any task in DirectShow, an application creates one or more filters and connects them together, so that the data from one filter travels to the next, going from source filter to renderer. A set of filters that work together is called a <I>filter graph</I>. For example, the following illustration shows a filter graph for playing back an AVI file with compressed video: </P>
+
+<P><IMG SRC="avi_filter_graph.gif" ALT="Filter graph for playing back an AVI file with compressed video " BORDER=0></P>
+
+<P>The arrows show the direction of data flow. The source filter is the <A HREF="filesourceasyncfilter.htm">Async File Source</A>, which reads a byte stream from the file and passes it to the <A HREF="avisplitterfilter.htm">AVI Splitter</A> filter. The AVI Splitter reads the AVI headers and parses the data into time-stamped media samples. It passes the video samples to the <A HREF="avidecompressorfilter.htm">AVI Decompressor</A>, which decompresses each video frame and passes it to the video renderer filter. The video renderer displays the video. The AVI Splitter gives uncompressed audio samples to the <A HREF="defaultdirectsounddevicefilter.htm">DirectSound Renderer</A> filter, which plays the audio on the sound card. If the audio were compressed, the graph would need an audio decompression filter between the AVI Splitter and the Default DirectSound Device filter.</P>
+
+<P>The filter graph itself is not a distinct software component. However, it is managed by a COM object called the Filter Graph Manager. Among other tasks, the Filter Graph Manager controls state changes in the filter graph, establishes a reference clock for all the filters, and communicates between the filters and the application. The Filter Graph Manager can automatically build filter graphs for file playback. For more complex graphs, the Filter Graph Manager can often build a portion of the graph, reducing the amount of work required by the application.</P>
+
+<P class=indent><B>Note</B>&nbsp;&nbsp;&nbsp;Filters always reside in the same process as the Filter Graph Manager. They are always loaded from in-process servers. Therefore, method calls are not marshalled between filters, or between filters and the Filter Graph Manager. </P>
+
+<P>In graph terminology, a filter graph is a <I>directed</I>, <I>acyclic, non-connected</I> graph:
+
+<UL type=disc>
+	<LI>It is <I>directed</I> because data moves between filters in a predefined direction.</LI>
+
+	<LI>It is <I>acyclic</I> because there cannot be a path that travels from one filter back to itself.</LI>
+
+	<LI>It is <I>non-connected</I> because a filter graph can have chains of filters that do not connect. That is, not every filter must be reachable from every other filter.</LI>
+</UL>
+
+</BODY>
+</HTML>

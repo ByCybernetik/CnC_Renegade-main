@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Normal Client/Server Game Play</TITLE>
+<META NAME="MS-HAID" CONTENT="normal_client_server_game_play_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="client/server">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="normal_client_server_game_play_dplay"></A>Normal Client/Server Game Play</H3>
+
+<P>In Microsoft&reg; DirectPlay&reg; , a message is essentially a block of game-related data that is sent from client to server or vice versa. DirectPlay does not specify the contents or format of the data block, it just provides a mechanism to transmit the data. Once the game is underway, each client will normally send a constant stream of messages to the server, and vice versa, for the duration of the game. The primary purpose of these messages is to keep the game state synchronized, so that each user's application displays the same UI. However, messages can also be used for a variety of other game-specific purposes.</P>
+
+<P>For many games, especially rapidly changing ones, you may have to manage your messaging carefully. DirectPlay throttles outgoing messages to a level that can be handled by the target. You will have be careful that you do not send messages too rapidly, and ensure that the most important messages get through. See <a href="../Networking/BasicNetworking.htm">Basic Networking</a> for a discussion of how to effectively handle DirectPlay messaging.</P>
+
+<H4>The Server Application</H4>
+
+<devlang value="cpp">
+<P>To send a message to a client, call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_sendto.htm"><B>IDirectPlay8Server::SendTo</B></A>. The client will receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_receive.htm"><B>DPN_MSGID_RECEIVE</B></A><B> </B>message with the data. </P>
+</devlang>
+
+ 
+
+<H4>The Client Application</H4>
+
+<devlang value="cpp">
+<P>To send a message to the server, call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_send.htm"><B>IDirectPlay8Client::Send</B></A>. The server will receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_receive.htm"><B>DPN_MSGID_RECEIVE</B></A><B> </B>message with the data. </P>
+</devlang>
+
+ 
+
+<P class=note><B>Note</B>&nbsp;&nbsp;DirectPlay does not provide a mechanism for clients to communicate with other clients, only with the server. Any client-client communication must be implemented by the server application.</P>
+
+<H4>Using Groups</H4>
+
+<devlang value="cpp">
+<P>Many games allow players to be organized into groups. For example, in a squad-based game, every player in the squad could be a member of a group. DirectPlay allows servers in a client/server game to create groups of players. While DirectPlay groups typically correspond to the groups that defined by the game, you are free to create a group for any reason. DirectPlay groups are essentially a way to simplify your messaging. Once you have defined a group, you can send a message to every group member with a single <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_sendto.htm"><B>IDirectPlay8Server::SendTo</B></A> call. </P>
+
+<P>To create a DirectPlay group, call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_creategroup.htm"><B>IDirectPlay8Server::CreateGroup</B></A>. Your message handler will then receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_create_group.htm"><B>DPN_MSGID_CREATE_GROUP</B></A> message with the details. The message will include a group ID that is used to send messages to the group. Once the group is created, you then add players by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_addplayertogroup.htm"><B>IDirectPlay8Server::AddPlayerToGroup</B></A>.</P>
+
+<P>Once the group is established, you can send data to the group by calling <B>IDirectPlay8Server::SendTo</B>, with the <I>dpnid</I> parameter set to the group ID. All group members will then receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_receive.htm"><B>DPN_MSGID_RECEIVE</B></A> message with the data. </P>
+
+<P>To remove a player from a group, call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_removeplayerfromgroup.htm"><B>IDirectPlay8Server::RemovePlayerFromGroup</B></A>. Finally, when you no longer need the group, you can destroy it by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_destroygroup.htm"><B>IDirectPlay8Server::DestroyGroup</B></A> </P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

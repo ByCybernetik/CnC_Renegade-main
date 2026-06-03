@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Viewing Pin Connection Information</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="viewingpinconnectioninformation"></A><SUP></SUP>Viewing Pin Connection Information</H3>
+
+<P>When you have obtained a pin object from the collection available from the <A HREF="pinspropertyifilterinfoobject.htm"><B>IFilterInfo.Pins</B></A> property of the filter object, you can list its connection and other information. </P>
+
+<PRE class=syntax><CODE>  Dim strTemp As String 
+  On Error Resume Next 
+  Dim objPin As IPinInfo 
+  For Each objPin In g_objSelFilter.Pins 
+    If objPin.Name = listPins.Text Then ' selected in list box? 
+      Set g_objSelPin = objPin  'yes, get all information 
+      strTemp = ""  ' clear existing displayed pin information 
+      Dim objPinOther As IPinInfo 
+      Set objPinOther = objPin.ConnectedTo 
+      If Err.Number = 0 Then  ' yes, there is a connection 
+        strTemp = "Connected to pin: " + objPinOther.Name + " " 
+        Dim objPeer As IFilterInfo 
+        Set objPeer = objPinOther.FilterInfo 
+        strTemp = strTemp + " on filter: " + objPeer.Name + " " 
+        Dim objMTI As IMediaTypeInfo 
+        Set objMTI = objPin.ConnectionMediaType 
+        strTemp = strTemp + vbCrLf + "Media Type: " + objMTI.Type 
+      End If 
+      If objPin.Direction = 0 Then 
+        strTemp = strTemp + " " + vbCrLf + "Direction: Input" 
+      Else 
+        strTemp = strTemp + " " + vbCrLf + "Direction: Output" 
+      End If 
+    txtPinInfo.Text = strTemp 
+    End If 
+  Next objPin 
+</CODE></PRE>
+
+</BODY>
+</HTML>

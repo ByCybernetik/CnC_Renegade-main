@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Peer-to-Peer Host Messages</TITLE>
+<META NAME="MS-HAID" CONTENT="directplay_p_to_p_host_messaging_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+<META NAME="MS-HKWD" CONTENT="DirectPlay, messages, peer, host, client">
+<META NAME="MS-HKWD" CONTENT="messages [DirectPlay]">
+</HEAD>
+
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H2><A NAME="directplay_p_to_p_host_messaging_dplay"></A>Peer-to-Peer Host Messages</H2>
+
+<P>This document describes how to handle Microsoft&reg; DirectPlay&reg; messaging for the host of a peer-to-peer session. It  discusses only those messages that are specific to a host. For a discussion of messaging for a normal peer, see <a href="PtoP_Peer.htm">Handling Standard Peer-to-Peer Messages</a>.  For a discussion of general messaging issues, see <a href="DXMessages.htm">Handling DirectPlay Messaging</a>.</P>
+
+<ul>
+<li><a href="#startup">Starting a Session</a></li>
+<li><a href="#host">Host Migration and Session Termination</a></li>
+
+</ul>
+
+<h3><a name="startup">Starting a Session</a></h3>
+
+
+<p>You can set up a peer-to-peer session in two ways:</p>
+
+<ul>
+<li>Arrange the session in advance. For example, you can use an online lobby to collect a group of players prior to starting the session. The player selected as host is responsible for calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_host.htm">IDirectPlay8Peer::Host</a> to start the session. The lobby typically provides the host's address to the other players, and they use that address to connect directly to the session. Players usually need not do a host enumeration. For details on how to handle lobbies, see <a href="../../Understand/Lobbies/DPLobbies.htm">DirectPlay Lobbies</a>. <br></li>
+
+
+<li>Create a stand-alone session. When a player does a host enumeration, an enumeration query is sent to every host at a specified network location, which matches the player's description of the type of session they want to join. If the host chooses to respond, the host passes the player the information needed to connect to the session. With a stand-alone session, there is no need for a lobby. The host simply calls <B>IDirectPlay8Peer::Host</B> and  assembles the group of players by responding to enumeration queries and connection attempts.</li>
+</ul>
+
+<p>In either case, you must start the session by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_host.htm">IDirectPlay8Peer::Host</a>. Once you start the session, you must be prepared to handle the following messages:</p>
+
+<dl>
+	<dt><B>DPN_MSGID_ENUM_HOSTS_QUERY</B></dt>
+<dd>If you have started a stand-alone session, a potential player must be able find it before the player can connect. Players who are looking for a stand-alone session call <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_enumhosts.htm">IDirectPlay8Peer::EnumHosts</a> to enumerate the available sessions. They indicate the type of session they are interested in by filling in the <B>guidApplication</B> member of the <B>DPN_APPLICATION_DESC</B> structure. They can also specify the network location they are interested in by adding the appropriate items to the host address object, which is passed to the <I>pdpaddrHost</I> parameter of <B>IDirectPlay8Peer::EnumHosts</B>. For more information about how to handle DirectPlay address objects, see <a href="../../Understand/Networking/DPAddressing.htm">DirectPlay Addressing</a>.<br>
+
+<p>During enumeration, DirectPlay sends each available host a <a href="../../CPP_Ref/Messages/dpn_msgid_enum_hosts_query.htm">DPN_MSGID_ENUM_HOSTS_QUERY</a> that includes the address of the player requesting the enumeration. If the player specified an application GUID, this message will go to only those hosts that have specified the same GUID. If the player does not specify an application GUID, DirectPlay will send <B>DPN_MSGID_ENUM_HOSTS_QUERY</B> to all available hosts at the specified network location.</p>
+
+<p>You can accept the enumeration request by having your handler return <B>DPN_OK</B>. DirectPlay will then pass information about the session, specifically your address and the <B>DPN_APPLICATION_DESC</B> structure, to the player. You can also provide some application-specific data to the player by assigning a data buffer to the <B>DPNMSG_ENUM_HOSTS_QUERY</B> structure's <B>pvResponse</B> member.  When this buffer is no longer needed, DirectPlay notifies you that it is safe to free the buffer by sending you a <a href="../../CPP_Ref/Messages/dpn_msgid_return_buffer.htm">DPN_MSGID_RETURN_BUFFER</a> message.</p>
+
+<p>You can reject the enumeration request by having your message handler return a value other than <B>DPN_OK</B>. In that case, no information will be sent to the player. If you reject an enumeration request, there is no need for a response buffer, and you will not receive a <B>DPN_MSGID_RETURN_BUFFER</B> message.</p>
+
+<p><B>Note </B> You can receive a <B>DPN_MSGID_ENUM_HOSTS_QUERY</B> message at any time while you are a host. If you are hosting an arranged session, or do not want to add any more players, you must still handle this message and reject the enumeration request.</p></dd>
+<p></p>
+
+<dt><B>DPN_MSGID_INDICATE_CONNECT</B></dt>
+<dd>Once a player has the address of a host, the player can attempt to connect to that session by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_connect.htm">IDirectPlay8Peer::Connect</a>. The session host then receives a <a href="../../CPP_Ref/Messages/dpn_msgid_indicate_connect.htm">DPN_MSGID_INDICATE_CONNECT</a> message with information about the player.<br>
+
+<p>To accept a player's connection request, have your <B>DPN_MSGID_INDICATE_CONNECT</B> message handler return <B>DPN_OK</B>. As with <B>DPN_MSGID_ENUM_HOSTS_QUERY</B>, you can also return a data buffer to the player by assigning it to the <B>DPNMSG_INDICATE_CONNECT</B> structure's <B>pvReplyData</B> member. When this buffer is no longer needed, DirectPlay sends you a <B>DPN_MSGID_RETURN_BUFFER</B> message to notify you that you can safely free the buffer.</p>
+
+
+<p>You can also create a local player context value for the player at this time. That value will be passed back to you later when you receive the a <a href="../../CPP_Ref/Messages/dpn_msgid_create_player.htm">DPN_MSGID_CREATE_PLAYER</a> message for the player. You have the option of changing the player context value when you handle that message. See <a href="../../Using/ContextValues/PlayerContextValue.htm">Using Player Context Values</a> for more information about player context values.</p>
+
+<p>You can reject a connection request by having your handler return any value other than <B>DPN_OK</B>. In that case, there is no need for a response buffer and you will not receive a <B>DPN_MSGID_RETURN_BUFFER</B> message. You can return a data buffer to the rejected player by assigning it to the <B>DPNMSG_INDICATE_CONNECT</B> structure's <B>pvReplyData</B> member. When this buffer is no longer needed, DirectPlay sends you a <B>DPN_MSGID_RETURN_BUFFER</B> message to notify you that you can safely free the buffer.</p>
+
+<p>You can also prevent connections by limiting the number of players in the session. When you call <B>IDirectPlay8Peer::Host</B> or <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_setapplicationdesc.htm">IDirectPlay8Peer::SetApplicationDesc</a>, set the <B>dwMaxPlayers</B> member of the <B>DPN_APPLICATION_DESC</B> structure to the maximum number of players you will allow in the session. When the number of players in the session reaches your specified maximum, you will receive no more  <B>DPN_MSGID_INDICATE_CONNECT</B> messages. Instead, additional connection attempts will automatically fail, returning <B>DPNERR_SESSIONFULL</B>.</p>
+</dd>
+<p></p>
+
+<dt><B>DPN_MSGID_CREATE_PLAYER</B></dt>
+<dd>After you have returned DPN_OK to accept a player's connection request, you will receive a corresponding <a href="../../CPP_Ref/Messages/dpn_msgid_create_player.htm">DPN_MSGID_CREATE_PLAYER</a> message. If you want to create a player context value or modify the value you created when you handled <B>DPN_MSGID_INDICATE_CONNECT</B>, you must do so when you handle <B>DPN_MSGID_CREATE_PLAYER</B>. Once your <B>DPN_MSGID_CREATE_PLAYER</B> message handler returns, DirectPlay permits no further changes to the player context value.</dd>
+<p></p>
+
+<dt><B>DPN_MSGID_INDICATE_CONNECT_ABORTED</B></dt>
+<dd>If a player drops the connection after the host has processed the <B>DPN_MSGID_INDICATE_CONNECT</B> message but before it has processed DPN_MSGID_CREATE_PLAYER, the host receives a <a href="../../CPP_Ref/Messages/dpn_msgid_indicated_connect_aborted.htm">DPN_MSGID_INDICATED_CONNECT_ABORTED</a> message. If you receive this message, free any memory that you allocated while processing <B>DPN_MSGID_INDICATE_CONNECT</B>. If you process <B>DPN_MSGID_CREATE_PLAYER</B> before the player disconnects, you will receive a <a href="../../CPP_Ref/Messages/dpn_msgid_destroy_player.htm">DPN_MSGID_DESTROY_PLAYER</a> message. You can free the memory you have allocated when you process that message. If the player disconnects while you are processing <B>DPN_MSGID_CREATE_PLAYER</B>, you will receive a <B>DPN_MSGID_DESTROY_PLAYER</B> message after your message handler returns from processing <B>DPN_MSGID_CREATE_PLAYER</B>.</dd>
+<dd>
+</dl>
+<h3><a name="host">Host Migration and Session Termination</a></h3>
+
+<p>Every peer-to-peer session must have a host. However, the original host may leave the session either by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_close.htm">IDirectPlay8Peer::Close</a> or by being disconnected. This situation can be handled in one of two ways:</p>
+
+<ul>
+<li>When host leaves the session, it terminates.</li>
+<li>When the host leaves the session, a new host is chosen.</li>
+</ul>
+
+<p>The original host specifies which of those two options is to be followed when it calls <B>IDirectPlay8Peer::Host</B> to start the session. If it enables "host migration" by setting the <B>DPNSESSION_MIGRATE_HOST</B> flag in the <B>DPN_APPLICATION_DESC</B> structure, a new host will be chosen when the current host leaves. However, even if host migration is enabled, the host can force the session to terminate by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_terminatesession.htm">IDirectPlay8Peer::TerminateSession</a>. If host migration is not enabled, the session terminates when the host leaves. The host will then receive the same messages as all other members of the session. See <a href="PtoP_Peer.htm">Standard Peer-to-Peer Messages</a> for details.</p>
+
+</BODY>
+</HTML>

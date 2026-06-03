@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CMsgThread::PutThreadMsg</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cmsgthreadputthreadmsg"></A><SUP></SUP>CMsgThread::PutThreadMsg</H3>
+
+<P>Queues a request for execution by the worker thread. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>void PutThreadMsg(
+</B>    <B>UINT</B> <I>uMsg</I><B>,</B>
+    <B>DWORD</B> <I>dwMsgFlags</I><B>,</B>
+    <B>LPVOID</B> <I>lpMsgParam</I><B>,</B>
+    <B>CAMEvent</B> <I>*pEvent</I> <B>=</B> <B>NULL</B>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>uMsg </I></P>
+
+<P class=indent>Request code. </P>
+
+<P class=dt><I>dwMsgFlags </I></P>
+
+<P class=indent>Optional flags parameter. </P>
+
+<P class=dt><I>lpMsgParam </I></P>
+
+<P class=indent>Optional pointer to a data block containing additional parameters or return values. Must be statically or heap-allocated and not automatic. </P>
+
+<P class=dt><I>pEvent </I></P>
+
+<P class=indent>Optional pointer to an event object to be signaled upon completion. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>No return value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This member function queues a request for execution by the worker thread. The parameters of this member function will be queued (in a <A HREF="cmsgclass.htm"><B>CMsg</B></A> object) and passed to the <A HREF="cmsgthreadthreadmessageproc.htm"><B>CMsgThread::ThreadMessageProc</B></A> member function of the worker thread. This member function returns immediately after queuing the request and does not wait for the thread to fulfill the request. The <B>CMsgThread::ThreadMessageProc</B> member function of the derived class defines the four parameters. </P>
+
+<P>This member function uses a multithread safe list, so multiple calls to this member function from different threads can be made safely. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cmsgthreadclass.htm"><B>CMsgThread</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

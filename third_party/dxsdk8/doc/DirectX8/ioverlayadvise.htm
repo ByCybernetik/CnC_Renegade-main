@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IOverlay::Advise</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ioverlayadvise"></A><SUP></SUP>IOverlay::Advise</H3>
+
+<P>The <B>Advise</B> method sets up an advise link for the overlay events specified by the <I>dwInterests</I> parameter. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Advise(
+  IOverlayNotify</B> <B>*</B><I>pOverlayNotify</I><B>,</B>
+  <B>DWORD</B> <I>dwInterests</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pOverlayNotify</I></P>
+
+<P class=indent>[in] Pointer to the notification interface. </P>
+
+<P class=dt><I>dwInterests</I></P>
+
+<P class=indent>[in] Callbacks of interest, which can be any subset of the following events. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Event</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ADVISE_NONE </TD>
+<TD width=50%>No changes. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ADVISE_CLIPPING </TD>
+<TD width=50%>Change in clipping region (synchronized with the window). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ADVISE_PALETTE </TD>
+<TD width=50%>Change in palette. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ADVISE_COLORKEY </TD>
+<TD width=50%>Change of chroma key value. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ADVISE_POSITION </TD>
+<TD width=50%>Change in position of video window (not synchronized with the window). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ADVISE_DISPLAY_CHANGE </TD>
+<TD width=50%>Called on <B>WM_DISPLAYCHANGE</B>. The <B>WM_DISPLAYCHANGE</B> message is sent to all windows when the display resolution has changed. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ADVISE_ALL2 </TD>
+<TD width=50%>All of the above. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. If the method fails, it returns an <B>HRESULT</B> error code. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method sets up an advise link for the <A HREF="ioverlaynotifyinterface.htm"><B>IOverlayNotify</B></A> interface to receive notifications. If one of these events occurs, the appropriate entry point in the <I>pOverlayNotify</I> parameter passed in is called (<A HREF="ioverlaynotifyonclipchange.htm"><B>IOverlayNotify::OnClipChange</B></A>, <A HREF="ioverlaynotifyoncolorkeychange.htm"><B>IOverlayNotify::OnColorKeyChange</B></A>, <A HREF="ioverlaynotifyonpalettechange.htm"><B>IOverlayNotify::OnPaletteChange</B></A>, or <A HREF="ioverlaynotifyonpositionchange.htm"><B>IOverlayNotify::OnPositionChange</B></A>). </P>
+
+<P>Only one advise link can be set on any given <A HREF="ioverlayinterface.htm"><B>IOverlay</B></A> interface. Trying to set another notification interface on second and subsequent calls returns VFW_E_ADVISE_ALREADY_SET. You can cancel an advise link by using <A HREF="ioverlayunadvise.htm"><B>IOverlay::Unadvise</B></A>. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ioverlayinterface.htm"><B>IOverlay</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

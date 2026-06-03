@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 2: Creating the DirectInput Keyboard Device</TITLE>
+<META NAME="MS-HAID" CONTENT="step_2_creating_the_directinput_keyboard_device_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_2_creating_the_directinput_keyboard_device_dinput"></A>Step 2: Creating the DirectInput Keyboard Device</H3>
+
+<P>After creating the Microsoft® DirectInput® object, your application must create the keyboard object—the device—and retrieve a pointer to an <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8.htm"><B>IDirectInputDevice8</B></A> interface. The device performs most of the keyboard-related tasks, using the methods of the interface.</P>
+
+<P>To do this your application must call the <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_createdevice.htm"><B>IDirectInput8::CreateDevice</B></A> method, as shown in <A HREF="TutSamples.htm#sample_function_1_di_init_dinput">Sample Function 1: DI_Init</A>. <B>CreateDevice</B> accepts three parameters.</P>
+
+<P>The first parameter is the GUID for the device being created. Because the system keyboard is used, your application should pass the <I>GUID_SysKeyboard</I> predefined global variable.</P>
+
+<P>The second parameter is the address of a variable that is initialized with the interface pointer if the call succeeds.</P>
+
+<P>The third parameter specifies the address of the controlling object's <B>IUnknown</B> interface for use in COM aggregation. Because most applications do not use aggregation, the value of this parameter is usually NULL.</P>
+
+<P>The following example attempts to retrieve a pointer to an <B>IDirectInputDevice8</B> interface. If this fails, it calls the <B>DI_Term</B> application-defined sample function to deallocate existing DirectInput objects, if any.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;In all the examples, <I>g_lpdi</I> is the initialized pointer to the DirectInput object.</P>
+
+<PRE>HRESULT               hr; 
+LPDIRECTINPUTDEVICE8  g_lpDIDevice 
+ 
+hr = g_lpDI-&gt;CreateDevice(GUID_SysKeyboard, &amp;g_lpDIDevice, NULL); 
+if FAILED(hr) { 
+    DI_Term(); 
+    return FALSE; 
+} 
+</PRE>
+
+<P>After creating the DirectInput keyboard device, go to <A HREF="Step3SettingKeyboardFormat.htm">Step 3: Setting the Keyboard Data Format</A>.</P>
+
+</BODY>
+</HTML>

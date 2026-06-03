@@ -1,0 +1,225 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DSBUFFERDESC</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dsbufferdesc_dxaudio"></A><SUP></SUP>DSBUFFERDESC</H1>
+
+<P>The <B>DSBUFFERDESC</B> structure describes the characteristics of a new <B>DirectSoundBuffer</B> object. Used by the <A HREF="_dx_idirectsound8_createsoundbuffer_dxaudio.htm"><B>IDirectSound8::CreateSoundBuffer</B></A> method and by the <A HREF="_dx_directsoundfullduplexcreate8_dxaudio.htm"><B>DirectSoundFullDuplexCreate8</B></A> function.</P>
+
+<P>An earlier version of this structure, <B>DSBUFFERDESC1</B>, is maintained in Dsound.h for compatibility with DirectX 7 and earlier.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct { 
+  DWORD     dwSize; 
+  DWORD     dwFlags; 
+  DWORD     dwBufferBytes; 
+  DWORD     dwReserved; 
+  LPWAVEFORMATEX  lpwfxFormat; 
+  GUID      guid3DAlgorithm; 
+} DSBUFFERDESC, *LPDSBUFFERDESC; 
+ 
+typedef const DSBUFFERDESC *LPCDSBUFFERDESC;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of the structure, in bytes. This member must be initialized before the structure is used.</P>
+
+<P class=dt><B>dwFlags</B></P>
+
+<P class=indent>Flags specifying the capabilities to include when creating a new <B>DirectSoundBuffer</B> object. The following values are defined. See also Remarks.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=39%><B>Value</B></TD>
+<TD class=blue width=61%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_CTRL3D </TD>
+<TD width=61%>The buffer has 3-D control capability. Cannot be combined with DSBCAPS_CTRLPAN, and cannot be set for a buffer with a stereo format in <B>lpwfxFormat</B>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_CTRLFREQUENCY </TD>
+<TD width=61%>The buffer has frequency control capability. Cannot be combined with DSBCAPS_CTRLFX.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_CTRLFX</TD>
+<TD width=61%>The buffer supports effects processing. Cannot be combined with DSBCAPS_CTRLFREQUENCY. The wave format in <B>lpwfxFormat</B> must be an 8-bit or 16-bit PCM format with no more than two channels, and the buffer must be large enough to hold at least DSBSIZE_FX_MIN milliseconds of data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_CTRLPAN </TD>
+<TD width=61%>The buffer has pan control capability. Cannot be combined with DSBCAPS_CTRL3D.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_CTRLPOSITIONNOTIFY </TD>
+<TD width=61%>The buffer has position notification capability. See Remarks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_CTRLVOLUME </TD>
+<TD width=61%>The buffer has volume control capability. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_GETCURRENTPOSITION2 </TD>
+<TD width=61%>The <A HREF="_dx_idirectsoundbuffer8_getcurrentposition_dxaudio.htm"><B>IDirectSoundBuffer8::GetCurrentPosition</B></A> method uses the new behavior of the play cursor. In DirectSound in DirectX 1, the play cursor was significantly ahead of the actual playing sound on emulated sound cards; it was directly behind the write cursor. Now, if the DSBCAPS_GETCURRENTPOSITION2 flag is specified, the application can get a more accurate play cursor. If this flag is not specified, the old behavior is preserved for compatibility. Note that this flag affects only emulated sound cards. If a DirectSound driver is present, the play cursor is accurate for DirectSound in all versions of DirectX.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_GLOBALFOCUS </TD>
+<TD width=61%>The buffer is a global sound buffer. With this flag set, an application using DirectSound can continue to play its buffers if the user switches focus to another application, even if the new application uses DirectSound. The one exception is if you switch focus to a DirectSound application that uses the DSSCL_WRITEPRIMARY flag for its cooperative level. In this case, the global sounds from other applications will not be audible. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_LOCDEFER</TD>
+<TD width=61%>The buffer can be assigned to a hardware or software resource at play time. This flag must be set for buffers that use voice management. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_LOCHARDWARE </TD>
+<TD width=61%>The buffer must use hardware mixing, If the device does not support hardware mixing or if the required hardware memory is not available, the call to <B>IDirectSound8::CreateSoundBuffer</B> method will fail. The application must ensure that a mixing channel is available for this buffer; this condition is not guaranteed. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_LOCSOFTWARE </TD>
+<TD width=61%>The buffer must be in software memory and use software mixing, even if DSBCAPS_STATIC is specified and hardware resources are available. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_MUTE3DATMAXDISTANCE </TD>
+<TD width=61%>The sound is reduced to silence at the maximum distance. The buffer will stop playing when the maximum distance is exceeded, so that processor time is not wasted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_PRIMARYBUFFER </TD>
+<TD width=61%>The buffer is a <nobr><a ID="PopUp" HREF="#directxaudio:primary_buffer" CLASS="PopLink"><U>primary buffer</U></a></nobr>. If this value is not specified, a secondary sound buffer is created. Cannot be combined with DSBCAPS_CTRLFX.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_STATIC </TD>
+<TD width=61%>The buffer is placed in on-board hardware memory, if available. No error occurs if such memory is not available. Compare this flag with DSBCAPS_LOCHARDWARE, which forces the buffer into hardware memory (probably system memory used by the driver for its mixing buffers) and causes an error if no such memory is available. This flag cannot be combined with DSBCAPS_CTRLFX.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=39%>DSBCAPS_STICKYFOCUS </TD>
+<TD width=61%>The buffer has sticky focus. If the user switches to another application not using DirectSound, the application's normal buffers are muted, but sticky focus buffers are still audible.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwBufferBytes</B></P>
+
+<P class=indent>Size of the new buffer, in bytes. This value must be zero when creating a buffer with the DSBCAPS_PRIMARYBUFFER flag. For secondary buffers, the minimum and maximum sizes allowed are specified by DSBSIZE_MIN and DSBSIZE_MAX, defined in Dsound.h.</P>
+
+<P class=dt><B>dwReserved</B></P>
+
+<P class=indent>Reserved. Must be zero.</P>
+
+<P class=dt><B>lpwfxFormat</B></P>
+
+<P class=indent>Address of a <A HREF="_dx_waveformatex_dxaudio.htm"><B>WAVEFORMATEX</B></A> or <A HREF="_dx_waveformatextensible_dxaudio.htm"><B>WAVEFORMATEXTENSIBLE</B></A> structure specifying the waveform format for the buffer. This value must be NULL for primary buffers. The application can use <A HREF="_dx_idirectsoundbuffer8_setformat_dxaudio.htm"><B>IDirectSoundBuffer8::SetFormat</B></A> to set the format of the primary buffer.</P>
+
+<P class=dt><B>guid3DAlgorithm</B></P>
+
+<P class=indent>Unique identifier of the two-speaker virtualization algorithm to be used by DirectSound3D hardware emulation. If DSBCAPS_CTRL3D is not set in <B>dwFlags</B>, this member must be GUID_NULL (DS3DALG_DEFAULT). See also Remarks.</P>
+
+<P class=indent>The following algorithm identifiers are defined.</P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=27%><B>Value</B></TD>
+<TD class=blue width=36%><B>Description</B></TD>
+<TD class=blue width=37%><B>Availability</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%>DS3DALG_DEFAULT</TD>
+<TD width=36%>DirectSound uses the default algorithm. In most cases this is DS3DALG_NO_VIRTUALIZATION. On WDM drivers, if the user has selected surround sound in Control Panel, the sound is panned among the left, center, right, and surround channels.</TD>
+<TD width=37%>Applies to software mixing only. Available on WDM or Vxd Drivers.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%>DS3DALG_NO_VIRTUALIZATION </TD>
+<TD width=36%>3-D output is mapped onto normal left and right stereo panning. At 90 degrees to the left, the sound is coming out of only the left speaker; at 90 degrees to the right, sound is coming out of only the right speaker. The vertical axis is ignored except for scaling of volume due to distance. Doppler shift and volume scaling are still applied, but the 3-D filtering is not performed on this buffer. This is the most efficient software implementation, but provides no virtual 3-D audio effect. When the DS3DALG_NO_VIRTUALIZATION flag is specified, HRTF processing will not be done. 
+<P>Because DS3DALG_NO_VIRTUALIZATION uses only normal stereo panning, a buffer created with this algorithm may be accelerated by a 2-D hardware voice if no free 3-D hardware voices are available. </P>
+</TD>
+<TD width=37%>Applies to software mixing only. Available on WDM or Vxd Drivers.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%>DS3DALG_HRTF_FULL</TD>
+<TD width=36%>The 3-D API is processed with the high quality 3-D audio algorithm. This algorithm gives the highest quality 3-D audio effect, but uses more CPU. See Remarks. .</TD>
+<TD width=37%>Applies to software mixing only. Available on Microsoft® Windows®&nbsp;98 Second Edition and later operating systems when using WDM drivers.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%>DS3DALG_HRTF_LIGHT</TD>
+<TD width=36%>The 3-D API is processed with the efficient 3-D audio algorithm. This algorithm gives a good 3-D audio effect, but uses less CPU than DS3DALG_HRTF_FULL. </TD>
+<TD width=37%>Applies to software mixing only. Available on Windows&nbsp;98 Second Edition and later operating systems when using WDM drivers.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>If a sound buffer is created using one of the HRTF algorithms, and the HRTF algorithm is not available on the system (for example, a non-WDM system), a success code, DS_NO_VIRTUALIZATION, is returned. The sound buffer created will use DS3DALG_NO_VIRTUALIZATION instead. For this reason, applications should use the <B>SUCCEEDED</B> or <B>FAILED</B> macros rather than checking explicitly for DS_OK when calling <B>CreateSoundBuffer</B>.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When creating a primary buffer, applications must set the <B>dwBufferBytes</B> member to zero. DirectSound will determine the best buffer size for the particular sound device in use. To determine the size of a created primary buffer, call <A HREF="_dx_idirectsoundbuffer8_getcaps_dxaudio.htm"><B>IDirectSoundBuffer8::GetCaps</B></A>.</P>
+
+<P>The DSBCAPS_CTRLDEFAULT flag is no longer supported. This flag was defined as DSBCAPS_CTRLPAN | DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLFREQUENCY. By specifying only the flags you need, you cut down on unnecessary resource usage.</P>
+
+<P>Sound buffers created with the DSBCAPS_CTRLPOSITIONNOTIFY flag must set a notification event. If you create a sound buffer with this flag but don't actually set any notifications, the behavior is undefined, and you might experience sounds being played back twice. </P>
+
+<P>On VxD drivers, a sound buffer created with DSBCAPS_CTRLPOSITIONNOTIFY is always a software buffer, because the VxD driver model does not support notifications. With WDM drivers, a notification-enabled buffer can be in hardware, if hardware is available. Calling <A HREF="_dx_idirectsoundbuffer8_play_dxaudio.htm"><B>IDirectSoundBuffer8::Play</B></A> with the DSBPLAY_LOCHARDWARE flag will fail when playing a buffer created with this flag set. </P>
+
+<P>The DSBCAPS_LOCHARDWARE and DSBCAPS_LOCSOFTWARE flags are optional and mutually exclusive. DSBCAPS_LOCHARDWARE forces the buffer to reside in hardware, meaning that it will be mixed by the sound card. DSBCAPS_LOCSOFTWARE forces the buffer to reside in software, where it is mixed by the CPU. These flags are also defined for the <B>dwFlags</B> member of the <A HREF="_dx_dsbcaps_dxaudio.htm"><B>DSBCAPS</B></A> structure, where they indicate the actual location of the buffer.</P>
+
+<P>The 3-D algorithms represent selection of the software emulation layer only&#0151;that is, the software algorithm that is used when no hardware is present for acceleration. In order to maximize hardware utilization, DS3DALG_NO_VIRTUALIZATION is treated as a special case. If no free 3-D hardware voices are available, the buffer is then treated as a 2-D buffer, but with 3-D API control. Specifically, when a sound buffer is created with DS3DALG_NO_VIRTUALIZATION, or when the buffer is played if the buffer was created with DSBPLAY_LOCDEFER, the following procedure is followed: 
+
+<OL>
+	<LI>If a free hardware 3-D voice is available, that 3-D hardware voice is used.</LI>
+
+	<LI>If no free hardware 3-D voices are available and a 2-D hardware voice is available, that 2-D hardware voice will be used. This is possible because the DS3DALG_NO_VIRTUALIZATION algorithm is a simple stereo pan algorithm</LI>
+
+	<LI>If no free 2-D or 3-D hardware voices are available, the voice will be played in software using the DS3DALG_NO_VIRTUALIZATION algorithm.</LI>
+</OL>
+
+<P>If a speaker configuration other than DSSPEAKER_HEADPHONE or DSSPEAKER_STEREO is in effect, the processing will be done as if for a two-speaker configuration.</P>
+
+<P>If a buffer is created using one of the HRTF algorithms, and the HRTF algorithm is not available on the system (for example, a non-WDM system), a success code, DS_NO_VIRTUALIZATION, is returned. The sound buffer created will use DS3DALG_NO_VIRTUALIZATION instead. For this reason, applications should use the <B>SUCCEEDED</B> or <B>FAILED</B> macros rather than checking explicitly for DS_OK when calling <B>CreateSoundBuffer</B>.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in Dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_directsound_buffers_dxaudio.htm">DirectSound Buffers</A></LI>
+
+	<LI><A HREF="_dx_hardware_acceleration_on_isa_and_pci_cards_dxaudio.htm">Hardware Acceleration on ISA and PCI Cards</A></LI>
+
+	<LI><A HREF="_dx_idirectsound8_createsoundbuffer_dxaudio.htm"><B>IDirectSound8::CreateSoundBuffer</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

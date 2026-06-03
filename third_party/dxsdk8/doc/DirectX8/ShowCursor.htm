@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3DDevice8::ShowCursor</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3ddevice8_showcursor_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+
+<META NAME="MS-HKWD" CONTENT="ShowCursor (IDirect3DDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3ddevice8_showcursor_graphics"></A>IDirect3DDevice8::ShowCursor</H1>
+
+<P>Displays or hides the cursor.</P>
+
+<PRE class=syntax><B>BOOL ShowCursor(
+</B>  <B>BOOL </B><I>bShow</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>bShow</I></DT>
+
+<DD>[in] If <I>bShow</I> is TRUE, the cursor is shown. If <I>bShow</I> is FALSE, the cursor is hidden. 
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Value indicating whether the cursor was previously visible. TRUE if the cursor was previously visible, or FALSE if the cursor was not previously visible.</P>
+
+<H4>Remarks</H4>
+
+<P>Microsoft&reg; Direct3D&reg; cursor functions use either GDI cursor or software emulation, depending on the hardware. Users usually want to respond to a WM_SETCURSOR message. For example, the users might want to write the message handler like this:</P>
+
+<PRE>case WM_SETCURSOR:
+    // Turn off window cursor 
+    SetCursor( NULL );
+    m_pd3dDevice-&gt;ShowCursor( TRUE );
+    return TRUE; // prevent Windows from setting cursor to window class cursor
+break;
+</PRE>
+
+<P>Or users might want to call the <A HREF="setcursorproperties.htm"><B>IDirect3DDevice8::SetCursorProperties</B></A><B> </B>method if they want to change the cursor. See the code in the Microsoft DirectX&reg; Graphics C/C++ Samples for more detail.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="setcursorposition.htm"><B>IDirect3DDevice8::SetCursorPosition</B></A>, <A HREF="setcursorproperties.htm"><B>IDirect3DDevice8::SetCursorProperties</B></A> </P>
+
+</BODY>
+</HTML>

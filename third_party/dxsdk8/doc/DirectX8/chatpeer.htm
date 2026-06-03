@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ChatPeer</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_chatpeer_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="samples (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="_dx_chatpeer_dplay"></A>ChatPeer</H2>
+
+<P>The ChatPeer sample is similar in form to <A HREF="simplepeer.htm">SimplePeer</A>. Once a player hosts or connects to a session, the players can chat with each other by passing text strings.
+
+<h3>Path</h3>
+
+<P>Source: (SDK root)\Samples\Multimedia\DirectPlay\ChatPeer </P>
+<P>Executable: (SDK root)\Samples\Multimedia\DirectPlay\Bin </P>
+
+<h3>User's Guide</h3>
+<p>
+Enter the player's name and choose a connection type.  You can choose either "Wait for Lobby Connection" or choose a service provider.  Use the <b>Multiplayer Games</b> dialog box to either search for an active game to join or to start a new game. After game has been joined or created, the game begins immediately.  Other players can join the game at any time.  If host migration is on, the host player can also leave at any time since Microsoft&reg; DirectPlay&reg; will automatically migrate the host session to another player. 
+</p>
+
+<h3>Programming Notes</h3>
+
+<p>
+The ChatPeer sample is very similar in form to the SimplePeer sample. The ChatPeer differs by letting clients send text string to all players connected to the session. For details, see the "Programming Notes" section of the SimplePeer sample. 
+
+
+<p>When <B>Send</B> is pressed, the <b>SendChatMessage</b> function does the following:
+ <ol>   
+  <li> Retrieves the text string from the dialog box.</li>
+  <li> Fills an application defined structure, GAMEMSG_CHAT.  This structure has
+           a message type ID as the first BYTE.  This lets the application
+           figure out what type of application message they received, however 
+           ChatPeer only uses one application defined message. See <a href="stagedpeer.htm">StagedPeer</a>
+           for a more complex example of this process.</li>
+        <li> Fills out a <a href="../CPP_Ref/Structs/dpn_buffer_desc.htm">DPN_BUFFER_DESC</a> structure using the GAMEMSG_CHAT buffer.</li>
+        <li> Calls <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_sendto.htm">IDirectPlay8Peer::SendTo</a></b>() with the <b>DPN_BUFFER_DESC</b>.  It passes the
+           DPNID_ALL_PLAYERS_GROUP flag so this message goes to everyone.</li></ol>
+   
+</BODY>
+</HTML>

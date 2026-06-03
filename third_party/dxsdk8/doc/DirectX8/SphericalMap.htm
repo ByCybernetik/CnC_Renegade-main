@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Spherical Environment Mapping</TITLE>
+<META NAME="MS-HAID" CONTENT="spherical_environment_mapping_graphics"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="environment mapping [Graphics]">
+<META NAME="MS-HKWD" CONTENT="mapping [Graphics]">
+<META NAME="MS-HKWD" CONTENT="spherical environment mapping [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="spherical_environment_mapping_graphics"></A>Spherical Environment Mapping</H4>
+
+<P>Spherical environment maps, or sphere maps, are special textures that contain an image of the scene surrounding an object, or the lighting effects around the object. Unlike cubic environment maps, sphere maps don't directly represent an object's surroundings. The teapot image in <A HREF="environmentmap.htm">Environment Mapping</A> topic shows the reflection effects you can achieve with sphere mapping.</P>
+
+<devlang value="cpp">
+<P>A sphere map is a 2-D representation of the full 360-degree view of the scene surrounding of an object, as if taken through a fish-eye lens. The following illustration is the sphere map used by the <A HREF="../../Samples/CPP/spheremap.htm">SphereMap Sample</A>.</P>
+
+<P><IMG SRC="../../../../Art/spheremap.gif" ALT="" BORDER=0></P>
+</devlang>
+
+ 
+
+<H4>Texture Coordinates for Spherical Environment Maps</H4>
+
+<P>The texture coordinates that you specify for each vertex receiving an environment mapping should address the texture as a function of the reflective distortion created by the curvature of the surface. Applications must compute these texture coordinates for each vertex to achieve the desired effect. One simple and effective way to generate texture coordinates uses the vertex normal as input. Although several methods exist, the following formula is common among applications that perform environment mapping with sphere maps.</P>
+
+<P><IMG SRC="../../../../Art/spheremap_formula.gif" ALT="" BORDER=0></P>
+
+<P>In these formulas, <I>u</I> and <I>v</I> are the texture coordinates being computed, and <I>N<SUB>x</SUB></I> and <I>N<SUB>y</SUB></I> are the <I>x</I> and <I>y</I> components of the camera-space vertex normal. The formula is simple but effective. If the normal has a positive <I>x</I> component, the normal points to the right, and the <I>u</I> coordinate is adjusted to address the texture appropriately. Likewise for the <I>v</I> coordinate: positive <I>y</I> indicates that the normal points up. The opposite is true for negative values in each component. </P>
+
+<P>If the normal points directly at the camera, the resulting coordinates should receive no distortion. The +0.5 bias to both coordinates places the point of zero-distortion at the center of the sphere map, and a vertex normal of (0, 0, <I>z</I>) addresses this point. This formula doesn't account for the <I>z</I> component of the normal, but applications that use the formula can optimize computations by skipping vertices with a normal that has a positive <I>z</I> element. This works for flat-shaded objects because, in camera space, if the normal points away from the camera (positive <I>z</I>), the vertex is culled when the object is rendered. For Gouraud-shaded objects, a normal can point away from the camera (positive <I>x</I>), and the triangle containing the vertex can still be visible. If you don't compute <I>u</I> and <I>v</I> for this vertex, the face might still be used, resulting in unexpected behavior.</P>
+
+
+<H4>Applying Spherical Environment Maps</H4>
+
+<devlang value="cpp">
+<P>You apply an environment map to objects in the same manner as for any other texture, by setting the texture to the appropriate texture stage with the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settexture.htm"><B>IDirect3DDevice8::SetTexture</B></A> method. Set the first parameter to the index for the desired texture stage, and set the second parameter to the address of the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DTexture8/idirect3dtexture8.htm"><B>IDirect3DTexture8</B></A> interface returned when you created the texture for the environment map. You can set the color and alpha blending operations and arguments as needed to achieve the desired texture blending effects.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

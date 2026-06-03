@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IPin::BeginFlush</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ipinbeginflush"></A><SUP></SUP>IPin::BeginFlush</H3>
+
+<P>The <B>BeginFlush</B> method begins a flush operation.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>HRESULT BeginFlush(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_UNEXPECTED</TD>
+<TD width=50%>The pin is an output pin.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Call this method only on input pins. Output pins return E_UNEXPECTED.</P>
+
+<P>In a flush operation, a filter discards whatever data it was processing. It rejects new data until the flush is completed. The flush is completed when the upstream pin calls the <A HREF="ipinendflush.htm"><B>IPin::EndFlush</B></A> method. Flushing enables the filter graph to be more responsive when events alter the normal data flow. For example, flushing occurs during a seek. </P>
+
+<P>When <B>BeginFlush</B> is called, the filter performs the following steps:
+
+<OL>
+	<LI>Passes the <B>IPin::BeginFlush</B> call downstream.</LI>
+
+	<LI>Sets an internal flag that causes all data-streaming methods to fail, such as <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A>.</LI>
+
+	<LI>Returns from any blocked calls to the <A HREF="imeminputpinreceive.htm"><B>Receive</B></A> method.</LI>
+</OL>
+
+<P>When the <B>BeginFlush</B> notification reaches a renderer filter, the renderer frees any samples that it holds. </P>
+
+<P>After <B>BeginFlush</B> is called, the pin rejects all samples from upstream, with a return value of S_FALSE, until the <A HREF="ipinendflush.htm"><B>IPin::EndFlush</B></A> method is called.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="dataflowinthefiltergraph.htm">Data Flow in the Filter Graph</A> </LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ipininterface.htm"><B>IPin</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

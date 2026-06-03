@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Initiating a Client/Server Session</TITLE>
+<META NAME="MS-HAID" CONTENT="initiating_a_client_server_session_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="client/server">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="initiating_a_client_server_session_dplay"></A>Initiating a Client/Server Session</H3>
+
+<P>A client/server game can be launched through a lobby, or directly by the server application.</P>
+
+<H4>The Server Application</H4>
+
+<P>Client/server games are often arranged through lobbies. The most straightforward way to launch the server is to implement it as a <I>lobbyable</I> application. This approach provides a way to launch the server, and supports communication between server and lobby during the course of the session. See <a href="../Lobbies/DPLobbies.htm">DirectPlay Lobbies</a> for further discussion.</P>
+
+<P>A server can also be directly launched, and then advertise itself as available and wait for clients to connect. See <a href="SelectCSHost.htm">Selecting a Client/Server Host</a> for details.</P>
+
+<devlang value="cpp">
+<P>Once the server application has been launched, it should initialize itself by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_initialize.htm"><B>IDirectPlay8Server::Initialize</B></A>. As with other similar Microsoft&reg; DirectPlay&reg; methods, the primary purpose of initialization is to provide DirectPlay with a pointer to your callback message handler. You should also call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_setserverinfo.htm"><B>IDirectPlay8Server::SetServerInfo</B></A> to describe the current game. Clients cannot connect to a server until this method has been called.</P>
+</devlang>
+
+ 
+
+<H4>The Client Application</H4>
+
+<devlang value="cpp">
+<P>One of the first steps you should take is to determine whether your game was lobby-launched. To do so, create and initialize a lobbied application object (CLSID_DirectPlay8LobbiedApplication). When you do so, you pass the object a pointer to your lobbied application message handler. This message handler receives messages directly from the lobbied application object, and indirectly from the lobby client and the lobby.</P>
+
+<UL>
+	<LI>If the application was lobby-launched, the <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_initialize.htm"><B>IDirectPlay8LobbiedApplication::Initialize</B></A> method returns a connection handle for the lobby client and a <A HREF="../../CPP_Ref/Messages/dpl_msgid_connect.htm"><B>DPL_MSGID_CONNECT</B></A> message is sent to your lobbied application message handler. The <B>pdplConnectionSettings </B>member of the associated structure points to a <a href="../../CPP_Ref/Structs/dpl_connection_settings.htm"><B></b>DPL_CONNECTION_SETTINGS</a></B>structure that contains connection information such as an address object for the server.</LI>
+
+	<LI>If the application was not lobby launched, you will receive neither the connection handle, nor the message. However, if you call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_setappavailable.htm"><B>IDirectPlay8LobbiedApplication::SetAppAvailable</B></A>, a lobby client can later connect your running application to a session by sending your lobbied application message handler a <B>DPL_MSGID_CONNECT</B> message.</LI>
+</UL>
+
+<P>You should also create and initialize a client object (CLSID_DirectPlay8Client). This object will be your primary means of communicating with Microsoft&reg; DirectPlay&reg; and the server. If you want to have multiple players in the session, you must create a separate instance of this object for each player.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>
+
+
+
+
+
+

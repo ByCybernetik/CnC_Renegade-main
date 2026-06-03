@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Configuring the Action Map</TITLE>
+<META NAME="MS-HAID" CONTENT="configuring_the_action_map_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="action mapping [DirectInput], configuring action maps">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="configuring_the_action_map_dinput"></A>Configuring the Action Map</H3>
+
+<devlang value="cpp">
+<P>As each device is enumerated, you can obtain a pointer to it, retrieve the default action map, make changes in the default map, and apply the final mappings.</P>
+
+<H4>1. Obtaining the Device</H4>
+
+<P>Obtain the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8.htm"><B>IDirectInputDevice8</B></A> interface pointer for each enumerated device from the <I>lpdid</I> parameter of the enumeration callback. See <A HREF="../../CPP_Ref/Callback/dienumdevicesbysemanticscallback.htm"><B>DIEnumDevicesBySemanticsCallback</B></A>. If you want to save the device interface for use in your application, call <B>AddRef</B> on the pointer and assign it to a global variable.</P>
+</devlang>
+
+ 
+
+<H4>2. Obtaining the Default Action Map</H4>
+
+<devlang value="cpp">
+<P>To obtain the default action map for the device, call <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_buildactionmap.htm"><B>IDirectInputDevice8::BuildActionMap</B></A>. Microsoft® DirectInput® takes the list of virtual controls specified in your <A HREF="../../CPP_Ref/Structs/diactionformat.htm"><B>DIACTIONFORMAT</B></A> structure and attempts to map these to physical device objects, returning the results in the same structure. You should examine the <B>dwHow</B> member of each <A HREF="../../CPP_Ref/Structs/diaction.htm"><B>DIACTION</B></A> element to determine whether the control was successfully mapped. If it was, you can also ascertain what criterion was used in choosing the object—for example, configuration by the user or by the device manufacturer.</P>
+</devlang>
+
+ 
+
+<H4>3. Making Changes to the Action Map</H4>
+
+<devlang value="cpp">
+<P>You now have the option of changing the default mappings, although it is not recommended that you do so. After examining the <B>dwSemantic</B> member of the <A HREF="../../CPP_Ref/Structs/diaction.htm"><B>DIACTION</B></A> structure to determine which device object was mapped to an action, you can change that value. For example, if an action is mapped to DIJOFS_BUTTON9, but you want that action to be mapped to the trigger button instead, change the value to DIJOFS_BUTTON0 before applying the action map.</P>
+</devlang>
+
+ 
+
+<H4>4. Applying the Action Map</H4>
+
+<devlang value="cpp">
+<P>When you are satisfied that the <A HREF="../../CPP_Ref/Structs/diactionformat.htm"><B>DIACTIONFORMAT</B></A> structure contains suitable mappings for the device, call <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setactionmap.htm"><B>IDirectInputDevice8::SetActionMap</B></A>. The value you assigned to the <B>uAppData</B> member of each <B>DIACTION</B> structure now becomes bound to the control specified in the <B>dwSemantic</B> member, which in turn is bound to a particular device object.</P>
+</devlang>
+
+ 
+
+<H4>5. Mapping More than One Device</H4>
+
+<devlang value="cpp">
+<P>Repeat steps 1 though 4 for each device you want to use in your application. Suppose you want to map actions to both a joystick and the keyboard. In the racing-game example, the action defined in the game as eB_DRIVERVIEW was mapped to a keyboard key in the following element of the DIACTION array. </P>
+
+<PRE>{eB_DRIVERVIEW, DIKEYBOARD_1, "Driver View", },
+</PRE>
+
+<P>In that example, when <B>BuildActionMap</B> is called on any device that is not a keyboard, the <B>lHow</B> member of the <B>DIACTION </B>structure for that element is set to DIAH_UNMAPPED. Continue examining the <B>lHow</B> member as each device in turn is enumerated, until a value other than DIAH_UNMAPPED is returned. This indicates that the device being currently mapped is a keyboard and the action has been successfully mapped to the requested key.</P>
+
+<P>Even actions that have been successfully mapped can be mapped to another device. In the example, eB_UPSHIFT is given two <B>DIACTION</B> structures, as follows:</P>
+
+<PRE>{eB_UPSHIFT, DIBUTTON_DRIVINGR_SHIFTUP, 0, "Upshift", },
+...
+{eB_UPSHIFT, DIKEYBOARD_PRIOR,          0, "Upshift", },</PRE>
+</devlang>
+
+ 
+
+<P>As devices are successively enumerated, the eB_UPSHIFT action is mapped to a suitable button on one or more joysticks or other game controllers, and then again to the keyboard.</P>
+
+<H4>6. Displaying the Configuration</H4>
+
+<devlang value="cpp">
+<P>To show the user how actions have been mapped to devices, pass the DICD_DEFAULT flag to <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_configuredevices.htm"><B>IDirectInput8::ConfigureDevices</B></A>. The property sheet for the device, containing a graphical representation of mappings, is displayed in view-only mode as in the following diagram. For more information on the mechanics of displaying the image, refer to the <A HREF="../../CPP_Tuts/Tut5/Tutorial5UsingActionMapping.htm">Using Action Mapping</A> tutorial. </P>
+</devlang>
+
+ 
+
+<P><IMG SRC="../../../Art/amvg.gif" ALT="" BORDER=0></P>
+
+<P>If the device manufacturer has not provided a device image, the mapping will be presented in text mode as in the following diagram.</P>
+
+<P><IMG SRC="../../../Art/amvt.gif" ALT="" BORDER=0></P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Even if the cooperative level for the application is disabling the Microsoft® Windows® logo key passively through an exclusive cooperative level or actively through use of the DISCL_NOWINKEY flag, that key will be active while the default action mapping UI is displayed.</P>
+
+<P>For more information about this property sheet, see <A HREF="UserConfigOfDevice.htm">User Configuration of the Device</A>.</P>
+
+</BODY>
+</HTML>

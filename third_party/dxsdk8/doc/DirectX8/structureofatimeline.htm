@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Structure of a Timeline</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="structureofatimeline"></A><SUP></SUP>Structure of a Timeline</H3>
+
+<P>A video production starts out as a collection of raw source files, such as video clips, sound files, and still images. The producer or video editor takes sections of those files&#0151;ten seconds from one clip, five seconds from another, thirty seconds from another. Then he or she arranges them in a particular sequence.</P>
+
+<P>In the simplest case, the clips appear in a strictly linear order: Each clip is followed by the next. This basic arrangement forms a <I>track</I>. Thus, a simple production might contain just one video track and one audio track. More sophisticated productions use multiple tracks. For example, several audio tracks can be mixed together. The tracks might include audio effects, so that a track fades out while another fades in. With video, one track can transition to the next, using a fade or wipe. This is an example of <I>compositing</I>. Another example is a chroma key, in which the background of one track is keyed out and replaced by a different track. (An example of chroma keying is a weather forecaster placed in front of a satelite image.)</P>
+
+<P>Thus, a video production contains source clips that are arranged in <I>time</I> (one clip followed by another) and in <I>layers</I> (one clip composited onto another). DES represents this organization using a tree:
+
+<UL type=disc>
+	<LI>The leaf nodes are individual streams of audio or video, taken from media files. Each node is a <I>source</I>.</LI>
+
+	<LI>A collection of sources with a uniform media type (audio or video) is a <I>track</I>.</LI>
+
+	<LI>A collection of tracks is a <I>composition</I>. A composition is rendered as the composite of all the tracks it contains. Using an earlier example, the weather forecaster and the satellite map would reside on two separate tracks, within the same composition. Compositions can contain other compositions, which allows for complex arrangements of tracks.</LI>
+
+	<LI>A top-level collection of compositions and tracks (all representing the same media type) is a <I>group</I>.</LI>
+
+	<LI>A set of one or more groups forms a <I>timeline</I>. The timeline is the root node in the tree.</LI>
+</UL>
+
+<P>A timeline must contain at least one group. Each group represents a single stream in the final production. A typical production includes one video group and one audio group. Compositions are optional; they exist to provide more structure if needed.</P>
+
+<P>The following illustration shows the timeline structure. This illustration shows child-parent relations in the tree, but not the time sequence.</P>
+
+<P><IMG SRC="timeline1.gif" ALT="Node structure " BORDER=0></P>
+
+</BODY>
+</HTML>

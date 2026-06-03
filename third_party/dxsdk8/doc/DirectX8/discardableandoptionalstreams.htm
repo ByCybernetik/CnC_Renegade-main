@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Discardable and Optional Streams</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="discardableandoptionalstreams"></A><SUP></SUP>Discardable and Optional Streams</H1>
+
+<P>A DMO can designate some of its output streams as discardable or optional:
+
+<UL type=disc>
+	<LI>A <I>discardable</I> stream contains data that the application can discard, either completely or on occasional samples.</LI>
+
+	<LI>An <I>optional</I> stream is a secondary stream that not all applications will need, or that contains additional information about a primary stream.</LI>
+</UL>
+
+<P>To query whether a stream is discardable or optional, call the <A HREF="imediaobjectgetoutputstreaminfo.htm"><B>IMediaObject::GetOutputStreamInfo</B></A> method and check the <I>pdwFlags</I> parameter. The DMO_OUTPUT_STREAMF_DISCARDABLE flag indicates the stream is discardable. The DMO_OUTPUT_STREAMF_OPTIONAL flag indicates that the stream is optional. In general, at least one stream should be non-optional.</P>
+
+<P>When you call the <A HREF="imediaobjectprocessoutput.htm"><B>IMediaObject::ProcessOutput</B></A> method, you can discard data from one or more streams by setting the DMO_PROCESS_OUTPUT_DISCARD_WHEN_NO_BUFFER flag in the <I>dwFlags</I> parameter. For each stream that you want to discard, set the <B>pBuffer</B> member of the <A HREF="dmo_output_data_bufferstructure.htm"><B>DMO_OUTPUT_DATA_BUFFER</B></A> structure to NULL. The DMO attempts to discard the data from those streams, as follows:
+
+<UL type=disc>
+	<LI>If the stream is discardable or optional, the DMO is guaranteed to discard the data.</LI>
+
+	<LI>Otherwise, the DMO discards the data if possible. However, there is no guarantee that it can do so.</LI>
+</UL>
+
+<P>If a <B>pBuffer</B> member is NULL but you do not set the DMO_PROCESS_OUTPUT_DISCARD_WHEN_NO_BUFFER flag, the DMO does not discard the data, even if the stream is discardable or optional. In cases where <B>pBuffer</B> is NULL but no data was discarded, the DMO signals the DMO_OUTPUT_DATA_BUFFERF_INCOMPLETE flag to indicate that the stream still has data. If you do not process an output stream, but do not discard it, the DMO might be unable to generate data for other output streams. </P>
+
+<P>If you will never use an optional stream, you do not have to set its media type. The same is not true for discardable streams; you must always set the media type on a discardable stream. This is the only functional difference between optional and discardable streams.</P>
+
+</BODY>
+</HTML>

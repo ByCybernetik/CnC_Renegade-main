@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_MELODY_FRAGMENT</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_melody_fragment_dxaudio"></A><SUP></SUP>DMUS_MELODY_FRAGMENT</H1>
+
+<P><B>Not implemented in DirectX 8.1.</B></P>
+
+<P>The <B>DMUS_MELODY_FRAGMENT </B>structure describes a fragment in a melody formulation track. A melody fragment is used to select a variation from a <nobr><a ID="PopUp" HREF="#directxaudio:pattern" CLASS="PopLink"><U>pattern</U></a></nobr> during melody composition. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_MELODY_FRAGMENT {
+  MUSIC_TIME  mtTime;
+  DWORD  dwID; 
+  WCHAR  wszVariationLabel[DMUS_MAX_FRAGMENTLABEL]; 
+  DWORD  dwVariationFlags; 
+  DWORD  dwRepeatFragmentID;
+  DWORD  dwFragmentFlags; 
+  DWORD  dwPlayModeFlags; 
+  DWORD  dwTransposeIntervals; 
+  DMUS_COMMAND_PARAM Command;
+  DMUS_CONNECTION_RULE ConnectionArc;
+} DMUS_MELODY_FRAGMENT;</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>mtTime</B></P>
+
+<P class=indent>Time at which the fragment is to play, relative to the beginning of the track.</P>
+
+<P class=dt><B>dwID</B></P>
+
+<P class=indent>Identifier of the track.</P>
+
+<P class=dt><B>wszVariationLabel</B></P>
+
+<P class=indent>Reserved.</P>
+
+<P class=dt><B>dwVariationFlags</B></P>
+
+<P class=indent><B>DWORD</B> value that specifies the set of allowable variations, where each bit set represents one variation. Ignored if DMUS_FRAGMENTF_USE_REPEAT is included in <B>dwFragmentFlags</B>.</P>
+
+<P class=dt><B>dwRepeatFragmentID</B></P>
+
+<P class=indent>Identifier of an earlier fragment in the track from which to select a variation. Ignored unless DMUS_FRAGMENTF_USE_REPEAT is included in <B>dwFragmentFlags</B>.</P>
+
+<P class=dt><B>dwFragmentFlags</B></P>
+
+<P class=indent>Can contain any of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flags</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_FRAGMENTF_USE_REPEAT</TD>
+<TD width=50%>Use the fragment specified in <B>dwRepeatFragmentID</B>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_FRAGMENTF_REJECT_REPEAT</TD>
+<TD width=50%>Use a new variation of the earlier fragment.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_FRAGMENTF_USE_LABEL</TD>
+<TD width=50%>Use the set named by <B>wszVariationLabel</B>.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwPlayModeFlags</B></P>
+
+<P class=indent>Reserved. Must be 0.</P>
+
+<P class=dt><B>dwTransposeIntervals</B></P>
+
+<P class=indent>The lower 24 bits each represent an interval in a two-octave range. Specifies a set of intervals by which the notes in a repeated fragment can be transposed to fit the current chord or key. The lower 24 bits each represent an interval in a two-octave range. </P>
+
+<P class=dt><B>Command</B></P>
+
+<P class=indent><A HREF="_dx_dmus_command_param_dxaudio.htm"><B>DMUS_COMMAND_PARAM</B></A> structure that specifies the type of pattern to use as the source for the melody. </P>
+
+<P class=dt><B>ConnectionArc</B></P>
+
+<P class=indent><A HREF="_dx_dmus_connection_rule_dxaudio.htm"><B>DMUS_CONNECTION_RULE</B></A> structure that specifies rules for allowing fragments to flow smoothly from one to another. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The variations selected for each fragment form a melody. Fragments can be placed on any beat boundary and can cross bar boundaries. If two fragments overlap, the variation selected by the first fragment is truncated so that none of its notes run into the notes from the second fragment.</P>
+
+<P class=dt>Each melody fragment contains a description of the variations that are suitable at that point. This could be a range of variations, a list, or some designation for "use all variations." The variation selection can also refer to previous variations. A melody fragment can use a play mode to generate notes in the melody being constructed, or it can select variations that align with the current chord using either chord intervals or scale intervals. Further, a set of intervals can be selected as legal intervals by which to transpose the fragment in order to align it.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_guid_melodyfragment_dxaudio.htm"><B>GUID_MelodyFragment</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Default Quality Control</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="defaultqualitycontrol"></A><SUP></SUP>Default Quality Control</H3>
+
+<P>The <A HREF="directshowbaseclasses.htm">DirectShow Base Classes</A> implement some default behaviors for video quality control.</P>
+
+<P>Quality messages start at the renderer. The base class for video renderers is <A HREF="cbasevideorendererclass.htm"><B>CBaseVideoRenderer</B></A>, which has the following behavior:
+
+<OL>
+	<LI>When the video renderer receives a sample, it compares the time stamp on the sample with the current reference time.</LI>
+
+	<LI>The video renderer generates a quality message. In the base class, the <B>Proportion</B> member of the quality message is limited to a range of 500 (50%) to 2000 (200%). Values outside this range could result in abrupt quality changes.</LI>
+
+	<LI>By default, the video renderer sends the quality message to the upstream output pin (the pin connected to its input pin). Applications can override this behavior by calling the <B>SetSink</B> method.</LI>
+</OL>
+
+<P>What happens next depends on the upstream filter. Typically, this is a transform filter. The base class for transform filters is <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A>, which uses the <A HREF="ctransforminputpinclass.htm"><B>CTransformInputPin</B></A> and <A HREF="ctransformoutputpinclass.htm"><B>CTransformOutputPin</B></A> classes to implement input and output pins. Together, these classes have the following behavior:
+
+<OL>
+	<LI>The <A HREF="ctransformoutputpinnotify.htm"><B>CTransformOutputPin::Notify</B></A> method calls <A HREF="ctransformfilteralterquality.htm"><B>CTransformFilter::AlterQuality</B></A>, a private method on the filter base class.</LI>
+
+	<LI>Derived filters can override <B>AlterQuality</B> to handle the quality message. By default, <B>AlterQuality</B> ignores the quality message. </LI>
+
+	<LI>If <B>AlterQuality</B> does not handle the quality message, the output pin calls <A HREF="cbaseinputpinpassnotify.htm"><B>CBaseInputPin::PassNotify</B></A>, a private method on the filter's input pin.</LI>
+
+	<LI><B>PassNotify</B> passes the quality message to the appropriate place&#0151;the next upstream output pin, or a custom quality manager.</LI>
+</OL>
+
+<P>Assuming that no transform filter handles the quality message, the message eventually reaches the output pin on the source filter. In the base classes, <A HREF="cbasepinnotify.htm"><B>CBasePin::Notify</B></A> returns E_NOTIMPL. How a particular source filter handles quality messages depends on the nature of the source. Some sources, such as live video capture, cannot perform meaningful quality control. Other sources can adjust the rate at which they deliver samples.</P>
+
+<P>The following diagram illustrates the default behavior.</P>
+
+<P><IMG SRC="quality_control.gif" ALT="Quality control in the base classes " BORDER=0></P>
+
+<P>The base video renderer implements <B>IQualityControl::Notify</B>, which means you can pass quality messages to the renderer itself. If you set the <B>Proportion</B> member to a value less than 1000, the video renderer inserts a wait period between each frame that it renders, in effect slowing down the renderer. (You might do this to reduce system usage, for example.) For more information, see <A HREF="cbasevideorendererthrottlewait.htm"><B>CBaseVideoRenderer::ThrottleWait</B></A>. Setting the <B>Proportion</B> member to a value greater than 1000 has no effect.</P>
+
+</BODY>
+</HTML>

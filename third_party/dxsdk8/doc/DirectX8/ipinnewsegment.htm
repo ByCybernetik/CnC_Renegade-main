@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IPin::NewSegment</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ipinnewsegment"></A><SUP></SUP>IPin::NewSegment</H3>
+
+<P>The <B>NewSegment</B> method notifies the pin that media samples received after this call are grouped as a segment, with a common start time, stop time, and rate.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT NewSegment(
+</B>  <B>REFERENCE_TIME</B> <I>tStart</I><B>,</B>
+  <B>REFERENCE_TIME</B> <I>tStop</I><B>,</B>
+  <B>double</B> <I>dRate</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>tStart</I></P>
+
+<P class=indent>Start time of the segment, relative to the original source, in 100-nanosecond units.</P>
+
+<P class=dt><I>tStop</I></P>
+
+<P class=indent>End time of the segment, relative to the original source, in 100-nanosecond units.</P>
+
+<P class=dt><I>dRate</I></P>
+
+<P class=indent>Rate at which this segment should be processed, as a percentage of the original rate.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful, or an <B>HRESULT</B> value indicating the cause of the error.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>A source filter (or parser filter) calls this method at the start of each new stream and after each seek operation. It calls the method on the input pin of the downstream filter, after delivering the previous batch of data and before calling <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> with any new data. The downstream filter propagates the <B>NewSegment</B> call downstream.</P>
+
+<P>Filters can use segment information to process samples. For example, with some formats it is impossible to reconstruct a delta frame without the next key frame. Therefore, if the stop time occurs on a delta frame, the source filter must send some additional frames. The decoder filter determines the final frame based on the segment information. The segment rate is used to render continuous data sources, such as audio data. For example, the audio renderer uses the sampling rate and the segment rate to render the audio data correctly.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="dataflowinthefiltergraph.htm">Data Flow in the Filter Graph</A> </LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ipininterface.htm"><B>IPin</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

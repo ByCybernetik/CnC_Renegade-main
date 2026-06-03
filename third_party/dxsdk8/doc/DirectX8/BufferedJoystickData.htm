@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Buffered Joystick Data</TITLE>
+<META NAME="MS-HAID" CONTENT="buffered_joystick_data_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="using device data">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="buffered_joystick_data_dinput"></A>Buffered Joystick Data</H4>
+
+<devlang value="cpp">
+<P>To retrieve buffered data from the joystick, first set the buffer size (see <A HREF="../Devices/DeviceProperties.htm">Device Properties</A>) and declare an array of <A HREF="../../CPP_Ref/Structs/dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structures. This array can have up to the same number of elements as the buffer size. You do not have to retrieve the entire contents of the buffer with a single call. You can have just one element in the array and retrieve events one at a time until the buffer is empty.</P>
+
+<P>After acquiring the device, you can examine and flush the buffer at any time with the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A> method.<B> </B>(See <A HREF="BufferedImmediateData.htm">Buffered and Immediate Data</A>.)</P>
+
+<P>Each element in the <B>DIDEVICEOBJECTDATA</B> array represents a change in state for a single object on the joystick. For instance, if the user presses button 0 and moves the stick diagonally, the array passed to <B>GetDeviceData</B> (if it has at least three elements, and <I>pdwInOut</I> is at least 3) will have three elements filled in—an element for button 0 being pressed, an element for the change in the x-axis, and an element for the change in the y-axis—and the value of <I>pdwInOut</I> will be set to 3. </P>
+
+<P>You can determine which object an element in the array refers to by checking the <B>dwOfs</B> member of the <B>DIDEVICEOBJECTDATA</B> structure against the following values:
+
+<UL>
+	<LI>DIJOFS_X</LI>
+
+	<LI>DIJOFS_Y</LI>
+
+	<LI>DIJOFS_Z</LI>
+
+	<LI>DIJOFS_Rx</LI>
+
+	<LI>DIJOFS_Ry</LI>
+
+	<LI>DIJOFS_Rz</LI>
+
+	<LI>DIJOFS_BUTTON0 <I>to</I> DIJOFS_BUTTON31 <I>or</I> DIJOFS_BUTTON(<I>n</I>)</LI>
+
+	<LI>DIJOFS_POV(<I>n</I>)</LI>
+
+	<LI>DIJOFS_SLIDER(<I>n</I>)</LI>
+</UL>
+
+<P>Each of these values is equivalent to the offset of the data for the object in a <A HREF="../../CPP_Ref/Structs/dijoystate.htm"><B>DIJOYSTATE</B></A> structure. For example, DIJOFS_BUTTON0 is equivalent to the offset of <B>rgbButtons[0]</B> in the <B>DIJOYSTATE</B> structure. You can use simple comparisons to determine which device object is associated with an item in the buffer. For example:</P>
+
+<PRE>DIDEVICEOBJECTDATA  *lpdidod; 
+int                 n; 
+. 
+. 
+. 
+/* JoyBuffer is an array of DIDEVICEOBJECTDATA structures 
+   that has been set by a call to GetDeviceData. 
+   n is incremented in a loop that examines all filled elements 
+   in the array. */ 
+lpdidod = &amp;JoyBuffer[n]; 
+if (( (int) lpdidod-&gt;dwOfs == DIJOFS_BUTTON0) 
+   &amp;&amp; (lpdidod-&gt;dwData &amp; 0x80)) 
+{ 
+ ;  // Do something in response to press of primary button. 
+} 
+</PRE>
+
+<P>If the data format was set with <I>c_dfDIJoystick2</I>, you can use the predefined offsets for all the device objects that exist in <B>DIJOYSTATE</B>, but you must supply your own offsets for device objects represented in the extra members of <B>DIJOYSTATE2</B>. </P>
+
+<P>If you are using <A HREF="../ActionMap/ActionMapping.htm">Action Mapping</A>, ignore the value in <B>dwOfs</B> and instead retrieve the application-defined data associated with the event from the <B>uAppData</B> member.</P>
+
+<P>The data for the change of state of the device object is located in the <B>dwData</B> member of the <B>DIDEVICEOBJECTDATA</B> structure. For axes, the coordinate value is returned in this member. For button objects, only the low byte of <B>dwData</B> is significant. The high bit of this byte is set if the button is pressed, and it is clear if the button is released.</P>
+
+<P>For the other members, see <A HREF="TimeStampsSequenceNumbers.htm">Time Stamps and Sequence Numbers</A>.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

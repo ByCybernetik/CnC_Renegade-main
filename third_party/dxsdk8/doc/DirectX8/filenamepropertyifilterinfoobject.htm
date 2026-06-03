@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IFilterInfo.Filename</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="filenamepropertyifilterinfoobject"></A><SUP></SUP>IFilterInfo.Filename</H3>
+
+<P>The <B>Filename</B> property sets or retrieves the name of the file loaded by this filter. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><I>objFilterInfo</I><B>.Filename</B> <B><I>As</I></B> <B>String</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P>This property takes no parameters.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns the name of the file.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Only file-source filters support this property. Accessing this property on other filters will cause a run-time error. To determine whether a filter is a file-source filter, check the <A HREF="isfilesourcepropertyifilterinfoobject.htm"><B>IFilterInfo.IsFileSource</B></A> property.</P>
+
+<P>This property is read/write. Setting this property causes the filter to load the specified file. If the filter has already loaded a file, setting this property causes a run-time error.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following example searches for source files in the filter graph and displays the file name for each one:</P>
+
+<PRE class=syntax><CODE>For Each objFilter In mGraph.FilterCollection
+    If objFilter.IsFileSource = True Then
+        MsgBox objFilter.FileName
+    End If
+Next
+</CODE></PRE>
+
+<P>The next example adds the Async File Source filter to the filter graph, loads a file, and builds the rest of the graph. (Although you could do this in one step with the <A HREF="renderfilemethodimediacontrolobject.htm"><B>FilgraphManager.RenderFile</B></A> method, you can use the <B>Filename</B> property with custom file-source filters.)</P>
+
+<PRE class=syntax><CODE>Dim objRegFilter As IRegFilterInfo
+For Each objRegFilter In mGraph.RegFilterCollection
+    If objRegFilter.Name = "File Source (Async.)" Then
+        objRegFilter.Filter SrcFilter
+        Exit For
+    End If
+Next
+If Not SrcFilter Is Nothing Then
+    SrcFilter.FileName = "C:\MyVideo.avi"
+    For Each objPin In SrcFilter.Pins
+        objPin.Render
+    Next
+End If
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="ifilterinfoobject.htm"><B>IFilterInfo</B> Object</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

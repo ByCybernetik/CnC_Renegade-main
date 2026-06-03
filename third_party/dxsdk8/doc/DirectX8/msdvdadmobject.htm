@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MSDVDAdm Object</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="msdvdadmobject"></A><SUP></SUP>MSDVDAdm Object</H1>
+
+<P>The methods and properties of the <B>MSDVDAdm</B> "administration" object enable a scripting application to modify its default settings in the Microsoft® Windows® registry. The registry is a database on all Windows systems where applications can store information about themselves to be used on initialization or during run time. </P>
+
+<P>Most of these methods and properties do not set or retrieve the current values in the <A HREF="mswebdvdobject.htm"><B>MSWebDVD</B></A> object itself. This means, for example, that when you call <B>GetParentalLevel</B> the returned value is not the current parental level stored in the object. Rather, it is the default parental level stored in the registry. To get the current parental level, call the <B>MSWebDVD</B> method <A HREF="getplayerparentallevelmethod.htm"><B>GetPlayerParentalLevel</B></A>. Calling <A HREF="saveparentallevelmethod.htm"><B>SaveParentalLevel</B></A> simply writes a new default parental access level to the registry; you still need to call the <B>MSWebDVD</B> method <A HREF="selectparentallevelmethod.htm"><B>SelectParentalLevel</B></A> to make the change take effect immediately in the <B>MSWebDVD</B> object. The default locale identifier (LCID) methods work in a similar way. </P>
+
+<P>On the other hand, the <A HREF="bookmarkonstopproperty.htm"><B>BookmarkOnStop</B></A> and <A HREF="bookmarkoncloseproperty.htm"><B>BookmarkOnClose</B></A> methods take effect immediately because the <B>MSWebDVD</B> object checks these settings just before the user stops playback or closes the application, rather than during initialization. </P>
+
+<P>You access the <B>MSDVDAdm</B> object through the <B>DVDAdm</B> property of <B>MSWebDVD</B>. So, for example, if the <B>MSWebDVD</B> object is named "DVD," call <B>ChangePassword</B> as shown in the following code example. </P>
+
+<PRE class=syntax><CODE>DVD.DVDAdm.ChangePassword(sUserName, sOld, sNew);
+</CODE></PRE>
+
+<P class=blue><B>Methods and Properties</B></P>
+
+<P>The following table lists the methods and properties exposed by the MSDVDAdm object methods and properties.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="changepasswordmethod.htm"><B>ChangePassword</B></A></TD>
+<TD width=50%>Saves a new application password in the registry.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="saveparentallevelmethod.htm"><B>SaveParentalLevel</B></A></TD>
+<TD width=50%>Saves a new default parental level to the registry.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="saveparentalcountrymethod.htm"><B>SaveParentalCountry</B></A></TD>
+<TD width=50%>Saves the application's new parental country/region to the registry.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="confirmpasswordmethod.htm"><B>ConfirmPassword</B></A></TD>
+<TD width=50%>Tests whether the specified password matches the previously saved password.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getparentallevelmethod.htm"><B>GetParentalLevel</B></A></TD>
+<TD width=50%>Retrieves the parental level that was last saved to the registry.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="getparentalcountrymethod.htm"><B>GetParentalCountry</B></A></TD>
+<TD width=50%>Retrieves the parental country/region that was last saved to the registry.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="restorescreensavermethod.htm"><B>RestoreScreenSaver</B></A></TD>
+<TD width=50%>Restores the system screen saver settings.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><B>Properties</B></TD>
+<TD width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="disablescreensaverproperty.htm"><B>DisableScreenSaver</B></A></TD>
+<TD width=50%>Turns the system screen saver on or off.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="defaultaudiolcidproperty.htm"><B>DefaultAudioLCID</B></A></TD>
+<TD width=50%>Sets or retrieves the registry setting for the user-specified default LCID for the audio stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="defaultsubpicturelcidproperty.htm"><B>DefaultSubpictureLCID</B></A></TD>
+<TD width=50%>Sets or retrieves the registry setting for the user-specified default LCID for the subpicture stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="defaultmenulcidproperty.htm"><B>DefaultMenuLCID</B></A></TD>
+<TD width=50%>Sets or retrieves the registry setting for the user-specified default LCID for menus.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="bookmarkonstopproperty.htm"><B>BookmarkOnStop</B></A></TD>
+<TD width=50%>Sets or retrieves a value that tells the MSDVDAdm object whether to automatically save a bookmark of the current location and settings when the user clicks the <B>Stop</B> button. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="bookmarkoncloseproperty.htm"><B>BookmarkOnClose</B></A></TD>
+<TD width=50%>Sets or retrieves a value that tells the MSDVDAdm object whether to automatically save a bookmark of the current location and settings when the user closes the application.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>EC_DVD_ERROR</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ec_dvd_error"></A><SUP></SUP>EC_DVD_ERROR</H3>
+
+<P>Signals a DVD error condition. </P>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>lParam1 </I></P>
+
+<P class=indent><B>DWORD</B> value indicating the error condition. Member of the <A HREF="dvd_errorenumeration.htm"><B>DVD_ERROR</B></A> enumerated data type. </P>
+
+<P class=dt><I>lParam2 </I></P>
+
+<P class=indent>DWORD value whose HIWORD contains the decoder region as a reversed set of bits and whose LOWORD contains the drive/system region as a reversed set of bits. See Remarks. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This event is raised in all domains. </P>
+
+<P>If <I>lParam1</I> == DVD_ERROR_IncompatibleSystemAndDecoderRegion, it indicates that (1) the decoder has a region specified and (2) the <B>drive</B> and decoder region do not match. <I>lParam2</I> contains the system region in the LOWORD and the HIWORD contains the decoder region.</P>
+
+<P>If <I>lParam1</I> == DVD_ERROR_IncompatibleDiscAndDecoderRegion, it indicates that (1) the decoder has a region specified and (2) the <B>disc</B> and decoder region do not match. <I>lParam2</I> contains the disc region in the LOWORD and the decoder region in the HIWORD.</P>
+
+<P>If <I>lParam1</I> == DVD_ERROR_InvalidDiscRegion, it means that the disc region is invalid. <I>lParam2</I> contains the disc region in the LOWORD and the system region in the HIWORD </P>
+
+<P>The disc region is encoded exactly as it is on the disc: as a reversed set of bits in the LOWORD of <I>lParam2</I>. If a disc is allowed in a region, that bit will be <B>OFF</B>. For example, for a Region 2 disc the returned value will be 253 (1111 1101) which has the second least significant bit turned off. A multi-region disc will have more than one such bit turned off. </P>
+
+<P>The decoder or system region in the HIWORD of <I>lParam2</I> is encoded in the same way.</P>
+
+<P class=blue><B>See Also </B>
+
+<UL type=disc>
+	<LI><A HREF="dvdeventnotificationcodes.htm">DVD Event Notification Codes</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

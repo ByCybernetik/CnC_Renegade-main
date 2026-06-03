@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Obtaining the 3-D Listener</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_obtaining_the_3_d_listener_dxaudio"></A><SUP></SUP>Obtaining the 3-D Listener</H3>
+
+<P>Global sound parameters are set and retrieved by using the <A HREF="_dx_idirectsound3dlistener8_dxaudio.htm"><B>IDirectSound3DListener8</B></A> interface, which is an interface to the <nobr><a ID="PopUp" HREF="#directxaudio:primary_buffer" CLASS="PopLink"><U>primary buffer</U></a></nobr>. There is only one primary buffer in an application, and only one listener.</P>
+
+<P>If you are using the DirectMusic performance and audiopaths to play your 3-D sounds, you can obtain the listener from any audiopath by using <A HREF="_dx_idirectmusicaudiopath8_getobjectinpath_dxaudio.htm"><B>IDirectMusicAudioPath8::GetObjectInPath</B></A> or <A HREF="_dx_idirectmusicsegmentstate8_getobjectinpath_dxaudio.htm"><B>IDirectMusicSegmentState8::GetObjectInPath</B></A>, setting the <I>dwStage</I> parameter to DMUS_PATH_PRIMARY_BUFFER. In the following example, <I>g_p3DAudioPath</I> is a pointer to an <A HREF="_dx_idirectmusicaudiopath8_dxaudio.htm"><B>IDirectMusicAudioPath8</B></A> interface: </P>
+
+<PRE class=syntax><CODE>IDirectSound3DListener8* g_pDSListener;
+ 
+HRESULT hr = g_p3DAudioPath-&gt;GetObjectInPath( 
+  0, DMUS_PATH_PRIMARY_BUFFER, 0,
+  GUID_NULL, 0, IID_IDirectSound3DListener8, 
+  (LPVOID*) &amp;g_pDSListener));
+</CODE></PRE>
+
+<P>If your application is creating and managing its own sound buffers, using only the DirectSound API, you must create a primary buffer object and then obtain the listener interface from that.</P>
+
+<P>Create the primary buffer by using the <A HREF="_dx_idirectsound8_createsoundbuffer_dxaudio.htm"><B>IDirectSound8::CreateSoundBuffer</B></A> method, specifying the DSBCAPS_CTRL3D and DSBCAPS_PRIMARYBUFFER flags in the <B>dwFlags</B> member of the <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A> structure. Call the <B>IDirectSoundBuffer::QueryInterface</B> method on the resulting buffer to obtain a pointer to an <B>IDirectSound3DListener8</B> interface for that buffer. </P>
+
+<P>In the following example, <I>lpds</I> is an <A HREF="_dx_idirectsound8_dxaudio.htm"><B>IDirectSound8</B></A> interface pointer:</P>
+
+<PRE class=syntax><CODE>DSBUFFERDESC     dsbd;
+LPDIRECTSOUNDBUFFER  lpdsbPrimary;
+LPDIRECTSOUNDLISTENER8 lp3DListener;
+ 
+ZeroMemory(&amp;dsbd, sizeof(DSBUFFERDESC));
+dsbd.dwSize = sizeof(DSBUFFERDESC);
+dsbd.dwFlags = DSBCAPS_CTRL3D | DSBCAPS_PRIMARYBUFFER;
+if SUCCEEDED(lpds-&gt;CreateSoundBuffer(&amp;dsbd, &amp;lpdsbPrimary, NULL))
+{
+  // Get listener interface.
+  if FAILED(lpdsbPrimary-&gt;QueryInterface(
+    IID_IDirectSound3DListener8,
+    (LPVOID *)&amp;lp3DListener))
+  {
+    lpdsbPrimary-&gt;Release();
+  }
+} 
+</CODE></PRE>
+
+<P>Once the listener has been obtained, the <B>IDirectSoundBuffer</B> interface to the primary buffer is not needed and can be released.</P>
+
+</BODY>
+</HTML>

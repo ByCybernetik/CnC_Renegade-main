@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVApp Sample</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dvappsample"></A><SUP></SUP>DVApp Sample</H1>
+
+<P class=blue><B>Description</B></P>
+
+<P>Digital Video (DV) capture application.</P>
+
+<P>This sample demonstrates how to build various types of filter graphs for controlling DV camcorders. It also shows how to perform capture, preview, transmit, and device control with a DV camcorder.</P>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectShow\Capture\DVApp</P>
+
+<P>Executable: <I>(SDK root)</I>\Samples\Multimedia\DirectShow\Bin\DVApp.exe</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>The DVApp application supports the following modes:
+
+<UL type=disc>
+	<LI>Preview: Renders DV from the camcorder to a video window.</LI>
+
+	<LI>DV to type-1 file: Captures DV data from the camcorder to a type-1 DV file.</LI>
+
+	<LI>Type-1 file to DV: Transmits data from a type-1 DV file to the camcorder.</LI>
+
+	<LI>DV to type-2 file: Captures DV data from the camcorder to a type-2 DV file.</LI>
+
+	<LI>Type-2 file to DV: Transmits data from a type-2 DV file to the camcorder.</LI>
+</UL>
+
+<P>The capture and transmit modes also perform preview. Each of those modes has a <B>No Preview</B> option as well, which disables preview. Capturing without preview is more efficient and can reduce the number of dropped frames. </P>
+
+<P>The application starts in preview mode. To select another mode, choose a mode from the <B>Graph Mode</B> menu. For each mode, DVApp builds a filter graph that supports the functionality of that mode. To save the graph as a GraphEdit (.grf) file, select <B>Save Graph to File</B> from the <B>File</B> menu. Quit DVApp before opening the file in GraphEdit.</P>
+
+<P>To capture to a file:
+
+<OL>
+	<LI>From the <B>Graph Mode</B> menu, select a <B>DV to File</B> mode (type 1 or type 2, with or without preview).</LI>
+
+	<LI>From the <B>File</B> menu, choose <B>Set Output File</B> and enter a file name.</LI>
+
+	<LI>Click <B>Record</B>.</LI>
+
+	<LI>If the camcorder is in VTR mode, click <B>Play</B>.</LI>
+
+	<LI>To stop capturing, click <B>Stop</B>.</LI>
+</OL>
+
+<P>To transmit from a file to the camcorder:
+
+<OL>
+	<LI>From the <B>Graph Mode</B> menu, select a <B>File to DV</B> mode (type 1 or type 2, with or without preview).</LI>
+
+	<LI>From the <B>File</B> menu, click <B>Set Input File</B> and select a DV file. The file must match the selected mode (type 1 or type 2).</LI>
+
+	<LI>Click <B>Play</B>.</LI>
+
+	<LI>To record the data to tape, click <B>Record</B>.</LI>
+
+	<LI>To stop transmitting, click <B>Stop</B>.</LI>
+</OL>
+
+<P>If the camcorder is in VTR mode, the user can control the transport mechanism through the application's VCR-style buttons. To seek the tape, enter the target timecode and click the seek button.</P>
+
+<P>To limit how much data the application captures, choose <B>Capture Size</B> from the <B>File</B> menu.</P>
+
+<P>To check the tape format (NTSC or PAL), choose <B>Check Tape</B> from the <B>Options</B> menu. </P>
+
+<P>To change the size of the preview window, choose <B>Change Decode Size</B> from the <B>Options</B> menu. </P>
+
+<P class=blue><B>Programming Notes</B></P>
+
+<P>The main purpose of this application is to show how to build various DV capture and transmit graphs.</P>
+
+<P class=blue><B>Device Arrival and Removal</B></P>
+
+<P>The application handles device arrival and removal, using two different techniques. For device arrival, the application's message loop responds to WM_DEVICECHANGE messages. For device removal, the application responds to <A HREF="ec_device_lost.htm">EC_DEVICE_LOST</A> events from the filter graph manager. Either approach works, although the EC_DEVICE_LOST event depends on the existence of the device in the filter graph.</P>
+
+<P>The application only handles one device at a time. If the current device is removed, the application looks for another DV device on the system.</P>
+
+<P>On some DV camcorders, the user must shut off the device when switching it between camera mode and VTR mode, which triggers a device-lost message. The application responds by enabling or disabling the appropriate menu commands. However, if the user toggles rapidly between modes, the camcorder might not generate a device-lost message. You can force the menus to update by choosing <B>Refresh Mode</B> from the <B>Options</B> menu. Some DV camcorders can toggle modes without shutting off, but send a device-lost message only when they switch to VTR mode.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Microsoft Windows NT 4.0 and earlier do not support the data types used for device arrival. In order to compile the application for these platforms, the data types are conditionally included if WINVER is less than 0x500. However, the application does not support device detection on those platforms.</P>
+
+<P class=blue><B>Device Control</B></P>
+
+<P>The functionality of the application's <B>Play</B> and <B>Record</B> button depends on the current mode:
+
+<UL type=disc>
+	<LI>Preview: The filter graph runs automatically. The <B>Play</B> button starts the transport.</LI>
+
+	<LI>Capture to file: The <B>Record</B> button runs the graph, and the <B>Play</B> button starts the transport.</LI>
+
+	<LI>Transmit to device: The <B>Play</B> button runs the graph, and the <B>Record</B> button starts the transport.</LI>
+</UL>
+
+<P>The sample application does not perform frame-accurate capture. At various points, the application calls the <B>Sleep</B> function to wait for the device to respond. Newer DV camcorders send a notification when the state of the device changes. Older devices might not support notification; for the purposes of a sample, calling <B>Sleep</B> is a simpler solution. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="digitalvideoindirectshow.htm">Digital Video in DirectShow</A></LI>
+
+	<LI><A HREF="controllingadvcamcorder.htm">Controlling a DV Camcorder</A></LI>
+</UL>
+
+</BODY>
+</HTML>

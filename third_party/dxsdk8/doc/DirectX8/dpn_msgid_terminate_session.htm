@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPN_MSGID_TERMINATE_SESSION</TITLE>
+<META NAME="MS-HAID" CONTENT="dpn_msgid_terminate_session_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpn_msgid_terminate_session_dplay"></A>DPN_MSGID_TERMINATE_SESSION</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; generates the DPN_MSGID_TERMINATE_SESSION message when a session is terminated by the host.</P>
+
+<H1><A NAME="dpnmsg_terminate_session_dplay"></A>DPNMSG_TERMINATE_SESSION</H1>
+
+<P>The <B>DPNMSG_TERMINATE_SESSION</B> structure contains information for the DPN_MSGID_TERMINATE_SESSION system message. </P>
+
+<PRE class=syntax>typedef struct {
+    DWORD   dwSize;
+    HRESULT hResultCode;
+    PVOID   pvTerminateData;
+    DWORD   dwTerminateDataSize;
+} DPNMSG_TERMINATE_SESSION, *PDPNMSG_TERMINATE_SESSION;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of this structure.</DD>
+
+<DT><B>hResultCode</B></DT>
+
+<DD>Specifies how the session was terminated. This member is set to <A HREF="../return_values.htm#dpnerr_hostterminatedsession_dplay">DPNERR<B>_</B>HOSTTERMINATEDSESSION</A> if the session was peer-to-peer, and the host called <A HREF="../Ifaces/IDirectPlay8Peer/idirectplay8peer_terminatesession.htm"><B>IDirectPlay8Peer::TerminateSession</B></A>. If the session was ended by the host calling <B>Close</B>, or if the host stops responding, <B>hResultCode </B>is set to <A HREF="../return_values.htm#dpnerr_connectionlost_dplay">DPNERR_CONNECTIONLOST</A>. </DD>
+
+<DT><B>pvTerminateData</B></DT>
+
+<DD>Termination data. If <B>hResultCode</B> is set to DPNERR_HOSTTERMINATEDSESSION, <B>pvTerminateData</B> points to the data block that the host passed through the <I>pvTerminateData</I> parameter of <B>IDirectPlay8Peer::TerminateSession</B>.</DD>
+
+<DT><B>dwTerminateDataSize</B></DT>
+
+<DD>Size of the data block pointed to by <B>pvTerminateData</B>. This member will be zero if <B>pvTerminateData </B>is set to NULL.
+</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DPN_OK.</p>
+<H4>Remarks</H4>
+
+<P>In a peer-peer game that permits host-migration, if the current host calls <B>Close</B> or stops responding, the session does not terminate. Instead, the host migrates and all nonhost players receive a <A HREF="dpn_msgid_destroy_player.htm"><B>DPN_MSGID_DESTROY_PLAYER</B></A> message for the host's players, and a <A HREF="dpn_msgid_host_migrate.htm"><B>DPN_MSGID_HOST_MIGRATE</B></A> message for the new host. To prevent host migration, the host must shut down the session by calling <B>IDirectPlay8Peer::TerminateSession</B>. When the host terminates a session this way, all players receive a <B>DPN_MSGID_TERMINATE_SESSION</B> message with <B>hResultCode</B> set to DPNERR<B>_</B>HOSTTERMINATEDSESSION. The session will terminate, generating <B>DPN_MSGID_DESTROY_PLAYER</B> messages for every player.</P>
+
+<P>In a peer-peer game that does not permit host-migration, the session is terminated if the host calls <B>IDirectPlay8Peer::Close</B>, or stops responding. In that case, <B>DPN_MSGID_TERMINATE_SESSION</B> is sent to all players with <B>hResultCode</B> set to DPNERR_CONNECTIONLOST. The session will terminate, generating <B>DPN_MSGID_DESTROY_PLAYER</B> messages for every player.</P>
+
+<P>In a client/server game, the session is also terminated if the host calls <A HREF="../Ifaces/IDirectPlay8Server/idirectplay8server_close.htm"><B>IDirectPlay8Server::Close</B></A> or stops responding. In that case, <B>DPN_MSGID_TERMINATE_SESSION</B> is sent to all connected clients with <B>hResultCode</B> set to DPNERR_CONNECTIONLOST. The <B>DPN_MSGID_DESTROY_PLAYER</B> message not sent to clients. If the server disconnected by calling <B>IDirectPlay8Server::Close</B>, it will receive <B>DPN_MSGID_DESTROY_PLAYER</B> messages for all players, including its own. Otherwise, the server will only receive <B>DPN_MSGID_DESTROY_PLAYER</B> for the clients' players.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The <B>DPN_MSGID_TERMINATE_SESSION</B> message typically arrives before any <B>DPN_MSGID_DESTROY_PLAYER</B> messages. However, the order of arrival is not guaranteed.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

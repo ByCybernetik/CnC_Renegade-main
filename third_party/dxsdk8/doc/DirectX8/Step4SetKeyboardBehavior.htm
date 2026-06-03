@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 4: Setting the Keyboard Behavior</TITLE>
+<META NAME="MS-HAID" CONTENT="step_4_setting_the_keyboard_behavior_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_4_setting_the_keyboard_behavior_dinput"></A>Step 4: Setting the Keyboard Behavior</H3>
+
+<P>Before your application can gain access to the keyboard, it must set the device's behavior using the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setcooperativelevel.htm"><B>IDirectInputDevice8::SetCooperativeLevel</B></A> method, as shown in <A HREF="TutSamples.htm#sample_function_1_di_init_dinput">Sample Function 1: DI_Init</A>. This method accepts the handle to the window to be associated with the device and a combination of flags that determine the cooperative level. In this case the application is requesting foreground, nonexclusive access. </P>
+
+<P>The following example attempts to set the device's cooperative level. If this fails, it calls the <B>DI_Term</B> application-defined sample function to deallocate existing Microsoft® DirectInput® objects, if any.</P>
+
+<PRE>// Set the cooperative level 
+hr = g_lpDIDevice-&gt;SetCooperativeLevel(g_hwndMain, 
+                   DISCL_FOREGROUND | DISCL_NONEXCLUSIVE); 
+ 
+if FAILED(hr) { 
+    DI_Term(); 
+    return FALSE; 
+} 
+</PRE>
+
+<P>After setting the keyboard behavior, go to <A HREF="Step5AccessTheKeyboard.htm">Step 5: Gaining Access to the Keyboard</A>.</P>
+
+</BODY>
+</HTML>

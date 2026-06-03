@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Controlling a Capture Graph</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="controllingacapturegraph"></A><SUP></SUP>Controlling a Capture Graph</H3>
+
+<P>The filter graph's <A HREF="imediacontrolinterface.htm"><B>IMediaControl</B></A> interface has methods for running, stopping, and pausing the entire graph. However, if the graph has multiple streams, you might want independent control over them. For example, you might want the preview stream to run while the capture stream is stopped. Or, you might want to mute the audio during preview but enable it during file capture.</P>
+
+<P>The <A HREF="icapturegraphbuilder2controlstream.htm"><B>ICaptureGraphBuilder2::ControlStream</B></A> method provides a way to set the start and stop times on individual streams. Call this method before you call <A HREF="imediacontrolrun.htm"><B>IMediaControl::Run</B></A>. When you call <B>Run</B>, any streams not included in your call to <B>ControlStream</B> start immediately. </P>
+
+<P>The following code example starts the video capture stream at 2 seconds and stops it at 5 seconds:</P>
+
+<PRE class=syntax><CODE>IMediaControl   *pControl;
+REFERENCE_TIME  rtStart = 20000000, 
+                rtStop = 50000000;
+
+pBuilder-&gt;ControlStream(
+        &amp;PIN_CATEGORY_CAPTURE, 
+        &amp;MEDIATYPE_Video, 
+        pSrc,       // Source filter
+        &amp;rtStart,   // Start time
+        &amp;rtStop,    // Stop time
+        0,          // Start cookie
+        0           // Stop cookie
+    );
+pGraph-&gt;QueryInterface(IID_IMediaControl, (void **)&amp;pControl);
+pControl-&gt;Run();
+</CODE></PRE>
+
+<P>The first three parameters specify the stream to control, by pin category, media type, and capture filter. The last two parameters are cookies&#0151;arbitrary values defined in your application&#0151;which you can use to identify the stop and start events. For more information, see <A HREF="icapturegraphbuilder2controlstream.htm"><B>ICaptureGraphBuilder2::ControlStream</B></A>.</P>
+
+<P>To control several streams at once, omit the media type and source filter. The following example controls all capture streams in the graph:</P>
+
+<PRE class=syntax><CODE>pBuilder-&gt;ControlStream(&amp;PIN_CATEGORY_CAPTURE, NULL, NULL, 
+    &amp;rtStart, &amp;rtStop, 0, 0);
+pControl-&gt;Run();</CODE></PRE>
+
+</BODY>
+</HTML>

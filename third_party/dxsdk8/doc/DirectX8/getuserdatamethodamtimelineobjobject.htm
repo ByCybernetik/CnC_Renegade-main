@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>AMTimelineObj.GetUserData Method</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="getuserdatamethodamtimelineobjobject"></A><SUP></SUP>AMTimelineObj.GetUserData Method</H3>
+
+<P>The <B>AMTimelineObj.GetUserData</B> method retrieves application-defined persistent data.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><I>object.</I>GetUserData(
+    <I>pData</I> <B><I>As</I></B> <B>Byte,</B>
+    <I>pSize</I> <B><I>As</I></B> <B>Long</B>
+)
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pData</I></P>
+
+<P class=indent>Reference to an array of bytes that contains the data.</P>
+
+<P class=dt><I>pSize</I></P>
+
+<P class=indent>Size of the array, in bytes. When the method returns, the value is set to the required size. See Remarks.</P>
+
+<P class=blue><B>Error Codes</B></P>
+
+<P>If the method fails, an error is raised.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method sets the value of <I>pSize</I> equal to the array size needed for the user data. Use the <B>ReDim</B> statement to resize the array and call the method again. Pass the <I>pData</I> parameter by reference, using the first element of the array as the parameter value.</P>
+
+<P class=blue><B>Code Example</B></P>
+
+<PRE class=syntax><CODE>Dim UserData(0) As Byte
+Dim Size As Long
+
+' Find the required size.
+ReDim UserData(1)
+objTimelineObject.GetUserData UserData(0), Size
+
+' Resize the array and get all the data.
+If Size &lt;&gt; 0 Then
+    ReDim UserData(Size)
+    objTimelineObject.GetUserData UserData(0), Size
+End If
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="amtimelineobjobject.htm"><B>AMTimelineObj</B> Object</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

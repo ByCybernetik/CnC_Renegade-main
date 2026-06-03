@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting Audio Capture Properties</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="settingaudiocaptureproperties"></A><SUP></SUP>Setting Audio Capture Properties</H1>
+
+<P>Each input pin on the Audio Capture Filter exposes the <A HREF="iamaudioinputmixerinterface.htm"><B>IAMAudioInputMixer</B></A> interface. Use this interface to enable or disable a particular input, by calling the <A HREF="iamaudioinputmixerput_enable.htm"><B>IAMAudioInputMixer::put_Enable</B></A> method on the pin. Also use this interface to set properties of an input, such as the bass, treble, and volume levels. If you are capturing multiple inputs at once, you can control the overall bass, treble, and volume levels through the <B>IAMAudioInputMixer</B> interface on the filter itself.</P>
+
+<P>The available sampling rates and audio formats for capture are determined by the driver. Use the <A HREF="iamstreamconfiginterface.htm"><B>IAMStreamConfig</B></A> interface on the Audio Capture Filter's output pin to enumerate the available sampling rates and formats and set the desired format. The filter can connect downstream to any filter that accepts the output pin's media type. </P>
+
+<P>The Audio Capture Filter also exposes the <A HREF="iambuffernegotiationinterface.htm"><B>IAMBufferNegotiation</B></A> interface. This interface is useful for controlling the amount of latency in audio preview. By default, the Audio Capture filter uses a half-second buffer size. This buffer size is optimal for capturing but causes a half-second preview delay. To reduce the latency, call the <A HREF="iambuffernegotiationsuggestallocatorproperties.htm"><B>IAMBufferNegotiation::SuggestAllocatorProperties</B></A> method before you connect the Audio Capture Filter's output pin. This method takes a pointer to the <A HREF="allocator_propertiesstructure.htm"><B>ALLOCATOR_PROPERTIES</B></A> structure. Use the <B>cbBuffer</B> member to specify the buffer size, in bytes. An 80 millisecond buffer is generally safe, but buffers of 30 or 40 milliseconds might be sufficient. If the buffers are too small, the sound quality will be degraded. </P>
+
+</BODY>
+</HTML>

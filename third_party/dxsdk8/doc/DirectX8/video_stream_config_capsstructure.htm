@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>VIDEO_STREAM_CONFIG_CAPS Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="video_stream_config_capsstructure"></A><SUP></SUP>VIDEO_STREAM_CONFIG_CAPS Structure</H1>
+
+<P>The <B>VIDEO_STREAM_CONFIG_CAPS</B> structure contains information about possible connections. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct  _VIDEO_STREAM_CONFIG_CAPS {
+    GUID guid;
+    ULONG VideoStandard;
+    SIZE InputSize;
+    SIZE MinCroppingSize;
+    SIZE MaxCroppingSize;
+    int CropGranularityX;
+    int CropGranularityY;
+    int CropAlignX;
+    int CropAlignY;
+    SIZE MinOutputSize;
+    SIZE MaxOutputSize;
+    int OutputGranularityX;
+    int OutputGranularityY;
+    int StretchTapsX;
+    int StretchTapsY;
+    int ShrinkTapsX;
+    int ShrinkTapsY;
+    LONGLONG MinFrameInterval;
+    LONGLONG MaxFrameInterval;
+    LONG MinBitsPerSecond;
+    LONG MaxBitsPerSecond;
+    }  VIDEO_STREAM_CONFIG_CAPS;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>guid </B></P>
+
+<P class=indent>GUID that identifies the format type. For example, FORMAT_VideoInfo or FORMAT_VideoInfo2. For more information, see the <B>formattype</B> member of the <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure. </P>
+
+<P class=dt><B>VideoStandard </B></P>
+
+<P class=indent>The analog video standard supported. Set in the <A HREF="analogvideostandardenumeration.htm"><B>AnalogVideoStandard</B></A> enumeration type (0 if not supported). </P>
+
+<P class=dt><B>InputSize </B></P>
+
+<P class=indent>Size of the incoming signal, expressed through the Win32 <B>SIZE</B> structure as the image rectangle's width and height in pixels. For a compressor, the size is taken from the width and height members of the <A HREF="bitmapinfoheaderstructure.htm"><B>BITMAPINFOHEADER</B></A> structure in the input pin's <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure. For a capture filter, the size is the largest signal the filter can digitize with every pixel remaining unique. </P>
+
+<P class=dt><B>MinCroppingSize </B></P>
+
+<P class=indent>Smallest cropping rectangle allowed, as specified in the <A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A> structure's rcSource member. </P>
+
+<P class=dt><B>MaxCroppingSize </B></P>
+
+<P class=indent>Largest cropping rectangle allowed, as specified in the VIDEOINFOHEADER structure's rcSource member. </P>
+
+<P class=dt><B>CropGranularityX </B></P>
+
+<P class=indent>Granularity of the cropping size. For example, you could specify that the only valid widths are an even multiple of four. </P>
+
+<P class=dt><B>CropGranularityY </B></P>
+
+<P class=indent>Granularity of the cropping size. For example, you could specify that the only valid heights are an even multiple of four. </P>
+
+<P class=dt><B>CropAlignX </B></P>
+
+<P class=indent>Alignment of the cropping rectangle inside InputSize. For example, you could specify that rectangles must start on a boundary that is a multiple of four. </P>
+
+<P class=dt><B>CropAlignY </B></P>
+
+<P class=indent>Alignment of the cropping rectangle inside InputSize. For example, you could specify that rectangles must start on a boundary that is a multiple of four. </P>
+
+<P class=dt><B>MinOutputSize </B></P>
+
+<P class=indent>Smallest bitmap this pin can produce. </P>
+
+<P class=dt><B>MaxOutputSize </B></P>
+
+<P class=indent>Largest bitmap this pin can produce. </P>
+
+<P class=dt><B>OutputGranularityX </B></P>
+
+<P class=indent>Granularity of output bitmap width. </P>
+
+<P class=dt><B>OutputGranularityY </B></P>
+
+<P class=indent>Granularity of output bitmap height. </P>
+
+<P class=dt><B>StretchTapsX </B></P>
+
+<P class=indent>Value indicating how well the filter can stretch the image's width. A value of 0 means the filter can't stretch; 1 means it uses pixel doubling; 2 means it uses interpolation (2 taps); 3 and higher indicate it implements better interpolation. </P>
+
+<P class=dt><B>StretchTapsY </B></P>
+
+<P class=indent>Value indicating how well the filter can stretch the image's height. A value of 0 means the filter can't stretch; 1 means it uses pixel doubling; 2 means it uses interpolation (2 taps); 3 and higher indicate it implements better interpolation. </P>
+
+<P class=dt><B>ShrinkTapsX </B></P>
+
+<P class=indent>Value indicating how well the filter can shrink the image's width. A value of 0 means the filter can't shrink; 1 means it just eliminates some rows of pixels; 2 means it uses interpolation (2 taps); 3 and higher indicate it implements better interpolation. </P>
+
+<P class=dt><B>ShrinkTapsY </B></P>
+
+<P class=indent>Value indicating how well the filter can shrink the image's height. A value of 0 means the filter can't shrink; 1 means it just eliminates some rows of pixels; 2 means it uses interpolation (2 taps); 3 and higher indicate it implements better interpolation. </P>
+
+<P class=dt><B>MinFrameInterval </B></P>
+
+<P class=indent>Minimum frame rate allowed. This applies to the capture filter only. </P>
+
+<P class=dt><B>MaxFrameInterval </B></P>
+
+<P class=indent>Maximum frame rate allowed. This applies to the capture filter only. </P>
+
+<P class=dt><B>MinBitsPerSecond </B></P>
+
+<P class=indent>Minimum data rate this pin can produce. </P>
+
+<P class=dt><B>MaxBitsPerSecond </B></P>
+
+<P class=indent>Maximum data rate this pin can produce. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>For example, assume the following values for some of the structure members. 
+
+<UL type=disc>
+	<LI>MinCroppingSize = (160, 120) </LI>
+
+	<LI>MaxCroppingSize = (320, 240) </LI>
+
+	<LI>CropGranularityX = 4 </LI>
+
+	<LI>CropGranularityY = 8 </LI>
+</UL>
+
+<P>These values indicate that valid cropping sizes begin at <B>MinCroppingSize</B> and increase in steps in the x-direction by <B>CropGranularityX</B> and in the y-direction by <B>CropGranularityY</B>. In this case the x-value can be anywhere from 160 to 320 pixels in steps of 4 and the y-value can be anywhere from 120 to 240 pixels in steps of 8. </P>
+
+<P>In this scenario a few of the valid sizes are: 
+
+<UL type=disc>
+	<LI>160 × 120, 164 × 120, 168 × 120, 172 × 120, and so on </LI>
+
+	<LI>160 × 128, 164 × 128, 168 × 128, 172 × 128, and so on </LI>
+
+	<LI>160 × 136, 164 × 136, 168 × 136, 172 × 136, and so on </LI>
+</UL>
+
+<P>CropAlignX and CropAlignY indicate where the cropping rectangle can be inside the input size rectangle. Given a 160 × 120 sized cropping rectangle and the following: 
+
+<UL type=disc>
+	<LI>CropAlignX = 2 </LI>
+
+	<LI>CropAlignY = 4 </LI>
+</UL>
+
+<P>Some of the valid values for the <A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A> structure's <B>rcSource</B> member are: 
+
+<UL type=disc>
+	<LI>(0, 0, 160, 120) </LI>
+
+	<LI>(2, 0, 162, 120) </LI>
+
+	<LI>(2, 4, 162, 124) </LI>
+
+	<LI>(2, 8, 162, 128) </LI>
+</UL>
+
+<P>For a 320 × 240 cropping rectangle and the same cropping alignment values, (2, 4, 322, 244) is one example of the many legal rectangles. </P>
+
+<P>The structure members discussed in this section work together to specify what values of rcSource are valid for the <B>VIDEOINFOHEADER</B> structure that describes the output pin's media type. Of the remaining structure members, <B>MinOutputSize</B>, <B>MaxOutputSize</B>, <B>OutputGranularityX</B>, and <B>OutputGranularityY</B> describe the <B>biWidth</B> and <B>biHeight</B> members of the <A HREF="bitmapinfoheaderstructure.htm"><B>BITMAPINFOHEADER</B></A> structure contained in the output pin's media type <B>VIDEOINFOHEADER</B> structure. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

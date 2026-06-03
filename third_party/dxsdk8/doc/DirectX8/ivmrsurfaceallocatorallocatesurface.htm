@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IVMRSurfaceAllocator::AllocateSurface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ivmrsurfaceallocatorallocatesurface"></A><SUP></SUP>IVMRSurfaceAllocator::AllocateSurface</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The <B>AllocateSurface</B> method allocates a DirectDraw surface.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT AllocateSurface(
+</B>  <B>DWORD_PTR</B>  <I>dwUserID</I><B>,</B>
+  <B>VMRALLOCATIONINFO*</B>  <I>lpAllocInfo</I><B>,</B>
+  <B>DWORD*</B><I> lpdwActualBuffers</I><B>,</B>
+  <B>LPDIRECTDRAWSURFACE7*</B>  <I>lplpSurface</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwUserID</I></P>
+
+<P class=indent>[in]&nbsp; An application-defined DWORD_PTR cookie that uniquely identifies this instance of the VMR for use in scenarios when one instance of the allocator-presenter is used with multiple VMR instances.</P>
+
+<P class=dt><I>lpAllocInfo</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the <A HREF="vmrallocationinfostructure.htm"><B>VMRALLOCATIONINFO</B></A> structure. See Remarks.</P>
+
+<P class=dt><I>lpdwActualBuffers</I></P>
+
+<P class=indent>[in] [out] On input this parameter is used to request the number of buffers desired. On output it receives the actual number of buffers created.</P>
+
+<P class=dt><I>lplpSurface</I></P>
+
+<P class=indent>[out]&nbsp; Address of a pointer that receives the DirectDraw surface.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an error code.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Error Code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>One of the pointers is invalid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>In <I>dwFlags</I>, the AMAP_3D_TARGET was combined with AMAP_FORCE_SYSMEM or AMAP_ALLOW_SYSMEM. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>One or more members of the BITMAPINFOHEADER structure specified by <I>lpAllocInfo</I>-&gt;lpHdr is incorrect.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Before calling AllocateSurface explicitly, a client application should call <A HREF="ivmrsurfaceallocatorfreesurface.htm"><B>IVMRSurfaceAllocator::FreeSurface</B></A>  to be sure that the DirectDraw decoding surface front buffer is NULL. If it is not NULL at the time an application calls <A HREF="#ivmrsurfaceallocatorallocatesurface"><B>AllocateSurface</B></A>, the debug version of quartz.dll will cause an assertion.</P>
+
+<P>When implementing this method in a custom allocator-presenter, you must examine the value of <I>lpAllocInfo-&gt;</I>lpHdr-&gt;biBitCount. If biBitCount is zero, then you must set it to the pixel depth for the current display. If BiBitCount is left at zero, the surface allocation will fail and a new (default) VMR will be created.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ivmrsurfaceallocatorinterface.htm"><B>IVMRSurfaceAllocator</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

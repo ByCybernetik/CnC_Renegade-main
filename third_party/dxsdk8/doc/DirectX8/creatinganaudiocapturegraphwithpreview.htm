@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating an Audio Capture Graph with Preview</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="creatinganaudiocapturegraphwithpreview"></A><SUP></SUP>Creating an Audio Capture Graph with Preview</H1>
+
+<P>The filter graph described in <A HREF="creatinganaudiocapturegraph.htm">Creating an Audio Capture Graph</A> performs capture only, with no preview. To preview and capture at the same time, the filter graph needs to use the <A HREF="infinitepinteefilter.htm">Infinite Pin Tee Filter</A>. This filter has one input pin and creates as many output pins as needed. (It starts with one output pin. Each time you connect an output pin, it creates another one.) The Infinite Pin Tee filter delivers every sample that it receives, unchanged, through all of its output pins. </P>
+
+<P>Connect the Audio Capture Filter to the Infinite Pin Tee, and connect the Infinite Pin Tee to the multiplexer and the <A HREF="defaultdirectsounddevicefilter.htm">DirectSound Renderer Filter</A>. Connect the multiplexer to the file writer, as before. The following diagram illustrates the resulting filter graph for an AVI file.</P>
+
+<P><IMG SRC="audio_capture_graph.gif" ALT="Audio Capture Graph with Preview " BORDER=0></P>
+
+<P>Because the DirectSound Renderer is the default audio renderer, you can simply call the <A HREF="igraphbuilderrender.htm"><B>IGraphBuilder::Render</B></A> method on the Infinite Pin Tee's output pin. The Filter Graph Manager uses <A HREF="intelligentconnect.htm">Intelligent Connect</A> to create the renderer, add it to the filter graph, and connect the pins.</P>
+
+</BODY>
+</HTML>

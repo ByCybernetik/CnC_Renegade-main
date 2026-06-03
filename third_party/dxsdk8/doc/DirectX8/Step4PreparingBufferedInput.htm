@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 4: Preparing for Buffered Input from the Mouse</TITLE>
+<META NAME="MS-HAID" CONTENT="step_4_preparing_for_buffered_input_from_the_mouse_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_4_preparing_for_buffered_input_from_the_mouse_dinput"></A>Step 4: Preparing for Buffered Input from the Mouse</H3>
+
+<P>The Scrawl application demonstrates how to use event notification to find out about mouse activity, and how to read buffered input from the mouse. Both of these techniques require some setup. You can perform these steps at any time after creating the mouse device and before acquiring it.</P>
+
+<P>First, create an event and associate it with the mouse device. You are instructing Microsoft® DirectInput® to notify the mouse device object whenever a hardware interrupt indicates that new data is available.</P>
+
+<P>This is how it is done in Scrawl, where <I>g_hevtMouse</I> is a global <B>HANDLE</B>. </P>
+
+<PRE>g_hMouseEvent = CreateEvent(NULL, FALSE, FALSE, NULL);
+ 
+if (g_hMouseEvent == NULL) {
+    return FALSE;
+}
+ 
+hr = g_pMouse-&gt;SetEventNotification(g_hMouseEvent);
+ 
+if (FAILED(hr)) {
+    return FALSE;
+}
+ </PRE>
+
+<P>Now set the buffer size so that DirectInput can store any input data until you are ready to look at it. Note that by default the buffer size is zero, so this step is essential if you want to use buffered data.</P>
+
+<P>It is not necessary to used buffered data with event notification. If you prefer, you can retrieve immediate data when an event is signaled.</P>
+
+<P>To set the buffer size, initialize a <A HREF="../../CPP_Ref/Structs/dipropdword.htm"><B>DIPROPDWORD</B></A> structure with information about itself and about the property you wish to set. Most of the values are boilerplate. The key value is the last one, <B>dwData</B>, which is initialized with the number of items you want the buffer to hold.</P>
+
+<PRE>#define SAMPLE_BUFFER_SIZE  16
+ 
+DIPROPDWORD dipdw;
+    // the header
+    dipdw.diph.dwSize       = sizeof(DIPROPDWORD);
+    dipdw.diph.dwHeaderSize = sizeof(DIPROPHEADER);
+    dipdw.diph.dwObj        = 0;
+    dipdw.diph.dwHow        = DIPH_DEVICE;
+    // the data
+    dipdw.dwData            = SAMPLE_BUFFER_SIZE;
+ </PRE>
+
+<P>You then pass the address of the header (the <A HREF="../../CPP_Ref/Structs/dipropheader.htm"><B>DIPROPHEADER</B></A> structure within the <B>DIPROPDWORD</B> structure), along with the identifier of the property you want to change, to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A> method, as follows:</P>
+
+<PRE>hr = g_pMouse-&gt;SetProperty(DIPROP_BUFFERSIZE, &amp;dipdw.diph);
+ 
+if (FAILED(hr)) {
+    return FALSE;
+}
+ </PRE>
+
+<P>The setup is now complete, and you are ready to acquire the mouse and start collecting data.</P>
+
+<P>After preparing your application for buffered input from the mouse, go to <A HREF="Step5AccessToMouse.htm">Step 5: Managing Access to the Mouse</A>.</P>
+
+</BODY>
+</HTML>

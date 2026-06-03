@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IPin::QueryId</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ipinqueryid"></A><SUP></SUP>IPin::QueryId</H3>
+
+<P>The <B>QueryId</B> method retrieves an identifier for the pin.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT QueryId(
+</B>  <B>LPWSTR</B> <B>*</B><I>Id</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>Id</I></P>
+
+<P class=indent>[out] Address of a variable that receives a string containing the pin identifier. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_OUTOFMEMORY</TD>
+<TD width=51%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>Null pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method supports graph persistence. Use this method to save a pin's state, and the <A HREF="ibasefilterfindpin.htm"><B>IBaseFilter::FindPin</B></A> method to restore the state. The pin's identifier string is defined by the filter implementation. The identifier must be unique within the filter.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The <I>pin identifier</I> is not necessarily the same as the <I>pin name</I> that the <A HREF="ipinquerypininfo.htm"><B>QueryPinInfo</B></A> method returns.</P>
+
+<P>The filter allocates the returned string using the Microsoft® Win32® <B>CoTaskMemAlloc</B> function. The caller must free it using <B>CoTaskMemFree</B>. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="dataflowinthefiltergraph.htm">Data Flow in the Filter Graph</A> </LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ipininterface.htm"><B>IPin</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

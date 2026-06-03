@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Device Capabilities</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_device_capabilities_dxaudio"></A><SUP></SUP>Device Capabilities</H3>
+
+<P>DirectSound enables your application to retrieve the hardware capabilities of the sound device. Most applications will not need to do this, because DirectSound automatically takes advantage of any available hardware acceleration. However, high-performance applications can use the information to scale their sound requirements to the available hardware. For example, an application might choose to play more sounds if hardware mixing is available than if it is not.</P>
+
+<P>After calling the <A HREF="_dx_directsoundcreate8_dxaudio.htm"><B>DirectSoundCreate8</B></A> function to create a DirectSound object, your application can retrieve the capabilities of the sound device by calling the <A HREF="_dx_idirectsound8_getcaps_dxaudio.htm"><B>IDirectSound8::GetCaps</B></A> method.</P>
+
+<P>The following example retrieves the capabilities of the device represented by the <A HREF="_dx_idirectsound8_dxaudio.htm"><B>IDirectSound8</B></A> interface pointer <I>lpDirectSound</I>:</P>
+
+<PRE class=syntax><CODE>DSCAPS dscaps; 
+ 
+dscaps.dwSize = sizeof(DSCAPS); 
+HRESULT hr = lpDirectSound-&gt;GetCaps(&amp;dscaps); 
+</CODE></PRE>
+
+<P>The <A HREF="_dx_dscaps_dxaudio.htm"><B>DSCAPS</B></A> structure receives information about the performance and resources of the sound device, including the maximum resources of each type and the resources that are currently available. Note that the <B>dwSize</B> member of this structure must be initialized before the method is called.</P>
+
+<P>If your application scales to hardware capabilities, you should call the <B>IDirectSound8::GetCaps</B> method between every buffer allocation to determine if there are enough resources to create the next buffer.</P>
+
+</BODY>
+</HTML>

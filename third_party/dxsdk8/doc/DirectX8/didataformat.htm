@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIDATAFORMAT</TITLE>
+<META NAME="MS-HAID" CONTENT="didataformat_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="didataformat_dinput"></A>DIDATAFORMAT</H1>
+
+<P>Describes a device's data format. This structure is used with the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setdataformat.htm"><B>IDirectInputDevice8::SetDataFormat</B></A> method.</P>
+
+<PRE class=syntax>typedef struct DIDATAFORMAT { 
+    DWORD dwSize; 
+    DWORD dwObjSize; 
+    DWORD dwFlags; 
+    DWORD dwDataSize; 
+    DWORD dwNumObjs; 
+    LPDIOBJECTDATAFORMAT rgodf; 
+} DIDATAFORMAT, *LPDIDATAFORMAT;
+ 
+typedef const DIDATAFORMAT *LPCDIDATAFORMAT;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of this structure, in bytes.</DD>
+
+<DT><B>dwObjSize</B></DT>
+
+<DD>Size of the <A HREF="diobjectdataformat.htm"><B>DIOBJECTDATAFORMAT</B></A> structure, in bytes.</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>Flags describing other attributes of the data format. This value can be one of the following: 
+
+<DL>
+<DT>DIDF_ABSAXIS</DT>
+
+<DD>The axes are in absolute mode. Setting this flag in the data format is equivalent to manually setting the axis mode property, using the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A> method. This cannot be combined with DIDF_RELAXIS flag. </DD>
+
+<DT>DIDF_RELAXIS</DT>
+
+<DD>The axes are in relative mode. Setting this flag in the data format is equivalent to manually setting the axis mode property using the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A> method. This cannot be combined with the DIDF_ABSAXIS flag.</DD>
+</DL>
+</DD>
+
+<DT><B>dwDataSize</B></DT>
+
+<DD>Size of a data packet returned by the device, in bytes. This value must be a multiple of 4 and must exceed the largest offset value for an object's data within the data packet.</DD>
+
+<DT><B>dwNumObjs</B></DT>
+
+<DD>Number of objects in the <B>rgodf</B> array.</DD>
+
+<DT><B>rgodf</B></DT>
+
+<DD>Address to an array of <A HREF="diobjectdataformat.htm"><B>DIOBJECTDATAFORMAT</B></A> structures. Each structure describes how one object's data should be reported in the device data. Typical errors include placing two pieces of information in the same location and placing one piece of information in more than one location.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>Applications do not typically need to create a <B>DIDATAFORMAT</B> structure. An application can use one of the predefined global data format variables, <I>c_dfDIMouse</I>, <I>c_dfDIMouse2</I>, c<I>_dfDIKeyboard</I>, <I>c_dfDIJoystick</I>, or <I>c_dfDIJoystick2</I>.</P>
+
+<p>Applications that need to create a <B>DIDATAFORMAT</B> structure must first call <b>IDirectInput8::EnumObjects</b> to determine the available objects for the current device.  This is because the <b>IDirectInput8::SetDataFormat</b> method will return DIERR_INVALIDPARAM if an an object is described in the <B>DIDATAFORMAT</b> structure but does not exist on the current device.</p>
+
+<P>The following code example sets a data format for a device that has an X-axis and a Y-axis:</P>
+
+<PRE>// Suppose an application uses the following 
+// structure to read device data. 
+ 
+typedef struct MYDATA { 
+    LONG  lX;                   // X-axis goes here. 
+    LONG  lY;                   // Y-axis goes here. 
+    BYTE  bButtonA;             // One button goes here. 
+    BYTE  bButtonB;             // Another button goes here. 
+    BYTE  bPadding[2];          // Must be DWORD multiple in size. 
+} MYDATA; 
+ 
+// Then, it can use the following data format. 
+ 
+DIOBJECTDATAFORMAT rgodf[ ] = { 
+  { &amp;GUID_XAxis, FIELD_OFFSET(MYDATA, lX),
+    DIDFT_AXIS | DIDFT_ANYINSTANCE, 0, }, 
+  { &amp;GUID_YAxis, FIELD_OFFSET(MYDATA, lY), 
+    DIDFT_AXIS | DIDFT_ANYINSTANCE, 0, }, 
+  { &amp;GUID_Button, FIELD_OFFSET(MYDATA, bButtonA),
+    DIDFT_BUTTON | DIDFT_ANYINSTANCE, 0, }, 
+  { &amp;GUID_Button, FIELD_OFFSET(MYDATA, bButtonB), 
+    DIDFT_BUTTON | DIDFT_ANYINSTANCE, 0, }, 
+}; 
+#define numObjects (sizeof(rgodf) / sizeof(rgodf[0])) 
+ 
+DIDATAFORMAT df = { 
+    sizeof(DIDATAFORMAT),       // Size of this structure 
+    sizeof(DIOBJECTDATAFORMAT), // Size of object data format 
+    DIDF_ABSAXIS,               // Absolute axis coordinates 
+    sizeof(MYDATA),             // Size of device data 
+    numObjects,                 // Number of objects 
+    rgodf,                      // And here they are 
+}; </PRE>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="diactionformat.htm"><B>DIACTIONFORMAT</B></A></P>
+
+</BODY>
+</HTML>

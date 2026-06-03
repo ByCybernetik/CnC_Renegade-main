@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectPlay Callback Functions and Multithreading Issues</TITLE>
+<META NAME="MS-HAID" CONTENT="directplay_callback_functions_and_multithreading_issues_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectPlay, callback functions">
+<META NAME="MS-HKWD" CONTENT="DirectPlay, multithreading">
+<META NAME="MS-HKWD" CONTENT="callback functions [DirectPlay]">
+<META NAME="MS-HKWD" CONTENT="multithreading [DirectPlay]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="directplay_callback_functions_and_multithreading_issues_dplay">DirectPlay Callback Functions and Multithreading Issues</A></H2>
+
+<P>Microsoft&reg; DirectPlay&reg; and DirectPlay Voice both require you to implement and register several callback functions to handle the events fired by DirectPlay. DirectPlay is multithreaded and will fire multiple events concurrently. It is possible that your application will receive multiple overlapping callbacks.</P>
+
+<P>DirectPlay maintains a thread pool to service callback indications, and your callback is invoked on a thread from the pool of threads maintained by DirectPlay. The size of this thread pool is configurable on a per process basis in Microsoft Windows&reg; 2000. Also, DirectPlay will use I/O completion ports when running on Windows 2000. I/O completion ports are an advanced topic beyond the scope of this document, and it is recommended that you look in the Microsoft Developer Network documents or in one of the Microsoft Win32&reg; multithreading references currently available.</P>
+
+<P>To correctly and reliably access data in DirectPlay callbacks, you are required to implement a method of multithreading synchronization. This is known as making your callback <I>re-entrant</I> or <I>threadsafe</I>.</P>
+
+<P>The Microsoft Windows family of operating systems currently offers three methods of synchronizing data in multithreaded environments as follows:</P>
+
+<UL>
+	<LI>Mutex objects (mutually exclusive synchronization objects).</LI>
+
+	<LI>Semaphore objects (flag variables used to indicate to potential users that a shared file or other resource is in use).</LI>
+
+	<LI>Critical section objects (also provide mutually exclusive synchronization but used only by the threads of a single process).</LI>
+</UL>
+
+<P>The DirectPlay voice samples that ship with the DirectX 8.1 SDK demonstrate synchronization using critical section objects. If you want to implement a mutex or semaphore object, these topics are discussed in the Microsoft Platform SDK as well as in many reference books. Implementing any of these synchronization methods requires an expert knowledge level in these areas due to the level of complexity and difficulty in debugging should any issues arise.</P>
+
+<P>The DirectPlay threading model is optimized for maximum efficiency and there are no thread context switches during "send" operations and during "indication" messages, including receive messages.</P>
+
+<devlang value="cpp">
+<P>See <A HREF="../../Using/ImplementingCallbackFunction.htm">Implementing a Callback Function in DirectPlay and DirectPlay Voice</A> for more information.</P>
+</devlang>
+
+
+<devlang value="cpp">
+<H3><A NAME="directplay_networking_callbacks_dplay"></A>DirectPlay Networking Callbacks</H3>
+
+<P>DirectPlay networking callback functions are of type <A HREF="../../CPP_Ref/Callbacks/pfndpnmessagehandler.htm">PFNDPNMESSAGEHANDLER</A>. Depending on the type of networking session, you register the address of your callback function with <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_initialize.htm">IDirectPlay8Peer::Initialize</A>, 
+<A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_initialize.htm">IDirectPlay8Client::Initialize</A>, or <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_initialize.htm">IDirectPlay8Server::Initialize</A>.</P>
+
+<H4>Synchronization Issues</H4>
+
+<P>You must employ one of the three thread synchronization objects in order to maintain the integrity of your game data during processing in a DirectPlay callback.</P>
+
+<P>To understand how your game data could be corrupted, consider that your callback inserts a packet of game data into a structure. Because the callback is reentrant, another thread can enter the callback before the first callback has completed. It is possible that this second thread could also attempt to access the structure at the same location in memory and change the data. Therefore, the data placed in the structure by the first thread is overwritten by the data placed in the structure by the second thread. Please note that this is an oversimplified example of multithreading and there are many other implications to not properly synchronizing multiple threads. It is advisable to achieve an expert level of knowledge in implementing multithreaded callbacks before you attempt to create your own.</P>
+
+<P>See <A HREF="../../Using/ImplementingDPNetworkingCallback.htm">Implementing a DirectPlay Networking Callback Using Critical Section Objects</A> for an example of how to synchronize data in a DirectPlay networking session.</P>
+
+<H4>Worker Threads</H4>
+
+<P>You have the option of creating your own "worker threads." A worker thread is another multithreaded application defined callback that is created to process game data independently of the DirectPlay callbacks. The most common way of accomplishing this is to buffer data received during a DirectPlay networking callback thread. Then, a new thread is created and a message is sent to your worker thread callback to notify it to process the buffered data.</P>
+
+<H4>Multithreading Performance Issues and Asynchronous Operations</H4>
+
+<P>It is important to carefully consider how much time is spent processing messages in DirectPlay callbacks. If you process a lot of data within the DirectPlay callbacks and you employ a data locking mechanism to synchronize threads, you will run into blocking problems as other threads wait to enter the callback.</P>
+
+<P>If you choose to implement a worker thread and offset the processing of game data to another callback, you run the risk of adding a lot of overhead processing time as the CPU switches context between the threads you create and the threads created by DirectPlay. This should be done only if the game data requires a large amount of processing time, and the data is not critical to the real time operation of the game. For example, it is not recommended to process player location data in a worker thread because this data is critical to positioning players in real time within the game.</P>
+
+<P>You can also return <B>DPNSUCCESS_PENDING</B> from the callback, create a pointer to the data buffer, and make that pointer available the worker thread. When the worker thread is finished processing the game data, it calls the ReturnBuffer method of either <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm">IDirectPlay8Peer</A>,<A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client.htm">IDirectPlay8Client</A>, or <a href="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server.htm">IDirectPlay8Server</a> depending on the topology used.</P>
+
+<h4>Holding Locks Across API Calls</h4>
+<p>In general, you should avoid holding shared resource locks across API calls.  This is because it can be hard to envision all the possible interactions with other threads.  In the following code, the sending thread is incorrectly holding the <b>pObj->csSomeLock</b> critical section while calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_sendto.htm"><b>IDirectPlay8Peer::SendTo</b></a> synchronously.</p>
+<pre>
+typedef struct _MYOBJECT{
+	CRITICAL_SECTION    csSomeLock;
+	DWORD               dwFlags;
+	.
+	.
+	.
+} MYOBJECT, *PMYOBJECT;
+
+IDirectPlay8Peer    *pDP8Peer;
+PMYOBJECT           pObj;
+.
+.
+.
+EnterCriticalSection(&pObj->csSomeLock);
+pDP8Peer->SendTo(DPNID_ALL_PLAYERS_GROUP,
+                 &dpnBuffer, 1, 0,
+                 NULL, NULL, DPNSEND_SYNC);
+LeaveCriticalSection(&pObj->csSomeLock);
+</pre>
+<p>The local player will receive a copy of the message with a call to the application's message handler on a different thread because the DPNSEND_NOLOOPBACK flag was not used.  If the message handler tried to acquire <b>pObj->csSomeLock</b> in response to this message, it would deadlock, because the sending thread cannot return from <b>IDirectPlay8Peer::SendTo</b> (and thus cannot drop the lock) until the message handler returns, but the message handler can't return until the sending thread drops the lock.  Instead, use a flag or indexing system so that you can release the lock while you make the API call.</p>
+<pre>
+typedef struct _MYOBJECT{
+	CRITICAL_SECTION    csSomeLock;
+	DWORD               dwFlags;
+	.
+	.
+	.
+} MYOBJECT, *PMYOBJECT;
+
+IDirectPlay8Peer     *pDP8Peer;
+PMYOBJECT            pObj;
+.
+.
+.
+EnterCriticalSection(&pObj->csSomeLock);
+pObj->dwFlags |= FLAGS_SENDING;
+LeaveCriticalSection(&pObj->csSomeLock);
+
+pDP8Peer->SendTo(DPNID_ALL_PLAYERS_GROUP,
+                 &dpnBuffer, 1, 0,
+                 NULL, NULL, DPNSEND_SYNC);
+				 
+EnterCriticalSection(&pObj->csSomeLock);
+pObj->dwFlags &= ~FLAGS_SENDING;
+LeaveCriticalSection(&pObj->csSomeLock);
+
+</pre>  
+</devlang>
+
+</BODY>
+</HTML>

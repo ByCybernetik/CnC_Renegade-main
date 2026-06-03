@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Device Type</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="devicetype"></A><SUP></SUP>Device Type</H3>
+
+<P>The most important information about a capture device is whether it has VCR functions, or is strictly a camera. To find out, call the <A HREF="iamextdevicegetcapability.htm"><B>IAMExtDevice::GetCapability</B></A> method with the value ED_DEVCAP_DEVICE_TYPE. If the method returns the value ED_DEVTYPE_VCR, the device is a VCR and has functions such as pause, stop, fast-forward, and rewind. The following code example shows how to query the device type:</P>
+
+<PRE class=syntax><CODE>if (MyDevCap.bHasDevice) 
+{
+    LONG lDeviceType = 0;
+    MyDevCap.pDevice-&gt;GetCapability(ED_DEVCAP_DEVICE_TYPE, &amp;lDeviceType, 0);
+
+    if (lDeviceType == ED_DEVTYPE_VCR) 
+    {
+        // Device is a VCR. Enable all VCR functions.
+    }
+    else 
+    {
+        // Device is a camera. 
+        // Enable record and record-pause; disable other functions.
+    }
+}
+</CODE></PRE>
+
+<P>A camcorder can typically switch between VCR and camera functions. It returns the corresponding device type. If the camcorder goes offline, you should query it again the next time it becomes available. The filter graph manager posts an <A HREF="ec_device_lost.htm">EC_DEVICE_LOST</A> event when the device is removed. For more information, see <A HREF="howtowriteacaptureapplication.htm">How to Write a Capture Application</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ID3DXSprite::DrawTransform</TITLE>
+<META NAME="MS-HAID" CONTENT="id3dxsprite_drawtransform_graphicsd3dx"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="DrawTransform (ID3DXSprite) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="id3dxsprite_drawtransform_graphicsd3dx"></A>ID3DXSprite::DrawTransform</H1>
+
+<P>Provides a mechanism for drawing a sprite that is transformed by a specified matrix. </P>
+
+<PRE class=syntax><B>HRESULT DrawTransform(
+  LPDIRECT3DTEXTURE8</B> <I>pSrcTexture</I>,
+<B>  CONST RECT*</B> <I>pSrcRect</I>,
+<B>  CONST D3DXMATRIX*</B> <I>pTransform</I>,
+<B>  D3DCOLOR</B> <I>Color</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pSrcTexture</I></DT>
+
+<DD>[in] Pointer to an <A HREF="../../../D3D/Interfaces/IDirect3DTexture8/idirect3dtexture8.htm"><B>IDirect3DTexture8</B></A> interface, representing the source image used for the sprite.</DD>
+
+<DT><I>pSrcRect</I></DT>
+
+<DD>[in] A pointer to a <B>RECT</B> structure that indicates what portion of the source texture to use for the sprite. If this parameter is NULL, then the entire source image is used for the sprite; however, you can specify a sub-rectangle of the source image instead.  
+
+<P>Before transformation, the size of the sprite is defined by <I>pSrcRect</I> with the top-left corner at the origin (0,0). 
+</DD>
+
+<DT><I>pTransform</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Structures/d3dxmatrix.htm"><B>D3DXMATRIX</B></A><B> </B>structure, specifying the transformation that will be applied.</DD>
+
+<DT><I>Color</I></DT>
+
+<DD>[in] <A HREF="../../../D3D/OtherTypes/d3dcolor.htm"><B>D3DCOLOR</B></A> type. The color and alpha channels are modulated by this value. A value of 0xFFFFFFFF maintains the original source color and alpha data.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is <A HREF="../../../D3D/returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P>If the method fails, the return value can be <A HREF="../../../D3D/returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A>.</P>
+
+<H4>Remarks</H4>
+
+<P>This method must be called between an <A HREF="../../../D3D/Interfaces/IDirect3DDevice8/beginscene.htm"><B>IDirect3DDevice8::BeginScene</B></A> and <A HREF="../../../D3D/Interfaces/IDirect3DDevice8/endscene.htm"><B>IDirect3DDevice8::EndScene</B></A> pair.</P>
+
+<P>If <A HREF="begin.htm"><B>ID3DXSprite::Begin</B></A> has not been called, this method will internally call <B>Begin</B> and <A HREF="end.htm"><B>ID3DXSprite::End</B></A>. When making successive calls to <A HREF="draw.htm"><B>ID3DXSprite::Draw</B></A> and/or <B>ID3DXSprite::DrawTransform</B>, be sure to call <B>Begin</B> to avoid the extra overhead of <B>Draw</B> and <B>DrawTransform</B> internally calling <B>Begin</B> and <B>End </B>each time.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3dx8core.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3dx8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="draw.htm"><B>ID3DXSprite::Draw</B></A></P>
+
+</BODY>
+</HTML>

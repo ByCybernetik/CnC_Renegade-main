@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Enumerating Filters</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="enumeratingfilters"></A><SUP></SUP>Enumerating Filters</H1>
+
+<P>The Filter Graph Manager supports the <A HREF="ifiltergraphenumfilters.htm"><B>IFilterGraph::EnumFilters</B></A> method, which enumerates all the filters in the filter graph. It returns a pointer to the <A HREF="ienumfiltersinterface.htm"><B>IEnumFilters</B></A> interface. The <A HREF="ienumfiltersnext.htm"><B>IEnumFilters::Next</B></A> method retrieves <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface pointers.</P>
+
+<P>The following example shows a function that enumerates the filters in a graph and displays a message box with each filter's name. It uses the <A HREF="ibasefilterqueryfilterinfo.htm"><B>IBaseFilter::QueryFilterInfo</B></A> method to retrieve the name of the filter. Note the places where the function calls <B>IUnknown::Release</B> on an interface to decrement the reference count.</P>
+
+<PRE class=syntax><CODE>void EnumFilters (IFilterGraph *pGraph) 
+{
+    IEnumFilters *pEnum = NULL;
+    IBaseFilter *pFilter;
+    ULONG cFetched;
+
+    pGraph-&gt;EnumFilters(&amp;pEnum);
+    while(pEnum-&gt;Next(1, &amp;pFilter, &amp;cFetched) == S_OK)
+    {
+        FILTER_INFO FilterInfo;
+        char szName[256];
+        
+        pFilter-&gt;QueryFilterInfo(&amp;FilterInfo);
+        WideCharToMultiByte(CP_ACP, 0, FilterInfo.achName, -1, szName, 256, 0, 0);
+        MessageBox(NULL, szName, "Filter name", MB_OK);
+
+        FilterInfo.pGraph-&gt;Release();
+        pFilter-&gt;Release();
+    }
+    pEnum-&gt;Release();
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

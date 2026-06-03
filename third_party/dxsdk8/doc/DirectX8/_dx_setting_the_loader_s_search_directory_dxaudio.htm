@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting the Loader's Search Directory</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_setting_the_loader_s_search_directory_dxaudio"></A><SUP></SUP>Setting the Loader's Search Directory</H1>
+
+<P>By default, the loader looks for objects in the current directory unless a full path is specified in the <B>wszFileName</B> member of the <A HREF="_dx_dmus_objectdesc_dxaudio.htm"><B>DMUS_OBJECTDESC</B></A> structure describing the object being sought. By using the <A HREF="_dx_idirectmusicloader8_setsearchdirectory_dxaudio.htm"><B>IDirectMusicLoader8::SetSearchDirectory</B></A> method, you can set a different default path for the <A HREF="_dx_idirectmusicloader8_getobject_dxaudio.htm"><B>IDirectMusicLoader8::GetObject</B></A> and <A HREF="_dx_idirectmusicloader8_enumobject_dxaudio.htm"><B>IDirectMusicLoader8::EnumObject</B></A> methods. This default path can apply to all objects, or only to objects of a certain class.</P>
+
+<P>The behavior of <A HREF="_dx_idirectmusicloader8_loadobjectfromfile_dxaudio.htm"><B>IDirectMusicLoader8::LoadObjectFromFile</B></A> is somewhat different. See the Remarks for that method.</P>
+
+<P>The following code example sets the search path for style files:</P>
+
+<PRE class=syntax><CODE>HRESULT mySetLoaderPath (
+  IDirectMusicLoader8 *pILoader)  // Previously created.
+{
+  return pILoader-&gt;SetSearchDirectory(
+    CLSID_DirectMusicStyle,
+    L"c:\\mymusic\\funky",
+    FALSE);
+}
+</CODE></PRE>
+
+<P>After calling this function, the application can load a style by file name, without including the full path.</P>
+
+</BODY>
+</HTML>

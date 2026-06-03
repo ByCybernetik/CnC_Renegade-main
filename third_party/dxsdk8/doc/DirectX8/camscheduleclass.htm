@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CAMSchedule Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="camscheduleclass"></A><SUP></SUP>CAMSchedule Class</H3>
+
+<P>The <B>CAMSchedule</B> class implements a scheduler for reference clocks.</P>
+
+<P>This helper object maintains a list of advise requests for a reference clock. The <A HREF="cbasereferenceclockclass.htm"><B>CBaseReferenceClock</B></A> class uses it to help schedule advise requests. Clocks use this object in the following manner:
+
+<OL>
+	<LI>The clock creates a worker thread to handle scheduling.</LI>
+
+	<LI>The worker thread calls the <A HREF="camschedulegetevent.htm"><B>CAMSchedule::GetEvent</B></A> method to retrieve an event handle from the scheduler. It waits on this event, initially with an infinite time-out.</LI>
+
+	<LI>To shedule a new advise request, the clock calls the <A HREF="camscheduleaddadvisepacket.htm"><B>CAMSchedule::AddAdvisePacket</B></A> method. An advise request can be one-shot or periodic. The scheduler keeps the list of requests in time order.</LI>
+
+	<LI>If a request is added to the front of the list, the scheduler signals the event. (The list is empty at first, so the first request is guaranteed to signal the event.)</LI>
+
+	<LI>When the event is signaled, the worker thread calls the <A HREF="camscheduleadvise.htm"><B>CAMSchedule::Advise</B></A> method, specifying the current reference time. If any pending requests have expired, the scheduler dispatches them.</LI>
+
+	<LI>The <B>Advise</B> method returns the time of the next request. The worker thread uses this value to calculate a new time-out value.</LI>
+
+	<LI>Steps 2&#0150;6 repeat indefinitely.</LI>
+
+	<LI>To terminate the worker thread, the clock sets an internal flag and signals the event.</LI>
+</OL>
+
+<P>In step 2, either the event is signaled, or the wait times out. If the event is signaled, it means that a new request was added to the front of the list. The worker thread must calculate a new time-out value. On the other hand, if the wait times out, it means that an advise request has come due and must be dispatched. The call to <B>Advise</B> in step 5 handles both cases.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Schedule.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camschedulecamschedule.htm"><B>CAMSchedule</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camschedulecamschedule0.htm"><B>~CAMSchedule</B></A></TD>
+<TD width=50%>Destructor method. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camschedulegetadvisecount.htm"><B>GetAdviseCount</B></A></TD>
+<TD width=50%>Retrieves the number of pending advise requests.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camschedulegetnextadvisetime.htm"><B>GetNextAdviseTime</B></A></TD>
+<TD width=50%>Retrieves the time of the next advise request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camscheduleaddadvisepacket.htm"><B>AddAdvisePacket</B></A></TD>
+<TD width=50%>Adds an advise request to the list of pending requests.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camscheduleunadvise.htm"><B>Unadvise</B></A></TD>
+<TD width=50%>Removes an advise request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camscheduleadvise.htm"><B>Advise</B></A></TD>
+<TD width=50%>Dispatches all requests that are scheduled for a specified time or earlier.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="camschedulegetevent.htm"><B>GetEvent</B></A></TD>
+<TD width=50%>Retrieves an event handle, which is used to signal a change in the next advise time.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

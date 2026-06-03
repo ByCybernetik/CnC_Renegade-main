@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Line Strips</TITLE>
+<META NAME="MS-HAID" CONTENT="line_strips_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="line_strips_graphics"></A>Line Strips</H4>
+
+<P>A line strip is a primitive that is composed of connected line segments. Your application can use line strips for creating polygons that are not closed. A closed polygon is a polygon whose last vertex is connected to its first vertex by a line segment. If your application makes polygons based on line strips, the vertices are not guaranteed to be coplanar.</P>
+
+<P>The following illustration depicts a rendered line strip.</P>
+
+<P><IMG SRC="../../../../../Art/linstrip.gif" ALT="" BORDER=0></P>
+
+<P>The following code shows how to create vertices for this line strip.</P>
+
+<devlang value="cpp">
+<PRE>struct CUSTOMVERTEX
+{
+    float x,y,z;
+};
+
+CUSTOMVERTEX Vertices[] = 
+{
+    {-5.0, -5.0, 0.0},
+    { 0.0,  5.0, 0.0},
+    { 5.0, -5.0, 0.0},
+    {10.0,  5.0, 0.0},
+    {15.0, -5.0, 0.0},
+    {20.0,  5.0, 0.0}
+};
+</PRE>
+
+<P>The code example below shows how to use <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawprimitive.htm"><B>IDirect3DDevice8::DrawPrimitive</B></A> to render this line strip.</P>
+
+<PRE>//
+// It is assumed that d3dDevice is a valid
+// pointer to a IDirect3DDevice8 interface.
+//
+d3dDevice-&gt;DrawPrimitive( D3DPT_LINESTRIP, 0, 5 );
+</PRE>
+</devlang>
+
+ 
+
+
+
+</BODY>
+</HTML>

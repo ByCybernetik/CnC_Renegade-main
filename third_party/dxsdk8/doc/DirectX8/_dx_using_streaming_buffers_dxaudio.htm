@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Streaming Buffers</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_using_streaming_buffers_dxaudio"></A><SUP></SUP>Using Streaming Buffers</H3>
+
+<P>&nbsp;A streaming buffer plays a long sound that cannot all fit into the buffer at once. As the buffer plays, old data is periodically replaced with new data.</P>
+
+<P>To play a streaming buffer, call the <A HREF="_dx_idirectsoundbuffer8_play_dxaudio.htm"><B>IDirectSoundBuffer8::Play</B></A> method, specifying DSBPLAY_LOOPING in the <I>dwFlags</I> parameter.</P>
+
+<P>To halt playback, call the <A HREF="_dx_idirectsoundbuffer8_stop_dxaudio.htm"><B>IDirectSoundBuffer8::Stop</B></A> method. This method stops the buffer immediately, so you need to be sure that all data has been played. This can be done by polling the play position or by setting a notification position. </P>
+
+<P>Streaming into a buffer requires the following steps:
+
+<OL>
+	<LI>Lock a portion of the buffer by using <A HREF="_dx_idirectsoundbuffer8_lock_dxaudio.htm"><B>IDirectSoundBuffer8::Lock</B></A>. This method returns one or two addresses where data can now be written. </LI>
+
+	<LI>Write the audio data to the returned address or addresses by using a standard memory-copy routine.</LI>
+
+	<LI>Unlock the buffer using <A HREF="_dx_idirectsoundbuffer8_unlock_dxaudio.htm"><B>IDirectSoundBuffer8::Unlock</B></A>.</LI>
+</OL>
+
+<P>The reason <B>IDirectSoundBuffer8::Lock</B> might return two addresses is that you can lock any number of bytes, up to the size of the buffer, regardless of the start point. If necessary, the locked portion wraps around to the beginning of the buffer. If it does, you have to perform two separate memory copies.</P>
+
+<P>For example, say you lock 30,000 bytes beginning at offset 20,000 in a 40,000-byte buffer. When you call <B>Lock</B> in this case, it returns four values:
+
+<UL type=disc>
+	<LI>The address of offset 20,000.</LI>
+
+	<LI>The number of bytes locked from that point to the end of the buffer (20,000). You write this number of bytes to the first address.</LI>
+
+	<LI>The address of offset 0.</LI>
+
+	<LI>The number of bytes locked from that point (10,000). You write this number of bytes to the second address.</LI>
+</UL>
+
+<P>If no wraparound is necessary, the last two values are NULL and 0 respectively.</P>
+
+<P>Although it's possible to lock the entire buffer, you must not do so while it is playing. Refresh only a portion of the buffer each time. For example, you might lock and write to the first quarter of the buffer as soon as the play cursor reaches the second quarter, and so on. You must never write to the part of the buffer that lies between the play cursor and the write cursor. For more information, see <A HREF="_dx_play_and_write_cursors_dxaudio.htm">Play and Write Cursors</A>.</P>
+
+<P>The following function writes data to a sound buffer, starting at the position passed in <I>dwOffset</I>:</P>
+
+<PRE class=syntax><CODE>BOOL AppWriteDataToBuffer( 
+  LPDIRECTSOUNDBUFFER8 lpDsb,  // The buffer.
+  DWORD dwOffset,      // Our own write cursor.
+  LPBYTE lpbSoundData,   // Start of our data.
+  DWORD dwSoundBytes)    // Size of block to copy.
+{ 
+  LPVOID  lpvPtr1; 
+  DWORD dwBytes1; 
+  LPVOID  lpvPtr2; 
+  DWORD dwBytes2; 
+  HRESULT hr; 
+ 
+  // Obtain memory address of write block. This will be in two parts
+  // if the block wraps around.
+ 
+  hr = lpDsb-&gt;Lock(dwOffset, dwSoundBytes, &amp;lpvPtr1, 
+    &amp;dwBytes1, &amp;lpvPtr2, &amp;dwBytes2, 0); 
+ 
+  // If the buffer was lost, restore and retry lock. 
+ 
+  if (DSERR_BUFFERLOST == hr) 
+ 
+  { 
+    lpDsb-&gt;Restore(); 
+    hr = lpDsb-&gt;Lock(dwOffset, dwSoundBytes, 
+    &amp;lpvPtr1, &amp;dwBytes1, &amp;lpvPtr2, &amp;dwBytes2, 0); 
+  } 
+  if SUCCEEDED(hr) 
+  { 
+    // Write to pointers. 
+ 
+    CopyMemory(lpvPtr1, lpbSoundData, dwBytes1); 
+    if (NULL != lpvPtr2) 
+    { 
+      CopyMemory(lpvPtr2, lpbSoundData+dwBytes1, dwBytes2); 
+    } 
+ 
+    // Release the data back to DirectSound. 
+ 
+    hr = lpDsb-&gt;Unlock(lpvPtr1, dwBytes1, lpvPtr2, 
+    dwBytes2); 
+    if SUCCEEDED(hr) 
+    { 
+      // Success. 
+      return TRUE; 
+    } 
+  } 
+ 
+  // Lock, Unlock, or Restore failed. 
+ 
+  return FALSE; 
+} 
+ </CODE></PRE>
+
+<P>For more information, see the following topics:
+
+<UL type=disc>
+	<LI><A HREF="_dx_play_and_write_cursors_dxaudio.htm">Play and Write Cursors</A></LI>
+
+	<LI><A HREF="_dx_play_buffer_notification_dxaudio.htm">Play Buffer Notification</A></LI>
+
+	<LI><A HREF="_dx_reading_wave_files_dxaudio.htm">Reading Wave Files</A></LI>
+</UL>
+
+</BODY>
+</HTML>

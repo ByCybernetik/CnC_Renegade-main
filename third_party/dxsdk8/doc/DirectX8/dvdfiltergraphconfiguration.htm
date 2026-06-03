@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVD Filter Graph Configuration</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="dvdfiltergraphconfiguration"></A><SUP></SUP>DVD Filter Graph Configuration</H3>
+
+<P>Generally, application developers don't need to be concerned with the details of the DVD filter graph because it is created automatically. This section is provided for those who want an idea of what is going on behind the scenes. (See <A HREF="directshowfilters.htm">DirectShow Filters</A> for more information about the filters described in this article.) </P>
+
+<P>The exact graph configuration depends on two factors, (1) whether the application is running on Windows XP Home Edition or Windows XP Professional, and (2) whether the MPEG-2 decoder is software-based or hardware-based. The following illustration shows a </P>
+
+<P>DVD filter graph with a software decoder for applications that run on Microsoft® Windows® 98SE, Windows 2000, or Windows Me. </P>
+
+<P><IMG SRC="dvd_filter_graph.gif" ALT="DVD Filter Graph " BORDER=0></P>
+
+<P>On Windows XP Home Edition and Windows XP Professional, the Overlay Mixer and Video Renderer are replaced by the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A> filter, and the Line 21 Decoder is replaced by the <A HREF="line21decoder2filter.htm">Line 21 Decoder 2</A>, as shown in the following illustration. This graph also has a software decoder.</P>
+
+<P><IMG SRC="dvd_graph_xp.gif" ALT="DVD Filter Graph for Windows XP " BORDER=0></P>
+
+<P>When a hardware decoder is present, it is typically connected directly to the video card by a video port. This enables the decoded video bits to be sent directly to the frame buffer on the graphics card without passing into host memory. To manage this direct connection on earlier versions of Windows, DirectShow supports DirectDraw Video Port Extensions (VPE) through an interface on the <A HREF="overlaymixerfilter.htm">Overlay Mixer Filter</A>. The <A HREF="vbisurfaceallocator.htm">VBI Surface Allocator</A> is used to allocate memory on the video card for the decoding of closed captioning data. In Windows XP Home Edition and Windows XP Professional, all of the VPE functionality is handled by the <A HREF="videoportmanager.htm">Video Port Manager</A>. The following diagram shows a filter graph with a hardware decoders for applications running on Windows® 98SE, Windows 2000, or Windows Me.</P>
+
+<P><IMG SRC="dvd_hwgraph_98.gif" ALT="DVD graph with a hardware decoder for Windows 98/2000 " BORDER=0></P>
+
+<P>The next diagram shows a DVD filter graph for applications running on Windows XP Home Edition and Windows XP Professional.</P>
+
+<P><IMG SRC="dvd_hwgraph_xp.gif" ALT="DVD graph for Windows XP with a hardware decoder " BORDER=0></P>
+
+<P>In all these graphs, the DVD Navigator is the source filter; it performs several tasks: 
+
+<UL type=disc>
+	<LI>Reads the navigation and video data from the disc. </LI>
+
+	<LI>Demultiplexes the video, audio, and subpicture data into separate streams. </LI>
+
+	<LI>Pumps the streams into the graph for further processing and eventual rendering. </LI>
+
+	<LI>Informs your application of DVD-related events.</LI>
+</UL>
+
+<P>On the audio stream, the DVD Navigator connects downstream to an audio decoder, which connects to the <A HREF="defaultdirectsounddevicefilter.htm">DirectSound Renderer Filter</A>, the default audio renderer. On the video and subpicture streams, the downstream filters are the third-party video decoder, and the Video Mixing Renderer (or the <A HREF="overlaymixerfilter.htm">Overlay Mixer</A>, and the <A HREF="videorendererfilter.htm">Video Renderer</A> on downlevel applications). If your application will handle line 21 closed-captioned data, you must add the DirectShow Line 21 Decoder 2 filter to the graph. This involves a single method call; the filter will be connected automatically. </P>
+
+<P>Your application communicates with and controls the DVD Navigator through the custom interfaces that the DVD Navigator exposes: <A HREF="idvdcontrol2interface.htm"><B>IDvdControl2</B></A>&#0151;the "set" methods&#0151;and <A HREF="idvdinfo2interface.htm"><B>IDvdInfo2</B></A>&#0151;the "get" methods. It also must communicate with the filter graph manager (through <A HREF="imediacontrolinterface.htm"><B>IMediaControl</B></A>) to stop, start, and otherwise control the graph. You might also need to control other individual filters, such as the Overlay Mixer filter for switching between windowed and full-screen display. For more information, see <A HREF="imixerpinconfig2interface.htm"><B>IMixerPinConfig2</B></A>. The exact configuration of the graph will vary depending on what type of MPEG-2 decoder you have installed, whether you need to handle line 21 closed-captioned data, and other factors. </P>
+
+</BODY>
+</HTML>

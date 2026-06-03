@@ -1,0 +1,307 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseWindow Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbasewindowclass"></A><SUP></SUP>CBaseWindow Class</H3>
+
+<P>The <B>CBaseWindow</B> class is a base class for managing windows. Video renderers can use this class to create video windows.</P>
+
+<P>To use this class, create a derived class that inherits from <B>CBaseWindow</B>. In the derived class:
+
+<UL type=disc>
+	<LI>Implement the pure virtual method <A HREF="cbasewindowgetclasswindowstyles.htm"><B>CBaseWindow::GetClassWindowStyles</B></A>, which defines the window styles.</LI>
+
+	<LI>Override the <A HREF="cbasewindowonreceivemessage.htm"><B>CBaseWindow::OnReceiveMessage</B></A> method, which handles window messages.</LI>
+
+	<LI>Implement a destructor that calls the <A HREF="cbasewindowdonewithwindow.htm"><B>CBaseWindow::DoneWithWindow</B></A> method.</LI>
+</UL>
+
+<P>Before using an instance of the derived class, call the <A HREF="cbasewindowpreparewindow.htm"><B>CBaseWindow::PrepareWindow</B></A> method.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Winutil.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_hinstance.htm"><B>m_hInstance</B></A></TD>
+<TD width=50%>Handle to the module instance.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_hwnd.htm"><B>m_hwnd</B></A></TD>
+<TD width=50%>Handle to the object's window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_hdc.htm"><B>m_hdc</B></A></TD>
+<TD width=50%>Handle to the window's device context.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_width.htm"><B>m_Width</B></A></TD>
+<TD width=50%>Width of the client area, in pixels.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_height.htm"><B>m_Height</B></A></TD>
+<TD width=50%>Height of the client area, in pixels.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_bactivated.htm"><B>m_bActivated</B></A></TD>
+<TD width=50%>Flag that specifies whether the window has been activated.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_pclassname.htm"><B>m_pClassName</B></A></TD>
+<TD width=50%>Static string that contains the name of the window class.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_classstyles.htm"><B>m_ClassStyles</B></A></TD>
+<TD width=50%>Class styles for the window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_windowstyles.htm"><B>m_WindowStyles</B></A></TD>
+<TD width=50%>Window styles for the window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_windowstylesex.htm"><B>m_WindowStylesEx</B></A></TD>
+<TD width=50%>Extended window styles for the window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_showstagemessage.htm"><B>m_ShowStageMessage</B></A></TD>
+<TD width=50%>Private message that brings the window to the foreground.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_showstagetop.htm"><B>m_ShowStageTop</B></A></TD>
+<TD width=50%>Private message that sets the window style to WS_EX_TOPMOST.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_realizepalette.htm"><B>m_RealizePalette</B></A></TD>
+<TD width=50%>Private message that realizes the palette.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_memorydc.htm"><B>m_MemoryDC</B></A></TD>
+<TD width=50%>Handle to the memory device context.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_hpalette.htm"><B>m_hPalette</B></A></TD>
+<TD width=50%>Handle to the window's palette.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_bnorealize.htm"><B>m_bNoRealize</B></A></TD>
+<TD width=50%>Flag that specifies whether the window should realize its palette.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_bbackground.htm"><B>m_bBackground</B></A></TD>
+<TD width=50%>Flag that specifies whether the palette should be a background palette.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_brealizing.htm"><B>m_bRealizing</B></A></TD>
+<TD width=50%>Flag that specifies whether a new palette is being realized.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_windowlock.htm"><B>m_WindowLock</B></A></TD>
+<TD width=50%>Critical section, to serialize access to the object.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_bdogetdc.htm"><B>m_bDoGetDC</B></A></TD>
+<TD width=50%>Flag that specifies whether to retrieve the device context.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowm_bdoposttodestroy.htm"><B>m_bDoPostToDestroy</B></A></TD>
+<TD width=50%>Flag that specifies whether the window posts or sends its destruction message.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowonpalettechange.htm"><B>OnPaletteChange</B></A></TD>
+<TD width=50%>Handles palette-change messages. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowcbasewindow.htm"><B>CBaseWindow</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowdonewithwindow.htm"><B>DoneWithWindow</B></A></TD>
+<TD width=50%>Destroys the window. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowpreparewindow.htm"><B>PrepareWindow</B></A></TD>
+<TD width=50%>Creates the window. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowinactivatewindow.htm"><B>InactivateWindow</B></A></TD>
+<TD width=50%>Inactivates the window. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowactivatewindow.htm"><B>ActivateWindow</B></A></TD>
+<TD width=50%>Sizes the window according to the requirements of the derived class. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowonsize.htm"><B>OnSize</B></A></TD>
+<TD width=50%>Handles WM_SIZE messages. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowonclose.htm"><B>OnClose</B></A></TD>
+<TD width=50%>Handles WM_CLOSE messages. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowgetdefaultrect.htm"><B>GetDefaultRect</B></A></TD>
+<TD width=50%>Retrieves the default size of the client area. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowuninitialisewindow.htm"><B>UninitialiseWindow</B></A></TD>
+<TD width=50%>Releases the window's resources. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowinitialisewindow.htm"><B>InitialiseWindow</B></A></TD>
+<TD width=50%>Initializes the window. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowcompleteconnect.htm"><B>CompleteConnect</B></A></TD>
+<TD width=50%>Notifies the window that the renderer's input pin has been connected.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowdocreatewindow.htm"><B>DoCreateWindow</B></A></TD>
+<TD width=50%>Creates the window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowperformancealignwindow.htm"><B>PerformanceAlignWindow</B></A></TD>
+<TD width=50%>Aligns the window to a <B>DWORD</B> boundary, for maximum performance.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowdoshowwindow.htm"><B>DoShowWindow</B></A></TD>
+<TD width=50%>Sets the window's show state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowpaintwindow.htm"><B>PaintWindow</B></A></TD>
+<TD width=50%>Causes the window to be repainted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowdosetwindowforeground.htm"><B>DoSetWindowForeground</B></A></TD>
+<TD width=50%>Brings the window to the foreground.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowsetpalette.htm"><B>SetPalette</B></A></TD>
+<TD width=50%>Installs a palette for the window. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowsetrealize.htm"><B>SetRealize</B></A></TD>
+<TD width=50%>Specifies whether the window realizes palettes.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowdorealisepalette.htm"><B>DoRealisePalette</B></A></TD>
+<TD width=50%>Realizes the window's current palette. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowpossiblyeatmessage.htm"><B>PossiblyEatMessage</B></A></TD>
+<TD width=50%>Enables a derived class to forward messages to another window. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowgetwindowwidth.htm"><B>GetWindowWidth</B></A></TD>
+<TD width=50%>Retrieves the current width of the window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowgetwindowheight.htm"><B>GetWindowHeight</B></A></TD>
+<TD width=50%>Retrieves the current height of the window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowgetwindowhwnd.htm"><B>GetWindowHWND</B></A></TD>
+<TD width=50%>Retrieves a handle to the window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowgetmemoryhdc.htm"><B>GetMemoryHDC</B></A></TD>
+<TD width=50%>Retrieves a handle to the memory device context.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowgetwindowhdc.htm"><B>GetWindowHDC</B></A></TD>
+<TD width=50%>Retrieves a handle to the window's device context.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowonreceivemessage.htm"><B>OnReceiveMessage</B></A></TD>
+<TD width=50%>Handles window messages. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Pure Virtual Methods</B></TD>
+<TD width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasewindowgetclasswindowstyles.htm"><B>GetClassWindowStyles</B></A></TD>
+<TD width=50%>Retrieves the window's class styles and window styles.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

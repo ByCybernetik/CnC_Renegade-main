@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectShow Graph File Format</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="directshowgraphfileformat"></A><SUP></SUP>DirectShow Graph File Format</H1>
+
+<P>This article describes the format of a saved Microsoft® DirectShow® graph file (.grf) created by GraphEdit. </P>
+
+<P>The storage file contains a single stream called ActiveMovieGraph. This stream contains all of the filters, filter names, file names, connections, and so on. To load the graph, pass the storage file name to the <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A> method. The Filter Graph Manager will recognize the file as a saved graph, and will restore the graph. </P>
+
+<P>Alternatively, you can do the following:
+
+<OL>
+	<LI>Open the storage file (by using <B>StgOpenStorage</B>). </LI>
+
+	<LI>Query the filter graph manager for <B>IPersistStream</B>. </LI>
+
+	<LI>Open the L"ActiveMovieGraph" stream (by using <B>IStorage::OpenStream</B>). </LI>
+
+	<LI>Pass the stream to the filter graph (by using <B>IPersistStream::Load</B>). </LI>
+</OL>
+
+<P>The following describes the syntax of the graph within the stream, using a modified BNF (Backus-Naur Form) syntax: </P>
+
+<PRE class=syntax><CODE>&lt;graph&gt; ::= <B>0003\r\n</B>&lt;filters&gt;&lt;connections&gt;&lt;clock&gt;<B>END</B> | <B>0002\r\n</B>&lt;filters&gt;&lt;connections&gt;<B>END</B>
+&lt;filters&gt; ::= <B>FILTERS</B>&lt;b&gt; <B>[</B>&lt;filter list&gt;&lt;b&gt;<B>]</B>
+&lt;filter list&gt; ::= &lt;filter&gt;&lt;b&gt; <B>[</B>&lt;filter list&gt;<B>]</B>
+&lt;filter&gt; ::= &lt;filter id&gt;&lt;b&gt;&lt;name&gt;&lt;b&gt;&lt;class id&gt;&lt;b&gt;<B>[</B>&lt;file&gt;<B>]</B>&lt;length&gt;&lt;b1&gt;&lt;filter data&gt;
+&lt;class id&gt; ::= &lt;guid&gt;
+&lt;file&gt; ::= <B>SOURCE</B> &lt;name&gt;&lt;b&gt; | <B>SINK</B> &lt;name&gt;&lt;b&gt;
+&lt;connections&gt; ::= <B>CONNECTIONS</B>&lt;b&gt; <B>{</B>&lt;connection&gt;&lt;b&gt;<B>}</B>
+&lt;connection&gt; ::= &lt;filter id&gt;&lt;b&gt;&lt;pin id&gt;&lt;b&gt;&lt;filter id&gt;&lt;b&gt;&lt;pin id&gt;&lt;b&gt;&lt;media type&gt;
+&lt;filter id&gt; ::= &lt;id&gt;
+&lt;pin id&gt; ::= &lt;name&gt;
+&lt;media type&gt; ::= &lt;sample size&gt;&lt;major type&gt;&lt;b&gt;&lt;subtype&gt;&lt;b&gt;&lt;flags&gt;&lt;format&gt;
+&lt;major type&gt; ::= &lt;guid&gt;
+&lt;subtype&gt; ::= &lt;guid&gt;
+&lt;flags&gt; ::= &lt;fixed sample size&gt;&lt;b&gt;&lt;temporal compression&gt;&lt;b&gt;
+&lt;fixed sample size&gt; ::= 1 <B>|</B> 0
+&lt;temporal compression&gt; ::= 1 <B>|</B> 0
+&lt;format&gt; ::= &lt;length&gt;&lt;b1&gt;&lt;format type&gt;&lt;b&gt;&lt;length&gt;&lt;b1&gt;&lt;format data&gt;
+&lt;format type&gt; ::= &lt;guid&gt;
+&lt;format data&gt; ::= <B>{</B> binary_data <B>}</B>
+&lt;clock&gt; ::= <B>CLOCK</B> &lt;b&gt;&lt;required&gt;&lt;b&gt;&lt;clockid&gt;<B>\r\n</B>
+&lt;required&gt; ::= 1 <B>|</B> 0
+&lt;clockid&gt; ::= &lt;filter id&gt; <B>|</B> &lt;class id&gt;
+&lt;name&gt; ::= quote_symbol <B>{</B> any_non_quote_character <B>} </B>quote_symbol
+&lt;length&gt; ::= unsigned decimal number (as a string), indicating the number 
+             of bytes of data in the following token.
+&lt;guid&gt; ::= GUID in string format. e.g., {CF49D4E0-1115-11CE-B03A-0020AF0BA770}
+&lt;b&gt; ::= <B>{</B> space_character <B>}</B> <B>{</B> \t <B>}</B> <B>{</B> \r <B>}</B> <B>{</B> \n <B>} {</B> &lt;b&gt; <B>}</B>
+&lt;b1&gt; ::= space_character
+&lt;id&gt; ::= integer (as a string). e.g., 0001
+</CODE></PRE>
+
+<P>On output there will be a new line ("\r\n") per filter, one per connection, and one for each of the keywords FILTERS and CONNECTIONS. Each other case of &lt;b&gt; will be a single space. The keywords FILTERS, CONNECTIONS, and END are not localizable. Note also that the filter data and the format data are binary, so they might contain incorrect line breaks, null values, and so on. The stream uses wide characters.</P>
+
+<P>The following shows a typical graph. (The connection lines have been broken for clarity, and the binary data omitted.)</P>
+
+<PRE class=syntax><CODE>003
+FILTERS
+0001 "C:\SomeFile.avi" {E436EBB5-524F-11CE-9F53-0020AF0BA770} SOURCE "C:\SomeFile.avi" 0000000000 
+0002 "AVI Splitter" {1B544C20-FD0B-11CE-8C63-00AA0044B51E} 0000000000 
+0003 "AVI Decompressor" {CF49D4E0-1115-11CE-B03A-0020AF0BA770} 0000000000
+0004 "Video Renderer" {70E102B0-5556-11CE-97C0-00AA0055595A} 0000000000
+CONNECTIONS
+0001 "Output" 0002 "input pin" 0000000288 
+   {E436EB83-524F-11CE-9F53-0020AF0BA770} 
+   {E436EB88-524F-11CE-9F53-0020AF0BA770} 1 0 0000000001 
+   {00000000-0000-0000-0000-000000000000} 0000000000  
+0002 "Stream 00" 0003 "In" 0000000376 
+   {73646976-0000-0010-8000-00AA00389B71} 
+   {64697663-0000-0010-8000-00AA00389B71} 0 0 0000000001 
+   {05589F80-C356-11CE-BF01-00AA0055595A} 0000000088 &lt;binary data&gt;
+0003 "Out" 0004 "In" 0000000376 
+    {73646976-0000-0010-8000-00AA00389B71} 
+    {E436EB7D-524F-11CE-9F53-0020AF0BA770} 1 0 0000129600 
+    {05589F80-C356-11CE-BF01-00AA0055595A} 0000000088 &lt;binary data&gt; 
+CLOCK 1 0000
+END
+</CODE></PRE>
+
+</BODY>
+</HTML>

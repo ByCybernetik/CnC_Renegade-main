@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::Init</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_init_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::Init</H3>
+
+<P>The <B>Init </B>method associates the performance with a DirectMusic object and a DirectSound object. If the application is not using audiopaths, this method must be called before the performance can play.</P>
+
+<P>For applications that use audiopaths, this method has been superseded by <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Init(
+  IDirectMusic** </B><I>ppDirectMusic</I><B>,</B>
+<B>  LPDIRECTSOUND </B><I>pDirectSound</I><B>,</B>
+<B>  HWND </B><I>hWnd</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppDirectMusic</I></P>
+
+<P class=indent>Address of a variable that specifies or receives an interface pointer to a DirectMusic object.</P>
+
+<P class=indent>If the variable pointed to by <I>ppDirectMusic</I> contains a valid <B>IDirectMusic</B> or <A HREF="_dx_idirectmusic8_dxaudio.htm"><B>IDirectMusic8</B></A> interface pointer, the existing object is assigned to the performance. The reference count of the interface is incremented. Ports passed to the <A HREF="_dx_idirectmusicperformance8_addport_dxaudio.htm"><B>IDirectMusicPerformance8::AddPort</B></A> method must be created from this DirectMusic object.</P>
+
+<P class=indent>If the variable pointed to by <I>ppDirectMusic</I> contains NULL, a DirectMusic object is created and an <B>IDirectMusic</B> interface pointer is returned. Use <B>QueryInterface</B> to obtain <B>IDirectMusic8</B>.</P>
+
+<P class=indent>If <I>ppDirectMusic</I> is NULL, a DirectMusic object is created and used internally by the performance.</P>
+
+<P class=indent>See Remarks.</P>
+
+<P class=dt><I>pDirectSound</I></P>
+
+<P class=indent><A HREF="_dx_idirectsound8_dxaudio.htm"><B>IDirectSound8</B></A> interface pointer to use by default for wave output. If this value is NULL, DirectMusic creates a DirectSound object. There should, however, be only one DirectSound object per process. If your application uses DirectSound separately, it should pass in that interface here, or to <A HREF="_dx_idirectmusic8_setdirectsound_dxaudio.htm"><B>IDirectMusic8::SetDirectSound</B></A> if the application creates the DirectMusic object explicitly.</P>
+
+<P class=dt><I>hWnd</I></P>
+
+<P class=indent>Window handle to be used for the creation of DirectSound. This parameter can be NULL, in which case the foreground window is used. See Remarks.</P>
+
+<P class=indent>This parameter is ignored if <I>pDirectSound</I> is not NULL, in which case the application is responsible for setting the window handle in a call to <A HREF="_dx_idirectsound8_setcooperativelevel_dxaudio.htm"><B>IDirectSound8::SetCooperativeLevel</B></A>.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_already_inited_dxaudio">DMUS_E_ALREADY_INITED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_outofmemory_dxaudio">E_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method can be called only once. It cannot be used to retrieve an existing <B>IDirectMusic8</B> interface.</P>
+
+<P>A DirectMusic object can be associated with the performance in any of the following ways:
+
+<UL type=disc>
+	<LI>The application creates its own DirectMusic object and gives it to the performance by passing the address of the <B>IDirectMusic8</B> pointer in <I>ppDirectMusic</I>. In this case, the <I>pDirectSound</I> and <I>hWnd</I> parameters are ignored because the application is responsible for calling <A HREF="_dx_idirectmusic8_setdirectsound_dxaudio.htm"><B>IDirectMusic8::SetDirectSound</B></A>. </LI>
+
+	<LI>The application allows the performance to create the DirectMusic object and needs a pointer to that object. In this case, *<I>ppDirectMusic</I> is NULL on entry, and contains the <B>IDirectMusic</B> pointer on exit.</LI>
+
+	<LI>The application allows the performance to initialize itself and does not need a DirectMusic object pointer. In this case, <I>ppDirectMusic</I> is NULL.</LI>
+</UL>
+
+<P>The performance must be terminated by using the <A HREF="_dx_idirectmusicperformance8_closedown_dxaudio.htm"><B>IDirectMusicPerformance8::CloseDown</B></A> method before being released.</P>
+
+<P>You can pass NULL in the <I>hWnd</I> parameter to pass the current foreground window handle to DirectSound. However, do not assume that the application window will be in the foreground during initialization. It is best to pass the top-level application window handle.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+
+	<LI><A HREF="_dx_migrating_from_ports_to_audiopaths_dxaudio.htm">Migrating from Ports to Audiopaths</A></LI>
+</UL>
+
+</BODY>
+</HTML>

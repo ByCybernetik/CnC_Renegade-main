@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Blocking a Denied Request (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="blockingadeniedrequestc"></A><SUP></SUP>Blocking a Denied Request (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>In this version of Microsoft TV Technologies, the application is responsible for enforcing conditional access, although service providers can also physically scramble the signal.</P>
+
+<P>When a policy adds a denial to the active request, the CA Manager fires an <A HREF="_icamanagereventsrequestdenialadded.htm"><B>_ICAManagerEvents::RequestDenialAdded</B></A> event. If the denial is transient, ignore it. Otherwise, block the user from viewing the request; for example, hide the Video Control or place a bitmap over the video window, and mute the volume. Actually stopping or pausing the Video Control is not recommended, because some policies might require information from the program stream. </P>
+
+<P>The first parameter to the <B>RequestDenialAdded</B> event is a pointer to the <A HREF="icarequestinterface.htm"><B>ICARequest</B></A> interface. Call the <A HREF="icarequestget_denials.htm"><B>ICARequest::get_Denials</B></A> method to obtain the denials collection for the request. Then call the <A HREF="icadenialsget_countdenied.htm"><B>ICADenials::get_CountDenied</B></A> method. This method returns the number of non-transient denials in the collection. Block the request if the count is greater than zero.</P>
+
+<P>When a denial changes state from transient to active, or vice versa, the CA Manager fires an <A HREF="_icamanagereventsdenialstatechanged.htm"><B>_ICAManagerEvents::DenialStateChanged</B></A> event. When a policy removes a denial, the CA Manager fires an <A HREF="_icamanagereventsrequestdenialremoved.htm"><B>_ICAManagerEvents::RequestDenialRemoved</B></A> event. In both cases, check the number of non-transient denials that remain.</P>
+
+<P>The following code example implements a <B>RequestDenialAdded</B> event handler: </P>
+
+<PRE class=syntax><CODE>// Forward declares:
+bool IsRequestDenied(ICARequest *pReq); 
+HRESULT ShowBitmap(IMSVidCtl *pVideoControl, WORD nID);
+
+// Event handler:
+void __stdcall OnRequestDenied(ICARequest *pReq, ICADenial *pDenial, long cCount)
+{
+    if (IsRequestDenied(pReq))
+    {
+        // Put a bitmap over the video window.
+        ShowBitmap(m_pVidControl, IDB_DENIED);
+    }
+}
+
+bool IsRequestDenied(ICARequest *pReq)
+{
+    bool fDenied = false;
+    long cDenied = 0;
+    CComPtr&lt;ICADenials&gt; pDenials;
+    HRESULT hr = pReq-&gt;get_Denials(&amp;pDenials);
+    if (SUCCEEDED(hr))
+    {
+        pDenials-&gt;get_CountDenied(&amp;cDenied);
+        if (SUCCEEDED(hr))
+        {
+            fDenied = (cDenied &gt; 0);
+        }
+    }
+    return fDenied;
+}
+</CODE></PRE>
+
+<P>This example assumes that ShowBitmap is a function that places a bitmap image over the video window. For more information, see <A HREF="mixinganimageontothevideowindow.htm">Mixing an Image Onto the Video Window in C++</A>.</P>
+
+</BODY>
+</HTML>

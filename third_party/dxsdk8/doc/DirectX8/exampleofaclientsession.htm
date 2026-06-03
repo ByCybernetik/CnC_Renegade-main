@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Example of a Client Session</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="exampleofaclientsession"></A><SUP></SUP>Example of a Client Session</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>In a traditional player application, the user selects a file and presses a "Play" button, and no other interaction is required. Conditional access requires more sophisticated interactions with the user. Any policy might impose a denial at any time. If a request is denied, the application must present a list of denials and tolls, and enable the user to select tolls for payment. Secondary denials complicate the situation: When a toll has a secondary denial, the application should display the toll, but disable payment until the user resolves the denial. </P>
+
+<P>The following is a typical application scenario:
+
+<OL>
+	<LI>The user starts the application. The Video Control creates and initializes the CA Manager. The CA Manager loads persistent policies from storage.</LI>
+
+	<LI>The user tunes to a station. The Video Control creates a tune request and builds the filter graph. As DirectShow filters are added to the graph, they might create additional policies.</LI>
+
+	<LI>The CA Manager iterates through the policies, giving each policy an opportunity to block the request. Each policy can add denials and tolls to the request or to stream components. These actions trigger events, which the application catches. </LI>
+
+	<LI>If the application receives a request-denied event, it blocks the user from watching the program. It can do this by hiding the video window, placing a large bitmap over the window, or any similar technique.&nbsp; </LI>
+
+	<LI>The application displays a list of denials and tolls. </LI>
+
+	<LI>The user selects one or more tolls and attempts to pay them. Each toll implements a mechanism for paying the toll. Typically the toll displays a dialog box or some other user interface in the process.</LI>
+
+	<LI>When the user pays a toll, the CA Manager removes the denial and fires an event.</LI>
+
+	<LI>When the application receives a denial-removed event, it checks whether any more denials are pending. If not, it displays the video.</LI>
+</OL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IGraphConfig::SetFilterFlags</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="igraphconfigsetfilterflags"></A><SUP></SUP>IGraphConfig::SetFilterFlags</H3>
+
+<P>The <B>SetFilterFlags</B> method sets a filter's configuration information.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetFilterFlags(
+</B>  <B>IBaseFilter</B> <B>*</B><I>pFilter</I><B>,</B>
+  <B>DWORD</B> <I>dwFlags</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pFilter</I></P>
+
+<P class=indent>[in] Pointer to a filter in the filter graph.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>[in] Value specifying the new configuration flags. Must be one of the following values. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Zero</TD>
+<TD width=50%>No flags set.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_FILTER_FLAGS_REMOVABLE</TD>
+<TD width=50%>The filter is removable during a dynamic reconnection. For more information, see Remarks.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the following <B>HRESULT</B> values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>Null pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_INVALIDARG</TD>
+<TD width=51%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_NOT_IN_GRAPH</TD>
+<TD width=51%>The filter is not in the graph.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The AM_FILTER_FLAGS_REMOVABLE flag changes the behavior of the <A HREF="igraphconfigreconnect.htm"><B>IGraphConfig::Reconnect</B></A> method. The <B>Reconnect</B> method performs a dynamic reconnection between two pins. If the caller specifies one pin, but leaves the other pin unspecified, <B>Reconnect</B> searches upstream or downstream from the specified pin to find a suitable match. By default, however, the search fails if it reaches a filter that was added to the graph by means of the <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A> method. To override this behavior, call <B>SetFilterFlags</B> and set the AM_FILTER_FLAGS_REMOVABLE flag on the filter.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="igraphconfiginterface.htm"><B>IGraphConfig</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Custom Guide Store Objects (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="customguidestoreobjectsc"></A><SUP></SUP>Custom Guide Store Objects (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>The Guide Store is fully extensible. Applications can define their own object types and store these in the repository.</P>
+
+<P>Custom objects can be generic objects that do not have unique methods or data. To create a collection of such objects, first retrieve a top-level collection of objects by calling <A HREF="iguidestoreget_objects.htm"><B>IGuideStore::get_Objects</B></A>. You can now add objects to this collection by calling <A HREF="iobjectsget_addnew.htm"><B>IObjects::get_AddNew</B></A>. </P>
+
+<P>A generic object is not useful until you attach data to it, which can be done by adding metaproperties. To associate metaproperties with an object, retrieve the metaproperties of the generic object by using <A HREF="iguidestoreget_metapropertiesof.htm"><B>IGuideStore::get_MetaPropertiesOf</B></A>. Add an existing MetaProperty object to this collection by using <A HREF="imetapropertiesadd.htm"><B>IMetaProperties::Add</B></A>, or create a new, initialized MetaProperty by using <A HREF="imetapropertiesget_addnew.htm"><B>IMetaProperties::get_AddNew</B></A>. </P>
+
+<P>The following sample code creates a generic object to represent a writer, and assigns the writer's name as a metaproperty. For simplicity, error-checking is omitted.</P>
+
+<PRE class=syntax><CODE>void MakeNewWriter(VARIANT varName)
+{
+    HRESULT hr;
+ 
+  // Create or retrieve the MetaPropertyType.
+ 
+  IMetaPropertyType* pMPType;
+  IMetaPropertySets* pMPSets;
+  hr = g_pGuideStore-&gt;get_MetaPropertySets(&amp;pMPSets);
+  hr = pMPSets-&gt;get_Lookup(_bstr_t("Writer.Name"), &amp;pMPType);
+ 
+  // Create a metaproperty of that type. If you don't need to
+  // ensure that the new generic object is unique, you can skip
+  // this step and add the metaproperty to the object later by 
+  // using IMetaProperties::get_AddNew instead of 
+  // IMetaProperties::Add.
+  
+  IMetaProperty* pMP;
+  hr = pMPType-&gt;get_New(0, varName, &amp;pMP);
+ 
+  // Get the collection of all objects.
+ 
+  IObjects* pAllObjects;
+  hr = g_pGuideStore-&gt;get_Objects(&amp;pAllObjects);
+
+  // See if an object with the metaproperty already exists.
+
+  IObjects* pMatchingObjects;
+  hr = pAllObjects-&gt;get_ItemsWithMetaProperty(
+          pMP, &amp;pMatchingObjects);
+  long count;
+  hr = pMatchingObjects-&gt;get_Count(&amp;count);
+  pMatchingObjects-&gt;Release();
+
+  // If it doesn't, create it and give it the metaproperty.
+
+  if (count == 0)
+  {
+    // Create a generic object.
+ 
+    IUnknown* pUnkWriter;
+    hr = pAllObjects-&gt;get_AddNew(&amp;pUnkWriter);
+ 
+    // Get a collection of the metaproperties of the new object.
+    // This is an empty collection.
+    
+    IMetaProperties* pMPs;
+    hr = g_pGuideStore-&gt;get_MetaPropertiesOf(pUnkWriter, &amp;pMPs);
+      pUnkWriter-&gt;Release();
+
+    // Add the writer's name to the object's collection 
+    // of metaproperties.
+ 
+    hr = pMPs-&gt;Add(pMP);
+    pMPs-&gt;Release();
+ 
+  }
+  // Clean up.
+ 
+  pAllObjects-&gt;Release();
+  pMPType-&gt;Release();
+  pMP-&gt;Release();
+  pMPSets-&gt;Release();
+
+} 
+</CODE></PRE>
+
+<P>Custom objects can also be application-defined COM objects. To create a collection of such objects, pass the class GUID (CLSID) to <B>IObjects::get_ItemsWithType</B>. The object must be aggregable, and if it contains persistent data, it must support either <B>IPersistStream</B> or <B>IPersistPropertyBag</B>. If persistence is handled by <B>IPersistPropertyBag</B>, data is stored as metaproperties and can be accessed by standard Guide Store methods. The name of the MetaPropertySet is the CLSID of the object, and the name of the MetaPropertyType is the name of the property as set by <B>IPropertyBag::Write</B>.</P>
+
+<P>You can also create custom collections for custom objects. To associate the collection class with an object class, register the CLSID of the collection as the "CollectionCLSID" value in the registry key of the object under HKEY_CLASSES_ROOT/CLSID/&lt;<I>clsid</I>&gt;, where &lt;<I>clsid</I>&gt; is the CLSID of the objects in the collection.</P>
+
+</BODY>
+</HTML>

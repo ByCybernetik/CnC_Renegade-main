@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MSYUV Color Space Converter Codec</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="msyuvcolorspaceconvertercodec"></A><SUP></SUP>MSYUV Color Space Converter Codec</H1>
+
+<P>MSYUV is a YUV-to-RGB color space converter codec. It enables playback of video source data in YUV formats on clients whose video display adapter cannot be used for YUV-to-RGB conversions in hardware. The codec participates in filter graphs through the <A HREF="avidecompressorfilter.htm">AVI Decompressor</A> wrapper filter.</P>
+
+<P>Digital conferencing cameras with 1394 or USB interfaces can produce image data in various YUV formats. If the display hardware does not support on-board YUV-to-RGB conversion, or if the hardware conversion capability cannot be used for some other reason, then the YUV image data must be converted to RGB format before it is sent to the Video Renderer.</P>
+
+<P>When building the filter graph, if the Graph Builder detects a YUV format in an output pin's media type, it will insert the AVI Decompressor into the graph and the AVI Decompressor will then load the MSYUV codec and configure it initially to perform the conversion to RGB. After the graph first transitions to a run or paused state, the Video Renderer filter can detect whether the video display adapter can perform the conversion in hardware. If it can, then the AVI Decompressor is notified and it reconfigures MSYUV to operate in "pass-through mode," which causes the codec to skip the conversion and copy the YUV image data directly onto a DirectDraw overlay surface in video memory.</P>
+
+<P>MSYUV converts packed YUV formats to RGB, as shown in the following list: 
+
+<UL type=disc>
+	<LI>UYVY to RGB16, RGB8 </LI>
+
+	<LI>YUY2 to RGB16, RGB8 </LI>
+
+	<LI>YVYU to RGB16, RGB8 </LI>
+</UL>
+
+<P class=indent><B>Note&nbsp;&nbsp;&nbsp;</B>On Microsoft® Windows XP® Home Edition and Windows XP Professional, MSYUV also supports conversions to RGB24 and RGB32 formats.</P>
+
+<P>For filter details, see <A HREF="avidecompressorfilter.htm">AVI Decompressor</A>.</P>
+
+</BODY>
+</HTML>

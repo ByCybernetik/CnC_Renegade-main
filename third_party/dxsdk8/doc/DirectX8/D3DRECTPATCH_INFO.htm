@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>D3DRECTPATCH_INFO</TITLE>
+<META NAME="MS-HAID" CONTENT="d3drectpatch_info_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Structures (Graphics)">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3drectpatch_info_graphics"></A>D3DRECTPATCH_INFO</H1>
+
+<P>Describes a rectangular high-order patch.</P>
+
+<PRE class=syntax>typedef struct _D3DRECTPATCH_INFO {
+    UINT                StartVertexOffsetWidth;
+    UINT                StartVertexOffsetHeight;
+    UINT                Width;
+    UINT                Height;
+    UINT                Stride;
+    D3DBASISTYPE        Basis;
+    D3DORDERTYPE        Order;
+} D3DRECTPATCH_INFO;
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>StartVertexOffsetWidth</B></DT>
+
+<DD>Starting vertex offset width, in number of vertices. </DD>
+
+<DT><B>StartVertexOffsetHeight</B></DT>
+
+<DD>Starting vertex offset height, in number of vertices. </DD>
+
+<DT><B>Width</B></DT>
+
+<DD>Width of each patch, in number of vertices. </DD>
+
+<DT><B>Height</B></DT>
+
+<DD>Height of each patch, in number of vertices. </DD>
+
+<DT><B>Stride</B></DT>
+
+<DD>The stride is a width of the imaginary 2-dimensional vertex array, which occupies the same space as the vertex buffer. See the diagram below for an example.</DD>
+
+<DT><B>Basis</B></DT>
+
+<DD>Member of the <A HREF="../Enums/d3dbasistype.htm"><B>D3DBASISTYPE</B></A> enumerated type, defining the basis type for the rectangular high-order patch.</DD>
+
+
+<TABLE>
+<TR> <TH>Value</th> <TH>Order Supported</th> <TH>Width and Height</th> </tr>
+<TR> <TD>D3DBASIS_BEZIER</tD> <Td>Linear, Cubic and Quintic</td> <TD>Width = Height = (DWORD)order + 1</td> </tr>
+<TR> <TD>D3DBASIS_BSPLINE</tD> <Td>Linear, Cubic and Quintic</td>  <TD>Width = Height > (DWORD)order</td> </tr>
+<TR> <TD>D3DBASIS_INTERPOLATE</tD> <Td>Cubic</td>  <TD>Width = Height > (DWORD)order</td> </tr>
+</table>
+
+<DT><B>Order</B></DT>
+
+<DD>Member of the <A HREF="../Enums/d3dordertype.htm"><B>D3DORDERTYPE</B></A> enumerated type, defining the order type for the rectangular high-order patch.
+</DD>
+
+
+</DL>
+
+<H4>Remarks</H4>
+
+<P>To render a stream of individual rectangular patches (non-mosaic), you should interpret your geometry as a long narrow (1 &times; N) rectangular patch. The <B>D3DRECTPATCH_INFO</B> structure for such a strip (cubic bézier) would be set up in the following manner.</P>
+
+<PRE>D3DRECTPATCH_INFO RectInfo;
+
+RectInfo.Width = 4;
+RectInfo.Height= 4;
+RectInfo.Stride= 4;
+RectInfo.Basis =  D3DBASIS_BEZIER;
+RectInfo.Order =  D3DORDER_CUBIC;
+RectInfo.StartVertexOffsetWidth = 0;
+RectInfo.StartVertexOffsetHeight = 4*i;  // The variable i is the index of the patch you want to render.
+</PRE>
+
+<p>The following diagram identifies the parameters that specify a rectangle patch.</p>
+<IMG SRC="../../../../../Art/HOP_rectpatch.gif" alt="Parameters that specify a rectangle patch.">
+
+<p>Each of the vertices in the vertex buffer is shown as a black dot. In this case, the vertex buffer has 20 vertices in it, 16 of which are in the rectangle patch. The stride is the number of vertices in the width of the vertex buffer, in this case 5. The "x" offset to the first vertex is called the StartIndexVertexWidth and is 1 in this case. The "y" offset to the first patch vertex is called the StartIndexVertexHeight and is 0 in this case.</p>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8types.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../Interfaces/IDirect3DDevice8/drawrectpatch.htm"><B>IDirect3DDevice8::DrawRectPatch</B></A></P>
+
+</BODY>
+</HTML>

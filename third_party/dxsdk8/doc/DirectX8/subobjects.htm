@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Subobjects</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="subobjects"></A><SUP></SUP>Subobjects</H3>
+
+<P>Sources, effects, and transitions have internal pointers to other COM objects, called <I>subobjects</I>. The subobject performs the actual work of the object. The subobject of a source is the component that creates the video or audio data. The subobject of an effect or transition is the component that transforms the data; for example, in a video effect, it creates the visual effect in the video stream.</P>
+
+<P>The type of subobject depends on the type of object:
+
+<UL type=disc>
+	<LI><B>Source:</B> Any DirectShow source filter or parser filter that supports seeking and produces a format that DES supports. (It can be a compressed format if DirectShow filters exist to decode it.)</LI>
+
+	<LI><B>Effect:</B> For video, any 2-D one-input Microsoft® DirectX® Transform object. For audio, any DirectShow audio effect filter.</LI>
+
+	<LI><B>Transition:</B> For video, any 2-D two-input DirectX Transform object. Audio does not support transitions.</LI>
+</UL>
+
+<P>Groups, compositions, and tracks do not have subobjects.</P>
+
+<P>The application does not directly set the subobject pointer. For effects and transitions, the application calls the <A HREF="iamtimelineobjsetsubobjectguid.htm"><B>IAMTimelineObj::SetSubObjectGUID</B></A> method to specify the GUID of the subobject. For source objects, an application typically calls the <A HREF="iamtimelinesrcsetmedianame.htm"><B>IAMTimelineSrc::SetMediaName</B></A> to specify the name of a source file. However, the <B>SetSubObjectGUID</B> method can also be used for source objects, to specify the class identifier (CLSID) of a filter.</P>
+
+<P>For more information, see <A HREF="workingwithsources.htm">Working with Sources</A> and <A HREF="workingwitheffectsandtransitions.htm">Working with Effects and Transitions</A>.</P>
+
+</BODY>
+</HTML>

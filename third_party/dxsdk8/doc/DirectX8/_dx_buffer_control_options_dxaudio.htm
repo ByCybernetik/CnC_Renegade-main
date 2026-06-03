@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Buffer Control Options</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_buffer_control_options_dxaudio"></A><SUP></SUP>Buffer Control Options</H3>
+
+<P>When creating a sound buffer, your application must specify the control options needed for that buffer. This is done with the <B>dwFlags</B> member of the <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A> structure, which can contain one or more DSBCAPS_CTRL* flags. </P>
+
+<P>The following controls are available:
+
+<UL type=disc>
+	<LI>3-D properties</LI>
+
+	<LI>Effects</LI>
+
+	<LI>Frequency</LI>
+
+	<LI>Pan</LI>
+
+	<LI>Volume</LI>
+
+	<LI>Position notification</LI>
+</UL>
+
+<P>To obtain the best performance on all sound cards, your application should specify only control options it will use.</P>
+
+<P>DirectSound uses the control options in determining whether hardware resources can be allocated to sound buffers. For example, a device might support hardware buffers but provide no pan control on those buffers. In this case, DirectSound would use hardware acceleration only if the DSBCAPS_CTRLPAN flag was not specified.</P>
+
+<P>Note that certain combinations of controls are not allowed. For example, pan and 3-D are mutually exclusive. </P>
+
+<P>If your application attempts to use a control that a buffer lacks, the method call fails. For example, if you attempt to change the volume by using the <A HREF="_dx_idirectsoundbuffer8_setvolume_dxaudio.htm"><B>IDirectSoundBuffer8::SetVolume</B></A> method, the method can succeed only if the DSBCAPS_CTRLVOLUME flag was specified when the buffer was created. Otherwise the method fails and returns the <A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_controlunavail_dxaudio">DSERR_CONTROLUNAVAIL</A> error code.</P>
+
+<P>See also <A HREF="_dx_playback_controls_dxaudio.htm">Playback Controls</A>.</P>
+
+</BODY>
+</HTML>

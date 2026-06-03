@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Obtaining the CA Manager (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="obtainingthecamanagerc"></A><SUP></SUP>Obtaining the CA Manager (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>Conditional access is a Video Control feature. The feature object coclass is <A HREF="msvidcagseg.htm"><B>MSVidCAGSeg</B></A>; this object aggregates the CA Manager object and exposes the <A HREF="icamanagerinterface.htm"><B>ICAManager</B></A> interface through it. The Video Control always activates this feature; when you set up the active features, you do not have to specify the CA feature explicitly, because the Video Control automatically adds it to the active features collection. </P>
+
+<P>Always obtain the CA feature from the <I>active</I> features collection, never from the <I>available</I> features collection. Otherwise, you will obtain the wrong instance and not receive events correctly. However, this rule brings out a potential pitfall: If you do not specify any active features, the active features collection defaults to NULL. In that case, the Video Control creates a new features collection when the application builds or runs the filter graph. To avoid errors, obtain the CAManager <I>after</I> building the graph. </P>
+
+<P>To locate the feature, iterate through the collection, and either query for <B>ICAManager</B> or call <A HREF="imsviddeviceget__classid.htm"><B>IMSVidDevice::get__ClassID</B></A> to compare the CLSID, as shown in the following code example:</P>
+
+<PRE class=syntax><CODE>HRESULT MyControlContainer::FindCA()
+{
+    HRESULT hr = S_OK;
+    CComPtr&lt;IMSVidFeatures&gt; pFeatures;
+    CComQIPtr&lt;ICAManager&gt; pCAM;
+
+    // Get the active features collection.
+    hr = m_pVidControl-&gt;get_FeaturesActive(&amp;pFeatures);
+    if (SUCCEEDED(hr))
+    {
+        // Iterate through the collection.
+        long lCount = 0;
+        pFeatures-&gt;get_Count(&amp;lCount);
+        for (long ix = 0; ix &lt; lCount; ix++)
+        {
+            CComPtr&lt;IMSVidFeature&gt; pFeature;
+            CComVariant var(ix);
+            hr =  pFeatures-&gt;get_Item(var, &amp;pFeature);
+            if (SUCCEEDED(hr))
+            {
+                pCAM = pFeature;  // Implicit QI.
+                if (pCAM)
+                {
+                    // Found it. Store it in a class member variable.
+                    m_pCAManager = pCAM;
+                    break;
+                }
+                /* Or, you can search by CLSID:
+                GUID clsid;
+                hr = pFeature-&gt;get__ClassID(&amp;clsid);
+                if (clsid == __uuidof(MSVidCAGSeg))
+                    pFeature.QueryInterface(&amp;m_pCAManager); 
+                */
+            }
+        }
+    }
+    return (pCAM ? S_OK : E_FAIL);
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

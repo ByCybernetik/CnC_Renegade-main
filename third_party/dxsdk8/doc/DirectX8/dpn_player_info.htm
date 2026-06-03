@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPN_PLAYER_INFO</TITLE>
+<META NAME="MS-HAID" CONTENT="dpn_player_info_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectPlay)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpn_player_info_dplay"></A>DPN_PLAYER_INFO</H1>
+
+<P>Describes static player information. </P>
+
+<PRE class=syntax>typedef struct _DPN_PLAYER_INFO{
+    DWORD  dwSize;
+    DWORD  dwInfoFlags;
+    PWSTR  pwszName;
+    PVOID  pvData;
+    DWORD  dwDataSize;
+    DWORD  dwPlayerFlags;
+} DPN_PLAYER_INFO, *PDPN_PLAYER_INFO;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Variable of type <B>DWORD</B> describing the size of this structure.</DD>
+
+<DT><B>dwInfoFlags</B></DT>
+
+<DD>Variable of type <B>DWORD</B> containing flags that specify the type of information contained in this structure. When a <B>GetPlayerInfo</B> method returns, the <B>dwInfoFlags</B> member of the <B>DPN_PLAYER_INFO</B> will always have both flags set, even if the corresponding pointers are set to NULL. These flags are used when calling <A HREF="../Ifaces/IDirectPlay8Peer/idirectplay8peer_setpeerinfo.htm"><B>IDirectPlay8Peer::SetPeerInfo</B></A><B>, </B>to notify Microsoft&reg; DirectPlay&reg; which values have changed.
+
+<DL>
+<DT>DPNINFO_NAME</DT>
+
+<DD>The <B>pwszName</B> member contains valid data.</DD>
+
+<DT>DPNINFO_DATA</DT>
+
+<DD>The <B>pvData</B> member contains valid data.</DD>
+</DL>
+</DD>
+
+<DT><B>pwszName</B></DT>
+
+<DD>Pointer to a variable of type <B>PWSTR</B> specifying the Unicode name of the player.</DD>
+
+<DT><B>pvData</B></DT>
+
+<DD>Pointer to the data describing the player.</DD>
+
+<DT><B>dwDataSize</B></DT>
+
+<DD>Variable of type <B>DWORD</B> that specifies the size of the data contained in the <B>pvData</B> member.</DD>
+
+<DT><B>dwPlayerFlags</B></DT>
+
+<DD>Variable of type <B>DWORD</B> that may contain one of the following flags.
+
+<DL>
+<DT>DPNPLAYER_LOCAL</DT>
+
+<DD>This information is for the local player.</DD>
+
+<DT>DPNPLAYER_HOST</DT>
+
+<DD>This player is the host for the application.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>When using this structure in the <A HREF="../Ifaces/IDirectPlay8Peer/idirectplay8peer_getpeerinfo.htm"><B>IDirectPlay8Peer::GetPeerInfo</B></A> and <A HREF="../Ifaces/IDirectPlay8Server/idirectplay8server_getclientinfo.htm"><B>IDirectPlay8Server::GetClientInfo</B></A> methods, <B>dwInfoFlags</B> must be set to 0.</P>
+
+<p>When using this structure in the <a href="../Ifaces/IDirectPlay8Client/idirectplay8client_setclientinfo.htm">IDirectPlay8Client::SetClientInfo</a>, <a href="../Ifaces/IDirectPlay8Peer/idirectplay8peer_setpeerinfo.htm">IDirectPlay8Peer::SetPeerInfo</a>, or <a href="../Ifaces/IDirectPlay8Server/idirectplay8server_setserverinfo.htm">IDirectPlay8Server::SetServerInfo</a> methods, <B>dwPlayerFlags</B> should be set to zero.</p>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

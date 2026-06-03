@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Building DirectX Audio Projects</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_building_directx_audio_projects_dxaudio"></A><SUP></SUP>Building DirectX Audio Projects</H1>
+
+<P>Projects need to include the Dmusici.h header file, which contains declarations for the DirectMusic performance layer. Including this file will bring in three other essential headers: 
+
+<UL type=disc>
+	<LI>Dmusicc.h: declarations for the core layer of DirectMusic </LI>
+
+	<LI>Dmerr.h: DirectMusic return values</LI>
+
+	<LI>Dsound.h: the DirectSound API</LI>
+</UL>
+
+<P>Dmusicf.h contains file structures and defines, and is needed only for applications such as music-authoring tools that work directly with files and don't rely solely on the loaders built into DirectMusic. </P>
+
+<P>Dmksctrl.h contains declarations for the <A HREF="_dx_ikscontrol_dxaudio.htm"><B>IKsControl</B></A> interface used for port property sets. You do not need this file if you have the Ksproxy.h and Ks.h files.</P>
+
+<P>Dmplugin.h contains declarations for the <A HREF="_dx_idirectmusictool8_dxaudio.htm"><B>IDirectMusicTool8</B></A> and <A HREF="_dx_idirectmusictrack8_dxaudio.htm"><B>IDirectMusicTrack8</B></A> interfaces, which are implemented by add-ons for advanced applications that need specialized message-processing tools and track types. Most applications do not use this part of the DirectMusic API. </P>
+
+<P>If you are using the DirectSound API directly and want to be able to use helper functions such as <A HREF="_dx_directsoundcreate8_dxaudio.htm"><B>DirectSoundCreate8</B></A>, be sure to link to Dsound.lib and include the appropriate folder in the library search path.</P>
+
+<P>You must also ensure that your application has access to the GUIDs used by DirectX Audio. Define INITGUID before all other preprocessor directives, or link to Dxguid.lib. </P>
+
+<P>DirectX Audio uses the multithreading capabilities of the Windows 32-bit operating system. Multithreading allows DirectX to generate, process, and synthesize music in the background while your application is accomplishing other tasks. You should develop your project with multithreading in mind. If nothing else, be sure to link with the multithreaded libraries.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Loading a Graph From an External Process</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="loadingagraphfromanexternalprocess"></A><SUP></SUP>Loading a Graph From an External Process</H1>
+
+<P>In Microsoft® Windows® 2000 and Microsoft Windows XP Home Edition and Windows XP Professional, GraphEdit can load a filter graph created by an external process. With this feature, you can see exactly what filter graph your application builds, with only a minimal amount of additional code in your application.</P>
+
+<P class=indent><B>Note</B>&nbsp;&nbsp;&nbsp;This feature requires Windows 2000, Windows XP Home Edition or Windows XP Professional.</P>
+
+<P>The application must register the filter graph instance in the Running Object Table (ROT). The ROT is a globally accessible look-up table that keeps track of running objects. Objects are registered in the ROT by moniker. To connect to the graph, GraphEdit searches the ROT for monikers whose display name matches a particular format:</P>
+
+<PRE class=syntax><CODE>!FilterGraph <I>X</I> pid <I>Y</I>
+</CODE></PRE>
+
+<P><I>X</I> and <I>Y</I> are hexadecimal numbers, representing the address of the filter graph and the process id, respectively.</P>
+
+<P>When your application first creates the filter graph, call the following function:</P>
+
+<PRE class=syntax><CODE>HRESULT AddToRot(IUnknown *pUnkGraph, DWORD *pdwRegister) 
+{
+    IMoniker * pMoniker;
+    IRunningObjectTable *pROT;
+    if (FAILED(GetRunningObjectTable(0, &amp;pROT))) {
+        return E_FAIL;
+    }
+    WCHAR wsz[256];
+    wsprintfW(wsz, L"FilterGraph %08x pid %08x", (DWORD_PTR)pUnkGraph, GetCurrentProcessId());
+    HRESULT hr = CreateItemMoniker(L"!", wsz, &amp;pMoniker);
+    if (SUCCEEDED(hr)) {
+        hr = pROT-&gt;Register(0, pUnkGraph, pMoniker, pdwRegister);
+        pMoniker-&gt;Release();
+    }
+    pROT-&gt;Release();
+    return hr;
+}
+</CODE></PRE>
+
+<P>This function creates a moniker and a new ROT entry for the filter graph. The first parameter is a pointer to the filter graph. The second parameter receives a value that identifies the new ROT entry. Before the application releases the filter graph, call the following function to remove the ROT entry. The <I>pdwRegister</I> parameter is the identifier returned by the AddToRot function.</P>
+
+<PRE class=syntax><CODE>void RemoveFromRot(DWORD pdwRegister)
+{
+    IRunningObjectTable *pROT;
+    if (SUCCEEDED(GetRunningObjectTable(0, &amp;pROT))) {
+        pROT-&gt;Revoke(pdwRegister);
+        pROT-&gt;Release();
+    }
+}
+</CODE></PRE>
+
+<P>The following code example shows how to call these functions. In this example, the code that adds and removes ROT entries is conditionally compiled, so that it is included only in debug builds.</P>
+
+<PRE class=syntax><CODE>IGraphBuilder *pGraph;
+DWORD dwRegister;
+    
+// Create the filter graph manager.
+CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC_SERVER,
+                        IID_IGraphBuilder, (void **)&amp;pGraph);
+#ifdef _DEBUG
+hr = AddToRot(pGraph, &amp;dwRegister);
+#endif
+
+// Rest of the application (not shown).
+
+#ifdef _DEBUG
+RemoveFromRot(dwRegister);
+#endif
+pGraph-&gt;Release();
+</CODE></PRE>
+
+<P>To view the filter graph in GraphEdit, run your application and GraphEdit at the same time. In the GraphEdit <B>File</B> menu, click <B>Connect</B>. In the <B>Connect To Graph</B> dialog box, select the process id (pid) of your application and click <B>OK</B>. GraphEdit loads the filter graph and displays it. Don't use any other GraphEdit features on this graph&#0151;it might cause unexpected results. For example, don't add or remove filters, or stop and start the graph. Close GraphEdit before exiting your application.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Your application might hit various asserts when it exits. You can ignore these.</P>
+
+<P>The following illustration shows the <B>Connect To Graph</B> dialog box.</P>
+
+<P><IMG SRC="gedit_spy.gif" ALT="Connect to graph " BORDER=0></P>
+
+<P>When GraphEdit loads the graph, it executes in the context of the target application. Therefore, GraphEdit might block because it is waiting for the thread. For example, this can occur if you are stepping through your code in the debugger. </P>
+
+</BODY>
+</HTML>

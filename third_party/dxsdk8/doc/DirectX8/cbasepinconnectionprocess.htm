@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBasePin Connection Process</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasepinconnectionprocess"></A><SUP></SUP>CBasePin Connection Process</H3>
+
+<P>The Filter Graph Manager initiates all pin connections. When two pins connect, one pin is the <I>connecting</I> pin and the other is the <I>receiving</I> pin. The Filter Graph Manager calls the connecting pin's <A HREF="ipinconnect.htm"><B>IPin::Connect</B></A> method. It specifies the receiving pin and possibly a media type for the connection. The connecting pin completes the connection by calling the receiving pin's <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A> method. The receiving pin can accept or reject the connection.</P>
+
+<P>If the Filter Graph Manager specifies a media type, the pins try to connect with that type. Otherwise, the pins negotiate the type. If they cannot agree on a type, the connection fails. The Filter Graph Manager may also specify a <I>partial</I> media type, with the value GUID_NULL for the major type, subtype, or format. The pins try to match whichever portions of the media type are specified, and GUID_NULL acts as a wildcard.</P>
+
+<P>In the Microsoft® DirectShow® implementation, the connecting pin is always an output pin, and the receiving pin is always an input pin.</P>
+
+<P class=blue><B>How CBasePin Implements IPin::Connect</B></P>
+
+<P>The <A HREF="cbasepinconnect.htm"><B>CBasePin::Connect</B></A> method starts by verifying that the pin can accept a connection. For example, it checks that the pin is not already connected. Then it delegates the rest of the connection process to <A HREF="cbasepinagreemediatype.htm">AgreeMediaType</A>, a protected class method. Everything that follows is performed by <B>AgreeMediaType</B>.</P>
+
+<P>If the media type is fully specified, the pin calls the <A HREF="cbasepinattemptconnection.htm">AttemptConnection</A> method. Otherwise, the pin tries media types in the following order:
+
+<OL>
+	<LI>The receiving pin's preferred types.</LI>
+
+	<LI>The connecting pin's preferred types.</LI>
+</OL>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>You can reverse the order by setting the <A HREF="cbasepinm_btrymytypesfirst.htm"><B>CBasePin::m_bTryMyTypesFirst</B></A> flag to TRUE.</P>
+
+<P>In each case, the pin calls <A HREF="ipinenummediatypes.htm"><B>IPin::EnumMediaTypes</B></A>, which retrieves an enumerator object. It passes the enumerator object to the <A HREF="cbasepintrymediatypes.htm"><B>CBasePin::TryMediaTypes</B></A> method. This method loops through all the media types provided by the enumerator, and calls <B>AttemptConnection</B> with each type.</P>
+
+<P>Within the <B>AttemptConnection</B> method, the connecting pin calls the following methods:
+
+<UL type=disc>
+	<LI><A HREF="cbasepincheckconnect.htm"><B>CBasePin::CheckConnect</B></A>: Checks whether the receiving pin is suitable.</LI>
+
+	<LI><A HREF="cbasepincheckmediatype.htm"><B>CBasePin::CheckMediaType</B></A>: Validates the media type.</LI>
+
+	<LI><A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A> (on the receiving pin): Determines whether the receiving pin accepts the connection.</LI>
+
+	<LI><A HREF="cbasepincompleteconnect.htm"><B>CBasePin::CompleteConnect</B></A>: Completes the connection.</LI>
+</UL>
+
+<P>Note the following:
+
+<UL type=disc>
+	<LI><B>CheckConnect</B> is a virtual method. In the base class, it checks whether the pin directions are compatible. Output pins can connect only to input pins, and vice versa. A derived class might override this method to perform other checks. For example, it might query the other pin for an interface, and reject any pins that do not support the interface.</LI>
+
+	<LI><B>CheckMediaType</B> is a pure virtual method, which the derived class must implement.</LI>
+
+	<LI><B>CompleteConnect</B> is a virtual method that does nothing in the base class. Derived classes can override this method to perform any additional work needed to complete the connection, such as deciding a memory allocator.</LI>
+</UL>
+
+<P>If any of these steps fails, the pin calls the <A HREF="cbasepinbreakconnect.htm"><B>CBasePin::BreakConnect</B></A> method to undo whatever steps were taken by <B>CheckConnect</B>.</P>
+
+<P>On the receiving side, <B>ReceiveConnection</B> calls the receiving pin's <B>CheckConnect</B>, <B>CheckMediaType</B>, and <B>CompleteConnect</B> methods. If any of these fail, the connection attempt also fails.</P>
+
+</BODY>
+</HTML>

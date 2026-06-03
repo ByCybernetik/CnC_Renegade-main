@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Containers</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_containers_dxaudio"></A><SUP></SUP>Containers</H1>
+
+<P>Containers are objects representing files that contain various objects. A container file might hold all the data necessary for a performance, including segments, <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>styles</U></a></nobr>, and <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> collections. Container files are typically created in DirectMusic Producer. Containers can also exist within segment and script files.</P>
+
+<P>You load a container like any other object, using <A HREF="_dx_idirectmusicloader8_getobject_dxaudio.htm"><B>IDirectMusicLoader8::GetObject</B></A>. This method makes all objects in the container known to the loader, so that you can then use <B>GetObject</B> to retrieve them by name or GUID.</P>
+
+<P>After you have obtained the <A HREF="_dx_idirectmusiccontainer8_dxaudio.htm"><B>IDirectMusicContainer8</B></A> interface, you can enumerate the objects in the container by using <A HREF="_dx_idirectmusiccontainer8_enumobject_dxaudio.htm"><B>IDirectMusicContainer8::EnumObject</B></A>.</P>
+
+<P>The following sample function loads a container, retrieves a segment from it by name, and returns an <B>IDirectMusicSegment</B> interface. For purposes of demonstration, the container object is created and released within the function; in practice, this should be done only once during the life of the application, to prevent duplication of objects.</P>
+
+<PRE class=syntax><CODE>IDirectMusicSegment* LoadSegmentFromContainer (
+    IDirectMusicLoader8* pLoader, 
+    WCHAR* wszFileName, 
+    WCHAR* wszSegmentName )
+ 
+{
+  DMUS_OBJECTDESC ObjDesc; 
+  IDirectMusicSegment* pSegment = NULL;
+  IDirectMusicContainer8* pContainer = NULL;
+
+// Load the container.
+ 
+  HRESULT hr = pLoader-&gt;LoadObjectFromFile(CLSID_DirectMusicContainer,
+  IID_IDirectMusicContainer8, wszFileName, (void**)&amp;pContainer);
+  if (FAILED(hr)) 
+    return NULL;
+ 
+// Describe the segment.
+ 
+  ZeroMemory(&amp;objDesc, sizeof(objDesc));
+  objDesc.dwSize = sizeof(objDesc);
+  objDesc.dwValidData = DMUS_OBJ_CLASS | DMUS_OBJ_NAME;
+  objDesc.guidClass = CLSID_DirectMusicSegment;
+  wcsncpy (objDesc.wszName, wszSegmentName, 
+  sizeof(objDesc.wszName) - 1);
+  objDesc.wszName[sizeof(objDesc.wszName) - 1] = 0;
+ 
+// Load the segment.
+ 
+  hr = pLoader-&gt;GetObject(&amp;ObjDesc, IID_IDirectMusicSegment, 
+  (void**) &amp;pSegment);
+ 
+// Release the container from the cache and destroy the object.
+
+  if (pContainer)
+  {  
+    IDirectMusicObject *pObject = NULL;
+    pContainer-&gt;QueryInterface(IID_IDirectMusicObject,
+       (void **)&amp;pObject);
+    if (pObject)
+    {
+      pLoader-&gt;ReleaseObject(pObject);
+      pObject-&gt;Release();
+    }
+    pContainer-&gt;Release();
+  }
+  if (S_OK != hr) return NULL;
+  return pSegment;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

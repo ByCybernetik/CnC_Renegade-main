@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMStreamControl::StartAt</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamstreamcontrolstartat"></A><SUP></SUP>IAMStreamControl::StartAt</H3>
+
+<P>The <B>StartAt</B> method informs the pin when to start delivering data. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT StartAt(
+</B>  <B>const REFERENCE_TIME</B> <B>*</B><I>ptStart</I><B>,</B>
+  <B>DWORD</B> <I>dwCookie</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ptStart</I></P>
+
+<P class=indent>[in] Pointer to a <A HREF="reference_time.htm"><B>REFERENCE_TIME</B></A> value that specifies when the pin should start delivering data. If the value is 0x7FFFFFFFFFFFFFFF, the method cancels the previous start request. If <I>psStart</I> is NULL, the pin starts immediately when the graph runs. </P>
+
+<P class=dt><I>dwCookie</I></P>
+
+<P class=indent>[in] Specifies a value to send along with the start notification. See Remarks.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK. Otherwise, returns an <B>HRESULT</B> value indicating the cause of the failure.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>By default, the pin delivers data as soon as the filter graph runs. The <B>StartAt</B> method causes the pin to wait until a specified time after the graph runs, before the pin begins delivering data.</P>
+
+<P>If the <I>dwCookie</I> parameter is non-zero, the pin will send an <A HREF="ec_stream_control_started.htm">EC_STREAM_CONTROL_STARTED</A> event when it starts to deliver data. The first event parameter is a pointer to the pin's <A HREF="ipininterface.htm"><B>IPin</B></A> interface, and the second is the value of <I>dwCookie</I>. </P>
+
+<P>This method implements the following special cases:
+
+<UL type=disc>
+	<LI>If <I>ptStart</I> is NULL, the pin starts as soon as the graph runs. No event is sent, and the value of <I>dwCookie</I> is ignored.</LI>
+
+	<LI>If <I>ptStart</I> contains the value 0x7FFFFFFFFFFFFFFF, and there is a pending stop request, the pin starts when the graph runs. If there is no pending stop request, the pin remains stopped. In either case, no start event is sent, and the value of <I>dwCookie</I> is ignored.</LI>
+</UL>
+
+<P>This method also handles the following boundary conditions:
+
+<UL type=disc>
+	<LI>If the start time falls between the start and stop times of a sample, the pin delivers that sample.</LI>
+
+	<LI>If the start time equals the stop time, the pin delivers one sample.</LI>
+</UL>
+
+<P>The number 0x7FFFFFFFFFFFFFFF is the largest possible <B>REFERENCE_TIME</B> value. In the base class library, it is defined as the constant MAX_TIME. </P>
+
+<P class=blue><B>See Also </B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamstreamcontrolinterface.htm"><B>IAMStreamControl</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

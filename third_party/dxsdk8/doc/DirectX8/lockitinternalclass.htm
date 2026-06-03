@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>LockIt Internal Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="lockitinternalclass"></A><SUP></SUP>LockIt Internal Class</H3>
+
+<P>Internal helper class that handles locking and unlocking.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>LockIt(
+    _DERIVED_ *</B><I>p</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>p</I></P>
+
+<P class=indent>Pointer to the derived object.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The constructor method locks the object, and the destructor method unlocks the object. To lock the object from inside your derived class, declare a local variable of type <B>LockIt</B>, as shown in the following example:</P>
+
+<PRE class=syntax><CODE>{
+    LockIt lck(static_cast&lt;_DERIVED_ *&gt;(this)); // Locks the object.
+
+} // lck goes out of scope, object is unlocked.
+</CODE></PRE>
+
+<P>The methods in <B>IMediaObjectImpl</B> handle locking, so in most cases the derived class does not need to lock the object.</P>
+
+</BODY>
+</HTML>

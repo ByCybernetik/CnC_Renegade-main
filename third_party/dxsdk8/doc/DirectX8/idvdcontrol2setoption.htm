@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdControl2::SetOption</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdcontrol2setoption"></A><SUP></SUP>IDvdControl2::SetOption</H3>
+
+<P>The <B>SetOption</B> method enables or disables a <A HREF="dvdnavigatorfilter.htm">DVD Navigator</A> filter's internal behavioral flag. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetOption(
+</B>  <B>DVD_OPTION_FLAG</B> <I>flag</I><B>,</B>
+  <B>BOOL</B> <I>bEnable</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>flag</I></P>
+
+<P class=indent>[in] <A HREF="dvd_option_flagenumeration.htm"><B>DVD_OPTION_FLAG</B></A> enumeration value that specifies the flag to alter. For details, see Remarks. </P>
+
+<P class=dt><I>bEnable</I></P>
+
+<P class=indent>[in] Variable of type BOOL that specifies whether to enable to disable <I>flag</I>. Set to TRUE to enable <I>flag</I>, or FALSE to disable it. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>The <I>flag</I> value is not DVD_ResetOnStop or DVD_NotifyParentalLevelChange.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Call <B>SetOption</B> with the desired flags immediately after creating an instance of the DVD Navigator and whenever you want to change any behaviors. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=48%><B>Flag</B></TD>
+<TD class=blue width=52%><B>Meaning</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>DVD_ResetOnStop</TD>
+<TD width=52%>Set to TRUE to cause the Navigator to enter the DVD Stop domain when the filter graph stops. This is the default behavior. When the Navigator resumes playback from the Stop domain, it starts at the beginning of the disc. This is not always the desired behavior, because the filter graph can be stopped unexpectedly if the screen resolution changes, a screen saver starts, the computer goes into suspend mode, or for some other reason. To prevent the Navigator from entering the DVD Stop domain when the graph makes a transition into a Stop state, set this flag to FALSE. This causes the Navigator, when the filter graph restarts, to resume playback from the point where it stopped. 
+<P>Typically, an application should set this flag to FALSE right after or before calling <B>IMediaControl::Run</B> to start playback of a DVD-Video. It should set the flag to TRUE before calling <B>IMediaControl::Stop</B> in response to an explicit user command to Stop playback.</P>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>DVD_NotifyParentalLevelChange</TD>
+<TD width=52%>Tells the DVD Navigator whether the application should be notified when the Navigator encounters parental level changes on the disc. If this flag is set to TRUE, when the Navigator encounters a temporary parental management level command, it sends the application an EC_DVD_PARENTAL_LEVEL_CHANGE event and blocks until it receives the application's response through AcceptParentalLevelChange. 
+<P>If you set the flag to FALSE, when the Navigator encounters a temporary parental management level command and the current parental level is too low, the Navigator automatically rejects it and branches to whatever path the disc specifies when such a command is rejected. An <B>EC_DVD_PARENTAL_LEVEL_CHANGE</B> event is sent telling the application what the required level should be. It is up to the application to stop playback, put up a password dialog box and restart the movie playback so that it can succeed on the next attempt. </P>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>DVD_HMSF_TimeCodeEvents</TD>
+<TD width=52%>Set this flag to TRUE to receive EC_DVD_CURRENT_HMSF_TIME time events in the <A HREF="dvd_hmsf_timecodestructure.htm"><B>DVD_HMSF_TIMECODE</B></A> format instead of the earlier BCD format as passed with EC_DVD_CURRENT_TIME event. The DVD_HMSF_TIMECODE format is easier to work with. This flag defaults to FALSE to facilitate backward compatibility with applications that use the BCD format.</TD>
+</TR>
+</TABLE><BR>
+
+<P>The following table shows the Annex J command name to which this method name corresponds, and the domains in which this method is valid.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Annex J Command Name</B></TD>
+<TD class=blue width=50%><B>Valid Domains</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>None </TD>
+<TD width=50%>All</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="dvdcommandflags.htm">DVD Command Flags</A> </LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdcontrol2interface.htm"><B>IDvdControl2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

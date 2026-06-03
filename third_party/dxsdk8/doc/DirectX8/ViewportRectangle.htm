@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Viewport Rectangle</TITLE>
+<META NAME="MS-HAID" CONTENT="viewport_rectangle_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Viewports and clipping">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="viewport_rectangle_graphics"></A>Viewport Rectangle</H4>
+
+<devlang value="cpp">
+<P>You define the viewport rectangle in C++ by using the <A HREF="../../../Reference/CPP/D3D/Structures/d3dviewport8.htm"><B>D3DVIEWPORT8</B></A> structure. The <B>D3DVIEWPORT8</B> structure is used with the following viewport manipulation methods exposed by the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/idirect3ddevice8.htm"><B>IDirect3DDevice8</B></A> interface.</P>
+
+<UL>
+	<LI><A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/getviewport.htm"><B>IDirect3DDevice8::GetViewport</B></A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setviewport.htm"><B>IDirect3DDevice8::SetViewport</B></A></LI>
+</UL>
+
+<P>The <B>D3DVIEWPORT8</B> structure contains four members&mdash;<B>X</B>, <B>Y</B>, <B>Width</B>, and <B>Height</B>&mdash;that define the area of the render-target surface into which a scene will be rendered. These values correspond to the destination rectangle, or viewport rectangle, as shown in the following illustration.</P>
+
+<P><IMG SRC="../../../../Art/destrect.gif" ALT="" BORDER=0></P>
+
+<P>The values you specify for the <B>X</B>, <B>Y</B>, <B>Width</B>, and <B>Height</B> members of the <B>D3DVIEWPORT8</B> structure are screen coordinates relative to the upper-left corner of the render-target surface. The structure defines two additional members (<B>MinZ</B> and <B>MaxZ</B>) that indicate the depth-ranges into which the scene will be rendered.</P>
+
+<P>Microsoft&reg; Direct3D&reg; assumes that the viewport clipping volume ranges from -1.0 to 1.0 in X, and from 1.0 to -1.0 in Y. These were the settings used most often by applications in the past. During the projection transformation, you can adjust for viewport aspect ratio before clipping. This task is covered by topics in <A HREF="../Transforms/ProjectionTransformation/projectiontransformation.htm">Projection Transformation</A> section.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The <B>D3DVIEWPORT8</B> structure members <B>MinZ</B> and <B>MaxZ</B> indicate the depth-ranges into which the scene will be rendered and are not used for clipping. Most applications will set these members to 0.0 and 1.0 to enable the system to render to the entire range of depth values in the depth buffer. In some cases, you can achieve special effects by using other depth ranges. For instance, to render a heads-up display in a game, you can set both values to 0.0 to force the system to render objects in a scene in the foreground, or you might set them both to 1.0 to render an object that should always be in the background.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

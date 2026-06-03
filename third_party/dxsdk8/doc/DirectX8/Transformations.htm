@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>3-D Transformations</TITLE>
+<META NAME="MS-HAID" CONTENT="3d_transformations_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Transforms">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="3d_transformations_graphics"></A>3-D Transformations</H4>
+
+<P>In applications that work with 3-D graphics, you can use geometrical transformations to do the following:</P>
+
+<UL>
+	<LI>Express the location of an object relative to another object. </LI>
+
+	<LI>Rotate and size objects. </LI>
+
+	<LI>Change viewing positions, directions, and perspectives. </LI>
+</UL>
+
+<P>You can transform any point into another point by using a 4&times;4 matrix. In the following example, a matrix is reinterprets the point (x, y, z), producing the new point (x<B>'</B>, y<B>'</B>, z<B>'</B>).</P>
+
+<P><IMG SRC="../../../../../Art/matmult.gif" ALT="" BORDER=0></P>
+
+<P>Perform the following operations on (x, y, z) and the matrix to produce the point (x<B>'</B>, y<B>'</B>, z<B>'</B>).</P>
+
+<P><IMG SRC="../../../../../Art/matexpnd.gif" ALT="" BORDER=0></P>
+
+<P>The most common transformations are translation, rotation, and scaling. You can combine the matrices that produce these effects into a single matrix to calculate several transformations at once. For example, you can build a single matrix to translate and rotate a series of points. For more information, see <A HREF="concatenation.htm">Matrix Concatenation</A>.</P>
+
+<P>Matrices are written in row-column order. A matrix that evenly scales vertices along each axis, known as uniform scaling, is represented by the following matrix using mathematical notation.</P>
+
+<P><IMG SRC="../../../../../Art/matrix.gif" ALT="" BORDER=0></P>
+
+<devlang value="cpp">
+<P>In C++, Microsoft&reg; Direct3D&reg; declares matrices as a two-dimensional array, using the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dmatrix.htm"><B>D3DMATRIX</B></A> structure. The following example shows how to initialize a <B>D3DMATRIX</B> structure to act as a uniform scaling matrix.</P>
+
+<PRE>// In this example, s is a variable of type float.
+
+D3DMATRIX scale = {
+    s,               0.0f,            0.0f,            0.0f,
+    0.0f,            s,               0.0f,            0.0f,
+    0.0f,            0.0f,            s,               0.0f,
+    0.0f,            0.0f,            0.0f,            1.0f
+};</PRE>
+</devlang>
+
+ 
+</BODY>
+</HTML>

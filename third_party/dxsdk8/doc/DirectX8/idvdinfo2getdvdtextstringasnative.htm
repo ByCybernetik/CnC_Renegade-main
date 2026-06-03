@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdInfo2::GetDVDTextStringAsNative</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdinfo2getdvdtextstringasnative"></A><SUP></SUP>IDvdInfo2::GetDVDTextStringAsNative</H3>
+
+<P>The <B>GetDVDTextStringAsNative</B> method retrieves the text string for the specified language as an array of bytes. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetDVDTextStringAsNative(
+</B>  <B>ULONG</B> <I>ulLangIndex</I><B>,</B>
+  <B>ULONG</B> <I>ulStringIndex</I><B>,</B>
+  <B>BYTE</B> <B>*</B><I>pchBuffer</I><B>,</B>
+  <B>ULONG</B> <I>ulMaxBufferSize</I><B>,</B>
+  <B>ULONG</B> <B>*</B><I>pulActualSize</I><B>,</B>
+  <B>DVD_TextStringType</B> <B>*</B><I>pType</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ulLangIndex</I></P>
+
+<P class=indent>[in] Language index. </P>
+
+<P class=dt><I>ulStringIndex</I></P>
+
+<P class=indent>[in] String index of the given language. </P>
+
+<P class=dt><I>pchBuffer</I></P>
+
+<P class=indent>[out] Pointer to a buffer that receives the text string. If <I>pchBuffer</I> is NULL, then this method returns only the size of the string in <I>pulActualSize</I>. </P>
+
+<P class=dt><I>ulMaxBufferSize</I></P>
+
+<P class=indent>[in] Maximum string size allowed (size of <I>pchBuffer</I>). </P>
+
+<P class=dt><I>pulActualSize</I></P>
+
+<P class=indent>[out] Actual length, in bytes, of the string returned in <I>pchBuffer</I>, including the terminating NULL. </P>
+
+<P class=dt><I>pType</I></P>
+
+<P class=indent>[out] Pointer to a variable of type <A HREF="dvd_textstringtypeenumeration.htm"><B>DVD_TextStringType</B></A> enumeration receives the type of string data returned. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns one of the following <B>HRESULT</B> values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Return code </B></TD>
+<TD class=blue width=51%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_UNEXPECTED</TD>
+<TD width=51%>An unexpected internal error occurred.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>In general, a robust application can handle Unicode™ strings. So, when getting a string, you generally first call <A HREF="idvdinfo2getdvdtextstringasunicode.htm"><B>IDvdInfo2::GetDVDTextStringAsUnicode</B></A>. But because some strings might contain characters that cannot be represented in Unicode, if <B>GetDVDTextStringAsUnicode</B> fails, the application can try calling <B>GetDVDTextStringAsNative</B>. </P>
+
+<P>A terminating NULL is appended to the returned string. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdinfo2interface.htm"><B>IDvdInfo2</B> Interface</A></LI>
+
+	<LI><A HREF="workingwithdvdtextstringsc.htm">Working with DVD Text Strings</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

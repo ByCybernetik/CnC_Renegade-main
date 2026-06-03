@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Texture Dirty Regions</TITLE>
+<META NAME="MS-HAID" CONTENT="texture_dirty_regions_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="texture_dirty_regions_graphics"></A>Texture Dirty Regions</H4>
+
+<devlang value="cpp">
+<P>Applications can optimize what subset of a texture is copied by specifying dirty regions on textures. Only those regions marked as dirty are copied by a call to <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/updatetexture.htm"><B>IDirect3DDevice8::UpdateTexture</B></A>. However, the dirty regions may be expanded to optimize alignment. When a texture is created, the entire texture is considered dirty. Only the following four operations affect the dirty state of a texture.</P>
+
+<UL>
+	<LI>Adding a dirty region to a texture</LI>
+
+	<LI>Locking some buffer in the texture. This operation adds the locked region as a dirty region. The application can turn off this automatic dirty region update if it has better knowledge of the actual dirty regions.</LI>
+
+	<LI>Using the texture as a destination in <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/copyrects.htm"><B>IDirect3DDevice8::CopyRects</B></A> marks the entire texture as dirty.</LI>
+
+	<LI>Using the texture as a source in <B>UpdateTexture</B> clears all the dirty regions on the source texture.</LI>
+</UL>
+
+<P>Dirty regions are set on the top level of a mipmapped texture, and <B>UpdateTexture</B> can expand the dirty region down the mip chain in order to minimize the number of bytes copied for each sublevel. Note that the sublevel dirty region coordinates are rounded outward, that is, their fractional parts are rounded toward the nearest edge of the texture.</P>
+
+<P>Because each type of texture has different types of dirty regions, there are methods on each texture type. 2-D textures use dirty rectangle, and volume textures use boxes.</P>
+
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DCubeTexture8/adddirtyrect.htm"><B>IDirect3DCubeTexture8::AddDirtyRect</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DTexture8/adddirtyrect.htm"><B>IDirect3DTexture8::AddDirtyRect</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DVolumeTexture8/adddirtybox.htm"><B>IDirect3DVolumeTexture8::AddDirtyBox</B></A></LI>
+</UL>
+<P>Passing NULL for the <I>pDirtyRect</I> or <I>pDirtyBox</I> parameters for the above methods expands the dirty region to cover the entire texture.</P>
+</devlang>
+
+ 
+
+
+<P>Each lock method can take D3DLOCK_NO_DIRTY_UPDATE, which prevents any changes to the dirty state of the texture. For more information, see <A HREF="../../AboutDevices/Resources/lockingresources.htm">Locking Resources</A>. </P>
+
+<P>Applications should use D3DLOCK_NO_DIRTY_UPDATE when further information about the true set of regions changed during a lock operation is available. You should note that a lock or copy to only a sublevel&mdash;that is, without locking or copying to the top level&mdash;of texture does not update the dirty regions for that texture. Applications assume the same responsibility for updating dirty regions when they lock lower levels without locking the topmost level.</P>
+
+</BODY>
+</HTML>

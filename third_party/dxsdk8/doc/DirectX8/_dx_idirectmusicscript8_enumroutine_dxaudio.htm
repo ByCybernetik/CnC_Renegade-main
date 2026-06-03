@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicScript8::EnumRoutine</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicscript8_enumroutine_dxaudio"></A><SUP></SUP>IDirectMusicScript8::EnumRoutine</H3>
+
+<P>The <B>EnumRoutine </B>method retrieves the name of a routine in a script. This method might be used by music-authoring applications that need to enumerate all routines in a script. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT EnumRoutine(
+  DWORD </B><I>dwIndex</I><B>, </B>
+<B>  WCHAR *</B><I>pwszName</I>
+<B>);</B></CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwIndex</I></P>
+
+<P class=indent>Zero-based index of the routine.</P>
+
+<P class=dt><I>pwszName</I></P>
+
+<P class=indent>Pointer to a string buffer that receives the name of the routine. Must contain at least MAX_PATH elements.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, one of the following success codes is returned:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=53%><B>Return code</B></TD>
+<TD class=blue width=47%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=53%>S_OK</TD>
+<TD width=47%>The routine was enumerated.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=53%>S_FALSE</TD>
+<TD width=47%>There is no routine with the supplied index value.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=53%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_s_garbage_collected_dxaudio">DMUS_S_GARBAGE_COLLECTED</A></TD>
+<TD width=47%>See <A HREF="_dx_garbage_collection_dxaudio.htm">Garbage Collection</A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=53%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_s_string_truncated_dxaudio">DMUS_S_STRING_TRUNCATED</A></TD>
+<TD width=47%>The name is longer than MAX_PATH.</TD>
+</TR>
+</TABLE><BR>
+
+<P>If the method fails, return values can include the following:</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_not_init_dxaudio">DMUS_E_NOT_INIT</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The following example, where <I>pScript</I> is a valid <B>IDirectMusicScript8</B> interface pointer, displays the indexes and names of all routines in the script:</P>
+
+<PRE class=syntax><CODE>WCHAR wszRoutineName[MAX_PATH];
+int i = 0;
+while (S_OK == pScript-&gt;EnumRoutine(i++, wszRoutineName))
+  printf("Routine number %d is called %S\n", i, wszRoutineName);
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicscript8_dxaudio.htm"><B>IDirectMusicScript8</B></A><U> </U></LI>
+
+	<LI><A HREF="_dx_idirectmusicscript8_enumvariable_dxaudio.htm"><B>IDirectMusicScript8::EnumVariable</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

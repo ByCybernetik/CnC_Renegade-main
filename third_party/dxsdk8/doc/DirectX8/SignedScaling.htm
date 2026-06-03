@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<META NAME="MS-HAID" CONTENT="signed_scaling_graphics"></META><TITLE>Signed Scaling</title>
+<META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<script src="../../../../../scripts/linkcss.js"></script><script src="../../../../../scripts/langref.js"></script></head>
+<body topmargin="0"><table class="buttonbarshade" cellspacing=0><tr><td>&nbsp;</td></tr></table>
+<table class="buttonbartable" cellspacing=0>
+<tr id="hdr"><td class="runninghead" nowrap>Microsoft Directx 8.1 (<b>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</b>)</td></tr>
+</table>
+<h1><A NAME="signed_scaling_graphics"></A>Signed Scaling</H1>
+
+<PRE class=syntax>source register<B>_bx2</b>
+</PRE>
+
+<P>Subtracts 0.5 from each channel and scales the result by 2.0. The name "bx2" comes from "<A HREF="bias.htm">bias</A> <A HREF="scalex2.htm">times two</A>," which is the operation it performs.</P>
+
+<H4>Register</H4>
+
+<P>Source register. For more about register types, see <A HREF="../Registers/registers.htm">Registers</A>.</P>
+
+<H4>Remarks</H4>
+
+<p>The contents of the register are not changed. The modifier is applied only to the data read from the register.</p>
+
+<p>The signed scaling operation is applied to the data read from the register before the next instruction is executed. The operation is applied to all four color channels (RGBA) as follows:</p>
+
+<PRE>
+y = 2(x &ndash; 0.5)
+</pre> 
+
+<p>This operation is commonly used to expand data from [0.0 to 1.0] to [-1.0 to 1.0]. Using _bx2 on data outside the range 0 to 1 may produce undefined results.</p>
+
+<P>This modifier is designed for use with the arithmetic instructions. This modifier is commonly used on inputs to the dot product instruction (<A HREF="../Instructions/dp3.htm"><B>dp3</B></A>).</P>
+
+<P>This modifier is mutually exclusive with <A HREF="invert.htm">Invert</A> so it cannot be applied to the same register.</P>
+
+<p>For shader versions 1.0 and 1.1, input arguments to any of the texture address instructions of the form texm3x2* and texm3x3* can use the <B>_bx2</B> modifier.</P>
+
+<p>For shader versions 1.2 and 1.3, the source register to any tex* instruction can use the <B>_bx2</B> modifier.</P>
+
+<H4>Example</H4>
+
+<P>This example samples a texture, converts data to the range of -1 to +1, and calculates a dot product.</P>
+
+<PRE>
+tex t0                        ; Read a texture color.
+dp3_sat r0, t0_bx2, v0_bx2    ; Calculate a dot product.
+</PRE>
+
+
+
+</BODY>
+</HTML>

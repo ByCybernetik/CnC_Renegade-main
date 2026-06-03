@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Comparing Metaproperties (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="comparingmetapropertiesc"></A><SUP></SUP>Comparing Metaproperties (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>Metaproperty conditions are used to retrieve a subset of objects in a collection that match a specified comparison with one or more metaproperties. </P>
+
+<P>Create a condition based on an existing MetaProperty object by using <A HREF="imetapropertyget_cond.htm"><B>IMetaProperty::get_Cond</B></A>, or use <A HREF="imetapropertytypeget_cond.htm"><B>IMetaPropertyType::get_Cond</B></A> to create a condition based on a hypothetical object. These methods return an <A HREF="imetapropertyconditioninterface.htm"><B>IMetaPropertyCondition</B></A> interface, which is then passed to the <B>get_ItemsWithMetaPropertyCond</B> method of a collection, such as <A HREF="ichannelsget_itemswithmetapropertycond.htm"><B>IChannels::get_ItemsWithMetaPropertyCond</B></A>. This method returns a subset of the collection containing only objects that meet the condition.</P>
+
+<P>The following example code creates a collection of program objects which are rated suitable for people less than 18 years of age.</P>
+
+<PRE class=syntax><CODE>IGuideStore* pGuideStore;
+ 
+// Initialization of pGuideStore is omitted.
+// Error checking is omitted for simplicity.
+.
+.
+.
+IPrograms* pPrograms;
+g_pGuideStore-&gt;get_Programs(&amp;pPrograms);
+ 
+// Retrieve the collection of all MetaPropertySet objects. 
+ 
+IMetaPropertySets* pMetaPropertySets;
+g_pGuideStore-&gt;get_MetaPropertySets(&amp;pMetaPropertySets);
+ 
+// Retrieve the standard MetaPropertyType.
+ 
+IMetaPropertyType* pMetaPropertyType;
+pMetaPropertySets-&gt;get_Lookup(
+        _bstr_t(L"Ratings.MinimumAge"), &amp;pMetaPropertyType);
+
+// Create the condition.
+ 
+VARIANT varAge;
+varAge.vt = VT_I4;
+varAge.lVal = 18;
+ 
+IMetaPropertyCondition* pMetaPropertyCondition;
+pMetaPropertyType-&gt;get_Cond(
+        _bstr_t(L"&lt;"), 0, varAge, &amp;pMetaPropertyCondition);
+ 
+// Retrieve the subset of programs that meet the condition.
+ 
+IPrograms* pFamilyPrograms = 0;
+pPrograms-&gt;get_ItemsWithMetaPropertyCond(pMetaPropertyCondition,
+        &amp;pFamilyPrograms);
+</CODE></PRE>
+
+<P>Multiple conditions can be applied by first creating a MetaPropertyCondition object that combines the conditions of two other MetaPropertyCondition objects. Suppose you have pointers to two <A HREF="imetapropertyconditioninterface.htm"><B>IMetaPropertyCondition</B></A> interfaces, <I>pMPC1</I> and <I>pMPC2</I>. Create a third MetaPropertyCondition object, p<I>MPC3</I>, by calling the <A HREF="imetapropertyconditionget_and.htm"><B>IMetaPropertyCondition::get_And</B></A> or <A HREF="imetapropertyconditionget_or.htm"><B>IMetaPropertyCondition::get_Or</B></A> method on <I>pMPC1,</I> passing in <I>pMPC2</I> as a parameter. Then pass <I>pMPC3</I> to <B>get_ItemsWithMetaPropertyCond</B>. If <I>pMPC3</I> was created by using <B>get_And</B>, only objects that meet the condition of both <I>pMPC1</I> and <I>pMPC2</I> are retrieved in the new collection. If <I>pMPC3</I> was created by using <B>get_Or</B>, objects that meet the condition of either <I>pMPC1</I> or <I>pMPC2</I> are retrieved.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,976 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Error and Success Codes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="errorandsuccesscodes"></A><SUP></SUP>Error and Success Codes</H1>
+
+<P>Microsoft® DirectShow® returns error and success notifications (return codes) to applications in the form of <B>HRESULT</B> values. A return code's <B>LOWORD</B> portion is the return code itself, in hexadecimal format. After you obtain the return code, a call to the <A HREF="amgeterrortext.htm"><B>AMGetErrorText</B></A> function returns the code's text description. The COM Win32 <B>HRESULT</B> documentation contains more information, including how to use the <B>FAILED</B> and <B>SUCCEEDED</B> macros to test return values.</P>
+
+<P>This article contains the following sections:
+
+<UL type=disc>
+	<LI><A HREF="#typicalcomhresultvalues">Typical COM <B>HRESULT</B> Values</A></LI>
+
+	<LI><A HREF="#hresultvaluesspecifictodirectshow"><B>HRESULT</B> Values Specific to DirectShow</A></LI>
+
+	<LI><A HREF="#hresultvaluesspecifictodirectshoweditingservices"><B>HRESULT</B> Values Specific to DirectShow Editing Services</A></LI>
+</UL>
+
+
+
+<H3><A NAME="typicalcomhresultvalues"></A>Typical COM HRESULT Values</H3>
+
+<P>The following list presents some of the typical COM error and success codes that DirectShow returns. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Meaning</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_FAIL </TD>
+<TD width=51%>Failure. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_INVALIDARG </TD>
+<TD width=51%>Argument is invalid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_NOTIMPL </TD>
+<TD width=51%>Method is not supported. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_OUTOFMEMORY</TD>
+<TD width=51%>Insufficient memory. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER </TD>
+<TD width=51%>NULL pointer argument. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_UNEXPECTED </TD>
+<TD width=51%>Unexpected error. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>NOERROR </TD>
+<TD width=51%>No error. Numerically equivalent to S_OK. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_FALSE </TD>
+<TD width=51%>Success. Condition was FALSE. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK </TD>
+<TD width=51%>Success. Numerically equivalent to NOERROR. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_TRUE </TD>
+<TD width=51%>Success. Condition was TRUE. </TD>
+</TR>
+</TABLE><BR>
+
+
+
+<H3><A NAME="hresultvaluesspecifictodirectshow"></A>HRESULT Values Specific to DirectShow</H3>
+
+<P>The following table contains DirectShow-specific error and success codes in numerical order. Return codes beginning with VFW_S_ indicate success overall. An operation might partially succeed and still have a successful return value. For example, <A HREF="#errorandsuccesscodes">VFW_S_SOME_DATA_IGNORED</A> indicates that a file was rendered by ignoring some of its property settings. Return codes beginning with VFW_E_ indicate an error. DirectShow-specific return codes also appear in the Vfwmsgs.h header file. If you encounter an error not listed here, the error code might appear in another source, such as a list of COM or Microsoft Windows® 9<I>x</I> errors. For example, Microsoft Visual C++® users can find COM or Windows 9<I>x</I> errors in the Winerror.h include file. </P>
+
+<P>C/C++ programmers receive error codes in complete (32-bit) hexadecimal format. Microsoft Visual Basic® programmers, on the other hand, will see only the decimal equivalent of the error code's first 16-bit portion. This value appears in an error notification dialog box or in the <B>Err</B> object as a run-time error. If the error is not in the following list, you must convert the decimal number to its hexadecimal equivalent, and then look for the error as described previously. Note that the error's hexadecimal version will be a maximum of four digits long; to find the error, match the last four digits of the hexadecimal code in the error code list to the converted run-time error. </P>
+
+<TABLE border=0 cellpadding=5 cols=4 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=25%><B>Return code</B></TD>
+<TD class=blue width=25%><B>Description</B></TD>
+<TD class=blue width=25%><B>Hexadecimal value</B></TD>
+<TD class=blue width=25%><B>Decimal value (LOWORD)</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_INVALIDMEDIATYPE</TD>
+<TD width=25%>The specified media type is invalid.</TD>
+<TD width=25%>0x80040200</TD>
+<TD width=25%>512 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_INVALIDSUBTYPE</TD>
+<TD width=25%>The specified media subtype is invalid.</TD>
+<TD width=25%>0x80040201</TD>
+<TD width=25%>513 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NEED_OWNER</TD>
+<TD width=25%>This object can only be created as an aggregated object.</TD>
+<TD width=25%>0x80040202</TD>
+<TD width=25%>514 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_ENUM_OUT_OF_SYNC</TD>
+<TD width=25%>The state of the enumerated object has changed and is now inconsistent with the state of the enumerator. Discard any data obtained from previous calls to the enumerator and then update the enumerator by calling the enumerator's <B>Reset</B> method.</TD>
+<TD width=25%>0x80040203</TD>
+<TD width=25%>515 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_ALREADY_CONNECTED</TD>
+<TD width=25%>At least one of the pins involved in the operation is already connected.</TD>
+<TD width=25%>0x80040204</TD>
+<TD width=25%>516 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_FILTER_ACTIVE</TD>
+<TD width=25%>This operation cannot be performed because the filter is active.</TD>
+<TD width=25%>0x80040205</TD>
+<TD width=25%>517 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_TYPES</TD>
+<TD width=25%>One of the specified pins supports no media types.</TD>
+<TD width=25%>0x80040206</TD>
+<TD width=25%>518 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_ACCEPTABLE_TYPES</TD>
+<TD width=25%>There is no common media type between these pins.</TD>
+<TD width=25%>0x80040207</TD>
+<TD width=25%>519 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_INVALID_DIRECTION</TD>
+<TD width=25%>Two pins of the same direction cannot be connected.</TD>
+<TD width=25%>0x80040208</TD>
+<TD width=25%>520 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NOT_CONNECTED</TD>
+<TD width=25%>The operation cannot be performed because the pins are not connected.</TD>
+<TD width=25%>0x80040209</TD>
+<TD width=25%>521 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_ALLOCATOR</TD>
+<TD width=25%>No sample buffer allocator is available.</TD>
+<TD width=25%>0x8004020A</TD>
+<TD width=25%>522 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_RUNTIME_ERROR</TD>
+<TD width=25%>A run-time error occurred.</TD>
+<TD width=25%>0x8004020B</TD>
+<TD width=25%>523 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_BUFFER_NOTSET</TD>
+<TD width=25%>No buffer space has been set.</TD>
+<TD width=25%>0x8004020C</TD>
+<TD width=25%>524 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_BUFFER_OVERFLOW</TD>
+<TD width=25%>The buffer is not big enough.</TD>
+<TD width=25%>0x8004020D</TD>
+<TD width=25%>525 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_BADALIGN</TD>
+<TD width=25%>An invalid alignment was specified.</TD>
+<TD width=25%>0x8004020E</TD>
+<TD width=25%>526 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_ALREADY_COMMITTED</TD>
+<TD width=25%>Cannot change allocated memory while the filter is active.</TD>
+<TD width=25%>0x8004020F</TD>
+<TD width=25%>527 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_BUFFERS_OUTSTANDING</TD>
+<TD width=25%>One or more buffers are still active.</TD>
+<TD width=25%>0x80040210</TD>
+<TD width=25%>528 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NOT_COMMITTED</TD>
+<TD width=25%>Cannot allocate a sample when the allocator is not active.</TD>
+<TD width=25%>0x80040211</TD>
+<TD width=25%>529 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_SIZENOTSET</TD>
+<TD width=25%>Cannot allocate memory because no size has been set.</TD>
+<TD width=25%>0x80040212</TD>
+<TD width=25%>530 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_CLOCK</TD>
+<TD width=25%>Cannot lock for synchronization because no clock has been defined.</TD>
+<TD width=25%>0x80040213</TD>
+<TD width=25%>531 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_SINK</TD>
+<TD width=25%>Quality messages could not be sent because no quality sink has been defined.</TD>
+<TD width=25%>0x80040214</TD>
+<TD width=25%>532 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_INTERFACE</TD>
+<TD width=25%>A required interface has not been implemented.</TD>
+<TD width=25%>0x80040215</TD>
+<TD width=25%>533 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NOT_FOUND</TD>
+<TD width=25%>An object or name was not found.</TD>
+<TD width=25%>0x80040216</TD>
+<TD width=25%>534 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_CANNOT_CONNECT</TD>
+<TD width=25%>No combination of intermediate filters could be found to make the connection.</TD>
+<TD width=25%>0x80040217</TD>
+<TD width=25%>535 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_CANNOT_RENDER</TD>
+<TD width=25%>No combination of filters could be found to render the stream.</TD>
+<TD width=25%>0x80040218</TD>
+<TD width=25%>536 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_CHANGING_FORMAT</TD>
+<TD width=25%>Could not change formats dynamically.</TD>
+<TD width=25%>0x80040219</TD>
+<TD width=25%>537 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_COLOR_KEY_SET</TD>
+<TD width=25%>No color key has been set.</TD>
+<TD width=25%>0x8004021A</TD>
+<TD width=25%>538 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NOT_OVERLAY_CONNECTION</TD>
+<TD width=25%>Current pin connection is not using the <A HREF="ioverlayinterface.htm"><B>IOverlay</B></A> <nobr><a ID="PopUp" HREF="#directshow:transport" CLASS="PopLink"><U>transport</U></a></nobr>.</TD>
+<TD width=25%>0x8004021B</TD>
+<TD width=25%>539 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NOT_SAMPLE_CONNECTION</TD>
+<TD width=25%>Current pin connection is not using the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> transport.</TD>
+<TD width=25%>0x8004021C</TD>
+<TD width=25%>540 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_PALETTE_SET</TD>
+<TD width=25%>Setting a color key would conflict with the palette already set.</TD>
+<TD width=25%>0x8004021D</TD>
+<TD width=25%>541 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_COLOR_KEY_SET</TD>
+<TD width=25%>Setting a palette would conflict with the color key already set.</TD>
+<TD width=25%>0x8004021E</TD>
+<TD width=25%>542 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_COLOR_KEY_FOUND</TD>
+<TD width=25%>No matching color key is available.</TD>
+<TD width=25%>0x8004021F</TD>
+<TD width=25%>543 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_PALETTE_AVAILABLE</TD>
+<TD width=25%>No palette is available.</TD>
+<TD width=25%>0x80040220</TD>
+<TD width=25%>544 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_DISPLAY_PALETTE</TD>
+<TD width=25%>Display does not use a palette.</TD>
+<TD width=25%>0x80040221</TD>
+<TD width=25%>545 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_TOO_MANY_COLORS</TD>
+<TD width=25%>Too many colors for the current display settings.</TD>
+<TD width=25%>0x80040222</TD>
+<TD width=25%>546 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_STATE_CHANGED</TD>
+<TD width=25%>The state changed while waiting to process the sample.</TD>
+<TD width=25%>0x80040223</TD>
+<TD width=25%>547 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NOT_STOPPED</TD>
+<TD width=25%>The operation could not be performed because the filter is not stopped.</TD>
+<TD width=25%>0x80040224</TD>
+<TD width=25%>548 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NOT_PAUSED</TD>
+<TD width=25%>The operation could not be performed because the filter is not paused.</TD>
+<TD width=25%>0x80040225</TD>
+<TD width=25%>549 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NOT_RUNNING</TD>
+<TD width=25%>The operation could not be performed because the filter is not running.</TD>
+<TD width=25%>0x80040226</TD>
+<TD width=25%>550 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_WRONG_STATE</TD>
+<TD width=25%>The operation could not be performed because the filter is in the wrong state.</TD>
+<TD width=25%>0x80040227</TD>
+<TD width=25%>551 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_START_TIME_AFTER_END</TD>
+<TD width=25%>The sample start time is after the sample end time.</TD>
+<TD width=25%>0x80040228</TD>
+<TD width=25%>552 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_INVALID_RECT</TD>
+<TD width=25%>The supplied rectangle is invalid.</TD>
+<TD width=25%>0x80040229</TD>
+<TD width=25%>553 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_TYPE_NOT_ACCEPTED</TD>
+<TD width=25%>This pin cannot use the supplied media type.</TD>
+<TD width=25%>0x8004022A</TD>
+<TD width=25%>554 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_SAMPLE_REJECTED</TD>
+<TD width=25%>This sample cannot be rendered.</TD>
+<TD width=25%>0x8004022B</TD>
+<TD width=25%>555 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_SAMPLE_REJECTED_EOS</TD>
+<TD width=25%>This sample cannot be rendered because the end of the stream has been reached.</TD>
+<TD width=25%>0x8004022C</TD>
+<TD width=25%>556 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_DUPLICATE_NAME</TD>
+<TD width=25%>An attempt to add a filter with a duplicate name failed.</TD>
+<TD width=25%>0x8004022D</TD>
+<TD width=25%>557 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_DUPLICATE_NAME</TD>
+<TD width=25%>An attempt to add a filter with a duplicate name succeeded with a modified name.</TD>
+<TD width=25%>0x0004022D</TD>
+<TD width=25%>557 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_TIMEOUT</TD>
+<TD width=25%>A time-out has expired.</TD>
+<TD width=25%>0x8004022E</TD>
+<TD width=25%>558 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_INVALID_FILE_FORMAT</TD>
+<TD width=25%>The file format is invalid.</TD>
+<TD width=25%>0x8004022F</TD>
+<TD width=25%>559 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_ENUM_OUT_OF_RANGE</TD>
+<TD width=25%>The list has already been exhausted.</TD>
+<TD width=25%>0x80040230</TD>
+<TD width=25%>560 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_CIRCULAR_GRAPH</TD>
+<TD width=25%>The filter graph is circular.</TD>
+<TD width=25%>0x80040231</TD>
+<TD width=25%>561 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NOT_ALLOWED_TO_SAVE</TD>
+<TD width=25%>Updates are not allowed in this state.</TD>
+<TD width=25%>0x80040232</TD>
+<TD width=25%>562 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_TIME_ALREADY_PASSED</TD>
+<TD width=25%>An attempt was made to queue a command for a time in the past.</TD>
+<TD width=25%>0x80040233</TD>
+<TD width=25%>563 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_ALREADY_CANCELLED</TD>
+<TD width=25%>The queued command was already canceled.</TD>
+<TD width=25%>0x80040234</TD>
+<TD width=25%>564 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_CORRUPT_GRAPH_FILE</TD>
+<TD width=25%>Cannot render the file because it is corrupt.</TD>
+<TD width=25%>0x80040235</TD>
+<TD width=25%>565 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_ADVISE_ALREADY_SET</TD>
+<TD width=25%>An <A HREF="ioverlayinterface.htm"><B>IOverlay</B></A> advise link already exists.</TD>
+<TD width=25%>0x80040236</TD>
+<TD width=25%>566 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_STATE_INTERMEDIATE</TD>
+<TD width=25%>The state transition is not complete.</TD>
+<TD width=25%>0x00040237</TD>
+<TD width=25%>567 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_MODEX_AVAILABLE</TD>
+<TD width=25%>No full-screen modes are available.</TD>
+<TD width=25%>0x80040238</TD>
+<TD width=25%>568 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_ADVISE_SET</TD>
+<TD width=25%>This advise cannot be canceled because it was not successfully set.</TD>
+<TD width=25%>0x80040239</TD>
+<TD width=25%>569 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_FULLSCREEN</TD>
+<TD width=25%>Full-screen mode is not available.</TD>
+<TD width=25%>0x8004023A</TD>
+<TD width=25%>570 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_IN_FULLSCREEN_MODE</TD>
+<TD width=25%>Cannot call <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> methods while in full-screen mode.</TD>
+<TD width=25%>0x8004023B</TD>
+<TD width=25%>571 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_UNKNOWN_FILE_TYPE</TD>
+<TD width=25%>The media type of this file is not recognized.</TD>
+<TD width=25%>0x80040240</TD>
+<TD width=25%>576 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_CANNOT_LOAD_SOURCE_FILTER</TD>
+<TD width=25%>The source filter for this file could not be loaded.</TD>
+<TD width=25%>0x80040241</TD>
+<TD width=25%>577 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_PARTIAL_RENDER</TD>
+<TD width=25%>Some of the streams in this movie are in an unsupported format.</TD>
+<TD width=25%>0x00040242</TD>
+<TD width=25%>578 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_FILE_TOO_SHORT</TD>
+<TD width=25%>A file appeared to be incomplete.</TD>
+<TD width=25%>0x80040243</TD>
+<TD width=25%>579 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_INVALID_FILE_VERSION</TD>
+<TD width=25%>The file's version number is invalid.</TD>
+<TD width=25%>0x80040244</TD>
+<TD width=25%>580 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_SOME_DATA_IGNORED</TD>
+<TD width=25%>The file contained some property settings that were not used.</TD>
+<TD width=25%>0x00040245</TD>
+<TD width=25%>581 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_CONNECTIONS_DEFERRED</TD>
+<TD width=25%>Some connections failed and were deferred.</TD>
+<TD width=25%>0x00040246</TD>
+<TD width=25%>582 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_INVALID_CLSID</TD>
+<TD width=25%>This file is corrupt: it contains an invalid class identifier.</TD>
+<TD width=25%>0x80040247</TD>
+<TD width=25%>583 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_INVALID_MEDIA_TYPE</TD>
+<TD width=25%>This file is corrupt: it contains an invalid media type.</TD>
+<TD width=25%>0x80040248</TD>
+<TD width=25%>584 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_SAMPLE_TIME_NOT_SET</TD>
+<TD width=25%>No <nobr><a ID="PopUp" HREF="#directshow:time_stamp" CLASS="PopLink"><U>time stamp</U></a></nobr> has been set for this sample.</TD>
+<TD width=25%>0x80040249</TD>
+<TD width=25%>585 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_RESOURCE_NOT_NEEDED</TD>
+<TD width=25%>The resource specified is no longer needed.</TD>
+<TD width=25%>0x00040250</TD>
+<TD width=25%>592 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_MEDIA_TIME_NOT_SET</TD>
+<TD width=25%>No media time was set for this sample.</TD>
+<TD width=25%>0x80040251</TD>
+<TD width=25%>593 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_TIME_FORMAT_SET</TD>
+<TD width=25%>No media time format was selected.</TD>
+<TD width=25%>0x80040252</TD>
+<TD width=25%>594 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_MONO_AUDIO_HW</TD>
+<TD width=25%>Cannot change balance because audio device is monoaural only.</TD>
+<TD width=25%>0x80040253</TD>
+<TD width=25%>595 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_MEDIA_TYPE_IGNORED</TD>
+<TD width=25%>Could not connect with the media type in the persistent graph.</TD>
+<TD width=25%>0x00040254</TD>
+<TD width=25%>596 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_DECOMPRESSOR</TD>
+<TD width=25%>Cannot play back the video stream: could not find a suitable decompressor.</TD>
+<TD width=25%>0x80040255</TD>
+<TD width=25%>597 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_AUDIO_HARDWARE</TD>
+<TD width=25%>Cannot play back the audio stream: no audio hardware is available, or the hardware is not supported.</TD>
+<TD width=25%>0x80040256</TD>
+<TD width=25%>598 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_VIDEO_NOT_RENDERED</TD>
+<TD width=25%>Cannot play back the video stream: could not find a suitable renderer.</TD>
+<TD width=25%>0x00040257</TD>
+<TD width=25%>599 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_AUDIO_NOT_RENDERED</TD>
+<TD width=25%>Cannot play back the audio stream: could not find a suitable renderer.</TD>
+<TD width=25%>0x00040258</TD>
+<TD width=25%>600 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_RPZA</TD>
+<TD width=25%>Cannot play back the video stream: format 'RPZA' is not supported.</TD>
+<TD width=25%>0x80040259</TD>
+<TD width=25%>601 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_RPZA</TD>
+<TD width=25%>Cannot play back the video stream: format 'RPZA' is not supported.</TD>
+<TD width=25%>0x0004025A</TD>
+<TD width=25%>602 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_PROCESSOR_NOT_SUITABLE</TD>
+<TD width=25%>DirectShow cannot play MPEG movies on this processor.</TD>
+<TD width=25%>0x8004025B</TD>
+<TD width=25%>603 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_UNSUPPORTED_AUDIO</TD>
+<TD width=25%>Cannot play back the audio stream: the audio format is not supported.</TD>
+<TD width=25%>0x8004025C</TD>
+<TD width=25%>604 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_UNSUPPORTED_VIDEO</TD>
+<TD width=25%>Cannot play back the video stream: the video format is not supported.</TD>
+<TD width=25%>0x8004025D</TD>
+<TD width=25%>605 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_MPEG_NOT_CONSTRAINED</TD>
+<TD width=25%>DirectShow cannot play this video stream because it falls outside the constrained standard.</TD>
+<TD width=25%>0x8004025E</TD>
+<TD width=25%>606 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NOT_IN_GRAPH</TD>
+<TD width=25%>Cannot perform the requested function on an object that is not in the filter graph.</TD>
+<TD width=25%>0x8004025F</TD>
+<TD width=25%>607 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_ESTIMATED</TD>
+<TD width=25%>The value returned had to be estimated. Its accuracy can't be guaranteed.</TD>
+<TD width=25%>0x00040260</TD>
+<TD width=25%>608 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_TIME_FORMAT</TD>
+<TD width=25%>Cannot access the time format on an object.</TD>
+<TD width=25%>0x80040261</TD>
+<TD width=25%>609 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_READ_ONLY</TD>
+<TD width=25%>Could not make the connection because the stream is read-only and the filter alters the data.</TD>
+<TD width=25%>0x80040262</TD>
+<TD width=25%>610 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_RESERVED</TD>
+<TD width=25%>This success code is reserved for internal purposes within DirectShow.</TD>
+<TD width=25%>0x00040263</TD>
+<TD width=25%>611 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_BUFFER_UNDERFLOW</TD>
+<TD width=25%>The buffer is not full enough.</TD>
+<TD width=25%>0x80040264</TD>
+<TD width=25%>612 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_UNSUPPORTED_STREAM</TD>
+<TD width=25%>Cannot play back the file: the format is not supported.</TD>
+<TD width=25%>0x80040265</TD>
+<TD width=25%>613 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_TRANSPORT</TD>
+<TD width=25%>Pins cannot connect because they don't support the same transport.</TD>
+<TD width=25%>0x80040266</TD>
+<TD width=25%>614 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_STREAM_OFF</TD>
+<TD width=25%>The stream was turned off.</TD>
+<TD width=25%>0x00040267</TD>
+<TD width=25%>615 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_CANT_CUE</TD>
+<TD width=25%>The filter is active, but cannot deliver data. See <A HREF="imediafiltergetstate.htm"><B>IMediaFilter::GetState</B></A>.</TD>
+<TD width=25%>0x00040268</TD>
+<TD width=25%>616 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_BAD_VIDEOCD</TD>
+<TD width=25%>The Video CD can't be read correctly by the device or the data is corrupt.</TD>
+<TD width=25%>0x80040269</TD>
+<TD width=25%>617 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_S_NO_STOP_TIME</TD>
+<TD width=25%>The sample had a start time but not a stop time. In this case, the stop time that is returned is set to the start time plus one.</TD>
+<TD width=25%>0x80040270</TD>
+<TD width=25%>624 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_OUT_OF_VIDEO_MEMORY</TD>
+<TD width=25%>There is not enough video memory at this display resolution and number of colors. Reducing resolution might help.</TD>
+<TD width=25%>0x80040271</TD>
+<TD width=25%>625 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_VP_NEGOTIATION_FAILED</TD>
+<TD width=25%>The video port connection negotiation process has failed.</TD>
+<TD width=25%>0x80040272</TD>
+<TD width=25%>626 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_DDRAW_CAPS_NOT_SUITABLE</TD>
+<TD width=25%>Either Microsoft® DirectDraw® has not been installed or the video card capabilities are not suitable. Make sure the display is not in 16-color mode.</TD>
+<TD width=25%>0x80040273</TD>
+<TD width=25%>627 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_VP_HARDWARE</TD>
+<TD width=25%>No video port hardware is available, or the hardware is not responding.</TD>
+<TD width=25%>0x80040274</TD>
+<TD width=25%>628 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_NO_CAPTURE_HARDWARE</TD>
+<TD width=25%>No capture hardware is available, or the hardware is not responding.</TD>
+<TD width=25%>0x80040275</TD>
+<TD width=25%>629 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_DVD_OPERATION_INHIBITED</TD>
+<TD width=25%>This user operation is inhibited by DVD content at this time.</TD>
+<TD width=25%>0x80040276</TD>
+<TD width=25%>630 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_DVD_INVALIDDOMAIN</TD>
+<TD width=25%>This operation is not permitted in the current domain.</TD>
+<TD width=25%>0x80040277</TD>
+<TD width=25%>631 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_DVD_NO_BUTTON</TD>
+<TD width=25%>Requested button is not available.</TD>
+<TD width=25%>0x80040278</TD>
+<TD width=25%>632 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_DVD_GRAPHNOTREADY</TD>
+<TD width=25%>DVD-Video playback graph has not been built yet.</TD>
+<TD width=25%>0x80040279</TD>
+<TD width=25%>633</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_DVD_RENDERFAIL</TD>
+<TD width=25%>DVD-Video playback graph building failed.</TD>
+<TD width=25%>0x8004027A</TD>
+<TD width=25%>634</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_DVD_DECNOTENOUGH</TD>
+<TD width=25%>DVD-Video playback graph could not be built due to insufficient decoders.</TD>
+<TD width=25%>0x8004027B</TD>
+<TD width=25%>635</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_DVD_NOT_IN_KARAOKE_MODE</TD>
+<TD width=25%>The DVD Navigator is not in karaoke mode.</TD>
+<TD width=25%>0x8004028B</TD>
+<TD width=25%>651</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_FRAME_STEP_UNSUPPORTED</TD>
+<TD width=25%>Frame stepping is not supported.</TD>
+<TD width=25%>0x8004028E</TD>
+<TD width=25%>654</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_PIN_ALREADY_BLOCKED_ON_THIS_THREAD</TD>
+<TD width=25%>Pin is already blocked on the calling thread.</TD>
+<TD width=25%>0x80040293</TD>
+<TD width=25%>659</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_PIN_ALREADY_BLOCKED</TD>
+<TD width=25%>Pin is already blocked on another thread.</TD>
+<TD width=25%>0x80040294</TD>
+<TD width=25%>660</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_CERTIFICATION_FAILURE</TD>
+<TD width=25%>Use of this filter is restricted by a software key. The application must unlock the filter.</TD>
+<TD width=25%>0x80040295</TD>
+<TD width=25%>661</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>VFW_E_BAD_KEY</TD>
+<TD width=25%>A registry entry is corrupt.</TD>
+<TD width=25%>0x800403F2</TD>
+<TD width=25%>1010 </TD>
+</TR>
+</TABLE><BR>
+
+
+
+<H3><A NAME="hresultvaluesspecifictodirectshoweditingservices"></A>HRESULT Values Specific to DirectShow Editing Services</H3>
+
+<P>In addition to the values listed previously, DirectShow Editing Services defines the following HRESULT values.</P>
+
+<TABLE border=0 cellpadding=5 cols=4 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=25%><B>Return code</B></TD>
+<TD class=blue width=25%><B>Description</B></TD>
+<TD class=blue width=25%><B>Hexadecimal value</B></TD>
+<TD class=blue width=25%><B>Decimal value (LOWORD)</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>S_WARN_OUTPUTRESET</TD>
+<TD width=25%>The rendering portion of the graph was deleted. The application must rebuild it.</TD>
+<TD width=25%>0x00009DD4</TD>
+<TD width=25%>40404</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>E_NOTINTREE</TD>
+<TD width=25%>The object is not contained in the timeline.</TD>
+<TD width=25%>0x80040400</TD>
+<TD width=25%>1024</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>E_RENDER_ENGINE_IS_BROKEN</TD>
+<TD width=25%>Operation failed because project was not rendered successfully.</TD>
+<TD width=25%>0x80040401</TD>
+<TD width=25%>1025</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>E_MUST_INIT_RENDERER</TD>
+<TD width=25%>Render engine has not been initialized.</TD>
+<TD width=25%>0x80040402</TD>
+<TD width=25%>1026</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>E_NOTDETERMINED</TD>
+<TD width=25%>Cannot determine requested value.</TD>
+<TD width=25%>0x80040403</TD>
+<TD width=25%>1027</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%>E_NO_TIMELINE</TD>
+<TD width=25%>There is no timeline object.</TD>
+<TD width=25%>0x80040404</TD>
+<TD width=25%>1028</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

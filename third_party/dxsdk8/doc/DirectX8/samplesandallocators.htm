@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Samples and Allocators</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="samplesandallocators"></A><SUP></SUP>Samples and Allocators</H1>
+
+<P>When a pin delivers media data to another pin, it does not pass a direct pointer to the memory buffer. Instead, it delivers a pointer to a COM object that manages the memory. This object, called a <I>media sample</I>, exposes the <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface. The receiving pin accesses the memory buffer by calling <B>IMediaSample</B> methods, such as <A HREF="imediasamplegetpointer.htm"><B>IMediaSample::GetPointer</B></A>, <A HREF="imediasamplegetsize.htm"><B>IMediaSample::GetSize</B></A>, and <A HREF="imediasamplegetactualdatalength.htm"><B>IMediaSample::GetActualDataLength</B></A>. </P>
+
+<P>Samples always travel downstream, from output pin to input pin. In the push model, the output pin delivers a sample by calling <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> on the input pin. The input pin will either process the data synchronously (that is, completely inside the <B>Receive</B> method), or process it asynchronously on a worker thread. The input pin is allowed to block within the <B>Receive</B> method, if it needs to wait for resources. </P>
+
+<P>Another COM object, called an <I>allocator</I>, is responsible for creating and managing media samples. Allocators expose the <A HREF="imemallocatorinterface.htm"><B>IMemAllocator</B></A> interface. Whenever a filter needs a media sample with an empty buffer, it calls the <A HREF="imemallocatorgetbuffer.htm"><B>IMemAllocator::GetBuffer</B></A> method, which returns a pointer to the sample. Every pin connection shares one allocator. When two pins connect, they decide which filter will provide the allocator. The pins also set properties on the allocator, such as the number of buffers and the size of each buffer. (For details, see <A HREF="howfiltersconnect.htm">How Filters Connect</A> and <A HREF="negotiatingallocators.htm">Negotiating Allocators</A>.)&nbsp; </P>
+
+<P>The following illustration shows the relationships among the allocator, the media samples, and the filter.</P>
+
+<P><IMG SRC="memalloc.gif" ALT="Allocator, Media Samples, and Filter" BORDER=0></P>
+
+<P class=blue><B>Media Sample Reference Counts</B></P>
+
+<P>An allocator creates a finite pool of samples. At any time, some samples may be in use, while others are available for <B>GetBuffer</B> calls. The allocator uses reference counting to keep track of the samples. The <B>GetBuffer</B> method returns a sample with a reference count of 1. If the reference count goes to zero, the sample goes back into the allocator's pool, where it can be used in the next <B>GetBuffer</B> call. As long as the reference count remains above zero, the sample is not available to <B>GetBuffer</B>. If every sample belonging to the allocator is in use, the <B>GetBuffer</B> method blocks until a sample becomes available. </P>
+
+<P>For example, suppose that an input pin receives a sample. If it processes the sample synchronously, inside the <B>Receive</B> method, it does not increment the reference count. After <B>Receive</B> returns, the output pin releases the sample, the reference count goes to zero, and the sample returns to the allocator's pool. On the other hand, if the input pin processes the sample on a worker thread, it increments the reference count before leaving the <B>Receive</B> method. The reference count is now 2. When the output pin releases the sample, the count goes to 1; the sample does not yet return to the pool. After the worker thread is done with the sample, it calls <B>Release</B> to free the sample. Now the sample returns to the pool.</P>
+
+<P>When a pin receives a sample, it can copy the data to another sample, or it can modify the original sample and deliver that one to the next filter. Potentially, a sample can travel the entire length of the graph, each filter calling <B>AddRef</B> and <B>Release</B> in turn. Therefore, the output pin must never re-use a sample after it calls <B>Receive</B>, because a downstream filter may be using the sample. The output pin must always call <B>GetBuffer</B> to get a new sample. </P>
+
+<P>This mechanism reduces the amount of memory allocation, because filters re-use the same buffers. It also prevents filters from accidentally writing over data that has not been processed, because the allocator maintains a list of available samples.</P>
+
+<P>A filter can use separate allocators for input and output. It might do this if it expands the input data (for example, by decompressing it). If the output is no larger than the input, a filter might process the data <I>in place</I>, without copying it to a new sample. In that case, two or more pin connections can share one allocator.</P>
+
+<P class=blue><B>Committing and Decommitting Allocators</B></P>
+
+<P>When a filter first creates an allocator, the allocator has not reserved any memory buffers. At this point, any calls to the <B>GetBuffer</B> method will fail. When streaming starts, the output pin calls <A HREF="imemallocatorcommit.htm"><B>IMemAllocator::Commit</B></A>, which <I>commits</I> the allocator, causing it to allocate memory. Pins can now call <B>GetBuffer</B>.</P>
+
+<P>When streaming stops, the pin calls <A HREF="imemallocatordecommit.htm"><B>IMemAllocator::Decommit</B></A>, which <I>decommits</I> the allocator. All subsequent calls to <B>GetBuffer</B> fail until the allocator is committed again. Also, if any calls to <B>GetBuffer</B> are currently blocked waiting for a sample, they immediately return a failure code. The <B>Decommit</B> method may or may not free the memory, depending on the implementation. For example, the <A HREF="cmemallocatorclass.htm"><B>CMemAllocator</B></A> class waits until its destructor method to free memory.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Receiving Events in ATL</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="receivingeventsinatl"></A><SUP></SUP>Receiving Events in ATL</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>In ATL, you can create an event sink by deriving from the <B>IDispEventImpl</B> or <B>IDispEventSimpleImpl</B> class template. This section is a brief summary of this process. (For details, consult the ATL documentation.) This example uses <B>IDispEventSimpleImpl </B>to catch two events from the Video Control, <A HREF="_imsvidctleventsclick.htm"><B>_IMSVidCtlEvents::Click</B></A> and <A HREF="_imsvidctleventsstatechange.htm"><B>_IMSVidCtlEvents::StateChange</B></A>. </P>
+
+<P>Include the class template in your client's inheritance list: </P>
+
+<PRE class=syntax><CODE>class ATL_NO_VTABLE CMyContainer :
+    /* .... */
+    public IDispEventSimpleImpl&lt;0, CMyContainer, 
+        &amp;__uuidof(_IMSVidCtlEvents)&gt;
+</CODE></PRE>
+
+<P>Define variables of type <B>_ATL_FUNC_INFO</B> to hold the type information for the events you want to support, and declare them as <CODE>extern</CODE> in your header file:</P>
+
+<PRE class=syntax><CODE>/* In your header file: */
+extern _ATL_FUNC_INFO OnClickInfo;       // Click event.
+extern _ATL_FUNC_INFO OnStateChangeInfo; // StateChange event.
+
+/* In your source file: */
+_ATL_FUNC_INFO OnClickInfo = {CC_STDCALL, VT_EMPTY, 0};
+_ATL_FUNC_INFO OnStateChangeInfo = {CC_STDCALL, VT_EMPTY, 2, { VT_I4, VT_I4} };
+</CODE></PRE>
+
+<P>Add entries for the two events in the event sink map:</P>
+
+<PRE class=syntax><CODE>BEGIN_SINK_MAP(CMyContainer)
+   SINK_ENTRY_INFO(0, __uuidof(_IMSVidCtlEvents),
+       DISPID_CLICK, OnClick, &amp;OnClickInfo)
+   SINK_ENTRY_INFO(0, __uuidof(_IMSVidCtlEvents), 
+       dispidStateChange, OnStateChange, &amp;OnStateChangeInfo)
+END_SINK_MAP()
+</CODE></PRE>
+
+<P>Define the event handler methods:</P>
+
+<PRE class=syntax><CODE>void __stdcall OnStateChange(MSVidCtlStateList PrevState, MSVidCtlStateList CurrState)
+{
+    // Call an application-defined function to update the UI.
+     MyUpdateState(PrevState, CurrState);
+}
+
+void __stdcall OnVidCtlClick()
+{
+    // Beep when clicked.
+    MessageBeep(MB_ICONHAND);
+}
+</CODE></PRE>
+
+<P>Set up the advise sink by calling the helper method <B>IDispEventSimpleImpl::DispEventAdvise</B>:</P>
+
+<PRE class=syntax><CODE>// Pass in a pointer to the Video Control.
+hr = DispEventAdvise(m_pVideoControl); 
+</CODE></PRE>
+
+<P>Remove the advise sink before shutting down:</P>
+
+<PRE class=syntax><CODE>if (m_pVideoControl)
+{
+    DispEventUnadvise(m_pVideoControl);
+    m_pVideoControl-&gt;Stop();
+    m_pVideoControl = NULL;
+}
+</CODE></PRE>
+
+<P>To catch events from more than one source, derive from multiple <B>IDispEventSimpleImpl</B> templates. For example, to catch conditional access events as well as Video Control events, you could use the following class declaration:</P>
+
+<PRE class=syntax><CODE>enum { VIDCTL_EVENTS, CA_EVENTS }; // Identify the sink. 
+class CMyContainer;  // Forward declare.
+
+// Some typedefs for convenience:
+typedef IDispEventSimpleImpl&lt;VIDCTL_EVENTS, CMyContainer,
+    &amp;__uuidof(_IMSVidCtlEvents)&gt;  IDispEvent_VidCtl;
+typedef IDispEventSimpleImpl&lt;CA_EVENTS, CMyContainer, 
+    &amp;__uuidof(_ICAManagerEvents)&gt; IDispEvent_CA;
+
+// Class declaration:
+class ATL_NO_VTABLE CMyContainer:
+    /* .... */
+    public IDispEvent_VidCtl,
+    public IDispEvent_CA
+</CODE></PRE>
+
+<P>Then set up the event sink map:</P>
+
+<PRE class=syntax><CODE>BEGIN_SINK_MAP(CMyContainer)
+    // Video control events:
+    SINK_ENTRY_INFO(VIDCTL_EVENTS, __uuidof(_IMSVidCtlEvents),
+        DISPID_CLICK, OnVidCtlClick, &amp;OnVidCtlClickInfo)
+    // etc ...
+
+    // Conditional access events:
+   SINK_ENTRY_INFO(CA_EVENTS, __uuidof(_ICAManagerEvents), 2207,  
+       OnRequestDenied, &amp;OnRequestDeniedInfo)
+    // etc ...
+END_SINK_MAP()
+</CODE></PRE>
+
+<P>When you call <B>IDispEventSimpleImpl</B> methods, such as <B>DispEventAdvise</B>, you will need to disambiguate which instance you are calling. For example:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyContainer::SetupEvents()
+{
+    HRESULT hr = IDispEvent_VidCtl::DispEventAdvise(m_pMSVidCtl);
+    if (SUCCEEDED(hr))
+    {
+        hr = IDispEvent_CA::DispEventAdvise(m_pCAManager);
+    }
+    return hr;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

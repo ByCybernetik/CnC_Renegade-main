@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_CURVE_PMSG</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_curve_pmsg_dxaudio"></A><SUP></SUP>DMUS_CURVE_PMSG</H1>
+
+<P>The <B>DMUS_CURVE_PMSG</B> structure contains message data for a <nobr><a ID="PopUp" HREF="#directxaudio:curve" CLASS="PopLink"><U>curve</U></a></nobr>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>typedef struct DMUS_CURVE_PMSG {
+  DMUS_PMSG_PART
+  MUSIC_TIME mtDuration;
+  MUSIC_TIME mtOriginalStart;
+  MUSIC_TIME mtResetDuration;
+  short  nStartValue;
+  short  nEndValue;
+  short  nResetValue;
+  WORD   wMeasure;
+  short  nOffset;
+  BYTE   bBeat;
+  BYTE   bGrid;
+  BYTE   bType;
+  BYTE   bCurveShape;
+  BYTE   bCCData;
+  BYTE   bFlags;
+  WORD   wParamType;
+  WORD   wMergeIndex; 
+} DMUS_CURVE_PMSG;
+</CODE></B></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>DMUS_PMSG_PART</B></P>
+
+<P class=indent>Macro for common message members. See <A HREF="_dx_dmus_pmsg_dxaudio.htm"><B>DMUS_PMSG</B></A>.</P>
+
+<P class=dt><B>mtDuration</B></P>
+
+<P class=indent>Duration of the curve. This value is in music time unless DMUS_PMSGF_LOCKTOREFTIME is present in the <B>dwFlags</B> member of <B>DMUS_PMSG_PART</B>, in which case the duration is in milliseconds and is unaffected by a change in tempo.</P>
+
+<P class=dt><B>mtOriginalStart</B></P>
+
+<P class=indent>Original start time. Must be set to either zero when this message is created, or to the original start time of the curve.</P>
+
+<P class=dt><B>mtResetDuration</B></P>
+
+<P class=indent>Length of time after the end of the curve during which a reset can take place in response to an invalidation. Ignored if DMUS_CURVE_RESET is not in <B>bFlags</B>. This value is in music time unless DMUS_PMSGF_LOCKTOREFTIME is present in the <B>dwFlags</B> member of <B>DMUS_PMSG_PART</B>, in which case it is in milliseconds and is unaffected by a change in tempo.</P>
+
+<P class=dt><B>nStartValue</B></P>
+
+<P class=indent>Start value of the curve.</P>
+
+<P class=dt><B>nEndValue</B></P>
+
+<P class=indent>End value of the curve.</P>
+
+<P class=dt><B>nResetValue</B></P>
+
+<P class=indent>Value to set upon a flush or invalidation. Ignored if DMUS_CURVE_RESET is not in <B>bFlags</B>.</P>
+
+<P class=dt><B>wMeasure</B></P>
+
+<P class=indent>Measure in which this curve occurs.</P>
+
+<P class=dt><B>nOffset</B></P>
+
+<P class=indent>Offset from the grid at which this curve occurs, in music time.</P>
+
+<P class=dt><B>bBeat</B></P>
+
+<P class=indent>Beat count (within a measure) at which this curve occurs.</P>
+
+<P class=dt><B>bGrid</B></P>
+
+<P class=indent>Grid offset from the beat at which this curve occurs.</P>
+
+<P class=dt><B>bType</B></P>
+
+<P class=indent>Type of curve. This can be one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=48%><B>Value</B></TD>
+<TD class=blue width=52%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>DMUS_CURVET_CCCURVE</TD>
+<TD width=52%>Continuous controller curve (MIDI Control Change channel voice message; status byte &amp;HB<I>n</I>.).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>DMUS_CURVET_MATCURVE</TD>
+<TD width=52%>Monophonic aftertouch curve (MIDI Channel Pressure channel voice message; status byte &amp;HD<I>n</I>).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>DMUS_CURVET_PATCURVE</TD>
+<TD width=52%>Polyphonic aftertouch curve (MIDI Poly Key Pressure channel voice message, status byte &amp;HD<I>n</I>).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>DMUS_CURVET_PBCURVE</TD>
+<TD width=52%>Pitch-bend curve (MIDI Pitch Bend channel voice message; status byte &amp;HE<I>n</I>).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>DMUS_CURVET_RPNCURVE</TD>
+<TD width=52%><nobr><a ID="PopUp" HREF="#directxaudio:registered_parameter_number__rpn_" CLASS="PopLink"><U>RPN</U></a></nobr> curve of type defined in <B>wParamType</B>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>DMUS_CURVET_NRPNCURVE</TD>
+<TD width=52%><nobr><a ID="PopUp" HREF="#directxaudio:nonregistered_parameter_number__nrpn_" CLASS="PopLink"><U>NRPN</U></a></nobr> curve of type defined in <B>wParamType</B>.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>bCurveShape</B></P>
+
+<P class=indent>Shape of curve. This can be one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_CURVES_EXP</TD>
+<TD width=50%>Exponential curve shape.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_CURVES_INSTANT</TD>
+<TD width=50%>Instant curve shape (beginning and end of curve happen at essentially the same time).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_CURVES_LINEAR</TD>
+<TD width=50%>Linear curve shape.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_CURVES_LOG </TD>
+<TD width=50%>Logarithmic curve shape.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_CURVES_SINE </TD>
+<TD width=50%>Sine curve shape.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>bCCData</B></P>
+
+<P class=indent>Controller number if <B>bType</B> is DMUS_CURVET_CCCURVE; otherwise ignored.</P>
+
+<P class=dt><B>bFlags</B></P>
+
+<P class=indent>Can be zero, or one or more of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_CURVE_RESET</TD>
+<TD width=50%>The value of <B>nResetValue</B> must be set when the time is reached or an invalidation occurs because of a transition. If this flag is not set, the curve stays permanently at the new value.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_CURVE_START_FROM_CURRENT</TD>
+<TD width=50%>Ignore <B>nStartValue</B> and start the curve at the current value. Implemented for volume, expression, pitch bend, filter cutoff, pan, and mod wheel. See Remarks.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>wParamType</B></P>
+
+<P class=indent>MIDI parameter number. This value is significant only if DMUS_PMSGF_DX8 is present in the <B>dwFlags</B> member of the <B>DMUS_PMSG</B> part of this structure. See Remarks.</P>
+
+<P class=dt><B>wMergeIndex</B></P>
+
+<P class=indent>Merge index. Supported for transpose, pitch bend, volume, expression, pan, filter, mod wheel, chorus, and reverb controllers. This value is significant only if DMUS_PMSGF_DX8 is present in the <B>dwFlags</B> member of the <B>DMUS_PMSG</B> part of this structure. See Remarks.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>An RPN or NRPN curve type in <B>wParamType</B> is stored as two bytes with seven significant bits. For example, if the MSB is 0x23 and the LSB is 0x74, the value in <B>wParamType</B> is 0x2374. </P>
+
+<P>Data in <B>nStartValue</B>, <B>nEndValue</B>, and <B>nResetValue</B> is limited to 14 bits. For MIDI data consisting of two seven-bit bytes, the value is stored as a word with the upper two bits empty.</P>
+
+<P>All curves with <B>wMergeIndex</B> of 0 override each other. If <B>wMergeIndex</B> is another value, the values generated by the curve are added to the values for merge index 0. For example, if an application uses curves with 0 and 3, the 0 curves always replace each other but add to the 3 curves, and the 3 curves also always replace each other and add to the 0 curves. </P>
+
+<P>The DMUS_CURVE_START_FROM_CURRENT flag does not cause the current controller value to be saved in the message. Therefore tools do not have access to this data unless they store the last known value.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<H3>See Also</H3>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_sendpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::SendPMsg</B></A>, <A HREF="_dx_curves_dxaudio.htm">Curves</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IVideoFrameStep::CanStep</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ivideoframestepcanstep"></A><SUP></SUP>IVideoFrameStep::CanStep</H3>
+
+<P>The <B>CanStep</B> method determines the stepping capabilities of the specified filter. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT CanStep(
+</B>  <B>long</B> <I>bMultiple</I><B>,</B>
+  <B>IUnknown</B> <B>*</B><I>pStepObject</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>bMultiple</I></P>
+
+<P class=indent>If <I>bMultiple</I> is specified as 0 and the method returns S_OK, it means the object can step one frame at a time. If <I>bMultiple</I> if greater than 0, and the method returns S_OK, it means that <I>pStepObject</I> can step <I>bMultiple</I> frames at a time. </P>
+
+<P class=dt><I>pStepObject</I></P>
+
+<P class=indent>Pointer to an interface on the filter that will control the stepping operation. Specify NULL to instruct the Filter Graph Manager to perform frame stepping using the renderer filter for that particular filter graph. If the graph includes a custom filter that implements the frame stepping, then <I>pStepObject</I> should point to that filter's IBaseFilter interface. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns S_OK if the object can step or E_INVALIDARG if <I>pStepObject</I> is invalid. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The frames step in real time, which means that if the movie is playing at 30 frames per second, calling <A HREF="ivideoframestepstep.htm"><B>IVideoFrameStep::Step</B></A> with <I>bMultiple</I> set to 60 would take 2 seconds to execute. All methods in this interface are asynchronous, so control returns to the application immediately. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ivideoframestepinterface.htm">IVideoFrameStep Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

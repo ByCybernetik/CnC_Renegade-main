@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Sharing Data Between Streams</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="sharingdatabetweenstreams"></A><SUP></SUP>Sharing Data Between Streams</H3>
+
+<P>Processing multimedia data typically requires a great deal of system resources; therefore, you should avoid copying data whenever possible. The streaming architecture supports shared stream samples, a mechanism that moves data from one stream to another without copying it. This buffer enables the efficient transportation of data between two streams even if the destination stream doesn't specifically support the underlying data format. </P>
+
+<P>For example, assume that you have a multimedia stream with three data streams: video and audio, and URL data time-stamped to match the video content. You want to write an application that adds a copyright notice on every video frame and writes the data to another stream for storage, but your application doesn't understand any data formats except the video stream. For the video stream, you create a sample attached to the desired DirectDraw surface. You can then create an output stream by calling either the <A HREF="idirectdrawmediastreamcreatesample.htm"><B>IDirectDrawMediaStream::CreateSample</B></A> method with that pointer to the same surface, or <A HREF="imediastreamcreatesharedsample.htm"><B>IMediaStream::CreateSharedSample</B></A>. In both cases, the input and output streams share the DirectDraw surface. Because you understand the video format, you can access this surface as needed. </P>
+
+<P>To retrieve the other source stream pointers (audio and URL), enumerate the source container stream and grab pointers to the nonvideo streams. Each of these source streams has an associated output stream in the output stream container. Retrieve these output pointers by calling the <A HREF="imultimediastreamgetmediastream.htm"><B>IMultiMediaStream::GetMediaStream</B></A> method on the output container with each of the source stream pointers. The following steps describe this process. 
+
+<OL>
+	<LI>Call <A HREF="imultimediastreamenummediastreams.htm"><B>IMultiMediaStream::EnumMediaStreams</B></A> to retrieve a pointer to a source stream. Make sure that it's not the video stream, because your application already understands its format. </LI>
+
+	<LI>Call <A HREF="imultimediastreamgetmediastream.htm"><B>IMultiMediaStream::GetMediaStream</B></A> on the output container stream with the pointer from step 1. This returns a pointer to the desired output stream. </LI>
+
+	<LI>Call <A HREF="imediastreamallocatesample.htm">AllocateSample</A> on the source stream. </LI>
+
+	<LI>Call <A HREF="imediastreamcreatesharedsample.htm">CreateSharedSample</A> on the output stream. </LI>
+
+	<LI>Call <A HREF="istreamsampleupdate.htm">Update</A> on the source stream to read the data. </LI>
+
+	<LI>Call <A HREF="istreamsampleupdate.htm">Update</A> on the output stream to write the data. </LI>
+</OL>
+
+<P>Repeat these steps for each stream whose format you don't support. When both samples finish updating, the output stream has all data from the source stream and you are done. </P>
+
+</BODY>
+</HTML>

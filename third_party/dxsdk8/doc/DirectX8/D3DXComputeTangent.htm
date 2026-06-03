@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>D3DXComputeTangent</TITLE>
+<META NAME="MS-HAID" CONTENT="d3dxcomputetangent_graphicsd3dx"></META>
+<META NAME="MS-HKWD" CONTENT="Functions (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3dxcomputetangent_graphicsd3dx"></A>D3DXComputeTangent</H1>
+
+<P>Computes a per vertex coordinate system based on texture coordinate gradients.</P>
+
+
+<PRE class=syntax><B>HRESULT D3DXComputeTangent(
+  LPD3DXMESH</B><I> InMesh</I><B>,</B>
+<B>  DWORD </B>    <I> TexStage</I><B>,</B>
+<B>  LPD3DXMESH</B><I> OutMesh</I><B>,</B>
+<B>  DWORD </B>    <I> TexStageUVec</I><B>,</B>
+<B>  DWORD </B>    <I> TexStageVVec</I><B>,</B>
+<B>  DWORD </B>    <I> Wrap</I><B>,</B>
+<B>  DWORD*</B>    <I> pAdjacency</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>InMesh</I></DT>
+<DD>[in] Pointer to an <A HREF="../../Interfaces/ID3DXMesh/id3dxmesh.htm"><B>ID3DXMesh</B></A> interface, representing the input mesh.</DD>
+
+<DT><I>TexStage</I></DT>
+<DD>[in] Texture coordinate set in input mesh to use for gradients.</DD>
+
+<DT><I>OutMesh</I></DT>
+<DD>[out] Pointer to an <B>ID3DXMesh</B> interface, representing the returned mesh.</DD>
+
+<DT><I>TexStageUVec</I></DT>
+<DD>[in] Texture coordinate set in output mesh to receive U tangent vector. Set this value to D3DX_COMP_TANGENT_NONE if you do not want to generate a U tangent vector.</DD>
+
+<DT><I>TexStageVVec</I></DT>
+<DD>[in] Texture coordinate set in output mesh to receive V tangent vector. Set this value to D3DX_COMP_TANGENT_NONE if you do not want to generate a V tangent vector.</DD>
+
+<DT><I>Wrap</I></DT>
+<DD>[in] Set this value to 0 for no wrapping or 1 to wrap in the U and V directions.</DD>
+
+<DT><I>pAdjacency</I></DT>
+<DD>[out] Pointer to an array of three <B>DWORD</B>s per face that specify the three neighbors for each face in the created mesh.</DD>
+
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the function succeeds, the return value is <A HREF="../../../D3D/returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P>If the function fails, the return value can be one of the following values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../../D3D/returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../../D3D/returnvalues.htm#e_outofmemory_graphics">E_OUTOFMEMORY</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</h4>
+<P>Setting both <i>TexStageVVec</i> and <i>TexStageWVec</i> to D3DX_COMP_TANGENT_NONE will cause this method to fail, since it has nothing to do.
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3dx8mesh.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3dx8.lib.</P>
+
+</BODY>
+</HTML>

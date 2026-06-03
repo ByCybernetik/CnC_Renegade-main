@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMStreamConfig::GetFormat</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamstreamconfiggetformat"></A><SUP></SUP>IAMStreamConfig::GetFormat</H3>
+
+<P>The <B>GetFormat</B> method retrieves the current or preferred output format. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetFormat(
+</B>  <B>AM_MEDIA_TYPE</B> <B>**</B><I>pmt</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pmt</I></P>
+
+<P class=indent>[out] Address of a pointer to an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT </B>value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer value.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_CONNECTED</TD>
+<TD width=50%>The input pin is not connected.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the pin is connected, this method returns the format that the pin is currently using. Otherwise, the method returns the pin's preferred format for the next pin connection. If you have already called the <A HREF="iamstreamconfigsetformat.htm"><B>IAMStreamConfig::SetFormat</B></A> method to set the format, <B>GetFormat</B> returns the same format. If not, it returns the first format in the pin's list of preferred formats, as determined by the <A HREF="ipinenummediatypes.htm"><B>IPin::EnumMediaTypes</B></A> method. </P>
+
+<P>The method allocates the memory for the <B>AM_MEDIA_TYPE</B> structure, fills in the structure, and returns it in the <I>pmt</I> parameter. The caller must release the memory, including the format block. You can use the <A HREF="deletemediatype.htm"><B>DeleteMediaType</B></A> helper function in the base class library.</P>
+
+<P>On some compression filters, the method fails if the filter's input pin is not connected.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<PRE class=syntax><CODE>IAMStreamConfig *pConfig = NULL;
+// Query the output pin for IAMStreamConfig (not shown).
+AM_MEDIA_TYPE *pmt = NULL;
+hr = pConfig-&gt;GetFormat(&amp;pmt);
+if (SUCCEEDED(hr))
+{
+    /* Examine the media type for any information you need. */
+    DeleteMediaType(pmt);
+}
+pConfig-&gt;Release();
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamstreamconfiginterface.htm"><B>IAMStreamConfig</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

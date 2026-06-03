@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ISampleGrabber::SetMediaType</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="isamplegrabbersetmediatype"></A><SUP></SUP>ISampleGrabber::SetMediaType</H3>
+
+<P>The <B>SetMediaType</B> method specifies the media type for the connection on the Sample Grabber's input pin.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetMediaType(
+</B>  <B>const AM_MEDIA_TYPE *</B><I>pType</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pType</I></P>
+
+<P class=indent>Pointer to an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure specifies the required media type. It is not necessary to set all the structure members; see Remarks for details.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>By default, the Sample Grabber has no preferred media type. To ensure that the Sample Grabber connects to the correct filter, call this method before building the filter graph.</P>
+
+<P>This method restricts the range of connection types that the filter will accept. When the filter connects, it tries to match the connection type against the required type (<I>pType</I>). It checks the major type, subtype, and format type GUIDs, in that order. For each GUID, if the connection type does not match the required type, the filter rejects the connection and returns VFW_E_INVALIDMEDIATYPE. If the GUID in the required type is GUID_NULL, the type is accepted and the search stops.</P>
+
+<P>The Sample Grabber Filter does not support video types with top-down orientation (negative <B>biHeight</B>) or with format type FORMAT_VideoInfo2. The <B>SetMediaType</B> method succeeds, but the filter will not connect.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="isamplegrabberinterface.htm"><B>ISampleGrabber </B>Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

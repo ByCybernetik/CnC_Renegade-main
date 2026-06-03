@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Buffered Mouse Data</TITLE>
+<META NAME="MS-HAID" CONTENT="buffered_mouse_data_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="using device data">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="buffered_mouse_data_dinput"></A>Buffered Mouse Data</H4>
+
+<P>To retrieve buffered data from the mouse, you must first set the buffer size (see <A HREF="../Devices/DeviceProperties.htm">Device Properties</A>). The default size of the buffer is 0, so this step is essential. </P>
+
+<devlang value="cpp">
+<P>You must also declare an array of <A HREF="../../CPP_Ref/Structs/dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structures. This array can have up to the same number of elements as the buffer size. You do not have to retrieve the entire contents of the buffer with a single call. You can have just one element in the array and retrieve events one at a time until the buffer is empty.</P>
+
+<P>After acquiring the device, you can examine and flush events in the buffer at any time by using the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A> method.<B> </B>(See <A HREF="BufferedImmediateData.htm">Buffered and Immediate Data</A>.) On return, each element in the <B>DIDEVICEOBJECTDATA</B> array represents a change in state for a single object on the mouse. For example, if the user presses button 0 and moves the mouse diagonally, the array passed to <B>GetDeviceData</B> (if it has at least three elements, and <I>pdwInOut</I> is at least 3) will have three elements filled in—an element for button 0 being pressed, an element for the change in the x-axis, and an element for the change in the y-axis—and the value of <I>pdwInOut</I> will be set to 3. </P>
+
+<P>You can determine which object an element in the array refers to by checking the <B>dwOfs</B> member of the <A HREF="../../CPP_Ref/Structs/dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structure against the values returned by the following macros:
+
+<UL>
+	<LI><B>DIMOFS_BUTTON0</B> <I>to</I> <B>DIMOFS_BUTTON7</B></LI>
+
+	<LI><B>DIMOFS_X</B></LI>
+
+	<LI><B>DIMOFS_Y</B></LI>
+
+	<LI><B>DIMOFS_Z</B></LI>
+</UL>
+
+<P>Each of these values is derived from the offset of the data for the object in a <A HREF="../../CPP_Ref/Structs/dimousestate.htm"><B>DIMOUSESTATE</B></A> or <A HREF="../../CPP_Ref/Structs/dimousestate2.htm"><B>DIMOUSESTATE2</B></A> structure. For example, <B>DIMOFS_BUTTON0</B> is equivalent to the offset of <B>rgbButtons[0]</B> in the <B>DIMOUSESTATE</B> structure. <B>DIMOFS_BUTTON4</B> to <B>DIMOFS_BUTTON7</B> are supported only for <B>DIMOUSESTATE2</B>. With the macros you can use simple comparisons to determine which device object is associated with an item in the buffer. For example:</P>
+
+<PRE>DIDEVICEOBJECTDATA  *lpdidod; 
+int                 n; 
+. 
+. 
+. 
+/* MouseBuffer is an array of DIDEVICEOBJECTDATA structures 
+   that has been set by a call to GetDeviceData. 
+   n is incremented in a loop that examines all filled elements 
+   in the array. */ 
+lpdidod = &amp;MouseBuffer[n]; 
+if (( (int) lpdidod-&gt;dwOfs == DIMOFS_BUTTON0) 
+      &amp;&amp; (lpdidod-&gt;dwData &amp; 0x80)) 
+{ 
+ ;  // Do something in response to left button press. 
+} 
+</PRE>
+
+<P>The data for the change of state of the device object is located in the <B>dwData</B> member of the <A HREF="../../CPP_Ref/Structs/dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structure. For axes, the coordinate value is returned in this member. For button objects, only the low byte of <B>dwData</B> is significant. The high bit of this byte is set if the button was pressed, and it is clear if the button was released. In other words, the button was pressed if (<B>dwData</B> &amp; 0x80) is nonzero. </P>
+
+<P>If you are using <A HREF="../ActionMap/ActionMapping.htm">Action Mapping</A>, ignore the value in <B>dwOfs</B> and instead retrieve the application-defined data associated with the event from the <B>uAppData</B> member.</P>
+
+<P>For more information on the other members of the <B>DIDEVICEOBJECTDATA</B> structure, see <A HREF="TimeStampsSequenceNumbers.htm">Time Stamps and Sequence Numbers</A>.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Voice Codecs</TITLE>
+<META NAME="MS-HAID" CONTENT="voice_codecs_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectPlay Voice, voice codecs">
+<META NAME="MS-HKWD" CONTENT="voice codecs [DirectPlay Voice]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="voice_codecs_dplay"></A>Voice Codecs</H3>
+
+
+<P>The compression/decompression (codec) algorithms provided with Microsoft&reg; DirectPlay&reg; are optimized for low-bandwidth voice compression and decompression. These codecs all operate on 8 kHz, 16-bit mono-format based data. However, DirectPlay Voice handles all the details of converting voice data to and from this intermediate format. Third-party codecs are not supported, and you cannot write proprietary codecs for use with DirectPlay Voice.</P>
+
+<P>It is important to note that as the bandwidth requirements drop, the audio quality of the voice data also drops. The following table lists the supported codecs, the bandwidth in kilobits per second (Kbps), and the compression GUID used to select them. The compression GUIDs are defined in dvoice.h.</P>
+
+
+<table>
+<tr><th>Codec</th><th>Bandwidth</th><th>GUID</th></tr>
+
+<tr><td>Voxware VR12</td><td>variable (1.2 Kbps, avg.)&nbsp;&nbsp;</td><td>DPVCTGUID_VR12</td></tr>
+
+<tr><td>Voxware SC03</td><td>3.2 Kbps</td><td>DPVCTGUID_SC03</td></tr>
+
+<tr><td>Voxware SC06</td><td>6.4 Kbps</td><td>DPVCTGUID_SC06</td></tr>
+
+<tr><td>TrueSpeech</td><td>8 Kbps</td><td>DPVCTGUID_TRUESPEECH</td></tr>
+
+<tr><td>Microsoft&reg; GSM</td><td>13 Kbps</td><td>DPVCTGUID_GSM</td></tr>
+
+<tr><td>Microsoft&reg; ADPCM&nbsp;&nbsp;</td><td>32 Kbps</td><td>DPVCTGUID_ADPCM</td></tr>
+
+<tr><td>Microsoft&reg; PCM</td><td>64 Kbps</td><td>DPVCTGUID_NONE</td></tr>
+</table>
+
+<p>The first three codecs provide a high level of compression and have approximately the same resource demands. On a 500 MHz Pentium III class computer, these codecs use approximately 1.5 percent of the CPU capacity. The VR12 codec sounds tinny and robotic, but the SC03 and SC06 codecs provide reasonable fidelity. The PCM codec provides the highest sound quality and is essentially uncompressed 8 kHz 16-bit mono-format audio data.</p>
+
+
+<devlang value="cpp">
+<p><B>Note</B>&nbsp;&nbsp;The GSM, ADPCM, and PCM codecs are included with the Microsoft&reg; Windows&reg; installation but may not have been installed by the user. You may need to prompt the user to install them. You can determine which codecs are available on your system by calling <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_getcompressiontypes.htm">IDirectPlayVoiceServer::GetCompressionTypes</a>. If a codec is not listed, the corresponding ACM codec is not installed. </p>
+</devlang>
+
+ 
+
+
+<h4>Selecting a Codec</h4>
+<devlang value="cpp">
+<P>As with all other game setup parameters, the host controls which codec is used for the voice session. All members of the voice session must use the same codec. Remember that in a peer-to-peer voice session, the voice-session host does not necessarily have to be the same as the game-data host. The host selects the codec when it calls <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_startsession.htm">IDirectPlayVoiceServer::StartSession</a>. Set the <B>guidCT</B> member of the <a href="../../CPP_Ref/Structs/dvsessiondesc.htm">DVSESSIONDESC</a> structure to the compression GUID of the codec that you want to use. A client can retrieve this structure by calling <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_getsessiondesc.htm">IDirectPlayVoiceClient::GetSessionDesc</a>.</P>
+</devlang>
+
+ 
+
+
+<P>The same codec might not be ideal for the entire duration of a game. For instance, you might want to use one codec for the lobby chat feature that players use to set up the game, and another to handle voice communication after the game is launched. You cannot dynamically change codecs during a voice session. To switch to another codec, you must terminate the current voice session and create a new voice session with the new codec. However, you can stop and restart a voice session without terminating the underlying DirectPlay core session. </P>
+
+<P>As with any form of network communication, it is important to analyze the cost of the voice communication to ensure that adequate bandwidth is available to support communication of the game data and voice data. Analyzing the voice bandwidth consumption is straightforward: Estimate the number of simultaneous voice streams that you anticipate and multiply that number by the sum of the bandwidth required by the codec and the protocol overhead. CPU consumption is another factor to consider when choosing a codec. As with network bandwidth, CPU resource consumption is additive, per stream.</P>
+
+</BODY>
+</HTML>

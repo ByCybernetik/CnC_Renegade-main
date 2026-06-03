@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Rotation</TITLE>
+<META NAME="MS-HAID" CONTENT="rotation_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Transforms">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="rotation_graphics"></A>Rotation</H4>
+
+<P>The transformations described here are for left-handed coordinate systems, and so may be different from transformation matrices that you have seen elsewhere. For more information, see <A HREF="../../vertexdata/coordinates/coordinatesystems.htm">3-D Coordinate Systems</A>.</P>
+
+<P>The following transformation rotates the point (x, y, z) around the x-axis, producing a new point (x<B>'</B>, y<B>'</B>, z<B>'</B>).</P>
+
+<P><IMG SRC="../../../../../Art/matxrot.gif" ALT="" BORDER=0></P>
+
+<P>The following transformation rotates the point around the y-axis.</P>
+
+<P><IMG SRC="../../../../../Art/matyrot.gif" ALT="" BORDER=0></P>
+
+<P>The following transformation rotates the point around the z-axis.</P>
+
+<P><IMG SRC="../../../../../Art/matzrot.gif" ALT="" BORDER=0></P>
+
+<P>In these example matrices, the Greek letter theta (&theta;) stands for the angle of rotation, in radians. Angles are measured clockwise when looking along the rotation axis toward the origin. </P>
+
+<devlang value="cpp">
+<P>In a C++ application, use the <A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixrotationx.htm"><B>D3DXMatrixRotationX</B></A>, <A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixrotationy.htm"><B>D3DXMatrixRotationY</B></A>, and <A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixrotationz.htm"><B>D3DXMatrixRotationZ</B></A> functions supplied by the Direct3DX utility library to create rotation matrices. The following is the code for the <B>D3DXMatrixRotationX</B> function.</P>
+
+<PRE>D3DXMATRIX* WINAPI D3DXMatrixRotationX
+    ( D3DXMATRIX *pOut, float angle )
+{
+#if DBG
+    if(!pOut)
+        return NULL;
+#endif
+
+    float sin, cos;
+    sincosf(angle, &amp;sin, &amp;cos);  // Determine sin and cos of angle.
+
+    pOut-&gt;_11 = 1.0f; pOut-&gt;_12 =  0.0f;   pOut-&gt;_13 = 0.0f; pOut-&gt;_14 = 0.0f;
+    pOut-&gt;_21 = 0.0f; pOut-&gt;_22 =  cos;    pOut-&gt;_23 = sin;  pOut-&gt;_24 = 0.0f;
+    pOut-&gt;_31 = 0.0f; pOut-&gt;_32 = -sin;    pOut-&gt;_33 = cos;  pOut-&gt;_34 = 0.0f;
+    pOut-&gt;_41 = 0.0f; pOut-&gt;_42 =  0.0f;   pOut-&gt;_43 = 0.0f; pOut-&gt;_44 = 1.0f;
+
+    return pOut;
+}
+</PRE>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

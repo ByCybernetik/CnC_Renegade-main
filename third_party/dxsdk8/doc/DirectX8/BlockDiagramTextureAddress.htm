@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Pixel Shader Texture Addressing</TITLE>
+<META NAME="MS-HAID" CONTENT="Pixel Shader Texture Addressing"></META>
+<META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</b>)</TD></TR>
+</TABLE>
+<H2><A NAME="Pixel_Shader_Texture_Addressing_graphics"></A>Pixel Shader Texture Addressing</H2>
+
+<p>Texture addressing is the mechanism by which texture coordinates are either retrieved directly or used to sample data from a texture.</p>
+
+<p>Texture coordinates can be supplied as part of the vertex format or can be read from certain kinds of texture maps. Texture coordinates are commonly referred to as TCs. A two-dimensional (2-D) texture map is addressed (or <i>looked up</i>) using (UV) coordinates, a 3-D texture map (cube map or volume map) is addressed using (UVW) texture coordinates. Alternately, texture coordinates can be used directly (with no lookup).</p>
+
+<p>Sampling occurs when a texture coordinate is used to address the texel data at a particular location. This is also commonly referred to as performing a texture lookup. In order to sample a texture, it must first be associated with a texture stage. The actual data sampled at the texture coordinate address is controlled by four things.</p>
+
+<OL>
+<li>The pixel shader texture addressing instruction.</li>
+<li>The texture coordinates.</li>
+<li>The texture set at a texture stage.</li>
+<li>The texture sampling attributes set in the texture stage states.</li>
+</OL>
+
+<BR>
+<BR>
+<p>The following diagram shows ways that texture coordinates are used for texture addressing.</p>
+
+<IMG SRC="../../../../../Art/BlockDiag_PixelShader_TexAddress.gif" alt="Pixel shader texture addressing diagram">
+
+<p>For pixel shader version 1.0 to 1.3, texture coordinates are used in three ways:</p>
+
+<ul>
+
+<li>Texture coordinates are used as texture coordinate data. No texture lookup is performed. No texture sampling is done. The texture register is simply loaded with the texture coordinate data.</li>
+
+<li>The texture sampler samples a texture at the given texture coordinates. The texture is set at a texture stage. The texture is sampled according to the sampling attributes in the texture stage states. A texture coordinate set and the texture stage number to sample from always correspond to the instruction's destination register number in pixel shader version 1.0 to 1.3.</li>
+
+<li>Certain texture addressing instructions in pixel shader version 1.0 to 1.3, such as <A HREF="../Instructions/texbem.htm">texbem</A> and <A HREF="../Instructions/texm3x3spec.htm">texm3x3spec</A>, perform various transformations on input texture coordinates to produce new texture coordinates for texture sampling. In two cases (<A HREF="../Instructions/texdp3.htm">texdp3</A> and <A HREF="../Instructions/texm3x3.htm">texm3x3</A> instructions), a transformation is applied, but the result is passed directly to the destination register without doing any texture sampling.</li>
+</ul>
+
+<p>For pixel shader version 1.4, the texture <A HREF="../Registers/registers.htm"> registers</A> (t#) have a different meaning than previous pixel shader versions. They contain texture coordinates so they should be thought of as texture coordinate registers. These texture coordinate registers are read only (used as source parameters for texture addressing instructions) and are not available to arithmetic instructions.</p>
+ 
+<p>Having texture coordinates in their own register means that the texture coordinate set and the texture stage number can be different in pixel shader version 1.4 texture addressing instructions. The texture stage number from which to sample is determined by the destination register number, but the texture coordinate set is determined by the new source (t#) register specified.</p>
+
+<p>The "Modify TCs" box in the previous diagram does not apply to pixel shader version 1.4 because modification of texture coordinates before texture sampling is simply accomplished using standard arithmetic instructions, followed by a dependent read. Dependent reads are described in the following diagram and text.</p>
+
+<IMG SRC="../../../../../Art/BlockDiag_PixelShader_TexAddress2.gif" alt="Pixel shader dependent read diagram">
+
+<p>Often, it is useful to perform some operation on texture coordinates before using them to sample a texture. This is referred to as a <i>dependent read</i>. The term "dependent" indicates that the texture data that gets sampled depends on some result computed in the pixel shader.</p>
+
+<p>For pixel shader version 1.0 to 1.3, dependent reads are limited to a texture addressing instruction using the result of a previous texture addressing instruction as a source parameter. For pixel shader version 1.4, the dependent reads are much more flexible in that the texture coordinates for a texture sample may be derived from the result of previous texture addressing instructions and/or arbitrary pixel shader arithmetic instructions. Dependent reads in pixel shader version 1.4 always involve an (r#) <A HREF="../Registers/registers.htm"> register</A> being used as the texture coordinates for a texture address instruction. This means that the dependent read only occurs in <A HREF="../Instructions/phase.htm"> phase</A> 2. For more information about ordering arithmetic and texture addressing instructions within a shader, see <A HREF="../../../Shader/Pixel/Architecture/InstructionFlow.htm"> instruction flow</A>.</p>
+
+</BODY>
+</HTML>

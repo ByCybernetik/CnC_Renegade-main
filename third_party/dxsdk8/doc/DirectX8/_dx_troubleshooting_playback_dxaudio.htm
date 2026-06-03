@@ -1,0 +1,30 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Troubleshooting Playback</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_troubleshooting_playback_dxaudio"></A><SUP></SUP>Troubleshooting Playback</H1>
+
+<P>The following are common causes for sounds not playing correctly.
+
+<UL type=disc>
+	<LI>Instruments have not been downloaded. You must download all instruments and waves used by segments, even the default Gm.dls instrument collection. To ensure that all instruments and waves are downloaded, you can turn on automatic downloading; however, this is not recommended. A better way is to download each segment when it is loaded, by using <A HREF="_dx_idirectmusicsegment8_download_dxaudio.htm"><B>IDirectMusicSegment8::Download</B></A>. For more information, see <A HREF="_dx_downloading_and_unloading_bands_dxaudio.htm">Downloading and Unloading Bands</A>.
+<P class=tl>There is one case in which automatic downloading might be required: when a segment trigger track cues other segments that use different instruments or waves. Because your application doesn't obtain an interface to the triggered segments, it cannot download them manually.</P></LI>
+
+	<LI>The loader cannot find needed files. Make sure the loader is looking in the correct folder by calling <A HREF="_dx_idirectmusicloader8_setsearchdirectory_dxaudio.htm"><B>IDirectMusicLoader8::SetSearchDirectory</B></A>. </LI>
+
+	<LI>The loader cannot find objects that are used by other objects. Content authored in DirectMusic Producer can contain references to content in other files. For example, a script track in a segment might contain calls to play other segments. If the loader cannot find the referenced segments, it cannot play them. To ensure that the loader can identify and load all referenced objects, call <A HREF="_dx_idirectmusicloader8_scandirectory_dxaudio.htm"><B>IDirectMusicLoader8::ScanDirectory</B></A>. For more information, see <A HREF="_dx_scanning_a_directory_for_objects_dxaudio.htm">Scanning a Directory for Objects</A>.</LI>
+</UL>
+
+</BODY>
+</HTML>

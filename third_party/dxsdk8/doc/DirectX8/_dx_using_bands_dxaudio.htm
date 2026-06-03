@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Bands</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_using_bands_dxaudio"></A><SUP></SUP>Using Bands</H1>
+
+<P>A band is a colllection of settings for <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr>. Every part in a segment or <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> plays on a single performance channel, and the most recently applied band determines how sound is synthesized on that channel. </P>
+
+<P>Bands can contain the following information for each channel:
+
+<UL type=disc>
+	<LI>Instrument, identified by a MIDI patch number and <nobr><a ID="PopUp" HREF="#directxaudio:bank_select" CLASS="PopLink"><U>bank select</U></a></nobr>. This setting does not affect wave parts playing on the channel.</LI>
+
+	<LI><nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> collection from which to load the instrument. By default, the DLS collection is the standard General MIDI collection.</LI>
+
+	<LI>Volume.</LI>
+
+	<LI>Pan.</LI>
+
+	<LI>Transposition. If this value is not zero, music notes on the channel are automatically transposed for the instrument.</LI>
+</UL>
+
+<P>A band does not necessarily contain settings for every performance channel in use, and it does not have to contain every possible setting for channels it does affect. Settings not explicitly changed by a band remain as they were before the band was played. For example, if the application plays a band that does not contain any settings for channel 1, any parts on that channel continue playing on the last instrument assigned to it, and with the same volume, pan, and transposition settings. The band could change a single setting, such as the volume, without affecting any of the other settings currently in effect.</P>
+
+<P>Segments and styles always contain at least one band, called the default band. Styles can contain additional bands. When you load a segment or style, the default band and any other bands are automatically loaded as well. However, you must still download the DLS data for the instruments in any band that you intend to use. </P>
+
+<P>You can retrieve a pointer to the default band by using the <A HREF="_dx_idirectmusicstyle8_getdefaultband_dxaudio.htm"><B>IDirectMusicStyle8::GetDefaultBand</B></A> method.</P>
+
+<P>Other bands might be authored into the style, and can be found and retrieved by using the <A HREF="_dx_idirectmusicstyle8_enumband_dxaudio.htm"><B>IDirectMusicStyle8::EnumBand</B></A> and <A HREF="_dx_idirectmusicstyle8_getband_dxaudio.htm"><B>IDirectMusicStyle8::GetBand</B></A> methods. Bands can also be obtained from other style files or from band files. Once you have obtained an <A HREF="_dx_idirectmusicband8_dxaudio.htm"><B>IDirectMusicBand8</B></A> interface, you have access to that band and can substitute it for the default band.</P>
+
+<P>More information about bands is contained in the following topics:
+
+<UL type=disc>
+	<LI><A HREF="_dx_downloading_and_unloading_bands_dxaudio.htm">Downloading and Unloading Bands</A></LI>
+
+	<LI><A HREF="_dx_making_band_changes_programmatically_dxaudio.htm">Making Band Changes Programmatically</A></LI>
+
+	<LI><A HREF="_dx_ensuring_timely_band_changes_dxaudio.htm">Ensuring Timely Band Changes</A></LI>
+
+	<LI><A HREF="_dx_playing_a_midi_file_with_custom_instruments_dxaudio.htm">Playing a MIDI File with Custom Instruments</A></LI>
+</UL>
+
+</BODY>
+</HTML>

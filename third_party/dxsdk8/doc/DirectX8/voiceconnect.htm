@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>VoiceConnect</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_voiceconnect_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="samples (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="_dx_voiceconnect_dplay"></A>VoiceConnect</H2>
+
+<P>The VoiceConnect sample shows how to network with other players to start a Microsoft&reg; DirectPlay&reg; Voice chat session. After joining or creating a session, the players can use a microphone to talk to one other. Other players can join the session at any time.
+
+<h3>Path</h3>
+
+<P>Source: (SDK root)\Samples\Multimedia\DirectPlay\VoiceConnect </P>
+<P>Executable: (SDK root)\Samples\Multimedia\DirectPlay\Bin </P>
+
+<h3>User's Guide</h3>
+<P>
+For information about how to connect, refer to the User's Guide section of the <a href="simplepeer.htm">SimplePeer</a> sample. After connecting, the host is presented with a dialog box asking which voice codec to use.  Typical voice applications 
+automatically select a voice codec, or present this to the user in some other 
+fashion.  Once the chat session begins, any client can alter the playback
+or capture settings by clicking <b>Setup</b>.
+</p>
+
+<h3>Programming Notes</h3>
+
+<p>
+The VoiceConnect sample is very similar in form to the SimplePeer sample.  The VoiceConnect differs by letting clients use DirectPlay Voice to talk
+to each other using a computer microphone. For 
+detailed programming notes see the Programming 
+Notes section of the SimplePeer sample.
+
+<p>To create the voice functionality, the application must first initialize DirectPlay voice.    This sample does this by 
+calling CNetVoice::Init when
+       the main dialog is initialized. CNetVoice::Init performs the following tasks:
+   <ul>    
+<li>Calls the VoiceSessionTestAudioSetup function to test the audio setup with DirectPlay Voice. VoiceSessionTestAudioSetup does the following:</p>
+<ol><li> Creates an <b><a href="../CPP_Ref/Ifaces/IDirectPlayVoiceTest/idirectplayvoicetest.htm">IDirectPlayVoiceTest</a></b> object with <b>CoCreateInstance</b>.</li>
+     <li>Calls <b><a href="../CPP_Ref/Ifaces/IDirectPlayVoiceTest/idirectplayvoicetest_checkaudiosetup.htm">IDirectPlayVoiceTest::CheckAudioSetup</a></b> with the 
+                 DVFLAGS_QUERYONLY flag set.  This will return DVERR_RUNSETUP 
+                 if the setup wizard needs to be run.  To run the setup wizard,
+                call <b>IDirectPlayVoiceTest::CheckAudioSetup</b> again without
+                 the DVFLAGS_QUERYONLY flag.  If it returns successfully, 
+                 then the VoiceConnect sample continues, otherwise the sample ends.</li>
+    <li>Releases the <b>IDirectPlayVoiceTest</b> object.</li></ol></li>
+              
+<li>Calls the VoiceSessionCreate function to create the audio setup with DirectPlay Voice if the player is hosting. VoiceSessionCreate does the following:
+
+<ol>
+<li>Creates an <b><a href="../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver.htm">IDirectPlayVoiceServer</a></b> with <b>CoCreateInstance</b>.</li>
+<li>Calls <b><a href="../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_initialize.htm">IDirectPlayVoiceServer::Initialize</a></b> to register the 
+                 voice server message handler.  The
+                 DirectPlay interface is also passed here.</li>
+<li>       Fills out a <a href="../CPP_Ref/Structs/dvsessiondesc.htm">DVSESSIONDESC</a> structure with the session type and
+                 the desired voice codec.</li>
+<li>       Calls <b><a href="../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_startsession.htm">IDirectPlayVoiceServer::StartSession</a></b> passing in
+                 the DVSESSIONDESC structure.</li></ol></li>
+          
+<li>If the player is either hosting or joining, the application calls the VoiceSessionConnect function which uses the following steps to connect to the session.</p>       
+            
+<ol><li>        Create an <b><a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient.htm">IDirectPlayVoiceClient</a></b> with <b>CoCreateInstance</b>.</li>
+        <li>Call <b><a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_initialize.htm">IDirectPlayVoiceClient::Initialize</a></b> to register the 
+                 voice client message handler.  The 
+                 DirectPlay interface is also passed here.</li>
+         <li>Fill out a <a href="../CPP_Ref/Structs/dvsounddeviceconfig.htm">DVSOUNDDEVICECONFIG</a> structure with the globally unique identifiers (GUIDs)
+                 for the DirectSound playback and capture devices.</li>
+         <li>Fill out a <a href="../CPP_Ref/Structs/dvclientconfig.htm">DVCLIENTCONFIG</a> structure. In this sample, this structure is 
+                 filled out when with a dialog box.  More complex applications
+                 might want to do this a different way.  See the VoiceConfigDlgProc function
+                 in VoiceConnect.cpp.</li>
+          <li>Call <b><a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm">IDirectPlayVoiceClient::Connect</a></b> passing the 
+                 DVSOUNDDEVICECONFIG and DVCLIENTCONFIG structures.</li>
+          <li>Call <b><a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_settransmittargets.htm">IDirectPlayVoiceClient::SetTransmitTargets</a></b>
+                 to the desired default target.  This sample sets the
+                 target value to DVID_ALLPLAYERS which targets all players.</li>
+           <li>Call <b><a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_getsounddeviceconfig.htm">IDirectPlayVoiceClient::GetSoundDeviceConfig</a></b>. 
+                 Check for the DVSOUNDCONFIG_HALFDUPLEX flag in the <b>dwflags</b> member of the DVSOUNDDEVICECONFIG structure returned to figure out if this 
+                 client is in half-duplex mode.  In half-duplex mode, the 
+                 client cannot talk, but can listen. </li>
+				 
+				 </ol></li></ul></p>
+
+<P>DirectPlayVoiceClientMessageHandler handles different DirectPlay messages such as:</p>   
+<ul>             
+<li>DVMSGID_CREATEVOICEPLAYER</li>
+<li>DVMSGID_DELETEVOICEPLAYER</li>
+<li>DVMSGID_HOSTMIGRATED</li>
+<li>DVMSGID_GAINFOCUS and DVMSGID_LOSTFOCUS</li>
+<li>DVMSGID_RECORDSTART</li>
+<li>DVMSGID_RECORDSTOP</li> 
+<li>DVMSGID_PLAYERVOICESTART</li>
+<li>DVMSGID_PLAYERVOICESTOP</li></ul>
+      
+<P>When <B>Exit</B> is clicked, the application needs to clean up DirectPlay Voice by calling CNetVoice::Free which does the following:</p> 
+
+    <ol><li>Disconnects the player from the voice session.  The VoiceSessionDisconnect function calls <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_disconnect.htm"><b>IDirectPlayVoiceClient::Disconnect</b></a> and releases the <b>IDirectPlayVoiceClient</b> object.</li>
+        <li>Destroys the voice session if this player is the host.  The VoiceSessionDestroy function calls <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_stopsession.htm"><b>IDirectPlayVoiceServer::StopSession</b></a> and releases the <b>IDirectPlayVoiceServer</b> object</li></ol>
+           
+</p>
+
+
+</BODY>
+</HTML>

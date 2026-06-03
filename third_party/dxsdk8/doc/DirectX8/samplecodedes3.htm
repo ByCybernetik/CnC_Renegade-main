@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Sample Code</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="samplecodedes3"></A><SUP></SUP>Sample Code</H3>
+
+<P>The following sample code presents a complete console application that loads and previews an XML project file, using the error logging class described in this article. The name of the project file is hard-coded into the application.</P>
+
+<P>To make the code shorter, the console application uses ATL smart pointers, which removes the need to call <B>QueryInterface</B> and <B>Release</B>. If you prefer, you can modify the sample application in <A HREF="loadingandpreviewingaproject.htm">Loading and Previewing a Project</A>. Simply add the code shown in the previous section.</P>
+
+<PRE class=syntax><CODE>#include &lt;atlbase.h&gt;
+#include &lt;dshow.h&gt;
+#include &lt;qedit.h&gt;
+#include &lt;stdio.h&gt;
+
+// Error logging class
+class CErrReporter : public IAMErrorLog
+{
+protected:
+    long    m_lRef; // Reference count.
+
+public:
+    CErrReporter() { m_lRef = 0; }
+
+    // IUnknown
+    STDMETHOD(QueryInterface(REFIID, void**));
+    STDMETHOD_(ULONG, AddRef());
+    STDMETHOD_(ULONG, Release());
+
+    // IAMErrorLog
+    STDMETHOD(LogError(LONG, BSTR, LONG, HRESULT, VARIANT*));
+};
+
+STDMETHODIMP CErrReporter::QueryInterface(REFIID riid, void **ppv)
+{
+    if (ppv == NULL)
+        return E_POINTER;
+    *ppv = NULL;
+
+    if (riid == IID_IUnknown)
+        *ppv = (IUnknown*)this;
+    else if (riid == IID_IAMErrorLog)
+        *ppv = (IAMErrorLog*)this;
+        
+    if (*ppv) 
+    {
+        AddRef();
+        return S_OK;
+    }
+    return E_NOINTERFACE;
+}
+
+STDMETHODIMP_(ULONG) CErrReporter::AddRef()
+{
+    return InterlockedIncrement(&amp;m_lRef);
+}
+
+STDMETHODIMP_(ULONG) CErrReporter::Release()
+{
+    if (InterlockedDecrement(&amp;m_lRef) == 0)
+    {
+        delete this;
+        return 0;
+    }
+    return m_lRef;
+}
+
+STDMETHODIMP CErrReporter::LogError(
+        LONG Severity, 
+        BSTR ErrorString,
+        LONG ErrorCode, 
+        HRESULT hresult, 
+        VARIANT *pExtraInfo)
+{
+    char szError[256];
+    WideCharToMultiByte(CP_ACP, 0, ErrorString, -1, szError, 256, 0, 0);
+    printf("Error %d: %s\n", ErrorCode, szError);
+    
+    if( pExtraInfo )    // Report extra information, if any. 
+    {                           
+        printf("\tExtra info: ");
+        if( pExtraInfo-&gt;vt == VT_BSTR )      // Extra info is a BSTR.
+        {
+            char szExtra[256];
+            WideCharToMultiByte(CP_ACP, 0, pExtraInfo-&gt;bstrVal, -1, szExtra, 256, 0, 0);
+            printf("%s\n", szExtra);
+        } 
+        else if( pExtraInfo-&gt;vt == VT_I4 )   // Extra info is an integer.
+            printf("%d\n", pExtraInfo-&gt;lVal);
+
+        else if( pExtraInfo-&gt;vt == VT_R8 )   // Extra info is floating-point.
+            printf("%f\n", pExtraInfo-&gt;dblVal);
+    }
+    return hresult;
+};
+
+void __cdecl main(void)
+{
+    CoInitialize(NULL);
+    {
+    HRESULT hr;
+    CComPtr&lt; IAMTimeline &gt;   pTL;
+    CComPtr&lt; IRenderEngine &gt; pRenderEngine; 
+    CComPtr&lt; IXml2Dex &gt;      pXML; 
+    CComPtr&lt; IGraphBuilder &gt; pGraph;
+
+    hr = CoCreateInstance(CLSID_AMTimeline, NULL, CLSCTX_INPROC_SERVER, 
+                IID_IAMTimeline, (void**) &amp;pTL);
+    hr = CoCreateInstance(CLSID_Xml2Dex, NULL, CLSCTX_INPROC_SERVER, 
+                IID_IXml2Dex, (void**) &amp;pXML);
+    hr = CoCreateInstance(CLSID_RenderEngine, NULL, CLSCTX_INPROC_SERVER,
+                IID_IRenderEngine, (void**) &amp;pRenderEngine);
+
+    // Set the error log.
+    CComQIPtr&lt;IAMSetErrorLog, &amp;IID_IAMSetErrorLog&gt; pSetLog(pTL);
+    if (pSetLog)
+    {
+        IAMErrorLog *pLog = new CErrReporter;    
+        pSetLog-&gt;put_ErrorLog(pLog);
+    }
+   
+    // Load and preview the project.
+    CComBSTR bstrFile(OLESTR("C:\\example.xtl"));
+    hr = pXML-&gt;ReadXMLFile(pTL, bstrFile); 
+    if (SUCCEEDED(hr))
+    {
+        hr = pRenderEngine-&gt;SetTimelineObject(pTL);
+        hr = pRenderEngine-&gt;ConnectFrontEnd( );
+        hr = pRenderEngine-&gt;RenderOutputPins( );
+        hr = pRenderEngine-&gt;GetFilterGraph(&amp;pGraph);
+
+        CComQIPtr&lt;IMediaControl, &amp;IID_IMediaControl&gt; pControl(pGraph);
+        CComQIPtr&lt;IMediaEvent, &amp;IID_IMediaEvent&gt; pEvent(pGraph);
+        pControl-&gt;Run();
+
+        long evCode;
+        hr = pEvent-&gt;WaitForCompletion(INFINITE, &amp;evCode);
+        pControl-&gt;Stop();
+    }
+    // Clean up.
+    pRenderEngine-&gt;ScrapIt();
+    }
+    CoUninitialize();
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

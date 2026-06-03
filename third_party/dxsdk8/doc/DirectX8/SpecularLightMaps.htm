@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Specular Light Maps</TITLE>
+<META NAME="MS-HAID" CONTENT="specular_light_maps_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="specular_light_maps_graphics"></A>Specular Light Maps</H4>
+
+<P>When illuminated by a light source, shiny objects&mdash;those that use highly reflective materials&mdash;receive specular highlights. In some cases, the specular highlights produced by the lighting module is not accurate. To produce a more appealing highlight, many Microsoft&reg; Direct3D&reg; applications apply specular light maps to primitives.</P>
+
+<P>To perform specular light mapping, first modulate the specular light map with the primitive's existing texture. Then add the monochrome or RGB light map.</P>
+
+<devlang value="cpp">
+<P>The following code example illustrates this process in C++.</P>
+
+<PRE>// This example assumes that d3dDevice is a valid pointer to an
+// IDirect3DDevice8 interface.
+// lptexBaseTexture is a valid pointer to a texture.
+// lptexSpecLightMap is a valid pointer to a texture that contains RGB
+// specular light map data.
+// lptexLightMap is a valid pointer to a texture that contains RGB
+// light map data.
+
+// Set the base texture.
+d3dDevice-&gt;SetTexture(0, lptexBaseTexture );
+
+// Set the base texture operation and arguments.
+d3dDevice-&gt;SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE );
+d3dDevice-&gt;SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
+d3dDevice-&gt;SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
+
+// Set the specular light map.
+d3dDevice-&gt;SetTexture(1, lptexSpecLightMap);
+
+// Set the specular light map operation and args.
+d3dDevice-&gt;SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_ADD );
+d3dDevice-&gt;SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE );
+d3dDevice-&gt;SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT );
+ 
+// Set the RGB light map.
+d3dDevice-&gt;SetTexture(2, lptexLightMap);
+ 
+// Set the RGB light map operation and arguments.
+d3dDevice-&gt;SetTextureStageState(2,D3DTSS_COLOROP, D3DTOP_MODULATE);
+d3dDevice-&gt;SetTextureStageState(2,D3DTSS_COLORARG1, D3DTA_TEXTURE );
+d3dDevice-&gt;SetTextureStageState(2,D3DTSS_COLORARG2, D3DTA_CURRENT );
+</PRE>
+</devlang>
+
+ 
+
+
+</BODY>
+</HTML>

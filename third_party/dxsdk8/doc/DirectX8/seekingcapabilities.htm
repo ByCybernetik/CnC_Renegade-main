@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Querying for Seeking Capabilities</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="seekingcapabilities"></A><SUP></SUP>Querying for Seeking Capabilities</H1>
+
+<P>Microsoft® DirectShow® supports seeking through the <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> interface. The filter graph manager exposes this interface, but the seeking functionality is always implemented by filters.</P>
+
+<P>Some data cannot be seeked. For example, you cannot seek a live video stream from a camera. If a stream is seekable, however, there are various types of seeking it might support. These include:
+
+<UL type=disc>
+	<LI>Seeking to an arbitrary position in the stream.</LI>
+
+	<LI>Retrieving the duration of the stream.</LI>
+
+	<LI>Retrieving the current position within the stream.</LI>
+
+	<LI>Playing backwards.</LI>
+</UL>
+
+<P>The <B>IMediaSeeking</B> interface defines a set of flags, <A HREF="am_seeking_seeking_capabilitiesenumeration.htm"><B>AM_SEEKING_SEEKING_CAPABILITIES</B></A>, that describe the possible seeking capabilities. To retrieve the stream's capabilities, call the <A HREF="imediaseekinggetcapabilities.htm"><B>IMediaSeeking::GetCapabilities</B></A> method. The method returns a bitwise combination of flags. The application can test them using the &amp; (bitwise AND) operator. For example, the following code checks whether the graph can seek to an arbitrary position:</P>
+
+<PRE class=syntax><CODE>DWORD dwCap = 0;
+HRESULT hr = pSeek-&gt;GetCapabilities(&amp;dwCap);
+if (AM_SEEKING_CanSeekAbsolute &amp; dwCap)
+{
+    // Graph can seek to absolute positions.
+}
+</CODE></PRE>
+
+<P>An alternate method is <A HREF="imediaseekingcheckcapabilities.htm"><B>IMediaSeeking::CheckCapabilities</B></A>, which tests a subset of the seeking capabilities. The caller passes a bitwise combination of flags, as follows:</P>
+
+<PRE class=syntax><CODE>// Set flags for the capabilities you want to check.
+DWORD dwCaps = AM_SEEKING_CanSeekAbsolute | 
+               AM_SEEKING_CanSeekForwards |
+               AM_SEEKING_CanSeekBackwards;
+
+HRESULT hr = pMediaSeeking-&gt;CheckCapabilities(&amp;dwCaps);
+</CODE></PRE>
+
+<P>If the stream supports all of the indicated capabilities, the return value is S_OK. If it supports none of them, the method returns an error code. If the stream supports a subset of them, the return value is S_FALSE. When the method returns, the input parameter contains a bitwise combination of the supported capabilities, from the original set that was passed in. You can test the result as follows:</P>
+
+<PRE class=syntax><CODE>if (hr == S_FALSE) // Some requested capabilities are not supported.
+{
+    if (dwCaps &amp; AM_SEEKING_CanSeekAbsolute)
+        // This capability is supported.
+        ...
+} 
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Retrieving Standard Metaproperties (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="retrievingstandardmetapropertiesc"></A><SUP></SUP>Retrieving Standard Metaproperties (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>A Guide Store repository contains many Guide Store <A HREF="guidestoremetapropertytypeobjectcpp.htm">MetaPropertyType</A> objects that can be used by an application. Some of these are standard types; others are defined by the application or the loader.</P>
+
+<P>The procedure to access a standard MetaPropertyType object is as follows.
+
+<OL>
+	<LI>Using the pointer to the <A HREF="iguidestoreinterface.htm"><B>IGuideStore</B></A> interface obtained from <B>CoInitializeEx</B>, call <A HREF="iguidestoreget_metapropertysets.htm"><B>IGuideStore::get_MetaPropertySets</B></A>. This method returns a pointer to the <A HREF="imetapropertysetsinterface.htm"><B>IMetaPropertySets</B></A> interface of a <A HREF="guidestoremetapropertysetsobjectcpp.htm">MetaPropertySets</A> collection that contains all <A HREF="guidestoremetapropertysetobjectcpp.htm">MetaPropertySet</A> objects in the Guide Store.</LI>
+
+	<LI> For a table of standard MetaPropertySet collections and MetaPropertyType objects, see <A HREF="standardmetaproperties.htm">Standard Metaproperties</A>. Look up the name of the MetaPropertySet and the name of the MetaPropertyType in the table. Allocate a string consisting of the two names separated by a period; for example, "Categories.Action". </LI>
+
+	<LI>Pass the string to <A HREF="imetapropertysetsget_lookup.htm"><B>IMetaPropertySets::get_Lookup</B></A> to retrieve a pointer to the <A HREF="imetapropertytypeinterface.htm"><B>IMetaPropertyType</B></A> interface of the MetaPropertyType object. </LI>
+</OL>
+
+<P>The last step is equivalent to retrieving the MetaPropertySet object called "Categories" by using <A HREF="imetapropertysetsget_item.htm"><B>IMetaPropertySets::get_Item</B></A>, retrieving the associated MetaPropertyTypes collection by using <A HREF="imetapropertysetget_metapropertytypes.htm"><B>IMetaPropertySet::get_MetaPropertyTypes</B></A>, and finally calling <A HREF="imetapropertytypesget_itemwithname.htm"><B>IMetaPropertyTypes::get_ItemWithName</B></A> to retrieve the MetaPropertyType object named "Action".</P>
+
+<P>After you have retrieved a MetaPropertyType object, you can retrieve all MetaProperty objects of that type from a collection by using <A HREF="imetapropertiesget_itemswithmetapropertytype.htm"><B>IMetaProperties::get_ItemsWithMetaPropertyType</B></A>.</P>
+
+</BODY>
+</HTML>

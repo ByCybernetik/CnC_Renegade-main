@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>New Segments</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="newsegments"></A><SUP></SUP>New Segments</H3>
+
+<P>A <I>segment</I> is a group of media samples that share a common start time, stop time, and playback rate. The <A HREF="ipinnewsegment.htm"><B>IPin::NewSegment</B></A> method signals the start of a new segment. It provides a way for a source filter to inform downstream filters that the time and rate information has changed. For example, if the source filter seeks to a new point in the stream, it calls <B>NewSegment</B> with the new start time. </P>
+
+<P>Some downstream filters use the segment information when they process samples. For example, in a format that uses interframe compression, if the stop time falls on a delta frame, the source filter may need to send additional samples after the stop time. This enables the decoder to decode the final delta frame. To determine the correct final frame, the decoder refers to the segment stop time. As another example, audio renderers use the segment rate along with the audio sampling rate to generate the correct audio output.</P>
+
+<P>In the push model, the source filter initiates the <B>NewSegment</B> call. In the pull model, this is done by the parser filter. In either case, the filter calls <B>NewSegment</B> on the downstream input pin, which propagates the call to the next filter, until the call reaches the renderer. Filters must serialize <B>NewSegment</B> calls with other streaming calls, such as <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A>. </P>
+
+<P>Stream time resets to zero after each new segment. Time stamps on samples delivered after the segment start from zero. </P>
+
+</BODY>
+</HTML>

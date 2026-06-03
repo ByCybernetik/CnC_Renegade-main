@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IResourceManager::RequestResource</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iresourcemanagerrequestresource"></A><SUP></SUP>IResourceManager::RequestResource</H3>
+
+<P>The <B>RequestResource</B> method requests the use of a given registered resource. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT RequestResource(
+</B>  <B>LONG</B> <I>idResource</I><B>,</B>
+  <B>IUnknown</B> <B>*</B><I>pFocusObject</I><B>,</B>
+  <B>IResourceConsumer *</B><I>pConsumer</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>idResource</I></P>
+
+<P class=indent>[in] Resource token retrieved when the resource was registered. </P>
+
+<P class=dt><I>pFocusObject</I></P>
+
+<P class=indent>[in] Pointer to the <B>IUnknown</B> interface of a focus object associated with a request (typically the filter's <B>IUnknown</B> interface). </P>
+
+<P class=dt><I>pConsumer</I></P>
+
+<P class=indent>[in] Pointer to the <A HREF="iresourceconsumerinterface.htm"><B>IResourceConsumer</B></A> interface on the object requesting the resource. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Returns S_OK if the requested resource is returned, or S_FALSE if the resource is not available, in which case the resource manager will call the requesting object back when the resource becomes available. Any other return is an error. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When there is more than one request for the resource, the resource manager will decide the priority by using the object of focus passed with each request and comparing it to the object of focus passed in the most recent <A HREF="iresourcemanagersetfocus.htm"><B>IResourceManager::SetFocus</B></A> method. </P>
+
+<P>Requests will be filled in the following order of priority: 
+
+<OL>
+	<LI>Requests made with exactly the same object of focus as the last <A HREF="iresourcemanagersetfocus.htm"><B>SetFocus</B></A> method. </LI>
+
+	<LI>Requests whose object of focus shares a common source filter whose object of focus shares a common filter graph. </LI>
+
+	<LI>Requests in the same process as the focus. </LI>
+</OL>
+
+<P>While checking this priority, the resource manager will use <B>QueryInterface</B> on the focus object for IID_IFilter. If found, the resource manager will use <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> methods to check the filter graph and look for common source filters with the current focus object. </P>
+
+<P>A filter should pass the <B>IUnknown</B> interface of the filter in the <I>pFocusObject</I> parameter. The filter graph manager matches filters to the filter graph and will attempt to trace filters to common source filters when checking objects of focus. </P>
+
+<P>The focus object must be valid for the entire lifetime of the request&#0151;until either the <A HREF="iresourcemanagercancelrequest.htm"><B>IResourceManager::CancelRequest</B></A> method is called, or the <A HREF="iresourcemanagernotifyrelease.htm"><B>IResourceManager::NotifyRelease</B></A> method is called with the <I>bStillWant</I> parameter set to FALSE. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A> </LI>
+
+	<LI><A HREF="iresourcemanagerinterface.htm"><B>IResourceManager</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Getting Buffers</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="allocatorsthreads"></A><SUP></SUP>Getting Buffers</H3>
+
+<P>If your filter has a custom allocator that uses filter resources, the <B>GetBuffer</B> method should hold the streaming lock, as with other streaming methods:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyInputAllocator::GetBuffer(
+    IMediaSample **ppBuffer,
+    REFERENCE_TIME *pStartTime, 
+    REFERENCE_TIME *pEndTime,
+    DWORD dwFlags)
+{
+    CAutoLock cObjectLock(&amp;m_csReceive);
+
+    /* Use resources. */
+
+    return CMemAllocator::GetBuffer(ppBuffer, pStartTime, pEndTime, dwFlags);    
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPN_MSGID_INDICATE_CONNECT</TITLE>
+<META NAME="MS-HAID" CONTENT="dpn_msgid_indicate_connect_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpn_msgid_indicate_connect_dplay"></A>DPN_MSGID_INDICATE_CONNECT</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; generates the DPN_MSGID_INDICATE_CONNECT message when a player attempts to connect to a peer-to-peer or client/server session.</P>
+
+<H1><A NAME="dpnmsg_indicate_connect_dplay"></A>DPNMSG_INDICATE_CONNECT</H1>
+
+<P>The <B>DPNMSG_INDICATE_CONNECT</B> structure contains information for the DPN_MSGID_INDICATE_CONNECT system message. </P>
+
+<P>This structure gives the opportunity for the host application to allow or reject the connection based on user data and provide reply information to the connecting application.</P>
+
+<PRE class=syntax>typedef struct {
+    DWORD     dwSize;
+    PVOID     pvUserConnectData;
+    DWORD     dwUserConnectDataSize;
+    PVOID     pvReplyData; 
+    DWORD     dwReplyDataSize;
+    PVOID     pvReplyContext;
+    PVOID     pvPlayerContext;
+    IDirectPlay8Address*  pAddressPlayer;
+    IDirectPlay8Address*  pAddressDevice;
+} DPNMSG_INDICATE_CONNECT, *PDPNMSG_INDICATE_CONNECT;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of this structure.</DD>
+
+<DT><B>pvUserConnectData</B></DT>
+
+<DD>Data of the connecting player.</DD>
+
+<DT><B>dwUserConnectDataSize</B></DT>
+
+<DD>Size of the data, in bytes, contained in the <B>pvUserConnectData</B> member.</DD>
+
+<DT><B>pvReplyData</B></DT>
+
+<DD>Connection reply data. This data must be valid beyond the scope of the callback message handler. You will receive a <A HREF="dpn_msgid_return_buffer.htm"><B>DPN_MSGID_RETURN_BUFFER</B></A> message when Microsoft&reg; DirectPlay&reg; is finished with this buffer.</DD>
+
+<DT><B>dwReplyDataSize</B></DT>
+
+<DD>Size of the data, in bytes, contained in the <B>pvReplyData</B> member.</DD>
+
+<DT><B>pvReplyContext</B></DT>
+
+<DD>Buffer context for <B>pvReplyData</B>. This value will be passed to the host's message handler with the <B>DPN_MSGID_RETURN_BUFFER</B> message as the <B>pvUserContext</B> member of the associated structure.</DD>
+
+<DT><B>pvPlayerContext</B></DT>
+
+<DD>Player context preset.</DD>
+
+<DT><B>pAddressPlayer</B></DT>
+
+<DD>Pointer to an <A HREF="../Ifaces/IDirectPlay8Address/idirectplay8address.htm"><B>IDirectPlay8Address</B></A><B> </B>interface for the connecting player. You must call <B>IDirectPlay8Address::AddRef</B> to increment the interface's reference count. Call <B>IDirectPlay8Address::Release</B> when you no longer need the interface.</DD>
+
+<DT><B>pAddressDevice</B></DT>
+
+<DD>Pointer to an <A HREF="../Ifaces/IDirectPlay8Address/idirectplay8address.htm"><B>IDirectPlay8Address</B></A><B> </B>interface for the device receiving the connect attempt. You must call <B>IDirectPlay8Address::AddRef</B> to increment the interface's reference count. Call <B>IDirectPlay8Address::Release</B> when you no longer need the interface.
+</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DPN_OK to allow the player to join the session. Any other return value will reject the requested connection.</p>
+
+<H4>Remarks</H4>
+
+<P>The <B>hResultCode </B>member of the structure associated with the <A HREF="dpn_msgid_connect_complete.htm"><B>DPN_MSGID_CONNECT_COMPLETE</B></A> message that is sent to the player requesting a connection will be set to DPN_OK if the connection was successful. If the connection is rejected, <B>hResultCode </B>will be set to <A HREF="../return_values.htm#dpnerr_hostrejectedconnection_dplay">DPNERR_HOSTREJECTEDCONNECTION</A>, not the value you return from this message.</P>
+
+<P>When an <B>DPN_MSGID_INDICATE_CONNECT</B> notification arrives on the host player's message handler, setting <B>pvPlayerContext</B> before returning the thread will preset the player context value on the respective <A HREF="dpn_msgid_create_player.htm"><B>DPN_MSGID_CREATE_PLAYER</B></A> notification. This feature allows you to pass a player context value to <B>DPN_MSGID_CREATE_PLAYER</B>.</P>
+
+<P>If you set a player context value, that value is not frozen until the subsequent <B>DPN_MSGID_CREATE_PLAYER</B>message has been processed. You thus have the option of modifying this player context value when you process <B>DPN_MSGID_CREATE_PLAYER</B>.</P>
+
+<P>If a client drops the connection after the server has processed the <B>DPN_MSGID_INDICATE_CONNECT</B> message but before it has processed <B>DPN_MSGID_CREATE_PLAYER</B>, the server will receive a <A HREF="dpn_msgid_indicated_connect_aborted.htm"><B>DPN_MSGID_INDICATED_CONNECT_ABORTED</B></A> message. If you receive this message, free any memory that you allocated while processing <B>DPN_MSGID_INDICATE_CONNECT</B>. Once <B>DPN_MSGID_CREATE_PLAYER</B> has been processed, this memory should be freed when you process <A HREF="dpn_msgid_destroy_player.htm"><B>DPN_MSGID_DESTROY_PLAYER</B></A>.</P>
+
+<P>If you specify a value for <B>pvUserConnectData</B>,<B> </B>you will subsequently be sent a <B>DPN_MSGID_RETURN_BUFFER</B> message to notify you that you can safely free the buffer.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

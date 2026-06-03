@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVD_TIMECODE Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dvd_timecodestructure"></A><SUP></SUP>DVD_TIMECODE Structure</H1>
+
+<P>The <B>DVD_TIMECODE</B> structure contains DVD timecode in hours, minutes, seconds, and frames. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct tagDVD_TIMECODE") {
+   ULONG Hours1   :4; 
+   ULONG Hours10  :4; 
+   ULONG Minutes1 :4; 
+   ULONG Minutes10:4; 
+   ULONG Seconds1 :4; 
+   ULONG Seconds10:4; 
+   ULONG Frames1  :4; 
+   ULONG Frames10 :2; 
+   ULONG FrameRateCode:2; 
+} DVD_TIMECODE;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>Hours1 </B></P>
+
+<P class=indent>Hours. </P>
+
+<P class=dt><B>Hours10 </B></P>
+
+<P class=indent>Tens of hours. </P>
+
+<P class=dt><B>Minutes1 </B></P>
+
+<P class=indent>Minutes. </P>
+
+<P class=dt><B>Minutes10 </B></P>
+
+<P class=indent>Tens of minutes. </P>
+
+<P class=dt><B>Seconds1 </B></P>
+
+<P class=indent>Seconds. </P>
+
+<P class=dt><B>Seconds10 </B></P>
+
+<P class=indent>Tens of seconds. </P>
+
+<P class=dt><B>Frames1 </B></P>
+
+<P class=indent>Frames. </P>
+
+<P class=dt><B>Frames10 </B></P>
+
+<P class=indent>Tens of frames. </P>
+
+<P class=dt><B>FrameRateCode </B></P>
+
+<P class=indent>Frames per second dropped and not dropped as indicated by <A HREF="dvd_framerateenumeration.htm"><B>DVD_FRAMERATE</B></A>. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>DVD timecode is binary coded decimal (BCD) encoded in the format 0xHhMmSsFf, where: 
+
+<UL type=disc>
+	<LI>H is tens of hours </LI>
+
+	<LI>h is hours </LI>
+
+	<LI>M is tens of minutes </LI>
+
+	<LI>m is minutes </LI>
+
+	<LI>S is tens of seconds </LI>
+
+	<LI>s is seconds </LI>
+
+	<LI>F is tens of frames </LI>
+
+	<LI>f is frames </LI>
+</UL>
+
+<P>To use a BCD, first create the BCD.</P>
+
+<PRE class=syntax><CODE>ULONG timeCode = 0;
+</CODE></PRE>
+
+<P>Second, create a pointer to a DVD_TIMECODE structure at the address of the BCD.</P>
+
+<PRE class=syntax><CODE>DVD_TIMECODE * dvdTimeCode = ( DVD_TIMECODE * ) &amp;timeCode;   
+</CODE></PRE>
+
+<P>Then, <I>dvdTimeCode</I> can be used as a <B>DVD_TIMECODE</B> structure.</P>
+
+<PRE class=syntax><CODE>dvdTimeCode-&gt;Hours10 = 0;
+dvdTimeCode-&gt;Hours1 = 2;
+</CODE></PRE>
+
+<P>Finally, <I>timeCode</I> is passed to the <A HREF="idvdcontroltimesearch.htm"><B>IDvdControl::TimeSearch</B></A> method.</P>
+
+<PRE class=syntax><CODE>TimeSearch ( timeCode );
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

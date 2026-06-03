@@ -1,0 +1,187 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_IO_STYLEPART</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_io_stylepart_dxaudio"></A><SUP></SUP>DMUS_IO_STYLEPART</H1>
+
+<P>The <B>DMUS_IO_STYLEPART</B> structure contains information about a musical part. Used in the <A HREF="_dx_style_form_dxaudio.htm">Style Form</A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_IO_STYLEPART {
+  DMUS_IO_TIMESIG  timeSig;
+  DWORD    dwVariationChoices[32];
+  GUID     guidPartID;
+  WORD     wNbrMeasures;
+  BYTE     bPlayModeFlags;
+  BYTE     bInvertUpper;
+  BYTE     bInvertLower;
+  BYTE     bPad[3];
+  DWORD    dwFlags;
+} DMUS_IO_STYLEPART;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>timeSig</B></P>
+
+<P class=indent><A HREF="_dx_dmus_io_timesig_dxaudio.htm"><B>DMUS_IO_TIMESIG</B></A> structure containing a time signature to override the style's default time signature.</P>
+
+<P class=dt><B>dwVariationChoices</B></P>
+
+<P class=indent>Each element corresponds to one of 32 possible variations. The flags set in each element indicate which types of chord are supported by that variation (see Remarks). One of the mode masks is also set to indicate whether the variations are in DirectMusic or IMA mode. </P>
+
+<P class=indent>The following flags are defined as shown.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_MAJOR</TD>
+<TD width=50%>Seven positions in the scale for major chords.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_MINOR</TD>
+<TD width=50%>Seven positions in the scale for minor chords.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_OTHER</TD>
+<TD width=50%>Seven positions in the scale for other chords.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_ROOT_SCALE</TD>
+<TD width=50%>Handles chord roots in the scale. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_ROOT_FLAT</TD>
+<TD width=50%>Handles flat chord roots (based on scale notes).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_ROOT_SHARP</TD>
+<TD width=50%>Handles sharp chord roots (based on scale notes). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_TYPE_TRIAD</TD>
+<TD width=50%>Handles simple chords for triads.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_TYPE_6AND7</TD>
+<TD width=50%>Handles simple chords for 6 and 7. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_TYPE_COMPLEX</TD>
+<TD width=50%>Handles complex chords. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_DEST_TO1</TD>
+<TD width=50%>Handles transitions to the 1 chord. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_DEST_TO5</TD>
+<TD width=50%>Handles transitions to the 5 chord. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_MODES</TD>
+<TD width=50%>Mode mask. Obsolete.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_MODES_EX</TD>
+<TD width=50%>Mode mask. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_IMA25_MODE</TD>
+<TD width=50%>Mode mask. If (<B>dwVariationChoices</B> &amp; DMUS_VARIATIONF_MODES_EX) == DMUS_VARIATIONF_IMA25_MODE, the variations are in Interactive Music Architecture mode.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_VARIATIONF_DMUS_MODE</TD>
+<TD width=50%>Mode mask. If <B>dwVariationChoices</B> contains this mask, the variations are in DirectMusic mode. All variations authored in DirectMusic Producer use this mode.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>guidPartID</B></P>
+
+<P class=indent>Unique identifier of the part.</P>
+
+<P class=dt><B>wNbrMeasures</B></P>
+
+<P class=indent>Length of the part, in measures.</P>
+
+<P class=dt><B>bPlayModeFlags</B></P>
+
+<P class=indent>Flags to define the play mode. For a list of values, see <A HREF="_dx_dmus_playmode_flags_dxaudio.htm"><B>DMUS_PLAYMODE_FLAGS</B></A>.</P>
+
+<P class=dt><B>bInvertUpper</B></P>
+
+<P class=indent>Upper limit of inversion.</P>
+
+<P class=dt><B>bInvertLower</B></P>
+
+<P class=indent>Lower limit of inversion.</P>
+
+<P class=dt><B>bPad</B></P>
+
+<P class=indent>Unused.</P>
+
+<P class=dt><B>dwFlags</B></P>
+
+<P class=indent>Flags that specify the behavior of the part. Can include the values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PARTF_USE_MARKERS</TD>
+<TD width=50%>Part uses marker events.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PARTF_ALIGN_CHORDS</TD>
+<TD width=50%>Part is allowed to switch only on chord-aligned markers.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The flags in <B>dwVariationChoices</B> determine the types of chords supported by a given variation in DirectMusic mode. The first seven flags (bits 1 through 7) are set if the variation supports major chords rooted in scale positions. For example, if bits 1, 2, and 4 are set, the variation supports major chords rooted in the tonic, second, and fourth scale positions. </P>
+
+<P>The next seven flags serve the same purpose for minor chords, and the following seven flags serve the same purpose for chords that are not major or minor (for example, SUS 4 chords). Bits 22, 23, and 24 are set if the variation supports chords rooted in the scale, chords rooted sharp of scale tones, and chords rooted flat of scale tones, respectively. For example, to support a C# minor chord in the scale of C major, bits 8 (for tonic minor) and 24 (for sharp) must be set. Bits 25, 26, and 27 handle chords that are triads, sixth or seventh chords, and chords with extensions, respectively. Bits 28 and 29 handle chords that are followed by tonic and dominant chords, respectively.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicf.h.</P>
+
+</BODY>
+</HTML>

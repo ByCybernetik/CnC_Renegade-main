@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ITuneRequestInfo Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="itunerequestinfointerface"></A><SUP></SUP>ITuneRequestInfo Interface</H1>
+
+<P>The <B>ITuneRequestInfo</B> interface is implemented on the BDA MPEG2 Transport Information Filter (TIF) and is used by the Network Provider. When the Network Provider receives a tune request, it is not guaranteed that all the necessary locator information will be present in the locator object associated with the tune request. If information is missing, the Network Provider uses this interface to instruct the TIF to fill in the locator data. Similarly, a tune request might not contain a complete list of all the components (substreams) available on the service at a given time. After the Network Provider has tuned to a service, it can ask the TIF to fill in the component information associated with the tune request. An application can then re-examine the tune request after it has been submitted, and compare it to the list of default preferred component types to determine whether to tune to a particular audio stream, or inform the user of any substreams that were not mentioned in the EPG data. For more information, see <A HREF="ituningspaceget_defaultpreferredcomponenttypes.htm"><B>ITuningSpace::get_DefaultPreferredComponentTypes</B></A>.</P>
+
+<P>If the TIF is not able to provide the locator data for the transport stream, it must provide the default locator for the tuning space associated with the tune request. </P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>ITuneRequestInfo</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=41%><B>Method</B></TD>
+<TD class=blue width=59%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=41%><A HREF="itunerequestinfocreatecomponentlist.htm"><B>CreateComponentList</B></A></TD>
+<TD width=59%>Creates a new <A HREF="componentsobjectcpp.htm">Components</A> collection for the tune request, and fills it in with all network-specific data after the receiver has tuned to the service.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=41%><A HREF="itunerequestinfogetcomponentdata.htm"><B>GetComponentData</B></A></TD>
+<TD width=59%>Fills in all network-specific component data for the existing <A HREF="componentsobjectcpp.htm">Components</A> collection on the specified tune request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=41%><A HREF="itunerequestinfogetlocatordata.htm"><B>GetLocatorData</B></A></TD>
+<TD width=59%>Provides channel/program locator information for the specified tune request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=41%><A HREF="itunerequestinfogetnextlocator.htm"><B>GetNextLocator</B></A></TD>
+<TD width=59%>Creates a new tune request with locator information for the next transport stream on the network.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=41%><A HREF="itunerequestinfogetnextprogram.htm"><B>GetNextProgram</B></A></TD>
+<TD width=59%>Creates a new tune request with channel/program locator information for the next service on the current transport stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=41%><A HREF="itunerequestinfogetpreviouslocator.htm"><B>GetPreviousLocator</B></A></TD>
+<TD width=59%>Creates a new tune request with locator information for the previous transport stream on the network.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=41%><A HREF="itunerequestinfogetpreviousprogram.htm"><B>GetPreviousProgram</B></A></TD>
+<TD width=59%>Creates a new tune request with locator information for the previous service on the current transport stream.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

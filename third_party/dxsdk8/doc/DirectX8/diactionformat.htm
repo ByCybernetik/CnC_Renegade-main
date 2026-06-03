@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIACTIONFORMAT</TITLE>
+<META NAME="MS-HAID" CONTENT="diactionformat_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="diactionformat_dinput"></A>DIACTIONFORMAT</H1>
+
+<P>Contains information about the calling application and acts as a container for an array of <A HREF="diaction.htm"><B>DIACTION</B></A> structures that define action-to-control mappings for a genre.</P>
+
+<PRE class=syntax>typedef struct {
+    DWORD              dwSize;
+    DWORD              dwActionSize;
+    DWORD              dwDataSize;
+    DWORD              dwNumActions;
+    LPDIACTION         rgoAction;
+    GUID               guidActionMap;
+    DWORD              dwGenre;
+    DWORD              dwBufferSize;
+    OPTIONAL LONG      lAxisMin;
+    OPTIONAL LONG      lAxisMax;
+    OPTIONAL HINSTANCE hInstString;
+    FILETIME           ftTimeStamp;
+    DWORD              dwCRC;
+    TCHAR              tszActionMap[MAX_PATH];
+} DIACTIONFORMAT;</PRE>
+
+<H4>Members </H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD><B>DWORD</B> value that specifies the size of the <B>DIACTIONFORMAT</B> structure, in bytes.</DD>
+
+<DT><B>dwActionSize</B></DT>
+
+<DD><B>DWORD</B> value that specifies the size of the <B>DIACTION</B> structure, in bytes.</DD>
+
+<DT><B>dwDataSize</B></DT>
+
+<DD><B>DWORD</B> value that specifies the size of the device data to be returned by the device for immediate device data, in bytes. This member should be <B>dwNumActions</B> multiplied by four.</DD>
+
+<DT><B>dwNumActions</B></DT>
+
+<DD><B>DWORD</B> value that specifies the number of elements in the <B>rgoAction</B> array.</DD>
+
+<DT><B>rgoAction</B> </DT>
+
+<DD>Address of an array of <A HREF="diaction.htm"><B>DIACTION</B></A> structures, each of which describes how an action maps to a virtual control or device object, and how the mapping information should be displayed to the user.</DD>
+
+<DT><B>guidActionMap</B> </DT>
+
+<DD>GUID that identifies the action map. Device manufacturers can use this value to tune mappings for a specific title.</DD>
+
+<DT><B>dwGenre</B> </DT>
+
+<DD><B>DWORD</B> value that specifies the genre of the application. For possible values, see <A HREF="../ActionMapConsts/action_mapping_constants.htm">Action Mapping Constants</A>.</DD>
+
+<DT><B>dwBufferSize</B> </DT>
+
+<DD><B>DWORD</B> value that specifies the number of input data packets in the buffer for each device to which this action map is to be applied. The buffer size must be set to a value greater than zero in order to retrieve data by using <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A>. Applications that set this member to the desired buffer size before calling <B>IDirectInputDevice8::SetActionMap</B> do not need to set the DIPROP_BUFFERSIZE property by using <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A>.</DD>
+
+<DT><B>lAxisMin</B> </DT>
+
+<DD>Minimum value for the range of scaled data to be returned for all axes. This value is ignored for a specific action axis if the DIA_NORANGE flag is set in <B>DIACTION.dwFlags</B>.
+
+<P>This value is valid only for axis actions and should be set to zero for all other actions. It is used as the <B>DIPROPRANGE.lMin</B> value to set the range property on an absolute axis when the action map is applied using <B>IDirectInputDevice8::SetActionMap</B>.
+</DD>
+
+<DT><B>lAxisMax</B> </DT>
+
+<DD>Maximum value for the range of scaled data to be returned for all axes. This value is ignored for a specific action axis if the DIA_NORANGE flag is set in <B>DIACTION.dwFlags</B>.
+
+<P>This value is valid only for axis actions and should be set to zero for all other actions. It is used as the <B>DIPROPRANGE.lMax</B> value to set the range property on an absolute axis when the action map is applied using <B>IDirectInputDevice8::SetActionMap</B>.
+</DD>
+
+<DT><B>hInstString</B> </DT>
+
+<DD>Handle of the module containing string resources for action names, as specified in the <B>uResIdString</B> member of the <B>DIACTION</B> structure for each action. Can be zero if action names are specified in the <B>lptszActionName</B> member of the <B>DIACTION</B> structure for each action.</DD>
+
+<DT><B>ftTimeStamp</B></DT>
+
+<DD><B>FILETIME</B> structure that receives the time at which this action map was last written to disk. See Remarks.</DD>
+
+<DT><B>dwCRC</B></DT>
+
+<DD>Cyclic redundancy check for this map. Used internally by Microsoft® DirectInput® to determine when a set of mappings should be saved to disk.</DD>
+
+<DT><B>tszActionMap</B></DT>
+
+<DD>Null-terminated string, of maximum length MAX_PATH, that specifies the friendly name for this action map. This string appears in the drop-down list box in the default property sheet.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>The <B>ftTimeStamp</B> member can contain special values that apply to new and unused devices. New devices have never been enumerated for this application and have never had an action map applied to them. Unused devices have been enumerated for the application before but have never had an action map applied. New devices always have DIAFTS_NEWDEVICELOW and DIAFTS_NEWDEVICEHIGH in the low and high <B>DWORD</B>s respectively of the <B>FILETIME</B> structure. Unused devices have DIAFTS_UNUSEDDEVICELOW and DIAFTS_UNUSEDDEVICEHIGH in these positions.</P>
+
+<P>Applications should not use <B>ftTimeStamp</B> to check for new devices. Instead, they should look for the DIEDBS_RECENTDEVICE and DIEDBS_NEWDEVICE flags in the enumeration callback. For more information, see <A HREF="../Callback/dienumdevicesbysemanticscallback.htm"><B>DIEnumDevicesBySemanticsCallback</B></A>.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../Ifaces/IDirectInput8/idirectinput8_enumdevicesbysemantics.htm"><B>IDirectInput8::EnumDevicesBySemantics</B></A>, <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setactionmap.htm"><B>IDirectInputDevice8::SetActionMap</B></A>, <A HREF="../Ifaces/IDirectInput8/idirectinput8_configuredevices.htm"><B>IDirectInput8::ConfigureDevices</B></A>, <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_buildactionmap.htm"><B>IDirectInputDevice8::BuildActionMap</B></A>, <A HREF="../../Using/ActionMap/ActionMapping.htm">Action Mapping</A></P>
+
+</BODY>
+</HTML>

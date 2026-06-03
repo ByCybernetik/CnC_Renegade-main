@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Automatically Downloading Bands</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3 class=proclabel><A NAME="_dx_automatically_downloading_bands_dxaudio"></A><SUP></SUP>Automatically Downloading Bands</H3>
+
+<P>When automatic downloading is on, the instruments in the band are downloaded when the segment containing the band is cued. The instruments are automatically unloaded when the segment is stopped, unless another segment using the same instruments is cued to play immediately or is currently playing.</P>
+
+<P>Automatic downloading should be used only when the timing of segment starts is not critical. Repeated loading and unloading of instruments takes time and can cause serious degradation of performance in complex audio environments.</P>
+
+<P>Automatic unloading, which is part of the automatic downloading mechanism, can also lead to undesired results. For example, suppose you play a short secondary segment that changes the instrument on a channel. The instrument is automatically downloaded when the secondary segment starts, replacing the existing instrument. When the secondary segment ends, the instrument is automatically unloaded, with the result that there is no instrument on that channel, and the channel plays silence.</P>
+
+<P>You can turn on automatic downloading of bands in one of the following ways:
+
+<UL type=disc>
+	<LI>Call the <A HREF="_dx_idirectmusicperformance8_setglobalparam_dxaudio.htm"><B>IDirectMusicPerformance8::SetGlobalParam</B></A> method for the GUID_PerfAutoDownload parameter. See <A HREF="_dx_setting_and_retrieving_global_parameters_dxaudio.htm">Setting and Retrieving Global Parameters</A> and the following example.</LI>
+
+	<LI>Enable automatic downloading for a single segment by calling the <A HREF="_dx_idirectmusicsegment8_setparam_dxaudio.htm"><B>IDirectMusicSegment8::SetParam</B></A> method for the <A HREF="_dx_guid_enable_auto_download_dxaudio.htm">GUID_Enable_Auto_Download</A> parameter. See <A HREF="_dx_setting_and_retrieving_track_parameters_dxaudio.htm">Setting and Retrieving Track Parameters</A>.</LI>
+</UL>
+
+<P>In the following code example, the global parameter for the performance <I>pPerf</I> is set to enable automatic downloading of bands:</P>
+
+<PRE class=syntax><CODE>BOOL fAuto = TRUE;
+pPerf-&gt;SetGlobalParam(GUID_PerfAutoDownload, &amp;fAuto, sizeof(BOOL));
+</CODE></PRE>
+
+</BODY>
+</HTML>

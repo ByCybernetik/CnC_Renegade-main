@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 3: Enumerating Supported Effects</TITLE>
+<META NAME="MS-HAID" CONTENT="step_3_enumerating_supported_effects_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_3_enumerating_supported_effects_dinput"></A>Step 3: Enumerating Supported Effects</H3>
+
+<P>Now that you have successfully enumerated and created a force-feedback device, you can enumerate the effect types it supports. </P>
+
+<P>Effect enumeration is not strictly necessary if you want to create only standard effects that will be available on any device, such as constant forces. When creating the effect object, you can identify the desired effect type simply by using one of the predefined GUIDs, such as <I>GUID_ConstantForce</I>. For a complete list of these identifiers, see <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_createeffect.htm"><B>IDirectInputDevice8::CreateEffect</B></A>.</P>
+
+<P>Another more flexible approach is to enumerate supported effects of a particular type, then obtain the GUID for the effect from the callback function. You could use the callback to obtain more information about the device's support for the effect— for example, whether it supports an <A HREF="../../../Glossary/e.htm#envelope_glos" CLASS="POPUP">envelope</A>—but in this tutorial you obtain only the effect GUID.</P>
+
+<P>First, create the callback function that Microsoft® DirectInput® calls for each effect enumerated. For information on this standard callback, see <A HREF="../../CPP_Ref/Callback/dienumeffectscallback.htm"><B>DIEnumEffectsCallback</B></A>. You can give the function any name you like.</P>
+
+<PRE>BOOL  EffectFound = FALSE;  // global flag
+ 
+BOOL CALLBACK DIEnumEffectsProc(LPCDIEFFECTINFO pei, LPVOID pv)
+{
+    *((GUID *)pv) = pei-&gt;guid;
+    EffectFound = TRUE;
+    return DIENUM_STOP;  // one is enough
+}
+ </PRE>
+
+<P>The GUID variable pointed to by the application-defined value <I>pv</I> is assigned the value passed in the <A HREF="../../CPP_Ref/Structs/dieffectinfo.htm"><B>DIEFFECTINFO</B></A> structure created by DirectInput for the effect.</P>
+
+<P>To obtain the effect GUID, set the callback in motion by calling the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> method, as follows:</P>
+
+<PRE>HRESULT  hr;
+GUID     guidEffect;
+ 
+hr = g_lpDIDevice-&gt;EnumEffects(
+                         (LPDIENUMEFFECTSCALLBACK) DIEnumEffectsProc,
+                          &amp;guidEffect, 
+                          DIEFT_PERIODIC);
+if (FAILED(hr))
+{
+    // Note that success does not mean that any effects were found,
+    // only that the process went smoothly.
+}
+ </PRE>
+
+<P>Note that you pass the address of a GUID variable, <I>guidEffect</I>, to the <B>EnumEffects</B> method. This address is passed in turn to the callback as the <I>pv</I> parameter. You also restrict the enumeration to periodic effects by setting the flag DIEFT_PERIODIC.</P>
+
+<P>Once your application can enumerate supported effects, go to <A HREF="Step4CreatingEffect.htm">Step 4: Creating an Effect</A>.</P>
+
+</BODY>
+</HTML>

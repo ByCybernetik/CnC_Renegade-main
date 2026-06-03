@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>Manipulating Resources</TITLE>
+<META NAME="MS-HAID" CONTENT="manipulating_resources_graphics"></META>
+    <META NAME="MS-HKWD" CONTENT="Devices">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H4><A NAME="manipulating_resources_graphics"></A>Manipulating Resources</H4>
+
+<P>Your application manipulates resources in order to render a scene. First, the application creates texture resources by using the following methods.</P> 
+
+<devlang value="cpp">
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createcubetexture.htm"><B>IDirect3DDevice8::CreateCubeTexture</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createtexture.htm"><B>IDirect3DDevice8::CreateTexture</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvolumetexture.htm"><B>IDirect3DDevice8::CreateVolumeTexture</B></A></LI>
+</UL>
+</devlang>
+
+ 
+
+
+<P>The texture objects returned by the texture creation methods are containers for surfaces or volumes; these containers are generically known as buffers. The buffers owned by the resource inherit the usages, format, and pool of the resource but have their own type. For more information, see <A HREF="resourceproperties.htm">Resource Properties</A>. </P>
+
+<P>The application gains access to the contained surfaces, for the purpose of loading artwork, by calling the following methods. For details, see <A HREF="lockingresources.htm">Locking Resources</A>.</P>
+
+<devlang value="cpp">
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DCubeTexture8/lockrect.htm"><B>IDirect3DCubeTexture8::LockRect</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DTexture8/lockrect.htm"><B>IDirect3DTexture8::LockRect</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DVolumeTexture8/lockbox.htm"><B>IDirect3DVolumeTexture8::LockBox</B></A></LI>
+</UL>
+</devlang>
+
+ 
+
+<P>The lock methods take arguments denoting the contained surface&mdash;for example, the mipmap sub-level or cube face of the texture&mdash;and return pointers to the pixels. The typical application never uses a surface object directly.</P>
+
+<P>In addition, the application creates geometry-oriented resources by using the following methods.</P>
+
+
+<devlang value="cpp">
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createindexbuffer.htm"><B>IDirect3DDevice8::CreateIndexBuffer</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvertexbuffer.htm"><B>IDirect3DDevice8::CreateVertexBuffer</B></A></LI>
+</UL>
+</devlang>
+
+ 
+
+
+<devlang value="cpp">
+<P>Your application locks and fills the buffer resources by calling the following methods.
+
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DIndexBuffer8/lock.htm"><B>IDirect3DIndexBuffer8::Lock</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DVertexBuffer8/lock.htm"><B>IDirect3DVertexBuffer8::Lock</B></A></LI>
+</UL>
+
+<P>If your application is allowing the Microsoft&reg; Direct3D&reg; run time to manage these resources, then the resource creation process ends here. Otherwise, the application manages the promotion of system memory resources to device-accessible resources, where the hardware accelerator can use them, by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/updatetexture.htm"><B>IDirect3DDevice8::UpdateTexture</B></A> method.</P>
+
+<P>To present images rendered from resources, the application also needs color and depth-stencil buffers. For typical applications, the color buffer is owned by the device's swap chain, which is a collection of back buffer surfaces, and is implicitly created with the device. Depth-stencil surfaces can be implicitly created, or explicitly created by using the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createdepthstencilsurface.htm"><B>IDirect3DDevice8::CreateDepthStencilSurface</B></A> method. The application associates a device and its depth and color buffer with a call to <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrendertarget.htm"><B>IDirect3DDevice8::SetRenderTarget</B></A>.</P>
+</devlang>
+
+ 
+
+<P>For details on presenting the final image, see <A HREF="../../Rendering/PresentScene/presentscene.htm">Presenting a Scene</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,33 @@
+ <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Buffered Keyboard Data</TITLE>
+<META NAME="MS-HAID" CONTENT="buffered_keyboard_data_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="using device data">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="buffered_keyboard_data_dinput"></A>Buffered Keyboard Data</H4>
+
+<P>To retrieve buffered data from the keyboard, you must first set the buffer size (see <A HREF="../Devices/DeviceProperties.htm">Device Properties</A>). This step is essential because the default size of the buffer is 0. </P>
+
+<devlang value="cpp">
+<P>You must also declare an array of <A HREF="../../CPP_Ref/Structs/dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structures. This array can have up to the same number of elements as the buffer size. You do not have to retrieve the entire contents of the buffer with a single call. You can have just one element in the array and retrieve events one at a time until the buffer is empty.</P>
+
+<P>After acquiring the keyboard device, you can examine and flush the buffer at any time by using the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A> method. (See <A HREF="BufferedImmediateData.htm">Buffered and Immediate Data</A>.)</P>
+
+<P>Each element in the <B>DIDEVICEOBJECTDATA</B> array represents a change in state for a single key—that is, a press or release. Because Microsoft® DirectInput® gets the data directly from the keyboard, any settings for character repeat in Control Panel are ignored. This means that a keystroke is counted only once, no matter how long the key is held down.</P>
+
+<P>You can determine which key an element in the array refers to by checking the <B>dwOfs</B> member of the <B>DIDEVICEOBJECTDATA</B> structure against the DirectInput <A HREF="../../CPP_Ref/Consts/keyboard_device_constants.htm">Keyboard Device Constants</A>. (See also <A HREF="InterpretingKeyboardData.htm">Interpreting Keyboard Data</A>.)</P>
+
+<P>If you are using <A HREF="../ActionMap/ActionMapping.htm">Action Mapping</A>, ignore the value in <B>dwOfs</B> and instead retrieve the application-defined data associated with the key event from the <B>uAppData</B> member.</P>
+
+<P>The data for the change of state of the key is located in the <B>dwData</B> member of the <B>DIDEVICEOBJECTDATA</B> structure. Only the low byte of <B>dwData</B> is significant. The high bit of this byte is set if the key was pressed, and it is clear if it was released. In other words, the key was pressed if (<B>dwData</B> &amp; 0x80) is nonzero.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

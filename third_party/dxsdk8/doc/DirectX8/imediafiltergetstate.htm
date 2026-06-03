@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaFilter::GetState</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediafiltergetstate"></A><SUP></SUP>IMediaFilter::GetState</H3>
+
+<P>The <B>GetState</B> method retrieves the filters's state (running, stopped, or paused).</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetState(
+</B>  <B>DWORD</B> <I>dwMilliSecsTimeout</I><B>,</B>
+  <B>FILTER_STATE *</B><I>State</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwMilliSecsTimeout</I></P>
+
+<P class=indent>[in] Time-out interval, in milliseconds. To block indefinitely, use the value INFINITE. </P>
+
+<P class=dt><I>State</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives a member of the <A HREF="filter_stateenumeration.htm"><B>FILTER_STATE</B></A> enumerated type, indicating the filter's state. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an HRESULT value. Possible values include those shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_STATE_INTERMEDIATE</TD>
+<TD width=50%>Intermediate state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_CANT_CUE</TD>
+<TD width=50%>The filter is active, but cannot deliver data.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>State transitions can be asynchronous. If the filter is transitioning to a new state, and the method times out before the transition completes, the method returns VFW_S_STATE_INTERMEDIATE.</P>
+
+<P>If a filter cannot deliver data for some reason, it returns VFW_S_CANT_CUE. Live capture filters return this value while paused, because they do not deliver data in the paused state.</P>
+
+<P>For more information, see <A HREF="dataflowinthefiltergraph.htm">Data Flow in the Filter Graph</A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediafilterinterface.htm"><B>IMediaFilter</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

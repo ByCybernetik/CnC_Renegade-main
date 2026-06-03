@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML dir=ltr><HEAD><TITLE>Ambient Lighting</TITLE>
+<META NAME="MS-HAID" CONTENT="ambient_lighting"></META>
+<META content="text/html; charset=Windows-1252" http-equiv=Content-Type>
+<META NAME="MS-HKWD" CONTENT="Lights and materials">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+<META content="Direct3D, Lights" name=MS-HKWD>
+<META content="Ambient Lighting [Graphics]" name=MS-HKWD>
+<META content="MSHTML 5.00.2920.0" name=GENERATOR></HEAD>
+<BODY topMargin=0>
+<TABLE cellSpacing=0 class=buttonbarshade>
+  <TBODY>
+  <TR>
+    <TD>&nbsp;</TD></TR></TBODY></TABLE>
+<TABLE cellSpacing=0 class=buttonbartable>
+  <TBODY>
+  <TR id=hdr>
+    <TD class=runninghead noWrap>Microsoft DirectX 8.1 (C++)</TD></TR></TBODY></TABLE>
+
+<H2><A NAME="ambient_lighting"></A>Ambient Lighting</H2>
+
+
+
+<P>Ambient lighting provides constant lighting for a scene. It lights all object vertices the same because it is not dependent on any other lighting factors such as vertex normals, light direction, light position, range, or attenuation. It is the fastest type of lighting but it produces the least realistic results. Microsoft&reg; Direct3D&reg; contains a single global ambient light property that you can use without creating any light. Alternatively, you can set any light object to provide ambient lighting. The ambient lighting for a scene is described by the following equation.</P>
+
+<PRE>
+Ambient Lighting = M<sub>c</sub>*[G<sub>a</sub> + sum(L<sub>ai</sub>)] 
+</PRE>
+
+<p>The parameters are defined in the following table.</p>
+<TABLE>
+<TR VALIGN="top">
+<TH align=left width=18%>Parameter</TH>
+<TH align=left width=20%>Default value</TH>
+<TH align=left width=30%>Type</TH>
+<TH align=left width=32%>Description</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=18%>M<sub>c</sub></TD>
+<TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD>
+<TD width=32%>Material ambient color.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=18%>G<sub>a</sub></TD>
+<TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD>
+<TD width=32%>Global ambient color.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=18%>L<sub>ai</sub></TD>
+<TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DVECTOR</TD>
+<TD width=32%>Light ambient color, of the ith light.</TD>
+
+<TR VALIGN="top">
+<TD width=18%>sum</TD>
+<TD width=20%>N/A</TD>
+<TD width=30%>N/A</TD>
+<TD width=32%>Summation of the ambient light from the light objects.</TD>
+</TR>
+
+</TABLE><BR>
+
+<P>The value for M<sub>c</sub> is one of three values: one of the two possible vertex colors in a vertex declaration, or the material ambient color. The value is:</P>
+<UL>
+  <LI>vertex color1, if AMBIENTMATERIALSOURCE = D3DMCS_COLOR1, and the first vertex color is supplied in the vertex declaration.
+  <LI>vertex color2, if AMBIENTMATERIALSOURCE = D3DMCS_COLOR2, and the second vertex color is supplied in vertex declaration.
+  <LI>material ambient color
+</UL>
+<P><b>Note</b>&nbsp;&nbsp;If either AMBIENTMATERIALSOURCE option is used, and the vertex color is not provided, then the material ambient color is used.</P>
+
+<P>To use the material ambient color, use SetMaterial as shown in the example code below.
+</P>
+
+<P>G<sub>a</sub> is the global ambient color. It is set using SetRenderState(D3DRENDERSTATE_AMBIENT). There is one global ambient color in a Direct3D scene. This parameter is not associated with a Direct3D light object.</P>
+
+<P>L<sub>ai</sub> is the ambient color of the ith light in the scene. Each Direct3D light has a set of properties, one of which is the ambient color. The term, sum(L<sub>ai</sub>) is a sum of all the ambient colors in the scene.</P>
+
+<devlang value="cpp">
+<H4>Example</H4>
+
+<P>In this example, the object is colored using the scene ambient light and a material ambient color. The code is shown below.</P>
+
+<PRE>
+#define GRAY_COLOR			0x00bfbfbf
+
+// create material
+D3DMATERIAL8 mtrl;
+ZeroMemory( &mtrl, sizeof(D3DMATERIAL8) );
+mtrl.Ambient.r = 0.75f;
+mtrl.Ambient.g = 0.0f;
+mtrl.Ambient.b = 0.0f;
+mtrl.Ambient.a = 0.0f;
+m_pd3dDevice->SetMaterial( &mtrl );
+m_pd3dDevice->SetRenderState( D3DRS_AMBIENT, GRAY_COLOR);
+</PRE>
+
+<P>According to the equation, the resulting color for the object vertices is a combination of the material color and the light color.</P>
+
+<P>These two images show the material color, which is gray, and the light color, which is bright red.</P>
+<IMG SRC="../../../../../Art/amb1.jpg"> <IMG SRC="../../../../../Art/LightRed.jpg">
+
+<P>The resulting scene is shown below. The only object in the scene is a sphere. Ambient light lights all object vertices with the same color. It is not dependent on the vertex normal or the light direction. As a result, the sphere looks like a 2-D circle because there is no difference in shading around the surface of the object.</P>
+<IMG SRC="../../../../../Art/LightA.jpg"> 
+
+<P>To give objects a more realistic look, apply diffuse or specular lighting in addition to ambient lighting.</P>
+</devlang>
+
+</BODY>
+</HTML>

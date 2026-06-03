@@ -1,0 +1,23 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Terminating a Client/Server Session</TITLE>
+<META NAME="MS-HAID" CONTENT="terminating_a_client_server_session_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="client/server">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="terminating_a_client_server_session_dplay"></A>Terminating a Client/Server Session</H3>
+
+<devlang value="cpp">
+<P>To terminate a client/server session, the server calls <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_close.htm"><B>IDirectPlay8Server::Close</B></A>. There is no host migration in a client/server session, so this method terminates all connections and closes the session. The clients are notified of the session end by a <A HREF="../../CPP_Ref/Messages/dpn_msgid_terminate_session.htm"><B>DPN_MSGID_TERMINATE_SESSION</B></A> message. </P>
+
+<P>The server will then receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_destroy_player.htm"><B>DPN_MSGID_DESTROY_PLAYER</B></A> message for each player, including itself. <B>IDirectPlay8Server::Close </B>is synchronous, and will not return until all the <B>DPN_MSGID_DESTROY_PLAYER</B> messages have been processed. Once <B>IDirectPlay8Server::Close </B>has returned, you can safely shut down the server application.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

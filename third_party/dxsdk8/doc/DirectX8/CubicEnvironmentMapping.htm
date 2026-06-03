@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Cubic Environment Mapping</TITLE>
+<META NAME="MS-HAID" CONTENT="cubic_environment_mapping_graphics"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="environment mapping [Graphics]">
+<META NAME="MS-HKWD" CONTENT="mapping [Graphics]">
+<META NAME="MS-HKWD" CONTENT="cubic environment mapping [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="cubic_environment_mapping_graphics"></A>Cubic Environment Mapping</H4>
+
+<P>Cubic environment maps&mdash;sometimes referred to as cube maps&mdash;are textures that contain image data representing the scene surrounding an object, as if the object were in the center of a cube. Each face of the cubic environment map covers a 90-degree field of view in the horizontal and vertical, and there are six faces per cube map. The orientation of the faces is given in the following illustration.</P>
+
+<P><IMG SRC="../../../../Art/cubemap_cube.gif" ALT="" BORDER=0></P>
+
+<P>Each face of the cube is oriented perpendicular to the x/y, y/z, or x/z plane, in world space. The following figure shows how each plane corresponds to a face.</P>
+
+<P><IMG SRC="../../../../Art/cube_faces.gif" ALT="" BORDER=0></P>
+
+<P>Cubic environment maps are implemented as a series of texture objects. Applications can use static images for cubic environment mapping, or they can render into the faces of the cube map to perform dynamic environment mapping. This technique requires that the cube-map surfaces be valid render-target surfaces, created with the D3DUSAGE_RENDERTARGET flag set.</P>
+
+<P>The faces of a cube map don't need to contain extremely detailed renderings of the surrounding scene. In most cases, environment maps are applied to curved surfaces. Given the amount of curvature used by most applications, the resulting reflective distortion makes extreme detail in the environment map wasteful in terms of memory and rendering overhead.</P>
+
+<H4>Mipmapped Cubic Environment Maps</H4>
+
+<devlang value="cpp">
+<P>Cube maps can be mipmapped. To create a mipmapped cube map, set the <I>Levels</I> parameter of the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createcubetexture.htm">IDirect3DDevice8::CreateCubeTexture</A> method to the number of levels that you want. You can envision the topography of these surfaces as shown in the following graphic.</P>
+</devlang>
+
+ 
+
+<P><IMG SRC="../../../../Art/cubemap_mipped.gif" ALT="" BORDER=0></P>
+
+<devlang value="cpp">
+<P>Applications that create mipmapped cubic environment maps can access each face by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DCubeTexture8/getcubemapsurface.htm"><B>IDirect3DCubeTexture8::GetCubeMapSurface</B></A> method. Start by setting the appropriate value from the D3DCUBEMAP_FACES enumerated type, as discussed in <A HREF="CreatingCubicMapSurfaces.htm#Accessing_Cubic_Environment_Map_Faces">Accessing Cubic Environment Map Faces</A>. Next, select the level to retrieve by setting the <I>Level</I> parameter to the mipmap level that you want. Remember that 0 corresponds with the top-level image.</P>
+</devlang>
+
+ 
+
+<H4>Texture Coordinates for Cubic Environment Maps</H4>
+
+<devlang value="cpp">
+<P>Texture coordinates that index a cubic environment map aren't simple u, v style coordinates, as used when standard textures are applied. In fact, cubic environment maps don't use texture coordinates at all. In place of a set of texture coordinates, cubic environment maps require a 3-D vector. You must take care to specify a proper vertex format. In addition to telling the system how many sets of texture coordinates your application uses, you must provide information about how many elements are in each set. Microsoft&reg; Direct3D&reg; offers the <A HREF="../../../Reference/CPP/D3D/Macros/d3dfvf_texcoordsizen.htm"><B>D3DFVF_TEXCOORDSIZEn</B></A> set of macros for this purpose. These macros accept a single parameter, identifying the index of the texture coordinate set for which the size is being described. In the case of a 3-D vector, you include the bit pattern created by the D3DFVF_TEXCOORDSIZE3 macro. The following code example shows how this macro is used.</P>
+
+<PRE>/*
+ * Create a flexible vertex format descriptor for a vertex that 
+ * contains a position, normal, and one set of 3-D texture 
+ * coordinates.
+ */
+DWORD dwFVF = D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_TEX1 | D3DFVF_TEXCOORDSIZE3(0); 
+</PRE>
+
+<P>In some cases, such as diffuse light mapping, you use the camera-space vertex normal for the vector. In other cases, like specular environment mapping, you use a reflection vector. Because transformed vertex normals are widely understood, the information here concentrates on computing a reflection vector.</P>
+
+<P>Computing a reflection vector on your own requires understanding of the position of each vertex, and of a vector from the viewpoint to that vertex. Direct3D can automatically compute the reflection vectors for your geometry. Using this feature saves memory because you don't need to include texture coordinates for the environment map. It also reduces bandwidth and, in the case of a TnLHAL Device, it can be significantly faster than the computations that your application can make on its own. To use this feature, in the texture stage that contains the cubic environment map, set the D3DTSS_TEXCOORDINDEX texture stage state to a combination of the D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR flag and the index of a texture coordinate set. In some situations, like diffuse light mapping, you might use the D3DTSS_TCI_CAMERASPACENORMAL flag, which causes the system to use the transformed, camera-space, vertex normal as the addressing vector for the texture. The index is only used by the system to determine the wrapping mode for the texture.</P>
+
+<P>The following code example shows how this value is used.</P>
+
+<PRE>/*
+ * The m_d3dDevice variable is a valid pointer
+ * to an IDirect3DDevice8 interface.
+ *
+ * Automatically generate texture coordinates for stage 2.
+ * This assumes that stage 2 is assigned a cube map.
+ * Use the wrap mode from the texture coordinate set at index 1.
+ */
+m_d3dDevice-&gt;SetTextureStageState( 2, D3DTSS_TEXCOORDINDEX,
+                                   D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR | 1); 
+</PRE>
+</devlang>
+
+ 
+
+
+<P>When you enable automatic texture coordinate generation, the system uses one of two formulas to compute the reflection vector for each vertex. When the D3DRS_LOCALVIEWER render state is set to TRUE, the formula used is the following:</P>
+
+<P><IMG SRC="../../../../Art/reflection_vector_local.gif" ALT="" BORDER=0></P>
+
+<P>In the preceding formula, <I>R</I> is the reflection vector being computed, <I>E</I> is the normalized position-to-eye vector, and <I>N</I> is the camera-space vertex normal. </P>
+
+<P>When the D3DRS_LOCALVIEWER render state is set to FALSE, the system uses the following formula.</P>
+
+<P><IMG SRC="../../../../Art/reflection_vector_nonlocal.gif" ALT="" BORDER=0></P>
+
+<P>The <I>R</I> and <I>N</I> elements in this formula are identical to the previous formula. The <I>N<SUB>z</SUB></I> element is the world-space <I>z</I> of the vertex normal, and <I>I</I> is the vector (0,0,1) of an infinitely distant viewpoint. The system uses the reflection vector from either formula to select and address the appropriate face of the cube map.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;In most cases, applications should enable automatic normalization of vertex normals. To do this, set D3DRS_NORMALIZENORMALS to TRUE. If you do not enable this render state, the appearance of the environment map will be drastically different than you might expect.</P>
+
+
+<P>Additional information is contained in the following topics.</P>
+
+<UL>
+	<LI><A HREF="CreatingCubicMapSurfaces.htm">Creating Cubic Environment Map Surfaces</A></LI>
+</UL>
+
+</BODY>
+</HTML>

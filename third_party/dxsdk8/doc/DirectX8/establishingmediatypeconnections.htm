@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Establishing Media Type Connections</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="establishingmediatypeconnections"></A><SUP></SUP>Establishing Media Type Connections</H3>
+
+<P>When pins from different filters are connected, they must both agree on a common media type for the samples they will exchange. A quick review of the connection mechanism might help highlight how transform filters handle media type negotiations. </P>
+
+<P>This section contains the following topics: 
+
+<UL type=disc>
+	<LI><A HREF="#theconnectionprocessasummary">The Connection Process: A Summary</A> </LI>
+
+	<LI><A HREF="#whenreconnectionsoccur">When Reconnections Occur</A> </LI>
+</UL>
+
+
+
+<H3><A NAME="theconnectionprocessasummary"></A>The Connection Process: A Summary</H3>
+
+<P>When one filter's output pin is called by the Filter Graph Manager to connect to an input pin of a second filter, the <A HREF="ipinconnect.htm"><B>IPin::Connect</B></A> method is called. This, in turn, calls <A HREF="cbaseoutputpincheckconnect.htm"><B>CBaseOutputPin::CheckConnect</B></A> to obtain interfaces from the connected pin and <A HREF="cbasepinagreemediatype.htm"><B>CBasePin::AgreeMediaType</B></A> to find a common media type. </P>
+
+<P><A HREF="cbasepinagreemediatype.htm"><B>AgreeMediaType</B></A> calls <A HREF="cbasepintrymediatypes.htm"><B>CBasePin::TryMediaTypes</B></A>, which uses media type enumerators to query the pins for preferred media types. <A HREF="ienummediatypesinterface.htm"><B>IEnumMediaTypes</B></A> is an interface on the connected input pin that <A HREF="cbasepintrymediatypes.htm"><B>TryMediaTypes</B></A> uses first. The base classes use <B>IEnumMediaTypes</B> to repeatedly call a <A HREF="cbasepinclass.htm"><B>CBasePin</B></A> member function called <A HREF="cbasepingetmediatype.htm"><B>GetMediaType</B></A> for each media type in the list. You use this member function in your input and output pin classes to return the media types that your pin prefers. </P>
+
+<P><A HREF="cbasepintrymediatypes.htm"><B>TryMediaTypes</B></A> calls the output pin's <A HREF="cbasepincheckmediatype.htm"><B>CheckMediaType</B></A> member function with each input type returned. You must use <B>CheckMediaType</B> to verify whether this type is acceptable. If no media types are found (for example <A HREF="cbasepingetmediatype.htm"><B>GetMediaType</B></A> might not even be used on the connected input pin, or might return an unacceptable media type), then <A HREF="cbasepinagreemediatype.htm"><B>AgreeMediaType</B></A> obtains a media type enumerator for the output pin and tries each of these in turn. Again, the <B>GetMediaType</B> member function of the derived output pin is called for each type. In this case, it can determine media types by inquiring about any existing connection established by the filter's input pin. </P>
+
+
+
+<H3><A NAME="whenreconnectionsoccur"></A>When Reconnections Occur</H3>
+
+<P>For transform filters that do not modify the media type from input pin to output pin (such as most in-place transforms and many copy transforms), a reconnection scheme must be in place for offering the downstream filter's media type to the upstream filter. To understand this, consider the media type negotiation of the transform-in-place Filter B in the following illustration. </P>
+
+<P><IMG SRC="tfiltr05.gif" ALT="Media type negotiation involving a transform in place filter " BORDER=0></P>
+
+<P>The input pin of Filter B is connected first and establishes a media type with the upstream output pin (AOutPin). When the output pin of Filter B is connected next, it must use the enumerator from the output pin of the connected upstream filter (AOutPin), because it does not have one of its own. </P>
+
+<P>If the pin of the downstream filter, CInPin, can accept this, then the connection is complete. However, assume that Filter C does not agree to this media type but proposes a media type that Filter B can handle. </P>
+
+<P>Before deciding that it can handle the media type, Filter B calls the <A HREF="ipinqueryaccept.htm"><B>IPin::QueryAccept</B></A> method on AOutPin to ensure that it is acceptable. If no media type can be found that is acceptable for all the filters, then the BOutPin to CInPin connection will fail. (It is possible to find that a transform-in-place filter will connect to either its upstream or its downstream neighbors, but not both simultaneously.) </P>
+
+<P>If a suitable type is found, BOutPin must force a reconnection on the entire filter, and pass the established media type (the media type of CInPin) to AOutPin, when AOutPin and BInPin are connected again. </P>
+
+</BODY>
+</HTML>

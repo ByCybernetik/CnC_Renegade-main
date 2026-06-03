@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 3: Mapping Actions to Devices</TITLE>
+<META NAME="MS-HAID" CONTENT="step_3_mapping_actions_to_devices_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_3_mapping_actions_to_devices_dinput"></A>Step 3: Mapping Actions to Devices</H3>
+
+<P>Once the desired mapping has been defined, it must be applied to physical devices. <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevicesbysemantics.htm">IDirectInput8::EnumDevicesBySemantics</A> begins this process in the following code fragment, where <I>m_pDI</I> is a previously defined IDirectInput8 object.</P>
+
+<P>HRESULT hr;</P>
+
+<PRE>hr = m_pDI-&gt;EnumDevicesBySemantics(m_strUserName, &amp;m_diaf, 
+                                EnumSuitableDevicesCB, this, 0L);
+</PRE>
+
+<P>The first parameter, <I>m_strUserName</I> is useful in the case of multiple users who might have different mapping preferences. However, in the case of this example, this value is NULL, indicating the user currently logged onto the system.</P>
+
+<P>The second parameter is the address of the <A HREF="../../CPP_Ref/Structs/diactionformat.htm">DIACTIONFORMAT</A> structure containing the mapping information.</P>
+
+<P>The third parameter is the address of a callback function that is called for each device found on the system. The function used in the sample is based on the <A HREF="../../CPP_Ref/Callback/dienumdevicesbysemanticscallback.htm"><B>DIEnumDevicesBySemanticsCallback</B></A> function.</P>
+
+<P>The fourth parameter could be any 32-bit value that you want to make available to the callback function. Here, this is a <B>this</B> pointer to the class object used by the MultiMapper sample for the various action-mapping setup and manipulation functions. This gives the callback function access to the class' functions. </P>
+
+<P>The final parameter is used for flags. None are used in this example.</P>
+
+<P>The <B>EnumSuitableDevicesCB</B> callback function calls the application-defined function <B>AddDevices</B>, which in turn calls the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_buildactionmap.htm"><B>IDirectInputDevice8::BuildActionMap</B></A> function on the device <I>pdidDevice</I> currently being enumerated. This call is shown in the following code fragment.</P>
+
+<PRE>hr = pdidDevice-&gt;BuildActionMap( &amp;m_diaf, m_strUserName, 0L );
+</PRE>
+
+<P>The first parameter is once again the address of the <B>DIACTIONFORMAT</B> structure containing the action map.</P>
+
+<P>The second parameter is again the name of the user if desired, though NULL in this case.</P>
+
+<P>The final parameter holds control flags, with none being passed in this case.</P>
+
+<P><B>BuildActionMap</B> takes the list of control assignments specified in the <B>DIACTIONFORMAT</B> structure and attempts to map them to specific device objects on the device being enumerated. The results of the mapping are returned in the same structure. Each pass maps different controls depending on the nature of the currently enumerated device. A keyboard, for instance, maps controls that specify a mapping to a particular key, but leaves controls that specify buttons, sliders, or axes unmapped. If a joystick is enumerated next, <B>BuildActionMap</B> ignores those controls mapped to keyboard keys, but it attempts to map the buttons, sliders, and axes to the joystick's device objects.</P>
+
+<P>The results of this default mapping can be examined and manipulated. This is done in <A HREF="Step4ConfiguringActionMap.htm">Step 4: Configuring and Applying the Action Map</A>.</P>
+
+</BODY>
+</HTML>

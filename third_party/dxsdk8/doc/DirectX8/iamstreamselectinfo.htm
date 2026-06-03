@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMStreamSelect::Info</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamstreamselectinfo"></A><SUP></SUP>IAMStreamSelect::Info</H3>
+
+<P>The <B>Info</B> method retrieves information about a given stream. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT</B> <B>Info(</B>
+<B>  long</B> <I>lIndex</I><B>,</B>
+<B>  AM_MEDIA_TYPE</B> <B>**</B><I>ppmt</I><B>,</B>
+<B>  DWORD</B> <B>*</B><I>pdwFlags</I><B>,</B>
+<B>  LCID</B> <B>*</B><I>plcid</I><B>,</B>
+<B>  DWORD</B> <B>*</B><I>pdwGroup</I><B>,</B>
+<B>  WCHAR</B> <B>**</B><I>ppszName</I><B>,</B>
+<B>  IUnknown</B> <B>**</B><I>ppObject</I><B>,</B>
+<B>  IUnknown</B> <B>**</B><I>ppUnk</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>lIndex</I></P>
+
+<P class=indent>[in] Index number of desired stream. Zero-based. </P>
+
+<P class=dt><I>ppmt</I></P>
+
+<P class=indent>[out] Address of a pointer to the stream's media type. Optional. Use the <A HREF="deletemediatype.htm"><B>DeleteMediaType</B></A> function to free the <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure when done. </P>
+
+<P class=dt><I>pdwFlags</I></P>
+
+<P class=indent>[out] Optional pointer to flags indicating the stream state. Valid values include the following. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Zero</TD>
+<TD width=50%>This stream is disabled. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMSTREAMSELECTINFO_ENABLED</TD>
+<TD width=50%>The stream is enabled, and others in this group might be enabled too. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMSTREAMSELECTINFO_EXCLUSIVE</TD>
+<TD width=50%>This stream is the only enabled stream in the group. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><I>plcid</I></P>
+
+<P class=indent>[out] Pointer to the locale context (LCID) value. This parameter points to a zero value if there is no LCID. Optional. </P>
+
+<P class=dt><I>pdwGroup</I></P>
+
+<P class=indent>[out] Pointer to the logical group. Optional. </P>
+
+<P class=dt><I>ppszName</I></P>
+
+<P class=indent>[out] Address of a pointer to the stream name. Optional. Free with the <B>CoTaskMemFree</B> function when done. </P>
+
+<P class=dt><I>ppObject</I></P>
+
+<P class=indent>[out] Address of a pointer to the pin or filter object associated with this stream. Optional. The object can change if the <A HREF="iamstreamselectenable.htm"><B>IAMStreamSelect::Enable</B></A> method is called. This parameter contains a null value upon return from this method if there is no associated object. </P>
+
+<P class=dt><I>ppUnk</I></P>
+
+<P class=indent>[out] Address of a pointer to a stream-specific interface. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT </B>value that depends on the implementation of the interface. The current DirectShow implementation returns S_FALSE if <I>lIndex</I> is out of range, or S_OK otherwise.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The first stream in each group is the default.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamstreamselectinterface.htm"><B>IAMStreamSelect</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

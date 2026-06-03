@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Transmission Control</TITLE>
+<META NAME="MS-HAID" CONTENT="transmission_control_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectPlay Voice, transmission control">
+<META NAME="MS-HKWD" CONTENT="transmission control [DirectPlay Voice]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="transmission_control_dplay"></A>Transmission Control</H3>
+
+<P>To keep the performance requirements of Microsoft&reg; DirectPlay&reg; Voice low, transmit voice data only when the user is speaking. You can control voice data transmission in three ways. </P>
+
+<UL>
+	<LI>Push-to-Talk</LI>
+	<LI>Manual Voice Activation</LI>
+	<li>Automatic Voice Activation</li>
+</UL>
+
+<devlang value="cpp">
+<p>You select which transmission control method to use when you call <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm">IDirectPlayVoiceClient::Connect</a> to connect to a voice session. To specify the type of transmission control you want to use, set the appropriate flag in the <a href="../../CPP_Ref/Structs/dvclientconfig.htm">DVCLIENTCONFIG</a> structure's <B>dwFlags</B> member. You can change the method during the session by calling <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_setclientconfig.htm">IDirectPlayVoiceClient::SetClientConfig</a> and changing the flag setting.</p>
+</devlang>
+
+
+ 
+
+<H4><A NAME="push_to_talk_dplay"></A>Push to Talk</H4>
+
+<P>Push-to-talk transmission control is analogous to pushing the Talk button on a two-way radio. It adds reality to certain game genres such as first-person shooters. Push-to-talk requires users to actively select when they want to transmit voice data. There is no danger that anything besides voice data will activate transmission.  In addition, requiring users to actively select when they want to speak reduces the number of users speaking at once.</p>
+
+<devlang value="cpp">
+<p>Push-to-talk transmission control requires more design and development than voice activation. In particular, you must have some way of detecting when the user has chosen to start transmitting, typically by pushing a controller button or a key on the keyboard. When you detect that the user wants to start talking, you must start transmission by calling <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_settransmittargets.htm">IDirectPlayVoiceClient::SetTransmitTargets</a>, and provide an array of target IDs that will receive the transmission. When you detect that the user is finished, stop transmission by calling <B>IDirectPlayVoiceClient::SetTransmitTargets</B> again, with the target array set to NULL and the number of targets set to 0.</P>
+</devlang>
+
+ 
+
+<devlang value="cpp">
+<p>Push-to-talk is the default transmission control method. It is enabled unless you explicitly select voice activation by setting the DVCLIENTCONFIG_AUTOVOICEACTIVATED or DVCLIENTCONFIG_MANUALVOICEACTIVATED flag in the <B>DVCLIENTCONFIG</B> structure.</p>
+</devlang>
+
+ 
+<H4><A NAME="voice_activation_dplay"></A>Voice Activation</H4>
+
+<P>With voice activated transmission control, the microphone input is constantly analyzed to determine if the user is speaking. When the input exceeds a threshhold level, voice activation is triggered, and the user begins transmitting. Ideally, transmission starts when the user begins speaking, and stops when the user finishes.</p>
+
+
+<p>Voice activation is simpler for the user than push-to-talk, because the user must only speak into the microphone. It is also more easily coded  because you do not need to detect when the user wants to start or stop transmitting. You specify voice activation when you connect, and transmission control is handled by the system from that point on. However, one drawback of voice activation is that it can result in unwanted transmissions. In addition to speech, transmission can be triggered by sounds such as the user breathing directly on the microphone, high levels of ambient sound in a noisy environment, or a set of external speakers playing the game's audio background. Low-quality microphones can increase the probability of unwanted transmission.</P>
+
+
+<p>Voice activation can be either automatic or manual. To specify one of these modes, set the DVCLIENTCONFIG_AUTOVOICEACTIVATED or DVCLIENTCONFIG_MANUALVOICEACTIVATED flag, respectively, when you connect to the voice session.</p>
+
+
+<p>Automatic voice activation is the preferred transmission control method for most applications. In this mode, the threshold for transmission is determined automatically by the system. The theshhold level is adaptive, adjusting itself automatically to the input signal.</p>
+
+<devlang value="cpp">
+<p>With manual voice activation, you must explicitly set a threshhold when you connect to the voice session by assigning a value to the <B>dwThreshhold</B> member of <B>DVCLIENTCONFIG</B>. The system will not change this value for you. If conditions change, and the threshhold value is no longer adequate, you must call <B>IDirectPlayVoiceClient::SetClientConfig</B> and specify a new value for <B>dwThreshold</B>.</p>
+</devlang>
+
+ 
+</BODY>
+</HTML>

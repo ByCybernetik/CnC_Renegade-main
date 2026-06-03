@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Sample Code</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="samplecodedes1"></A><SUP></SUP>Sample Code</H3>
+
+<P>The following is the complete code for the sample application described in this article.</P>
+
+<PRE class=syntax><CODE>#include &lt;dshow.h&gt;
+#include &lt;qedit.h&gt;
+
+// Preview a timeline.
+void PreviewTL(IAMTimeline *pTL, IRenderEngine *pRender) 
+{
+    HRESULT hr;
+    IGraphBuilder   *pGraph = NULL;
+    IMediaControl   *pControl = NULL;
+    IMediaEvent     *pEvent = NULL;
+
+    // Build the graph.
+    hr = pRender-&gt;SetTimelineObject(pTL);
+    hr = pRender-&gt;ConnectFrontEnd( );
+    hr = pRender-&gt;RenderOutputPins( );
+
+    // Run the graph.
+    hr = pRender-&gt;GetFilterGraph(&amp;pGraph);
+    pGraph-&gt;QueryInterface(IID_IMediaControl, (void **)&amp;pControl);
+    pGraph-&gt;QueryInterface(IID_IMediaEvent, (void **)&amp;pEvent);
+    hr = pControl-&gt;Run();
+
+    long evCode;
+    hr = pEvent-&gt;WaitForCompletion(INFINITE, &amp;evCode);
+    pControl-&gt;Stop();
+
+    // Clean up.
+    pEvent-&gt;Release();
+    pControl-&gt;Release();
+    pGraph-&gt;Release();
+}
+
+void main( void )
+{
+    HRESULT         hr;
+    IAMTimeline     *pTL = NULL;
+    IRenderEngine   *pRender = NULL; 
+    IXml2Dex        *pXML = NULL; 
+
+    CoInitialize(NULL);
+    hr = CoCreateInstance(CLSID_AMTimeline, NULL, CLSCTX_INPROC_SERVER, 
+                IID_IAMTimeline, (void**)&amp;pTL);
+    hr = CoCreateInstance(CLSID_Xml2Dex, NULL, CLSCTX_INPROC_SERVER, 
+                IID_IXml2Dex, (void**)&amp;pXML);
+    hr = CoCreateInstance(CLSID_RenderEngine, NULL, CLSCTX_INPROC_SERVER,
+                IID_IRenderEngine, (void**)&amp;pRender);
+
+    // Load a project file.
+    BSTR bstrFile = SysAllocStringLen(OLESTR("C:\\example.xtl"), 15);
+    hr = pXML-&gt;ReadXMLFile(pTL, bstrFile); 
+    SysFreeString(bstrFile);
+    pXML-&gt;Release();
+
+    PreviewTL(pTL, pRender);
+
+    // Clean up.    
+    pRender-&gt;ScrapIt();
+    pTL-&gt;Release();
+    pRender-&gt;Release();
+    CoUninitialize();
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

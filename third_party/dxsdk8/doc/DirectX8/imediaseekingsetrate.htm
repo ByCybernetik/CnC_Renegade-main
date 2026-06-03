@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaSeeking::SetRate</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediaseekingsetrate"></A><SUP></SUP>IMediaSeeking::SetRate</H3>
+
+<P>The <B>SetRate</B> method sets the playback rate.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetRate(
+</B>  <B>double</B> <I>dRate</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dRate</I></P>
+
+<P class=indent>[in] Playback rate. Must not be zero.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>The specified rate was zero or a negative value. (See Remarks.)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_NOTIMPL</TD>
+<TD width=50%>Not implemented.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_UNSUPPORTED_AUDIO</TD>
+<TD width=50%>Audio device or filter does not support this rate.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The playback rate is expressed as a ratio of the normal speed. Thus, 1.0 is normal playback speed, 0.5 is half speed, and 2.0 is twice speed. For audio streams, changing the rate also changes the pitch.</P>
+
+<P>Negative values indicate reverse playback. Most filters do not support negative playback, but instead return an error code if the <I>dRate</I> parameter is negative.</P>
+
+<P>When an application calls this method on the Filter Graph Manager, the Filter Graph Manager does the following:
+
+<OL>
+	<LI>Calls the <A HREF="imediaseekinggetcurrentposition.htm"><B>IMediaSeeking::GetCurrentPosition</B></A> method. This call returns the current position as calculated by the Filter Graph Manager.</LI>
+
+	<LI>Stops the filter graph (if the graph is paused or running).</LI>
+
+	<LI>Calls the <A HREF="imediaseekingsetpositions.htm"><B>IMediaSeeking::SetPositions</B></A> method on the filters, with the current position as the start time. This has the effect of resetting the stream time to zero.</LI>
+
+	<LI>Calls the <B>SetRate</B> method on the filters, with the new rate.</LI>
+
+	<LI>Resumes the filter graph, if it was paused or running.</LI>
+</OL>
+
+<P>If an error occurs in step 4, the Filter Graph Manager tries to restore the previous rate.</P>
+
+<P>Filters should repond to rate changes as follows:</P>
+
+<P><B>Parser and source filters:</B> The filter that originates the time stamps responds to the <B>SetRate</B> call. This is usually a parser filter, such as the <A HREF="avisplitterfilter.htm">AVI Splitter Filter</A>, but it might be a source filter. After any seek or rate change, the filter should call the <A HREF="ipinnewsegment.htm"><B>IPin::NewSegment</B></A> method with the new settings. After a rate change, it should adjust its time stamps accordingly. Because a rate change is preceded by a seek, time stamps restart from zero, so the filter can simply divide by the rate to calculate the new time stamps.</P>
+
+<P><B>Decoder filters:</B> Decoders should not act on <B>SetRate</B> calls other than to pass them upstream. Instead, they should respond to the <B>NewSegment</B> call that the upstream parser issues. When a decoder filter receives new segment information, it should store the values and pass the <B>NewSegment</B> call downstream. Some decoders need to generate extra time stamps by interpolating their input; they should take rate changes into account when doing so.</P>
+
+<P><B>Renderers:</B> Video renderers can typically ignore rate changes, because the incoming frames already have the correct time stamp. Audio renderers must modify their playback rate, because audio decoders typically do not make rate-change conversions. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

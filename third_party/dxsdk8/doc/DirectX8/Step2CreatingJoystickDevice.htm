@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 2: Creating the DirectInput Joystick Device</TITLE>
+<META NAME="MS-HAID" CONTENT="step_2_creating_the_directinput_joystick_device_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_2_creating_the_directinput_joystick_device_dinput"></A>Step 2: Creating the DirectInput Joystick Device</H3>
+
+<P>After creating the Microsoft® DirectInput® object, the application must retrieve a pointer to an <B>IDirectInputDevice8</B> interface, which is used to perform most joystick-related tasks. In the JoyStick sample, this is done in the callback function <B>EnumJoysticksCallback</B>, which is called each time a joystick is enumerated.</P>
+
+<P>The following sample code is the first part of the callback function.</P>
+
+<PRE>BOOL CALLBACK EnumJoysticksCallback(const DIDEVICEINSTANCE*     
+                                       pdidInstance, VOID* pContext)
+{
+    HRESULT hr;
+
+    // Obtain an interface to the enumerated joystick.
+    hr = g_pDI-&gt;CreateDevice(pdidInstance-&gt;guidInstance,  
+                                &amp;g_pJoystick, NULL);
+    if(FAILED(hr)) 
+        return DIENUM_CONTINUE;
+
+    return DIENUM_STOP;
+ </PRE>
+
+<P>The <B>EnumJoysticksCallback</B> callback function parameters are as follows:
+
+<UL>
+	<LI>A pointer to the device instance, supplied by the DirectInput system when the device is enumerated.</LI>
+
+	<LI>A pointer to a 32-bit value that you supplied as a parameter to <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A>. This parameter could be any 32-bit value such as a pointer to an interface so that you could use its methods. In this case, however, NULL was passed.</LI>
+</UL>
+
+<P>The first task of the callback function is to create the device. The <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_createdevice.htm"><B>IDirectInput8::CreateDevice</B></A> method accepts three parameters. </P>
+
+<P>The first parameter is a reference to the globally unique identifier (GUID) for the instance of the device. In this case, the GUID is taken from the <A HREF="../../CPP_Ref/Structs/dideviceinstance.htm"><B>DIDEVICEINSTANCE</B></A> structure supplied by DirectInput when it enumerated the device.</P>
+
+<P>The second parameter is the address of the variable that is initialized with a valid interface pointer if the call succeeds.</P>
+
+<P>The third parameter specifies the address of the controlling object's <B>IUnknown</B> interface for use in COM aggregation. The JoyStick sample does not use aggregation, so the parameter is NULL.</P>
+
+<P>Note that if the device interface cannot be created, DIENUM_CONTINUE is returned from the callback function. This flag instructs DirectInput to keep enumerating as long as there are devices to be enumerated.</P>
+
+<P>After creating the DirectInput joystick device, go to <A HREF="Step3SettingJoystickFormat.htm">Step 3: Setting the Joystick Data Format</A>.</P>
+
+</BODY>
+</HTML>

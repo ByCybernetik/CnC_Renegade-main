@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Geometry Blending</TITLE>
+<META NAME="MS-HAID" CONTENT="geometry_blending_graphics"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="geometry blending [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="geometry_blending_graphics"></A>Geometry Blending</H3>
+
+<P>Microsoft&reg; Direct3D&reg; enables an application to increase the realism of its scenes by rendering segmented polygonal objects&mdash;especially characters&mdash;that have smoothly blended joints. These effects are often referred to as <I>skinning</I>. The system achieves this effect by applying additional world transformation matrices to a single set of vertices to create multiple results, and then performing a linear blend between the resultant vertices to create a single set of geometry for rendering. The following image of a banana illustrates this.</P>
+
+<P><IMG SRC="../../../../Art/geometry_blend.gif" ALT="" BORDER=0></P>
+
+<devlang value="cpp">
+<P>This image shows how you might imagine the geometry-blending process. In a single rendering call, the system takes the vertices for the banana, transforms them twice&mdash;once without modification, and once with a simple rotation&mdash;and blends the results to create a bent banana. The system blends the vertex position, as well as the vertex normal when lighting is enabled. Applications are not limited to two blending paths; Direct3D can blend geometry between as many as four world matrices, including the standard world matrix, D3DTS_WORLD.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;When lighting is enabled, vertex normals are transformed by a corresponding inverse world-view matrix, weighted in the same way as the vertex position computations. The system normalizes the resulting normal vector if the <A HREF="../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_normalizenormals_graphics">D3DRS_NORMALIZENORMALS</A> render state is set to TRUE.</P>
+
+<P>Without geometry blending, dynamic articulated models are often rendered in segments. For instance, consider a 3-D model of the human arm. In the simplest view, an arm has two parts: the upper arm which connects to the body, and the lower arm, which connects to the hand. The two are connected at the elbow, and the lower arm rotates at that point. An application that renders an arm might retain vertex data for the upper and lower arm, each with a separate world transformation matrix. The following code example illustrates this.</P>
+
+<PRE>typedef struct _Arm {
+    VERTEX upper_arm_verts[200];
+    D3DMATRIX matWorld_Upper;
+    
+    VERTEX lower_arm_verts[200];
+    D3DMATRIX matWorld_Lower;
+} ARM, *LPARM;
+
+ARM MyArm; // This needs to be initialized.
+</PRE>
+
+<P>To render the arm, two rendering calls are made, as shown in the following code.</P>
+
+<PRE>// Render the upper arm.
+d3dDevice-&gt;SetTransform( D3DTS_WORLD, &amp;MyArm.matWorld_Upper );
+d3dDevice-&gt;DrawPrimitive( D3DPT_TRIANGLELIST, 0, numFaces );
+
+// Render the lower arm, updating its world matrix to articulate
+// the arm by pi/4 radians (45 degrees) at the elbow.
+MyArm.matWorld_Lower = RotateMyArm(MyArm.matWorld, pi/4);
+d3dDevice-&gt;SetTransform( D3DTS_WORLD, &amp;MyArm.matWorld_Lower );
+d3dDevice-&gt;DrawPrimitive( D3DPT_TRIANGLELIST, 0, numFaces );
+</PRE>
+</devlang>
+
+ 
+
+<P>The following image is a banana, modified to use this technique.</P>
+
+<P><IMG SRC="../../../../Art/noblend.gif" ALT="" BORDER=0></P>
+
+<P>The differences between the blended geometry and the nonblended geometry are obvious. This example is somewhat extreme. In a real-world application, the joints of segmented models are designed so that seams are not as obvious. However, seams are visible at times, which presents constant challenges for model designers. </P>
+
+<P>Geometry blending in Direct3D presents an alternative to the classic segmented-modeling scenario. However, the improved visual quality of segmented objects comes at the cost of the blending computations during rendering. To minimize the impact of these additional operations, the Direct3D geometry pipeline is optimized to blend geometry with the least possible overhead. Applications that intelligently use the geometry blending services offered by Direct3D can improve the realism of their characters while avoiding serious performance repercussions.</P>
+
+
+<H4>Blending Transform and Render States</H4>
+
+<devlang value="cpp">
+<P>The <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settransform.htm"><B>IDirect3DDevice8::SetTransform</B></A> method recognizes the <A HREF="../../../Reference/CPP/D3D/Macros/d3dts_world.htm"><B>D3DTS_WORLD</B></A> and <A HREF="../../../Reference/CPP/D3D/Macros/d3dts_worldn.htm"><B>D3DTS_WORLD<I>n</I></B></A> macros, which correspond to values that can be defined by the <A HREF="../../../Reference/CPP/D3D/Macros/d3dts_worldmatrix.htm"><B>D3DTS_WORLDMATRIX</B></A> macro. These macros are used to identify the matrices between which geometry will be blended.</P>
+
+<P>The <A HREF="../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm"><B>D3DRENDERSTATETYPE</B></A> enumerated type includes the <A HREF="../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_vertexblend_graphics"><b>D3DRS_VERTEXBLEND</b></A> render state to enable and control geometry blending. Valid values for this render state are defined by the <A HREF="../../../Reference/CPP/D3D/Enums/d3dvertexblendflags.htm"><B>D3DVERTEXBLENDFLAGS</B></A> enumerated type. If geometry blending is enabled, the vertex format must include the appropriate number of blending weights.</P>
+</devlang>
+
+ 
+
+<H4>Blending Weights</H4>
+
+<P>A blending weight, sometimes called a beta weight, controls the extent to which a given world matrix affects a vertex. Blending weights are floating-point values that range from 0.0 to 1.0, encoded in the vertex format, where a value of 0.0 means the vertex is not blended with that matrix, and 1.0 means that the vertex is affected in full by the matrix.</P>
+
+<devlang value="cpp">
+<P>Geometry blending weights are encoded in the vertex format, appearing immediately after the position for each vertex, as described in <A HREF="../../UsingDirect3D/VertexData/FixedFunction/VertexFormats/VFormats.htm">Vertex Formats</A>. You communicate the number of blending weights in the vertex format by including one of the D3DFVF_XYZB1 through D3DFVF_XYZB5 <A HREF="../../../Reference/CPP/D3D/flexiblevertexformatflags.htm">Flexible Vertex Format Flags</A> in the vertex description that you provide to the Microsoft&reg; Direct3D&reg; rendering methods. </P>
+</devlang>
+
+<P>The system performs a linear blend between the weighted results of the blend matrices. The following is the complete blending formula.</P>
+
+<P><IMG SRC="../../../../Art/vert_blend_formula.gif" ALT="" BORDER=0></P>
+
+<devlang value="cpp">
+<P>In the preceding formula, <I>vBlend</I> is the output vertex, the v-elements are the vertices produced by the applied world matrix (<A HREF="../../../Reference/CPP/D3D/Macros/d3dts_worldn.htm"><B>D3DTS_WORLD<I>n</I></B></A>). The W elements are the corresponding weight values within the vertex format. A vertex blended between <I>n</I> matrices can have <I>n–1</I> blending weight values, one for each blending matrix, except the last. The system automatically generates the weight for the last world matrix so that the sum of all weights is 1.0, expressed in sigma notation here. This formula can be simplified for each of the cases supported by Direct3D.</P>
+</devlang>
+
+ 
+
+<P><IMG SRC="../../../../Art/vert_blend_formulas_simple.gif" ALT="" BORDER=0></P>
+
+<P>These are the simplified forms of the complete blending formula for the two, three, and four blend matrix cases. </P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Although Direct3D includes flexible vertex format descriptors to define vertices that contain up to five blending weights, only three can be used in this release of Microsoft DirectX&reg;.</P>
+
+<P>Additional information is contained in the following topic.</P>
+
+<UL>
+	<LI><A HREF="UsingGeometryBlending.htm">Using Geometry Blending</A></LI>
+</UL>
+
+</BODY>
+</HTML>

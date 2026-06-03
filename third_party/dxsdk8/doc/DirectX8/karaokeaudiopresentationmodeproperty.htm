@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>KaraokeAudioPresentationMode Property</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="karaokeaudiopresentationmodeproperty"></A><SUP></SUP>KaraokeAudioPresentationMode Property</H3>
+
+<P>The <B>KaraokeAudioPresentationMode</B> property sets or retrieves the right-left speaker mix for the auxiliary karaoke channels.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>[<I>iMode</I> ] = <I>MSWebDVD</I><B>.KaraokeAudioPresentationMode</B>
+</CODE></PRE>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an integer value containing a set of bit flags indicating how the auxiliary karaoke channels are downmixed to the left and right speakers.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This property is read/write with a default value of zero. </P>
+
+<P>Audio channels are zero-based, so channels 0 and 1 generally represent the right and left speaker channels and channels 2 through 4 are the three auxiliary karaoke channels. When the MSWebDVD object enters karaoke mode, it automatically mutes channels 2 and higher. Use bitwise OR operations to set the appropriate bit in order to send an auxiliary channel to the left speaker, right speaker, both speakers (both bits on), or to no speakers (both bits off). These bits are all off by default whenever the DVD Navigator enters karaoke mode. The value of the bits and their corresponding action is given in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x0004</TD>
+<TD width=50%>Downmix Channel 2 to the left speaker</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x0008</TD>
+<TD width=50%>Downmix Channel 3 to the left speaker</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x0010</TD>
+<TD width=50%>Downmix Channel 4 to the left speaker</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x0400</TD>
+<TD width=50%>Downmix Channel 2 to the right speaker</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x0800</TD>
+<TD width=50%>Downmix Channel 3 to the right speaker</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x1000</TD>
+<TD width=50%>Downmix Channel 4 to the right speaker</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following code example shows how to send channel 2 to the left speaker and channels 3 and 4 to the right channel by using a bitwise OR operation. </P>
+
+<PRE class=syntax><CODE>  var iMode = 0;
+  iMode = 0x0004 | 0x0800 | 0x1000 ; 
+  DVD.KaraokeAudioPresentationMode = iMode;
+</CODE></PRE>
+
+<P>To retrieve the value of <B>KaraokeAudioPresentationMode</B>, use a bitwise AND operation against the possible values, as shown in the following code example. </P>
+
+<PRE class=syntax><CODE>  if (DVD.KaraokeAudioPresentationMode &amp; 0x0004)
+  {
+     // Channel 2 is being sent to the left speaker
+  }
+  if (DVD.KaraokeAudioPresentationMode &amp; 0x0008)
+  {
+     // Channel 3 is being sent to the left speaker
+  }
+  // And so on for all possible values
+</CODE></PRE>
+
+</BODY>
+</HTML>

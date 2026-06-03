@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Matrix Concatenation</TITLE>
+<META NAME="MS-HAID" CONTENT="matrix_concatenation_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Transforms">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="matrix_concatenation_graphics"></A>Matrix Concatenation</H4>
+
+<P>One advantage of using matrices is that you can combine the effects of two or more matrices by multiplying them. This means that, to rotate a model and then translate it to some location, you don't need to apply two matrices. Instead, you multiply the rotation and translation matrices to produce a composite matrix that contains all their effects. This process, called <I>matrix concatenation</I>, can be written with the following formula.</P>
+
+<P><IMG SRC="../../../../../Art/matrxcat.gif" ALT="" BORDER=0></P>
+
+<P>In this formula, <I>C</I> is the composite matrix being created, and <I>M<SUB>1</SUB></I> through <I>M<SUB>n</SUB></I> are the individual transformations that matrix <I>C</I> contains. In most cases, only two or three matrices are concatenated, but there is no limit.</P>
+
+<devlang value="cpp">
+<P>Use the <A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixmultiply.htm"><B>D3DXMatrixMultiply</B></A> function to perform matrix multiplication. </P>
+</devlang>
+
+ 
+
+<P>The order in which the matrix multiplication is performed is crucial. The preceding formula reflects the left-to-right rule of matrix concatenation. That is, the visible effects of the matrices that you use to create a composite matrix occur in left-to-right order. A typical world transformation matrix is shown the following example. Imagine that you are creating the world transformation matrix for a stereotypical flying saucer. You would probably want to spin the flying saucer around its center&mdash;the y-axis of <A HREF="../../../../../Glossary/m.htm#model_space_glos" CLASS="POPUP">model space</A>&mdash;and translate it to some other location in your scene. To accomplish this effect, you first create a rotation matrix, and then multiply it by a translation matrix, as shown in the following formula.</P>
+
+<P><IMG SRC="../../../../../Art/wrldexpl.gif" ALT="" BORDER=0></P>
+
+<P>In this formula, <I>R<SUB>y</SUB></I> is a matrix for rotation about the y-axis, and <I>T<SUB>w</SUB></I> is a translation to some position in world coordinates. </P>
+
+<P>The order in which you multiply the matrices is important because, unlike multiplying two scalar values, matrix multiplication is not commutative. Multiplying the matrices in the opposite order has the visual effect of translating the flying saucer to its world space position, and then rotating it around the world origin.</P>
+
+<P>No matter what type of matrix you are creating, remember the left-to-right rule to ensure that you achieve the expected effects.</P>
+
+</BODY>
+</HTML>

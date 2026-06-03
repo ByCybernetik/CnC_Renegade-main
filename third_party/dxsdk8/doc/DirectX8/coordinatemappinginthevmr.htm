@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Coordinate Mapping in the VMR</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="coordinatemappinginthevmr"></A><SUP></SUP>Coordinate Mapping in the VMR</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>This section describes the five transformations that are applied to a source data image before it is mapped by the VMR onto the final output image.
+
+<OL>
+	<LI>The transformation <B>T(Src)</B> maps the source rectangle to the destination rectangle. These are specified by the <B>rcSource</B> and <B>rcTarget</B> members of the <A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A> and <A HREF="videoinfoheader2structure.htm"><B>VIDEOINFOHEADER2</B></A> structure in the media type. This mapping preprocesses the source image as it passes to the VMR.</LI>
+
+	<LI>The transformation <B>T(Flag)</B> performs any image manipulations specified by flags in the media sample. These included transformations such as the vertical translation and scale to accommodate the bob interlace flags.</LI>
+
+	<LI>The aspect correction transformation <B>T(AR)</B> converts the image to square pixels.</LI>
+
+	<LI>The transformation <B>T(Mix)</B> transforms the square pixel image to the destination image, by the normalized rectangles specified in the <B>IVMRMixerControl</B> methods. The normalized rectangles enable the application to organize how the source streams are positioned and scaled relative to each other. The VMR computes the destination image by computing the maximum dimensions of all square pixel images and centering each inside of the overall bounding rectangle. The corners of the image are assigned the range (0,0) to (1,1). The bounding rectangle is fixed before the graph runs and remains constant even if streams are added or deleted. Destination rectangles for each stream can lie outside of the range (0,0) to (1,1) and still be valid. The normalized destination rectangle also has a pair of flags that modify the usage semantics of the destination coordinate. The flags can take the following values:
+<P class=tl><B><CODE>VMRDest_AdjustHeight (0x00000001)</CODE>:</B> The height will be adjusted (and centered about the middle of the normalized rectangle) to maintain the image’s aspect ratio.</P>
+<P class=tl><B><CODE>VMRDest_AdjustWidth (0x00000002)</CODE></B>: The width will be adjusted (and centered about the middle of the normalized rectangle) to maintain the image’s aspect ratio.</P></LI>
+
+	<LI>Finally, a portion of the mixed image can be transformed by the mapping <B>T(Dst)</B>, specified by the source and destination rectangles in the <A HREF="ibasicvideointerface.htm"><B>IBasicVideo</B></A> interface on the VMR. If the Allocator-Presenter is replaced and the <B>IBasicVideo</B> interface is not used, the application must implement the <A HREF="ivmrwindowlesscontrolinterface.htm"><B>IVMRWindowlessControl</B></A> interface and map the coordinates back into a 2D linear space. The mouse coordinates returned to the DVD navigator must also be in this space. For example, if an application renders video onto a spinning cube, they would report back the entire display for the windowless control and return mouse coordinates relative to the display.</LI>
+</OL>
+
+<P>The overall image transformation from the source data to the final renderer is:</P>
+
+<P class=indent><B>T</B> = <B>T(Src)</B>* <B>T(Flag)</B> <B>T(Ar)</B> <B>T(Mix)</B>* <B>T(Dst)</B>*</P>
+
+<P>where * indicates that the image could be clipped to the destination image at that stage, and <B>T(Flag)</B> = <B>T(Interlace)</B>. The interlace transformation doubles the image height and possibly translates the image by half of a video line if it is in the odd field.</P>
+
+<P>The inverse of the transformation is:</P>
+
+<P><IMG SRC="vmrmapping_t-1.gif" ALT="Inverse of interlace transformation" BORDER=0></P>
+
+<P>The factor <B>T(Src) T(Flag) T(Ar)</B> is relative to the source resolution. In the factor <B>T(Mix)</B>, the normalized source rectangle is relative to the aspect corrected image. The normalized destination rectangle is relative to the output resolution. The following diagram shows these relationships.</P>
+
+<P><IMG SRC="vmrmapping_transform_steps.gif" ALT="Image Transformation Steps " BORDER=0></P>
+
+</BODY>
+</HTML>

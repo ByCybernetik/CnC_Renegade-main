@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MPEG-2 Demultiplexer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="mpeg2demultiplexer"></A><SUP></SUP>MPEG-2 Demultiplexer</H1>
+
+<P>The MPEG-2 Demultiplexer (Demux) filter demultiplexes MPEG-2 transport and program streams that are delivered in push-mode. For Microsoft® Windows® XP, this filter also supports program streams in pull mode (file playback). On earlier platforms, use the <A HREF="mpeg2splitter.htm">MPEG-2 Splitter</A> filter for program streams in pull mode. This filter can be used in any type of filter graph, including a BDA digital TV filter graph.</P>
+
+<P>When operating on a transport stream, the Demux is said to be in <I>transport stream mode</I>. When operating on a program stream, the Demux is said to be in <I>program stream mode</I>. In transport stream mode, the demultiplexing is based on a mapping of one or more packet IDs (PID) to an output pin. In program stream mode, the mapping is between one stream ID and one output pin. If a PID or stream ID is not mapped to an output pin, it is simply discarded by the Demux.</P>
+
+<P>The Demux can also operate in <I>pass-though mode</I> on transport streams. For example, an application can map all the PIDs it is interested in to a single output pin, and create a stream of PID packets that can be written to file, re-broadcast, or processed in some other way. No re-multiplexing of the packets is performed in pass-through mode, and the output stream is not a compliant MPEG-2 transport stream. Packets with errors are not filtered out.</P>
+
+<P>The following illustration shows possible data flows when the Demux is in transport stream mode.</P>
+
+<P><IMG SRC="demux_ts_mode.gif" ALT="Demux in Transport Stream Mode " BORDER=0></P>
+
+
+
+<P class=blue><B><A NAME="configuringthefilter"></A>Configuring the Filter</B></P>
+
+<P>When the Demux is first instantiated and added to the filter graph, it has a single input pin and no output pins. In filter graphs that render digital television transmissions and are based on Microsoft® Broadcast Driver Architecture (BDA), the <B>BDA Network Provider</B> filter is responsible for creating the output pins on the Demux and mapping the pins to PIDs. In other filter graphs, it is the responsibility of the application to create and configure the output pins by setting the pin's media type when the pin is created and mapping the stream IDs (program stream mode) or PIDs (transport stream mode) to each pin.</P>
+
+<P>The Demux configures itself internally for either transport or program streams only after some triggering event occurs that indicates which type of stream the filter should expect. The typical triggering event occurs when the first output pin is configured. For example, in program stream mode, an application will create a new output pin using the filter's <A HREF="impeg2demultiplexercreateoutputpin.htm"><B>IMpeg2Demultiplexer::CreateOutputPin</B></A> method. This method returns an <A HREF="ipininterface.htm"><B>IPin</B></A> interface pointer to the pin that was created. The application then uses this pointer in a call to <B>QueryInterface</B> to obtain the <A HREF="impeg2streamidmapinterface.htm">IMPEG2StreamIdMap</A> interface. At this point the Demux will configure itself for program stream mode, because <B>IMPEG2StreamIdMap</B> is specific to program streams. The same process occurs for transport mode when the application calls <B>QueryInterface</B> on the first output pin and requests the <A HREF="impeg2pidmapinterface.htm"><B>IMPEG2PIDMap</B></A> interface. Another triggering event is when the input pin of the Demux is connected; the connection media type will indicate to the Demux whether the incoming stream is a program stream or a transport stream.</P>
+
+<P>The Demux must be configured before it can be put into the Run state. Once the Demux has configured itself for one type of stream, it cannot be reconfigured to operate on the other type of stream. To switch the Demux between program stream mode and transport stream mode, you must start over with a newly instantiated filter.</P>
+
+
+
+<P class=blue><B><A NAME="configuringthepinsforprogramstreammode"></A>Configuring the Pins for Program Stream Mode</B></P>
+
+<P>As described in the preceding section, after creating an output pin, the application queries the pin for the <B>IMPEG2StreamIdMap</B> interface. The application then calls the <A HREF="impeg2streamidmapmapstreamid.htm">IMPEG2StreamIdMap::MapStreamId</A> method to associate the pin with a specified elementary stream, and to indicate whether substream filtering is required. In MPEG-2 program streams (but not transport streams) the audio elementary stream may itself be further divided into multiple substreams. This is often done to provide multiple audio tracks. The application is responsible for providing the pin with the necessary substream filtering information so that the pin knows which substream to pass to the audio decoder. </P>
+
+<P>To get the PIDs the table sections were delivered on, make sure that the demultiplexer's output pin media type's major type is MEDIATYPE_MPEG2_SECTIONS. The MPEG-2 demultiplexer includes the PID number that a PSI section was received on, when the output pin that has the mapping has MEDIATYPE_MPEG2_SECTIONS for its media type's major type.&nbsp; The PID value is the low 13 bits of the media sample's <B>AM_SAMPLE2_PROPERTIES</B>.dwTypeSpecificFlags.&nbsp; <B>AM_SAMPLE2_PROPERTIES</B> is retrieved via the media sample's <B>IMediaSample2</B> interface.</P>
+
+<P>See the <B>IMPEG2StreamIdMap::MapStreamID</B> reference page for more information.</P>
+
+
+
+<P class=blue><B><A NAME="configuringthepinsfortransportstreammode"></A>Configuring the Pins for Transport Stream Mode</B></P>
+
+<P>If the filter graph contains a <B>BDA Network Provider</B> source filter, this filter will automatically create all the necessary output pins on the Demux and map the PIDs for each pin. For audio and video streams there is generally one PID mapped per pin. For the Program Service Information (PSI) stream, several PIDs may be mapped to the output pin that connects to the <B>Transport Information Filter</B> (TIF). The <B>BDA Network Provider</B> works behind the scenes with the TIF to obtain PIDs for the various tables in the PSI stream, and configure the output pins on the Demux accordingly. If you are providing a transport stream through a custom filter that is not based on BDA, then either the filter or the application must do this work.</P>
+
+
+
+<P class=blue><B><A NAME="clockbehavior"></A>Clock Behavior</B></P>
+
+<P>In push-mode, the Demux functions as the reference clock for the filter graph by implementing the <A HREF="ireferenceclockinterface.htm"><B>IReferenceClock</B></A> interface. With transport streams, this clock is slaved to the PCR stream corresponding to the last-mapped audio or video stream. If more PCR streams exist, they are tracked, but not used. With program streams, the Demux slaves its clock to the SCR stream. Slaving the clock to the PCR or SCR stream prevents overflow and underflow conditions in downstream buffers that would otherwise occur due to variations between the local system clock and the stream clock.</P>
+
+<P>The Demux also guarantees monotonically increasing presentation time stamps to the downstream filters. This means, for example, that if a transport stream includes a segment such as a commercial that was created with a different clock than the main program, the Demux will adjust the presentation time stamps to hide the discontinuity from the downstream decoders and renderers.</P>
+
+<P class=indent><B>Note:&nbsp;&nbsp;&nbsp;</B>Neither the MPEG-2 Demultiplexer nor the MPEG-2 Splitter support frame-accurate seeking.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>Filter Interfaces</TD>
+<TD width=50%><A HREF="impeg2demultiplexerinterface.htm"><B>IMpeg2Demultiplexer</B></A> (Push-mode only), <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A>, <A HREF="ireferenceclockinterface.htm"><B>IReferenceClock</B></A> (Push-mode only), <B>ISpecifyPropertyPages</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Media Types</TD>
+<TD width=50%>MEDIATYPE_Stream, MEDIASUBTYPE_MPEG2_TRANSPORT, Format_None<BR>
+MEDIATYPE_Stream, MEDIASUBTYPE_MPEG2_PROGRAM, Format_None </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Interfaces</TD>
+<TD width=50%><A HREF="ipininterface.htm"><B>IPin</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Media Types</TD>
+<TD width=50%>Audio and video elementary stream must have a major type of audio or video. The Demux sets no limitations on the media subtype. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Interfaces</TD>
+<TD width=50%><A HREF="impeg2streamidmapinterface.htm"><B>IMPEG2StreamIdMap</B></A> (Push-mode only),&nbsp; <A HREF="impeg2pidmapinterface.htm"><B>IMPEG2PIDMap</B></A>, <A HREF="ipininterface.htm"><B>IPin</B></A>  (Push-mode only)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Filter CLSID</TD>
+<TD width=50%>CLSID_MPEG2Demultiplexer</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Property Page CLSID</TD>
+<TD width=50%>Use the ISpecifyPropertyPages interface to access the propery pages.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Executable</TD>
+<TD width=50%>mpg2splt.ax</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="merit.htm">Merit</A></TD>
+<TD width=50%>MERIT_NORMAL</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="directshowfiltercategories.htm">Filter Category</A></TD>
+<TD width=50%>CLSID_LegacyAmFilterCategory</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Peer-to-Peer Voice Topology</TITLE>
+<META NAME="MS-HAID" CONTENT="peer_to_peer_voice_topology_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="voice">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="peer_to_peer_voice_topology_dplay"></A>Peer-to-Peer Voice Topology</H4>
+
+<P>In a Microsoft&reg; DirectPlay&reg; Voice session using a peer-to-peer topology, each voice-session client streams its voice audio data directly to every other voice-session client. Each client receives all individual incoming voice audio streams, mixes the received streams, and plays the resulting mixed signal on the client's computer.</P>
+
+<P><IMG SRC="../../../Art/peer2peertopology.gif" ALT="" BORDER=0></P>
+
+<P>The advantage of using a peer-to-peer topology is that no computer in the voice session requires high bandwidth or processor power. However, the bandwidth and processor usage on each client's computer varies according to the number of incoming and outgoing audio streams. The number of outgoing voice audio streams is equal to the number of targets participating in the voice session, unless the network provider is capable of true multicasting, as noted below. The number of incoming voice audio streams depends on how many other voice-session clients are targeting the client in question and also on how many of the other clients are speaking.</P>
+
+<P>As a game design consideration, it is not useful for a voice-session client to be the target of more than about six to eight other clients. If all six to eight clients are speaking at once, the conversation can become confusing, and communication between clients can be difficult.</P>
+
+<P>If the DirectPlay network session supports true multicasting, the number of outgoing voice audio streams can be reduced considerably. If all clients are part of a multicast network and the target of the voice stream is a DirectPlay group, there is only one outgoing stream.</P>
+
+<devlang value="cpp">
+<P>A DirectPlay voice session using a peer-to-peer voice topology supports 3-D spatialization of the voice data using the <A HREF="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_create3dsoundbuffer.htm"><B>IDirectPlayVoiceClient::Create3DSoundBuffer</B></A> method.</P>
+</devlang>
+
+ 
+
+<P>It is important to note that a voice session using a peer-to-peer voice topology cannot be used if the network transport is a client/server session.</P>
+
+</BODY>
+</HTML>

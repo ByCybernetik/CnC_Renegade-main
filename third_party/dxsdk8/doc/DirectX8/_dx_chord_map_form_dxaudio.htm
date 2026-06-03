@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Chordmap Form</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_chord_map_form_dxaudio"></A><SUP></SUP>Chordmap Form</H1>
+
+<P>The following notation shows the organization of the top-level chunk, or form, of a <nobr><a ID="PopUp" HREF="#directxaudio:chordmap" CLASS="PopLink"><U>chordmap</U></a></nobr> file: </P>
+
+<PRE class=syntax><CODE>RIFF( 'DMPR'
+  &lt;perh-ck&gt;   // Chordmap header chunk
+  [ &lt;guid-ck&gt; ] // GUID chunk
+  [ &lt;vers-ck&gt; ] // Version chunk
+  [ &lt;UNFO-list&gt; ] // UNFO list
+  &lt;chdt-ck&gt;   // Chord data chunk
+  &lt;chpl-list&gt;   // Chord palette
+  &lt;cmap-list&gt;   // Chord graph
+  &lt;spsq-list&gt;   // Signpost list
+)
+</CODE></PRE>
+
+<P class=blue><B>&lt;perh-ck&gt;</B></P>
+
+<P>This is the basic header information for a chordmap. </P>
+
+<PRE class=syntax><CODE>&lt;perh-ck&gt; -&gt; perh( &lt;<A HREF="_dx_dmus_io_chordmap_dxaudio.htm">DMUS_IO_CHORDMAP</A>&gt; )</CODE></PRE>
+
+<P class=blue><B>&lt;guid-ck&gt;, &lt;vers-ck&gt;, &lt;UNFO-list&gt;</B></P>
+
+<P>For information on these three chunks, see <A HREF="_dx_common_chunks_dxaudio.htm">Common Chunks</A>.</P>
+
+<P class=blue><B>&lt;chdt-ck&gt;</B></P>
+
+<PRE class=syntax><CODE>&lt;chdt-ck&gt; -&gt; chdt(
+  &lt;WORD&gt;  // Size of DMUS_IO_CHORDMAP_SUBCHORD.
+  &lt;<A HREF="_dx_dmus_io_chordmap_subchord_dxaudio.htm">DMUS_IO_CHORDMAP_SUBCHORD</A>&gt;... 
+  )
+</CODE></PRE>
+
+<P>The &lt;chdt-ck&gt; chunk contains a <B>WORD</B> indicating the number of bytes per subchord followed by an array of unique subchords. The subchord identifiers referred to in other parts of this file all correspond directly to an index into this array.</P>
+
+<P class=blue><B>&lt;chpl-list&gt;</B></P>
+
+<PRE class=syntax><CODE>&lt;chpl-list&gt; -&gt; LIST( 'chpl' 
+  &lt;chrd-list&gt;... 
+  )
+</CODE></PRE>
+
+<P>This list contains the chord palette. There must be exactly 24 items in this list.</P>
+
+<PRE class=syntax><CODE>&lt;chrd-list&gt; -&gt; LIST( 'chrd'
+  &lt;UNAM-ck&gt;  // Chord name 
+  &lt;sbcn-ck&gt;  // Subchord indexes
+  )
+</CODE></PRE>
+
+<P>This list contains the basic chord information. This information is simply the chord's name and a list of identifiers for the subchords it comprises.</P>
+
+<PRE class=syntax><CODE>&lt;UNAM-ck&gt; -&gt; UNAM ( &lt;WCHAR&gt;... )
+</CODE></PRE>
+
+<P>The UNAM chunk stores the name of the chord.</P>
+
+<PRE class=syntax><CODE>&lt;sbcn-ck&gt; -&gt; sbcn( &lt;WORD&gt;... )
+</CODE></PRE>
+
+<P>The "sbcn" chunk contains one or more subchord identifiers. These correspond directly to an index into the array found in &lt;chdt-ck&gt;. A maximum of four chords is supported.</P>
+
+<P class=blue><B>&lt;cmap-list&gt;</B></P>
+
+<P>This&nbsp; list contains the entire chord connection graph for the chordmap. The bulk of the data for the chordmap resides in this chunk.</P>
+
+<PRE class=syntax><CODE>&lt;cmap-list&gt;  -&gt;  LIST( 'cmap' 
+  &lt;choe-list&gt;... 
+  )
+</CODE></PRE>
+
+<P>Each list contains data for a single entry in the chord graph, along with pointers to all the chords that can occur next in the chord graph.</P>
+
+<PRE class=syntax><CODE>&lt;choe-list&gt; -&gt; LIST( 'choe'
+  &lt;cheh-ck&gt;  // Chord entry data.
+  &lt;chrd-list&gt;  // Chord data; see above.
+  &lt;ncsq-ck&gt;  // Next chord list.
+  )
+
+&lt;cheh-ck&gt; -&gt; cheh( &lt;<A HREF="_dx_dmus_io_chordentry_dxaudio.htm">DMUS_IO_CHORDENTRY</A>&gt; )
+</CODE></PRE>
+
+<P>This is the chord entry header. The identifier in the structure is the identifier for the chord connection graph, not a subchord identifier.</P>
+
+<PRE class=syntax><CODE>&lt;ncsq-ck&gt; -&gt; ncsq (
+  &lt;WORD&gt;   // Size of DMUS_IO_NEXTCHORD.
+  &lt;<A HREF="_dx_dmus_io_nextchord_dxaudio.htm">DMUS_IO_NEXTCHORD</A>&gt;... 
+  )
+</CODE></PRE>
+
+<P>The "ncsq" chunk contains data that connects one chord in the connection graph to another. Each chord in the connection graph is represented by a 16-bit identifier.</P>
+
+<P class=blue><B>&lt;spsq-list&gt;</B></P>
+
+<P>This chunk contains data for each of the signposts.</P>
+
+<PRE class=syntax><CODE>&lt;spsq-list&gt; -&gt; LIST( 'spsq' 
+  &lt;spst-list&gt;... 
+  )
+</CODE></PRE>
+
+<P>The &lt;spst-list&gt; contains data for a single signpost, consisting of a header, chord information, and optional cadence chords.</P>
+
+<PRE class=syntax><CODE>&lt;spst-list&gt;  -&gt;  LIST( 'spst'
+  &lt;spsh-ck&gt;
+  &lt;chrd-list&gt;   // Chord data
+  [ &lt;cade-list&gt; ] // Cadence chords
+  )
+</CODE></PRE>
+
+<P>The &lt;spsh-ck&gt; contains the signpost data.</P>
+
+<PRE class=syntax><CODE>&lt;spsh-ck&gt; -&gt; spsh( &lt;<A HREF="_dx_dmus_io_chordmap_signpost_dxaudio.htm">DMUS_IO_CHORDMAP_SIGNPOST</A>&gt; )
+</CODE></PRE>
+
+<P>For &lt;chrd-list&gt;, see &lt;chpl-list&gt;, described previously.</P>
+
+<P>The &lt;cade-list&gt; chunk contains the chord information for cadence chords. Support for up to two cadence chords in this list is provided. Any additional chords are ignored.</P>
+
+<PRE class=syntax><CODE>&lt;cade-list&gt; -&gt; LIST( 'cade' 
+  &lt;chrd-list&gt;... 
+  )
+</CODE></PRE>
+
+</BODY>
+</HTML>

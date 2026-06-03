@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Connecting Filter Pins</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="connectingfilterpins"></A><SUP></SUP>Connecting Filter Pins</H3>
+
+<P>After adding individual filters to the filter graph, you can establish connections between the filters by explicitly connecting each pin, or by automatically generating all connections that are needed downstream from a specific pin. </P>
+
+<P>In both cases, you must traverse the hierarchy of Microsoft® DirectShow® objects to obtain the <A HREF="ipininfoobject.htm"><B>IPinInfo</B></A> object that represents a pin of the filter object. This involves finding the desired filter in the filter collection of the filter graph object, then finding the desired pin in the pin collection of the filter object. </P>
+
+<P>This section contains the following topics. 
+
+<UL type=disc>
+	<LI><A HREF="#listingfiltersinthefiltergraph">Listing Filters in the Filter Graph</A> </LI>
+
+	<LI><A HREF="#listingpinsdefinedforafilter">Listing Pins Defined for a Filter</A> </LI>
+
+	<LI><A HREF="#explicitlyconnectingtwopins">Explicitly Connecting Two Pins</A> </LI>
+
+	<LI><A HREF="#automaticallyconnectingpins">Automatically Connecting Pins</A> </LI>
+</UL>
+
+
+
+<H3><A NAME="listingfiltersinthefiltergraph"></A>Listing Filters in the Filter Graph</H3>
+
+<P>All filters in the filter graph are available in a collection that you can access using the <A HREF="filtercollectionpropertyimediacontrolobject.htm"><B>FilgraphManager.FilterCollection</B></A> property. </P>
+
+<PRE class=syntax><CODE>' refresh a list box that contains the current filters in the graph 
+    listFilters.Clear 
+    For Each objFI In g_objMC.FilterCollection 
+        listFilters.AddItem objFI.Name ' add to list box 
+    Next objFI 
+</CODE></PRE>
+
+
+
+<H3><A NAME="listingpinsdefinedforafilter"></A>Listing Pins Defined for a Filter</H3>
+
+<P>You can access the pins defined for a filter object through the <A HREF="pinspropertyifilterinfoobject.htm"><B>IFilterInfo.Pins</B></A> property. The <B>Pins</B> property is a collection of individual <A HREF="ipininfoobject.htm"><B>IPinInfo</B></A> objects. </P>
+
+<P>After you obtain an individual <B>IPinInfo</B> object from the collection, you can access its properties and call its methods, as shown in the following code fragment. </P>
+
+<PRE class=syntax><CODE>For Each objPin In g_objSelFilter.Pins 
+    If objPin.Name = listPins.Text Then  ' selected pin? 
+        Set g_objSelPin = objPin ' yes, update information 
+        ' ... perform operations using that pin 
+    End If 
+Next objPin 
+</CODE></PRE>
+
+<P>After you have obtained the pin object, you can explicitly connect to one other pin or automatically generate all subsequent pin connections needed to render the pin. </P>
+
+
+
+<H3><A NAME="explicitlyconnectingtwopins"></A>Explicitly Connecting Two Pins</H3>
+
+<P>The <A HREF="ipininfoobject.htm"><B>IPinInfo</B></A> object provides three methods to connect pins: <A HREF="connectmethodipininfoobject.htm"><B>Connect</B></A>, <A HREF="connectdirectmethodipininfoobject.htm"><B>ConnectDirect</B></A>, and <A HREF="connectwithtypemethodipininfoobject.htm"><B>ConnectWithType</B></A>. <B>Connect</B> adds other transform filters as needed, <B>ConnectDirect</B> does not add transform filters, and <B>ConnectWithType</B> performs the connection only if the specified pin matches the specified media type. </P>
+
+<PRE class=syntax><CODE>    frmSelectPin.OtherDir = g_objSelPin.Direction 
+    Set frmSelectPin.Graph = g_objMC  ' give that form a copy of the graph 
+    Set frmSelectPin.SelFilter = g_objSelFilter  ' and the current filter 
+    frmSelectPin.RefreshFilters  ' display available filters to connect 
+    frmSelectPin.Show 1  ' display the form 
+    If frmSelectPin.bOK Then ' user has selected one--used OK button 
+        Dim objPI As IPinInfo 
+        Set objPI = frmSelectPin.SelPin ' get the new pin from the form 
+        g_objSelPin.Connect objPI  ' connect the two pins 
+        RefreshFilters  ' display the latest pin information 
+    End If 
+</CODE></PRE>
+
+
+
+<H3><A NAME="automaticallyconnectingpins"></A>Automatically Connecting Pins</H3>
+
+<P>Call the <A HREF="rendermethodipininfoobject.htm"><B>IPinInfo.Render</B></A> method to automatically generate all portions of the filter graph that are needed downstream from that pin. </P>
+
+<P>The term <I>downstream</I> refers to all connections needed to construct a complete path from that pin to a renderer filter. For example, consider the representation of the filter graph by the GraphEdit utility, which shows connections as moving from the source filter at the left to the renderer filter at the right. The <B>Render</B> method adds all required filters and connections to the right of the specified pin. </P>
+
+<PRE class=syntax><CODE>' call IPinInfo.Render
+' complete the graph downstream from this pin 
+' g_objSelPin refers to the pin selected in the list box labeled 'Pins' 
+    g_objSelPin.Render 
+</CODE></PRE>
+
+</BODY>
+</HTML>

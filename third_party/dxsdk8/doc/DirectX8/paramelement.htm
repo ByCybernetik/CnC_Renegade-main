@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>param Element</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="paramelement"></A><SUP></SUP>param Element</H3>
+
+<P>The <B>param</B> element specifies the value of a property on a transition, effect, or other subobject.</P>
+
+<P class=blue><B>Example</B></P>
+
+<PRE class=syntax><CODE>&lt;param name="progress" value="1.0" /&gt;
+</CODE></PRE>
+
+<P class=blue><B>Attributes</B></P>
+
+<P><A HREF="nameattribute.htm"><B>name</B></A>, <A HREF="valueattribute.htm"><B>value</B></A></P>
+
+<P class=blue><B>Parent/Child Information</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Parent</B></TD>
+<TD width=51%><A HREF="clipelement.htm"><B>clip</B></A>, <A HREF="effectelement.htm"><B>effect</B></A>, <A HREF="transitionelement.htm"><B>transition</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Children</B></TD>
+<TD width=51%><A HREF="atelement.htm"><B>at</B></A>, <A HREF="linearelement.htm"><B>linea</B>r</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <B>value</B> attribute specifies the value of the property at the start of the transition or effect. Use the <B>at</B> or <B>linear</B> element to specify changing values. If the <B>param</B> element contains no <B>at</B> or <B>linear</B> elements, the value remains constant over the duration of the effect or transition.</P>
+
+<P>Many transitions support a standard <B>Progress</B> property that ranges from 0 to 1.0, indicating what percentage of the transition is reflected in the output. At <B>Progress</B> = 0.0, the transition is at the beginning of its sequence (entirely the first video image). At <B>Progress</B> = 0.5, the transition is half complete. (For example, in a wipe, at <B>Progress</B> = 0.5 the transition boundary is in the center of the image) At <B>Progress</B> = 1.0, the transition is complete (entirely the second image). By default, transitions go from <B>Progress</B> = 0.0 at the start of the transition to <B>Progress</B> = 1.0 at the end.</P>
+
+<P>Other properties are usually specific to one particular transition or effect. For example, the wipe transition supports a <B>GradientSize</B> property that controls the width of the transition area. For more information about properties, see <A HREF="http://www.microsoft.com/isapi/redir.dll?Prd=DX&Sbp=UE&Ar=MS&Sba=DXT" TARGET="_blank"><U>Transform Properties</U></A> in the Microsoft® DirectX® Transform documentation.</P>
+
+<P>To run a transition backward, set the <B>Progress</B> property to 1.0 at the start of the transition, and use the <B>linear</B> element to change the value to 0.0, as shown in the following example:</P>
+
+<PRE class=syntax><CODE>&lt;transition clsid="{af279b30-86eb-11d1-81bf-0000f87557db}" start="0" stop="6"&gt;
+    &lt;param name="progress" value="1.0"&gt;
+        &lt;linear time="6" value="0.0" /&gt;
+    &lt;/param&gt;
+&lt;/transition&gt;
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="xtlelements.htm">XTL Elements</A></LI>
+</UL>
+
+</BODY>
+</HTML>

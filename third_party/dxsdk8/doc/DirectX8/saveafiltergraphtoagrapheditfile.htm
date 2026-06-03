@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Saving a Filter Graph to a GraphEdit File</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="saveafiltergraphtoagrapheditfile"></A><SUP></SUP>Saving a Filter Graph to a GraphEdit File</H1>
+
+<P>The following code example shows how to save a filter graph to a GraphEdit (.grf) file. This can be useful for debugging your applications.</P>
+
+<PRE class=syntax><CODE>HRESULT SaveGraphFile(IGraphBuilder *pGraph, WCHAR *wszPath) 
+{
+    const WCHAR wszStreamName[] = L"ActiveMovieGraph"; 
+    HRESULT hr;
+    
+    IStorage *pStorage = NULL;
+    hr = StgCreateDocfile(
+        wszPath,
+        STGM_CREATE | STGM_TRANSACTED | STGM_READWRITE | STGM_SHARE_EXCLUSIVE,
+        0, &amp;pStorage);
+    if(FAILED(hr)) 
+    {
+        return hr;
+    }
+
+    IStream *pStream;
+    hr = pStorage-&gt;CreateStream(
+        wszStreamName,
+        STGM_WRITE | STGM_CREATE | STGM_SHARE_EXCLUSIVE,
+        0, 0, &amp;pStream);
+    if (FAILED(hr)) 
+    {
+        pStorage-&gt;Release();    
+        return hr;
+    }
+
+    IPersistStream *pPersist = NULL;
+    pGraph-&gt;QueryInterface(IID_IPersistStream, reinterpret_cast&lt;void**&gt;(&amp;pPersist));
+    hr = pPersist-&gt;Save(pStream, TRUE);
+    pStream-&gt;Release();
+    pPersist-&gt;Release();
+    if (SUCCEEDED(hr)) 
+    {
+        hr = pStorage-&gt;Commit(STGC_DEFAULT);
+    }
+    pStorage-&gt;Release();
+    return hr;
+}
+</CODE></PRE>
+
+<P>For example, the following code builds a file playback graph and saves it to a file named MyGraph.grf:</P>
+
+<PRE class=syntax><CODE>void __cdecl main(void)
+{
+    HRESULT hr;
+    IGraphBuilder *pGraph;
+    CoInitialize(NULL);
+    
+    // Create the Filter Graph Manager and render a file.
+    CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC_SERVER, 
+        IID_IGraphBuilder, reinterpret_cast&lt;void**&gt;(&amp;pGraph));
+    hr = pGraph-&gt;RenderFile(L"C:\\Video.avi", NULL);
+
+    if (SUCCEEDED(hr))
+    {
+        hr = SaveGraphFile(pGraph, L"C:\\MyGraph.grf");
+    }
+    
+    pGraph-&gt;Release();
+    CoUninitialize();
+}
+</CODE></PRE>
+
+<P>For more information, see <A HREF="directshowgraphfileformat.htm">DirectShow Graph File Format</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaPosition Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="imediapositioninterface"></A><SUP></SUP>IMediaPosition Interface</H1>
+
+<P>Contains methods for seeking to a position within a stream. </P>
+
+<P>The <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> interface improves on this interface. Applications written in C/C++ should use <B>IMediaSeeking</B> instead of <B>IMediaPosition</B>. However, <B>IMediaSeeking</B> is not compatible with Automation, so applications written in Microsoft® Visual Basic® must use <B>IMediaPosition</B> instead.</P>
+
+<P>This interface is exposed by the Filter Graph Manager as well as by individual filters. Applications should obtain an <B>IMediaPosition</B> interface pointer from the Filter Graph Manager, not from a filter. The Filter Graph Manager distributes method calls to all of the renderer filters. The renderer filters propagate the calls upstream to the source filters. This sequence of events ensures that all streams remain synchronized.</P>
+
+<P>If one of the distributed calls returns an error, the Filter Graph Manager returns the first error value it received. Some of the distributed calls may have succeeded in this case. However, the filter graph does not return E_NOTIMPL unless all the distributed calls return E_NOTIMPL. If at least one filter in the graph implements the method, the Filter Graph Manager does not return E_NOTIMPL.</P>
+
+<P><B>Filter developers:</B> Do not implement this method. Implement <B>IMediaSeeking</B> instead. If your filter supports <B>IMediaSeeking</B>, the Filter Graph Manager automatically handles calls to <B>IMediaPosition</B>.</P>
+
+<P>In addition to the methods inherited from <B>IDispatch</B>, the <B>IMediaPosition</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediapositionget_duration.htm"><B>get_Duration</B></A></TD>
+<TD width=50%>Retrieves the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediapositionput_currentposition.htm"><B>put_CurrentPosition</B></A></TD>
+<TD width=50%>Sets the current position, relative to the total duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediapositionget_currentposition.htm"><B>get_CurrentPosition</B></A></TD>
+<TD width=50%>Retrieves the current position, relative to the total duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediapositionget_stoptime.htm"><B>get_StopTime</B></A></TD>
+<TD width=50%>Retrieves the time at which the playback will stop, relative to the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediapositionput_stoptime.htm"><B>put_StopTime</B></A></TD>
+<TD width=50%>Sets the time at which the playback will stop, relative to the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediapositionget_prerolltime.htm"><B>get_PrerollTime</B></A></TD>
+<TD width=50%>Retrieves the amount of data that will be queued before the start position.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediapositionput_prerolltime.htm"><B>put_PrerollTime</B></A></TD>
+<TD width=50%>Sets the amount of data that will be queued before the start position.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediapositionput_rate.htm"><B>put_Rate</B></A></TD>
+<TD width=50%>Sets the playback rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediapositionget_rate.htm"><B>get_Rate</B></A></TD>
+<TD width=50%>Retrieves the playback rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediapositioncanseekforward.htm"><B>CanSeekForward</B></A></TD>
+<TD width=50%>Determines whether the filter graph can seek forward in the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediapositioncanseekbackward.htm"><B>CanSeekBackward</B></A></TD>
+<TD width=50%>Determines whether the filter graph can seek backward in the stream.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Registering a Lobbyable Application</TITLE>
+<META NAME="MS-HAID" CONTENT="registering_a_lobbyable_application_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="lobbied application">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="registering_a_lobbyable_application_dplay"></A>Registering a Lobbyable Application</H3>
+
+<devlang value="cpp">
+<P>A lobbyable application must be registered before it can be lobby launched. This registration needs to be done only once and is typically handled by the application's setup procedure. Do not attempt to modify the registry directly to register an application as lobbyable. Instead, do the following:</P>
+
+<UL>
+	<LI>Call <B>CoCreateInstance</B> to create a lobbied application object (CLSID_DirectPlay8LobbiedApplication). Set the <I>riid</I> parameter to IID_IDirectPlay8LobbiedApplication to request an <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication.htm"><B>IDirectPlay8LobbiedApplication</B></A> interface.</LI>
+
+	<LI>Call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_registerprogram.htm"><B>IDirectPlay8LobbiedApplication::RegisterProgram</B></A>.This method takes the information and creates appropriate registry keys and values.</LI>
+</UL>
+
+<P>You must provide <B>IDirectPlay8LobbiedApplication::RegisterProgram</B> with a variety of information, including the following:</P>
+</devlang>
+
+ 
+
+<UL>
+	<LI>A GUID that is used to identify the application.</LI>
+
+	<LI>A friendly name for the application.</LI>
+
+	<LI>The location and name of the application's executable file.</LI>
+
+	<LI>The location and name of an optional <I>launcher</I> application.</LI>
+
+	<LI>Any command-line arguments that need to be passed to the executable file when it is launched.</LI>
+</UL>
+
+<P>Instead of launching the game application, Microsoft&reg; DirectPlay&reg; launches a launcher application. The launcher application then launches the game. Launcher applications can be used, for example, as an anti-piracy measure.</P>
+
+<devlang value="cpp">
+<P>To unregister a registered program, call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_unregisterprogram.htm"><B>IDirectPlay8LobbiedApplication::UnRegisterProgram</B></A>. This method removes the registry entries created by <B>IDirectPlay8LobbiedApplication::RegisterProgram</B>.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>
+
+
+
+

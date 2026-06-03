@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBasePropertyPage::OnConnect</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasepropertypageonconnect"></A><SUP></SUP>CBasePropertyPage::OnConnect</H3>
+
+<P>The <B>OnConnect</B> method provides an <B>IUnknown</B> pointer to the object associated with the property page. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT OnConnect(
+</B>    <B>IUnknown</B> <I>*pUnknown</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pUnknown </I></P>
+
+<P class=indent>Pointer to the <B>IUnknown</B> interface of the object. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>The base-class implementation returns S_OK. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <A HREF="cbasepropertypagesetobjects.htm"><B>CBasePropertyPage::SetObjects</B></A> method calls the <B>OnConnect</B> method. Override this method to store a pointer to the object specified by <I>pUnknown</I>. You can either store the <I>pUnknown</I> pointer itself, or query that pointer for other interfaces. If you store the <I>pUnknown</I> pointer, call <B>AddRef</B> before <B>OnConnect</B> returns. </P>
+
+<P>In the <A HREF="cbasepropertypageonactivate.htm"><B>CBasePropertyPage::OnActivate</B></A> method, use the stored pointer (or pointers) to retrieve initial values for the dialog properties. In the <A HREF="cbasepropertypageonapplychanges.htm"><B>CBasePropertyPage::OnApplyChanges</B></A> method, apply any changes back to the object. Release all pointers in the <A HREF="cbasepropertypageondisconnect.htm"><B>CBasePropertyPage::OnDisconnect</B></A> method.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<PRE class=syntax><CODE>HRESULT CMyProp::OnConnect(IUnknown *pUnk)
+{
+    ASSERT(m_pOwningFilter == NULL);
+    HRESULT hr;
+    // Query pUnk for the filter's custom interface.
+    hr = pUnk-&gt;QueryInterface(IID_ISomeCustomInterface,
+             reinterpret_cast&lt;void**&gt;(&amp;m_pOwningFilter));
+    return hr;
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasepropertypageclass.htm"><B>CBasePropertyPage</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>XTLTest Sample</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="xtltestsample"></A><SUP></SUP>XTLTest Sample</H1>
+
+<P class=blue><B>Description</B></P>
+
+<P>The XTLTest sample is a command-line tool for rendering and previewing video editing projects. This tool renders <A HREF="directshoweditingservices.htm">DirectShow Editing Services</A> (DES) project files.</P>
+
+<P>To enable ASF support in this application, link the project to a Microsoft® Windows Media™ Format (WMF) SDK certificate and define USE_WMF_CERT when you compile the application. See the WMF SDK documentation for instructions on obtaining a certificate.</P>
+
+<P>The DirectShow SDK includes several sample project files. These are located in the Samples\Multimedia\Media folder, and have the file name extension .xtl.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>This application requires Internet Explorer 4.0 or later. If it is not present, the application displays the following error message: Unexpected error - DShow not installed correctly. For more information, see <A HREF="ixml2dexinterface.htm"><B>IXml2Dex</B></A>.</P>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectShow\Editing\Xtltest</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>This sample application demonstrates the following tasks related to video editing:
+
+<UL type=disc>
+	<LI>Previewing timelines and writing the rendered output to a file.</LI>
+
+	<LI>Setting timeline options when rendering timelines.</LI>
+</UL>
+
+<P class=blue><B>Usage</B></P>
+
+<PRE class=syntax><CODE>xtltest.exe [switches] <I>input.xtl</I>
+</CODE></PRE>
+
+<P>By default, the application previews the project. The following command-line switches are supported.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Switch</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>/C</TD>
+<TD width=50%>No clock. Render the project as quickly as possible, without synchronizing audio and video.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>/D</TD>
+<TD width=50%>Load source files dynamically. For more information, see <A HREF="irenderenginesetdynamicreconnectlevel.htm"><B>IRenderEngine::SetDynamicReconnectLevel</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>/[double-double]</TD>
+<TD width=50%>Set the rendering start and stop times. For example, /[3-4] renders one second of the timeline, starting 3 seconds into the project.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>/G filename.grf</TD>
+<TD width=50%>Output a GraphEdit file in .grf format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>/N</TD>
+<TD width=50%>No rendering. The project is not previewed or rendered to a file. This option is useful for validating the input file, or with the /G switch.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>/P [number]</TD>
+<TD width=50%>Choose an ASF compression profile. Available only if the application is compiled with a WMF SDK certificate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>/P</TD>
+<TD width=50%>List available ASF profiles. Available only if the application is compiled with a WMF SDK certificate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>/R</TD>
+<TD width=50%>Activate smart recompression. The application uses the first clip in the timeline for the compression format. Use the /W switch with this option. For more information, see <A HREF="abouttherenderengines.htm">About the Render Engines</A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>/W filename</TD>
+<TD width=50%>Render the timeline to a file. The file type is determined by the file extension. The application supports AVI and WAV files. If the application is compiled with a WMF SDK certificate, it also supports ASF files. This option suppresses preview.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>/X&nbsp;filename.xtl</TD>
+<TD width=50%>Save the project as an XML file. The new file is functionally identical to the input file, although the XML tags may differ.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Programming Notes</B></P>
+
+<P>This sample demonstrates all of the steps required to read an XML project file, and then preview it or output it to a file.</P>
+
+<P>For smart recompression, the application uses the format of the first non-muted source in the timeline. (It will fail if the first souce is an audio file.) The GetFirstSourceOnTimeline function retrieves the first non-muted source. This function demonstrates how to traverse the objects in a timeline. The GetSourceVideoType function retrieves the media type of the first video stream in a source. The application uses this media type when it calls <A HREF="iamtimelinegroupsetsmartrecompressformat.htm"><B>IAMTimelineGroup::SetSmartRecompressFormat</B></A> to set the recompression format. For more information, see <A HREF="renderingaproject.htm">Rendering a Project</A>.</P>
+
+<P>To handle error logging, the application defines a custom class, CErrorReporter. The class exposes the <A HREF="iamerrorloginterface.htm"><B>IAMErrorLog</B></A> interface; however, it is not a true COM object, because it does not correctly handle reference counting. Therefore, the application must create it statically. For more information, see <A HREF="loggingerrors.htm">Logging Errors</A>.</P>
+
+<P>If USE_WMF_CERT is defined, the application includes support for writing WMF files. The CKeyProvider class implements the <B>IServiceProvider</B> interface. It calls the <B>WMCreateCertificate</B> function to create the WMF certificates. The helper function ListWMSDKProfiles lists the standard profiles that the WMF SDK provides. For more information, see <A HREF="windowsmediaapplications.htm">Windows Media Applications</A> and the Windows Media Format SDK.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="xmlreference.htm">XTL Reference</A></LI>
+</UL>
+
+</BODY>
+</HTML>

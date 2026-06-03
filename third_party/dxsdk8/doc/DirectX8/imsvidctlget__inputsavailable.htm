@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMSVidCtl::get__InputsAvailable</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imsvidctlget__inputsavailable"></A><SUP></SUP>IMSVidCtl::get__InputsAvailable</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The <B>get__InputsAvailable</B> method retrieves the input devices that are available in a specified category.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT get__InputsAvailable(</B>
+  <B>const GUID*</B>  <I>CategoryGuid</I><B>,</B>
+  <B>IMSVidInputDevices**</B>  <I>ppVal</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>CategoryGuid</I></P>
+
+<P class=indent>[in]&nbsp; Pointer to a GUID that specifies the category to enumerate. Supported categories include the following:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=52%><B>Value</B></TD>
+<TD class=blue width=48%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=52%>KSCATEGORY_BDA_NETWORK_PROVIDER</TD>
+<TD width=48%>BDA-compatible tuner devices.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=52%>KSCATEGORY_TVTUNER</TD>
+<TD width=48%>Non-BDA analog tuner devices.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt>&nbsp;&nbsp;<I>ppVal</I></P>
+
+<P class=indent>[out]&nbsp; Address of a variable that receives an <A HREF="imsvidinputdevicesinterface.htm"><B>IMSVidInputDevices</B></A> interface pointer.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method returns a read-only collection of input devices. Use the returned <B>IMSVidInputDevices</B> pointer to enumerate the collection.</P>
+
+<P>If the method succeeds, the <B>IMSVidInputDevices</B> interface has an outstanding reference count. The caller must release the interface.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following example enumerates the available BDA-compatible tuners and retrieves their friendly names.</P>
+
+<PRE class=syntax><CODE>CComPtr&lt;IMSVidInputDevices&gt; pInputs;
+hr = pVidControl-&gt;get__InputsAvailable(&amp;KSCATEGORY_BDA_NETWORK_PROVIDER, &amp;pInputs);
+if (SUCCEEDED(hr))
+{
+    long lCount;
+    hr = pInputs-&gt;get_Count(&amp;lCount);
+    for (long ix = 0; ix &lt; lCount; ix++)
+    {
+        CComBSTR bstrName;
+        CComVariant var(ix);
+        CComPtr&lt;IMSVidInputDevice&gt; pInput;
+        hr = pInputs-&gt;get_Item(var, &amp;pInput);
+        hr = pInput-&gt;get_Name(&amp;bstrName);
+        // Display the name.
+    }
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imsvidctlinterface.htm"><B>IMSVidCtl</B> Interface</A></LI>
+
+	<LI><A HREF="imsvidctlget_inputactive.htm"><B>IMSVidCtl::get_InputActive</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

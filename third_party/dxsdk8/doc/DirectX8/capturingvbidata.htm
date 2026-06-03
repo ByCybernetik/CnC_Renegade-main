@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Capturing VBI Data</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="capturingvbidata"></A><SUP></SUP>Capturing VBI Data</H3>
+
+<P>DirectShow provides kernel-mode filters for capturing NABTS, Line 21, and World Standard Teletext (WST) data (for PAL signals) from the vertical blanking interval (VBI) of an analog TV broadcast signal. These filters appear in GraphEdit under the WDM Streaming VBI Codecs category. The capture filter has an output pin that delivers raw sampled waveforms to the <A HREF="teesinktosinkconverter.htm">Tee/Sink-to-Sink Converter</A>, which examines the data for any NABTS IP data, Line 21 closed captioning, or teletext information that may be present on the signal, and creates an output pin for each data type. To add the filters for decoding closed-captioned or teletext data, use the <A HREF="icapturegraphbuilder2renderstream.htm"><B>ICaptureGraphBuilder2::RenderStream</B></A> method on the appropriate output pin of the MSTee filter. The previous illustration shows the filters for capturing and rendering CC data, and the AMCap sample demonstrates how to add the closed-captioned filters to the graph. For NABTS IP data you must manually add and connect the chain of filters downstream from the Video Capture filter. The following illustration shows the VBI segment of a graph that handles both NABTS data and closed captions. Note the addition of the <A HREF="teesinktosinkconverter.htm">Tee/Sink-to-Sink Converter</A> filter to split the VBI data into two streams. </P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>If the capture filter exposes a “HWCC” output pin, then this must be connected directly to the HWCC pin on the CC Decoder.</P>
+
+<P><IMG SRC="nabts_and_cc.gif" ALT="NABTS and CC Graph Segment " BORDER=0></P>
+
+<P>There are no application-callable interfaces on these kernel-mode filters. They simply function as a data pipeline that extracts SLIP-encoded IP packets from the VBI signal and passes them on to Winsock.</P>
+
+<P>For teletext data, the filters appear as shown in the following illustration.</P>
+
+<P><IMG SRC="wst_codecs.gif" ALT="World Standard Teletext Filter Graph Segment " BORDER=0></P>
+
+<P>Some capture devices perform NABTS, teletext or CC decoding in hardware. When this is the case, the capture filter will expose a special output pin and the downstream decoder simply passes the data through without modifying it. No special programming is required by the application developer.</P>
+
+</BODY>
+</HTML>

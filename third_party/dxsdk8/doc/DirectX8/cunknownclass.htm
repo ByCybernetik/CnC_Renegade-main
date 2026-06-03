@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CUnknown Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cunknownclass"></A><SUP></SUP>CUnknown Class</H3>
+
+<P><IMG SRC="cbase01.gif" ALT="CUnknown Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CUnknown</B> object implements the <B>IUnknown</B> interface. Most Component Object Model (COM) objects in Microsoft® DirectShow® derive from <B>CUnknown</B>.</P>
+
+<P>If you implement a COM object, you might want to derive it from <B>CUnknown</B>. Deriving from <B>CUknown</B> provides a thread-safe implementation, and saves you the trouble of implementing <B>IUnknown</B>.</P>
+
+<P>For a detailed discussion of how to use this base class, see <A HREF="howtoimplementiunknown.htm">How to Implement <B>IUnknown</B></A>. What follows is a brief summary:
+
+<UL type=disc>
+	<LI>Include the <A HREF="declare_iunknown.htm"><B>DECLARE_IUNKNOWN</B></A> macro in the public section of your class definition. This macro declares the three methods of the <B>IUnknown</B> interface.</LI>
+
+	<LI>Override the <A HREF="cunknownnondelegatingqueryinterface.htm">NonDelegatingQueryInterface</A> method to support interfaces other than <B>IUnknown</B>. Within this method, call the <A HREF="getinterface.htm"><B>GetInterface</B></A> function to retrieve interface pointers.</LI>
+
+	<LI>In your class constructor, invoke the <B>CUnknown</B> constructor method.</LI>
+</UL>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Combase.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).
+
+<UL type=disc>
+	<LI>
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=48%><B>Protected Member Variables</B></TD>
+<TD class=blue width=52%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%><A HREF="cunknownm_cref.htm">m_cRef</A></TD>
+<TD width=52%>Reference count.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=48%><B>Public Methods</B></TD>
+<TD class=blue width=52%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%><A HREF="cunknowncunknown.htm"><B>CUnknown</B></A></TD>
+<TD width=52%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%><A HREF="cunknowncunknown0.htm">~<B>CUnknown</B></A></TD>
+<TD width=52%>Destructor method. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%><A HREF="cunknowngetowner.htm">GetOwner</A> </TD>
+<TD width=52%>Retrieves a pointer to the controlling <B>IUnknown</B>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=48%><B>INonDelegatingUnknown Methods</B></TD>
+<TD width=52%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%><A HREF="cunknownnondelegatingaddref.htm">NonDelegatingAddRef</A></TD>
+<TD width=52%>Increments the reference count.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%><A HREF="cunknownnondelegatingqueryinterface.htm">NonDelegatingQueryInterface</A></TD>
+<TD width=52%>Retrieves an interface pointer and increments the reference count.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%><A HREF="cunknownnondelegatingrelease.htm">NonDelegatingRelease</A></TD>
+<TD width=52%>Decrements the reference count.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+</UL>
+
+</BODY>
+</HTML>

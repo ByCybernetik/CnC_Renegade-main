@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>User Configuration of the Device</TITLE>
+<META NAME="MS-HAID" CONTENT="user_configuration_of_the_device_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="action mapping [DirectInput], user configuration">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="user_configuration_of_the_device_dinput"></A>User Configuration of the Device</H3>
+
+<P>Microsoft® DirectInput® provides a property sheet that can be called from an application, enabling the user to configure devices for the application and view the current configuration. This property sheet can display various views of the device as provided by the manufacturer.</P>
+
+<devlang value="cpp">
+<P>To enable user configuration, pass a <A HREF="../../CPP_Ref/Structs/diconfiguredevicesparams.htm"><B>DICONFIGUREDEVICESPARAMS</B></A> structure containing a pointer to the <A HREF="../../CPP_Ref/Structs/diactionformat.htm"><B>DIACTIONFORMAT</B></A> structure describing the desired mapping, along with the DICD_EDIT flag, to the <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_configuredevices.htm"><B>IDirectInput8::ConfigureDevices</B></A> method. Normally you would do this after calling <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_buildactionmap.htm"><B>IDirectInputDevice8::BuildActionMap</B></A> on all devices that will be used in the application. </P>
+</devlang>
+
+ 
+
+<P>The following illustration shows a typical property sheet in edit mode.</P>
+
+<P><IMG SRC="../../../Art/ameg.gif" ALT="" BORDER=0></P>
+
+<P>If the device manufacturer has not provided a device image, the mapping will be presented in text mode as in the following diagram.</P>
+
+<P><IMG SRC="../../../Art/amet.gif" ALT="" BORDER=0></P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Even if the cooperative level for the application is disabling the Microsoft® Windows® logo key passively through an exclusive cooperative level or actively through use of the DISCL_NOWINKEY flag, that key will be active while the default action mapping UI is displayed.</P>
+
+<devlang value="cpp">
+<P>The property page for a device lists the friendly names that were provided by you in the <B>lptszActionName</B> member of each <A HREF="../../CPP_Ref/Structs/diaction.htm"><B>DIACTION</B></A> structure. If you have already called <B>BuildActionMap</B> for a device, the page also shows these names as callouts on the image of the device, with lines pointing to the device objects to which the actions have been mapped.</P>
+
+<P>The user now has the opportunity to reassign game actions by first choosing a control then choosing an action from the menu. When the user closes the property sheet, the method returns and the modifications are stored in the <B>DIACTIONFORMAT</B> structure that you passed in. You can now pass the same structure to <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setactionmap.htm"><B>IDirectInputDevice8::SetActionMap</B></A> in order to implement the new mapping scheme.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

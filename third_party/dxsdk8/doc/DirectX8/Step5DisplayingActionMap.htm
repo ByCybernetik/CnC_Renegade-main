@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 5: Displaying the Action Map</TITLE>
+<META NAME="MS-HAID" CONTENT="step_5_displaying_the_action_map_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_5_displaying_the_action_map_dinput"></A>Step 5: Displaying the Action Map</H3>
+
+<P>In addition to the advantage of action mapping in enabling the developer to define game actions independently of specific controller hardware, action mapping also benefits the user by providing a user interface (UI) for easy reconfiguration.</P>
+
+<P>The UI can be displayed in two forms, text-only or graphics. In addition, each of those two options can be viewed in two modes: view-only or edit.</P>
+
+<P>To display the UI, some setup is involved. First, a <A HREF="../../CPP_Ref/Structs/dicolorset.htm">DICOLORSET</A> structure is declared and initialized. This structure, as its name implies, describes the color set used to display the UI. The following code fragment shows the setup of this structure.</P>
+
+<PRE>    DICOLORSET dics;
+    ZeroMemory(&amp;dics, sizeof(DICOLORSET));
+    dics.dwSize = sizeof(DICOLORSET);
+</PRE>
+
+<P>By using the <B>ZeroMemory</B> function to set the memory block to zeroes, it indicates that the default color scheme should be used. Beyond this, the only element that requires initialization is the <B>dwSize</B> member, which is set equal to the size of the <B>DICOLORSET</B> structure.</P>
+
+<P>The <B>DICOLORSET</B> structure is then included as part of a larger <A HREF="../../CPP_Ref/Structs/diconfiguredevicesparams.htm">DICONFIGUREDEVICESPARAMS</A> structure as seen in this code fragment.</P>
+
+<PRE>    DICONFIGUREDEVICESPARAMS dicdp;
+    ZeroMemory(&amp;dicdp, sizeof(dicdp));
+    dicdp.dwSize = sizeof(dicdp);
+    dicdp.dwcUsers       = 1;
+    dicdp.lptszUserNames = m_strUserName;
+    
+    dicdp.dwcFormats     = 1;
+    dicdp.lprgFormats    = &amp;m_diaf;
+    dicdp.hwnd           = m_hWnd;
+    dicdp.lpUnkDDSTarget = NULL;
+</PRE>
+
+<P>The <B>DICONFIGUREDEVICESPARAMS</B> structure is declared and its allotted memory is set to contain nothing but zeroes. Once again, the <B>dwSize</B> member is set to the size of the structure. Only the currently logged user is being used in this example, so <B>dwcUsers</B> is set to 1. Recall that the <I>m_strUserName</I> variable is set to NULL so that the user's name is the name of the user currently logged onto the system.</P>
+
+<P>Only one <A HREF="../../CPP_Ref/Structs/diactionformat.htm">DIACTIONFORMAT</A> structure containing the action map is being passed, so <B>dwcFormats</B> is set to 1 and the address of the <B>DIACTIONFORMAT</B> structure is passed as <B>lprgFormats</B>.</P>
+
+<P>The <B>hwnd</B> variable is assigned the handle of the application window and the <B>lpUnkDDSTarget</B> is set to NULL to indicate that the Microsoft® Windows® Graphics Device Interface (GDI) functions should be used to draw the configuration user interface image. </P>
+
+<P>The initialized <B>DICONFIGUREDEVICESPARAMS</B> structure is then passed to <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_configuredevices.htm">IDirectInput8::ConfigureDevices</A> as illustrated in this code fragment.</P>
+
+<PRE>    hr = m_pDI-&gt;ConfigureDevices(NULL, &amp;dicdp, dwFlags, NULL);
+</PRE>
+
+<P>The first and last parameters, which are used with an optional callback function, are set to NULL as they are not used in this sample.</P>
+
+<P>The second parameter is the address of the <B>DICONFIGUREDEVICESPARAMS</B> structure containing the data to be displayed and other auxiliary information.</P>
+
+<P>The third parameter is used for flags that determine whether the display is in read-only or edit mode. If you want to display the configuration for informational purposes without giving the user the option of changing it, you use the DICD_DEFAULT flag in this parameter. However, in this sample the <B>dwFlags</B> variable had been set earlier to DICD_EDIT, so the display allows user configuration. This is discussed in <A HREF="Step6UserConfigActionMap.htm">Step 6: User Configuration of the Action Map</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 5: Playing an Infinite Effect</TITLE>
+<META NAME="MS-HAID" CONTENT="step_5_playing_an_infinite_effect_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_5_playing_an_infinite_effect_dinput"></A>Step 5: Playing an Infinite Effect</H3>
+
+<P>The effect created in the previous step starts in response to the press of a button. To create an effect that is to be played in response to an explicit call, return to <A HREF="Step4CreatingEffect.htm">Step 4: Creating an Effect</A> and modify the <B>dwTriggerButton</B> member of the <A HREF="../../CPP_Ref/Structs/dieffect.htm"><B>DIEFFECT</B></A> structure as follows:</P>
+
+<PRE>diEffect.dwTriggerButton = DIEB_NOTRIGGER;
+ </PRE>
+
+<P>To make a chain saw that starts and keeps going, change the <B>dwDuration</B> member as follows:</P>
+
+<PRE>diEffect.dwDuration = INFINITE;
+ </PRE>
+
+<P>Next, start the effect.</P>
+
+<PRE>g_lpdiEffect-&gt;Start(1, 0);
+ </PRE>
+
+<P>The effect keeps running until you stop it.</P>
+
+<PRE>g_lpdiEffect-&gt;Stop();
+ </PRE>
+
+<P>Note that it is not necessary to change the <A HREF="../../../Glossary/e.htm#envelope_glos" CLASS="POPUP">envelope</A> you created in the previous step. The <A HREF="../../../Glossary/a.htm#attack_glos" CLASS="POPUP">attack</A> is played as the effect starts, but the <A HREF="../../../Glossary/f.htm#fade_glos" CLASS="POPUP">fade</A> value is ignored.</P>
+
+<P>Once your application can play an infinite effect, go to <A HREF="Step6ChangingEffect.htm">Step 6: Changing an Effect</A>.</P>
+
+</BODY>
+</HTML>

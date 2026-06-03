@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Downloading and Unloading Effects</TITLE>
+<META NAME="MS-HAID" CONTENT="downloading_and_unloading_effects_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="force feedback [DirectInput], downloading effects">
+<META NAME="MS-HKWD" CONTENT="force feedback [DirectInput], unloading effects">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="downloading_and_unloading_effects_dinput"></A>Downloading and Unloading Effects</H3>
+
+<P>Before an effect can be played, it must be downloaded to the device. Downloading an effect means telling the driver to prepare the effect for playback. It is entirely up to the driver to determine how this is done. Generally, the driver places the parameters of the effect in hardware memory to minimize the subsequent transfer of data between the device and the system. The consequent reduction in <A HREF="../../../Glossary/l.htm#latency_glos" CLASS="POPUP">latency</A> is particularly important for conditions and for effects played in response to a trigger, such as a fire button. Ideally the device does not have to communicate with the system at all in order to respond to axis movements and button presses.</P>
+
+<P>Downloading is done automatically when you create an effect, provided the device is not full and is acquired at the exclusive cooperative level. By default, it is also done when you start the effect or change its parameters. </P>
+
+<devlang value="cpp">
+<P>If you specify the DIEP_NODOWNLOAD flag when changing parameters, you must subsequently use the <A HREF="../../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect_download.htm"><B>IDirectInputEffect::Download</B></A> method to download or update the effect.</P>
+
+<P>When the device is unacquired—for example, when it has been acquired with the exclusive foreground cooperative level and the application moves to the background—effects are unloaded and must be downloaded again when the application regains the foreground. This is done automatically when you call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect_start.htm"><B>IDirectInputEffect::Start</B></A> method, but you can choose to download all effects immediately on reacquiring the device. You always have to download effects associated with a trigger button, since the <B>Start</B> method is not normally called for such effects.</P>
+
+<P>If your application gets the DIERR_DEVICEFULL error when downloading an effect, you must make room for the new effect by unloading an old one. You can remove an effect from the device by calling the <A HREF="../../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect_unload.htm"><B>IDirectInputEffect::Unload</B></A> method. You can also remove all effects by resetting the device through a call to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_sendforcefeedbackcommand.htm"><B>IDirectInputDevice8::SendForceFeedbackCommand</B></A> method.</P>
+</devlang>
+
+ 
+
+<P>When you create a force-feedback device, the hardware and driver are reset, so any existing effects are cleared.</P>
+
+</BODY>
+</HTML>

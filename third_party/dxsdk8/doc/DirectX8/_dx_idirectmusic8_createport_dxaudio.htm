@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusic8::CreatePort</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusic8_createport_dxaudio"></A><SUP></SUP>IDirectMusic8::CreatePort</H3>
+
+<P>The <B>CreatePort</B> method creates an object for a DirectMusic port.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT CreatePort(
+  REFCLSID</B> <I>rclsidPort</I>,
+  <B>LPDMUS_PORTPARAMS</B> <I>pPortParams</I>,
+  <B>LPDIRECTMUSICPORT*</B><I>  ppPort</I>,
+  <B>LPUNKNOWN</B> <I>pUnkOuter</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>rclsidPort</I></P>
+
+<P class=indent>Reference to (C++) or address of (C) the GUID that identifies the port for which the <A HREF="_dx_idirectmusicport8_dxaudio.htm"><B>IDirectMusicPort8</B></A> interface is to be created. The GUID is retrieved through the <A HREF="_dx_idirectmusic8_enumport_dxaudio.htm"><B>IDirectMusic8::EnumPort</B></A> method. If it is GUID_NULL, the returned port is the default port. For more information, see <A HREF="_dx_default_port_dxaudio.htm">Default Port</A>.</P>
+
+<P class=dt><I>pPortParams</I></P>
+
+<P class=indent>Address of a <B>DMUS_PORTPARAMS8</B> structure that contains parameters for the port. The <B>dwSize</B> member of this structure must be initialized before the method is called. </P>
+
+<P class=dt><I>ppPort</I></P>
+
+<P class=indent>Address of a variable that receives an <B>IDirectMusicPort</B> interface pointer. </P>
+
+<P class=dt><I>pUnkOuter</I></P>
+
+<P class=indent>Address of the controlling object's <B>IUnknown</B> interface for COM aggregation. Because aggregation is not currently supported, this value must be NULL.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK, or <A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_s_false_dxaudio">S_FALSE</A> if a requested parameter is not available.</P>
+
+<P>If it fails, the method can return one of error values in the following table. </P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_class_e_noaggregation_dxaudio">CLASS_E_NOAGGREGATION</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_dsound_not_set_dxaudio">DMUS_E_DSOUND_NOT_SET</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_invalidarg_dxaudio">E_INVALIDARG</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_nointerface_dxaudio">E_NOINTERFACE</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_outofmemory_dxaudio">E_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>By default, the port is inactive when it is created. It must be activated by a call to <A HREF="_dx_idirectmusic8_activate_dxaudio.htm"><B>IDirectMusic8::Activate</B></A> or <A HREF="_dx_idirectmusicport8_activate_dxaudio.htm"><B>IDirectMusicPort8::Activate</B></A>.</P>
+
+<P>If not all parameters could be obtained, the <B>DMUS_PORTPARAMS8</B> structure is changed as follows to match the available parameters of the port.</P>
+
+<P>On entry, the <B>dwValidParams</B> member of the structure indicates which members in the structure are valid. If the flag is not set for a member of the structure, a default value is set for that parameter when the port is created. </P>
+
+<P>On return, the flags in <B>dwValidParams</B> show which port parameters were set. If a particular parameter was not requested but was set to the default, that flag is added to those passed in. </P>
+
+<P>If the port supports a specified parameter but the given value for the parameter is out of range, the parameter value in *<I>pPortParams</I> is changed. In this case, the flag in <B>dwValidParams</B> remains set, but S_FALSE is returned to indicate that the value has been changed.</P>
+
+<P>The following code example shows how an application can request reverb capabilities and determine whether they were obtained. For an alternative way of checking and setting port properties, see <A HREF="_dx_property_sets_for_directmusic_ports_dxaudio.htm">Property Sets for DirectMusic Ports</A>.</P>
+
+<PRE class=syntax><CODE>DMUS_PORTPARAMS8 params; 
+ 
+ZeroMemory(&amp;params, sizeof(params)); 
+params.dwSize = sizeof(params); 
+params.dwValidParams = DMUS_PORTPARAMS_EFFECTS; 
+params.dwEffectFlags = DMUS_EFFECT_REVERB;
+HRESULT hr = pDirectMusic-&gt;CreatePort(guidPort, &amp;params, 
+    &amp;port, NULL); 
+if (SUCCEEDED(hr)) 
+{ 
+  fGotReverb = TRUE;
+  if (hr == S_FALSE) 
+  { 
+    if (!(params.dwValidParams &amp; DMUS_PORTPARAMS_EFFECTS)) 
+    { 
+    // Device does not support any effects.
+    fGotReverb = FALSE; 
+    } 
+    else if (!(params.dwEffectFlags &amp; DMUS_EFFECT_REVERB)) 
+    { 
+    // Device understands effects, 
+    // but could not allocate reverb.
+    fGotReverb = FALSE;
+    } 
+  } 
+}
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicc.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusic8_dxaudio.htm"><B>IDirectMusic8</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

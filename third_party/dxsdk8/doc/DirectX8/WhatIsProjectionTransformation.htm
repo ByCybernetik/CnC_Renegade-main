@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>What Is the Projection Transformation?</TITLE>
+<META NAME="MS-HAID" CONTENT="what_is_the_projection_transformation_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Transforms">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="what_is_the_projection_transformation_graphics"></A>What Is the Projection Transformation?</H4>
+
+<P>The projection matrix is typically a scale and perspective projection. The projection transformation converts the viewing frustum into a cuboid shape. Because the near end of the viewing frustum is smaller than the far end, this has the effect of expanding objects that are near to the camera; this is how perspective is applied to the scene.</P>
+
+<P>In <A HREF="../../ViewportsClipping/viewingfrustum.htm">the viewing frustum</A>, the distance between the camera and the origin of the viewing transformation space is defined arbitrarily as <I>D</I>, so the projection matrix looks like:</P>
+
+<P><IMG SRC="../../../../../Art/projmat1.gif" ALT="" BORDER=0></P>
+
+<P>The viewing matrix translates the camera to the origin by translating in the z direction by -<I>D</I>. The translation matrix is as follows:</P>
+
+<P><IMG SRC="../../../../../Art/projmat2.gif" ALT="" BORDER=0></P>
+
+<P>Multiplying the translation matrix by the projection matrix (T*P) gives the composite projection matrix. It looks like:</P>
+
+<P><IMG SRC="../../../../../Art/projmat3.gif" ALT="" BORDER=0></P>
+
+<P>The following illustration shows how the perspective transformation converts a viewing frustum into a new coordinate space. Notice that the frustum becomes cuboid and also that the origin moves from the upper-right corner of the scene to the center.</P>
+
+<P><IMG SRC="../../../../../Art/cuboid.gif" ALT="" BORDER=0></P>
+
+<P>In the perspective transformation, the limits of the x- and y-directions are -1 and 1. The limits of the z-direction are 0 for the front plane and 1 for the back plane.</P>
+
+<P>This matrix translates and scales objects based on a specified distance from the camera to the near clipping plane, but it doesn't consider the field of view (<I>fov</I>), and the z-values that it produces for objects in the distance can be nearly identical, making depth comparisons difficult. The following matrix addresses these issues, and it adjusts vertices to account for the aspect ratio of the viewport, making it a good choice for the perspective projection.</P>
+
+<P><IMG SRC="../../../../../Art/prjmatx1.gif" ALT="" BORDER=0></P>
+
+<P>In this matrix, <I>Z<SUB>n</SUB></I> is the z-value of the near clipping plane. The variables <I>w</I>, <I>h</I>, and <I>Q</I> have the following meanings. Note that <I>fov<SUB>w</SUB></I> and <I>fov<SUB>h</SUB></I> represent the viewport's horizontal and vertical fields of view, in radians.</P>
+
+<P><IMG SRC="../../../../../Art/prjmatx2.gif" ALT="" BORDER=0></P>
+
+<P>For your application, using field-of-view angles to define the x and y scaling coefficients might not be as convenient as using the viewport's horizontal and vertical dimensions (in camera space). As the math works out, the following two formulas for <I>w</I> and <I>h</I> use the viewport's dimensions, and are equivalent to the preceding formulas.</P>
+
+<P><IMG SRC="../../../../../Art/prjmatx3.gif" ALT="" BORDER=0></P>
+
+<P>In these formulas, <I>Z<SUB>n</SUB></I> represents the position of the near clipping plane, and the <I>V<SUB>w</SUB></I> and <I>V<SUB>h</SUB></I> variables represent the width and height of the viewport, in camera space. </P>
+
+<devlang value="cpp">
+<P>For a C++ application, these two dimensions correspond directly to the <B>Width</B> and <B>Height</B> members of the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dviewport8.htm"><B>D3DVIEWPORT8</B></A> structure.</P>
+
+<P>Whatever formula you decide to use, it's important that you set <I>Z<SUB>n</SUB></I> to as large a value as possible, as z-values extremely close to the camera don't vary by much. This makes depth comparisons using 16-bit z-buffers somewhat complicated. </P>
+
+<P>As with the world and view transformations, you call the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settransform.htm"><B>IDirect3DDevice8::SetTransform</B></A> method to set the projection transformation; for more information, see <A HREF="../../AboutDevices/UsingDevices/settingtransformations.htm">Setting Transformations</A>.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

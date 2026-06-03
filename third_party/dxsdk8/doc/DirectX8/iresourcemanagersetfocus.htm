@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IResourceManager::SetFocus</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iresourcemanagersetfocus"></A><SUP></SUP>IResourceManager::SetFocus</H3>
+
+<P>The <B>SetFocus</B> method notifies the resource manager that a specified object has been given the focus of the user. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetFocus(
+</B>  <B>IUnknown</B> <B>*</B><I>pFocusObject</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pFocusObject</I></P>
+
+<P class=indent>[in] Pointer to the object that has been given the user's focus. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value that depends on the implementation. <B>HRESULT</B> can be one of the following standard constants, or other values not listed. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code </B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL </TD>
+<TD width=50%>Failure. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER </TD>
+<TD width=50%>Null pointer argument. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG </TD>
+<TD width=50%>Invalid argument. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_NOTIMPL </TD>
+<TD width=50%>Method isn't supported. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK or NOERROR </TD>
+<TD width=50%>Success. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>In DirectShow, the object given the user's focus is typically a video renderer whose window has received the focus. The resource manager gives priority to requests for resources in the following order: 
+
+<OL>
+	<LI>Requests made with the focus object specified in the <I>pFocusObject</I> parameter. </LI>
+
+	<LI>Requests whose focus object shares a common source filter. </LI>
+
+	<LI>Requests whose focus object shares a common filter graph. </LI>
+
+	<LI>Requests in the same process as the focus. </LI>
+</OL>
+
+<P>After a focus has been set, the resource manager must maintain a focus object until <A HREF="iresourcemanagerreleasefocus.htm"><B>ReleaseFocus</B></A> is called. That is, after calling this method, you must use <B>ReleaseFocus</B> before the <B>IUnknown</B> interface of the focus object becomes invalid, unless you can guarantee that <B>SetFocus</B> is called by a different object in the meantime. No reference count is held on the focus object. </P>
+
+<P>The resource manager will hold this pointer until replaced or canceled, and will use it to resolve resource contention. It will use <B>QueryInterface</B> for the <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface at least and, if found, will use methods on that interface. It calls methods on <B>IBaseFilter</B> to decide which audio renderer to use if there are two (it will choose the one with a source filter common to the focus object), and also to determine if the two objects are within the same filter graph. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A> </LI>
+
+	<LI><A HREF="iresourcemanagerinterface.htm"><B>IResourceManager</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

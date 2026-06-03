@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IVideoWindow::put_FullScreenMode</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ivideowindowput_fullscreenmode"></A><SUP></SUP>IVideoWindow::put_FullScreenMode</H3>
+
+<P>The <B>put_FullScreenMode</B> method enables or disabled full-screen mode. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT put_FullScreenMode(
+</B>    <B>long</B> <I>FullScreenMode</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>FullScreenMode</I></P>
+
+<P class=indent>[in] Value that specifies whether to enable or disable full-screen mode. Must be one of the following values:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=42%><B>Value</B></TD>
+<TD class=blue width=58%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%><B>OATRUE</B></TD>
+<TD width=58%>Enable full-screen mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%><B>OAFALSE</B></TD>
+<TD width=58%>Disable full-screen mode. <I>(Default</I>.<I>)</I></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Possible return values include the following:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_NOTIMPL</TD>
+<TD width=51%>Filter does not support full-screen mode.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_FALSE</TD>
+<TD width=51%>Filter is already in the requested mode.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Video renderers should switch to the requested mode, or return E_NOTIMPL.</P>
+
+<P>The Filter Graph Manager tries the following, in order of preference:
+
+<UL type=disc>
+	<LI>Use the current video renderer, if it supports full-screen mode. </LI>
+
+	<LI>Stretch the existing window to cover the entire display, if this can be done without a performance penalty. (The Filter Graph Manager calls <A HREF="ivideowindowgetmaxidealimagesize.htm"><B>IVideoWindow::GetMaxIdealImageSize</B></A> to determine this.)</LI>
+
+	<LI>Switch to the <A HREF="fullscreenrendererfilter.htm">Full Screen Renderer Filter</A>.</LI>
+
+	<LI>Stretch the existing window to cover the entire display, despite any performance penalty.</LI>
+</UL>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B> Interface</A></LI>
+
+	<LI><A HREF="ivideowindowget_fullscreenmode.htm"><B>IVideoWindow::get_FullScreenMode</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

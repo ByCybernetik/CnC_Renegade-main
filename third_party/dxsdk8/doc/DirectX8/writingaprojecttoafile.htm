@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Writing a Project to a File</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="writingaprojecttoafile"></A><SUP></SUP>Writing a Project to a File</H3>
+
+<P>This article describes how to write a video editing project to a file. First it describes how to write a file with the basic render engine. Then it describes smart recompression with the smart render engine. </P>
+
+<P>For an overview of how Microsoft® DirectShow® Editing Services renders projects, see <A HREF="abouttherenderengines.htm">About the Render Engines</A>.</P>
+
+<P class=blue><B>Using the Basic Render Engine</B></P>
+
+<P>Start by building the front end of the graph, as follows:
+
+<OL>
+	<LI>Create the render engine.</LI>
+
+	<LI>Specify the timeline.</LI>
+
+	<LI>Set the render range. <I>(Optional)</I></LI>
+
+	<LI>Build the front end of the graph.</LI>
+</OL>
+
+<P>The following code example shows these steps.</P>
+
+<PRE class=syntax><CODE>IRenderEngine *pRender = NULL; 
+hr = CoCreateInstance(CLSID_RenderEngine, NULL, CLSCTX_INPROC,
+    IID_IRenderEngine, (void**) &amp;pRender);
+
+hr = pRender-&gt;SetTimelineObject(pTL);
+hr = pRender-&gt;ConnectFrontEnd( );
+</CODE></PRE>
+
+<P>Next, add multiplexer and file-writing filters to the filter graph. The easiest way to do this is with the <A HREF="capturegraphbuilder.htm">Capture Graph Builder</A>, a DirectShow component for building capture graphs. The capture graph builder exposes the <A HREF="icapturegraphbuilder2interface.htm"><B>ICaptureGraphBuilder2</B></A> interface. Perform the following steps:
+
+<OL>
+	<LI>Create an instance of the capture graph builder.</LI>
+
+	<LI>Obtain a pointer to the graph and pass it to the graph builder.</LI>
+
+	<LI>Specify the name and media type of the output file. This step also obtains a pointer to the mux filter, which is required later.</LI>
+</OL>
+
+<P>The following code example shows these steps.</P>
+
+<PRE class=syntax><CODE>CoCreateInstance(CLSID_CaptureGraphBuilder2, NULL, CLSCTX_INPROC, 
+    IID_ICaptureGraphBuilder2, (void **)&amp;pBuilder);
+
+// Get a pointer to the graph front end.
+IGraphBuilder *pGraph;
+pRender-&gt;GetFilterGraph(&amp;pGraph);
+pBuilder-&gt;SetFiltergraph(pGraph);
+
+// Create the file-writing section.
+IBaseFilter *pMux;
+pBuilder-&gt;SetOutputFileName(&amp;MEDIASUBTYPE_Avi, 
+    OLESTR("Output.avi"), &amp;pMux, NULL);
+</CODE></PRE>
+
+<P>Finally, connect the output pins on the front end to the mux filter.
+
+<OL>
+	<LI>Retrieve the number of groups. </LI>
+
+	<LI>For each pin, obtain a pointer to the pin.</LI>
+
+	<LI>Optionally, create an instance of a compression filter to compress the stream. The type of compressor will depend on the media type of the group. You can use the <A HREF="systemdeviceenumerator.htm">System Device Enumerator</A> to enumerate the available compression filters. For more information, see <A HREF="enumeratingdevicesandfilters.htm">Enumerating Devices and Filters</A>.</LI>
+
+	<LI>Optionally, set compression parameters such as the key-frame rate. This step is discussed in detail later in the article.</LI>
+
+	<LI>Call <A HREF="icapturegraphbuilder2renderstream.htm"><B>ICaptureGraphBuilder2::RenderStream</B></A>. This method takes pointers to the pin, the compression filter (if any), and the multiplexer.</LI>
+</OL>
+
+<P>The following code example shows how to connect the output pins.</P>
+
+<PRE class=syntax><CODE>long NumGroups;
+pTimeline-&gt;GetGroupCount(&amp;NumGroups);
+
+// Loop through the groups and get the output pins.
+for (i = 0; i &lt; NumGroups; i++)
+{
+    IPin *pPin;
+    if (pRender-&gt;GetGroupOutputPin(i, &amp;pPin) == S_OK) 
+    {
+        IBaseFilter *pCompressor;
+        // Create a compressor filter. (Not shown.)
+        // Set compression parameters. (Not shown.)
+
+        // Connect the pin.
+        pBuilder-&gt;RenderStream(NULL, NULL, pPin, pCompressor, pMux);
+        pCompressor-&gt;Release();
+        pPin-&gt;Release();
+    }
+}
+</CODE></PRE>
+
+<P>To set compression parameters (step 4, previously), use the <A HREF="iamvideocompressioninterface.htm"><B>IAMVideoCompression</B></A> interface. This interface is exposed on the output pins of compression filters. Enumerate the compression filter's pins, and query each output pin for <B>IAMVideoCompression</B>. (For information about enumerating pins, see <A HREF="enumeratingpins.htm">Enumerating Pins</A>.) Be sure to release all the interface pointers that you obtained during this step.</P>
+
+<P>After you build the filter graph, call the <A HREF="imediacontrolrun.htm"><B>IMediaControl::Run</B></A> method on the filter graph manager. As the filter graph runs, it writes the data to a file. Use event notification to wait for playback to complete. (See <A HREF="respondingtoevents.htm">Responding to Events</A>.) When playback finishes, you must explicitly call <A HREF="imediacontrolstop.htm"><B>IMediaControl::Stop</B></A> to stop the filter graph. Otherwise, the file is not written correctly.</P>
+
+<P class=blue><B>Using the Smart Render Engine</B></P>
+
+<P>To get the benefits of smart recompression, use the smart render engine in place of the basic render engine. The steps in building the graph are almost the same. The major difference is that compression is handled in the front end of the graph, not in the file-writing section.</P>
+
+<P>Each video group has a property that specifies the compression format for that group. The compression format must exactly match the group's uncompressed format in height, width, bit depth, and frame rate. The smart render engine uses the compression format when it constructs the graph. Before you set the compression format, make sure to set the uncompressed format for that group by calling <A HREF="iamtimelinegroupsetmediatype.htm"><B>IAMTimelineGroup::SetMediaType</B></A>.</P>
+
+<P>To set a group's compression format, call the <A HREF="iamtimelinegroupsetsmartrecompressformat.htm"><B>IAMTimelineGroup::SetSmartRecompressFormat</B></A> method. This method takes a pointer to an <A HREF="scompfmt0structure.htm"><B>SCompFmt0</B></A> structure. The <B>SCompFmt0</B> structure has two members: <B>nFormatId</B>, which must be zero, and <B>MediaType</B>, which is an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure. Initialize the AM_MEDIA_TYPE structure with the format information.</P>
+
+<P class=indent><B>Note</B>&nbsp;&nbsp;&nbsp;If you want the final project to have the same format as one of your source files, you can get the AM_MEDIA_TYPE structure directly from the source file, using the media detector. See <A HREF="imediadetget_streammediatype.htm"><B>IMediaDet::get_StreamMediaType</B></A>.</P>
+
+<P>Cast the <B>SCompFmt0</B> variable to a pointer of type <B>long</B>, as shown in the following example.</P>
+
+<PRE class=syntax><CODE>SCompFmt0 *pFormat = new SCompFmt0;
+memset(pFormat, 0, sizeof(SCompFmt0));
+pFormat-&gt;nFormatId = 0;
+
+// Initialize pFormat-&gt;MediaType. (Not shown.)
+
+pGroup-&gt;SetSmartRecompressFormat( (long*) pFormat );
+</CODE></PRE>
+
+<P>The smart render engine automatically searches for a compatible compression filter. You can also specify a compression filter for a group by calling <A HREF="ismartrenderenginesetgroupcompressor.htm"><B>ISmartRenderEngine::SetGroupCompressor</B></A>.</P>
+
+<P>To build the graph, use the same steps that were described for the Basic Render Enginer in the previous section. The only differences are the following:
+
+<UL type=disc>
+	<LI>Use the smart render engine, not the basic render engine. The class identifier is CLSID_SmartRenderEngine.</LI>
+
+	<LI>Set compression parameters after you build the front end but <I>before</I> you render the output pins. Call the <A HREF="ismartrenderenginegetgroupcompressor.htm"><B>ISmartRenderEngine::GetGroupCompressor</B></A> method to obtain a pointer to a group's compression filter. Then query for the <B>IAMVideoCompression</B> interface, as described previously.</LI>
+
+	<LI>When you render the output pins, there is no need to insert a compression filter. The stream is already compressed.</LI>
+</UL>
+
+</BODY>
+</HTML>

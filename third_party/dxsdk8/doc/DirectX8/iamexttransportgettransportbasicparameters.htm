@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMExtTransport::GetTransportBasicParameters</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamexttransportgettransportbasicparameters"></A><SUP></SUP>IAMExtTransport::GetTransportBasicParameters</H3>
+
+<P>The <B>GetTransportBasicParameters</B> method retrieves general properties of the external transport. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetTransportBasicParameters(
+  long</B> <I>Param</I><B>,</B>
+<B>  long</B> <B>*</B><I>pValue</I><B>,</B>
+<B>  LPOLESTR</B> <B>*</B><I>ppszData</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>Param</I></P>
+
+<P class=indent>[in]&nbsp; Specifies which property to receive.</P>
+
+<P class=dt><I>pValue</I></P>
+
+<P class=indent>[out]&nbsp; Pointer to a variable that receives a <B>long</B> integer value. See Remarks for more information.</P>
+
+<P class=dt><I>ppszData</I></P>
+
+<P class=indent>[out]&nbsp; Pointer to a variable of type <B>LPOLESTR</B> that receives a string. See Remarks for more information.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>When this method succeeds, it returns S_OK. Otherwise it returns an <B>HRESULT </B>error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <I>Param</I> parameter is a flag that specifies which property to retrieve. Some properties are numeric; these are returned in the <I>pValue</I> parameter. Other properties are string values; these are returned in the <I>ppszData</I> parameter. For a list of flags and expected values, see <A HREF="iamexttransportsettransportbasicparameters.htm"><B>IAMExtTransport::SetTransportBasicParameters</B></A>. </P>
+
+<P>If the method returns a string, the caller must free the string, using the <B>CoTaskMemFree</B> function.</P>
+
+<P class=blue><B>DV and MPEG Camcorder Implementation</B></P>
+
+<P><A HREF="msdvdriver.htm">MSDV</A> supports the following additional flags:
+
+<UL type=disc>
+	<LI>ED_RAW_EXT_DEV_CMD: Invokes a raw AV/C command. Specify the AV/C command in the <I>ppszData</I> parameter, and the size of the command, in bytes, in the <I>pValue</I> parameter. When the method returns, <I>ppszData</I> contains the response from the device, and <I>pValue</I> contains the size of the response, in bytes. The AV/C command is passed directly to the device with no validation or error checking.</LI>
+
+	<LI>ED_TRANSBASIC_INPUT_SIGNAL: Retrieves the signal format that the DV camcorder is designed to accept. Returns one of the following constants in <I>pValue.</I>
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TRANSBASIC_SIGNAL_525_60_SD</TD>
+<TD width=50%>NTSC SD signal.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TRANSBASIC_SIGNAL_525_60_SDL</TD>
+<TD width=50%>NTSC SDL (long-play) signal.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TRANSBASIC_SIGNAL_625_50_SD</TD>
+<TD width=50%>PAL SD signal.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TRANSBASIC_SIGNAL_625_50_SDL</TD>
+<TD width=50%>PAL SDL (long-play) signal.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_TRANSBASIC_SIGNAL_MPEG2TS</TD>
+<TD width=50%>D-VHS signal.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_TRANSBASIC_OUTPUT_SIGNAL: Retrieves the signal format that the DV camcorder is designed to transmit. Returns one of the constants listed for the ED_TRANSBASIC_INPUT_SIGNAL flag.</LI>
+</UL>
+
+<P><A HREF="mstapedriver.htm">MSTape</A> supports additional values for ED_TRANSBASIC_INPUT_SIGNAL and ED_TRANSBASIC_INPUT_SIGNAL.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=53%><B>Constant</B></TD>
+<TD class=blue width=47%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=53%>ED_TRANSBASIC_SIGNAL_2500_60_MPEG</TD>
+<TD width=47%>25-Mbps/60 MPEG stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=53%>ED_TRANSBASIC_SIGNAL_1250_60_MPEG</TD>
+<TD width=47%>12.5-Mbps/60 MPEG stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=53%>ED_TRANSBASIC_SIGNAL_0625_60_MPEG</TD>
+<TD width=47%>6.25-Mbps/60 MPEG stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=53%>ED_TRANSBASIC_SIGNAL_2500_50_MPEG</TD>
+<TD width=47%>25-Mbps/50 MPEG stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=53%>ED_TRANSBASIC_SIGNAL_1250_50_MPEG</TD>
+<TD width=47%>12.5-Mbps/50 MPEG stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=53%>ED_TRANSBASIC_SIGNAL_0625_50_MPEG</TD>
+<TD width=47%>6.25-Mbps/50 MPEG stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=53%>ED_TRANSBASIC_SIGNAL_UNKNOWN</TD>
+<TD width=47%>Unknown signal format.</TD>
+</TR>
+</TABLE><BR>
+
+<P>These flags are defined in the header file Xprtdefs.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamexttransportinterface.htm"><B>IAMExtTransport</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

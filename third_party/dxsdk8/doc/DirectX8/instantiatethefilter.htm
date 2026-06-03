@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Instantiate the Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="instantiatethefilter"></A><SUP></SUP>Instantiate the Filter</H3>
+
+<P>All filters must add code to let the base classes instantiate the filter. To instantiate a filter, you must include two pieces of code in your filter: a static <B>CreateInstance</B> member function in the derived filter class, and a means of informing the <U>class factory</U> in the base classes how to access this function. </P>
+
+<P>Typically, the <B>CreateInstance</B> member function calls the constructor for the derived filter class. The following examples show how to implement the <B>CreateInstance</B> member function:</P>
+
+<PRE class=syntax><CODE>CUnknown *CGargle::CreateInstance(LPUNKNOWN punk, HRESULT *phr) {
+
+    CGargle *pNewObject = new CGargle(NAME("Gargle Filter"), punk, phr);
+    if (pNewObject == NULL) {
+        *phr = E_OUTOFMEMORY;
+    }
+
+    return pNewObject;
+} // CreateInstance
+</CODE></PRE>
+
+<P>To communicate with the class factory, declare a global array of <A HREF="cfactorytemplateclass.htm"><B>CFactoryTemplate</B></A> objects as g_Templates and provide the name of your filter, the class identifier (CLSID) of your filter, and a pointer to the static <B>CreateInstance</B> member function that creates your filter object. </P>
+
+<PRE class=syntax><CODE>// Needed for the CreateInstance mechanism
+CFactoryTemplate g_Templates[2]=
+    { { L"Gargle filter"              , &amp;CLSID_Gargle , CGargle::CreateInstance          }
+    , { L"Gargle filter Property Page", &amp;CLSID_GargProp, CGargleProperties::CreateInstance}
+    };
+
+int g_cTemplates = sizeof(g_Templates)/sizeof(g_Templates[0]);
+</CODE></PRE>
+
+<P>You can add additional parameters to the <A HREF="cfactorytemplateclass.htm"><B>CFactoryTemplate</B></A> templates if you want your filter to be self-registering. For more information on this, see <A HREF="howtoregisterdirectshowfilters.htm">How to Register DirectShow Filters</A>. </P>
+
+<P>Finally, link your filter to Strmbase.lib and export <U>DllGetClassObject</U> and <U>DllCanUnloadNow</U> using a .def file. </P>
+
+</BODY>
+</HTML>

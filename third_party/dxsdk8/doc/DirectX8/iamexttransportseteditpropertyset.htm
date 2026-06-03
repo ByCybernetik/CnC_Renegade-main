@@ -1,0 +1,131 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMExtTransport::SetEditPropertySet</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamexttransportseteditpropertyset"></A><SUP></SUP>IAMExtTransport::SetEditPropertySet</H3>
+
+<P>The <B>SetEditPropertySet</B> method registers an edit property set that describes a group of edit properties. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetEditPropertySet(
+</B>  <B>long</B> <I>*pEditID</I><B>,</B>
+  <B>long</B> <I>State</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pEditID</I></P>
+
+<P class=indent>[in, out]&nbsp; Pointer to a <B>long</B> integer that specifies or receives an identifier for the edit property set.</P>
+
+<P class=dt><I>State</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the state of the edit property set.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=43%><B>Value</B></TD>
+<TD class=blue width=57%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=43%>ED_ACTIVE </TD>
+<TD width=57%>Activates the edit property set. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=43%>ED_DELETE</TD>
+<TD width=57%>Deletes the edit property set. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=43%>ED_INACTIVE </TD>
+<TD width=57%>Inactivates edit property set. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=43%>ED_REGISTER</TD>
+<TD width=57%>Registers the edit property set. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent>If the value is ED_REGISTER, the <I>pEditID</I> parameter receives an identifier for the edit property set. For the other flags, use the <I>pEditID</I> parameter to specify the identifier.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>When this method succeeds, it returns S_OK. Otherwise it returns an <B>HRESULT </B>error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>An <I>edit event</I> is a set of parameters that define a recording sequence. For example, the parameters can specify editing modes, inpoints and outpoints, or seek positions. Each edit event consists of one or more parameters, called <I>edit properties</I>. The collection of properties is called an <I>edit property set</I>. Each edit property set is identified by a <B>long</B> integer, assigned by the device filter.</P>
+
+<P>To create and execute an edit event, the application must do the following:
+
+<UL type=disc>
+	<LI>Register an edit property set. Call the <B>SetEditPropertySet</B> method with the value&nbsp; ED_REGISTER in the <I>State</I> parameter. When the method returns, the <I>pEditID</I> parameter contains the identifer for the edit property set. Use this number to identify the edit property set in subsequent method calls.</LI>
+
+	<LI>Specify the edit properties using the <A HREF="iamexttransportseteditproperty.htm"><B>IAMExtTransport::SetEditProperty</B></A> method.</LI>
+
+	<LI>Activate the edit event by calling <B>SetEditPropertySet</B> with the value ED_ACTIVE.</LI>
+
+	<LI>Cue the transport by calling <B>SetEditProperty</B> with the value ED_EDIT_SEEK.</LI>
+
+	<LI>Run the filter graph.</LI>
+</UL>
+
+<P>For example, the following code configures an insert edit on all tracks: </P>
+
+<PRE class=syntax><CODE>// Register an edit property set ID. (Causes memory to be allocated.)
+long EditId;
+SetEditPropertySet(&amp;EditId, ED_REGISTER);  
+
+// Set the edit mode.
+SetEditProperty(EditId, ED_EDIT_MODE, ED_EDIT_MODE_INSERT);
+// Set the particulars about the event.
+SetEditProperty(EditId, ED_EDIT_TRACK, ED_VIDEO | ED_AUDIO_ALL);
+SetEditProperty(EditId, ED_REHEARSE_MODE, ED_EDIT_PERFORM);
+
+// Set the source and record times. 
+SetEditProperty(EditId, ED_EDIT_SRC_INPOINT, 200)
+SetEditProperty(EditId, ED_EDIT_SRC_OUTPOINT, 500)
+SetEditProperty(EditId, ED_EDIT_REC_INPOINT, 100)
+SetEditProperty(EditId, ED_EDIT_REC_OUTPOINT, 400)
+
+// Activate the edit event.
+SetEditPropertySet(&amp;EditId, ED_ACTIVE); 
+// Cue up the machine.
+SetEditProperty(EditId, ED_EDIT_SEEK, OATRUE); 
+
+// Run the graph. (Not shown.)
+</CODE></PRE>
+
+<P class=blue><B>DV Implementation</B></P>
+
+<P><A HREF="msdvdriver.htm">MSDV</A> does not support this method. It returns E_NOTIMPL.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamexttransportinterface.htm"><B>IAMExtTransport</B> Interface</A> </LI>
+
+	<LI><A HREF="iamexttransportgeteditpropertyset.htm"><B>IAMExtTransport::GetEditPropertySet</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IGraphBuilder::Render</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="igraphbuilderrender"></A><SUP></SUP>IGraphBuilder::Render</H3>
+
+<P>The <B>Render</B> method builds a filter graph that renders the data from a specified output pin. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Render(
+</B>  <B>IPin</B> <B>*</B><I>ppinOut</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppinOut</I></P>
+
+<P class=indent>[in] Pointer to the <A HREF="ipininterface.htm"><B>IPin</B></A> interface on an output pin. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B>. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_AUDIO_NOT_RENDERED</TD>
+<TD width=50%>Partial success; the audio was not rendered.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_DUPLICATE_NAME</TD>
+<TD width=50%>Success; the Filter Graph Manager modified a filter name to avoid duplication.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_PARTIAL_RENDER</TD>
+<TD width=50%>Partial success; some of the streams in this movie are in an unsupported format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_VIDEO_NOT_RENDERED</TD>
+<TD width=50%>Partial success; the video was not rendered.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_ABORT</TD>
+<TD width=50%>Operation aborted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_CANNOT_CONNECT</TD>
+<TD width=50%>No combination of intermediate filters could be found to make the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_CANNOT_RENDER</TD>
+<TD width=50%>No combination of filters could be found to render the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NO_ACCEPTABLE_TYPES</TD>
+<TD width=50%>There is no common media type between these pins.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_IN_GRAPH</TD>
+<TD width=50%>The filter to which this pin belongs is not in the filter graph.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method renders the data from a specified output pin, adding new filters to the graph as needed. Filters are tried in the same order as for the <A HREF="igraphbuilderconnect.htm"><B>IGraphBuilder::Connect</B></A> method. For more information, see <A HREF="intelligentconnect.htm">Intelligent Connect</A>.</P>
+
+<P>During the connection process, the Filter Graph Manager ignores pins on intermediate filters if the pin name begins with a tilde (~). For more information, see <A HREF="pin_infostructure.htm"><B>PIN_INFO</B></A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="igraphbuilderinterface.htm"><B>IGraphBuilder</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

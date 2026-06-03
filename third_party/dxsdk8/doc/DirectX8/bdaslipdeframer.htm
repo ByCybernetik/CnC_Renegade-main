@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>BDA SLIP Deframer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="bdaslipdeframer"></A><SUP></SUP>BDA SLIP Deframer</H1>
+
+<P>The BDA SLIP Deframer is a kernel-mode filter that can be used in either BDA or non-BDA analog television graphs where SLIP de-framing of IP data (such as that found on the NABTS VBI scan lines) is required. It connects upstream to the <A HREF="nabtsfecvbicodecfilter.htm">NABTS/FEC VBI Codec</A> and downstream to <A HREF="bdaipsink.htm">BDA IP Sink</A>, which makes the IP packets available to interested applications via Winsock. There are no application-callable interfaces on the BDA SLIP Deframer. In digital television graphs, the <A HREF="bdampefilter.htm">BDA MPE Filter</A> is used to extract the IP packets from the data stream. </P>
+
+<P>The SLIP Deframer can process compressed IP headers. With IP header compression, the sender removes redundant header information from successive IP packets and replaces it with a shorter token. Typically, the sender compresses three out of four packets on each IP address. If the receiver starts in the middle of a cycle, the filter may be unable to decode the first few packets, until it receives the full header. The sender should send data redundantly, or else avoid using IP header compression.</P>
+
+<P>The BDA SLIP Deframer appears in GraphEdit under the "BDA Receiver Component" category. Because this is a kernel-mode filter, applications cannot co-create it directly, but must use the <A HREF="systemdeviceenumerator.htm">System Device Enumerator</A> to instantiate it, as described in <A HREF="enumeratingdevicesandfilters.htm">Enumerating Devices and Filters</A>. This filter must be added to the graph manually using the <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A> method; the <B>Capture Graph Builder</B> cannot be used to add this filter to the graph.</P>
+
+<P>This filter does not expose any application-callable interfaces.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>bem</TITLE>
+<META NAME="MS-HAID" CONTENT="bem_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+<META NAME="MS-HKWD" CONTENT="bem">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader version 1.4</B>)</TD></TR>
+</TABLE>
+<H1><A NAME="bem_graphics"></A>bem</H1>
+
+<P>Apply a fake bump environment-map transform.</p>
+
+<PRE class=syntax>
+bem dest.rg, src0, src1
+</PRE>
+
+<H4>Registers</H4>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Argument</TH> <TH ROWSPAN=2>Description</TH> <TH COLSPAN=4>Registers</TH><TH ROWSPAN=2>Version</TH></TR>
+
+<TR><TH>v<sub>n</sub></TH> <TH>c<sub>n</sub></TH> <TH>t<sub>n</sub></TH> <TH>r<sub>n</sub></TH> </TR>
+
+<TR> <TD>dest</TD> <TD>Destination register</TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD>1.4 <A HREF="Phase.htm">phase</A> 1</TD></TR>
+
+<TR> <TD>src0</TD> <TD ROWSPAN=2>Source register</TD> <TD> </TD> <TD>x</TD> <TD> </TD> <TD>x</TD> <TD>1.4 <B>phase</b> 1</TD></TR>
+<TR> <TD>src1</TD>  <TD> </TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD>1.4 <b>phase</b> 1</TD></TR>
+</TABLE>
+
+
+<p>To learn more about registers, see <A HREF="../Registers/Registers.htm">Registers</A>.</p>
+
+<H4>Remarks</H4>
+
+<p>This instruction performs the following calculation.</p>
+
+<PRE>
+(Given n == dest register #)
+
+dest.r = src0.r + D3DTSS_BUMPENVMAT00(stage n) * src1.r 
+                + D3DTSS_BUMPENVMAT10(stage n) * src1.g
+
+dest.g = src0.g + D3DTSS_BUMPENVMAT01(stage n) * src1.r
+                + D3DTSS_BUMPENVMAT11(stage n) * src1.g
+
+</PRE>
+
+<p>Rules for using bem:</p>
+<OL>			
+<li>bem must appear in the first phase of a shader (that is, before a phase marker).</li>
+<li>bem consumes two arithmetic instruction slots.</li>
+<li>Only one use of this instruction is allowed per shader.</li>
+<li>Destination writemask must be .rg /.xy.</li>
+<li>This instruction cannot be co-issued.</li>
+<li>Aside from the restriction that destination write mask be .rg, modifiers on source src0, src1, and instruction modifiers are unconstrained.</li> 
+</ol>
+
+
+
+
+
+
+</BODY>
+</HTML>

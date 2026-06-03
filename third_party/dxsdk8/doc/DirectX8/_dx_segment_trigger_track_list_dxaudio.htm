@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Segment Trigger Track List</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_segment_trigger_track_list_dxaudio"></A><SUP></SUP>Segment Trigger Track List</H3>
+
+<P>The segment trigger track list contains data for a <A HREF="_dx_track_form_dxaudio.htm">Track Form</A>. It is organized as follows:</P>
+
+<PRE class=syntax><CODE>&lt;SEGT-list&gt; -&gt; LIST( 'segt'
+  [&lt;sgth-ck&gt;]   // Segment track header.
+  &lt;lsgl-list&gt;   // List of segment lists.
+  ) 
+</CODE></PRE>
+
+<P>The first chunk is the track header:</P>
+
+<PRE class=syntax><CODE>&lt;sgth-ck&gt; -&gt; 'sgth' ( &lt;<A HREF="_dx_dmus_io_segment_track_header_dxaudio.htm">DMUS_IO_SEGMENT_TRACK_HEADER</A>&gt; )
+</CODE></PRE>
+
+<P>The next chunk is a list containing an array of segments:</P>
+
+<PRE class=syntax><CODE>&lt;lsgl-list&gt; -&gt; LIST( 'lsgl'
+  &lt;lseg-list&gt;...
+  )
+</CODE></PRE>
+
+<P>Each "lseg" list describes a single segment item:</P>
+
+<PRE class=syntax><CODE>&lt;lseg-list&gt; -&gt; LIST( 'lseg'
+  &lt;sgih-ck&gt;
+  &lt;DMRF-list&gt;
+  [&lt;snam-ck&gt;]  // Motif name
+  )
+</CODE></PRE>
+
+<P>The first chunk of the segment item is a header:</P>
+
+<PRE class=syntax><CODE>&lt;sgih-ck&gt; -&gt; ( &lt;<A HREF="_dx_dmus_io_segment_item_header_dxaudio.htm">DMUS_IO_SEGMENT_ITEM_HEADER</A>&gt; )
+</CODE></PRE>
+
+<P>This is followed by a reference to a segment file or a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> file. It is a reference to a style if the DMUS_SEGMENTTRACKF_MOTIF flag is present in the item header. For more information, see <A HREF="_dx_reference_list_dxaudio.htm">Reference List</A>.</P>
+
+<P>The last chunk of the segment item contains the null-terminated name of a motif, if the DMUS_SEGMENTTRACKF_MOTIF flag is present in the item header.</P>
+
+<PRE class=syntax><CODE>&lt;snam-ck&gt; -&gt; ( &lt;WCHAR&gt;... )
+</CODE></PRE>
+
+</BODY>
+</HTML>

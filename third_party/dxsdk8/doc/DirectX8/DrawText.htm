@@ -1,0 +1,211 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ID3DXFont::DrawText</TITLE>
+<META NAME="MS-HAID" CONTENT="id3dxfont_drawtext_graphicsd3dx"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="DrawText(ID3DXFont) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="id3dxfont_drawtext_graphicsd3dx"></A>ID3DXFont::DrawText</H1>
+
+<P>Draws formatted text on a Microsoft&reg; Direct3D&reg; device. </P>
+
+<PRE class=syntax><B>INT</B> <B>DrawText(</B>
+<B>  LPCSTR</B> <I>pString</I><B>,</B>
+<B>  INT</B> <I>Count</I><B>,</B>
+<B>  LPRECT</B> <I>pRect</I><B>,</B>
+<B>  DWORD</B> <I>Format</I><B>,</B>
+  <B>D3DCOLOR</B> <I>Color</I>
+<B>); </B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pString</I></DT>
+
+<DD>[in] Pointer to a string to draw. If the <I>Count </I>parameter is &ndash;1, the string must be null-terminated. 
+
+<P>If <I>Format </I>includes DT_MODIFYSTRING, the function could add up to four additional characters to this string. The buffer containing the string should be large enough to accommodate these extra characters. 
+</DD>
+
+<DT><I>Count</I></DT>
+
+<DD>[in] Specifies the number of characters in the string. If <I>Count </I>is &ndash;1, then the <I>pString </I>parameter is assumed to be a pointer to a null-terminated string and <B>DrawText</B> computes the character count automatically. </DD>
+
+<DT><I>pRect</I></DT>
+
+<DD>[in] Pointer to a <B>RECT</B> structure that contains the rectangle, in logical coordinates, in which the text is to be formatted. </DD>
+
+<DT><I>Format</I></DT>
+
+<DD>[in] Specifies the method of formatting the text. It can be any combination of the following values. 
+
+<DL>
+<DT>DT_BOTTOM</DT>
+
+<DD>Justifies the text to the bottom of the rectangle. This value must be combined with DT_SINGLELINE.</DD>
+
+<DT>DT_CALCRECT</DT>
+
+<DD>Determines the width and height of the rectangle. If there are multiple lines of text, <B>DrawText</B> uses the width of the rectangle pointed to by the <I>pRect </I>parameter and extends the base of the rectangle to bound the last line of text. If there is only one line of text, <B>DrawText</B> modifies the right side of the rectangle so that it bounds the last character in the line. In either case, <B>DrawText</B> returns the height of the formatted text but does not draw the text.</DD>
+
+<DT>DT_CENTER</DT>
+
+<DD>Centers text horizontally in the rectangle.</DD>
+
+<DT>DT_EDITCONTROL</DT>
+
+<DD>Duplicates the text-displaying characteristics of a multiline edit control. Specifically, the average character width is calculated in the same manner as for an edit control, and the function does not display a partially visible last line.</DD>
+
+<DT>DT_END_ELLIPSIS or DT_PATH_ELLIPSIS</DT>
+
+<DD>Truncates the string without adding ellipses so that the result fits in the specified rectangle. The string is not modified unless the DT_MODIFYSTRING flag is specified. 
+
+<P>Specify DT_END_ELLIPSIS to truncate characters at the end of the string, or DT_PATH_ELLIPSIS to truncate characters in the middle of the string. If the string contains backslash (\) characters, DT_PATH_ELLIPSIS preserves as much of the text as possible after the last backslash.
+</DD>
+
+<DT>DT_EXPANDTABS</DT>
+
+<DD>Expands tab characters. The default number of characters per tab is eight. The DT_WORD_ELLIPSIS, DT_PATH_ELLIPSIS, and DT_END_ELLIPSIS values cannot be used with the DT_EXPANDTABS value.</DD>
+
+<DT>DT_EXTERNALLEADING</DT>
+
+<DD>Includes the font external leading in line height. Normally, external leading is not included in the height of a line of text.</DD>
+
+<DT>DT_HIDEPREFIX</DT>
+
+<DD><B>Windows 2000:</B> Ignores the ampersand (&amp;) prefix character in the text. The letter that follows is not underlined, but other mnemonic-prefix characters are still processed. 
+
+<P>Example:
+
+
+<P>input string: "A&amp;bc&amp;&amp;d"
+
+
+<P>normal: "A<U>b</U>c&amp;d"
+
+
+<P>HIDEPREFIX: "Abc&amp;d"
+
+
+<P>Compare with DT_NOPREFIX and DT_PREFIXONLY.
+</DD>
+
+<DT>DT_INTERNAL</DT>
+
+<DD>Uses the system font to calculate text metrics. </DD>
+
+<DT>DT_LEFT</DT>
+
+<DD>Aligns text to the left.</DD>
+
+<DT>DT_MODIFYSTRING</DT>
+
+<DD>Modifies the string to match the displayed text. This flag has no effect unless the DT_END_ELLIPSIS or DT_PATH_ELLIPSIS flag is specified.</DD>
+
+<DT>DT_NOCLIP</DT>
+
+<DD>Draws without clipping. <B>DrawText</B> is somewhat faster when DT_NOCLIP is used.</DD>
+
+<DT>DT_NOFULLWIDTHCHARBREAK</DT>
+
+<DD><B>Windows 98, Windows 2000: </B>Prevents a line break at a double-wide character string (DBCS), so that the line-breaking rule is equivalent to a single-byte character string (SBCS). For example, this can be used in Korean windows for more readability of icon labels. This is effective only if DT_WORDBREAK is specified.</DD>
+
+<DT>DT_NOPREFIX</DT>
+
+<DD>Turns off processing of prefix characters. Normally, <B>DrawText</B> interprets the mnemonic-prefix character &amp; as a directive to underscore the character that follows, and the mnemonic-prefix characters &amp;&amp; as a directive to print a single &amp;. By specifying DT_NOPREFIX, this processing is turned off. Compare with DT_HIDEPREFIX and DT_PREFIXONLY.</DD>
+
+<DT>DT_PREFIXONLY</DT>
+
+<DD><B>Windows 2000:</B> Draws only an underline at the position of the character following the ampersand (&amp;) prefix character. Does not draw any character in the string. 
+
+<P>Example:
+
+
+<P>input string: "A&amp;bc&amp;&amp;d"
+
+
+<P>normal: "A<U>b</U>c&amp;d"
+
+
+<P>PREFIXONLY: " "
+
+
+<P>Compare with DT_NOPREFIX and DT_HIDEPREFIX.
+</DD>
+
+<DT>DT_RIGHT</DT>
+
+<DD>Aligns text to the right.</DD>
+
+<DT>DT_RTLREADING</DT>
+
+<DD>Displays text in right-to-left reading order for bi-directional text when a Hebrew or Arabic font is selected. The default reading order for all text is left-to-right.</DD>
+
+<DT>DT_SINGLELINE</DT>
+
+<DD>Displays text on a single line only. Carriage returns and line feeds do not break the line.</DD>
+
+<DT>DT_TABSTOP</DT>
+
+<DD>Sets tab stops. Bits 15&ndash;8 (high-order byte of the low-order word) of the <I>Format</I> parameter specify the number of characters for each tab. The default number of characters per tab is eight. The DT_CALCRECT, DT_EXTERNALLEADING, DT_INTERNAL, DT_NOCLIP, and DT_NOPREFIX values cannot be used with the DT_TABSTOP value.</DD>
+
+<DT>DT_TOP</DT>
+
+<DD>Top-justifies text (single line only).</DD>
+
+<DT>DT_VCENTER</DT>
+
+<DD>Centers text vertically (single line only).</DD>
+
+<DT>DT_WORDBREAK</DT>
+
+<DD>Breaks words. Lines are automatically broken between words if a word would extend past the edge of the rectangle specified by the <I>pRect</I> parameter. A carriage return/line feed sequence also breaks the line.</DD>
+
+<DT>DT_WORD_ELLIPSIS</DT>
+
+<DD>Truncates text that does not fit in the rectangle and adds ellipses. </DD>
+</DL>
+</DD>
+
+<DT><I>Color</I></DT>
+
+<DD>[in] <A HREF="../../../D3D/OtherTypes/d3dcolor.htm"><B>D3DCOLOR</B></A> type, specifying the color of the text.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+<P>If the function succeeds, the return value is the height of the text in logical units. If DT_VCENTER or DT_BOTTOM is specified, the return value is the offset from lpRect->top to the bottom of the drawn text.</P>
+
+<P>If the function fails, the return value is zero.</P>
+
+<H4>Remarks</H4>
+
+<p>This function supports both ANSI and UNICODE strings.</p>
+
+<P>This method must be called inside a <A HREF="../../../D3D/Interfaces/IDirect3DDevice8/BeginScene.htm"><B>IDirect3DDevice8::BeginScene</B></A>/<A HREF="../../../D3D/Interfaces/IDirect3DDevice8/EndScene.htm"><B>IDirect3DDevice8::EndScene</B></A> block.</P>
+
+<P>Unless the DT_NOCLIP format is used, this method clips the text so that it does not appear outside the specified rectangle. All formatting is assumed to have multiple lines unless the DT_SINGLELINE format is specified. </P>
+
+<P>If the selected font is too large for the rectangle, this method does not attempt to substitute a smaller font. </P>
+
+<P>This method method supports only fonts whose escapement and orientation are both zero.</P>
+
+
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3dx8core.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3dx8.lib.</P>
+
+
+
+</BODY>
+</HTML>

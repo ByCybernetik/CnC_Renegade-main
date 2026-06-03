@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectSound8::SetCooperativeLevel</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectsound8_setcooperativelevel_dxaudio"></A><SUP></SUP>IDirectSound8::SetCooperativeLevel</H3>
+
+<P>The <B>SetCooperativeLevel </B>method sets the cooperative level of the application for this sound device.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetCooperativeLevel(
+  HWND</B><I> hwnd</I><B>,</B>
+<B>  DWORD</B><I> dwLevel</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>hwnd</I></P>
+
+<P class=indent>Handle to the application window.</P>
+
+<P class=dt><I>dwLevel</I></P>
+
+<P class=indent>Requested priority level. Specify one of the values shown in the following table.</P>
+
+<P>&nbsp;</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSCL_EXCLUSIVE </TD>
+<TD width=50%>For DirectX 8.0 and later, has the same effect as DSSCL_PRIORITY. For previous versions, sets the application to the exclusive level. This means that when it has the input focus, the application will be the only one audible; sounds from applications with the DSBCAPS_GLOBALFOCUS flag set will be muted. With this level, it also has all the privileges of the DSSCL_PRIORITY level. DirectSound will restore the hardware format, as specified by the most recent call to the <A HREF="_dx_idirectsoundbuffer8_setformat_dxaudio.htm"><B>IDirectSoundBuffer8::SetFormat</B></A> method, after the application gains the input focus. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSCL_NORMAL </TD>
+<TD width=50%>Sets the normal level. This level has the smoothest multitasking and resource-sharing behavior, but because it does not allow the <nobr><a ID="PopUp" HREF="#directxaudio:primary_buffer" CLASS="PopLink"><U>primary buffer</U></a></nobr> format to change, output is restricted to the default 8-bit format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSCL_PRIORITY </TD>
+<TD width=50%>Sets the priority level. Applications with this cooperative level can call the <A HREF="_dx_idirectsoundbuffer8_setformat_dxaudio.htm"><B>IDirectSoundBuffer8::SetFormat</B></A> and <A HREF="_dx_idirectsound8_compact_dxaudio.htm"><B>IDirectSound8::Compact</B></A> methods. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSCL_WRITEPRIMARY </TD>
+<TD width=50%>Sets the write-primary level. The application has write access to the primary buffer. No secondary buffers can be played. This level cannot be set if the DirectSound driver is being emulated for the device; that is, if the <A HREF="_dx_idirectsound8_getcaps_dxaudio.htm"><B>IDirectSound8::GetCaps</B></A> method returns the DSCAPS_EMULDRIVER flag in the <A HREF="_dx_dscaps_dxaudio.htm"><B>DSCAPS</B></A> structure.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is DS_OK.</P>
+
+<P>If the method fails, the return value may be one of the error values shown in the following table. </P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_allocated_dxaudio">DSERR_ALLOCATED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidparam_dxaudio">DSERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_uninitialized_dxaudio">DSERR_UNINITIALIZED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_unsupported_dxaudio">DSERR_UNSUPPORTED</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The application must set the cooperative level by calling this method before its buffers can be played. The recommended cooperative level is DSSCL_PRIORITY. For more information, see <A HREF="_dx_cooperative_levels_dxaudio.htm">Cooperative Levels</A>.</P>
+
+<P>Do not call this method if any buffers are locked.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dsound.h.</P>
+
+<P class=blue><B>See Also </B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectsound8_dxaudio.htm"><B>IDirectSound8</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

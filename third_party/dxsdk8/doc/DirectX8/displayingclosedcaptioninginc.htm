@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Displaying Closed Captioning in C++</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="displayingclosedcaptioninginc"></A><SUP></SUP>Displaying Closed Captioning in C++</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>To display closed captioning (CC), the application must activate the closed captioning feature. For analog television, the application must also active the data services feature. You can find the features by enumerating the Video Control's available features collection. To activate a feature, add it to the active features collection. </P>
+
+<P>To activate the closed captioning feature, perform the following steps:
+
+<OL>
+	<LI>Using <B>CoCreateInstance</B>, create an empty features collection as an <A HREF="msvidfeatures.htm"><B>MSVidFeatures</B></A> object. </LI>
+
+	<LI>Retrieve the available features from the Video Control, by calling the <A HREF="imsvidctlget_featuresavailable.htm"><B>IMSVidCtl::get_FeaturesAvailable</B></A> method. </LI>
+
+	<LI>Loop through the returned collection, comparing each feature's CLSID against the CLSID of the CC feature. With analog TV, do the same for the data services feature. Call the <A HREF="imsviddeviceget__classid.htm"><B>IMSVidDevice::get__ClassID</B></A> method to obtain the CLSID of each feature. </LI>
+
+	<LI>When you find a matching feature, add it to the features collection created in Step 1. Also, query the CC feature for the <A HREF="imsvidclosedcaptioninginterface.htm"><B>IMSVidClosedCaptioning</B></A> interface and store this for later use.</LI>
+
+	<LI>Set the new features collection as the Video Control's active features collection, by calling the <A HREF="imsvidctlput_featuresactive.htm"><B>IMSVidCtl::put_FeaturesActive</B></A> method.</LI>
+</OL>
+
+<P>Perform these steps before building the graph; that is, before calling <A HREF="imsvidctlbuild.htm"><B>IMSVidCtl::Build</B></A> or <A HREF="imsvidctlrun.htm"><B>IMSVidCtl::Run</B></A>. If the graph is already built, call <A HREF="imsvidctldecompose.htm"><B>IMSVidCtl::Decompose</B></A> to tear it down, and build it again afterward.</P>
+
+<P>Once the CC feature is in the active features collection, you can build the graph. Enable or disable closed captioning at any time by calling the <A HREF="imsvidclosedcaptioningput_enable.htm"><B>IMSVidClosedCaptioning::put_Enable</B></A> method. By default, the feature is disabled.</P>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;<I>Activating</I> the CC feature causes the Video Control to build a filter graph that is capable of receiving and displaying closed captions. <I>Enabling</I> the CC feature causes the captions to be displayed.</P>
+
+<P>The following code example activates and enables CC. It assumes that <I>m_pVidControl</I> is a member variable in the control container, which holds a pointer to the Video Control's <A HREF="imsvidctlinterface.htm"><B>IMSVidCtl</B></A> interface. The <I>bWantDataSvc</I> parameter specifies whether to include data services. For brevity, the example performs only minimal error checking.</P>
+
+<PRE class=syntax><CODE>HRESULT CMyContainer::ActivateCC(bool bWantDataSvc)
+{
+    HRESULT hr = S_OK;
+    _ASSERT(m_pVidControl != NULL);  
+    
+    // Get the available features.
+    CComPtr&lt;IMSVidFeatures&gt; pFeatures;
+    hr = m_pVidControl-&gt;get_FeaturesAvailable(&amp;pFeatures);
+    if (SUCCEEDED(hr))
+    {
+        // Create an empty features collection.
+        CComPtr&lt;IMSVidFeatures&gt; pActiveFeatures;
+        hr = pActiveFeatures.CoCreateInstance(__uuidof(MSVidFeatures), 
+            NULL, CLSCTX_INPROC_SERVER);
+        
+        // Enumerate the features and look for CC.
+        long lCount = 0;
+        pFeatures-&gt;get_Count(&amp;lCount);
+        for (long ix = 0; ix &lt; lCount; ix++)
+        {
+            CComVariant var(ix);
+            CComPtr&lt;IMSVidFeature&gt; pFeature;
+            GUID clsid;
+            hr =  pFeatures-&gt;get_Item(var, &amp;pFeature);
+            hr = pFeature-&gt;get__ClassID(&amp;clsid);
+            if (clsid == __uuidof(MSVidClosedCaptioning))
+            {
+                // Found CC, add it to the collection.
+                hr = pActiveFeatures-&gt;Add(pFeature);
+                CComQIPtr&lt;IMSVidClosedCaptioning&gt; pCC(pFeature);
+                if (pCC) {
+                    hr = pCC-&gt;put_Enable(VARIANT_TRUE);
+                }
+            }
+            else if (bWantDataSvc &amp;&amp; clsid == __uuidof(MSVidDataServices))
+            {
+                hr = pActiveFeatures-&gt;Add(pFeature);
+            }
+        }
+        // Set this collection as the active features collection.
+        hr = m_pVidControl-&gt;put_FeaturesActive(pActiveFeatures);
+    }
+    return hr;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

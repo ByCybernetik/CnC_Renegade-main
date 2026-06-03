@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Compressed Texture Resources</TITLE>
+<META NAME="MS-HAID" CONTENT="compressed_texture_resources_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="Direct3D, textures">
+<META NAME="MS-HKWD" CONTENT="textures [Graphics]">
+<META NAME="MS-HKWD" CONTENT="texture resources [Graphics]">
+<META NAME="MS-HKWD" CONTENT="compressed texture resources [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="compressed_texture_resources_graphics"></A>Compressed Texture Resources</H3>
+
+<P>Texture maps are digitized images drawn on three-dimensional shapes to add visual detail. They are mapped onto these shapes during rasterization, and the process can consume large amounts of both the system bus and memory. To reduce the amount of memory consumed by textures, Microsoft&reg; Direct3D&reg; supports the compression of texture surfaces. Some Direct3D devices support compressed texture surfaces natively. On such devices, once you have created a compressed surface and loaded the data into it, the surface can be used in Direct3D like any other texture surface. Direct3D handles decompression when the texture is mapped to a 3-D object. </P>
+
+
+<H4>Storage Efficiency and Texture Compression</H4>
+
+<P>All texture compression formats are powers of 2. While this does not mean that a texture is necessarily square, it does mean that both X and Y are powers of 2. For example, if a texture is originally 512&times;128 bytes, then the next mipmapping would be 256&times;64 and so on, with each level decreasing by a power of 2. At lower levels, where the texture is filtered to 16&times;2 and 8&times;1, there will be wasted bits because the compression block is always a 4&times;4 block of texels. Unused portions of the block are padded. Although there are wasted bits at the lowest levels, the overall gain is still significant. The worst case is, in theory, a 2K&times;1 texture (2<SUP>0</SUP> power). Here, only a single row of pixels is encoded per block, while the rest of the block is unused.</P>
+
+<H4>Mixing Formats Within a Single Texture</H4>
+
+<P>It is important to note that any single texture must specify that its data is stored as 64 or 128 bits per group of 16 texels. If 64-bit blocks&mdash;that is, format DXT1&mdash;are used for the texture, it is possible to mix the opaque and one-bit alpha formats on a per-block basis within the same texture. In other words, the comparison of the unsigned integer magnitude of color_0 and color_1 is performed uniquely for each block of 16 texels. </P>
+
+<P>Once the 128-bit blocks are used, the alpha channel must be specified in either explicit (format DXT2 and DXT3) or interpolated mode (format DXT4 and DXT5) for the entire texture. As with color, once interpolated mode (format DXT4 and DXT5) is selected, then either eight interpolated alphas or six interpolated alphas mode can be used on a block-by-block basis. Again the magnitude comparison of alpha_0 and alpha_1 is done uniquely on a block-by-block basis.</P>
+
+
+<P>Microsoft&reg; Direct3D&reg; provides services to compress surfaces that are used for texturing 3-D models. This section provides information on creating and manipulating the data in a compressed texture surface.</P>
+
+<P>Information is contained in the following topics.</P>
+
+<UL>
+	<LI><A HREF="AlphaTextures.htm">Opaque and One-bit Alpha Textures</A></LI>
+    
+    <LI><A HREF="TextureWithAlphaChannels.htm">Textures with Alpha Channels</A></LI>
+    
+    <LI><A HREF="CompressedTextureFormats.htm">Compressed Texture Formats</A></LI>
+
+	<LI><A HREF="UsingCompressedTextures.htm">Using Compressed Textures</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,338 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseVideoRenderer Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbasevideorendererclass"></A><SUP></SUP>CBaseVideoRenderer Class</H3>
+
+<P><IMG SRC="rbase03.gif" ALT="CBaseVideoRenderer Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CBaseVideoRenderer</B> base class is used for building video renderer filters. </P>
+
+<P class=blue><B>Protected Data Members</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>m_bDrawLateFrames </TD>
+<TD width=50%>Flag to signal that no frames are to be dropped. Debug only. This destroys synchronization. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_bSupplierHandlingQuality </TD>
+<TD width=50%>TRUE indicates quality control messages are being handled. This lets the renderer know to wait until as late as possible to drop frames itself, and to display the next frame very early after the supplier has dropped a frame. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_cFramesDrawn </TD>
+<TD width=50%>Total number of frames that have been drawn since streaming started. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_cFramesDropped </TD>
+<TD width=50%>Cumulative frames that have been dropped in the renderer since streaming started. Frames can also be dropped upstream without the renderer recognizing them. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idDecision </TD>
+<TD width=50%>MSR_id for the decision code of <A HREF="cbasevideorenderershoulddrawsamplenow.htm">ShouldDrawSampleNow</A>. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idDuration </TD>
+<TD width=50%>MSR_id for the duration of a frame. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idFrameAccuracy </TD>
+<TD width=50%>Performance log identifier for the time in milliseconds that the frame was late. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idFrameAvg </TD>
+<TD width=50%>Performance log identifier for the average frame time that is used for synchronization and quality control. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idQualityRate </TD>
+<TD width=50%>MSR_id for the quality rate requested. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idQualityTime </TD>
+<TD width=50%>MSR_id for the quality time requested. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idRenderAvg </TD>
+<TD width=50%>Performance log identifier for the average renderer time recorded. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idSchLateTime </TD>
+<TD width=50%>MSR_id for how late the frame was when scheduled. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idSendQuality </TD>
+<TD width=50%>MSR_id for timing the notifications (unused). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idTimeStamp </TD>
+<TD width=50%>MSR_id for a frame <nobr><a ID="PopUp" HREF="#directshow:time_stamp" CLASS="PopLink"><U>time stamp</U></a></nobr>. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idWait </TD>
+<TD width=50%>Performance log identifier for the recorded wait time (unused). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_idWaitReal </TD>
+<TD width=50%>Performance log identifier for the true wait time. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_iSumFrameTime </TD>
+<TD width=50%>Sum of the interframe times; needed for the property page. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_iSumSqAcc </TD>
+<TD width=50%>Sum of the squares of the accuracies (in milliseconds) needed for the property page. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_iSumSqFrameTime </TD>
+<TD width=50%>Sum of the squares of interframe times; needed for the property page. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_iTotAcc </TD>
+<TD width=50%>Sum of the accuracies (in milliseconds) needed for the property page. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_nNormal </TD>
+<TD width=50%>Number of consecutive frames drawn at their scheduled time. A negative number indicates that a frame has just been dropped by the renderer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_trDuration </TD>
+<TD width=50%>Duration of the last frame (difference between the start and end times). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_trEarliness </TD>
+<TD width=50%>How early a frame is allowed to be played when a frame has just been dropped. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_trFrame </TD>
+<TD width=50%>Most recently recorded time between frames. Used in statistical measurements. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_trFrameAvg </TD>
+<TD width=50%>Average interframe time in <nobr><a ID="PopUp" HREF="#directshow:reference_time" CLASS="PopLink"><U>reference time</U></a></nobr> units. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_trLastDraw </TD>
+<TD width=50%>Time of previous frame. Used for interframe time references. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_trLate </TD>
+<TD width=50%>Amount of time that the current frame was late. Used in statistical measurements. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_trRenderAvg </TD>
+<TD width=50%>Time that frames are taking to perform the bit-block transfer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_trRenderLast </TD>
+<TD width=50%>Time for the last frame bit-block transfer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_trRenderStart </TD>
+<TD width=50%>Time the bit-block transfer started. Used to get <B>m_trRenderLast</B>. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_trThrottle </TD>
+<TD width=50%>Period to insert after rendering each frame, typically used when audio quality has been increased and video performance must be decreased to allow this. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_trWaitAvg </TD>
+<TD width=50%>Average wait time in reference time units. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_tStreamingStart </TD>
+<TD width=50%>Used for property page statistics. Represents the start time of the current streaming process or the previous streaming process if not currently streaming. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Member Functions</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="#cbasevideorendererclass"><B>CBaseVideoRenderer</B></A> </TD>
+<TD width=50%>Constructs a <A HREF="#cbasevideorendererclass"><B>CBaseVideoRenderer</B></A> object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorenderergetstddev.htm">GetStdDev</A> </TD>
+<TD width=50%>Estimates the standard deviation in milliseconds between when each frame is due and when it is actually rendered, for per-frame statistics. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererprepareperformancedata.htm">PreparePerformanceData</A> </TD>
+<TD width=50%>Sets the <B>m_trLate</B> and <B>m_trFrame</B> values of the current frame. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererthrottlewait.htm">ThrottleWait</A> </TD>
+<TD width=50%>Inserts a wait period after each frame. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Overridable Member Functions</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererjoinfiltergraph.htm">JoinFilterGraph</A> </TD>
+<TD width=50%>Sends an <A HREF="ec_window_destroyed.htm">EC_WINDOW_DESTROYED</A> event when filter is removed from the filter graph. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererondirectrender.htm">OnDirectRender</A> </TD>
+<TD width=50%>Collects timing information that controls synchronization and quality control. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendereronrenderend.htm">OnRenderEnd</A> </TD>
+<TD width=50%>Records information for quality control and synchronization. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendereronrenderstart.htm">OnRenderStart</A> </TD>
+<TD width=50%>Records information for quality control and synchronization. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendereronstartstreaming.htm">OnStartStreaming</A> </TD>
+<TD width=50%>Resets all times that control streaming. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendereronstopstreaming.htm">OnStopStreaming</A> </TD>
+<TD width=50%>Called at the end of streaming to fix times for the property page report. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendereronwaitend.htm">OnWaitEnd</A> </TD>
+<TD width=50%>Called when a wait time ends. Performance logging only. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendereronwaitstart.htm">OnWaitStart</A> </TD>
+<TD width=50%>Updates times spent waiting and not waiting. Performance logging only. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererrecordframelateness.htm">RecordFrameLateness</A> </TD>
+<TD width=50%>Records how timely the rendering occurred and gathers statistics for the property page. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererresetstreamingtimes.htm">ResetStreamingTimes</A> </TD>
+<TD width=50%>Resets all times that control the streaming. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererschedulesample.htm">ScheduleSample</A> </TD>
+<TD width=50%>Sets up an advise link with the clock. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorenderersendquality.htm">SendQuality</A> </TD>
+<TD width=50%>Sends a quality message to indicate what the supplier should do about quality. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorenderershoulddrawsamplenow.htm">ShouldDrawSampleNow</A> </TD>
+<TD width=50%>Determines if the video should be drawn when it is due, without setting a timer advise link with the clock. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Implemented IQualProp Methods</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererget_avgframerate.htm">get_Avg<B>FrameRate</B></A> </TD>
+<TD width=50%>Retrieves the average frame rate since streaming started in frames per 100 seconds. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererget_avgsyncoffset.htm">get_AvgSyncOffset</A> </TD>
+<TD width=50%>Retrieves the average of the time in milliseconds between when each frame was due and when it was actually rendered. This applies to all frames since streaming started. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererget_devsyncoffset.htm">get_DevSyncOffset</A> </TD>
+<TD width=50%>Retrieves the standard deviation of the time in milliseconds between when each frame was due and when it was actually rendered for all frames since streaming started. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererget_framesdrawn.htm">get_FramesDrawn</A> </TD>
+<TD width=50%>Retrieves the number of frames drawn since streaming started. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererget_framesdroppedinrenderer.htm">get_FramesDroppedInRenderer</A> </TD>
+<TD width=50%>Retrieves the number of frames dropped by the renderer. Frames can also be dropped upstream. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasevideorendererget_jitter.htm">get_Jitter</A> </TD>
+<TD width=50%>Retrieves the standard deviation of the time in milliseconds between each frame and the next. This applies to all frames since streaming started. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Implemented IQualityControl Methods</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="cbasevideorenderernotify.htm">Notify</A> </TD>
+<TD width=51%>Notifies the recipient that a quality change is requested. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="cbasevideorenderersetsink.htm">SetSink</A> </TD>
+<TD width=51%>Sets the <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A> object that will receive quality messages. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

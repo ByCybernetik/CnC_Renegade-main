@@ -1,0 +1,174 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIDEVCAPS</TITLE>
+<META NAME="MS-HAID" CONTENT="didevcaps_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="didevcaps_dinput"></A>DIDEVCAPS</H1>
+
+<P>Describes a Microsoft® DirectInput® device's capabilities. This structure is used with the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getcapabilities.htm"><B>IDirectInputDevice8::GetCapabilities</B></A> method.</P>
+
+<PRE class=syntax>typedef struct DIDEVCAPS { 
+    DWORD dwSize; 
+    DWORD dwFlags; 
+    DWORD dwDevType; 
+    DWORD dwAxes; 
+    DWORD dwButtons; 
+    DWORD dwPOVs; 
+    DWORD dwFFSamplePeriod; 
+    DWORD dwFFMinTimeResolution; 
+    DWORD dwFirmwareRevision; 
+    DWORD dwHardwareRevision; 
+    DWORD dwFFDriverVersion;
+} DIDEVCAPS, *LPDIDEVCAPS; 
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of this structure, in bytes. This member must be initialized by the application before a call to the <B>IDirectInputDevice8::GetCapabilities</B> method.</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>Flags associated with the device. This value can be a combination of the following:
+
+<DL>
+<DT>DIDC_ALIAS</DT>
+
+<DD>The device is a duplicate of another DirectInput device. Alias devices are by default not enumerated by <A HREF="../Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A>. </DD>
+
+<DT>DIDC_ATTACHED</DT>
+
+<DD>The device is physically <A HREF="../../../Glossary/a.htm#attached_glos" CLASS="POPUP">attached</A>.</DD>
+
+<DT>DIDC_DEADBAND</DT>
+
+<DD>The device supports deadband for at least one force-feedback condition.</DD>
+
+<DT>DIDC_EMULATED</DT>
+
+<DD>If this flag is set, the data is coming from a user mode device interface, such as a Human Interface Device (<A HREF="../../../Glossary/h.htm#hid_glos">HID</A>), or by some other ring 3 means. If it is not set, the data is coming directly from a kernel mode driver.</DD>
+
+<DT>DIDC_FORCEFEEDBACK</DT>
+
+<DD>The device supports force feedback.</DD>
+
+<DT>DIDC_FFFADE</DT>
+
+<DD>The force-feedback system supports the <A HREF="../../../Glossary/f.htm#fade_glos" CLASS="POPUP">fade</A> parameter for at least one effect. If the device does not support fade, the fade level and fade time members of the <A HREF="dienvelope.htm"><B>DIENVELOPE</B></A> structure are ignored by the device.
+
+<P>After a call to the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_geteffectinfo.htm"><B>IDirectInputDevice8::GetEffectInfo</B></A> method, an individual effect sets the DIEFT_FFFADE flag if fade is supported for that effect.
+</DD>
+
+<DT>DIDC_FFATTACK</DT>
+
+<DD>The force-feedback system supports the <A HREF="../../../Glossary/a.htm#attack_glos" CLASS="POPUP">attack</A> parameter for at least one effect. If the device does not support attack, the attack level and attack time members of the <A HREF="dienvelope.htm"><B>DIENVELOPE</B></A> structure are ignored by the device.
+
+<P>After a call to the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_geteffectinfo.htm"><B>IDirectInputDevice8::GetEffectInfo</B></A> method, an individual effect sets the DIEFT_FFATTACK flag if attack is supported for that effect.
+</DD>
+
+<DT>DIDC_HIDDEN</DT>
+
+<DD>Fictitious device created by a device driver so that it can generate keyboard and mouse events. Such devices are not normally enumerated by <A HREF="../Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A> or configured by <A HREF="../Ifaces/IDirectInput8/idirectinput8_configuredevices.htm"><B>IDirectInput8::ConfigureDevices</B></A>. </DD>
+
+<DT>DIDC_PHANTOM</DT>
+
+<DD>Placeholder for a device that might exist later. Phantom devices are by default not enumerated by <A HREF="../Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A>.</DD>
+
+<DT>DIDC_POLLEDDATAFORMAT</DT>
+
+<DD>At least one object in the current data format is polled, rather than interrupt-driven. For these objects, the application must explicitly call the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_poll.htm"><B>IDirectInputDevice8::Poll</B></A> method to obtain data.</DD>
+
+<DT>DIDC_POLLEDDEVICE</DT>
+
+<DD>At least one object on the device is polled, rather than interrupt-driven. For these objects, the application must explicitly call the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_poll.htm"><B>IDirectInputDevice8::Poll</B></A> method to obtain data. HID devices can contain a mixture of polled and nonpolled objects.</DD>
+
+<DT>DIDC_POSNEGCOEFFICIENTS</DT>
+
+<DD>The force-feedback system supports two coefficient values for conditions (one for the positive displacement of the axis and one for the negative displacement of the axis) for at least one condition. If the device does not support both coefficients, the negative coefficient in the <A HREF="dicondition.htm"><B>DICONDITION</B></A> structure is ignored.
+
+<P>After a call to the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_geteffectinfo.htm"><B>IDirectInputDevice8::GetEffectInfo</B></A> method, an individual condition sets the DIEFT_POSNEGCOEFFICIENTS flag if separate positive and negative coefficients are supported for that condition.
+</DD>
+
+<DT>DIDC_POSNEGSATURATION</DT>
+
+<DD>The force-feedback system supports a maximum <A HREF="../../../Glossary/s.htm#saturation_glos" CLASS="POPUP">saturation</A> for both positive and negative force output for at least one condition. If the device does not support both saturation values, the negative saturation in the <A HREF="dicondition.htm"><B>DICONDITION</B></A> structure is ignored.
+
+<P>After a call to the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_geteffectinfo.htm"><B>IDirectInputDevice8::GetEffectInfo</B></A> method, an individual condition sets the DIEFT_POSNEGSATURATION flag if separate positive and negative saturation are supported for that condition.
+</DD>
+
+<DT>DIDC_SATURATION</DT>
+
+<DD>The force-feedback system supports the <A HREF="../../../Glossary/s.htm#saturation_glos" CLASS="POPUP">saturation</A> of condition effects for at least one condition. If the device does not support saturation, the force generated by a condition is limited only by the maximum force that the device can generate.
+
+<P>After a call to the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_geteffectinfo.htm"><B>IDirectInputDevice8::GetEffectInfo</B></A> method, an individual condition sets the DIEFT_SATURATION flag if saturation is supported for that condition.
+</DD>
+
+<DT>DIDC_STARTDELAY</DT>
+
+<DD>The force-feedback system supports the start delay parameter for at least one effect. If the device does not support start delays, the <B>dwStartDelay</B> member of the <A HREF="dieffect.htm"><B>DIEFFECT</B></A> structure is ignored.</DD>
+</DL>
+</DD>
+
+<DT><B>dwDevType</B></DT>
+
+<DD>Device type specifier. This member can contain values identical to those in the <B>dwDevType</B> member of the <A HREF="dideviceinstance.htm"><B>DIDEVICEINSTANCE</B></A> structure.</DD>
+
+<DT><B>dwAxes</B></DT>
+
+<DD>Number of axes available on the device.</DD>
+
+<DT><B>dwButtons</B></DT>
+
+<DD>Number of buttons available on the device.</DD>
+
+<DT><B>dwPOVs</B></DT>
+
+<DD>Number of point-of-view controllers available on the device.</DD>
+
+<DT><B>dwFFSamplePeriod</B></DT>
+
+<DD>Minimum time between playback of consecutive raw force commands, in microseconds.</DD>
+
+<DT><B>dwFFMinTimeResolution</B></DT>
+
+<DD>Minimum time, in microseconds, that the device can resolve. The device rounds any times to the nearest supported increment. For example, if the value of <B>dwFFMinTimeResolution</B> is 1000, the device would round any times to the nearest millisecond.</DD>
+
+<DT><B>dwFirmwareRevision</B></DT>
+
+<DD>Firmware revision of the device.</DD>
+
+<DT><B>dwHardwareRevision</B></DT>
+
+<DD>Hardware revision of the device.</DD>
+
+<DT><B>dwFFDriverVersion</B></DT>
+
+<DD>Version number of the device driver. 
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>The semantics of version numbers are left to the manufacturer of the device. The only guarantee is that newer versions have larger numbers.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="dideviceinstance.htm"><B>DIDEVICEINSTANCE</B></A> </P>
+
+</BODY>
+</HTML>

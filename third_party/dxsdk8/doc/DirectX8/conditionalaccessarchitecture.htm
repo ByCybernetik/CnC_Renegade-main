@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Conditional Access Object Hierarchy</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="conditionalaccessarchitecture"></A><SUP></SUP>Conditional Access Object Hierarchy</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The following diagram shows the objects that support conditional access. Ovals represent collection objects. Each collection contains zero or more instances of its object type.</P>
+
+<P><IMG SRC="ca_objects.gif" ALT="Conditional Access Object Hierarchy " BORDER=0></P>
+
+<P>The application obtains the CA Manager from the active features collection on the Video Control. The CA Manager maintains several collections:
+
+<UL type=disc>
+	<LI>active policies</LI>
+
+	<LI>paid tolls</LI>
+
+	<LI>offers</LI>
+</UL>
+
+<P>In addition, the CA Manager holds the CA Request object that wraps the current tune request. The CA Request object contains a collection of denials, which is initially empty. To deny the request, a policy creates a denial and adds it to the collection. The request is denied if the collection contains at least one non-transient denial. The request also contains a collection of stream components. Each component has its own denials collection.</P>
+
+<P>Every denial has a tolls collection, which holds the tolls for that denial, and every toll has a denials collection, for secondary denials. These are created as needed at run time, so there is no infinite regress. Each offer also has a tolls collection.</P>
+
+<P>For information on the objects discussed in this topic, see the following:</P>
+
+<P class=blue><B>C++</B>
+
+<UL type=disc>
+	<LI><A HREF="conditionalaccessobjectscpp.htm">Conditional Access Objects</A></LI>
+
+	<LI><A HREF="conditionalaccessinterfaces.htm">Conditional Access Interfaces</A></LI>
+</UL>
+
+<P class=blue><B>Visual Basic and Script</B>
+
+<UL type=disc>
+	<LI><A HREF="conditionalaccessobjects.htm">Conditional Access Objects</A></LI>
+</UL>
+
+</BODY>
+</HTML>

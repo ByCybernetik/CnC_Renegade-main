@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseAllocator::SetNotify</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaseallocatorsetnotify"></A><SUP></SUP>CBaseAllocator::SetNotify</H3>
+
+<P>The <B>SetNotify</B> method is obsolete.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetNotify(
+</B>    <B>IMemAllocatorNotifyCallbackTemp</B> <I>*pNotify</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pNotify</I></P>
+
+<P class=indent>Pointer to an <B>IMemAllocatorNotifyCallbackTemp</B> interface, implemented by the caller.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method sepecifies a callback method to be called each time a sample is released.</P>
+
+<P>The <B>IMemAllocatorNotifyCallbackTemp </B>interface is no longer supported, but this method remains in the <B>CBaseAllocator</B> class for backward compatibility. You can find the interface definition in the file Axcore.idl; however, it is not recommended that you use it.</P>
+
+<P>This method sets the <A HREF="cbaseallocatorm_pnotify.htm"><B>CBaseAllocator::m_pNotify</B></A> member variable equal to <I>pNotify</I> and increments the reference count on the interface. If <B>m_pNotify</B> is non-NULL, the <A HREF="cbaseallocatorreleasebuffer.htm"><B>CBaseAllocator::ReleaseBuffer</B></A> method calls <B>IMemAllocatorNotifyCallbackTemp::NotifyRelease</B>. The call can occur in any context, so when you implement the <B>NotifyRelease</B> method, be careful not to make calls that could block. For example, limit the method to setting an event or posting a message for another thread.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaseallocatorclass.htm"><B>CBaseAllocator</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

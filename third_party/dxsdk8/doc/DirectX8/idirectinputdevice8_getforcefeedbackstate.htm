@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInputDevice8::GetForceFeedbackState</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinputdevice8_getforcefeedbackstate_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="GetForceFeedbackState (IDirectInputDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinputdevice8_getforcefeedbackstate_dinput"></A>IDirectInputDevice8::GetForceFeedbackState</H1>
+
+<P>Retrieves the state of the device's force-feedback system. </P>
+
+<PRE class=syntax><B>HRESULT GetForceFeedbackState(
+  LPDWORD</B><I> pdwOut  </I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pdwOut</I></DT>
+
+<DD>Location for flags that describe the current state of the device's force-feedback system.
+
+<P>The value is a combination of the following constants:
+
+
+<DL>
+<DT>DIGFFS_ACTUATORSOFF</DT>
+
+<DD>The device's force-feedback actuators are disabled.  If the device cannot report the actuator state, neither DIGFFS_ACTUATORSON nor DIGFFS_ACTUATORSOFF is returned.</DD>
+
+<DT>DIGFFS_ACTUATORSON</DT>
+
+<DD>The device's force-feedback actuators are enabled. If the device cannot report the actuator state, neither DIGFFS_ACTUATORSON nor DIGFFS_ACTUATORSOFF is returned.</DD>
+
+<DT>DIGFFS_DEVICELOST</DT>
+
+<DD>The device suffered an unexpected failure and is in an indeterminate state. It must be reset either by unacquiring and reacquiring the device, or by sending a DISFFC_RESET command.</DD>
+
+<DT>DIGFFS_EMPTY</DT>
+
+<DD>The device has no downloaded effects.</DD>
+
+<DT>DIGFFS_PAUSED</DT>
+
+<DD>Playback of all active effects has been paused.</DD>
+
+<DT>DIGFFS_POWEROFF</DT>
+
+<DD>The force-feedback system is not currently available. If the device cannot report the power state, neither DIGFFS_POWERON nor DIGFFS_POWEROFF is returned.</DD>
+
+<DT>DIGFFS_POWERON</DT>
+
+<DD>Power to the force-feedback system is currently available. If the device cannot report the power state, neither DIGFFS_POWERON nor DIGFFS_POWEROFF is returned.</DD>
+
+<DT>DIGFFS_SAFETYSWITCHOFF</DT>
+
+<DD>The safety switch is currently off; that is, the device cannot operate. If the device cannot report the state of the safety switch, neither DIGFFS_SAFETYSWITCHON nor DIGFFS_SAFETYSWITCHOFF is returned.</DD>
+
+<DT>DIGFFS_SAFETYSWITCHON</DT>
+
+<DD>The safety switch is currently on; that is, the device can operate. If the device cannot report the state of the safety switch, neither DIGFFS_SAFETYSWITCHON nor DIGFFS_SAFETYSWITCHOFF is returned.</DD>
+
+<DT>DIGFFS_STOPPED</DT>
+
+<DD>No effects are playing, and the device is not paused.</DD>
+
+<DT>DIGFFS_USERFFSWITCHOFF</DT>
+
+<DD>The user force-feedback switch is currently off; that is, the device cannot operate. If the device cannot report the state of the user force-feedback switch, neither DIGFFS_USERFFSWITCHON nor DIGFFS_USERFFSWITCHOFF is returned.</DD>
+
+<DT>DIGFFS_USERFFSWITCHON</DT>
+
+<DD>The user force-feedback switch is currently on; that is, the device can operate. If the device cannot report the state of the user force-feedback switch, neither DIGFFS_USERFFSWITCHON nor DIGFFS_USERFFSWITCHOFF is returned.</DD>
+</DL>
+
+
+<P>Applications should ignore any flags that are not currently defined.
+
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK.</P>
+
+<P>If the method fails, the return value can be one of the following error values:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_inputlost_dinput">DIERR_INPUTLOST</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notexclusiveacquired_dinput">DIERR_NOTEXCLUSIVEACQUIRED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notinitialized_dinput">DIERR_NOTINITIALIZED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_unsupported_dinput">DIERR_UNSUPPORTED</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>The device must be acquired at the exclusive cooperative level for this method to succeed.</P>
+
+<P class="note"><B>Note</B>&nbsp;&nbsp;When calling <B>GetForceFeedbackState</B>, it is possible for the state of the device returned to not match the expected state.  This might happen if commands recently sent by <B>SendForceFeedbackCommand</B> are still pending.  Wait a short time, then check the device state again.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

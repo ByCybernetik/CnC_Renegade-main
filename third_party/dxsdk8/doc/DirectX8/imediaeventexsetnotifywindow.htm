@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaEventEx::SetNotifyWindow</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediaeventexsetnotifywindow"></A><SUP></SUP>IMediaEventEx::SetNotifyWindow</H3>
+
+<P>The <B>SetNotifyWindow</B> method registers a window to process event notifications.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetNotifyWindow(
+</B>  <B>OAHWND</B> <I>hwnd</I><B>,</B>
+  <B>long</B> <I>lMsg</I><B>,</B>
+  <B>long</B> <I>lInstanceData</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>hwnd</I></P>
+
+<P class=indent>[in] Handle to the window, or NULL to stop receiving event messages. </P>
+
+<P class=dt><I>lMsg</I></P>
+
+<P class=indent>[in] Window message to be passed as the notification. </P>
+
+<P class=dt><I>lInstanceData</I></P>
+
+<P class=indent>[in] Value to be passed as the <I>lParam</I> parameter for the <I>lMsg</I> message. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful or E_INVALIDARG if the <I>hwnd</I> parameter is not a valid handle to a window.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method designates a window that will process event notifications. Whenever the Filter Graph Manager puts an event in the event queue, it will also post a message to the designated window. The <I>hwnd</I> parameter specifies the window, and the <I>lMsg</I> parameter specifies the message. The application should define a private window message for this purpose. The message's <I>lParam</I> parameter is set to the value of <I>lInstanceData</I>, and the <I>wParam</I> parameter is set to zero.</P>
+
+<P>When the window receives the message, it should call the <A HREF="imediaeventgetevent.htm"><B>IMediaEvent::GetEvent</B></A> method to retrieve the event. Events are asynchronous, so the queue might contain several events (or none). Call <B>GetEvent</B> repeatedly, until it returns an error code.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediaeventexinterface.htm"><B>IMediaEventEx</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Bump Mapping</TITLE>
+<META NAME="MS-HAID" CONTENT="bump_mapping_graphics"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="bump mapping [Graphics]">
+<META NAME="MS-HKWD" CONTENT="mapping [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="bump_mapping_graphics"></A>Bump Mapping</H3>
+
+<devlang value="cpp">
+<P>Bump mapping is a special form of specular or diffuse environment mapping that simulates the reflections of finely tessellated objects without requiring extremely high polygon counts. The following image, based on the <A HREF="../../Samples/CPP/bumpearth.htm">BumpEarth Sample</A>, demonstrates bump mapping effects.</P>
+</devlang>
+
+ 
+
+<P><IMG SRC="../../../../Art/bumpearth.gif" ALT="" BORDER=0></P>
+
+<P>The globe on the left is a sphere textured with an image of the Earth's surface, with a specular environment map applied. The globe on the right is exactly the same, but also has a bump map applied. The polygon count for the second globe is unchanged from that of the first globe.</P>
+
+<P>Bump mapping in Microsoft&reg; Direct3D&reg; can be accurately described as per-pixel texture coordinate perturbation of specular or diffuse environment maps, because you provide information about the contour of the bump map in terms of delta values, which the system applies to the <I>u</I> and <I>v</I> texture coordinates of an environment map in the next texture stage. The delta values are encoded in the pixel format of the bump map surface. For more information, see <A HREF="bumpMapPixelFormats.htm">Bump Map Pixel Formats</A>.</P>
+
+<P>The BumpEarth sample uses a height map to store contour data. When the sample starts, it processes the pixels in the height map to compute the appropriate <I>u</I> and <I>v</I> delta values, based on the relative height of each pixel to the four neighboring pixels. </P>
+
+<devlang value="cpp">
+<P class=note>Direct3D does not natively support height maps; they are merely a convenient format in which to store and visualize contour data. The preceding image is based on the height map used by the BumpEarth sample to produce the bump map it supplies to Direct3D. and is included here for descriptive purposes. Your application can store contour information in any format, or even generate a procedural bump map, as the <A HREF="../../Samples/CPP/bumpwaves.htm">BumpWaves Sample</A> does.</P>
+</devlang>
+
+ 
+
+<P>This is the height map image that the BumpEarth sample uses to compute the delta values encoded in the pixel format of the bump map texture.</P>
+
+<P><IMG SRC="../../../../Art/height_map.gif" ALT="" BORDER=0></P>
+
+<P>Bump mapping relies completely on multiple texture blending services, and requires that the device support at least two blending stages&mdash;one for the bump map and another for an environment map. A minimum of three texture blending stages are required to apply a base texture map, the most common case. The following figure shows the relationships between the base texture, the bump map, and the environment map in the texture blending cascade.</P>
+
+<P><IMG SRC="../../../../Art/bumpmap_tcascade.gif" ALT="" BORDER=0></P>
+
+<P>You must prepare the texture stages appropriately to enable bump mapping. This task is the topic of <A HREF="UsingBumpMapping.htm#d3drs_configuring_bump_mapping_parameters_graphics">Configuring Bump Mapping Parameters</A>. </P>
+
+
+<P>This section provides information about performing bump mapping with Microsoft&reg; Direct3D&reg;. The following topics introduce bump mapping, identify and define its key concepts, and provide details about how you can use bump-mapping in your applications.</P>
+
+<UL>
+
+	<LI><A HREF="BumpMapPixelFormats.htm">Bump Map Pixel Formats</A></LI>
+
+	<LI><A HREF="BumpMappingFormulas.htm">Bump Mapping Formulas</A></LI>
+
+	<LI><A HREF="UsingBumpMapping.htm">Using Bump Mapping</A></LI>
+</UL>
+
+</BODY>
+</HTML>

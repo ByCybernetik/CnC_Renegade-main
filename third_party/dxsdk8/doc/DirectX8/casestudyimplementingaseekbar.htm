@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Case Study: Implementing a Seek Bar</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="casestudyimplementingaseekbar"></A><SUP></SUP>Case Study: Implementing a Seek Bar</H1>
+
+<P>This section describes how to implement a seek bar for a media-player application. The seek bar is implemented as a trackbar control.</P>
+
+<P>When the application starts, initialize the trackbar:</P>
+
+<PRE class=syntax><CODE>HWND hTrack = GetDlgItem(hwnd, IDC_SLIDER1);
+EnableWindow(hTrack, FALSE);
+SendMessage(hTrack, TBM_SETRANGE, TRUE, MAKELONG(0, 100));
+</CODE></PRE>
+
+<P>The trackbar is disabled until the user opens a media file. The trackbar range is from 0 to 100. The application converts from media time to a percentage of the file duration. For example, trackbar position "50" always corresponds to the middle of the file. (An alternate approach would be setting the trackbar's maximum range to the duration of the file. However, media time is a 64-bit integer, and trackbar ranges are limited to 32 bits.)</P>
+
+<P>When the user opens a file, the application builds a file-playback graph. It queries the filter graph manager for the <B>IMediaSeeking</B> interface (not shown). The application then checks whether the graph can seek and whether it can retrieve the file duration. If the graph supports both of these capabilities, the application retrieves the duration and enables the trackbar:</P>
+
+<PRE class=syntax><CODE>REFERENCE_TIME g_rtTotalTime;
+DWORD caps = AM_SEEKING_CanSeekAbsolute | AM_SEEKING_CanGetDuration; 
+
+if (pSeek &amp;&amp; S_OK == pSeek-&gt;CheckCapabilities(&amp;caps)) 
+{
+    pSeek-&gt;GetDuration(&amp;g_rtTotalTime);
+    EnableWindow(hTrack, TRUE);
+}
+</CODE></PRE>
+
+<P>When the user issues a "Play" command, the application runs the graph. It also starts a timer event that periodically updates the trackbar position. As each timer event is activated, the timer callback retrieves the current playback position and sets the trackbar accordingly:</P>
+
+<PRE class=syntax><CODE>#define TICKLEN 100   // Tick length (frequency of trackbar update).
+MMRESULT wTimerID;
+
+void CALLBACK MediaTimer(UINT wTimerID, UINT msg, 
+    DWORD dwUser, DWORD dw1, DWORD dw2) 
+{ 
+    REFERENCE_TIME rtNow;
+    pSeek-&gt;GetCurrentPosition(&amp;rtNow);
+    long sliderTick = (long)((rtNow * 100) / g_rtTotalTime);
+    SendMessage( hScroll, TBM_SETPOS, TRUE, sliderTick );
+} 
+
+void OnUserPlay()
+{
+    pGraph-&gt;Run();
+    if(wTimerID)        // Is timer event pending?
+    {                
+        timeKillEvent(wTimerID);  // Cancel the timer.
+        wTimerID = 0;
+    }
+    wTimerID = timeSetEvent(TICKLEN, 50, MediaTimer, NULL, TIME_PERIODIC);
+}
+</CODE></PRE>
+
+<P>When the user stops or pauses the graph, the application cancels the timer event.</P>
+
+<P>When the user drags or clicks the trackbar control, the application receives a WM_HSCROLL event. The low word of the <I>wParam</I> parameter is the trackbar notification message. The relevant messages are TB_ENDTRACK, which is sent at the end of the trackbar action, and TB_THUMBTRACK, which is sent continuously while the user drags the trackbar.</P>
+
+<P>The following function handles both messages:</P>
+
+<PRE class=syntax><CODE>void HandleTrackbar(HWND hTrackbar, short int userReq)
+{
+// If the file is not seekable, the trackbar is disabled. 
+// Therefore, seeking is valid here.
+
+    static OAFilterState state;
+    static BOOL bStartOfScroll = TRUE;
+
+    if (userReq == TB_ENDTRACK || userReq == TB_THUMBTRACK)
+    {
+        DWORD Position  = SendMessage(hTrackbar, TBM_GETPOS, 0, 0);
+
+        // Pause when the scroll action begins.
+        if (bStartOfScroll) 
+        {       
+            pControl-&gt;GetState(10, &amp;state);
+            bStartOfScroll = FALSE;
+            pControl-&gt;Pause();
+        }
+        
+        // Update the position continuously.
+        REFERENCE_TIME newTime = (g_rtTotalTime * Position) / 100;
+        pSeek-&gt;SetPositions(&amp;newTime, AM_SEEKING_AbsolutePositioning,
+            NULL, AM_SEEKING_NoPositioning);
+
+        // Restore the state at the end.
+        if (userReq == TB_ENDTRACK)
+        {
+            if (state == State_Stopped)
+                pControl-&gt;Stop();
+            else if (state == State_Running) 
+                pControl-&gt;Run();
+            bStartOfScroll = TRUE;
+        }
+    }
+}
+</CODE></PRE>
+
+<P>In order to seek smoothly while the user drags the trackbar, the function pauses the graph until the user releases the trackbar. If the graph was running, paused mode prevents the graph from continuing to play while the user is dragging the control. If the graph was stopped, paused mode ensures that the video window is updated. On receiving the TB_ENDTRACK message, the function restores the graph to its original state.</P>
+
+</BODY>
+</HTML>

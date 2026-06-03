@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Cooperative Levels</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_cooperative_levels_dxaudio"></A><SUP></SUP>Cooperative Levels</H3>
+
+<P>Because Windows is a multitasking environment, more than one application can be working with a device driver at any one time. Through the use of cooperative levels, DirectX makes sure that each application does not gain access to the device in the wrong way or at the wrong time. Each DirectSound application has a cooperative level that determines the extent to which it is allowed to access the device.</P>
+
+<P>After creating a DirectSound object, you must set the cooperative level for the device by using the <A HREF="_dx_idirectsound8_setcooperativelevel_dxaudio.htm"><B>IDirectSound8::SetCooperativeLevel</B></A> method before you can play sounds. </P>
+
+<P>The following example sets the cooperative level for the DirectSound device represented by the <A HREF="_dx_idirectsound8_dxaudio.htm"><B>IDirectSound8</B></A> interface at <I>lpDirectSound</I>. The <I>hwnd</I> parameter is the handle to the application window. </P>
+
+<PRE class=syntax><CODE>HRESULT hr = lpDirectSound-&gt;SetCooperativeLevel(hwnd, DSSCL_PRIORITY);
+</CODE></PRE>
+
+<P>DirectSound defines three cooperative levels for sound devices, represented by the values DSSCL_NORMAL, DSSCL_PRIORITY, and DSSCL_WRITEPRIMARY.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The DSSCL_EXCLUSIVE cooperative level available in versions earlier than DirectX 8.0 is obsolete. It is no longer possible for a DirectX application to mute other applications. Applications that request the exclusive level are granted the priority level instead.</P>
+
+
+
+<H3><A NAME="_dx_normal_cooperative_level_dxaudio"></A>Normal Cooperative Level</H3>
+
+<P>At the normal cooperative level, the application cannot set the format of the <nobr><a ID="PopUp" HREF="#directxaudio:primary_buffer" CLASS="PopLink"><U>primary buffer</U></a></nobr>, write to the primary buffer, or compact the on-board memory of the device. All applications at this cooperative level use a primary buffer format of 22 kHz, stereo sound, and 8-bit samples, so that the device can switch between applications as smoothly as possible. </P>
+
+
+
+<H3><A NAME="_dx_priority_cooperative_level_dxaudio"></A>Priority Cooperative Level</H3>
+
+<P>When using a DirectSound device with the priority cooperative level, the application has first rights to hardware resources, such as hardware mixing, and can set the format of the primary sound buffer and compact the on-board memory of the device.</P>
+
+<P>Game applications should use the priority cooperative level in almost all circumstances. This level gives the most robust behavior while allowing the application control over sampling rate and bit depth. The priority cooperative level also allows audio from other applications, such as IP telephony, to be heard along with the audio from the game. </P>
+
+
+
+<H3><A NAME="_dx_write_primary_cooperative_level_dxaudio"></A>Write-primary Cooperative Level</H3>
+
+<P>The highest cooperative level is write-primary. When using a DirectSound device with this cooperative level, your application has direct access to the primary sound buffer. In this mode, the application must write directly to the primary buffer. Secondary buffers cannot be played while this is happening.</P>
+
+<P>An application must be set to the write-primary level in order to obtain direct write access to the audio samples in the primary buffer. If the application is not set to this level, then all calls to the <A HREF="_dx_idirectsoundbuffer8_lock_dxaudio.htm"><B>IDirectSoundBuffer8::Lock</B></A> method will fail.</P>
+
+<P>When your application is set to the write-primary cooperative level and gains the foreground, all secondary buffers for other applications are stopped and marked as lost. When your application in turn moves to the background, its primary buffer is marked as lost and must be restored when the application again moves to the foreground. For more information, see <A HREF="_dx_buffer_management_dxaudio.htm">Buffer Management</A>.</P>
+
+<P>You cannot set the write-primary cooperative level if a DirectSound driver is not present on the user's system. To determine whether this is the case, call the <A HREF="_dx_idirectsound8_getcaps_dxaudio.htm"><B>IDirectSound8::GetCaps</B></A> method and check for the <B>DSCAPS</B>_EMULDRIVER flag in the <A HREF="_dx_dscaps_dxaudio.htm"><B>DSCAPS</B></A> structure.</P>
+
+<P>For more information, see <A HREF="_dx_writing_to_the_primary_buffer_dxaudio.htm">Writing to the Primary Buffer</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>D3DCLIPSTATUS8</TITLE>
+<META NAME="MS-HAID" CONTENT="d3dclipstatus8_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Structures (Graphics)">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3dclipstatus8_graphics"></A>D3DCLIPSTATUS8</H1>
+
+<P>Describes the current clip status. </P>
+
+<PRE class=syntax>typedef struct _D3DCLIPSTATUS8 {
+   DWORD ClipUnion;
+   DWORD ClipIntersection;
+} D3DCLIPSTATUS8;
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>ClipUnion</B></DT>
+
+<DD>Clip union flags that describe the current clip status. This member can be one or more of the following flags.
+
+<DL>
+<DT>D3DCS_ALL</DT>
+
+<DD>Combination of all clip flags.</DD>
+
+<DT>D3DCS_BACK </DT>
+
+<DD>All vertices are clipped by the back plane of the <A HREF="../../../../../Glossary/v.htm#viewing_frustum_glos" CLASS="POPUP">viewing frustum</A>. </DD>
+
+<DT>D3DCS_BOTTOM </DT>
+
+<DD>All vertices are clipped by the bottom plane of the viewing frustum. </DD>
+
+<DT>D3DCS_FRONT </DT>
+
+<DD>All vertices are clipped by the front plane of the viewing frustum. </DD>
+
+<DT>D3DCS_LEFT </DT>
+
+<DD>All vertices are clipped by the left plane of the viewing frustum. </DD>
+
+<DT>D3DCS_RIGHT </DT>
+
+<DD>All vertices are clipped by the right plane of the viewing frustum. </DD>
+
+<DT>D3DCS_TOP </DT>
+
+<DD>All vertices are clipped by the top plane of the viewing frustum. </DD>
+
+<DT>D3DCS_PLANE0 through D3DCS_PLANE5 </DT>
+
+<DD>Application-defined clipping planes. </DD>
+</DL>
+</DD>
+
+<DT><B>ClipIntersection</B></DT>
+
+<DD>Clip intersection flags that describe the current clip status. This member can take the same flags as <B>ClipUnion</B>.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+<p>When clipping is enabled during vertex processing (by <A HREF="../Interfaces/IDirect3DDevice8/ProcessVertices.htm">ProcessVertices</A>, <A HREF="../Interfaces/IDirect3DDevice8/DrawPrimitive.htm">DrawPrimitive</A>, or other drawing functions), Microsoft&reg; Direct3D&reg; computes a clip code for every vertex. The clip code is a combination of D3DCS_* bits. When a vertex is outside a particular clipping plane, the corresponding bit is set in the clipping code. Direct3D maintains the clip status using D3DClipStatus8, which has <I>ClipUnion</i> and <i>ClipIntersection members</i>. ClipUnion is a bitwise "OR" of all vertex clip codes and ClipIntersection is a bitwise "AND" of all vertex clip codes. Initial values are zero for ClipUnion and 0xFFFFFFFF for ClipIntersection. When D3DRS_CLIPPING is set to FALSE, ClipUnion and ClipIntersection are set to zero. Direct3D updates the clip status during drawing calls. To compute clip status for a particular object, set ClipUnion and ClipIntersection to their initial value and continue drawing.</p>
+
+<p>Clip status is not updated by DrawRectPatch and DrawTriPatch because there is no software emulation for them.</p>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8types.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../Interfaces/IDirect3DDevice8/getclipstatus.htm"><B>IDirect3DDevice8::GetClipStatus</B></A>, <A HREF="../Interfaces/IDirect3DDevice8/setclipstatus.htm"><B>IDirect3DDevice8::SetClipStatus</B></A> </P>
+
+</BODY>
+</HTML>

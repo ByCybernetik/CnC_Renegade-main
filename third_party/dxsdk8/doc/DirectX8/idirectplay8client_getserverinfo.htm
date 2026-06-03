@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Client::GetServerInfo</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8client_getserverinfo_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="GetServerInfo (IDirectPlay8Client) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8client_getserverinfo_dplay"></A>IDirectPlay8Client::GetServerInfo</H1>
+
+<P>Retrieves the data set for the server set by the call to the <A HREF="../IDirectPlay8Server/idirectplay8server_setserverinfo.htm"><B>IDirectPlay8Server::SetServerInfo</B></A> method.</P>
+
+<PRE class=syntax><B>HRESULT GetServerInfo(
+DPN_PLAYER_INFO *const</B> <I>pdpnPlayerInfo</I>,
+<B>DWORD *const</B> <I>pdwSize</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pdpnPlayerInfo</I></DT>
+
+<DD>[out] Pointer to a <A HREF="../../Structs/dpn_player_info.htm"><B>DPN_PLAYER_INFO</B></A> structure to be filled with the server's information. If <I>pdwSize</I> is not set to NULL, you must set <I>pdpnPlayerInfo.</I>dwSize to the size of a <B>DPN_PLAYER_INFO</B> structure.</DD>
+
+<DT><I>pdwSize</I></DT>
+
+<DD>[out] Pointer to a variable of type <B>DWORD</B> that contains the size of the data, in bytes, returned in the <I>pdpnPlayerInfo </I>parameter. If this value is too small, the method returns DPNERR_BUFFERTOOSMALL, and this parameter is set to the required size of the buffer.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Reserved. Must be set to 0.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_buffertoosmall_dplay">DPNERR_BUFFERTOOSMALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Call this method after the client receives a DPN_MSGID_SERVER_INFO message, indicating that the server has updated its information.</P>
+
+<P>Microsoft&reg; DirectPlay&reg; returns the <B>DPN_PLAYER_INFO</B> structure and the pointers assigned to the structure's <B>pwszName</B> and <B>pvData</B> members in a contiguous buffer. If the two pointers were set, you must have allocated enough memory for the structure, plus the two pointers. The most robust way to use this method is to first call it with <I>pdwSize</I> set to NULL. When the method returns, <I>pdwSize </I>will point to the correct value. Use that value to allocate memory for your structure and call the method a second time to retrieve the information.</P>
+
+<P>When the method returns, the <B>dwInfoFlags</B> member of the <B>DPN_PLAYER_INFO</B> structure will always have the DPNINFO_DATA and DPNINFO_NAME flags set, even if the corresponding pointers are set to NULL. These flags are used when calling <B>IDirectPlay8Server::SetServerInfo</B>,<B> </B>to notify DirectPlay of which values have changed.</P>
+
+<P>Transmission of nonstatic information should be handled with the <B>IDirectPlay8Server::SendTo</B> method because of the high cost of using the <B>IDirectPlay8Server::SetServerInfo</B> method.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

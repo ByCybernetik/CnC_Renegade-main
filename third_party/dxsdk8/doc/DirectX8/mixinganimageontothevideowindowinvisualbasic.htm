@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Mixing an Image Onto the Video Window in Visual Basic</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="mixinganimageontothevideowindowinvisualbasic"></A><SUP></SUP>Mixing an Image Onto the Video Window in Visual Basic</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>This section describes how to display an alpha-blended image over the Video Control's video image. Internally, the Video Control uses the Video Mixing Renderer Filter (VMR). After you call the <B>View</B> method on the Video Control to build the filter graph, the <A HREF="vidctlvideorendereractive.htm"><B>MSVidCtl.VideoRendererActive</B></A> property holds a reference to an <A HREF="msvidvideorenderer.htm"><B>MSVidVideoRenderer</B></A> device object, which controls the VMR. </P>
+
+<P>First obtain an <B>IPictureDisp</B> object to use as the image. For example, you can load an image file, or capture a frame from the Video Control:</P>
+
+<PRE class=syntax><CODE>Dim iPic As IPictureDisp
+' Load an image.
+Set iPic = LoadPicture("MyPicture.gif")
+' ... or capture a frame.
+Set iPic = VideoControl.VideoRendererActive.Capture
+</CODE></PRE>
+
+<P>Set the <A HREF="vidvideorenderermixerbitmappositionrect.htm"><B>MSVidVideoRenderer.MixerBitmapPositionRect</B></A> property to specify the position of the image as it will appear on the Video Control window. The default position is the entire window. The following example places the image in the upper-left corner of the window:</P>
+
+<PRE class=syntax><CODE>ScaleMode = 3 ' pixels
+Dim iVid As MSVidVideoRenderer
+Set iVid = gTV.VideoRendererActive
+iVid.MixerBitmapPositionRect.Top = 0
+iVid.MixerBitmapPositionRect.Left = 0
+iVid.MixerBitmapPositionRect.Height = VideoControl.Height / 2
+iVid.MixerBitmapPositionRect.Width = VideoControl.Width / 2
+iVid.MixerBitmapPositionRect = rect
+</CODE></PRE>
+
+<P>The <B>MixerBitmapPositionRect</B> property is an <A HREF="imsvidrectobjectvb.htm"><B>IMSVidRect</B></A> object, which represents a rectangle. This example modifies the rectangle's coordinates in place. Note that if you set a reference to the <B>MixerBitmapPositionRect</B> property, the property returns a <I>copy</I> of the original rectangle. Modifying the copy does not change the original rectangle. For example:</P>
+
+<PRE class=syntax><CODE>Dim rect As IMSVidRect
+Set rect = VideoControl.VideoRendererActive.MixerBitmapPositionRect
+' This is a copy of the rectangle!
+rect.Height = VideoControl.Height / 2
+rect.Width = VideoControl.Width / 2
+' To modify the original, put the copy back into the property: 
+VideoControl.VideoRendererActive.MixerBitmapPositionRect = rect
+</CODE></PRE>
+
+<P>The rectangle coordinates are in pixels, not twips, so call the <B>ScaleMode</B> function before retrieving the Video Control's <B>Height</B> and <B>Width</B> properties.</P>
+
+<P>Finally, specify the desired opacity and the image by setting the <A HREF="vidvideorenderermixerbitmapopacity.htm"><B>MSVidVideoRenderer.MixerBitmapOpacity</B></A> and <A HREF="vidvideorenderermixerbitmap.htm"><B>MSVidVideoRenderer.MixerBitmap</B></A> properties:</P>
+
+<PRE class=syntax><CODE>iVid.MixerBitmapOpacity = 80
+iVid.MixerBitmap = iPic
+</CODE></PRE>
+
+<P>Opacity is expressed as a percentage from 0 to 100. You can set all three properties at once using the <A HREF="vidvideorenderersetupmixerbitmap.htm"><B>MSVidVideoRenderer.SetupMixerBitmap</B></A> method: </P>
+
+<PRE class=syntax><CODE>VideoControl.VideoRendererActive.SetupMixerBitmap iPic, 80, rect
+</CODE></PRE>
+
+</BODY>
+</HTML>

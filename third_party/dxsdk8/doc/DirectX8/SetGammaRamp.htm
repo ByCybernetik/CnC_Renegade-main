@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3DDevice8::SetGammaRamp</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3ddevice8_setgammaramp_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+
+<META NAME="MS-HKWD" CONTENT="SetGammaRamp (IDirect3DDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3ddevice8_setgammaramp_graphics"></A>IDirect3DDevice8::SetGammaRamp</H1>
+
+<P>Sets the gamma correction ramp for the implicit swap chain.</P>
+
+<PRE class=syntax><B>void SetGammaRamp(
+  DWORD</B><I> Flags</I><B>,</B>
+<B>  CONST D3DGAMMARAMP*</B><I> pRamp</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>Flags</I></DT>
+
+<DD>[in] Indicates whether correction should be applied. Gamma correction results in a more consistent display, but can incur processing overhead and should not be used frequently. Short-duration effects such as flashing the whole screen red should not be calibrated, but long-duration gamma changes should be calibrated. One of the following values can be set.
+
+<DL>
+<DT>D3DSGR_CALIBRATE</DT>
+
+<DD>If a gamma calibrator is installed, the ramp will be modified before being sent to the device to account for the system and monitor response curves.
+
+<P>If a calibrator is not installed, the ramp will be passed directly to the device.
+</DD>
+
+<DT>D3DSGR_NO_CALIBRATION</DT>
+
+<DD>No gamma correction is applied. The supplied gamma table is transferred directly to the device.</DD>
+</DL>
+</DD>
+
+<DT><I>pRamp</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Structures/d3dgammaramp.htm"><B>D3DGAMMARAMP</B></A> structure, representing the gamma correction ramp to be set for the implicit swap chain. 
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>None.</P>
+
+<H4>Remarks</H4>
+
+<P>There is always at least one swap chain (the implicit swap chain) for each device, because Microsoft&reg; Direct3D&reg; has one swap chain as a property of the device. </P>
+
+<P>Because the gamma ramp is a property of the swap chain, the gamma ramp may be applied when the swap chain is windowed. </P>
+
+<P>The gamma ramp takes effect immediately. No wait for VSYNC is performed.</P>
+
+<P>If the device does not support gamma ramps in the swap chain's current presentation mode (full-screen or windowed), no error return is given. Applications can check the D3DCAPS2_FULLSCREENGAMMA and D3DCAPS2_CANCALIBRATEGAMMA capability bits in the <B>Caps2</B> member of the <B>D3DCAPS8</B> structure to determine the capabilities of the device and whether a calibrator is installed.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../IDirect3DSwapChain8/idirect3dswapchain8.htm"><B>IDirect3DSwapChain8</B></A>, <A HREF="getgammaramp.htm"><B>IDirect3DDevice8::GetGammaRamp</B></A></P>
+
+</BODY>
+</HTML>

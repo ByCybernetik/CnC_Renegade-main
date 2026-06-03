@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Capturing State Blocks</TITLE>
+<META NAME="MS-HAID" CONTENT="capturing_state_blocks_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="State blocks">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="capturing_state_blocks_graphics"></A>Capturing State Blocks</H4>
+
+<devlang value="cpp">
+<P>The <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/capturestateblock.htm"><B>IDirect3DDevice8::CaptureStateBlock</B></A> method updates the values within an existing state block to reflect the current state of the device. The method accepts a single parameter, <I>Token</I>, that identifies the state block that will receive the current state of the device if the call succeeds. </P>
+
+<P>The <B>CaptureStateBlock</B> method is especially useful to update a state block that your application has already recorded to include slightly different state settings. To do so, apply the existing state block, change the necessary settings, then capture the state of the system back to the state block, as shown in the following code example.</P>
+
+<PRE>// The token variable contains a handle to a device-state block for 
+// a previously recorded set of device states.
+
+// Set the current state block.
+d3dDevice-&gt;ApplyStateBlock(token);
+
+// Change device states as needed.
+.
+.
+.
+
+// Capture the modified device state data back to the existing block.
+d3dDevice-&gt;CaptureStateBlock(token);
+</PRE>
+
+<P>The <B>CaptureStateBlock</B> method doesn't capture the entire state of the device; it only updates the values for the states already in the state block. For example, imagine a state block that contains the two operations shown in the following code example.</P>
+
+<PRE>d3dDevice-&gt;SetRenderState(D3DRS_SHADEMODE, D3DSHADE_GOURAUD);
+d3dDevice-&gt;SetTexture(0, pTexture);
+ </PRE>
+</devlang>
+
+ 
+
+
+<P>If your application changed either of these settings since the state block was originally recorded, the <B>CaptureStateBlock</B> method will update the states within the block&mdash;and only those states&mdash;to their new values.</P>
+
+</BODY>
+</HTML>

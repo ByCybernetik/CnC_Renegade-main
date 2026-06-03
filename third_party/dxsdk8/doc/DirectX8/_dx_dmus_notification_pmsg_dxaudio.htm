@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_NOTIFICATION_PMSG</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_notification_pmsg_dxaudio"></A><SUP></SUP>DMUS_NOTIFICATION_PMSG</H1>
+
+<P>The <B>DMUS_NOTIFICATION_PMSG</B> structure contains message data for a notification.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>typedef struct DMUS_NOTIFICATION_PMSG {
+  DMUS_PMSG_PART
+  GUID guidNotificationType;
+  DWORD  dwNotificationOption;
+  DWORD  dwField1;
+  DWORD  dwField2;
+} DMUS_NOTIFICATION_PMSG;
+</CODE></B></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>DMUS_PMSG_PART</B></P>
+
+<P class=indent>Macro for common message members. See <A HREF="_dx_dmus_pmsg_dxaudio.htm"><B>DMUS_PMSG</B></A>.</P>
+
+<P class=dt><B>guidNotificationType</B></P>
+
+<P class=indent>Identifier of the notification type. The following types are defined.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=51%><B>Value</B></TD>
+<TD class=blue width=49%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>GUID_NOTIFICATION_CHORD</TD>
+<TD width=49%>Chord change.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>GUID_NOTIFICATION_COMMAND</TD>
+<TD width=49%>Command event.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>GUID_NOTIFICATION_MEASUREANDBEAT</TD>
+<TD width=49%>Measure and beat event. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>GUID_NOTIFICATION_PERFORMANCE</TD>
+<TD width=49%>Performance event, further defined in <B>dwNotificationOption</B>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>GUID_NOTIFICATION_RECOMPOSE</TD>
+<TD width=49%>A track has been recomposed. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>GUID_NOTIFICATION_SEGMENT</TD>
+<TD width=49%>Segment event, further defined in <B>dwNotificationOption</B>.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwNotificationOption</B></P>
+
+<P class=indent>Identifier of the notification subtype. If the notification type is GUID_NOTIFICATION_SEGMENT, this member can contain one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_NOTIFICATION_SEGABORT</TD>
+<TD width=50%>The segment was stopped prematurely, or was removed from the primary segment queue.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_NOTIFICATION_SEGALMOSTEND</TD>
+<TD width=50%>The segment has reached the end minus the <A HREF="_dx_prepare_time_dxaudio.htm">Prepare Time</A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_NOTIFICATION_SEGEND</TD>
+<TD width=50%>The segment has ended.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_NOTIFICATION_SEGLOOP</TD>
+<TD width=50%>The segment has looped.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_NOTIFICATION_SEGSTART</TD>
+<TD width=50%>The segment has started.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent>If the notification type is GUID_NOTIFICATION_COMMAND, this member can contain one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_NOTIFICATION_GROOVE</TD>
+<TD width=50%><nobr><a ID="PopUp" HREF="#directxaudio:groove_level" CLASS="PopLink"><U>Groove level</U></a></nobr> change.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_NOTIFICATION_EMBELLISHMENT</TD>
+<TD width=50%>Embellishment command (intro, fill, break, or end).</TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent>If the notification type is GUID_NOTIFICATION_PERFORMANCE, this member can contain one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=52%><B>Value</B></TD>
+<TD class=blue width=48%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=52%>DMUS_NOTIFICATION_MUSICALMOSTEND</TD>
+<TD width=48%>The currently playing primary segment has reached the end minus the prepare time, and no more primary segments are cued to play. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=52%>DMUS_NOTIFICATION_MUSICSTARTED</TD>
+<TD width=48%>Playback has started.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=52%>DMUS_NOTIFICATION_MUSICSTOPPED</TD>
+<TD width=48%>Playback has stopped.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent>If the notification type is GUID_NOTIFICATION_MEASUREANDBEAT, this member contains DMUS_NOTIFICATION_MEASUREBEAT. No other subtypes are defined.</P>
+
+<P class=indent>If the notification type is GUID_NOTIFICATION_CHORD, this member contains DMUS_NOTIFICATION_CHORD. No other subtypes are defined.</P>
+
+<P class=indent>If the notification type is GUID_NOTIFICATION_RECOMPOSE, this member contains DMUS_NOTIFICATION_RECOMPOSE. No other subtypes are defined.</P>
+
+<P class=dt><B>dwField1</B></P>
+
+<P class=indent>Extra data specific to the type of notification. For GUID_NOTIFICATION_MEASUREANDBEAT notifications, this member returns the beat number within the measure. </P>
+
+<P class=dt><B>dwField2</B></P>
+
+<P class=indent>Extra data specific to the type of notification. Reserved for future or application-defined use.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>For most notifications, the <B>punkUser</B> member (see <A HREF="_dx_dmus_pmsg_dxaudio.htm"><B>DMUS_PMSG</B></A>) contains the <B>IUnknown</B> pointer of the segment state. This is especially useful in the cases of chords and commands, in which you can query for the <A HREF="_dx_idirectmusicsegmentstate8_dxaudio.htm"><B>IDirectMusicSegmentState8</B></A> interface, call <A HREF="_dx_idirectmusicsegmentstate8_getsegment_dxaudio.htm"><B>IDirectMusicSegmentState8::GetSegment</B></A> to get the <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> pointer, and then call the <A HREF="_dx_idirectmusicsegment8_getparam_dxaudio.htm"><B>IDirectMusicSegment8::GetParam</B></A> method to get the chord or command at the time given in the notification message's <B>mtTime</B> member.</P>
+
+<P>For notifications of type GUID_NOTIFICATION_PERFORMANCE, the <B>punkUser</B> member is always NULL.</P>
+
+<P>Applications can define their own notification message types and subtypes and use <B>dwField1</B> and <B>dwField2</B> for extra data. Such custom notification messages can be allocated and sent like any other message. Application-defined tracks can send messages of a particular type after the GUID (<B>guidNotificationType)</B> has been handed to <A HREF="_dx_idirectmusictrack8_addnotificationtype_dxaudio.htm"><B>IDirectMusicTrack8::AddNotificationType</B></A>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_sendpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::SendPMsg</B></A> </LI>
+
+	<LI><A HREF="_dx_notification_and_event_handling_dxaudio.htm">Notification and Event Handling</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>vs</TITLE>
+<META NAME="MS-HAID" CONTENT="vs_graphicsd3dx"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="vs">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>vertex shader versions 1.0, 1.1</B>)</TD></TR>
+</TABLE>
+<H1><A NAME="vs_graphicsd3dx"></A>vs</H1>
+
+<P>Provides a method to specify the type and version of the shader code.</P>
+
+<PRE class=syntax>vs.<I>mainVer</I>.<I>subVer</I>
+</PRE>
+
+<H4>Registers</H4>
+
+<DL>
+<DT><B>mainVer</B></DT>
+
+<DD>Main version number of the vertex shader.</DD>
+
+<DT><B>subVer</B></DT>
+
+<DD>Sub version number of the vertex shader.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>This instruction is required to be at the beginning of all vertex shaders.</P>
+
+<H4>Example</H4>
+
+<PRE>
+This example illustrates an example shader file.
+
+// shader file
+vs.1.0			    ; declare version number
+m4x4 oPos, v0, c0	; transform vertices by view/projection matrix
+mov oD0, c4		    ; output constant color
+
+<P>The output vertex color is green and is shown below.</P> 
+<IMG SRC="../../../../../Art/VSc4.jpg"></IMG>
+
+// Additional code is required to initialize the constant registers
+// as shown below.
+
+D3DXMATRIX mat, matView, matProj;
+D3DXMatrixMultiply(&mat, &matView, &matProj);
+D3DXMatrixTranspose(&mat, &mat);
+// set C0 with the view and projection matrix
+m_pd3dDevice->SetVertexShaderConstant(0, &mat, 4);
+
+// set register c4
+float colorGreen[4] = {0, 1, 0, 0};
+m_pd3dDevice->SetVertexShaderConstant(4, &colorGreen, 1);
+
+// The first SetVertexShaderConstant method binds the C0 register with the first 
+// row of the view/projection matrix (rows 2, 3 and 4 are bound to registers C2, C3 and 
+// c4 also). The m4x4 instruction (in the shader file) loads the data.
+// The second SetVertexShaderConstant method binds the C4 register with 
+// the color green.
+</PRE>
+
+</BODY>
+</HTML>

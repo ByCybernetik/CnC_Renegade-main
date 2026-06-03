@@ -1,0 +1,115 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaLocator::FindMediaFile</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imedialocatorfindmediafile"></A><SUP></SUP>IMediaLocator::FindMediaFile</H3>
+
+<P>The <B>FindMediaFile</B> method searches for a file and, if successful, retrieves the path to the file.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT FindMediaFile(
+</B>    <B>BSTR</B> <I>Input</I><B>,</B>
+    <B>BSTR</B> <I>FilterString</I><B>,</B>
+    <B>BSTR</B> <I>*pOutput</I><B>,</B>
+    <B>long</B> <I>Flags</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>Input</I></P>
+
+<P class=indent>File name, including path, where the file was last known to reside. For source objects in the timeline, use the current media name.</P>
+
+<P class=dt><I>FilterString</I></P>
+
+<P class=indent><B>BSTR</B> containing pairs of filter strings, formatted as required by the <B>lpstrFilter</B> member of the Microsoft® Win32® <B>OPENFILENAME</B> structure. The media locator uses this filter if it displays an <B>Open</B> dialog box. The value can be NULL if the <I>Flags</I> parameter does not include the SFN_VALIDATEF_POPUP flag. </P>
+
+<P class=dt><I>pOutput</I></P>
+
+<P class=indent>Pointer to a variable that receives the actual path to the file, if it differs from the value contained in <I>Input</I> and if the method successfully locates the file.</P>
+
+<P class=dt><I>Flags</I></P>
+
+<P class=indent>Bitwise combination of zero or more of the following flags: 
+
+<UL type=disc>
+	<LI>SFN_VALIDATEF_NOFIND</LI>
+
+	<LI>SFN_VALIDATEF_POPUP</LI>
+
+	<LI>SFN_VALIDATEF_TELLME</LI>
+
+	<LI>SFN_VALIDATEF_USELOCAL</LI>
+</UL>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_FALSE</TD>
+<TD width=51%>File was found in another location.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>File was found in the specified location.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_FAIL</TD>
+<TD width=51%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_INVALIDARG</TD>
+<TD width=51%>Argument is invalid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The filter string for the <B>Open</B> dialog, which is specified by the <I>FilterString</I> parameter, contains internal Null characters. For example, Video\0*.avi\0\0 is a valid filter string. You cannot use the <B>SysAllocStr</B> function to allocate the BSTR, because that function expects a Null-terminated string and will truncate the string at the first Null character. Therefore, use a function such as <B>SysAllocStringLen</B>, which includes an explicit parameter for the length:</P>
+
+<PRE class=syntax><CODE>BSTR filter = SysAllocStringLen(L"Video\0*.avi\0\0", 13);
+</CODE></PRE>
+
+<P>If the user cancels the <B>Open</B> dialog, the method returns E_FAIL.</P>
+
+<P>The method allocates memory for the <B>BSTR</B> in <I>pOutput</I>. The application must call <B>SysFreeString</B> to free the memory.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imedialocatorinterface.htm"><B>IMediaLocator</B> Interface</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

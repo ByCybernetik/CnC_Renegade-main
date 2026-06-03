@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>VMR Windowless Mode</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="windowlessmode"></A><SUP></SUP>VMR Windowless Mode</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>Windowless mode is a new feature of the VMR and it is anticipated that this mode will become the preferred way for applications to host video playback within their own application window. In windowless mode the VMR unloads its window manager and therefore does not support the <A HREF="ibasicvideointerface.htm"><B>IBasicVideo</B></A> or <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interfaces. Instead, the application provides the playback window and uses the VMR's <A HREF="ivmrwindowlesscontrolinterface.htm"><B>IVMRWindowlessControl</B></A> interface to specify a destination rectangle in the application window's client area. In windowless mode the VMR creates and configures a DirectDraw clipper object to ensure that the video rectangle is correctly clipped to the application's window and does not appear on any other windows used by other applications. The VMR does not subclass the application's window or install any system/process hooks.</P>
+
+<P>Windowless mode is supported for single input streams and also for multiple streams using the mixer and compositor. In windowless mode, the sequence of events during connection and transition to the run state is as follows:
+
+<UL type=disc>
+	<LI>The upstream filter, typically a decoder, proposes a media type and the VMR determines whether to accept or reject it.</LI>
+
+	<LI>If the media type is accepted, the VMR calls the Allocator-Presenter to obtain a DirectDraw surface. If the surface is created successfully, the pins connect and the VMR is now ready to transition into the run state.</LI>
+
+	<LI>When the filter graph is run, the decoder calls <B>GetBuffer</B> on the allocator, and the VMR queries the Allocator-Presenter to ensure that the pixel depth, rectangle size, and other parameters on its DirectDraw surface are compatible with the incoming video. If they are compatible, then it returns the DirectDraw surface to the decoder. After the decoder has decoded into the surface, the VMR calls Receive on the Core Synchronization Unit, which performs a sanity check on the time stamps , and then <A HREF="ireferenceclockadvisetime.htm"><B>IReferenceClock::AdviseTime</B></A> is called. The Sync Unit blocks the Receive call until the presentation time arrives. At that point it calls Present() on the Allocator-Presenter , which “presents” the surface to the graphics card. </LI>
+</UL>
+
+<P>The following illustration shows the VMR in windowless mode with multiple input streams.</P>
+
+<P><IMG SRC="vmr_windowless_mult_streams.gif" ALT="VMR in Windowless Mode " BORDER=0></P>
+
+</BODY>
+</HTML>

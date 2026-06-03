@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdGraphBuilder::GetDvdInterface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdgraphbuildergetdvdinterface"></A><SUP></SUP>IDvdGraphBuilder::GetDvdInterface</H3>
+
+<P>The <B>GetDvdInterface</B> method retrieves specific interface pointers in the DVD-Video playback graph to make DVD-Video playback development easier. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetDvdInterface(
+</B>  <B>REFIID</B> <I>riid</I><B>,</B>
+  <B>void</B> <B>**</B><I>ppvIF</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>riid</I></P>
+
+<P class=indent>[in] IID of the required interface. </P>
+
+<P class=dt><I>ppvIF</I></P>
+
+<P class=indent>[out] Address of a pointer to the retrieved interface. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> that depends on the implementation of the interface. </P>
+
+<P>The DirectShow implementation return values include the following: </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG </TD>
+<TD width=50%>The <I>ppvIF</I> parameter is invalid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_NOINTERFACE </TD>
+<TD width=50%>The <I>riid</I> parameter value is not supported. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_DVD_GRAPHNOTREADY </TD>
+<TD width=50%>The graph has not been built through the <A HREF="idvdgraphbuilderrenderdvdvideovolume.htm"><B>IDvdGraphBuilder::RenderDvdVideoVolume</B></A> method before retrieving this interface. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Use this method to get the <A HREF="idvdcontrol2interface.htm"><B>IDvdControl2</B></A> and <A HREF="idvdinfo2interface.htm"><B>IDvdInfo2</B></A> interfaces to control playback of a DVD-Video volume, and to get the <A HREF="iamline21decoderinterface.htm"><B>IAMLine21Decoder</B></A> interface to turn closed captioning on and off. You also use this method to get the <A HREF="ibasicvideointerface.htm"><B>IBasicVideo</B></A>, <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A>, and <A HREF="ibasicaudiointerface.htm"><B>IBasicAudio</B></A> interfaces. You only need a pointer to <B>IBasicAudio</B> if an audio renderer is used to render audio. </P>
+
+<P>Remember to release the interface when you're done by using the following code: </P>
+
+<PRE class=syntax><CODE>*ppvIF-&gt;Release();
+</CODE></PRE>
+
+<P>The <A HREF="imixerpinconfig2interface.htm"><B>IMixerPinConfig2</B></A> interface can be retrieved from the first input pin (primary video stream) of the <A HREF="overlaymixerfilter.htm">Overlay Mixer</A> filter in the DVD-Video playback graph using this interface. The <A HREF="iddrawexclmodevideointerface.htm"><B>IDDrawExclModeVideo</B></A> interface can also be retrieved from the Overlay Mixer in the DVD-Video playback graph. This interface is required to playback video in DirectDraw exclusive mode, as some games require. Unlike other interfaces, it is not necessary to build the graph using the <A HREF="idvdgraphbuilderrenderdvdvideovolume.htm"><B>IDvdGraphBuilder::RenderDvdVideoVolume</B></A> method before calling <A HREF="#idvdgraphbuildergetdvdinterface"><B>IDvdGraphBuilder::GetDvdInterface</B></A>. This interface should be retrieved before using the <A HREF="idvdgraphbuilderrenderdvdvideovolume.htm"><B>IDvdGraphBuilder::RenderDvdVideoVolume</B></A> method to build the graph.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdgraphbuilderinterface.htm"><B>IDvdGraphBuilder</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

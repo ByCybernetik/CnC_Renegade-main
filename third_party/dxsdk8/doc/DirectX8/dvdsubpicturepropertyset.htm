@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVD Subpicture Property Set</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dvdsubpicturepropertyset"></A><SUP></SUP>DVD Subpicture Property Set</H1>
+
+<P>DVD Subpicture properties control the color, contrast, and output of the subpicture display. </P>
+
+<P>The following information presents the necessary constants and data types to use for this property set in calls to <A HREF="ikspropertysetinterface.htm"><B>IKsPropertySet</B></A> methods. It provides values for the <B>GUID</B> (<I>guidPropSet</I>), property ID (<I>dwPropID</I>), and property data type (<I>pPropData</I>) parameters. </P>
+
+<P>Property Set GUID: AM_KSPROPSETID_DvdSubPic</P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=56%><B>Property ID</B></TD>
+<TD class=blue width=43%><B>Data type</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=56%><B>AM_PROPERTY_DVDSUBPIC_COMPOSIT_ON </B></TD>
+<TD width=43%><B><U>AM_PROPERTY_COMPOSIT_ON</U></B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=56%><B>AM_PROPERTY_DVDSUBPIC_HLI </B></TD>
+<TD colspan=2 width=44%><A HREF="am_property_sphli.htm"><B>AM_PROPERTY_SPHLI</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=56%><B>AM_PROPERTY_DVDSUBPIC_PALETTE </B></TD>
+<TD colspan=2 width=44%><A HREF="am_property_sppal.htm"><B>AM_PROPERTY_SPPAL</B></A> </TD>
+</TR>
+</TABLE><BR>
+
+<P>The following list provides the Subpicture property IDs and descriptions. </P>
+
+<P>AM_PROPERTY_DVDSUBPIC_COMPOSIT_ON </P>
+
+<P class=indent>Set-only property that enables or disables subpicture display. Microsoft® DirectShow® defines the <B>AM_PROPERTY_COMPOSIT_ON</B> Boolean data type for this property, as well as PAM_PROPERTY_COMPOSIT_ON as a pointer to this data type. TRUE indicates display the subpicture, FALSE indicates disable it. See the WDM portion of the Windows 98 DDK for more information. </P>
+
+<P>AM_PROPERTY_DVDSUBPIC_HLI </P>
+
+<P class=indent>Set-only property that specifies a rectangle of subpicture or screen whose color or contrast will be changed. Data type is <A HREF="am_property_sphli.htm"><B>AM_PROPERTY_SPHLI</B></A>. </P>
+
+<P class=indent>The <B>AM_PROPERTY_DVDSUBPIC_HLI</B> property is set-only. It specifies a rectangle of subpicture or screen whose color or contrast will be changed. This differs from the DVD-Video specification, in that the Microsoft DVD navigator parses all button and keyboard information and passes only one highlight rectangle to the subpicture decoder at any given time. As a result, highlight information is sent to the decoder more often than it is present in the DVD stream. </P>
+
+<P class=indent>The highlight information arrives asynchronously to the data stream. The decoder uses the highlight Start and End time stamps to correlate the highlight information to the relevant subpicture information, if any. If the decoder has not received any subpicture stream information for the requested time stamps, the decoder assumes that the highlight information is stand-alone and does not apply to a subpicture. In this case, the decoder assumes the color and contrast information is all the same color. </P>
+
+<P class=indent>The data is not entirely in DVD disc format. Microsoft provides an additional structure of type <A HREF="am_property_sphli.htm"><B>AM_PROPERTY_SPHLI</B></A> that is passed as the parameter to this property. This structure describes the currently selected button from the DVD highlight information. </P>
+
+<P class=indent>The DVD navigator processes all keystroke information and sends new highlight information each time a button state changes. The information describes only one mode of one button at a time. It includes a display rectangle in pixel coordinates of the screen, or a display of the subpicture, if present. The structure also contains color and contrast information, but only for the present state of the currently selected button. The format is defined in the DVD specification. </P>
+
+<P class=indent>Highlight information contains Start and End time stamps. These are in the same units as other time stamps, with two exceptions: A Start time stamp of 0xFFFFFFFF means the highlight property is effective upon receipt, and an End time stamp of 0xFFFFFFFF means the highlight property is valid until next highlight received. </P>
+
+<P class=indent>The HLISS field is as defined in the DVD specification. A value of zero indicates that all highlights are invalid and the decoder should disable all highlights. </P>
+
+<P>AM_PROPERTY_DVDSUBPIC_PALETTE </P>
+
+<P class=indent>Sets the palette for a subpicture. Data type is <A HREF="am_property_sppal.htm"><B>AM_PROPERTY_SPPAL</B></A>. </P>
+
+<P>Use the <A HREF="ikspropertysetinterface.htm"><B>IKsPropertySet</B></A> interface to set, retrieve, and query for support of these properties. </P>
+
+<P>This property set uses the following data types.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=45%><B>Data type</B></TD>
+<TD class=blue width=55%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=45%><A HREF="am_colcon.htm"><B>AM_COLCON</B></A> </TD>
+<TD width=55%>Specifies the color contrast. Substructure of the <A HREF="am_property_sphli.htm"><B>AM_PROPERTY_SPHLI</B></A> structure. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=45%><A HREF="am_dvd_yuv.htm"><B>AM_DVD_YUV</B></A> </TD>
+<TD width=55%>Specifies DVD YUV subpicture data. Substructure of the <A HREF="am_property_sppal.htm"><B>AM_PROPERTY_SPPAL</B></A> structure. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=45%><B>AM_PROPERTY_COMPOSIT_ON </B></TD>
+<TD width=55%>Boolean data used by the <B>AM_PROPERTY_DVDSUBPIC_COMPOSIT_ON</B> property. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=45%><A HREF="am_property_sphli.htm"><B>AM_PROPERTY_SPHLI</B></A> </TD>
+<TD width=55%>Describes the currently selected button from the DVD highlight information. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=45%><A HREF="am_property_sppal.htm"><B>AM_PROPERTY_SPPAL</B></A> </TD>
+<TD width=55%>Specifies the DVD subpicture palette. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

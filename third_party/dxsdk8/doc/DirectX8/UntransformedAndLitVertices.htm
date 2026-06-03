@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Untransformed and Lit Vertices</TITLE>
+<META NAME="MS-HAID" CONTENT="untransformed_and_lit_vertices_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="untransformed_and_lit_vertices_graphics"></A>Untransformed and Lit Vertices</H3>
+
+<devlang value="cpp">
+<P>If you include the D3DFVF_XYZ flag, but not the D3DFVF_NORMAL flag, in the vertex format description you use with the Microsoft&reg; Direct3D&reg; rendering methods, you are identifying your vertices as untransformed but already lit. For information about other dependencies and exclusions, see the description for the <A HREF="../../../../../Reference/CPP/D3D/flexiblevertexformatflags.htm">Flexible Vertex Format Flags</A>.</P>
+</devlang>
+
+ 
+
+<P>By using untransformed and lit vertices, your application requests that Direct3D not perform any lighting calculations on your vertices, but it should still transform them using the previously set world, view, and projection matrices. Because the system isn't doing lighting calculations, it doesn't need a vertex normal. The system uses the diffuse and specular components at each vertex for shading. These colors might be arbitrary, or they might be computed using your own lighting formulas. If you don't include a diffuse or specular component, the system uses the default colors. The default value for the diffuse color is 0xFFFFFFFF, and the default value for the specular color is 0x0.</P>
+
+<P>Like the other vertex types, except for including a position and some amount of color information, you are free to include or disregard the texture coordinate sets in the unlit vertex format.</P>
+
+<P>When you define your own vertex format, remember which vertex components your application needs, and make sure they appear in the required order by declaring a properly ordered structure. The following code example declares a valid untransformed and lit vertex, with diffuse and specular vertex colors, and three sets of texture coordinates.</P>
+
+<devlang value="cpp">
+<PRE>//
+// The vertex format description for this vertex would be:
+// (D3DFVF_XYZ | D3DFVF_DIFFUSE |  D3DFVF_SPECULAR | D3DFVF_TEX3)
+//
+typedef struct _LITVERTEX {
+    float x, y, z;   // position
+    DWORD Diffuse;   // diffuse color
+    DWORD Specular;  // specular color
+    float tu1, tv1;  // texture coordinates
+    float tu2, tv2;
+    float tu3, tv3;
+} LITVERTEX, *LPLITVERTEX; 
+</PRE>
+</devlang>
+
+ 
+
+<P>The vertex description for the preceding structure is a combination of the D3DFVF_XYZ, D3DFVF_DIFFUSE, D3DFVF_SPECULAR, and D3DFVF_TEX3 flexible vertex format flags. </P>
+
+</BODY>
+</HTML>

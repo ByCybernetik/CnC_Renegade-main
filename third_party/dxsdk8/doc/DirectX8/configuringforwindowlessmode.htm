@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Configuring For Windowless Mode</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="configuringforwindowlessmode"></A><SUP></SUP>Configuring For Windowless Mode</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>To configure the VMR for windowless mode, first create the filter and add it to the graph. Then, before connecting any pins, call <A HREF="ivmrfilterconfigsetrenderingmode.htm"><B>IVMRFilterConfig::SetRenderingMode</B></A> to specify windowless mode. If multiple input streams are desired, specify the number in a call to <A HREF="ivmrfilterconfigsetnumberofstreams.htm"><B>IVMRFilterConfig::SetNumberOfStreams</B></A> and then use the <A HREF="ivmrvideostreamcontrolinterface.htm"><B>IVMRVideoStreamControl</B></A> interface on each pin if you need to set the Z-order and other parameters. Next, use the <A HREF="ivmrwindowlesscontrolinterface.htm"><B>IVMRWindowlessControl</B></A> interface methods to position the video rectangle in the application window's client area. Applications notify the VMR which window handle to use via the <A HREF="ivmrwindowlesscontrolsetvideoclippingwindow.htm"><B>IVMRWindowlessControl::SetVideoClippingWindow</B></A><B> </B>method. </P>
+
+<P>The following code shows how to create a VMR filter, add it to the DirectShow filter graph, and then put the VMR into windowless mode:</P>
+
+<PRE class=syntax><CODE>HRESULT InitializeWindowlessVMR(
+    HWND hwndApp,         // Application window.
+    IFilterGraph* pFG,    // Pointer to the Filter Graph Manager.
+    IVMRWindowlessControl** ppWc,  // Receives. 
+    DWORD dwNumStreams,  //  Number of streams to use.
+    BOOL fBlendAppImage  //  
+    )
+{
+    IBaseFilter* pVmr = NULL;
+    IVMRWindowlessControl* pWc = NULL;
+    *ppWc = NULL;
+
+    // Create the VMR and add it to the filter graph.
+    HRESULT hr = CoCreateInstance(CLSID_VideoMixingRenderer, NULL,
+                     CLSCTX_INPROC, IID_IBaseFilter, (void**)&amp;pVmr);
+    if (SUCCEEDED(hr)) 
+    {
+        hr = pFG-&gt;AddFilter(pVmr, L"Video Mixing Renderer");
+        if (SUCCEEDED(hr)) 
+        {
+            // Set the rendering mode and number of streams.  
+            IVMRFilterConfig* pConfig;
+            hr = pVmr-&gt;QueryInterface(IID_IVMRFilterConfig, 
+                        (void**)&amp;pConfig);
+            if( SUCCEEDED(hr)) 
+            {
+                pConfig-&gt;SetRenderingMode(VMRMode_Windowless);
+                if (dwNumStreams &gt; 1 || fBlendAppImage) 
+                {
+                    pConfig-&gt;SetNumberOfStreams(dwNumStreams);
+                }
+                pConfig-&gt;Release();
+            }
+            hr = pVmr-&gt;QueryInterface(IID_IVMRWindowlessControl,
+                    (void**)&amp;pWc);
+            if( SUCCEEDED(hr)) 
+            {
+                pWc-&gt;SetVideoClippingWindow(hwndApp);
+                pWc-&gt;Release();
+                *ppWc = pWc;
+            }
+        }
+        pVmr-&gt;Release();
+    }
+    return hr;
+}
+</CODE></PRE>
+
+<P>In addition to notifying the VMR of the playback window, applications should also notify the VMR of two Windows messages, WM_PAINT and WM_DISPLAYCHANGE. On receiving either of these messages the application should call the <A HREF="ivmrwindowlesscontrolrepaintvideo.htm"><B>IVMRWindowlessControl::RepaintVideo</B></A> and <A HREF="ivmrwindowlesscontroldisplaymodechanged.htm"><B>IVMRWindowlessControl::DisplayModeChanged</B></A> methods respectively.</P>
+
+<P>The following sample applications demonstrate the concepts discussed in this topic:
+
+<UL type=disc>
+	<LI><A HREF="vmrplayersample.htm">VMRPlayer Sample</A></LI>
+
+	<LI><A HREF="cubesample.htm">Cube Sample</A></LI>
+
+	<LI><A HREF="vmrmixsample.htm">VMRMix Sample</A></LI>
+</UL>
+
+</BODY>
+</HTML>

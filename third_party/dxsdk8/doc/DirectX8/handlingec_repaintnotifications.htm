@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Handling EC_REPAINT Notifications</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="handlingec_repaintnotifications"></A><SUP></SUP>Handling EC_REPAINT Notifications</H3>
+
+<P>The <A HREF="ec_repaint.htm">EC_REPAINT</A> notification is sent only when the renderer is either paused or stopped. This notification signals to the Filter Graph Manager that the renderer needs data. If the filter graph is stopped when it receives one of these notifications, it will pause the filter graph, wait for all filters to receive data (by calling <A HREF="imediafiltergetstate.htm"><B>GetState</B></A>), and then stop it again. When stopped, a video renderer should hold on to the image so that subsequent WM_PAINT messages can be handled. </P>
+
+<P>Therefore, if a video renderer receives a WM_PAINT message when stopped or paused, and it has nothing with which to paint its window, then it should send <A HREF="ec_repaint.htm">EC_REPAINT</A> to the Filter Graph Manager. If an <B>EC_REPAINT</B> notification is received while paused, then the Filter Graph Manager calls <A HREF="imediapositionput_currentposition.htm"><B>IMediaPosition::put_CurrentPosition</B></A> with the current position (that is, seeks to the current position). This causes the source filters to flush the filter graph and causes new data to be sent through the filter graph. </P>
+
+<P>A renderer must send only one of these notifications at a time. Therefore, once the renderer sends a notification, it should ensure no more are sent until some samples are delivered. The conventional way to do this is to have a flag to signify that a repaint can be sent, which is turned off after an <A HREF="ec_repaint.htm">EC_REPAINT</A> notification is sent. This flag should be reset once data is delivered or when the input pin is flushed, but not if end-of-stream is signaled on the input pin. </P>
+
+<P>If the renderer does not monitor its <A HREF="ec_repaint.htm">EC_REPAINT</A> notifications, it will flood the Filter Graph Manager with <B>EC_REPAINT</B> requests (which are relatively expensive to process). For example, if a renderer has no image to draw, and another window is dragged across the window of the renderer in a full-drag operation, the renderer receives multiple WM_PAINT messages. Only the first of these should generate an <B>EC_REPAINT</B> event notification from the renderer to the Filter Graph Manager. </P>
+
+<P>A renderer should send its input pin as the first parameter to the <A HREF="ec_repaint.htm">EC_REPAINT</A> notification. By doing this, the attached output pin will be queried for <A HREF="imediaeventsinkinterface.htm"><B>IMediaEventSink</B></A>, and if supported, the <B>EC_REPAINT</B> notification will be sent there first. This enables output pins to handle repaints before the filter graph must be touched. This will not be done if the filter graph is stopped, because no buffers would be available from the decommitted renderer allocator. </P>
+
+<P>If the output pin cannot handle the request and the filter graph is running, then the <A HREF="ec_repaint.htm">EC_REPAINT</A> notification is ignored. An output pin must return NOERROR (S_OK) from <A HREF="imediaeventsinknotify.htm"><B>IMediaEventSink::Notify</B></A> to signal that it processed the repaint request successfully. The output pin will be called on the Filter Graph Manager worker thread, which avoids having the renderer call the output pin directly, and so sidesteps any deadlock issues. If the filter graph is stopped or paused and the output doesn't handle the request, then the default processing is done. </P>
+
+</BODY>
+</HTML>

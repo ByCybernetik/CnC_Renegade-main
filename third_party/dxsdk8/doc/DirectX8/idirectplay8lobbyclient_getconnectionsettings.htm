@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8LobbyClient::GetConnectionSettings</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8lobbyclient_getconnectionsettings_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+<META NAME="MS-HKWD" CONTENT="GetConnectionSettings (IDirectPlay8LobbyClient) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8lobbyclient_getconnectionsettings_dplay"></A>IDirectPlay8LobbyClient::GetConnectionSettings</H1>
+
+<P>Retrieves the set of connection settings for the specified connection. These settings can be set through a call to the <A HREF="idirectplay8lobbyclient_connectapplication.htm"><B>IDirectPlay8LobbyClient::ConnectApplication</B></A>, <A HREF="idirectplay8lobbyclient_setconnectionsettings.htm"><B>IDirectPlay8LobbyClient::SetConnectionSettings</B></A>, or <A HREF="../IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_setconnectionsettings.htm"><B>IDirectPlay8LobbiedApplication::SetConnectionSettings</B></A> method.</P>
+
+<P>When you get connection settings, a reference will be added for each address object that is returned to the user. Therefore, users must be sure to call <B>Release</B> on each address object when they are finished with the structure.</P>
+
+<PRE class=syntax><B>HRESULT GetConnectionSettings(
+const DPNHANDLE</B> <I>hConnection</I>,
+<B>DPL_CONNECTION_SETTINGS *const</B> <I>pdplConnectSettings</I>,
+<B>DWORD*</B><I>pdwDataSize</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>hConnection</I></DT>
+
+<DD>[in] Handle to the connection for which to retrieve the settings.</DD>
+
+<DT><I>pdplConnectSettings</I></DT>
+
+<DD>[out] Pointer to a buffer to receive the connection settings for the specified connection.</DD>
+
+<DT><I>pdwDataSize</I></DT>
+
+<DD>[in,out] Pointer to a <B>DWORD</B> containing the size, in bytes, of the buffer specified in the <I>pdplConnectSettings</I> structure. If the buffer is not large enough to hold the connection settings, DPNERR_BUFFERTOOSMALL is returned and this value is set to the required buffer size. On success, this value contains the number of bytes written to the specified buffer.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Reserved, must be 0.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_buffertoosmall_dplay">DPNERR_BUFFERTOOSMALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidobject_dplay">DPNERR_INVALIDOBJECT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplobby8.h.</P>
+
+</BODY>
+</HTML>

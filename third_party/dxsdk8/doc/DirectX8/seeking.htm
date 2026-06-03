@@ -1,0 +1,29 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Seeking</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="seeking"></A><SUP></SUP>Seeking</H3>
+
+<P>Filters support seeking through the <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> interface. The application queries the Filter Graph Manager for <B>IMediaSeeking</B> and uses it to issue seek commands. The Filter Graph Manager distributes a seek command to all of the renderer filters in the graph. Each renderer passes the command upstream, through the output pins of the upstream filters, until it reaches a filter that can execute the seek. Typically a source filter or parser filter, such as the <A HREF="avisplitterfilter.htm">AVI Splitter</A>, carries out the seek operation. </P>
+
+<P>When a filter performs a seek operation, it flushes any pending data. The result is to minimize the latency of seek commands, because existing data is flushed from the graph. The following diagram illustrates the sequence of events.</P>
+
+<P><IMG SRC="seeking.gif" ALT="Seeking " BORDER=0></P>
+
+<P>If a parser filter has more than one output pin, it typically designates one of them to accept seek commands. The other pins reject or ignore any seek commands they receive. In this way, the parser keeps all of its streams synchronized.</P>
+
+<P>The <A HREF="imediapositioninterface.htm"><B>IMediaPosition</B></A> interface has been deprecated for filters. Automation clients still need to use this interface on the Filter Graph Manager, because <B>IMediaSeeking</B> is not Automation-compatible, but the Filter Graph Manager translates all <B>IMediaPosition</B> calls into <B>IMediaSeeking</B> calls.</P>
+
+</BODY>
+</HTML>

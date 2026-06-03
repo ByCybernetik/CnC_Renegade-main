@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_TRANSPOSE_PMSG</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_transpose_pmsg_dxaudio"></A><SUP></SUP>DMUS_TRANSPOSE_PMSG</H1>
+
+<P>The <B>DMUS_TRANSPOSE_PMSG</B> structure contains message data for a transposition.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>typedef struct _DMUS_TRANSPOSE_PMSG {
+  DMUS_PMSG_PART
+  short nTranspose;
+  WORD wMergeIndex;
+} DMUS_TRANSPOSE_PMSG;
+</CODE></B></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>DMUS_PMSG_PART</B></P>
+
+<P class=indent>Macro for common message members. See <A HREF="_dx_dmus_pmsg_dxaudio.htm"><B>DMUS_PMSG</B></A>.</P>
+
+<P class=dt><B>nTranspose</B></P>
+
+<P class=indent>Number of semitones by which to transpose. This can be a negative value.</P>
+
+<P class=dt><B>wMergeIndex</B></P>
+
+<P class=indent>Merge index. When a transpose message follows a preceding message with the same <B>wMergeIndex</B>, the value in <B>nTranspose</B> becomes the new setting. When the second transpose message has a different <B>wMergeIndex</B>, the value in <B>nTranspose</B> is added to the previous setting. This member is significant only if DMUS_PMSGF_DX8 is present in the <B>dwFlags</B> member of the <B>DMUS_PMSG</B> part of this structure.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the transposition of a note puts it outside the standard MIDI range from 0 through 127, it does not play.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_sendpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::SendPMsg</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

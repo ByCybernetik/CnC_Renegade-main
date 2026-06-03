@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Control Segments</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_control_segments_dxaudio"></A><SUP></SUP>Control Segments</H3>
+
+<P>The control segment is the source of any data that is shared across tracks. The following tracks give their data to the performance not by sending messages, as most other tracks do, but by responding to parameter calls.
+
+<UL type=disc>
+	<LI>Chord</LI>
+
+	<LI>Command</LI>
+
+	<LI>Mute</LI>
+
+	<LI>Tempo</LI>
+
+	<LI>Time signature</LI>
+</UL>
+
+<P>The chord track, for example, answers parameter calls from the style track. To determine the MIDI value for a note before sending that note, the style track must determine the current chord. It does so by calling <A HREF="_dx_idirectmusicperformance8_getparam_dxaudio.htm"><B>IDirectMusicPerformance8::GetParam</B></A>, and this call is relayed to the chord track in the control segment. </P>
+
+<P>To function as a control segment, a segment must have at least one controlling track. The mute, command, tempo, and chord tracks are controlling tracks.</P>
+
+<P>The control segment does not affect any aspect of playback that is controlled by messages. The time signature comes from the control segment only when there is no time signature track, as is normally the case in segments not based on MIDI files.</P>
+
+<P>By default, the primary segment is the control segment. However, a secondary segment can be designated the control segment by passing the DMUS_SEGF_CONTROL flag to <A HREF="_dx_idirectmusicperformance8_playsegment_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegment</B></A> or <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A>.</P>
+
+<P>When a secondary segment is the control segment, the primary segment continues to function as a fallback source of control data. For example, if a secondary control segment does not contain a tempo track, but the primary segment does, the tempo comes from the primary segment.</P>
+
+<P>&nbsp;For more information, see the following topics:
+
+<UL type=disc>
+	<LI><A HREF="_dx_dmus_segf_flags_dxaudio.htm"><B>DMUS_SEGF_FLAGS</B></A></LI>
+
+	<LI><A HREF="_dx_track_configuration_dxaudio.htm">Track Configuration</A></LI>
+</UL>
+
+</BODY>
+</HTML>

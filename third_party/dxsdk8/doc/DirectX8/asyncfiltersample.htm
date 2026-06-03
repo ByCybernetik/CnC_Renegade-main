@@ -1,0 +1,38 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Async Filter Sample</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="asyncfiltersample"></A><SUP></SUP>Async Filter Sample</H1>
+
+<P class=blue><B>Description</B></P>
+
+<P>File reader filter that supports progressive download. This sample filter implements the <A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B></A> and <A HREF="ifilesourcefilterinterface.htm"><B>IFileSourceFilter</B></A> interfaces. It supports MPEG files, but not AVI files.</P>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectShow\Filters\Async</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>This sample includes a small command-line application, Memfile.exe, that demonstrates the filter. The command-line arguments specify a media file and a bit rate, in kilobytes per second. The application reads the file into memory at the specified rate and plays the file. To do so, it creates an instance of the filter, adds the filter to the filter graph, and renders the filter's output pin.</P>
+
+<P>Usage:</P>
+
+<PRE class=syntax><CODE>Memfile Filename BitRate 
+</CODE></PRE>
+
+<P>The Async sample filter does not support AVI files, because it cannot connect to the <A HREF="avisplitterfilter.htm">AVI Splitter</A> filter. The Async filter's output pin proposes MEDIATYPE_Stream and MEDIASUBTYPE_NULL for the media type. The input pin on the AVI Splitter filter does not accept MEDIASUBTYPE_NULL, and does not propose any types of its own. Therefore, the pin connection fails. The Async filter could be enhanced to offer MEDIASUBTYPE_Avi when appropriate. For example, it could examine the file format, or use the file extension.</P>
+
+</BODY>
+</HTML>

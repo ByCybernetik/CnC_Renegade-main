@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IStreamSample::Update</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="istreamsampleupdate"></A><SUP></SUP>IStreamSample::Update</H3>
+
+<P>Performs a synchronous or an asynchronous update on the current sample. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT</B> <B>Update(</B>
+  <B>DWORD</B> <I>dwFlags</I><B>,</B>
+  <B>HANDLE</B> <I>hEvent</I><B>,</B>
+  <B>PAPCFUNC</B> <I>pfnAPC</I><B>,</B>
+  <B>DWORD_PTR</B> <I>dwAPCData</I>
+  <B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwFlags </I></P>
+
+<P class=indent>[in] Flag that specifies whether the update is synchronous or asynchronous. The SSUPDATE_ASYNC flag specifies an asynchronous update, which you can set if both <I>hEvent</I> and <I>pfnAPC</I> are NULL. Use SSUPDATE_CONTINUOUS to continuously update the sample until you call the <A HREF="istreamsamplecompletionstatus.htm"><B>IStreamSample::CompletionStatus</B></A> method. </P>
+
+<P class=dt><I>hEvent </I></P>
+
+<P class=indent>[in] Handle to an event that this method will trigger when the update is complete. </P>
+
+<P class=dt><I>pfnAPC </I></P>
+
+<P class=indent>[in] Pointer to a Win32 asynchronous procedure call (APC) function that this method will call after it completes the sample update. </P>
+
+<P class=dt><I>dwAPCData </I></P>
+
+<P class=indent>[in] Value that this method passes to the function specified by the <I>pfnAPC</I> parameter. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the following values. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_ABORT </TD>
+<TD width=50%>The update aborted. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG </TD>
+<TD width=50%>One of the parameters is invalid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER </TD>
+<TD width=50%>One of the parameters is invalid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>MS_E_BUSY </TD>
+<TD width=50%>This sample already has a pending update. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>MS_S_ENDOFSTREAM </TD>
+<TD width=50%>Reached the end of the stream; the sample wasn't updated. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>MS_S_PENDING </TD>
+<TD width=50%>The asynchronous update is pending. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Success. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_COMMITTED</TD>
+<TD width=50%>Cannot allocate a sample because the allocator is not committed.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method can be used to perform a synchronous or asynchronous update of a sample. If both <I>hEvent</I> and <I>pfnAPC</I> are NULL then the update will be synchronous unless either of the SSUPDATE_ASYNC or SSUPDATE_CONTINUOUS flags is specified. When a synchronous update returns, the result of the function contains the I/O completion status. </P>
+
+<P>You can't specify values for both <I>hEvent</I> and <I>pfnAPC</I>; the method will fail. </P>
+
+<P>Asynchronous updates might complete before the update returns; in that case, the return value is S_OK. If you specify an event and the update returns S_OK, this method sets the event on return. If you specify an APC function and the update returns S_OK, the APC will not be queued and the function will not be called. </P>
+
+<P>Asynchronous updates that don't complete prior to returning will return a value of MS_S_PENDING. </P>
+
+<P>If an application creates multiple streams, it must perform an asynchronous update on each stream. Call <B>WaitForMultipleObjects</B> to wait for each stream update to complete, before making the next update. Otherwise, the application might block.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="istreamsampleinterface.htm"><B>IStreamSample</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

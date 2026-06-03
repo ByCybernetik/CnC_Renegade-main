@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectDrawVideo::UseScanLine</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idirectdrawvideousescanline"></A><SUP></SUP>IDirectDrawVideo::UseScanLine</H3>
+
+<P>The <B>UseScanLine</B> method determines whether the renderer should check the current scan line when drawing a video. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT UseScanLine(
+</B>  <B>long</B> <I>UseScanLine</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>UseScanLine</I></P>
+
+<P class=indent>Long integer value that specifies whether or not to use the scan line information. Set to <B>OATRUE</B> to use scan line information or <B>OAFALSE</B> to ignore it. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns E_INVALIDARG if the argument is invalid or S_OK otherwise. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If you blit an image to the video memory while the monitor's scan line is scanning over a visible portion of the screen, the complete image will be a composite of the old and new images. This composite is known as a torn video image. You can avoid torn images by waiting until the previous image is complete before blitting the new image. Some video cards can retrieve the scan line's current position; if this information is available, you can have DirectShow try to reduce <nobr><a ID="PopUp" HREF="#directshow:tearing" CLASS="PopLink"><U>tearing</U></a></nobr> by waiting until the scan line is off-screen before blitting the new image. Note that checking the scan line location increases load on the processor and can reduce the amount of video frames delivered to the screen. If scan line information is available, DirectShow uses it by default. Set <I>UseScanLine</I> to OAFALSE if you want to save processing time at the expense of minor image degradation. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idirectdrawvideointerface.htm"><B>IDirectDrawVideo</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMSVidVideoRenderer::Capture</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imsvidvideorenderercapture"></A><SUP></SUP>IMSVidVideoRenderer::Capture</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The <B>Capture</B> method captures the video frame that is currently being rendered by the Video Mixing Renderer (VMR).</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Capture(</B>
+  <B>IPictureDisp**</B>  <I>pp</I>currentImage
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>pp</I>currentImage</P>
+
+<P class=indent>[out]&nbsp; Address of a variable that receives an <B>IPictureDisp</B> interface pointer.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The returned <B>IPictureDisp</B> interface has an outstanding reference count. The caller must release the interface.</P>
+
+<P>For information about the <B>IPictureDisp</B> interface, see the Microsoft Platform SDK documentation.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<PRE class=syntax><CODE>CComPtr&lt;IMSVidCtl&gt; m_pVideoControl; // Pointer to the Video Control.
+
+/* Build and run the filter graph (not shown). */
+
+// Find the video renderer
+CComPtr&lt;IMSVidVideoRenderer&gt; pVideo;
+hr = m_pVideoControl-&gt;get_VideoRendererActive(&amp;pVideo);
+
+// Capture the image.
+CComPtr&lt;IPictureDisp&gt; pPic;
+hr = pVideo-&gt;Capture(&amp;pPic);
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imsvidvideorendererinterface.htm"><B>IMSVidVideoRenderer</B> Interface</A></LI>
+
+	<LI><A HREF="videomixingrendererfilter.htm">Video Mixing Renderer Filter</A></LI>
+</UL>
+
+</BODY>
+</HTML>

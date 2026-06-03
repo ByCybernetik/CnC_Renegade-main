@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Lobbyable Applications</TITLE>
+<META NAME="MS-HAID" CONTENT="lobbyable_applications_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectPlay, lobbyable applications">
+<META NAME="MS-HKWD" CONTENT="lobbies [DirectPlay], lobbyable applications">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="lobbyable_applications_dplay"></A>Lobbyable Applications</H3>
+
+
+<P>Lobbyable applications are designed to work with a lobby client based on Microsoft&reg; DirectPlay&reg; . While a lobby client can use DirectPlay to launch any application, lobbyable applications have a number of advantages.</P>
+
+<UL>
+	<LI>The lobby client receives automatic updates when game status changes.</LI>
+
+	<LI>The lobby client can use a standard API to communicate with the application.</LI>
+
+	<LI>The application can use a standard API to communicate with the lobby client.</LI>
+</UL>
+
+
+<P>In short, DirectPlay virtually eliminates the need for game-specific or lobby client-specific communication code. You can use a standard API for everything with little or no modification for the particular game or lobby client.</P>
+
+<P>For a discussion of implementation details, see <A HREF="../../Using/LobbyableApp/ImplementLobbyableApp.htm">Implementing a Lobbyable Application</A> or SDK samples such as SimplePeer, or StagedPeer.</P>
+
+
+<H4><A NAME="launching_a_lobbyable_application_dplay"></A>Launching a Lobbyable Application</H4>
+
+<devlang value="cpp">
+<P>One of the first things a lobbyable application should do after it is launched is create a lobbied application object. Among other things, this object enables your application to determine whether it was lobby-launched. A lobbied application must also implement a message-handler callback function to receive messages from the lobby client. The basic procedure is:</P>
+
+<UL>
+	<LI>Create a lobbied application object.</LI>
+
+	<LI>Initialize the object.</LI>
+
+	<LI>If the initialization method returns a valid connection handle, your application was lobby launched.</LI>
+
+	<LI>Examine the user context value that is returned by the initialization method. This value might contain game-specific information from the lobby client.</LI>
+
+	<LI>Examine the connection message received through the lobbied application message handler. This message carries with it a variety of information, including the ID that you will use to send messages to the lobby client.</LI>
+</UL>
+
+<P>Once an application has been successfully lobby launched, Microsoft&reg; DirectPlay&reg; can automatically send status updates to the lobby client when events such as host migration occur. To enable automatic status updates, call the <B>RegisterLobby</B> method of the <B>IDirectPlay8Peer</B>, <B>IDirectPlay8Client</B>, or <B>IDirectPlay8Server</B> interface. You can also use the lobbied application interface to send messages to the lobby client.</P>
+
+<P>Be aware that your message handler function might receive messages from the lobby client before the initialization method returns. In addition to the connection message, the callback function receives messages when the lobby client changes connection settings, or it breaks the connection. The lobby client can also send messages directly to your message handler that contain game-specific information.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;It is possible to receive messages from more than one thread. To handle messaging properly, your lobbied application callback function should be re-entrant.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

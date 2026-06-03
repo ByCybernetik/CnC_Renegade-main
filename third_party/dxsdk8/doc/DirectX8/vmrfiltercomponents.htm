@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>VMR Filter Components</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="vmrfiltercomponents"></A><SUP></SUP>VMR Filter Components</H1>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The VMR employs a modular design that enables applications to configure it for many different rendering scenarios. Depending on its configuration, the VMR contains from two to five subcomponents (in addition to its input pins).</P>
+
+<P><IMG SRC="vmr_multiple_streams.gif" ALT="VMR in Windowed Mode with Multiple Streams " BORDER=0></P>
+
+<P><B>Mixer:</B> The mixer is a COM object that is loaded by the VMR when multiple input streams are detected. The mixer collects information about each input stream and sorts the streams into the correct Z-order. It is responsible for determining when each input pin receives a sample and for instructing the image compositor at the proper time to perform the actual blending. The mixer also calculates the time stamp to be applied to each output image. When the application is supplying a bitmap to be displayed on top of the composited image, the mixer is responsible for ensuring that the bitmap is displayed on top even if the Z-order of the input streams is modified.</P>
+
+<P><B>Image Compositor: </B>The Image Compositor is a COM object that performs the actual blending of the input streams onto a single DirectDraw surface provided by the Allocator-Presenter. The VMR provides a default image compositor that enables applications to perform 2-D alpha-blending effects. Applications can provide a custom image compositor to enable other 2-D and 3-D effects such as applying textures to portions of the image, per-pixel alpha blending, mapping the image to stationary or moving 3-D objects, and so on.</P>
+
+<P><B>Allocator-Presenter:</B> The Allocator-Presenter is a COM object that allocates the DirectDraw object and handles the communication with the graphics card. The drawing can be performed either as a flip or as a blit. Applications can plug in their own Allocator-Presenter if they wish to create and control the DirectDraw object, and/or to obtain access to the video bits at presentation time.</P>
+
+<P><B>Core Syncronization Unit:</B> The Core Synchronization Unit is a COM object that ensures that each frame is presented at the correct time. It uses the <A HREF="ireferenceclockinterface.htm"><B>IReferenceClock</B></A> interface provided by the Filter Graph Manager and performs quality management and frame reporting functions.</P>
+
+<P><B>Window Manager:</B> The Window Manager is used only when the VMR is operating in windowed mode. The Window Manager is implemented as a static library, and it supports the old DirectShow <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> and <A HREF="ibasicvideointerface.htm"><B>IBasicVideo</B></A> interfaces for backward compatibility.</P>
+
+</BODY>
+</HTML>

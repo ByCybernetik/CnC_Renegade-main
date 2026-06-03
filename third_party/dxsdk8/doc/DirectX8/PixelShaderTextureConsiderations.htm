@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Texture Considerations</TITLE>
+<META NAME="MS-HAID" CONTENT="PSTextureConsiderations"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="pixel shaders [Graphics], scope">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="PSTextureConsiderations"></A>Texture Considerations</H1>
+
+<P>The pixel shader completely replaces the pixel-blending functionality specified by the Microsoft&reg; DirectX&reg; 6.0 and 7.0 multi-texturing application programming interfaces (APIs), specifically those operations defined by the D3DTSS_COLOROP, D3DTSS_COLORARG1, D3DTSS_COLORARG2, D3DTSS_ALPHAOP, D3DTSS_ALPHAARG1, and D3DTSS_ALPHAARG2 texture stage states, and associated arguments and modifiers. When a procedural pixel shader is set, these states are ignored.</P>
+
+<H2><A NAME="pixel_shaders_and_texture_stage_states_graphics"></A>Pixel Shaders and Texture Stage States</H2>
+
+<devlang value="cpp">
+<P>When pixel shaders are in operation, the following texture stage states are still observed.</P>
+
+<UL>
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_addressu_graphics">D3DTSS_ADDRESSU</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_addressv_graphics">D3DTSS_ADDRESSV</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_addressw_graphics">D3DTSS_ADDRESSW</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvmat00_graphics">D3DTSS_BUMPENVMAT00</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvmat01_graphics">D3DTSS_BUMPENVMAT01</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvmat10_graphics">D3DTSS_BUMPENVMAT10</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvmat11_graphics">D3DTSS_BUMPENVMAT11</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bordercolor_graphics">D3DTSS_BORDERCOLOR</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_magfilter_graphics">D3DTSS_MAGFILTER</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_minfilter_graphics">D3DTSS_MINFILTER</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_mipfilter_graphics">D3DTSS_MIPFILTER</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_mipmaplodbias_graphics">D3DTSS_MIPMAPLODBIAS</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_maxmiplevel_graphics">D3DTSS_MAXMIPLEVEL</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_maxanisotropy_graphics">D3DTSS_MAXANISOTROPY</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvlscale_graphics">D3DTSS_BUMPENVLSCALE</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvloffset_graphics">D3DTSS_BUMPENVLOFFSET</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_texcoordindex_graphics">D3DTSS_TEXCOORDINDEX</A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_texturetransformflags_graphics">D3DTSS_TEXTURETRANSFORMFLAGS</A></LI>
+</UL>
+</devlang>
+
+ 
+
+<P>Because these texture stage states are not part of the pixel shader, they are not available at shader compile time so the driver can make no assumptions about them. For example, the driver cannot differentiate between bilinear and trilinear filtering at that time. The application is free to change these states without requiring the regeneration of the currently bound shader.</P>
+
+<H2><A NAME="pixel_shaders_and_texture_sampling_graphics"></A>Pixel Shaders and Texture Sampling</H2>
+
+<P>Texture sampling and filtering operations are controlled by the standard texture stage states for minification, magnification, mip filtering, and the wrap addressing modes. For more information, see <A HREF="../../Appendix/DeviceStates/TextureStageStates/TextureStageStates.htm">Texture Stage States</A>. This information is not available to the driver at shader compile time, so shaders must be able to continue operation when this state changes. The application is responsible for setting textures of the correct type (image map, cube map, volume map, etc.) needed by the pixel shader. Setting a texture of the incorrect type will produce unexpected results.</P>
+
+<H2><A NAME="post_shader_pixel_processing_graphics"></A>Post-Shader Pixel Processing</H2>
+<P>Other pixel operations&mdash;such as fog blending, stencil operations, and render target blending&mdash;occur after execution of the shader. Render target blending syntax is updated to support new features as described in this topic.</P>
+
+<P><B>Pixel Shader Inputs</B></P>
+<P>Diffuse and specular colors are saturated (clamped) to the range 0 through 1 before use by the shader because this is the range of valid inputs to the shader.</P>
+
+<P>Color values input to the pixel shader are assumed to be perspective correct, but this is not guaranteed in all hardware. Colors generated from texture coordinates by the address shader are always iterated in a perspective correct manner. However, they are also clamped to the range 0 to 1 during iteration.</P>
+
+<P><B>Pixel Shader Outputs</B></P>
+
+<P>The result emitted by the pixel shader is the contents of register r0. Whatever it contains when the shader completes processing is sent to the fog stage and render target blender.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>About RIFF</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_about_riff_dxaudio"></A><SUP></SUP>About RIFF</H1>
+
+<P>The basic building block of a RIFF file is a <I>chunk</I>. A chunk is a logical unit of data. Each chunk contains the following fields: 
+
+<UL type=disc>
+	<LI>A four-character code (FOURCC) specifying the chunk identifier. Conventionally, this is uppercase for registered chunk types, and lowercase otherwise.</LI>
+
+	<LI>A DWORD value specifying the size of the data member in the chunk. </LI>
+
+	<LI>The data.</LI>
+</UL>
+
+<P>A chunk contained in another chunk is a <I>subchunk</I>. The only chunks allowed to contain subchunks are those with a chunk identifier of RIFF or LIST. </P>
+
+<P>The first chunk in a file must be identified as RIFF. All other chunks in the file are subchunks of this chunk. RIFF chunks are also called forms.</P>
+
+<P>A LIST chunk is a grouping of subchunks. Some of these subchunks might appear multiple times, but a LIST is not an array. The terminology can be confusing. You might expect the chunk labeled &lt;part-list&gt;, for example, to be a list of musical parts. In fact, it is a list of the elements of a "part" chunk, which describes a single part. </P>
+
+<P>RIFF chunks include an additional field in the first 4 bytes of the data field. This additional field provides the form type of the chunk. The form type is a four-character code identifying the format of the data stored in the file. For example, DirectMusic <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>styles</U></a></nobr> have the form type DMST.</P>
+
+<P>LIST chunks also include an additional field in the first 4 bytes of the data field. This field contains the <I>list type</I> of the field. The list type is a four-character code identifying the contents of the list. For example, DirectMusic styles have a LIST chunk with a list type of "part" that contains data pertaining to a particular part (instrument track) in the performance.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Every four-character code used in DirectMusic files has a corresponding macro in Dmusicf.h. For example, the FOURCC for DMST is returned by the DMUS_FOURCC_STYLE_FORM macro.</P>
+
+<P>For more information on RIFF files in general, see <I>Resource Interchange File Format Services</I> in the Platform SDK documentation.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Audio Device Testing</TITLE>
+<META NAME="MS-HAID" CONTENT="audio_device_testing_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectPlay Voice, audio device testing">
+<META NAME="MS-HKWD" CONTENT="audio device testing [DirectPlay Voice]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="audio_device_testing_dplay"></A>Audio Device Testing</H3>
+<P>Microphone setup is supported by the Microsoft&reg; DirectX&reg; Voice Test Wizard. This wizard confirms that your system properly supports full duplex operation and ensures your microphone and playback settings are correct. You need to run the wizard only once for each combination of playback and capture device you select.</p> 
+
+<p>You can launch the Voice Test Wizard in two ways:</p>
+
+<devlang value="cpp">
+<ul>
+
+<li>Launch the wizard from your program by creating a voice test object (CLSID_DirectPlayVoiceTest) and calling its <A HREF="../../CPP_Ref/Ifaces/IDirectPlayVoiceTest/idirectplayvoicetest_checkaudiosetup.htm"><B>IDirectPlayVoiceTest::CheckAudioSetup</B></A> method.</li>
+<li>In the Sound and Audio Devices Control Panel application for Microsoft&reg; Windows&reg; Millennium Edition (Windows&nbsp;Me) or Microsoft&reg; Windows&nbsp;XP, launch the wizard from the <b>Voice</b> tab.</li>
+</ul>
+<p>Each time your application starts, you should test the configuration by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlayVoiceTest/idirectplayvoicetest_checkaudiosetup.htm"><B>IDirectPlayVoiceTest::CheckAudioSetup</B></A> with the <I>dwFlags</I> parameter set to DVFLAGS_QUERYONLY. This enables you to quickly test whether the device configuration has changed since you last tested them. If your devices have not been tested, you should run <A HREF="../../CPP_Ref/Ifaces/IDirectPlayVoiceTest/idirectplayvoicetest_checkaudiosetup.htm"><B>IDirectPlayVoiceTest::CheckAudioSetup</B></A> again to invoke the wizard. If you do not do so, <A HREF="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm"><B>IDirectPlayVoiceClient::Connect</B></A> will return DVERR_RUNSETUP, and you will not be able to initialize Microsoft&reg; DirectPlay&reg; Voice. </P>
+</devlang>
+
+ 
+
+<P>Many older computer systems still in use do not have a full duplex sound card. Without full duplex, a sound card can receive&mdash;but not send&mdash;voice communications. Because games typically hold the sound card in playback mode, DirectX 8.1 prevents problems by not allowing dynamic switching between playback and capture. The Voice Test Wizard provides users with information about the duplexing abilities of their system.</P>
+
+</BODY>
+</HTML>

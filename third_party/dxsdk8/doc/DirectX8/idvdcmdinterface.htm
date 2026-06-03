@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdCmd Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="idvdcmdinterface"></A><SUP></SUP>IDvdCmd Interface</H1>
+
+<P>The <B>IDvdCmd</B> interface is implemented on command synchronization objects allocated by the DVD Navigator. If instructed by an application in an <A HREF="idvdcontrol2interface.htm"><B>IDvdControl2</B></A> "play" method call such as <A HREF="idvdcontrol2playtitle.htm"><B>IDvdControl2::PlayTitle</B></A>, <A HREF="idvdcontrol2playattimeintitle.htm"><B>IDvdControl2::PlayAtTimeInTitle</B></A>, and so on, the DVD Navigator will allocate a command synchronization object and pass a pointer to its <B>IDvdCmd</B> back to the application. The command synchronization object stores the results of the command at both the start (when the command has begun processing) and the end after it has completed. The application can use the object to block the DVD Navigator until the command starts or completes. </P>
+
+<P>For complete information on using command synchronization objects and the <B>IDvdCmd</B> interface, see <A HREF="synchronizingdvdcommands.htm">Synchronizing DVD Commands</A>. (This article also discusses alternate ways to synchronize commands without using command synchronization objects.) </P>
+
+<P><B>Note</B> Although the DVD Navigator allocates the command synchronization object, the application must call <B>Release</B> on the object when it is done with it. </P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IDvdCmd</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idvdcmdwaitforstart.htm"><B>WaitForStart</B></A> </TD>
+<TD width=50%>Blocks the DVD Navigator until the command associated with this object begins. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idvdcmdwaitforend.htm"><B>WaitForEnd</B></A> </TD>
+<TD width=50%>Blocks the DVD Navigator until the command associated with this object completes or is canceled. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

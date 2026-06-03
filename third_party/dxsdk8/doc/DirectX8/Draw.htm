@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ID3DXSprite::Draw</TITLE>
+<META NAME="MS-HAID" CONTENT="id3dxsprite_draw_graphicsd3dx"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="Draw (ID3DXSprite) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="id3dxsprite_draw_graphicsd3dx"></A>ID3DXSprite::Draw</H1>
+
+<P>Draws a simple sprite in screen-space.</P>
+
+<PRE class=syntax><B>HRESULT Draw(
+  LPDIRECT3DTEXTURE8</B> <I>pSrcTexture</I>,
+<B>  CONST RECT*</B> <I>pSrcRect</I>,
+<B>  CONST D3DXVECTOR2*</B> <I>pScaling</I>,
+<B>  CONST D3DXVECTOR2*</B> <I>pRotationCenter</I>,
+<B>  FLOAT</B> <I>Rotation</I>,
+<B>  CONST D3DVECTOR2*</B> <I>pTranslation</I>,
+<B>  D3DCOLOR</B> <I>Color</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pSrcTexture</I></DT>
+
+<DD>[in] Pointer to an <A HREF="../../../D3D/Interfaces/IDirect3DTexture8/idirect3dtexture8.htm"><B>IDirect3DTexture8</B></A> interface, representing the source image used for the sprite.</DD>
+
+<DT><I>pSrcRect</I></DT>
+
+<DD>[in] A pointer to a <B>RECT</B> structure that indicates what portion of the source texture to use for the sprite. If this parameter is NULL, then the entire source image is used for the sprite; however, you can specify a sub-rectangle of the source image instead. 
+
+<P>Before transformation, the size of the sprite is defined by <I>pSrcRect</I> with the top-left corner at the origin (0,0). 
+</DD>
+
+<DT><I>pScaling</I></DT>
+
+
+<DD>[in] Pointer to a <A HREF="../../Structures/d3dxvector2.htm"><B>D3DXVECTOR2</B></A> structure, containing the scaling vector. If this argument is NULL, the value (1.0, 1.0) is used. Since <I>pScaling</I> is vector, a multiplier of 1.0 would preserve the source image size.</DD>
+
+<DT><I>pRotationCenter</I></DT>
+
+
+<DD>[in] Pointer to a <B>D3DXVECTOR2</B> structure, containing the point in screen pixels that identifies the center of rotation. If this argument is NULL, the point (0,0) is used, which is the upper-left corner of the texture.</DD>
+
+<DT><I>Rotation</I></DT>
+
+<DD>[in] Value that specifies the rotation in radians, counter-clockwise.</DD>
+
+<DT><I>pTranslation</I></DT>
+
+
+<DD>[in] Pointer to a <B>D3DXVECTOR2</B> structure, containing the translation in screen pixels. If this argument is NULL, the point (0,0) is used. </DD>
+
+<DT><I>Color</I></DT>
+
+<DD>[in] <A HREF="../../../D3D/OtherTypes/d3dcolor.htm"><B>D3DCOLOR</B></A> type. The color and alpha channels are modulated by this value.  A value of 0xFFFFFFFF maintains the original source color and alpha data.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is <A HREF="../../../D3D/returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P>If the method fails, the return value can be <A HREF="../../../D3D/returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A>.</P>
+
+<H4>Remarks</H4>
+
+<P>This method must be called between an <A HREF="../../../D3D/Interfaces/IDirect3DDevice8/beginscene.htm"><B>IDirect3DDevice8::BeginScene</B></A> and <A HREF="../../../D3D/Interfaces/IDirect3DDevice8/endscene.htm"><B>IDirect3DDevice8::EndScene</B></A> pair.</P>
+
+<P>If <A HREF="begin.htm"><B>ID3DXSprite::Begin</B></A> has not been called, this method will internally call <B>Begin</B> and <A HREF="end.htm"><B>ID3DXSprite::End</B></A>. When making successive calls to <B>ID3DXSprite::Draw</B> and/or <A HREF="drawtransform.htm"><B>ID3DXSprite::DrawTransform</B></A>, be sure to call <B>Begin</B> to avoid the extra overhead of <B>Draw</B> and <B>DrawTransform</B> internally calling <B>Begin</B> and <B>End </B>each time.</P>
+
+<P>The image can be mirrored by specifying a negative vector in the appropriate direction (x, y, or both) for the <I>pScaling</I> parameter and adding the width and/or height of the source rectangle, specified in the <I>pSrcRect</I> parameter, to the values specified in the <I>pTranslation</I> parameter.  Note that this will change the point of origin for rotations.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3dx8core.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3dx8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="drawtransform.htm"><B>ID3DXSprite::DrawTransform</B></A></P>
+
+</BODY>
+</HTML>

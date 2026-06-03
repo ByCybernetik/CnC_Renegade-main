@@ -1,0 +1,266 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>COutputQueue Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="coutputqueueclass"></A><SUP></SUP>COutputQueue Class</H3>
+
+<P><IMG SRC="oput01.gif" ALT="COutputQueue " BORDER=0></P>
+
+<P>The <B>COutputQueue</B> class implements a queue to deliver media samples.</P>
+
+<P>This class enables an output pin to deliver samples asynchronously. Samples are placed on a queue, and a worker thread delivers them to the input pin. The queue can also hold control messages that indicate a new segment, an end-of-stream notification, or a flush operation.</P>
+
+<P>To use this class, create a <B>COutputQueue</B> object for every output pin on the filter. In the constructor method, specify the input pin connected to that output pin. Using this class, the output pin does not call methods directly on the input pin. Instead, it calls corresponding methods in <B>COutputQueue</B>, as shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Pin Method</B></TD>
+<TD class=blue width=51%><B>COutputQueue Method</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="ipinbeginflush.htm"><B>IPin::BeginFlush</B></A></TD>
+<TD width=51%><A HREF="coutputqueuebeginflush.htm"><B>BeginFlush</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="ipinendflush.htm"><B>IPin::EndFlush</B></A></TD>
+<TD width=51%><A HREF="coutputqueueendflush.htm"><B>EndFlush</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="ipinendofstream.htm"><B>IPin::EndOfStream</B></A></TD>
+<TD width=51%><A HREF="coutputqueueeos.htm"><B>EOS</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="ipinnewsegment.htm"><B>IPin::NewSegment</B></A></TD>
+<TD width=51%><A HREF="coutputqueuenewsegment.htm"><B>NewSegment</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A></TD>
+<TD width=51%><A HREF="coutputqueuereceive.htm"><B>Receive</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imeminputpinreceivemultiple.htm"><B>IMemInputPin::ReceiveMultiple</B></A></TD>
+<TD width=51%><A HREF="coutputqueuereceivemultiple.htm"><B>ReceiveMultiple</B></A></TD>
+</TR>
+</TABLE><BR>
+
+<P>Optionally, you can configure the <B>COutputQueue</B> object to deliver samples synchronously, without a worker thread. The object can also decide at run time whether to use a worker thread, based on the characteristics of the input pin. For more information, see <A HREF="coutputqueuecoutputqueue.htm"><B>COutputQueue::COutputQueue</B></A>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Outputq.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_ppin.htm"><B>m_pPin</B></A></TD>
+<TD width=50%>Pointer to the input pin's <A HREF="ipininterface.htm"><B>IPin</B></A> interface.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_pinputpin.htm"><B>m_pInputPin</B></A></TD>
+<TD width=50%>Pointer to the input pin's <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_bbatchexact.htm"><B>m_bBatchExact</B></A></TD>
+<TD width=50%>Flag that specifies whether the object delivers samples in exact batches.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_lbatchsize.htm"><B>m_lBatchSize</B></A></TD>
+<TD width=50%>Batch size.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_list.htm"><B>m_List</B></A></TD>
+<TD width=50%>Media sample queue.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_hsem.htm"><B>m_hSem</B></A></TD>
+<TD width=50%>Handle to a semaphore, used by the thread to wait for samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_evflushcomplete.htm"><B>m_evFlushComplete</B></A></TD>
+<TD width=50%>Event that signals when a flush operation has finished.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_hthread.htm"><B>m_hThread</B></A></TD>
+<TD width=50%>Handle to the worker thread.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_ppsamples.htm"><B>m_ppSamples</B></A></TD>
+<TD width=50%>Array of samples of size <A HREF="coutputqueuem_lbatchsize.htm"><B>COutputQueue::m_lBatchSize</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_nbatched.htm"><B>m_nBatched</B></A></TD>
+<TD width=50%>Number of samples currently batched and awaiting processing.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_lwaiting.htm"><B>m_lWaiting</B></A></TD>
+<TD width=50%>Flag that has a nonzero value when the thread is waiting for a sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_bflushing.htm"><B>m_bFlushing</B></A></TD>
+<TD width=50%>Flag that specifies whether the object is performing a flush operation.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_bterminate.htm"><B>m_bTerminate</B></A></TD>
+<TD width=50%>Flag that specifies whether the thread should terminate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_bsendanyway.htm"><B>m_bSendAnyway</B></A></TD>
+<TD width=50%>Flag to override batch processing.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_hr.htm"><B>m_hr</B></A></TD>
+<TD width=50%><B>HRESULT</B> value that indicates whether the object will accept samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuem_heventpop.htm"><B>m_hEventPop</B></A></TD>
+<TD width=50%>Event that is signalled whenever the object removes a sample from the queue.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueueinitialthreadproc.htm"><B>InitialThreadProc</B></A></TD>
+<TD width=50%>Calls the <A HREF="coutputqueuethreadproc.htm"><B>COutputQueue::ThreadProc</B></A> method when the thread is created.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuethreadproc.htm"><B>ThreadProc</B></A></TD>
+<TD width=50%>Retrieves samples from the queue and delivers them to the input pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueueisqueued.htm"><B>IsQueued</B></A></TD>
+<TD width=50%>Determines whether the object is using a worker thread to deliver samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuequeuesample.htm"><B>QueueSample</B></A></TD>
+<TD width=50%>Queues a media sample or control message.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueueisspecialsample.htm"><B>IsSpecialSample</B></A></TD>
+<TD width=50%>Determines whether queued data is a control message.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuefreesamples.htm"><B>FreeSamples</B></A></TD>
+<TD width=50%>Frees all pending samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuenotifythread.htm"><B>NotifyThread</B></A></TD>
+<TD width=50%>Notifies the thread that the queue contains data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuecoutputqueue.htm"><B>COutputQueue</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuecoutputqueue0.htm"><B>~COutputQueue</B></A></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuebeginflush.htm"><B>BeginFlush</B></A></TD>
+<TD width=50%>Begins a flush operation.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueueendflush.htm"><B>EndFlush</B></A></TD>
+<TD width=50%>Ends a flush operation.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueueeos.htm"><B>EOS</B></A></TD>
+<TD width=50%>Delivers an end-of-stream call to the input pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuesendanyway.htm"><B>SendAnyway</B></A></TD>
+<TD width=50%>Delivers any pending samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuenewsegment.htm"><B>NewSegment</B></A></TD>
+<TD width=50%>Delivers a new segment to the input pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuereceive.htm"><B>Receive</B></A></TD>
+<TD width=50%>Delivers a media sample to the input pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuereceivemultiple.htm"><B>ReceiveMultiple</B></A></TD>
+<TD width=50%>Delivers a batch of media samples to the input pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuereset.htm"><B>Reset</B></A></TD>
+<TD width=50%>Resets the object so that it can receive more data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueueisidle.htm"><B>IsIdle</B></A></TD>
+<TD width=50%>Determines whether the object is waiting for data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="coutputqueuesetpopevent.htm"><B>SetPopEvent</B></A></TD>
+<TD width=50%>Specifies an event that is signalled whenever the object removes a sample from the queue.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

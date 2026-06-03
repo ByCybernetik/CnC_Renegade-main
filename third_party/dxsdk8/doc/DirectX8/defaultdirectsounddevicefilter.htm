@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectSound Renderer Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="defaultdirectsounddevicefilter"></A><SUP></SUP>DirectSound Renderer Filter</H1>
+
+<P>This filter renders audio using the Microsoft&reg; DirectSound&reg; API. This filter is currently the default audio renderer for waveform sound. </P>
+
+<P>In addition to its basic sound-rendering capabilities, this filter can process Microsoft® DirectSound® API calls. Use the <A HREF="iamdirectsoundinterface.htm"><B>IAMDirectSound</B></A> methods to set and retrieve the window that will handle the sound playback. The DirectSound Audio Renderer is the default audio rendering filter for Microsoft® DirectShow®. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>Filter Interfaces</TD>
+<TD width=50%><A HREF="iamdirectsoundinterface.htm"><B>IAMDirectSound</B></A>, <A HREF="iamresourcecontrolinterface.htm"><B>IAMResourceControl</B></A>, <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A>, <A HREF="ibasicaudiointerface.htm"><B>IBasicAudio</B></A>, <B>IDirectSound3DBuffer</B>, <B>IDirectSound3dListener</B>, <A HREF="imediapositioninterface.htm"><B>IMediaPosition</B></A>, <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A>, <A HREF="ireferenceclockinterface.htm"><B>IReferenceClock</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Media Types</TD>
+<TD width=50%>MEDIATYPE_Audio, MEDIASUBTYPE_NULL, FORMAT_WaveFormatEx</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Interfaces</TD>
+<TD width=50%><A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A>, <A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="ipinconnectioninterface.htm"><B>IPinConnection</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Media Types</TD>
+<TD width=50%>Not applicable.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Interfaces</TD>
+<TD width=50%>Not applicable.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Filter CLSID</TD>
+<TD width=50%>CLSID_DSoundRender</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Property Page CLSID</TD>
+<TD width=50%>CLSID_AudioProperties, CLSID_AudioRendererAdvancedProperties</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Executable</TD>
+<TD width=50%>quartz.dll</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="merit.htm">Merit</A></TD>
+<TD width=50%>MERIT_PREFERRED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="directshowfiltercategories.htm">Filter Category</A></TD>
+<TD width=50%>CLSID_AudioRendererCategory</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This filter acts as a wrapper for an audio device. To enumerate the audio devices available on the user's system, use the <A HREF="icreatedevenuminterface.htm"><B>ICreateDevEnum</B></A> interface with the audio renderer category (CLSID_AudioRendererCategory). For each audio device, the audio renderer category contains two filter instances. One of these corresponds to the DirectSound Renderer, and the other corresponds to the <A HREF="audiorendererfilter.htm">Audio Renderer (WaveOut)</A> filter. The DirectSound instance has the friendly name "DirectSound: <I>DeviceName</I>," where <I>DeviceName</I> is the name of the device. The WaveOut instance has the friendly name <I>DeviceName</I>.</P>
+
+<P>The audio renderer category contains two additional filter instances, named "Default DirectSound Device" and "Default WaveOut Device." These correspond to the default sound device, as chosen by the user through the Control Panel. They are actually mappings to one of the pairs described in the previous paragraph. For example, if the system has two audio devices, Device A and Device B, the audio renderer category will contain the following:
+
+<UL type=disc>
+	<LI>Device A</LI>
+
+	<LI>DirectSound: Device A</LI>
+
+	<LI>Device B</LI>
+
+	<LI>DirectSound: Device B</LI>
+
+	<LI>Default DirectSound Device</LI>
+
+	<LI>Default WaveOut Device</LI>
+</UL>
+
+<P>If the user selected Device A as the default device, then "Default DirectSound Device" is equivalent to "DirectSound: Device A," and "Default WaveOut Device" is equivalent to "Device A." If the user selects Device B as the default device, these mappings will change.</P>
+
+<P>"Default DirectSound Device" is assigned a merit of MERIT_PREFERRED. The others have merit MERIT_DO_NOT_USE. Therefore, Intelligent Connect will always choose the default DirectSound device.</P>
+
+</BODY>
+</HTML>

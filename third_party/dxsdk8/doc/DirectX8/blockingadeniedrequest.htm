@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Blocking a Denied Request (Visual Basic)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="blockingadeniedrequest"></A><SUP></SUP>Blocking a Denied Request (Visual Basic)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>In this version of Microsoft TV Technologies, the application is responsible for enforcing conditional access, although service providers can also physically scramble the signal.</P>
+
+<P>When a policy adds a denial to the active request, the <B>CAManager</B> fires a <A HREF="requestdenialadded.htm"><B>RequestDenialAdded</B></A> event. If the denial is transient, ignore it. Otherwise, block the user from viewing the request; for example, hide the Video Control or place a bitmap over the video window, and mute the volume. Actually stopping or pausing the Video Control is not recommended, because some policies might require information from the program stream. </P>
+
+<P>The first parameter to the <B>RequestDenialAdded</B> event is a reference to an <A HREF="icarequestobjectvb.htm"><B>ICARequest</B></A> object that contains the request. Use this parameter to obtain the request's <A HREF="cadenialsobject.htm"><B>CADenials</B></A> collection. The <A HREF="cadenialscountdenied.htm"><B>CADenials.CountDenied</B></A> property returns the number of non-transient denials in the collection. Block the request if the count is greater than zero.</P>
+
+<P>When a denial changes state from transient to active, or vice versa, the <B>CAManager</B> fires a <A HREF="denialstatechanged.htm"><B>DenialStateChanged</B></A> event. When a policy removes a denial, the <B>CAManager</B> fires a <A HREF="requestdenialremoved.htm"><B>RequestDenialRemoved</B></A> event. In both cases, check the number of non-transient denials that remain.</P>
+
+<P>The following code example loads an image file and uses it to cover the video window when a request is denied. </P>
+
+<PRE class=syntax><CODE>Dim objDenialPic As IPictureDisp
+Private Sub Form_Load()
+    ' ...
+    Set objDenialPic = LoadPicture("Denied.gif")
+    ' ...
+End Sub
+
+Private Sub DoCheckRequest(pReq As MSTvCALib.ICARequest)
+    Dim cDenied As Long
+    cDenied = pReq.Denials.CountDenied
+    If cDenied &gt; 0 Then
+        mVideoControl.VideoRendererActive.MixerBitmap = objDenialPic 
+        mVideoControl.VideoRendererActive.MixerBitmapOpacity = 50
+    Else
+        mVideoControl.VideoRendererActive.MixerBitmap = Nothing
+    End If
+End Function
+
+Private Sub mCAManager_RequestDenialAdded( _
+    ByVal pReq As MSTvCALib.ICARequest, _
+    ByVal pDenial As MSTvCALib.ICADenial, _
+    ByVal cDenials As Long _
+)
+    DoCheckRequest(pReq)
+End Sub
+
+Private Sub mCAManager_RequestDenialRemoved( _
+   ByVal pReq As MSTvCALib.ICARequest, _
+   ByVal pDenial As MSTvCALib.ICADenial, _
+   ByVal cDenials As Long _
+)
+    DoCheckRequest(pReq)
+End Sub
+</CODE></PRE>
+
+<P>For more information about showing an alpha-blended bitmap over the video, see <A HREF="mixinganimageontothevideowindowinvisualbasic.htm">Mixing an Image Onto the Video Window in Visual Basic</A>.</P>
+
+</BODY>
+</HTML>

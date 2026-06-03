@@ -1,0 +1,149 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_PMSG</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_pmsg_dxaudio"></A><SUP></SUP>DMUS_PMSG</H1>
+
+<P>The <B>DMUS_PMSG</B> structure contains information common to all DirectMusic messages. Because C does not support inheritance, the members of this structure are contained in all message types (including <B>DMUS_PMSG </B>itself) as the <B>DMUS_PMSG_PART</B> macro, which expands to the syntax shown here. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>typedef struct DMUS_PMSG {
+  DWORD      dwSize;
+  REFERENCE_TIME   rtTime;
+  MUSIC_TIME mtTime;
+  DWORD      dwFlags;
+  DWORD      dwPChannel;
+  DWORD      dwVirtualTrackID;
+  IDirectMusicTool*  pTool;
+  IDirectMusicGraph* pGraph;
+  DWORD      dwType;
+  DWORD      dwVoiceID;
+  DWORD      dwGroupID;
+  IUnknown*  punkUser;
+} DMUS_PMSG;
+</CODE></B></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of the structure, in bytes. This member is initialized by <A HREF="_dx_idirectmusicperformance8_allocpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::AllocPMsg</B></A>.</P>
+
+<P class=dt><B>rtTime</B></P>
+
+<P class=indent>Reference time at which the message is to be played, modified by <B>dwFlags</B>. Used only if DMUS_PMSGF_REFTIME is present in <B>dwFlags</B>.</P>
+
+<P class=dt><B>mtTime</B></P>
+
+<P class=indent>Music time at which the message is to be played, modified by <B>dwFlags</B>. Used only if DMUS_PMSGF_MUSICTIME is present in <B>dwFlags</B>.</P>
+
+<P class=dt><B>dwFlags</B></P>
+
+<P class=indent>Flags from the <A HREF="_dx_dmus_pmsgf_flags_dxaudio.htm"><B>DMUS_PMSGF_FLAGS</B></A> or <A HREF="_dx_dmus_time_resolve_flags_dxaudio.htm"><B>DMUS_TIME_RESOLVE_FLAGS</B></A> enumeration. It must contain DMUS_PMSGF_REFTIME or DMUS_PMSGF_MUSICTIME.</P>
+
+<P class=dt><B>dwPChannel</B></P>
+
+<P class=indent><nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>Performance channel</U></a></nobr>. The port, channel group, and MIDI channel can be derived from this value by using the <A HREF="_dx_idirectmusicperformance8_pchannelinfo_dxaudio.htm"><B>IDirectMusicPerformance8::PChannelInfo</B></A> method. Set this value to zero for messages that are not channel-specific, such as tempo messages. To send the message to more than channel, use one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=55%><B>Value</B></TD>
+<TD class=blue width=45%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=55%>DMUS_PCHANNEL_BROADCAST_AUDIOPATH</TD>
+<TD width=45%>Send a copy of the message to all channels of the audiopath.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=55%>DMUS_PCHANNEL_BROADCAST_GROUPS</TD>
+<TD width=45%>Send a copy of the message to each channel group in the performance. Used for messages that need to be sent only once per channel group, such as system exclusive messages.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=55%>DMUS_PCHANNEL_BROADCAST_PERFORMANCE</TD>
+<TD width=45%>Send a copy of the message to all channels of the performance.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=55%>DMUS_PCHANNEL_BROADCAST_SEGMENT</TD>
+<TD width=45%>Send a copy of the message to all channels of the segment. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwVirtualTrackID</B></P>
+
+<P class=indent>Identifier of the track. Set to zero if the message is not being sent by a track.</P>
+
+<P class=dt><B>pTool</B></P>
+
+<P class=indent>Address of the tool interface. Can be set by using <A HREF="_dx_idirectmusicgraph8_stamppmsg_dxaudio.htm"><B>IDirectMusicGraph8::StampPMsg</B></A>, or can be NULL if the message is not to go to tools other than the output tool.</P>
+
+<P class=dt><B>pGraph</B></P>
+
+<P class=indent>Address of the tool graph interface. Can be set by using <A HREF="_dx_idirectmusicgraph8_stamppmsg_dxaudio.htm"><B>IDirectMusicGraph8::StampPMsg</B></A>, or can be NULL if the message is not to go to tools other than the output tool.</P>
+
+<P class=dt><B>dwType</B></P>
+
+<P class=indent>Message type (see <A HREF="_dx_dmus_pmsgt_types_dxaudio.htm"><B>DMUS_PMSGT_TYPES</B></A>).</P>
+
+<P class=dt><B>dwVoiceID</B></P>
+
+<P class=indent>Reserved. Must be zero.</P>
+
+<P class=dt><B>dwGroupID</B></P>
+
+<P class=indent>Identifier of the track group or groups that the message belongs to if the message is being generated by a track. (Tracks are assigned to groups in the <A HREF="_dx_idirectmusicsegment8_inserttrack_dxaudio.htm"><B>IDirectMusicSegment8::InsertTrack</B></A> method.) For most purposes, this value can be 0xFFFFFFF.</P>
+
+<P class=dt><B>punkUser</B></P>
+
+<P class=indent>Address of an <B>IUnknown</B> interface supplied by the application. This pointer is always released when the message is freed. If the application wants to retain the object, it should call <B>AddRef</B> before the message is freed. If the message does not need a COM pointer, this value should be NULL.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <B>DMUS_PMSG</B> structure is used by itself for messages containing the following values in the <B>dwType</B> member.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=32%><B>Value</B></TD>
+<TD class=blue width=68%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=dt width=32%>DMUS_PMSGT_STOP</TD>
+<TD class=indent width=68%>Sending a message of this type stops the performance at the specified time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=dt width=32%>DMUS_PMSGT_DIRTY</TD>
+<TD class=indent width=68%>When a control segment starts or ends, all tools in the segment and performance graphs receive a message of this type, indicating that if they cache data from get-parameter calls, they must call the method again to refresh their data. Tools that want to receive this message type must indicate this through a call to <A HREF="_dx_idirectmusictool8_getmediatypes_dxaudio.htm"><B>IDirectMusicTool8::GetMediaTypes</B></A>. Tools in the performance graph receive one copy of the message for each segment in the performance. Such tools can safely ignore the extra messages with the same time stamp.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_sendpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::SendPMsg</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

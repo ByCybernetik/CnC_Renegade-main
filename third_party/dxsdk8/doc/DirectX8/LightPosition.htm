@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Light Position, Range, and Attenuation</TITLE>
+<META NAME="MS-HAID" CONTENT="light_position_range_and_attenuation_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Lights and materials">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="light_position_range_and_attenuation_graphics"></A>Light Position, Range, and Attenuation</H4>
+
+
+
+<devlang="cpp">
+<P>The position, range, and attenuation properties define a light's location in 
+<A HREF="../../../../../Glossary/w.htm#world_space_glos">world space</A> and how the light it emits behaves over distance. As with all light properties you use in C++, these are contained in a light's <A HREF="../../../../Reference/CPP/D3D/Structures/d3dlight8.htm"><B>D3DLIGHT8</B></A> structure.</P>
+
+<P><B>Position</B></P>
+
+<P>Light position is described using a <A HREF="../../../../Reference/CPP/D3D/Structures/d3dvector.htm"><B>D3DVECTOR</B></A> structure in the <B>Position</B> member of the <B>D3DLIGHT8</B> structure. The x-, y-, and z-coordinates are assumed to be in world space. Directional lights are the only type of light that don't use the position property.</P>
+
+</devlang>
+
+ 
+
+<P><B>Range</B></P>
+
+<P>A light's range property determines the distance, in world space, at which meshes in a scene no longer receive light emitted by that object. The <B>Range</B> member contains a floating-point value that represents the light's maximum range, in world space. Directional lights don't use the range property.</P>
+
+<P><B>Attenuation</B></P>
+
+<P>Attenuation controls how a light's intensity decreases toward the maximum distance specified by the range property. Three <B>D3DLIGHT8</B> structure members represent light attenuation: <B>Attenuation0</B>, <B>Attenuation1</B>, and <B>Attenuation2</B>. These members contain floating-point values ranging from 0.0 through infinity, controlling a light's attenuation. Some applications set the <B>Attenuation1</B> member to 1.0 and the others to 0.0, resulting in light intensity that changes as 1 / <I>D</I>, where <I>D</I> is the distance from the light source to the vertex. The maximum light intensity is at the source, decreasing to 1 / (<I>Light Range</I>) at the light's range. Typically, an application sets <B>Attenuation0</B> to 0.0, <B>Attenuation1</B> to a constant value, and <B>Attenuation2</B> to 0.0.</P>
+
+<P>You can combine attenuation values to get more complex attenuation effects. Or, you might set them to values outside the normal range to create even stranger attenuation effects. Negative attenuation values, however, are not allowed. </P>
+
+</BODY>
+</HTML>

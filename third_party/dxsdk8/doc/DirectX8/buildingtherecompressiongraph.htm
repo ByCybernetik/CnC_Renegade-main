@@ -1,0 +1,126 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Building the Recompression Graph</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="buildingtherecompressiongraph"></A><SUP></SUP>Building the Recompression Graph</H1>
+
+<P>A typical filter graph for AVI file recompression looks like the following:</P>
+
+<P><IMG SRC="avi2avi4.gif" ALT="AVI Recompression Graph " BORDER=0></P>
+
+<P>The <A HREF="avisplitterfilter.htm">AVI Splitter Filter</A> pulls data from the <A HREF="filesourceasyncfilter.htm">File Source (Async) Filter</A> and parses it into video and audio streams. The video decompressor decodes the compressed video, where it is recompressed by the video compressor. The choice of decompressors depends on the source file; it will be handled automatically by <A HREF="intelligentconnect.htm">Intelligent Connect</A>. The application must choose the compressor, typically by presenting a list to the user. (See <A HREF="choosingacompressionfilter.htm">Choosing a Compression Filter</A>.)</P>
+
+<P>The compressed video then goes to the <A HREF="avimuxfilter.htm">AVI Mux Filter</A>. The audio stream in this example is not compressed, so it goes directly from the AVI Splitter to the AVI Mux. The AVI Mux interleaves the two streams, and the <A HREF="filewriterfilter.htm">File Writer Filter</A> writes the output to disk. Note that the AVI Mux is required even if the original file does not have an audio stream.</P>
+
+<P>The easiest way to build this filter graph is to use the <A HREF="capturegraphbuilder.htm">Capture Graph Builder</A>, which is a DirectShow component for building capture graphs and other custom filter graphs. </P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Two versions of the Capture Graph Builder ship with Microsoft® DirectShow®. They have different class identifiers and expose different interfaces. The earlier version has the class identifier CLSID_CaptureGraphBuilder and exposes the <A HREF="icapturegraphbuilderinterface.htm"><B>ICaptureGraphBuilder</B></A> interface. It is supported for compatibility with existing applications. The new version has the class identifier CLSID_CaptureGraphBuilder2 and exposes the newer <A HREF="icapturegraphbuilder2interface.htm"><B>ICaptureGraphBuilder2</B></A> interface, which is more flexible than the earlier version.</P>
+
+<P>Start by calling <B>CoCreateInstance</B> to create the Capture Graph Builder: </P>
+
+<PRE class=syntax><CODE>ICaptureGraphBuilder2 *pBuild = NULL;
+hr = CoCreateInstance(CLSID_CaptureGraphBuilder2, 
+                        NULL, CLSCTX_INPROC_SERVER,
+    IID_ICaptureGraphBuilder2, (void **)&amp;pBuild);
+</CODE></PRE>
+
+<P>Then use the Capture Graph Builder to build the filter graph:
+
+<OL>
+	<LI>Build the rendering section of the graph, which includes the AVI Mux filter and the <A HREF="filewriterfilter.htm">File Writer</A>. </LI>
+
+	<LI>Add the source filter and the compression filter to the graph.</LI>
+
+	<LI>Connect the source filter to the MUX filter. The capture graph builder inserts whatever splitter and decoder filters are needed to parse the source file. It can also route the video and audio streams through compression filters. </LI>
+</OL>
+
+<P>The following sections explain each of these steps.</P>
+
+<P class=blue><B>Build the Rendering Section</B></P>
+
+<P>To build the rendering section of the graph, call the <A HREF="icapturegraphbuilder2setoutputfilename.htm"><B>ICaptureGraphBuilder2::SetOutputFileName</B></A> method. This method takes input parameters that specify the media subtype for the output and the name of the output file. It returns pointers to the MUX filter and the file writer. The MUX filter is needed for the next stage of graph building. The pointer to the file writer is not needed for this example, so that parameter can be NULL:</P>
+
+<PRE class=syntax><CODE>IBaseFilter *pMux = NULL;
+pBuild-&gt;SetOutputFileName(
+        &amp;MEDIASUBTYPE_Avi, // File type. 
+        wszOutputFile,     // File name, as a wide-character string.
+        &amp;pMux,             // Receives a pointer to the multiplexer.
+        NULL);             // Receives a pointer to the file writer. 
+</CODE></PRE>
+
+<P>When the method returns, the MUX filter has an outstanding reference count, so be sure to release the pointer later. </P>
+
+<P>The following diagram shows the filter graph at this point.</P>
+
+<P><IMG SRC="avi2avi1.gif" ALT="Rendering Section of the Filter Graph " BORDER=0></P>
+<P>The MUX filter exposes two interfaces for controlling the AVI format: 
+
+<UL type=disc>
+	<LI><A HREF="iconfiginterleavinginterface.htm"><B>IConfigInterleaving</B> Interface</A>: Sets the interleaving mode.</LI>
+
+	<LI><A HREF="iconfigavimuxinterface.htm"><B>IConfigAviMux</B> Interface</A>: Sets the master stream and the AVI compatibility index.</LI>
+</UL>
+
+<P class=blue><B>Add the Source and Compression Filters</B></P>
+
+<P>The next step is to add the source and compression filters to the filter graph. The Capture Graph Builder automatically creates an instance of the Filter Graph Manager when you call <B>SetOutputFileName</B>. Get a pointer to it by calling the <A HREF="icapturegraphbuildergetfiltergraph.htm"><B>ICaptureGraphBuilder::GetFiltergraph</B></A> method:</P>
+
+<PRE class=syntax><CODE>IGraphBuilder *pGraph = NULL;
+pBuild-&gt;GetFiltergraph(&amp;pGraph);
+</CODE></PRE>
+
+<P>Now call the <A HREF="igraphbuilderaddsourcefilter.htm"><B>IGraphBuilder::AddSourceFilter</B></A> method to add the Async File Source filter, and the <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A> method to add the video compressor:</P>
+
+<PRE class=syntax><CODE>IBaseFilter *pSrc = NULL;
+pGraph-&gt;AddSourceFilter(wszInputFile, L"Source Filter", &amp;pSrc);
+pGraph-&gt;AddFilter(pVComp, L"Compressor");
+</CODE></PRE>
+
+<P>At this point, the source filter and the compression filter are not connected to anything else in the graph, as shown in the following illustration:</P>
+
+<P><IMG SRC="avi2avi2.gif" ALT="Filter Graph with Source and Compression Filters " BORDER=0></P>
+
+<P class=blue><B>Connect the Source to the Mux</B></P>
+
+<P>The final step is to connect the source filter to the AVI Mux filter, through the video compressor. Use the <A HREF="icapturegraphbuilder2renderstream.htm"><B>ICaptureGraphBuilder2::RenderStream</B></A> method, which connects an output pin on the source filter to a specified sink filter, optionally through a compression filter.</P>
+
+<P>The first two parameters specify which of the source filter's pins to connect, by designating a pin category and a media type. The Async File Source filter has only one output pin, so these parameters should be NULL. The next three parameters specify the source filter, the compression filter (if any), and the Mux filter. </P>
+
+<P>The following code example renders the video stream through the video compressor:</P>
+
+<PRE class=syntax><CODE>pBuild-&gt;RenderStream(
+        NULL,       // Output pin category
+        NULL,       // Media type
+        pSrc,       // Source filter
+        pVComp,     // Compression filter
+        pMux);      // Sink filter (the AVI Mux)
+</CODE></PRE>
+
+<P>The following diagram shows the filter graph so far.</P>
+
+<P><IMG SRC="avi2avi3.gif" ALT="Rendered Video Stream " BORDER=0></P>
+
+<P>Assuming that the source file has an audio stream, the <A HREF="avisplitterfilter.htm">AVI Splitter</A> filter has created an output pin for the audio. To connect this pin, call <B>RenderStream</B> again:</P>
+
+<PRE class=syntax><CODE>pBuild-&gt;RenderStream(NULL, NULL, pSrc, NULL, pMux);
+</CODE></PRE>
+
+<P>Here, no compression filter is specified. The source filter's output pin is already connected, so the <B>RenderStream</B> method searches for an unconnected output pin on the splitter filter. It finds the audio pin and connects it directly to the MUX filter. If the source file does not have an audio stream, the second call to <B>RenderStream</B> will fail. This is expected behavior. The graph is complete after the first call to <B>RenderStream</B>, so the failure in the second call is harmless.</P>
+
+<P>In this example, the order of the two <B>RenderStream</B> calls is important. Because the second call does not specify a compressor, it will connect any unconnected pin from the AVI Splitter. If you make this call before the other one, it might connect the video stream to the AVI Mux, without your video compressor. Therefore, the more specific call (with the compression filter) must happen first. </P>
+
+<P>The previous discussion has assumed that the source file is an AVI file. However, this technique also works with other file types, such as MPEG files. The resulting filter graph will be somewhat different. </P>
+
+</BODY>
+</HTML>

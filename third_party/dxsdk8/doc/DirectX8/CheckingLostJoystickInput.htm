@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Checking for Lost Joystick Input</TITLE>
+<META NAME="MS-HAID" CONTENT="checking_for_lost_joystick_input_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="using the joystick">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="checking_for_lost_joystick_input_dinput"></A>Checking for Lost Joystick Input</H4>
+
+<P>If your application is using the joystick in foreground mode (see <A HREF="../Devices/CooperativeLevels.htm">Cooperative Levels</A>), it will lose the device when the focus shifts to another application.</P>
+
+<devlang value="cpp">
+<P>Check for the <A HREF="../../CPP_Ref/return_values.htm#dierr_inputlost_dinput">DIERR_INPUTLOST</A> return value from the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A> or the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicestate.htm"><B>IDirectInputDevice8::GetDeviceState</B></A> method and attempt to reacquire the joystick, if necessary. (See <A HREF="../Devices/AcquiringDevices.htm">Acquiring Devices</A>.)</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;You should not attempt to reacquire the joystick on getting a <A HREF="../../CPP_Ref/return_values.htm#dierr_notacquired_dinput">DIERR_NOTACQUIRED</A> error. If you do, you could get caught in an infinite loop: acquisition would fail again, you would get another DIERR_NOTACQUIRED error, and so on.</P>
+</devlang>
+
+ 
+
+<P>Because access to the joystick is not lost except when your application moves to the background—unlike the mouse and keyboard, the joystick is never used by the Microsoft® Windows® system—an alternative method is to reacquire the device in response to a WM_ACTIVATE message.</P>
+
+</BODY>
+</HTML>

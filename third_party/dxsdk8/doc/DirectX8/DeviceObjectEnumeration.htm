@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Device Object Enumeration</TITLE>
+<META NAME="MS-HAID" CONTENT="device_object_enumeration_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="devices [DirectInput], object enumeration">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="device_object_enumeration_dinput"></A>Device Object Enumeration</H3>
+
+<P>It might be necessary for your application to determine what buttons or axes are available on a given device. To do this, you enumerate the device objects in much the same way as you enumerate devices.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Because of limitations imposed by device drivers, enumeration of keyboard keys and indicator lights is not reliable. Objects might falsely be reported as present. You can get basic information about available keys from the device subtype, but there is no way to determine whether extra objects such as the menu key are available, other than asking the user for input.</P>
+
+<devlang value="cpp">
+<P>To some extent, <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumobjects.htm"><B>IDirectInputDevice8::EnumObjects</B></A> overlaps the functionality of <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getcapabilities.htm"><B>IDirectInputDevice8::GetCapabilities</B></A>. Either method can be used to determine how many buttons or axes are available. However, <B>EnumObjects</B> is intended for cataloging all the available objects rather than checking for a particular one. </P>
+
+<P>Like <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A>, the <B>EnumObjects</B> method has a callback function that enables you to do other processing on each object—for example, adding it to a list or creating a corresponding element on a user interface.</P>
+
+<P>The following sample callback simply extracts the name of each object so that it can be added to a string list or array. This standard callback is documented under the placeholder name <A HREF="../../CPP_Ref/Callback/dienumdeviceobjectscallback.htm"><B>DIEnumDeviceObjectsCallback</B></A>, but you can give it any name you like. Remember, this function is called once for each object enumerated. </P>
+
+<PRE>char  szName[MAX_PATH]; 
+ 
+BOOL CALLBACK DIEnumDeviceObjectsCallback( 
+                      LPCDIDEVICEOBJECTINSTANCE lpddoi,
+                      LPVOID pvRef) 
+{ 
+  lstrcpy(szName, lpddoi-&gt;tszName); 
+  // Now add szName to a list or array. 
+  . 
+  . 
+  . 
+  return DIENUM_CONTINUE; 
+} 
+</PRE>
+
+<P>The first parameter points to a structure containing information about the object. This structure is created for you by Microsoft® DirectInput®.</P>
+
+<P>The second parameter is an application-defined pointer to data, equivalent to the second parameter to <B>EnumObjects</B>. In the example, this parameter is not used.</P>
+
+<P>The return value in this case indicates that enumeration is to continue as long as there are objects to be enumerated.</P>
+
+<P>Now here's the call to the <B>EnumObjects</B> method, which puts the callback function to work.</P>
+
+<PRE>lpdiMouse-&gt;EnumObjects(DIEnumDeviceObjectsCallback, 
+                       NULL, DIDFT_ALL); 
+</PRE>
+
+<P>The first parameter is the address of the callback function. The second parameter can be a pointer to any data you want to use or modify in the callback. The example does not use this parameter and so passes NULL. The third parameter is a flag to indicate which type or types of objects are to be included in the enumeration. In the example, all objects are to be enumerated. To restrict the enumeration, you can use one or more of the other DIDFT_* flags listed at <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumobjects.htm"><B>IDirectInputDevice8::EnumObjects</B></A>.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Some of the DIDFT_* flags are combinations of others; for example, DIDFT_AXIS is equivalent to DIDFT_ABSAXIS | DIDFT_RELAXIS.</P>
+
+<P>When an application has exclusive access to the keyboard, DirectInput suppresses all keyboard messages except CTRL+ALT+DEL and, on Windows 98, ALT+TAB. Under Windows 2000, no application launched subsequently to the exclusive-mode DirectInput application can get keyboard data.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

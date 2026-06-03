@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Playing a MIDI File with Custom Instruments</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_playing_a_midi_file_with_custom_instruments_dxaudio"></A><SUP></SUP>Playing a MIDI File with Custom Instruments</H3>
+
+<P>By default, when you play a MIDI file the instruments used are those in the Roland GM/GS Sound Set, contained in the Gm.dls file. However, you can use instruments from any <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> collection when playing a MIDI file.</P>
+
+<P>First load the collection and retrieve a pointer to the <A HREF="_dx_idirectmusiccollection8_dxaudio.htm"><B>IDirectMusicCollection8</B></A> interface. </P>
+
+<P>The following example function loads a collection by file name:</P>
+
+<PRE class=syntax><CODE>HRESULT LoadCollectionByName(
+    IDirectMusicLoader8 *pILoader, 
+    char *pszFileName, 
+    IDirectMusicCollection8 **ppICollection)
+{
+  HRESULT hr;
+  DMUS_OBJECTDESC Desc;     // Descriptor.
+ 
+  // Start by initializing Desc with the file name
+  // and GUIDfor the collection object.
+  // The file name starts as a char string, so convert
+  // to Unicode.
+ 
+  mbstowcs(Desc.wszFileName,pszFileName,DMUS_MAX_FILENAME);
+  Desc.dwSize = sizeof(DMUS_OBJECTDESC);
+  Desc.guidClass = CLSID_DirectMusicCollection;  
+  Desc.dwValidData = DMUS_OBJ_CLASS 
+    | DMUS_OBJ_FILENAME 
+    | DMUS_OBJ_FULLPATH;
+ 
+  hr = pILoader-&gt;GetObject(&amp;Desc, 
+    IID_IDirectMusicCollection8,
+    (void **) ppICollection);
+  return hr;
+}
+</CODE></PRE>
+
+<P>Next you must connect the DLS data to the segment by calling <A HREF="_dx_idirectmusicsegment8_setparam_dxaudio.htm"><B>IDirectMusicSegment8::SetParam</B></A>.The following code example shows how to make a connection between a segment and a collection returned by the LoadCollectionByName function.</P>
+
+<PRE class=syntax><CODE>// Assume that pSegment was created from a MIDI file and that 
+// pLoadedCollection is a valid IDirectMusicCollection8 pointer.
+ 
+HRESULT hr = pSegment-&gt;SetParam(GUID_ConnectToDLSCollection,
+    0xFFFFFFFF, DMUS_SEG_ALLTRACKS, 0,
+    (void*)pLoadedCollection);
+</CODE></PRE>
+
+<P>Finally, download the instruments in the collection to the performance or audiopath by calling <A HREF="_dx_idirectmusicsegment8_download_dxaudio.htm"><B>IDirectMusicSegment8::Download</B></A>.</P>
+
+<P>When a custom collection is attached to a MIDI segment, the connection to the GM collection is not broken. For example, suppose you load a collection containing a single instrument that has a patch number of 12 and connect this to the segment. MIDI channels with any patch number other than 12 continue to be played by the appropriate instruments in the GM collection.</P>
+
+<P>For more information on collections, see <A HREF="_dx_using_instrument_collections_dxaudio.htm">Using Instrument Collections</A>.</P>
+
+</BODY>
+</HTML>

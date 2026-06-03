@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaSample2::GetProperties</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediasample2getproperties"></A><SUP></SUP>IMediaSample2::GetProperties</H3>
+
+<P>The <B>GetProperties</B> method retrieves the properties of a media sample. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetProperties(
+</B>  <B>DWORD</B> <I>cbProperties</I><B>,</B>
+  <B>BYTE</B> <B>*</B><I>pbProperties</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>cbProperties</I></P>
+
+<P class=indent>[in] Length of property data to retrieve, in bytes. </P>
+
+<P class=dt><I>pbProperties</I></P>
+
+<P class=indent>[out] Pointer to a buffer of size <I>cbProperties</I>. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The retrieved data conforms to the format of the <A HREF="am_sample2_propertiesstructure.htm"><B>AM_SAMPLE2_PROPERTIES</B></A> structure. You can retrieve a subset of the sample properties by setting <I>cbProperties</I> to a value less than the size of the <B>AM_SAMPLE2_PROPERTIES</B> structure.</P>
+
+<P>For efficiency, the <B>pMediaType</B> member returned in AM_SAMPLE2_PROPERTIES is a pointer to the data stored in the media sample, not a copy of that data. The pointer may become invalid after the sample is passed to another filter, or after the input pin's <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> method has completed. Also, do not free the pointer or delete the media type.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediasample2interface.htm"><B>IMediaSample2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Index Buffers</TITLE>
+<META NAME="MS-HAID" CONTENT="index_buffers_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="Direct3D, index buffers">
+<META NAME="MS-HKWD" CONTENT="index buffers [Graphics]">
+<META NAME="MS-HKWD" CONTENT="buffers [graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="index_buffers_graphics"></A>Index Buffers</H2>
+
+<devlang value="cpp">
+<P>Index buffers, represented by the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DIndexBuffer8/idirect3dindexbuffer8.htm"><B>IDirect3DIndexBuffer8</B></A> interface, are memory buffers that contain index data. Index data, or indices, are integer offsets into vertex buffers and are used to render primitives using the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawindexedprimitive.htm"><B>IDirect3DDevice8::DrawIndexedPrimitive</B></A> method.</P>
+
+<p><A HREF="../VertexBuffers/VertexBuffers.htm">VertexBuffers</A> and index buffers are orthogonal concepts, that is, you can use indexed primitives with or without vertex buffers, or you can use a vertex buffer with or without indexed primitives.</p>
+
+</devlang>
+
+ 
+
+<devlang value="cpp">
+<P>An index buffer is described in terms of its capabilities: if it can exist only in system memory, if it is only used for write operations, and the type and number of indices it can contain. These traits are held in a <A HREF="../../../../Reference/CPP/D3D/Structures/d3dindexbuffer_desc.htm"><B>D3DINDEXBUFFER_DESC</B></A> structure.</P>
+</devlang>
+
+<P>Index buffer descriptions tell your application how an existing buffer was created. You provide an empty description structure for the system to fill with the capabilities of a previously created index buffer. For more information about this task, see <A HREF="accessindexbuffer.htm">Access the Contents of an Index Buffer</A>.</P>
+
+<P>The <B>Format</B> member describes the surface format of the index buffer data.</P>
+
+<P>The <B>Type</B> identifies the resource type of the index buffer.</P>
+
+<P>The <B>Usage</B> structure member contains general capability flags. The D3DUSAGE_SOFTWAREPROCESSING flag indicates that the index buffer is to be used with software vertex processing. The presence of the D3DUSAGE_WRITEONLY flag in <B>Usage</B> indicates that the index buffer memory is used only for write operations. This frees the driver to place the index data in the best memory location to enable fast processing and rendering. If the D3DUSAGE_WRITEONLY flag is not used, the driver is less likely to put the data in a location that is inefficient for read operations. This sacrifices some processing and rendering speed. If this flag is not specified, it is assumed that applications perform read and write operations on the data in the index buffer.</P>
+
+<P><B>Pool</B> specifies the memory class allocated for the index buffer. The D3DPOOL_SYSTEMMEM flag indicates that the system created the index buffer in system memory.</P>
+
+<P>The <B>Size</B> member simply stores the size, in bytes, of the vertex buffer data.</P>
+
+
+<P>Additional information is contained in the following topics.</P>
+
+
+<UL>
+	<LI><A HREF="CreateIndexBuffer.htm">Create an Index Buffer</A></LI>
+
+	<LI><A HREF="AccessIndexBuffer.htm">Access the Contents of an Index Buffer</A></LI>
+
+	<LI><A HREF="RenderIndexBuffer.htm">Render from an Index Buffer</A></LI>
+</UL>
+
+
+</BODY>
+</HTML>

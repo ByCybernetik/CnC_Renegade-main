@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::MIDIToMusic</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_miditomusic_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::MIDIToMusic</H3>
+
+<P>The <B>MIDIToMusic </B>method converts a MIDI note value to a DirectMusic <nobr><a ID="PopUp" HREF="#directxaudio:music_value" CLASS="PopLink"><U>music value</U></a></nobr>, using a supplied chord, subchord level, and play mode.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT MIDIToMusic(
+  BYTE </B><I>bMIDIValue</I><B>,</B>
+<B>  DMUS_CHORD_KEY* </B><I>pChord</I><B>,</B>
+<B>  BYTE </B><I>bPlayMode</I><B>,</B>
+<B>  BYTE </B><I>bChordLevel</I><B>,</B>
+<B>  WORD *</B><I>pwMusicValue</I>
+<B>); </B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>bMIDIValue</I></P>
+
+<P class=indent>MIDI note value to convert, in the range from 0 through 127.</P>
+
+<P class=dt><I>pChord</I></P>
+
+<P class=indent>Address of a <A HREF="_dx_dmus_chord_key_dxaudio.htm"><B>DMUS_CHORD_KEY</B></A> structure containing information about the chord and key structure to be used in translating the note. This includes the underlying scale. For example, if the chord is a CM7, the note is interpreted against the chord positions for root note C, chord intervals of a major seventh. The structure carries up to DMUS_MAXSUBCHORD parallel subchords, with chord intervals, root, scale, and inversion flags for each. It also carries the overall key root.</P>
+
+<P class=dt><I>bPlayMode</I></P>
+
+<P class=indent>Play mode determining how the music value is derived from the chord. For a list of values, see <A HREF="_dx_dmus_playmode_flags_dxaudio.htm"><B>DMUS_PLAYMODE_FLAGS</B></A>.</P>
+
+<P class=dt><I>bChordLevel</I></P>
+
+<P class=indent>Subchord level, defining which subchords can be used. See <A HREF="_dx_dmus_subchord_dxaudio.htm">DMUS_SUBCHORD</A>. </P>
+
+<P class=dt><I>pwMusicValue</I></P>
+
+<P class=indent>Address of a variable that receives the music value. For information on this value, see <A HREF="_dx_dmus_note_pmsg_dxaudio.htm"><B>DMUS_NOTE_PMSG</B></A>.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is one of the following. See Remarks.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>S_OK</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_s_down_octave_dxaudio">DMUS_S_DOWN_OCTAVE</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_s_up_octave_dxaudio">DMUS_S_UP_OCTAVE</A></TD>
+</TR>
+</TABLE><BR>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_cannot_convert_dxaudio">DMUS_E_CANNOT_CONVERT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_invalidarg_dxaudio">E_INVALIDARG</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the method fails, <I>*pwMusicValue</I> is not changed.</P>
+
+<P>If the return value is DMUS_S_UP_OCTAVE or DMUS_DOWN_OCTAVE, the note conversion generated a note value that is less than 0 or greater than 127, so it has been bumped up or down one or more octaves to be in the proper MIDI range of from 0 through 127. This can occur when using play modes DMUS_PLAYMODE_FIXEDTOCHORD and DMUS_PLAYMODE_FIXEDTOKEY, both of which return MIDI values in <I>*pwMusicValue</I>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_musictomidi_dxaudio.htm"><B>IDirectMusicPerformance8::MusicToMIDI</B></A> </LI>
+
+	<LI><A HREF="_dx_music_values_and_midi_notes_dxaudio.htm">Music Values and MIDI Notes</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

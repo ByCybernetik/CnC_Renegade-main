@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8AddressIP::BuildAddress</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8addressip_buildaddress_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="BuildAddress (IDirectPlay8AddressIP) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8addressip_buildaddress_dplay"></A>IDirectPlay8AddressIP::BuildAddress</H1>
+
+<P>Builds a remote DirectPlay 8 IP address from a host name and a port. The result of a successful call is a valid remote address with the following elements.
+
+<UL>
+	<LI>DPNA_KEY_PROVIDER = CLSID_DP8SP_TCPIP</LI>
+
+	<LI>DPNA_KEY_HOSTNAME = specified host name </LI>
+
+	<LI>DPNA_KEY_PORT = specified port</LI>
+</UL>
+
+<P>All addressing information contained in the object before the call is erased. </P>
+
+<PRE class=syntax><B>HRESULT BuildAddress(
+const WCHAR *const</B> <I>wszAddress</I>,
+<B>const USHORT</B> <I>usPort</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>wszAddress</I></DT>
+
+<DD>[in] Remote host address can be a dotted Internet address—for example, 127.0.0.1—or a valid host name—for example, example.microsoft.com.</DD>
+
+<DT><I>usPort</I></DT>
+
+<DD>[in] Port on the remote host to which to connect. </DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidpointer_dplay">DPNERR_INVALIDPOINTER</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_notallowed_dplay">DPNERR_NOTALLOWED</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The DPNSVR is a DirectPlay feature that allows multiple processes to share a single port for enumeration. Do not use the DPNA_DPNSVR_PORT flag when constructing a device address, or when making a connection. This flag should only be used for enumerations. If you do not add a port element to the enumeration address, the port represented by the flag will be automatically added to that address. See <A HREF="../../../Using/DPNSVR/UsingDpnsvrApplication.htm">Using the DirectPlay DPNSVR Application</A> for a further discussion of DPNSVR.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dpaddr.h.</P>
+
+</BODY>
+</HTML>

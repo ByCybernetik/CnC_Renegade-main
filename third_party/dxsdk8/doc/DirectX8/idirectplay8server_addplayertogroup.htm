@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Server::AddPlayerToGroup</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8server_addplayertogroup_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="AddPlayerToGroup (IDirectPlay8Server) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8server_addplayertogroup_dplay"></A>IDirectPlay8Server::AddPlayerToGroup</H1>
+
+<P>Adds a client to a group. After the client is successfully added to the group, all messages sent to the group are sent to the client.</P>
+
+<PRE class=syntax><B>HRESULT AddPlayerToGroup(
+const DPNID</B> <I>idGroup</I>,
+<B>const DPNID</B> <I>idClient</I>,
+<B>PVOID const</B> <I>pvAsyncContext</I>,
+<B>DPNHANDLE *const</B> <I>phAsyncHandle</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>idGroup</I></DT>
+
+<DD>[in] Variable of type <B>DPNID</B> that specifies the identifier of the group to add the client to.</DD>
+
+<DT><I>idClient</I></DT>
+
+<DD>[in] Variable of type <B>DPNID</B> that specifies the identifier of the client to add to the group.</DD>
+
+<DT><I>pvAsyncContext</I></DT>
+
+<DD>[in] Pointer to the user-supplied context, which is returned in the <B>pvUserContext</B> member of the <A HREF="../../Messages/dpn_msgid_async_op_complete.htm"><B>DPN_MSGID_ASYNC_OP_COMPLETE</B></A> system message. This parameter is optional and can be set to NULL.</DD>
+
+<DT><I>phAsyncHandle</I></DT>
+
+<DD>[out] A <B>DPNHANDLE</B>. A value will be returned. However, Microsoft&reg; DirectPlay&reg; 8.1 does not permit cancellation of this operation, so the value cannot be used.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Flag that controls how this method is processed. The following flag can be set for this method.
+
+<DL>
+<DT>DPNADDPLAYERTOGROUP_SYNC</DT>
+
+<DD>Causes this method to process synchronously.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if this method is processed synchronously and is successful. By default, this method is run asynchronously and generally returns <A HREF="../../return_values.htm#dpnsuccess_pending_dplay">DPNSUCCESS_PENDING</A> or one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidgroup_dplay">DPNERR_INVALIDGROUP</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidplayer_dplay">DPNERR_INVALIDPLAYER</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>The server can add itself or a client to an existing group. After a player is successfully added to a group, all messages sent to the group will be received by the player.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

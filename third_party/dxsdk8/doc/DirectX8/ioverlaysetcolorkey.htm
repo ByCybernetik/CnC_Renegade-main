@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IOverlay::SetColorKey</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ioverlaysetcolorkey"></A><SUP></SUP>IOverlay::SetColorKey</H3>
+
+<P>The <B>SetColorKey</B> method changes the color key. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetColorKey(
+</B>  <B>COLORKEY</B> <B>*</B><I>pColorKey</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pColorKey</I></P>
+
+<P class=indent>[out] Pointer to the color key value to be set. If successful, the actual color key value selected is copied to this parameter. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. If the method fails, it returns an <B>HRESULT</B> error code. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If you change the color key using the <B>SetColorKey</B> method, all the advise links will receive an <A HREF="ioverlaynotifyoncolorkeychange.htm"><B>IOverlayNotify::OnColorKeyChange</B></A> callback method with the new color. </P>
+
+<P>When using <A HREF="ioverlayadvise.htm"><B>IOverlay::Advise</B></A> on a palettized display, a filter can either install a color key (using <B>SetColorKey</B>) or install a palette (using <A HREF="ioverlaysetpalette.htm"><B>IOverlay::SetPalette</B></A>), but not both. This is because color keys in this mode require a palette to be realized that would conflict with <B>SetPalette</B>. Color keys can be uninstalled by requesting a color key with the CK_NOCOLORKEY flag. Likewise, any palette installed through <B>SetPalette</B> can be uninstalled by calling <B>SetPalette</B> and passing in null parameters (that is, SetPalette(0,NULL)). </P>
+
+<P>Trying to set a palette when a color key is installed returns a VFW_E_PALETTE_SET error. Trying to set a color key when a palette is installed returns VFW_E_COLOR_KEY_SET. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ioverlayinterface.htm"><B>IOverlay</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

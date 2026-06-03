@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDDrawExclModeVideo::SetCallbackInterface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iddrawexclmodevideosetcallbackinterface"></A><SUP></SUP>IDDrawExclModeVideo::SetCallbackInterface</H3>
+
+<P>The <B>SetCallbackInterface</B> method retrieves a pointer to the callback interface of the Overlay Mixer so that the calling application can be notified about adjustments to the display during video playback. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetCallbackInterface(
+</B>  <B>IDDrawExclModeVideoCallback</B> <B>*</B><I>pCallback</I><B>,</B>
+  <B>DWORD</B> <I>dwFlag</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pCallback</I></P>
+
+<P class=indent>[out] Pointer to the object that implements the <A HREF="iddrawexclmodevideocallbackinterface.htm"><B>IDDrawExclModeVideoCallback</B></A> interface. If <I>pCallback</I> is NULL, the callback interface is set to NULL and no more callbacks are made. If there was a previous callback interface, it is released and no more callbacks are made to it. If <I>pCallback</I> is not NULL and this method returns S_OK, then the reference count of the object <I>pCallback</I> points to is incremented. </P>
+
+<P class=dt><I>dwFlag</I></P>
+
+<P class=indent>[in] Must be zero. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>Argument is invalid.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>An application should use this method to get notification about the overlay size, position, or color key change happening, so that it can hide or show the video, or adjust the video at the start, end, or during playback. By calling this method, an application can access the <A HREF="iddrawexclmodevideocallbackinterface.htm"><B>IDDrawExclModeVideoCallback</B></A> interface and pass the pointer to that interface to the Overlay Mixer. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iddrawexclmodevideointerface.htm"><B>IDDrawExclModeVideo</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

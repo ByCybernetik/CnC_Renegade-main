@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdControl2::SelectParentalLevel</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdcontrol2selectparentallevel"></A><SUP></SUP>IDvdControl2::SelectParentalLevel</H3>
+
+<P>The <B>SelectParentalLevel</B> method sets the parental access level for the logged-on user. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SelectParentalLevel(
+</B>  <B>ULONG</B> <I>ulParentalLevel</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ulParentalLevel</I></P>
+
+<P class=indent>Value that specifies the parental access level for the current user. For details, see Remarks. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Return code </B></TD>
+<TD class=blue width=51%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_INVALIDARG</TD>
+<TD width=51%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_DVD_INVALIDDOMAIN</TD>
+<TD width=51%>Invalid domain.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>There are eight generic parental levels defined in the DVD specification, numbered from 1 (most restrictive) through 8 (least restrictive). The meaning of these levels varies from region to region and depends on the current country/region (see <A HREF="idvdcontrol2selectparentalcountry.htm"><B>IDvdControl2::SelectParentalCountry</B></A>). For the United States and Canada (DVD Region 1), the suggested values are as follows: </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parental level</B></TD>
+<TD class=blue width=50%><B>Meaning</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>1</TD>
+<TD width=50%>The rating is G, general.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>3</TD>
+<TD width=50%>The rating is PG, parental guidance suggested.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>4</TD>
+<TD width=50%>The rating is PG-13, parental guidance suggested, not recommended for those under 13.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>6</TD>
+<TD width=50%>The rating is R, restricted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>7</TD>
+<TD width=50%>The rating is NC-17, not appropriate for those under 17. </TD>
+</TR>
+</TABLE><BR>
+
+<P>This method sets the current user's access level; this access level determines what content the user can play. Higher levels can play lower-level content; lower levels can't play higher-level content. In other words, adults can watch child-safe content, but children can't watch adult content. </P>
+
+<P>DVD player applications can enforce restrictions on the parental level setting, such as providing password protection for raising the current parental level. The application's user interface should have a way to set the level and to disable checking completely. Some discs might be authored to disallow even level 8, meaning that no level is valid and no one could watch the disc if parental management is enabled. On such discs, parental management must be disabled for the discs to be viewed. Parental management in the <A HREF="dvdnavigatorfilter.htm">DVD Navigator</A> filter is disabled by default. </P>
+
+<P>To disable parental management after it has been enabled, pass 0xffffffff for <I>ulParentalLevel</I>.</P>
+
+<P>This method is demonstrated in the DVDSample application in <B>CDvdCore::SetParentalLevel</B>. </P>
+
+<P>The following table shows the Annex J command name to which this method name corresponds, and the domains in which this method is valid.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Annex J Command Name</B></TD>
+<TD class=blue width=50%><B>Valid Domains</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Parental_Level_Select </TD>
+<TD width=50%>DVD_DOMAIN_Stop</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdcontrol2interface.htm"><B>IDvdControl2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

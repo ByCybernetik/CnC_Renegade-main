@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDMOQualityControl Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idmoqualitycontrolinterface"></A><SUP></SUP>IDMOQualityControl Interface</H3>
+
+<P>The <B>IDMOQualityControl</B> interface supports <nobr><a ID="PopUp" HREF="#directshow:quality_control" CLASS="PopLink"><U>quality control</U></a></nobr> on a Microsoft DirectX Media Object (DMO).</P>
+
+<P>A DMO exposes this interface if it can respond to late samples. When quality control is enabled, the DMO attempts to process samples on time, discarding late samples if necessary. When quality control is disabled, the DMO processes every sample. By default, quality control is disabled.</P>
+
+<P>Applications use this interface to enable or disable quality control. Using quality control is appropriate when you are viewing media data in real time. If you are capturing data to a file, do not enable quality control, because the DMO might discard samples. It does not matter in file capture whether samples arrive late, and you do not want to lose the data.</P>
+
+<P>To use quality control, perform the following steps:
+
+<OL>
+	<LI>Call the <A HREF="idmoqualitycontrolsetnow.htm"><B>IDMOQualityControl::SetNow</B></A> method with the reference time of the earliest sample to be processed.</LI>
+
+	<LI>Call the <A HREF="idmoqualitycontrolsetstatus.htm"><B>IDMOQualityControl::SetStatus</B></A> method with the DMO_QUALITY_STATUS_ENABLED flag.</LI>
+</OL>
+
+<P>To disable quality control, call <B>SetStatus</B> with no flag.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P>Declared in Mediaobj.h; include Dmo.h.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IDMOQualityControl</B> interface exposes the following methods. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idmoqualitycontrolgetstatus.htm"><B>GetStatus</B></A></TD>
+<TD width=50%>Determines whether quality control is active.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idmoqualitycontrolsetnow.htm"><B>SetNow</B></A></TD>
+<TD width=50%>Specifies the earliest time stamp for which the DMO should deliver data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="idmoqualitycontrolsetstatus.htm"><B>SetStatus</B></A></TD>
+<TD width=50%>Enables or disables quality control.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

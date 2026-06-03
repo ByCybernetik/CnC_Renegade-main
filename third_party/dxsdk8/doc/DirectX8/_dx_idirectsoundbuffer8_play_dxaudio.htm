@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectSoundBuffer8::Play</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectsoundbuffer8_play_dxaudio"></A><SUP></SUP>IDirectSoundBuffer8::Play</H3>
+
+<P>The <B>Play </B>method causes the sound buffer to play, starting at the play cursor.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Play(
+  DWORD</B><I> dwReserved1</I><B>, </B>
+<B>  DWORD</B><I> dwPriority</I><B>, </B>
+<B>  DWORD</B><I> dwFlags </I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwReserved1</I></P>
+
+<P class=indent>Reserved. Must be 0.</P>
+
+<P class=dt><I>dwPriority</I></P>
+
+<P class=indent>Priority for the sound, used by the voice manager when assigning hardware mixing resources. The lowest priority is 0, and the highest priority is 0xFFFFFFFF. If the buffer was not created with the DSBCAPS_LOCDEFER flag, this value must be 0. </P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>Flags specifying how to play the buffer. The following flags are defined: </P>
+
+<P class=label><B>Looping flag</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSBPLAY_LOOPING </TD>
+<TD width=50%>After the end of the audio buffer is reached, play restarts at the beginning of the buffer. Play continues until explicitly stopped. This flag must be set when playing a <nobr><a ID="PopUp" HREF="#directxaudio:primary_buffer" CLASS="PopLink"><U>primary buffer</U></a></nobr>.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=label><B>Voice allocation flags</B></P>
+
+<P class=indent>The voice allocation flags are valid only for buffers created with the DSBCAPS_LOCDEFER flag. One of the following flags can be used to force the processing of the sound into hardware or software. If neither DBSPLAY_LOCHARDWARE nor DBSPLAY_LOCSOFTWARE is set, the sound is played in either software or hardware, depending on the availability of resources at the time the method is called. See Remarks.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSBPLAY_LOCHARDWARE</TD>
+<TD width=50%>Play this voice in a hardware buffer only. If the hardware has no available voices and no voice management flags are set, the call to <B>IDirectSoundBuffer8::Play</B> fails. This flag cannot be combined with DSBPLAY_LOCSOFTWARE.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSBPLAY_LOCSOFTWARE</TD>
+<TD width=50%>Play this voice in a software buffer only. This flag cannot be combined with DSBPLAY_LOCHARDWARE or any voice management flag. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=label><B>Voice management flags</B></P>
+
+<P class=indent>The voice management flags are valid only for buffers created with the DSBCAPS_LOCDEFER flag, and are used for sounds that are to play in hardware. These flags enable hardware resources that are already in use to be yielded to the current sound. Only buffers created with the DSBCAPS_LOCDEFER flag are candidates for premature termination. See Remarks.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSBPLAY_TERMINATEBY_TIME</TD>
+<TD width=50%>If the hardware has no available voices, a currently playing nonlooping buffer will be stopped to make room for the new buffer. The buffer prematurely terminated is the one with the least time left to play. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSBPLAY_TERMINATEBY_DISTANCE</TD>
+<TD width=50%>If the hardware has no available voices, a currently playing buffer will be stopped to make room for the new buffer. The buffer prematurely terminated will be selected from buffers that have the buffer's DSBCAPS_ MUTE3DATMAXDISTANCE flag set and are beyond their maximum distance. If there are no such buffers, the method fails.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSBPLAY_TERMINATEBY_PRIORITY</TD>
+<TD width=50%>If the hardware has no available voices, a currently playing buffer will be stopped to make room for the new buffer. The buffer prematurely terminated will be the one with the lowest priority as set by the <I>dwPriority</I> parameter passed to <B>IDirectSoundBuffer8::Play</B> for the buffer. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is DS_OK.</P>
+
+<P>If the method fails, the return value may be one of the following error values:</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_bufferlost_dxaudio">DSERR_BUFFERLOST</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidcall_dxaudio">DSERR_INVALIDCALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidparam_dxaudio">DSERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_priolevelneeded_dxaudio">DSERR_PRIOLEVELNEEDED</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If <A HREF="_dx_idirectsound8_setcooperativelevel_dxaudio.htm"><B>IDirectSound8::SetCooperativeLevel</B></A> has not been called, the method returns DS_OK, but no sound will be produced until a cooperative level has been set.</P>
+
+<P>If the buffer specified in the method is already playing, the call to the method succeeds and the buffer continues to play. However, the flags defined in the most recent call supersede flags defined in previous calls.</P>
+
+<P>When called on the primary buffer, this method causes the buffer to start playing to the sound device. If the application has set the DSSCL_WRITEPRIMARY cooperative level, any audio data put in the primary buffer by the application is sent to the sound device. Under any other cooperative level, the primary buffer plays silence if no secondary buffers are playing. Primary buffers must be played with the DSBPLAY_LOOPING flag set. For more information, see <A HREF="_dx_playing_the_primary_buffer_continuously_dxaudio.htm">Playing the Primary Buffer Continuously</A>.</P>
+
+<P>If the method is called with a voice allocation or voice management flag set on a buffer that was not created with the DSBCAPS_LOCDEFER flag, the call fails with DSERR_INVALIDPARAM. </P>
+
+<P>DSBPLAY_TERMINATEBY_TIME and DSBPLAY_TERMINATEBY_DISTANCE cannot be combined, but either may be combined with DSBPLAY_TERMINATEBY_PRIORITY, in which case the DSBPLAY_TERMINATEBY_TIME or DSBPLAY_TERMINATEBY_DISTANCE flag is used to determine which buffer should be terminated in the event of a priority tie.</P>
+
+<P>The following table shows the behavior of the method under various combinations of the voice allocation and voice management flags when no free hardware voices are available.</P>
+
+<TABLE border=0 cellpadding=5 cols=4 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=26%><B>&nbsp;</B></TD>
+<TD class=blue width=22%><B>DSBPLAY_LOCHARDWARE</B></TD>
+<TD class=blue width=26%><B>Neither DSBPLAY_LOCHARDWARE<BR>
+nor DSBPLAY_LOCSOFTWARE</B></TD>
+<TD class=blue width=26%><B>DSBPLAY_LOCSOFTWARE</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=26%><B>DSBPLAY_TERMINATEBY_TIME</B></TD>
+<TD width=22%>Sound with least time left to play is terminated and the new sound plays on the released voice.</TD>
+<TD width=26%>Sound with least time left to play is terminated and the new sound plays on the released voice.</TD>
+<TD width=26%>New sound plays in software.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=26%><B>DSBPLAY_TERMINATEBY_DISTANCE</B></TD>
+<TD width=22%>If any sounds currently playing in hardware are beyond their maximum distance and have the DSBCAPS_MUTE3DATMAXDISTANCE flag set, one of them is terminated and the new sound plays in hardware. Otherwise, the call fails.</TD>
+<TD width=26%>If any sounds currently playing in hardware are beyond their maximum distance and have the DSBCAPS_MUTE3DATMAXDISTANCE flag set, one of them is terminated and the new sound plays in hardware. Otherwise, the new sound plays in software.</TD>
+<TD width=26%>New sound plays in software.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=26%><B>DSBPLAY_TERMINATEBY_PRIORITY</B></TD>
+<TD width=22%>If the new sound's priority is higher than or equal to that of any sound currently playing in hardware, one of the lowest-priority sounds is terminated and the new sound plays in hardware. Otherwise, the call fails.</TD>
+<TD width=26%>If the new sound's priority is higher than or equal to that of any sound currently playing in hardware, one of the lowest-priority sounds is terminated and the new sound plays in hardware. Otherwise, the new sound plays in software.</TD>
+<TD width=26%>New sound plays in software.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectsound8_setcooperativelevel_dxaudio.htm"><B>IDirectSound8::SetCooperativeLevel</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

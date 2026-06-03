@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICARequest.ResolveDenials</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icarequestresolvedenialsvb"></A><SUP></SUP>ICARequest.ResolveDenials</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The <B>ResolveDenials</B> property attempts to resolve the denials associated with this request.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><I>objCARequest</I><B>.ResolveDenials <I>As</I> Long</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P>This property does not take any parameters.</P>
+
+<P class=blue><B>Error Codes</B></P>
+
+<P>If the property fails, an error is raised and <B>Err.Number</B> is set to a value other than zero.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns the number of denials that remain unresolved, including denials on components.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When this property is retrieved, the <B>ICARequest</B> object performs the following steps:
+
+<UL type=disc>
+	<LI>If the <A HREF="camanagerusedefaultui.htm"><B>CAManager.UseDefaultUI</B></A> property is 1, the object presents a default user interface (UI) for resolving denials. The default UI enables the user to select tolls for payment. If <B>UseDefaultUI</B> is 0, the object skips directly to the next step. </LI>
+
+	<LI>The request object loops through its denial collection, plus the denial collection of each component in the request. </LI>
+
+	<LI>For each denial, the request object loops through all the tolls that the user has selected. </LI>
+
+	<LI>If a selected toll has denials, the request object recursively retrieves the <B>ResolveDenials</B> property. This might (but might not) remove the denials.</LI>
+
+	<LI>For every toll with no remaining denials, the request object calls the <A HREF="icatollpaytollvb.htm"><B>ICAToll.PayToll</B></A> method. The <B>PayToll</B> method might display another UI, depending on the implementation of that toll. If the <B>PayToll</B> method succeeds, the toll removes the denial.</LI>
+</UL>
+
+<P>This property provides some minimal default functionality for resolving denials. It is expected that most applications will not call this method, and will provide their own implementation for this functionality. To do so, the application should respond to <A HREF="requestdenialadded.htm"><B>RequestDenialAdded</B></A> events.</P>
+
+<P>This property is read-only.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="icarequestobjectvb.htm"><B>ICARequest Object</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

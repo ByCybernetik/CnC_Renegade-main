@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectShow System Overview</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="directshowsystemoverview"></A><SUP></SUP>DirectShow System Overview</H1>
+
+<P class=blue><B>The Challenge of Multimedia</B></P>
+
+<P>Working with multimedia presents several major challenges:
+
+<UL type=disc>
+	<LI>Multimedia streams contain large amounts of data, which must be processed very quickly.</LI>
+
+	<LI>Audio and video must be synchronized so that it starts and stops at the same time, and plays at the same rate.</LI>
+
+	<LI>Data can come from many sources, including local files, computer networks, television broadcasts, and video cameras.</LI>
+
+	<LI>Data comes in a variety of formats, such as Audio-Video Interleaved (AVI), Advanced Streaming Format (ASF), Motion Picture Experts Group (MPEG), and Digital Video (DV). </LI>
+
+	<LI>The programmer does not know in advance what hardware devices will be present on the end-user's system.</LI>
+</UL>
+
+<P class=blue><B>The DirectShow Solution</B></P>
+
+<P>DirectShow is designed to address each of these challenges. Its main design goal is to simplify the task of creating digital media applications on the Windows® platform, by isolating applications from the complexities of data transports, hardware differences, and synchronization.</P>
+
+<P>To achieve the throughput needed to stream video and audio, DirectShow uses DirectDraw® and DirectSound® whenever possible. These technologies render data efficiently to the user's sound and graphics cards. DirectShow synchronizes playback by encapsulating media data in time-stamped samples. To handle the variety of sources, formats, and hardware devices that are possible, DirectShow uses a modular architecture, in which the application mixes and matches different software components called <I>filters</I>.</P>
+
+<P>DirectShow provides filters that support capture and tuning devices based on the Windows Driver Model (WDM), as well as filters that support legacy Video for Windows (VfW) capture cards, and codecs written for the Audio Compression Manager (ACM) and Video Compression Manager (VCM) interfaces.</P>
+
+<P>The following diagram shows the relationship between an application, the DirectShow components, and some of the hardware and software components that DirectShow supports.</P>
+
+<P><IMG SRC="arch_oview2.gif" ALT="High level architecture " BORDER=0></P>
+
+<P>As illustrated here, DirectShow filters communicate with, and control, a wide variety of devices, including the local file system, TV tuner and video capture cards, VfW codecs, the video display (through DirectDraw or GDI), and the sound card (through DirectSound). Thus, DirectShow insulates the application from many of the complexities of these devices. DirectShow also provides native compression and decompression filters for certain file formats. </P>
+
+</BODY>
+</HTML>

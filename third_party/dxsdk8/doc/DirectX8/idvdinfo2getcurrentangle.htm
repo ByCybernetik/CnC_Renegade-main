@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdInfo2::GetCurrentAngle</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdinfo2getcurrentangle"></A><SUP></SUP>IDvdInfo2::GetCurrentAngle</H3>
+
+<P>The <B>GetCurrentAngle</B> method retrieves the number of available angles in the current angle block and the currently selected angle number. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetCurrentAngle(
+</B>  <B>ULONG</B> <B>*</B><I>pulAnglesAvailable</I><B>,</B>
+  <B>ULONG</B> <B>*</B><I>pulCurrentAngle</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pulAnglesAvailable</I></P>
+
+<P class=indent>[out] Pointer to a variable of type ULONG that receives the number of available angles. There are up to nine angles in an angle block, numbered 1 through 9. If the value equals 1, then the <A HREF="dvdnavigatorfilter.htm">DVD Navigator</A> is not in an angle block.</P>
+
+<P class=dt><I>pulCurrentAngle</I></P>
+
+<P class=indent>[out] Pointer to a variable of type ULONG that receives the current angle number. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns one of the following <B>HRESULT</B> values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code </B></TD>
+<TD class=blue width=50%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_DVD_INVALIDDOMAIN</TD>
+<TD width=50%>DVD Navigator is not initialized or not in a valid domain.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Note that angle and menu button indexes are 1-based, while audio and subpicture stream indexes are 0-based. When the DVD Navigator is about to enter an angle block, it sends the application an <A HREF="ec_dvd_angles_available.htm">EC_DVD_ANGLES_AVAILABLE</A> event notification with the <I>lParam</I> set to 1. Applications will typically call <B>GetCurrentAngle</B> and <A HREF="idvdcontrol2selectangle.htm"><B>IDvdControl2::SelectAngle</B></A> within their event handler for EC_DVD_ANGLES_AVAILABLE. </P>
+
+<P>This method is demonstrated in the DVDSample application in <B>CAngleDlg::MakeAngleList</B>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="ec_dvd_angle_change.htm">EC_DVD_ANGLE_CHANGE</A> </LI>
+
+	<LI><A HREF="ec_dvd_angles_available.htm">EC_DVD_ANGLES_AVAILABLE</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdcontrol2selectangle.htm"><B>IDvdControl2::SelectAngle</B></A></LI>
+
+	<LI><A HREF="idvdinfo2interface.htm"><B>IDvdInfo2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

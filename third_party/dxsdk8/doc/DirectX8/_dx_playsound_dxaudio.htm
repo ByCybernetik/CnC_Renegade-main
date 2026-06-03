@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>PlaySound</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_playsound_dxaudio"></A><SUP></SUP>PlaySound</H1>
+
+<P class=blue><B>Description</B></P>
+
+<P>The PlaySound sample shows how to play a wave file in a DirectSound secondary buffer.</P>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectSound\PlaySound</P>
+
+<P>Executable: <I>(SDK root)</I>\Samples\Multimedia\DirectSound\Bin</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>Load a wave file by clicking <B>Sound File</B>. Select <B>Loop Sound</B> if you want it to play repeatedly. Click <B>Play</B>.</P>
+
+<P class=blue><B>Programming Notes</B></P>
+
+<P>The sample shows the basic tasks required to play a sound in a DirectSound Buffer, as follows:</P>
+
+<P><B>Set up DirectSound:</B>
+
+<OL>
+	<LI>Call the <B>DirectSoundCreate</B> function to create the DirectSound object.</LI>
+
+	<LI>Call <A HREF="_dx_idirectsound8_setcooperativelevel_dxaudio.htm"><B>IDirectSound8::SetCooperativeLevel</B></A>.</LI>
+
+	<LI>Set the primary buffer format.&nbsp; This sample calls the <B>DSUtil_SetPrimaryBufferFormat</B> function in Dsutil.cpp to do this. </LI>
+</OL>
+
+<P><B>Load a wave file into a DirectSound buffer:</B>
+
+<OL>
+	<LI>Read the wave file header to get the data size and format.</LI>
+
+	<LI>If the wave file is a reasonable size, create a secondary buffer in the same format as the data, large enough to hold the entire file. If the wave file is too large, data will have to be streamed to the buffer. See the <A HREF="_dx_streamdata_dxaudio.htm">StreamData</A> sample. </LI>
+
+	<LI>Fill the buffer with data. Obtain a pointer into the buffer by calling <A HREF="_dx_idirectsoundbuffer8_lock_dxaudio.htm"><B>IDirectSoundBuffer8::Lock</B></A>. Because data is not being streamed as the buffer is playing, the entire buffer can be locked. After the memory has been copied, call <A HREF="_dx_idirectsoundbuffer8_unlock_dxaudio.htm"><B>IDirectSoundBuffer8::Unlock</B></A>.</LI>
+</OL>
+
+<P><B>Play the DirectSound buffer:</B>
+
+<OL>
+	<LI>Check to see if the buffer has been lost.&nbsp; If so, restore it.</LI>
+
+	<LI>To play the buffer call <A HREF="_dx_idirectsoundbuffer8_play_dxaudio.htm"><B>IDirectSoundBuffer8::Play</B></A>.</LI>
+</OL>
+
+<P><B>Free DirectSound:</B></P>
+
+<P>Call <B>Release</B> on all the DirectSound interfaces that were obtained. Release buffers before releasing the DirectSound object.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_filling_and_playing_static_buffers_dxaudio.htm">Filling and Playing Static Buffers</A></LI>
+</UL>
+
+</BODY>
+</HTML>

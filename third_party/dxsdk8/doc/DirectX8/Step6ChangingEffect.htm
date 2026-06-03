@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 6: Changing an Effect</TITLE>
+<META NAME="MS-HAID" CONTENT="step_6_changing_an_effect_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_6_changing_an_effect_dinput"></A>Step 6: Changing an Effect</H3>
+
+<P>Next, you modify the effect to simulate the slowing down of the engine as the saw bites into wood. Microsoft® DirectInput® enables you to modify the parameters of an effect while it is playing.</P>
+
+<P>To change the effect, set up a new <A HREF="../../CPP_Ref/Structs/dieffect.htm"><B>DIEFFECT</B></A> structure or have access to the one you used to create the effect. If you are setting up a new structure with local scope, initialize only the <B>dwSize</B> member and any members that contain or point to data that is to be changed. </P>
+
+<P>In this case, you want to change a type-specific parameter—the period of the effect—so you need to have access to the <A HREF="../../CPP_Ref/Structs/diperiodic.htm"><B>DIPERIODIC</B></A> structure you used when creating the effect. Alternatively, you can create a local copy with all members initialized. Make sure that the address of the <B>DIPERIODIC</B> structure is in the <B>lpvTypeSpecificParams</B> member of the <B>DIEFFECT</B> structure.</P>
+
+<P>First, set the new period of the effect.</P>
+
+<PRE>diPeriodic.dwPeriod = (DWORD)(0.08 * DI_SECONDS); 
+ </PRE>
+
+<P>Next, call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect_setparameters.htm"><B>IDirectInputEffect::SetParameters</B></A> method to make the changes.</P>
+
+<PRE>hr = g_lpdiEffect-&gt;SetParameters(&amp;diEffect, DIEP_TYPESPECIFICPARAMS);
+ </PRE>
+
+<P>Note the DIEP_TYPESPECIFICPARAMS flag that restricts the changes to a single member of the <B>DIEFFECT</B> structure. </P>
+
+<P>You can control the way changes are handled by using other flags. For example, by using the DIEP_NODOWNLOAD flag you could change the parameters immediately after starting the effect but delay the implementation until a specific call to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect_download.htm"><B>IDirectInputEffect::Download</B></A> method. For more information concerning use of the various control flags, see <A HREF="../../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect_setparameters.htm"><B>IDirectInputEffect::SetParameters</B></A>.</P>
+
+<P>For additional DirectInput tutorials, see <A HREF="../DirectinputCCTutorials.htm">DirectInput C/C++ Tutorials</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMErrorLog::LogError</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamerrorloglogerror"></A><SUP></SUP>IAMErrorLog::LogError</H3>
+
+<P>The <B>LogError</B> method logs an error. Applications do not need to call this method. It is called internally in response to rendering errors.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT LogError(
+</B>    <B>LONG</B> <I>Severity</I><B>,</B>
+    <B>BSTR</B> <I>ErrorString</I><B>,</B>
+    <B>LONG</B> <I>ErrorCode</I><B>,</B>
+    <B>HRESULT</B> <I>hresult</I><B>,</B>
+    <B>VARIANT</B> <I>*pExtraInfo</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>Severity</I></P>
+
+<P class=indent>Reserved. Do not use.</P>
+
+<P class=dt><I>ErrorString</I></P>
+
+<P class=indent>String value containing the text of the error.</P>
+
+<P class=dt><I>ErrorCode</I></P>
+
+<P class=indent>Error code.</P>
+
+<P class=dt><I>hresult</I></P>
+
+<P class=indent>The HRESULT value that was returned by the method call that caused the error.</P>
+
+<P class=dt><I>pExtraInfo</I></P>
+
+<P class=indent>[in] Pointer to a VARIANT that contains any additional information about the error.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Return the value of the <I>hresult</I> parameter.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Within this method, do not free the VARIANT pointed to by <I>pExtraInfo</I>. Also, the VARIANT becomes invalid after the method returns, so do not try to reference it later.</P>
+
+<P>Implement this method to return as quickly as possible. Do not make function calls from inside this method that might block program execution. For example, do not call Microsoft® Win32® functions that send messages, block on events, or otherwise might block execution. Doing so could cause the computer to stop responding, or "hang."</P>
+
+<P>For a list of errors defined by DES, along with the meaning and data type of the VARIANT pointed to by <I>pExtraInfo</I>, see <A HREF="renderingerrors.htm">Rendering Errors</A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="iamerrorloginterface.htm"><B>IAMErrorLog</B> Interface</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

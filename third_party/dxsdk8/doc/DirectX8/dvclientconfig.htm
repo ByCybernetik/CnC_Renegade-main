@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVCLIENTCONFIG</TITLE>
+<META NAME="MS-HAID" CONTENT="dvclientconfig_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectPlay)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dvclientconfig_dplay"></A>DVCLIENTCONFIG</H1>
+
+<P>Controls the run-time parameters for the client. The structure is first used in the call to <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm"><B>IDirectPlayVoiceClient::Connect</B></A>, where it sets the initial state of these parameters. The structure can be retrieved after a connection has been made by calling <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_getclientconfig.htm"><B>IDirectPlayVoiceClient::GetClientConfig</B></A>, and set using <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_setclientconfig.htm"><B>IDirectPlayVoiceClient::SetClientConfig</B></A>.</P>
+
+<PRE class=syntax>typedef struct {
+    DWORD  dwSize;
+    DWORD  dwFlags;
+    LONG   lRecordVolume;
+    LONG   lPlaybackVolume;
+    DWORD  dwThreshold;
+    DWORD  dwBufferQuality;
+    DWORD  dwBufferAggressiveness;
+    DWORD  dwNotifyPeriod;
+} DVCLIENTCONFIG, *LPDVCLIENTCONFIG, *PDVCLIENTCONFIG;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Must be set the to size of this structure, in bytes, before using this structure.</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>Combination of the following flags.
+
+<DL>
+<DT>DVCLIENTCONFIG_AUTORECORDVOLUME</DT>
+
+<DD>Activates automatic gain control. With automatic gain control, Microsoft&reg; DirectPlay&reg; Voice adjusts the hardware input volume on your sound card automatically to get the best input level possible. You can determine the current input volume by looking at the <B>lRecordVolume</B> member after a call to <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_getclientconfig.htm"><B>IDirectPlayVoiceClient::GetClientConfig</B></A>, or by looking at the <B>lRecordVolume</B> member of <A HREF="../Messages/dvmsgid_inputlevel.htm#dvmsg_inputlevel_dplay"><B>DVMSG_INPUTLEVEL</B></A> messages.</DD>
+
+<DT>DVCLIENTCONFIG_ECHOSUPPRESSION</DT>
+
+<DD>Activates the echo suppression mode. This mode reduces echo introduced by configurations with external speakers and extremely sensitive microphones. While remote players' voices are being played back on the local speaker, the microphone is automatically muted. If the local player is transmitting, the playback of remote player voices is buffered until local input stops. After local input stops, playback resumes.</DD>
+
+<DT>DVCLIENTCONFIG_MUTEGLOBAL</DT>
+
+<DD>Mutes playback of the main sound buffer. Only sound buffers created through calls to <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_create3dsoundbuffer.htm"><B>IDirectPlayVoiceClient::Create3DSoundBuffer</B></A> will be heard.</DD>
+
+<DT>DVCLIENTCONFIG_PLAYBACKMUTE</DT>
+
+<DD>Mutes playback of all DirectPlay Voice output and stops playback. This also stops decompression of incoming packets so CPU usage is reduced. Packets are effectively discarded while this flag is specified.</DD>
+
+<DT>DVCLIENTCONFIG_RECORDMUTE</DT>
+
+<DD>Mutes input from the microphone and stops recording. This also stops compression so CPU usage is reduced.</DD>
+</DL>
+
+
+<P>In addition to the preceding flags, the method of transmission is controlled by setting only one of the following flags or by not specifying either flag.
+
+
+<DL>
+<DT>DVCLIENTCONFIG_AUTOVOICEACTIVATED</DT>
+
+<DD>Places the transmission control system into automatic voice activation mode. In this mode, the sensitivity of voice activation is determined automatically by the system. The input level is adaptive, adjusting itself automatically to the input signal. For most applications this should be the setting used. This flag is mutually exclusive with the DVCLIENTCONFIG_MANUALVOICEACTIVATED flag.</DD>
+
+<DT>DVCLIENTCONFIG_MANUALVOICEACTIVATED</DT>
+
+<DD>Places the transmission control system into manual voice activation mode. In this mode, transmission of voice begins when the input level passes the level specified by the <B>dwThreshold</B> member. When input levels drop below the specified level, transmission stops. This flag is mutually exclusive with the DVCLIENTCONFIG_AUTOVOICEACTIVATED flag.</DD>
+</DL>
+
+
+<P>If you do not specify either DVCLIENTCONFIG_MANUALVOICEACTIVATED or DVCLIENTCONFIG_AUTOVOICEACTIVATED, the system will operate in push-to-talk mode. In push-to-talk mode, as long as there is a valid target specified the input from the microphone will be transmitted. Voice transmission stops when a NULL target is set or the current target leaves the session or is destroyed.
+</DD>
+
+<DT><B>lRecordVolume</B></DT>
+
+<DD>Value indicating what the volume of the recording should be set to. See the <B>IDirectSoundBuffer8::SetVolume</B> method for valid values.
+
+<P>If automatic gain control is enabled, this value can be set to DVRECORDVOLUME_LAST, which tells the system to use the current volume as determined by the automatic gain control algorithm. If a value other than DVRECORDVOLUME_LAST is specified in combination with automatic gain control, this value will be used to restart the algorithm at the specified value.
+
+
+<P>On return from a call to <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_getclientconfig.htm"><B>IDirectPlayVoiceClient::GetClientConfig</B></A>, this value will contain the current recording volume. When adjusting the recording volume, DirectPlay Voice will adjust the volume for the microphone (if a microphone volume is present for the card) and the master recording volume (if one is present on the card). If neither a microphone volume nor a master record volume is present, DirectPlay Voice will be unable to adjust the recording volume. 
+</DD>
+
+<DT><B>lPlaybackVolume</B></DT>
+
+<DD>Value indicating what the volume of the playback should be set to. Adjusting this volume adjusts both the main buffer and all 3-D sound buffers. See the <B>IDirectSoundBuffer8::SetVolume</B> method for valid values. You can specify DVPLAYBACKVOLUME_DEFAULT to use a default value that is appropriate for most situations (full volume).</DD>
+
+<DT><B>dwThreshold</B></DT>
+
+<DD>Input level used to trigger voice transmission if the DVCLIENTCONFIG_MANUALVOICEACTIVATED flag is specified in the <B>dwFlags</B> member. When the flag is specified, this value can be set to anywhere in the range of DVTHRESHOLD_MIN to DVTHRESHOLD_MAX. Additionally, DVTHRESHOLD_DEFAULT can be set to use a default value.
+
+<P>If DVCLIENTCONFIG_MANUALVOICEACTIVATED or DVCLIENTCONFIG_AUTOVOICEACTIVATED is not specified in the <B>dwFlags</B> member of this structure (indicating push-to-talk mode) this value must be set to DVTHRESHOLD_UNUSED.
+</DD>
+
+<DT><B>dwBufferQuality</B></DT>
+
+<DD>Buffer quality setting for the adaptive buffering algorithm. For most applications, this should be set to DVBUFFERQUALITY_DEFAULT. It can be set to anything in the range of DVBUFFERQUALITY_MIN to DVBUFFERQUALITY_MAX. In general, the higher the value, the higher the quality of the voice but the higher the latency. The lower the value, the lower the latency but the lower the quality.</DD>
+
+<DT><B>dwBufferAggressiveness</B></DT>
+
+<DD>Buffer aggressiveness setting for the adaptive buffer algorithm. For most applications, this can be set to DVBUFFERAGGRESSIVENESS_DEFAULT. It can also be set to anything in the range of DVBUFFERAGGRESSIVENESS_MIN and DVBUFFERAGGRESSIVENESS_MAX. In general, the higher the value, the quicker the adaptive buffering adjusts to changing conditions. The lower the value, the slower the adaptive buffering adjusts to changing conditions.</DD>
+
+<DT><B>dwNotifyPeriod</B></DT>
+
+<DD>Value indicating how often you want to receive DVMSGID_OUTPUTLEVEL and DVMSGID_INPUTLEVEL (if session is full duplex) messages. If this value is set to 0, these messages are disabled. The value specifies the number of milliseconds between these messages. DVNOTIFYPERIOD_MINPERIOD specifies the minimum period between messages that is allowed.
+</DD>
+</DL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice8.h.</P>
+
+</BODY>
+</HTML>

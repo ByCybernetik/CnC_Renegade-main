@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Intelligent Connect</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="intelligentconnect"></A><SUP></SUP>Intelligent Connect</H1>
+
+<P>Intelligent Connect is the mechanism that the Filter Graph Manager uses to build filter graphs. It consists of several related methods, including <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A>, <A HREF="igraphbuilderrender.htm"><B>IGraphBuilder::Render</B></A>, and <A HREF="igraphbuilderconnect.htm"><B>IGraphBuilder::Connect</B></A>. These methods all use similar algorithms to select filters and add them to the filter graph. This section describes those algorithms.</P>
+
+<P>For application programming, you rarely need to know the details of Intelligent Connect. Read this section if you are having trouble building a certain filter graph and want to troubleshoot the problem, or if you are writing your own filter and want to make it available for automatic graph building. </P>
+
+<P class=blue><B>The RenderFile Method</B></P>
+
+<P>The <B>RenderFile</B> method builds a default playback graph from a file name. It starts by locating the correct source filter. To do so, it looks in the registry and matches against the file extension or against predetermined <I>check bytes</I>, which are bytes at particular offsets in the file that match certain patterns. For details, see <A HREF="registeringacustomfiletype.htm">Registering a Custom File Type</A>. Assuming the <B>RenderFile</B> method locates a source filter, it creates an instance of the filter, adds it to the graph, and calls the filter’s <A HREF="ifilesourcefilterload.htm"><B>IFileSourceFilter::Load</B></A> method with the file name. (The <A HREF="igraphbuilderaddsourcefilter.htm"><B>IGraphBuilder::AddSourceFilter</B></A> method also performs these same steps.</P>
+
+<P>Next, <B>RenderFile</B> tries to build the rest of the graph, starting from the output pin(s) on the source filter and working downstream. At each step, the method searches for a filter that can connect to the previous filter. The stream can branch if a connecting filter has multiple output pins. The search stops when every stream has a renderer. If the <B>RenderFile </B>method gets stuck, it might back up and try again, using a different set of filters. At each step, the Filter Graph Manager tries to locate filters that can connect to a given output pin. The process is recursive, because the new filter might have output pins as well. </P>
+
+<P>The process works as follows:
+
+<OL>
+	<LI>If the output pin supports the <A HREF="istreambuilderinterface.htm"><B>IStreamBuilder</B></A> interface, the Filter Graph Manager delegates the entire process to the pin's <A HREF="istreambuilderrender.htm"><B>IStreamBuilder::Render</B></A> method. By exposing this interface, the pin assumes responsibility for building its section of the graph, down to the renderer. However, very few pins support this interface.</LI>
+
+	<LI>The Filter Graph Manager tries any filters that are cached in memory. Throughout the Intelligent Connect process, the Filter Graph Manager may cache filters from earlier steps in the process. (Also, see <A HREF="dynamicgraphbuilding.htm">Dynamic Graph Building</A>.) </LI>
+
+	<LI>If the filter graph contains any filters with unconnected input pins, the Filter Graph Manager tries them next. You can force the Filter Graph Manager to try a particular filter by calling <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A> before calling <B>RenderFile</B>.</LI>
+
+	<LI>Finally, the Filter Graph Manager searches the registry, using the <A HREF="ifiltermapper2enummatchingfilters.htm"><B>IFilterMapper2::EnumMatchingFilters</B></A> method. It tries to match the output pin's preferred media types against media types listed in the registry.</LI>
+</OL>
+
+<P>Each filter is registered with a <I>merit</I>, which is a numerical value indicating how preferable that filter is, relative to other filters. The <B>EnumMatchingFilters</B> method returns filters in order of merit, with a minimum merit of MERIT_DO_NOT_USE + 1. It ignores filters with a merit of MERIT_DO_NOT_USE or less. For more information, see <A HREF="merit.htm">Merit</A>.</P>
+
+<P>Filters are also grouped into categories, defined by GUID. Categories themselves have merit, and the <B>EnumMatchingFilters</B> method ignores any category with a merit of MERIT_DO_NOT_USE or less, even if the filters in that category have higher merit values. For more information, see <A HREF="directshowfiltercategories.htm">Filter Categories</A>.</P>
+
+<P>To summarize, the <B>RenderFile</B> method tries filters in the following order:
+
+<OL>
+	<LI>Use <B>IStreamBuilder</B>.</LI>
+
+	<LI>Try cached filters.</LI>
+
+	<LI>Try filters in the graph.</LI>
+
+	<LI>Look up filters in the registry.</LI>
+</OL>
+
+<P class=blue><B>The Render Method</B></P>
+
+<P>The <A HREF="igraphbuilderrender.htm"><B>IGraphBuilder::Render</B></A> method builds a subsection of a graph. It starts from an output pin of a filter and works downstream, adding new filters as needed. It uses the same algorithm as the <B>RenderFile</B> method. The starting filter must already be in the graph; call <B>AddFilter</B> if need be.</P>
+
+<P class=blue><B>The Connect Method</B></P>
+
+<P>The <A HREF="igraphbuilderconnect.htm"><B>IGraphBuilder::Connect</B></A> method connects two filters, output pin to input pin. The method adds intermediate filters if needed, using a variation of Intelligent Connect to find the intermediate filters:
+
+<OL>
+	<LI>Try a direct connection between the filters, with no intermediate filters.</LI>
+
+	<LI>Try cached filters. </LI>
+
+	<LI>Try filters in the graph.</LI>
+
+	<LI>Look up filters in the registry. </LI>
+</OL>
+
+<P>You can try each of these methods in GraphEdit. If you choose <B>Render Media File</B> from the <B>File</B> menu, it is equivalent to calling <B>RenderFile</B>. If you right click an output pin and choose <B>Render</B>, it is equivalent to calling <B>Render</B>. If you drag the mouse from an output pin to an input pin, it is equivalent to calling <B>Connect</B>.</P>
+
+</BODY>
+</HTML>

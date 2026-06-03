@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Handling DirectPlay Messaging</TITLE>
+<META NAME="MS-HAID" CONTENT="directplay_general_messaging_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+<META NAME="MS-HKWD" CONTENT="DirectPlay, messages, peer, host, client">
+<META NAME="MS-HKWD" CONTENT="messages [DirectPlay]">
+</HEAD>
+
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H2><A NAME="directplay_general_messaging_dplay"></A>Handling DirectPlay Messaging</H2>
+
+<P>This set of documents provides information about how to handle Microsoft&reg; DirectPlay&reg; messaging. This particular document introduces general considerations for all DirectPlay messaging. Details for messaging with particular session types and roles can be found in the following documents.</P>
+
+<ul>
+<li><a href="PtoP_Peer.htm">Handling Standard Peer-to-Peer Messages</a></li>
+
+<li><a href="PtoP_Host.htm">Peer-to-Peer Host Messages</a></li>
+
+<li><a href="Client-Server.htm">Handling Client/Server Messages</a></li>
+
+</ul>
+
+<h3>General Messaging Considerations</h3>
+
+<p>The following general considerations apply to all DirectPlay messaging.</p>
+
+<ul>
+<li>You will frequently receive a message following a method call. For instance, when you ask to join a host's session by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_connect.htm">IDirectPlay8Peer::Connect</a>, you receive a <a href="../../CPP_Ref/Messages/dpn_msgid_connect_complete.htm">DPN_MSGID_CONNECT_COMPLETE</a> message that provides the result of your request. Two events thus follow your method call: The method returns and you receive a message. The order in which these events occur depend on whether you call the method synchronously or asynchronously, and may not be predictable.</li>
+
+<p></p>
+<li>By default, DirectPlay performs most operations asynchronously.  To use synchronous operations, you typically need to set an XXX_SYNC flag in the method's <i>dwFlags</i> parameter. As long as an asynchronous method call does not fail for reasons such as parameter validation, it immediately returns <B>DPNSUCCESS_PENDING</B>. DirectPlay notifies you that the operation is complete by sending you a message such as <a href="../../CPP_Ref/Messages/dpn_msgid_send_complete.htm">DPN_MSGID_SEND_COMPLETE</a> or <a href="../../CPP_Ref/Messages/dpn_msgid_async_op_complete.htm">DPN_MSGID_ASYNC_OP_COMPLETE</a>. These messages can arrive before or after the method returns.</li>
+
+<p></p>
+<li>DirectPlay signals the end of most asynchronous operations by sending you a completion message, usually <B>DPN_MSGID_ASYNC_OP_COMPLETE</B>. Two exceptions to this rule occur: Send/SendTo, and Connect operations. The end of those operations is signaled by <B>DPN_MSGID_SEND_COMPLETE</B> and <B>DPN_MSGID_CONNECT_COMPLETE</B>, respectively. Synchronous operations do not return until the operation is complete. For that reason, most do not generate a completion message. The exception is synchronous connection operations that may generate a <B>DPN_MSGID_CONNECT_COMPLETE</B> message. See <a href="PtoP_Peer.htm">Handling Standard Peer-to-Peer Messages</a> for further discussion. </li>
+<p></p>
+<li> You can force many asynchronous operations to terminate at any time by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_cancelasyncoperation.htm">IDirectPlay8Peer::CancelAsyncOperation</a>. Group operations cannot be terminated.</li>
+<p></p>
+
+<li>By default, DirectPlay <I>serializes</I> the messages associated with each player. As long as the DPNSEND_NONSEQUENTIAL flag is not set, you receive messages from a particular player in the order in which they are sent. This is true for messages sent to you directly, and to you as a member of a group. When a player sends a message to your group, the message appears to you as coming from the player, not from the group. You receive all messages from a particular player on one thread at a time, regardless of whether DPNSEND_NONSEQUENTIAL is set. You will not receive messages  from a player before you have processed the corresponding <a href="../../CPP_Ref/Messages/dpn_msgid_create_player.htm">DPN_MSGID_CREATE_PLAYER</a> message, or after you have processed the corresponding <a href="../../CPP_Ref/Messages/dpn_msgid_destroy_player.htm">DPN_MSGID_DESTROY_PLAYER</a> message.</li>
+<p></p>
+<li>Group messages are also serialized. For instance, you will not receive a <a href="../../CPP_Ref/Messages/dpn_msgid_add_player_to_group.htm">DPN_MSGID_ADD_PLAYER_TO_GROUP</a> message until you have processed <B>DPN_MSGID_CREATE_GROUP</B>. You will not receive any group-related messages after you have processed the corresponding <B>DPN_MSGID_DESTROY_GROUP</B> message.</li>
+<p></p>
+<li>Create and destroy messages are always paired. For instance, every <B>DPN_MSGID_CREATE_GROUP</B> message will be matched by a corresponding <B>DPN_MSGID_DESTROY_GROUP</B> message.</li>
+<p></p>
+<li>You should spend as little time in your message handler as possible. Executing a long blocking operation while handling a DirectPlay message may seriously impede network performance. For example, when you send data to another player in a peer-to-peer session by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_sendto.htm">IDirectPlay8Peer::SendTo</a> within your message handler, do so asynchronously. This allows you to return from the message handler as soon as the method returns. You can process the result of the operation when the <B>DPN_MSGID_SEND_COMPLETE</B> message arrives.</li>
+</ul>
+</BODY>
+</HTML>

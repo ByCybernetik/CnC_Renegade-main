@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IKsPropertySet::Get</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ikspropertysetget"></A><SUP></SUP>IKsPropertySet::Get</H3>
+
+<P>The <B>Get</B> method retrieves a property identified by a property set <B>GUID</B> and a property ID. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT</B> <B>Get(</B>
+<B>  REFGUID</B> <I>guidPropSet</I><B>,</B>
+<B>  DWORD</B> <I>dwPropID</I><B>,</B>
+<B>  LPVOID</B> <I>pInstanceData</I><B>,</B>
+<B>  DWORD</B> <I>cbInstanceData</I><B>,</B>
+<B>  LPVOID</B> <I>pPropData</I><B>,</B>
+<B>  DWORD</B> <I>cbPropData</I><B>,</B>
+<B>  DWORD</B> <B>*</B><I>pcbReturned</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>guidPropSet</I></P>
+
+<P class=indent>[in] Specifies the <B>GUID</B> of the property set . </P>
+
+<P class=dt><I>dwPropID</I></P>
+
+<P class=indent>[in] Specifies the identifier of the property within the property set. </P>
+
+<P class=dt><I>pInstanceData</I></P>
+
+<P class=indent>[in] Pointer to an array of bytes that contains instance data for the property. </P>
+
+<P class=dt><I>cbInstanceData</I></P>
+
+<P class=indent>[in] Specifies the size of the array given in <I>pInstanceData</I>. </P>
+
+<P class=dt><I>pPropData</I></P>
+
+<P class=indent>[out] Pointer to an array of bytes that receives the property data. </P>
+
+<P class=dt><I>cbPropData</I></P>
+
+<P class=indent>[in] Specifies the size of the array given in <I>pPropData</I>. </P>
+
+<P class=dt><I>pcbReturned</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the number of bytes the method returned in the <I>pPropData</I> array. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_PROP_SET_UNSUPPORTED</TD>
+<TD width=50%>The property set is not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_PROP_ID_UNSUPPORTED</TD>
+<TD width=50%>The property ID is not supported for the specified property set.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>To retrieve a property, allocate a buffer which this method will then fill in. To determine the necessary buffer size, specify NULL for <I>pPropData</I> and zero (0) for <I>cbPropData</I>. This method returns the necessary buffer size in <I>pcbReturned</I>. </P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following example queries a pin for its pin category, by retrieving the <B>AMPROPERTY_PIN_CATEGORY</B> property. (See <A HREF="pinpropertyset.htm">Pin Property Set</A>.)</P>
+
+<PRE class=syntax><CODE>IKsPropertySet *pKs;
+GUID guid;
+DWORD cbBytes;
+/* Query the pin for IKsProperty Set (not shown.) */
+pKs-&gt;Get(AMPROPSETID_Pin, AMPROPERTY_PIN_CATEGORY, NULL, 0,  &amp;guid, 
+    sizeof(GUID), &amp;cbBytes);
+pKs-&gt;Release();
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ikspropertysetinterface.htm"><B>IKsPropertySet</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

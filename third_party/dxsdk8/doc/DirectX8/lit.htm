@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>lit</TITLE>
+<META NAME="MS-HAID" CONTENT="lit_graphicsd3dx"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="lit">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>vertex shader versions 1.0, 1.1</B>)</TD></TR>
+</TABLE>
+<H1><A NAME="lit_graphicsd3dx"></A>lit</H1>
+
+<P>Provides partial support for lighting by calculating lighting coefficients from two dot products and an exponent.</p>
+
+<PRE class=syntax>lit dest, src
+</PRE>
+
+<H4>Registers</H4>
+
+<DL>
+<DT><B>dest</B></DT>
+<DD>Destination register.</DD>
+
+<DT><B>src</B></DT>
+<DD>Input source register.</DD>
+</DL>
+
+<p>To learn more about registers, see <A HREF="../Registers/Registers.htm">Registers</A>.</p>
+
+<H4>Remarks</H4>
+
+<p>The source vector is assumed to contain the values shown in the following pseudocode.</P>
+<PRE>
+src.x = N*L        ; The dot product between normal and direction to light
+src.y = N*H        ; The dot product between normal and half vector
+src.z = ignored    ; This value is ignored
+src.w = exponent   ; The value must be between –128.0 and 128.0
+
+
+// The following code fragment shows the operations performed.
+dest.x = 1;
+dest.y = 0;
+dest.z = 0;
+dest.w = 1;
+
+float power = src.w;
+const float MAXPOWER = 127.9961f;
+if (power &lt; -MAXPOWER)
+    power = -MAXPOWER;          // Fits into 8.8 fixed point format
+else if (power &gt; MAXPOWER)
+    power = -MAXPOWER;          // Fits into 8.8 fixed point format
+
+if (src.x &gt; 0)
+{
+    dest.y = src.x;
+    if (src.y &gt; 0)
+    {
+        // Allowed approximation is EXP(power * LOG(src.y))
+        dest.z = (float)(pow(src.y, power));
+    }
+}
+</PRE>
+
+<P>Reduced precision arithmetic is acceptable in evaluating the destination y component (dest.y) An implementation must support at least 8 fraction bits in the power argument. Dot products are calculated with normalized vectors, and clamp limits are -128 to 128. </P>
+
+<P>Error should correspond to a <A HREF="logp.htm"><B>logp</B></A> and <A HREF="expp.htm"><B>expp</B></A> combination, or no more than approximately 1 least significant bit (LSB) for an 8-bit color component.</P>
+
+
+</BODY>
+</HTML>

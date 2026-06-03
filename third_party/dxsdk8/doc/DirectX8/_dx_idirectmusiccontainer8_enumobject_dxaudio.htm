@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicContainer8::EnumObject</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusiccontainer8_enumobject_dxaudio"></A><SUP></SUP>IDirectMusicContainer8::EnumObject</H3>
+
+<P>The <B>EnumObject </B>method retrieves information about an object in the container.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT EnumObject(
+  REFGUID </B><I>rguidClass</I><B>, </B>
+<B>  DWORD </B><I>dwIndex</I><B>, </B>
+<B>  LPDMUS_OBJECTDESC </B><I>pDesc</I><B>,</B>
+<B>  WCHAR* </B><I>pwszAlias</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>rguidClass</I></P>
+
+<P class=indent>Reference to (C++) or address of (C) the unique identifier of the object class, or GUID_DirectMusicAllTypes to obtain an object of any type. For a list of standard loadable classes, see <A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A>.</P>
+
+<P class=dt><I>dwIndex</I></P>
+
+<P class=indent>Index of the object among objects of class <I>rguidClass</I> in the container.</P>
+
+<P class=dt><I>pDesc</I></P>
+
+<P class=indent>Pointer to a <A HREF="_dx_dmus_objectdesc_dxaudio.htm">DMUS_OBJECTDESC</A> structure that receives a description of the object. This parameter can be NULL if no description is wanted. See Remarks. </P>
+
+<P class=dt><I>pwszAlias</I></P>
+
+<P class=indent>Address of a string buffer of size MAX_PATH that receives the object's alias, if it has one. An alias is a special name used by a script to refer to the object. This parameter can be NULL if no alias is wanted. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, one of the following success codes is returned.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=52%><B>Return code</B></TD>
+<TD class=blue width=48%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=52%>S_OK</TD>
+<TD width=48%>The object was enumerated.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=52%>S_FALSE</TD>
+<TD width=48%>There is no object with an index of <I>dwIndex</I>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=52%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_s_string_truncated_dxaudio">DMUS_S_STRING_TRUNCATED</A></TD>
+<TD width=48%>The alias is longer than MAX_PATH</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=52%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_s_garbage_collected_dxaudio">DMUS_S_GARBAGE_COLLECTED</A></TD>
+<TD width=48%>See <A HREF="_dx_garbage_collection_dxaudio.htm">Garbage Collection</A>.</TD>
+</TR>
+</TABLE><BR>
+
+<P>If the method fails, it can return <A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A>.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>You must initialize the <B>dwSize</B> member of the <B>DMUS_OBJECTDESC</B> structure before passing it to the method. Other members are ignored. You cannot reduce the scope of the enumeration by, for example, specifying a value in the <B>wszName</B> member. The description returned by the method can be used to retrieve the object by calling <A HREF="_dx_idirectmusicloader8_getobject_dxaudio.htm"><B>IDirectMusicLoader8::GetObject</B></A>. For sample code, see <A HREF="_dx_containers_dxaudio.htm">Containers</A>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusiccontainer8_dxaudio.htm"><B>IDirectMusicContainer8</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

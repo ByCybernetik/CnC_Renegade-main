@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVMSGID_HOSTMIGRATED</TITLE>
+<META NAME="MS-HAID" CONTENT="dvmsgid_hostmigrated_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dvmsgid_hostmigrated_dplay"></A>DVMSGID_HOSTMIGRATED</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; Voice generates the DVMSGID_HOSTMIGRATED message when the voice host has changed.</P>
+
+<H1><A NAME="dvmsg_hostmigrated_dplay"></A>DVMSG_HOSTMIGRATED</H1>
+
+<P>The <B>DVMSG_HOSTMIGRATED</B> structure contains information for the DVMSGID_HOSTMIGRATED system message. </P>
+
+<PRE class=syntax>typedef struct {
+    DWORD                   dwSize;
+    DVID                    dvidNewHostID;
+    LPDIRECTPLAYVOICESERVER pdvServerInterface;
+} DVMSG_HOSTMIGRATED, *LPDVMSG_HOSTMIGRATED, *PDVMSG_HOSTMIGRATED;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of the <B>DVMSG_HOSTMIGRATED</B> message structure. </DD>
+
+<DT><B>dvidNewHostID</B></DT>
+
+<DD>DVID of the new host.</DD>
+
+<DT><B>pdvServerInterface</B></DT>
+
+<DD>If the local client has become the new voice session host, this member will point to a newly created <A HREF="../Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver.htm"><B>IDirectPlayVoiceServer</B></A> object that can be used by the local client for providing host services. If the local client is not the new host, then this member will be NULL. If this parameter points to an <B>IDirectPlayVoiceServer</B> interface, you must call <B>IDirectPlayVoiceServer::AddRef</B> to increment the interface's reference count. Call <B>IDirectPlayVoiceServer::Release</B> when you no longer need the interface.
+</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DV_OK.</p>
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice.h.</P>
+
+</BODY>
+</HTML>

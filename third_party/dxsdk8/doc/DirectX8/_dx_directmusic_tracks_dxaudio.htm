@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectMusic Tracks</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_directmusic_tracks_dxaudio"></A><SUP></SUP>DirectMusic Tracks</H1>
+
+<P>Tracks are the components of a segment that contain its sequenced data, including information about notes, underlying chords, tempo, patch and band changes, and everything else that the performance needs to know to play the sounds. </P>
+
+<P>Each track is represented by an <A HREF="_dx_idirectmusictrack8_dxaudio.htm"><B>IDirectMusicTrack8</B></A> interface. The methods of this interface are called by the performance, and most applications don't need to use them directly. This interface is chiefly of interest for plug-in components that implement their own track types.</P>
+
+<P>When an application calls <A HREF="_dx_idirectmusicperformance8_playsegment_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegment</B></A> or <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A>, DirectMusic calls the <A HREF="_dx_idirectmusictrack8_play_dxaudio.htm"><B>IDirectMusicTrack8::Play</B></A> or <A HREF="_dx_idirectmusictrack8_playex_dxaudio.htm"><B>IDirectMusicTrack8::PlayEx</B></A> method on the segment's tracks. Most tracks respond by immediately generating time-stamped messages containing data that is valid for the part of the segment that is being played. These messages are placed in a queue. See <A HREF="_dx_message_creation_and_delivery_dxaudio.htm">Message Creation and Delivery</A> for more information about what happens after that.</P>
+
+<P>A few tracks do not actively generate messages other than notifications in response to <B>IDirectMusicTrack8::Play</B> or <B>IDirectMusicTrack8::PlayEx</B>, but instead do most of their work by responding to requests for information that come from the performance or other tracks. The most important of these are the chord, mute, and command tracks. The tempo track sends messages but also responds to parameter requests.</P>
+
+<P>More information is contained in the following topics:
+
+<UL type=disc>
+	<LI><A HREF="_dx_standard_track_types_dxaudio.htm">Standard Track Types</A></LI>
+
+	<LI><A HREF="_dx_track_configuration_dxaudio.htm">Track Configuration</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Configuring For Windowed Mode with Multiple Streams</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="configuringforwindowedmodewithmultiplestreams"></A><SUP></SUP>Configuring For Windowed Mode with Multiple Streams</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>To configure the VMR for windowed mode with multiple streams, the application first creates an instance of the VMR, and then calls <A HREF="ivmrfilterconfigsetnumberofstreams.htm"><B>IVMRFilterConfig::SetNumberOfStreams</B></A> to inform the VMR that it will be processing multiple input streams. This causes the VMR to load the mixer and compositor and to create the specified number of input pins. The application then calls <A HREF="ivmrfilterconfigsetrenderingprefs.htm"><B>IVMRFilterConfig::SetRenderingPrefs</B></A> to specify various rendering preferences.</P>
+
+<P>After the pins are connected, the application uses the <A HREF="ivmrmixercontrolinterface.htm"><B>IVMRMixerControl</B></A> methods on each pin to control parameters on the mixer such as the alpha value to be applied to the entire image, the Z-ordering, and the output rectangle for the stream. Pins cannot be removed once they have been created, but they can be inactivated through a call to <A HREF="ivmrvideostreamcontrolsetstreamactivestate.htm"><B>IVMRVideoStreamControl::SetStreamActiveState</B></A> so that their output is not processed for rendering. This should only be done by upstream filters, never by applications.</P>
+
+<P>The application then uses the <A HREF="ibasicvideointerface.htm"><B>IBasicVideo</B></A> and <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interfaces, obtained through the Filter Graph Manager, to configure the window in which the blended output will be rendered. The filter graph can now be run.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Guide Store Object Relationships (Visual Basic)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="guidestoreobjectrelationshipsvisualbasic"></A><SUP></SUP>Guide Store Object Relationships (Visual Basic)</H3>
+
+<P>Many objects in the Guide Store repository have an implicit relationship with one another. For example, programs are related to schedule entries. Every schedule entry is associated with a program, and a program may be associated with one or more schedule entries. </P>
+
+<P>Relationships are defined by metaproperties. In the case of schedule entries and programs, the relationship is defined by the standard <A HREF="metapropertytypeobjectvb.htm"><B>MetaPropertyType</B></A> object named "Program" in the standard <A HREF="metapropertysetobjectvb.htm"><B>MetaPropertySet</B></A> object named "ScheduleEntry". In the shorthand used throughout the Guide Store, this <B>MetaPropertyType</B> object is called "ScheduleEntry.Program", and it can be obtained from the <A HREF="metapropertysetslookup.htm"><B>MetaPropertySets.Lookup</B></A> property.</P>
+
+<P>There are two kinds of relationships: direct and inverse. The kind of relationship is determined by the way the data is added to the repository. If object B is added to the collection of objects that are directly related to object A, then object A is inversely related to object B. Nothing in the metaproperty itself defines the direction of the relationship. </P>
+
+<P>In the case of programs and schedule entries, the <B>Program</B> object is directly related to the <B>ScheduleEntry</B> object, and the <B>ScheduleEntry</B> object is inversely related to the <B>Program</B> object. </P>
+
+<P>The following function retrieves a collection of <B>Program</B> objects related to the <B>ScheduleEntry</B> object represented by <I>MyEntry</I>. The retrieved collection normally contains a single item, because only one program can be scheduled at a time. </P>
+
+<PRE class=syntax><CODE>' Assume that <I>g_gs</I> is a GuideStore object 
+' and that the database has been opened.
+ 
+Public Function ProgramsFromEntry(myEntry As ScheduleEntry) As Programs
+
+  ' Get the MetaPropertyType for the relationship.
+  
+  Dim mpType As MetaPropertyType
+  Set mpType = g_gs.MetaPropertySets.Lookup("ScheduleEntry.Program")
+  
+  ' Get the collection of all programs.
+  
+  Dim allPrograms As Programs
+  Set allPrograms = g_gs.Programs
+  
+  ' Get the Objects interface.
+  
+  Dim allProgramsObj As Objects
+  Set allProgramsObj = allPrograms '
+  
+  ' Find programs related to a schedule entry.
+  
+  Set ProgramsFromEntry = allProgramsObj.ItemsRelatedToBy(myEntry, mpType)
+  
+End Function
+</CODE></PRE>
+
+<P>Similarly, the following function retrieves a collection of <B>ScheduleEntry</B> objects inversely related to the given <B>Program</B> object.</P>
+
+<PRE class=syntax><CODE>Public Function EntriesFromProgram(myProgram As Program) _
+    As ScheduleEntries
+
+  ' Get the MetaPropertyType for the relationship.
+  
+  Dim mpType As MetaPropertyType
+  Set mpType = g_gs.MetaPropertySets.Lookup("ScheduleEntry.Program")
+  
+  ' Get the collection of all schedule entries.
+  
+  Dim allEntries As ScheduleEntries
+  Set allEntries = g_gs.ScheduleEntries
+  
+  ' Get the Objects interface.
+  
+  Dim allEntriesObj As Objects
+  Set allEntriesObj = allEntries
+  
+  ' Find schedule entries inversely related to a program.
+  
+  Set EntriesFromProgram = _
+      allEntriesObj.ItemsInverseRelatedToBy(myProgram, mpType)
+  
+End Function
+</CODE></PRE>
+
+<P>These examples are solely for the purpose of illustration and are not very useful. For standard relationships, you can retrieve related objects more easily by using properties such as <A HREF="scheduleentryprogram.htm"><B>ScheduleEntry.Program</B></A>. Relationships are of more interest for custom objects. For example, you might create a generic object representing an artist, and define relationships between artists and programs by metaproperties such as "Role.Actor" and "Role.Director". Given an artist object that has been added to the database, you could establish a direct relationship between the artist and a <B>Program</B> object as follows:
+
+<OL>
+	<LI>Create a <B>MetaPropertyType</B> object that defines the relationship, and add this to the database. For example, this could be "Role.Actor". You can create this object, or obtain it if it already exists, by using <A HREF="metapropertysetslookup.htm"><B>MetaPropertySets.Lookup</B></A>, as in the previous example.</LI>
+
+	<LI>Obtain a collection of all <B>Program</B> objects in the database by using <A HREF="guidestoreprograms.htm"><B>GuideStore.Programs</B></A>.</LI>
+
+	<LI>Assign the <B>Programs</B> collection to an <B>Objects</B> variable.</LI>
+
+	<LI>From the <B>Objects</B> collection obtained in the previous step, obtain a collection of all programs that have the specified relationship to the artist object, by passing the <B>MetaPropertyType</B> object and the artist object to <A HREF="objectsitemsrelatedtoby.htm"><B>Objects.ItemsRelatedToBy</B></A>. This collection might be empty, but that doesn't matter.</LI>
+
+	<LI>Use <A HREF="objectsaddat.htm"><B>Objects.AddAt</B></A> to add the <B>Program</B> object to the collection of related objects. This establishes the relationship between the program and the actor, and also establishes an inverse relationship between the actor and the program.
+<P class=atl><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;You cannot establish an inverse relationship in any other way. Attempting to add an item to a collection returned by <A HREF="objectsitemsinverserelatedtoby.htm"><B>Objects.ItemsInverseRelatedToBy</B></A> results in an error.</p></LI>
+</OL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Implementing DllRegisterServer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="implementdllregisterserver"></A><SUP></SUP>Implementing DllRegisterServer</H3>
+
+<P>The final step is to implement the <B>DllRegisterServer</B> function. The DLL that contains the component must export this function. The function will be called by a set-up application, or when the user runs the Regsvr32.exe tool.</P>
+
+<P>The following example shows a minimal implementation of <B>DlLRegisterServer</B>:</P>
+
+<PRE class=syntax><CODE>STDAPI DllRegisterServer(void)
+{
+    return AMovieDllRegisterServer2(TRUE);
+}
+</CODE></PRE>
+
+<P>The <A HREF="amoviedllregisterserver2.htm"><B>AMovieDllRegisterServer2</B></A> function creates registry entries for every component in the <B>g_Templates</B> array. However, this function has some limitations. First, it assigns every filter to the "DirectShow Filters" category (CLSID_LegacyAmFilterCategory), but not every filter belongs in this category. Capture filters and compression filters, for example, have their own categories. Second, if your filter supports a hardware device, you might need to register two additional pieces of information that <B>AMovieDLLRegisterServer2</B> does not handle: the <I>medium</I> and the <I>pin category</I>. A medium defines a method of communication in a hardware device, such as a bus. The pin category defines the function of a pin. For information on mediums, see <B>KSPIN_MEDIUM</B> in the Microsoft Windows Driver Development Kit (DDK). For a list of pin categories, see <A HREF="pinpropertyset.htm">Pin Property Set</A>.</P>
+
+<P>If you want to specify a filter category, a medium, or a pin category, call the <A HREF="ifiltermapper2registerfilter.htm"><B>IFilterMapper2::RegisterFilter</B></A> method from within <B>DllRegisterServer</B>. This method takes a pointer to a <A HREF="regfilter2structure.htm"><B>REGFILTER2</B></A> structure, which specifies information about the filter.</P>
+
+<P>To complicate matters somewhat, the <B>REGFILTER2</B> structure supports two different formats for registering pins. The <B>dwVersion</B> member specifies the format:
+
+<UL type=disc>
+	<LI>If <B>dwVersion</B> is 1, the pin format is <B>AMOVIESETUP_PIN</B> (described previously).</LI>
+
+	<LI>If <B>dwVersion</B> is 2, the pin format is <A HREF="regfilterpins2structure.htm"><B>REGFILTERPINS2</B></A>.</LI>
+</UL>
+
+<P>The <B>REGFILTERPINS2</B> structure includes entries for pin mediums and pin categories. Also, it uses bit flags for some items that <B>AMOVIESETUP_PIN</B> declares as Boolean values.</P>
+
+<P>The following example shows how to call <B>IFilterMapper2::RegisterFilter</B> from inside <B>DllRegisterServer</B>:</P>
+
+<PRE class=syntax><CODE>REGFILTER2 rf2FilterReg = {
+    1,              // Version 1 (no pin mediums or pin category).
+    MERIT_NORMAL,   // Merit.
+    1,              // Number of pins.
+    &amp;sudPins        // Pointer to pin information.
+};
+
+STDAPI DllRegisterServer(void)
+{
+    HRESULT hr;
+    IFilterMapper2 *pFM2 = NULL;
+
+    hr = AMovieDllRegisterServer2(TRUE);
+    if (FAILED(hr))
+        return hr;
+
+    hr = CoCreateInstance(CLSID_FilterMapper2, NULL, CLSCTX_INPROC_SERVER,
+            IID_IFilterMapper2, (void **)&amp;pFM2);
+
+    if (FAILED(hr))
+        return hr;
+
+    hr = pFM2-&gt;RegisterFilter(
+        CLSID_SomeFilter,                // Filter CLSID. 
+        g_wszName,                       // Filter name.
+        NULL,                            // Device moniker. 
+        &amp;CLSID_VideoCompressorCategory,  // Video compressor category.
+        g_wszName,                       // Instance data.
+        &amp;rf2FilterReg                    // Pointer to filter information.
+    );
+    pFM2-&gt;Release();
+    return hr;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

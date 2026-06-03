@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Instruction Modifiers</TITLE>
+<META NAME="MS-HAID" CONTENT="instruction_modifiers_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT>
+ <SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<b>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</b>)</TD></TR>
+</TABLE>
+
+<H2><A NAME="instruction_modifiers_graphics"></A>Instruction Modifiers</H2>
+
+<p>Use instruction modifiers to change the output of an instruction. For instance, use them to multiply or divide the result by a factor of two, or to clamp the result between zero and one. Instruction modifiers are applied after the instruction executes but before writing the result to the destination register.</p>
+
+<p>A list of the modifiers is shown below.</p>
+
+<TABLE>
+<TR><TH rowspan=2>Modifier</TH> <TH rowspan=2>Description</TH> <TH rowspan=2>Syntax</TH><TH colspan=5>Version</th></TR>
+<TR><TH>1.0</TH> <TH>1.1</TH> <TH>1.2</TH> <TH>1.3</TH> <TH>1.4</TH></TR>
+<TR><TD>_x2</TD><TD>Multiply by 2</TD>    <TD>register_x2</TD>  <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+<TR><TD>_x4</TD><TD>Multiply by 4</TD><TD>register_x4</TD>  <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+<TR><TD>_x8</TD><TD>Multiply by 8</TD><TD>register_x8</TD>  <TD> </TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>X</TD></TR>
+<TR><TD>_d2</TD><TD>Divide by 2</TD><TD>register_d2</TD>  <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+<TR><TD>_d4</TD><TD>Divide by 4</TD><TD>register_d4</TD>  <TD> </TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>X</TD></TR>
+<TR><TD>_d8</TD><TD>Divide by 8</TD><TD>register_d8</TD>  <TD> </TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>X</TD></TR>
+<TR><TD>_sat</TD><TD>Saturate (clamp from 0 and 1)</TD><TD>register_sat</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+
+</TABLE><BR>
+
+<ul>
+<li>The multiply modifier multiplies the register data by a power of two after it is read. This is the same as a shift left.</li>
+<li>The divide modifier divides the register data by a power of two after it is read. This is the same as a shift right.</li>
+<li>The saturate modifier clamps the range of register values from zero to one.</li>
+</ul>
+<p>Instruction modifiers can be used on arithmetic instructions. They may not be used on texture address instructions.</p>
+
+<H3>Examples</H3>
+
+<H4>Multiply modifier</H4>
+
+<P>This example loads the destination register (dest) with the sum of the two colors in the source operands (src0 and src1) and multiplies the result by two.</P>
+
+<PRE>
+add_x2 dest, src0, src1
+</PRE>
+
+<P>This example combines two instruction modifiers. First, two colors in the source operands (src0 and src1) are added. The result is then multiplied by two, and clamped between 0.0 to 1.0 for each component. The result is saved in the destination register.</P>
+
+<PRE>
+add_x2_sat dest, src0, src1
+</PRE>
+
+
+<H4>Divide modifier</H4>
+
+<P>This example loads the destination register (dest) with the sum of the two colors in the source operands (src0 and src1) and divides the result by two.</P>
+
+<PRE>
+add_d2 dest, src0, src1
+</PRE>
+
+
+<H4>Saturate modifier</H4>
+
+<P>For arithmetic instructions, the saturation modifier clamps the result of this instruction into the range 0.0 to 1.0 for each component. The following example shows how to use this instruction modifier.</P>
+
+<PRE>
+dp3_sat r0, t0_bx2, v0_bx2    ; t0 is bump, v0 is light direction
+</PRE>
+
+<P>This operation occurs after any multiply or divide instruction modifier. _sat is most often used to clamp dot product results. However, it also enables consistent emulation of multipass methods where the frame buffer is always in the range 0 to 1, and of Microsoft&reg; DirectX&reg; 6.0 and 7.0 multitexture syntax, in which saturation is defined to occur at every stage.</P>
+
+<P>This example loads the destination register (dest) with the sum of the two colors in the source operands (src0 and src1), and clamps the result into the range 0.0 to 1.0 for each component.</P>
+
+<PRE>
+add_sat dest, src0, src1
+</PRE>
+
+<P>This example combines two instruction modifiers. First, two colors in the source operands (src0 and src1) are added. The result is multiplied by two and clamped between 0.0 to 1.0 for each component. The result is saved in the destination register.</P>
+
+<PRE>
+add_x2_sat dest, src0, src1
+</PRE>
+
+
+</BODY>
+</HTML>

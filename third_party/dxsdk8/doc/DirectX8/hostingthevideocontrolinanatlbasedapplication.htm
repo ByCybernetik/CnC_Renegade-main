@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Hosting the Video Control in an ATL-based Application</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="hostingthevideocontrolinanatlbasedapplication"></A><SUP></SUP>Hosting the Video Control in an ATL-based Application</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>This article shows how to create a limited TV viewer application, using ATL and the Video Control. The application hosts the Video Control inside a composite control. (A composite control is a type of ActiveX object that contains other controls.) To create the application, you must perform the following steps:
+
+<OL>
+	<LI>Create the framework with the ATL AppWizard.</LI>
+
+	<LI>Add the composite control, using the ATL <B>CComCompositeControl</B> class.</LI>
+
+	<LI>Add the Video Control to the composite control.</LI>
+
+	<LI>Add code for showing the composite control.</LI>
+
+	<LI>Add code for submitting a tune request.</LI>
+</OL>
+
+<P>The remainder of this article describes these steps in more detail.</P>
+
+<P class=blue><B>Create the Framework</B></P>
+
+<P>Create a new project using the ATL COM AppWizard. Select <B>Executable (EXE)</B> for the server type. Include the header file Msvidctl.h, and link to the Strmiids.lib library.</P>
+
+<P class=blue><B>Add the Composite Control</B></P>
+
+<P>Use the ATL Object Wizard to insert the composite control. For this example, the default attributes are fine. Give the control a name; for example, MyComposite.</P>
+
+<P class=blue><B>Add the Video Control</B></P>
+
+<P>Use the Dialog Editor to add the Video Control to the composite control, by doing the following:
+
+<OL>
+	<LI>Right click the dialog box.</LI>
+
+	<LI>Choose <B>Insert ActiveX Control</B>.</LI>
+
+	<LI>Select MS TV Video Control. It should appear in the list if Msvidctl.dll is registered on your system.</LI>
+</OL>
+
+<P>Also, check <B>Visible</B> in the dialog properties. Otherwise, the control will not be visible.</P>
+
+<P class=blue><B>Show the Composite Control</B></P>
+
+<P>The ATL Object Wizard creates a generic <B>WinMain</B> function. Inside this function, add code before the message loop that creates and displays the composite control. The following code snippet shows the code that you need to add, in bold:</P>
+
+<PRE class=syntax><CODE>extern "C" int WINAPI _tWinMain(HINSTANCE hInstance, 
+    HINSTANCE /*hPrevInstance*/, LPTSTR lpCmdLine, int /*nShowCmd*/)
+{
+    /* ... */
+
+    //Create the window and show the composite control.
+<B>    AtlAxWinInit();</B>
+<B>    HWND hWnd = ::CreateWindow(TEXT("AtlAxWin"), </B>
+<B>        TEXT("<I>MyTvApp.MyComposite</I>"),</B>
+<B>        NULL,</B>
+<B>        CW_USEDEFAULT, CW_USEDEFAULT,</B>
+<B>        CW_USEDEFAULT, CW_USEDEFAULT,</B>
+<B>        NULL, NULL,</B>
+<B>        ::GetModuleHandle(NULL), NULL);</B>
+
+    MSG msg;
+    while (GetMessage(&amp;msg, 0, 0, 0))
+    {
+        TranslateMessage(&amp;msg);
+        DispatchMessage(&amp;msg);
+    }
+    /* ... */
+}
+</CODE></PRE>
+
+<P>Also, add a message handler for the WM_CLOSE message. In it, destroy the window and post a quit message:</P>
+
+<PRE class=syntax><CODE>LRESULT MyComposite::OnClose(
+    UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL&amp; bHandled)
+{
+    DestroyWindow();
+    PostQuitMessage(0);
+    return 0;
+}
+</CODE></PRE>
+
+<P class=blue><B>Create a Tune Request</B></P>
+
+<P>It is preferable to get the tune request from the Guide Store. However, you can construct a tune request from scratch if you know the particular network type that you want to support. To make this example self-contained, the example makes the application automatically tune to ATSC physical channel 46 on startup. It does this inside the WM_INITDIALOG message handler. Here are the necessary steps:
+
+<OL>
+	<LI>Create a system tuning spaces collection.</LI>
+
+	<LI>Enumerate the tuning spaces to find the ATSC tuning space.</LI>
+
+	<LI>Use the ATSC tuning space to create a new tune request.</LI>
+
+	<LI>Create an ATSC locator object.</LI>
+
+	<LI>Set the physical channel property on the locator.</LI>
+
+	<LI>Associate the locator with the tune request.</LI>
+
+	<LI>Give the tune request to the Video Control.</LI>
+
+	<LI>Run the Video Control.</LI>
+</OL>
+
+<P>The following example omits any error checking. In working code, you should always check <B>HRESULT</B> return codes.</P>
+
+<PRE class=syntax><CODE>LRESULT MyComposite::OnInitDialog(
+    UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL&amp; bHandled)
+{
+    HRESULT hr = S_OK;
+    
+    // Create the tuning space collection.
+    CComPtr&lt;ITuningSpaceContainer&gt; pTuningSpaceContainer;
+    hr = pTuningSpaceContainer.CoCreateInstance(CLSID_SystemTuningSpaces,
+        NULL, CLSCTX_INPROC_SERVER);
+    
+    // Get a pointer to the video control object.
+    CComPtr&lt;IMSVidCtl&gt; pMSVidCtl;
+    hr = GetDlgControl(IDC_MSVIDCTL1, IID_IMSVidCtl, 
+        reinterpret_cast&lt;void **&gt;(&amp;pMSVidCtl));
+    
+    // Find the ATSC tuning space in the collection.
+    CComPtr&lt;IEnumTuningSpaces&gt; pEnumTuningSpaces;
+    CComBSTR bstrATSC(L"ATSC");
+    CComPtr&lt;ITuningSpace&gt; pTuningSpace;
+
+    hr = pTuningSpaceContainer-&gt;get_EnumTuningSpaces(&amp;pEnumTuningSpaces);
+    while (S_OK == pEnumTuningSpaces-&gt;Next(1, &amp;pTuningSpace, NULL))
+    {
+        CComBSTR bstrTemp;
+        hr = pTuningSpace-&gt;get_UniqueName(&amp;bstrTemp);
+        if (bstrTemp == bstrATSC)
+        {
+            break;  // Found it.
+        }
+        pTuningSpace = NULL;  // Release for the next loop.
+    }
+    
+    if (pTuningSpace == NULL) // Did not find it.
+    {
+        MessageBox(TEXT("Could not find ATSC tuning space."), 
+            TEXT("Error"), MB_OK);
+        return hr;
+    }
+    
+    // Create an ATSC Tune Request.
+    CComPtr&lt;IATSCTuningSpace&gt; pATSCTuningSpace;
+    pTuningSpace.QueryInterface(&amp;pATSCTuningSpace);
+    CComPtr&lt;ITuneRequest&gt; pTuneRequest;
+    hr = pATSCTuningSpace-&gt;CreateTuneRequest(&amp;pTuneRequest);
+    
+    // Create an ATSC Locator and set the physical channel.
+    CComPtr&lt;IATSCLocator&gt; pATSCLocator;
+    pATSCLocator.CoCreateInstance(CLSID_ATSCLocator, NULL, 
+        CLSCTX_INPROC_SERVER);
+    hr = pATSCLocator-&gt;put_PhysicalChannel(46);
+    
+    // Set the channel and minor channel properties on the tune request
+    // to -1. The network provider will set these properties after it
+    // tunes to the ATSC channel.
+    CComPtr&lt;IATSCChannelTuneRequest&gt; pATSCTuneRequest;
+    pTuneRequest.QueryInterface(&amp;pATSCTuneRequest);
+    hr = pATSCTuneRequest-&gt;put_Channel(-1);
+    hr = pATSCTuneRequest-&gt;put_MinorChannel(-1);
+
+    // Bind the locator to the tune request.
+    hr = pATSCTuneRequest-&gt;put_Locator(pATSCLocator);
+    
+    // Give the tune request to the Video Control.
+    CComVariant var(pATSCTuneRequest);
+    hr = pMSVidCtl-&gt;View(&amp;var);
+    hr = pMSVidCtl-&gt;Run();
+    
+    return hr;
+};
+</CODE></PRE>
+
+<P>As this example shows, when the application builds the tune request, it must target specific network types. On the other hand, if it always gets the tune request from the Guide Store, it will function with any supported network type.</P>
+
+</BODY>
+</HTML>

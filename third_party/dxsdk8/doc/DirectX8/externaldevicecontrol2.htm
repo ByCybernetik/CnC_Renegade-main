@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>External Device Control</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="externaldevicecontrol2"></A><SUP></SUP>External Device Control</H1>
+
+<P>You can control an external device in DirectShow by implementing device control filters. These filters control devices or streams of data that are entirely external to the computer and expose interfaces such as <A HREF="iamextdeviceinterface.htm"><B>IAMExtDevice</B></A>, <A HREF="iamexttransportinterface.htm"><B>IAMExtTransport</B></A>, <A HREF="iamtimecodegeneratorinterface.htm"><B>IAMTimecodeGenerator</B></A>, and <A HREF="iamtimecodereaderinterface.htm"><B>IAMTimecodeReader</B></A>. Generally, external device control filters do not need to expose pins. However, an example of a device control filter that does expose pins might be a filter representing a source of data such as a VCR. A pin-to-pin connection representing the data flowing from the VCR to the capture board enables the device control filter and the video capture filter to communicate with each other and negotiate data types, although they do not use the standard <nobr><a ID="PopUp" HREF="#directshow:transport" CLASS="PopLink"><U>transport</U></a></nobr> and no data would flow between the filters themselves, other than control information. Applications can instantiate and directly control an external device filter, but it is strongly recommended that they are always instantiated within the context of a filter graph, even if they are the only filter in the graph. </P>
+
+<P>External devices can include VCRs, video editing stations, audio tape recorders (ATRs), mixers, or any other device used in the video capture and editing process. Capture and editing requires DirectShow external device control filters to provide audio and video synchronization and precise control. You can accomplish synchronization of audio and video during playback, edit, and capture with external clocks or SMPTE timecode. </P>
+
+<P>To understand external device control, it is necessary to understand timecode. The key things to remember about timecode are: 
+
+<UL type=disc>
+	<LI>SMPTE timecode is a frame-addressing system that identifies video and audio frames. It comes in many types and modes, such as LTC, VITC, drop frame, and nondrop frame. It operates at various frame rates: 24, 25, 29.97, and 30 frames per second. </LI>
+
+	<LI>SMPTE timecode is used in edit decision lists (EDLs), which are generated for offline editing and online editing, as a timing reference for synchronizing hardware devices and as a vehicle for additional data such as production source or film-reference information. </LI>
+
+	<LI>SMPTE timecode can be stored as a stream or table of discontinuities. </LI>
+
+	<LI>Timelines are necessary for synchronization, and can be local to the controlling computer, external synchronizer, or the controlled device itself. </LI>
+</UL>
+
+<P>Given this background, two fundamental problems exist with device control. First, hundreds of different communication protocols exist for all the various devices from all the various manufacturers. Although some devices are more widely used than others, such as VCRs and laser disc players, almost all have a different remote control interface. As more sophisticated professional video and audio applications continue to move to the desktop, this problem gets worse. Due to these myriad protocols, you must implement separate DirectShow filters for each external device you want to control. </P>
+
+<P>Second, the fundamental problem in the design of professional video and audio systems is that events must occur at precise points in time. Taking a systems view of this issue, consider the following timing diagram. </P>
+
+<P><IMG SRC="devcont1.gif" ALT="NEED TO ADD ALT TEXT " BORDER=0></P>
+
+<P>The horizontal axis denotes time in video fields, or roughly 1/60 of a second for NTSC video. The key point here is that all signals line up in time; that is, timecode starts at the beginning of a frame (System Frame Pulse). External devices, such as tape machines, are aligned with the system reference, as well as digital video playback such as an AVI file run from an AVI-enabled application. </P>
+
+<P>Conformance to this timing requirement is achieved by various means, the most common of which is a master reference signal distributed to all components in the system. This reference is known as <I>blackburst</I> in the video world, so named because it is a composite video signal containing no active video above black level. The "burst" portion of the name refers to the color burst portion of the video signal. Each device connected to the reference must maintain its own synchronization. This means, for example, that a digital video player must switch frames during the vertical blanking interval, a tape machine must switch into record mode during the vertical blanking interval, commands sent to external devices through a serial port must be timed to the frame pulse, and all of these and other synchronized events must occur when the SMPTE timecode hits a predetermined value. Failure to conform to these rules results in <nobr><a ID="PopUp" HREF="#directshow:tearing" CLASS="PopLink"><U>tearing</U></a></nobr> of a video image or edits occurring at the wrong point in time. </P>
+
+<P>Accomplishing all this in the professional video world is relatively straightforward, but in the hybrid world of desktop video, it is very difficult. </P>
+
+<P>Building on the concepts presented so far, the two design examples in the following diagrams illustrate a potential configuration of external devices. </P>
+
+<P><IMG SRC="devcont2.gif" ALT="NEED TO ADD ALT TEXT " BORDER=0></P>
+
+<P><IMG SRC="devcont3.gif" ALT="NEED TO ADD ALT TEXT " BORDER=0></P>
+
+<P>The block diagrams show that it is relatively simple to distribute the reference signal to all of the boxes. For example, to deal with synchronization that takes place within the computer between the timecode reader and digital video player, it is recommended that either a "vertical drive" hardware interrupt, specialized operating system services, or some other custom solution be used. </P>
+
+<P>Finally, if you intend to write a filter that controls an external device, you should implement the <A HREF="iamextdeviceinterface.htm"><B>IAMExtDevice</B></A> and <A HREF="iamexttransportinterface.htm"><B>IAMExtTransport</B></A> interfaces. If your filter reads or generates timecode, you should also implement <A HREF="iamtimecodereaderinterface.htm"><B>IAMTimecodeReader</B></A>, <A HREF="iamtimecodegeneratorinterface.htm"><B>IAMTimecodeGenerator</B></A>, and <A HREF="iamtimecodedisplayinterface.htm"><B>IAMTimecodeDisplay</B></A> interfaces provided by DirectShow. Additionally, if you need to move binary messages to and from an external device&#0151;for example, to download executable code for the external device's microprocessor to execute&#0151;you should do this by implementing the COM <B>IDataObject</B> interface, which has a complete set of methods for handling binary data transfers. Use this interface for whatever custom data transfer purposes your filter needs. </P>
+
+</BODY>
+</HTML>

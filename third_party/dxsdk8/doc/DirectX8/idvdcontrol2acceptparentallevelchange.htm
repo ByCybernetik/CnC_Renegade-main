@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdControl2::AcceptParentalLevelChange</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdcontrol2acceptparentallevelchange"></A><SUP></SUP>IDvdControl2::AcceptParentalLevelChange</H3>
+
+<P>The <B>AcceptParentalLevelChange</B> method accepts or rejects a request from the DVD Navigator to play content at a higher parental management level. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT AcceptParentalLevelChange(
+</B>  <B>BOOL</B> <I>bAccept</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>bAccept</I></P>
+
+<P class=indent>[in] Flag that indicates whether the application accepts the parental management level change. Specify TRUE to accept the change and play the higher-level content, or FALSE to reject the change. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns S_OK if successful, or an error code otherwise.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>A temporary parental management level (PML) command is a marker on the DVD disc indicating that the content that follows has a PML higher than the level specified for the title as a whole. This marker also contains instructions on where to branch depending on whether the change is accepted or rejected. If you specify FALSE, the DVD Navigator follows the rejected branch on the disc. If you specify TRUE, the DVD Navigator follows the branch to the higher-level content.</P>
+
+<P>Use <B>AcceptParentalLevelChange</B> in conjunction with the <A HREF="idvdcontrol2setoption.htm">SetOption</A> method. The sequence of events is as follows: First, call <B>SetOption(DVD_NotifyParentalLevelChange, TRUE)</B> to tell the DVD Navigator to always wait after sending an EC_DVD_PARENTAL_LEVEL_CHANGE event notification to the application. In your event handler, implement code to determine whether to accept or reject the change, and then call <B>AcceptParentalLevelChange</B> to notify the DVD Navigator of the decision. </P>
+
+<P>The following table shows the Annex J command name to which this method name corresponds, and the domains in which this method is valid.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Annex J Command Name</B></TD>
+<TD class=blue width=50%><B>Valid Domains</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>None</TD>
+<TD width=50%>All</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="enforcingparentalmanagementlevelsc.htm">Enforcing Parental Management Levels</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdcontrol2interface.htm"><B>IDvdControl2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

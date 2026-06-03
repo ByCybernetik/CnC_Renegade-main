@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CAggDrawSurface Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="caggdrawsurfaceclass"></A><SUP></SUP>CAggDrawSurface Class</H3>
+
+<P><IMG SRC="vctl04.gif" ALT="CAggDirectDraw Surface Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CAggDrawSurface</B> class aggregates an <B>IDirectDrawSurface</B> interface. Although Microsoft® DirectDraw® interfaces (<B>IDirectDraw</B> and <B>IDirectDrawSurface</B>) potentially can be aggregated, this feature is not yet implemented. Various parts of Microsoft® DirectShow® require aggregation of the DirectDraw interfaces. In particular, the video renderer passes out media samples that expose <B>IDirectDraw</B> and <B>IDirectDrawSurface</B>. This class and the <A HREF="caggdirectdrawclass.htm"><B>CAggDirectDraw</B></A> class republish the methods of the DirectDraw class so that they can be aggregated. </P>
+
+<P>Each member function in this class, with the exception of the constructor and <A HREF="caggdrawsurfacesetdirectdrawsurface.htm">SetDirectDrawSurface</A>, simply calls the corresponding method on the <B>IDirectDrawSurface</B> interface with the parameters passed to it. </P>
+
+<P class=blue><B>Protected Data Members</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>m_pDirectDrawSurface </TD>
+<TD width=50%>DirectDraw surface. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Member Functions</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="#caggdrawsurfaceclass"><B>CAggDrawSurface</B></A> </TD>
+<TD width=50%>Constructs a <A HREF="#caggdrawsurfaceclass"><B>CAggDrawSurface</B></A> object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="caggdrawsurfacesetdirectdrawsurface.htm">SetDirectDrawSurface</A> </TD>
+<TD width=50%>Sets the DirectDraw object to be aggregated by this class. This must be called before any of the <B>IDirectDrawSurface</B> interface methods can be called. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Implemented IDirectDrawSurface Methods</B></P>
+
+<P>The following <B>IDirectDrawSurface</B> methods are implemented. For more information, consult the DirectDraw documentation.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>AddAttachedSurface </TD>
+<TD width=50%>Attaches a surface to another surface. Examples of possible attachments include z-buffers, alpha channels, and back buffers. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AddOverlayDirtyRect </TD>
+<TD width=50%>Builds up the list of the rectangles that must be updated the next time the <B>UpdateOverlayDisplay</B> member function is called. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Blt </TD>
+<TD width=50%>Performs a bit-block transfer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>BltBatch </TD>
+<TD width=50%>Performs a sequence of <B>CAggDrawSurface::Blt</B> operations from several sources to a single destination. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>BltFast </TD>
+<TD width=50%>Performs a source copy bit-block transfer or transparent bit-block transfer using a source or destination color key. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DeleteAttachedSurface </TD>
+<TD width=50%>Detaches two attached surfaces. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>EnumAttachedSurfaces </TD>
+<TD width=50%>Enumerates all the surfaces attached to a given surface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>EnumOverlayZOrders </TD>
+<TD width=50%>Enumerates the overlays on the specified destination. The overlays can be enumerated in front-to-back or back-to-front order. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Flip </TD>
+<TD width=50%>Makes the surface memory associated with the DDSCAPS_BACKBUFFER surface become associated with the FRONTBUFFER surface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetAttachedSurface </TD>
+<TD width=50%>Finds the attached surface that has the specified capabilities. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetBltStatus </TD>
+<TD width=50%>Retrieves the status of a bit block transfer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetCaps </TD>
+<TD width=50%>Retrieves the capabilities of the surface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetClipper </TD>
+<TD width=50%>Retrieves the <B>DirectDrawClipper</B> object associated with this surface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetColorKey </TD>
+<TD width=50%>Retrieves the color key value for the DirectDrawSurface object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetDC </TD>
+<TD width=50%>Creates a GDI-compatible hDC for the surface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetFlipStatus </TD>
+<TD width=50%>Returns OK if the surface that it is called on has finished its flipping process; otherwise, returns DDERR_WASSTILLDRAWING. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetOverlayPosition </TD>
+<TD width=50%>Retrieves the display coordinates of the surface, given a visible, active overlay surface (DDSCAPS_OVERLAY set). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetPalette </TD>
+<TD width=50%>Retrieves the DirectDrawPalette structure associated with this surface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetPixelFormat </TD>
+<TD width=50%>Retrieves the color and pixel format of the surface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetSurfaceDesc </TD>
+<TD width=50%>Retrieves a <B>DDSURFACEDESC</B> structure describing the surface in its current condition. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Initialize </TD>
+<TD width=50%>Initializes a DirectDrawSurface object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>IsLost </TD>
+<TD width=50%>Determines if the surface memory associated with a DirectDrawSurface object has been freed. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Lock </TD>
+<TD width=50%>Obtains a valid pointer to the surface memory. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ReleaseDC </TD>
+<TD width=50%>Releases a GDI-compatible hDC previously obtained through <B>CAggDrawSurface::GetDC</B>. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Restore </TD>
+<TD width=50%>Restores a surface that has been "lost." The surface memory associated with the DirectDrawSurface object has been freed. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>SetClipper </TD>
+<TD width=50%>Attaches a DirectDrawClipper object to a DirectDrawSurface object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>SetColorKey </TD>
+<TD width=50%>Sets the color key value for the DirectDrawSurface object if the hardware supports color keys on a per-surface basis. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>SetOverlayPosition </TD>
+<TD width=50%>Changes the display coordinates of an overlay surface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>SetPalette </TD>
+<TD width=50%>Attaches the DirectDrawPalette object specified to a DirectDrawSurface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Unlock </TD>
+<TD width=50%>Notifies DirectDraw that the direct surface manipulations are complete. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>UpdateOverlay </TD>
+<TD width=50%>Repositions and/or modifies the visual attributes of an overlay surface. These surfaces must have the DDSCAPS_OVERLAY bit set. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>UpdateOverlayDisplay </TD>
+<TD width=50%>Repaints the rectangles in the dirty rectangle lists of all active overlays. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>UpdateOverlayZOrder </TD>
+<TD width=50%>Sets an overlay's z-order. The z-order determines which overlay should be occluded when multiple overlays are displayed simultaneously. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

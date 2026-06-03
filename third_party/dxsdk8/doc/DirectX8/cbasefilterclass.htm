@@ -1,0 +1,261 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseFilter Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbasefilterclass"></A><SUP></SUP>CBaseFilter Class</H3>
+
+<P><IMG SRC="filter01.gif" ALT="CBaseFilter Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CBaseFilter</B> class is an abstract class for implementing filters. To implement a filter using this class, you must perform at least the following steps:
+
+<UL type=disc>
+	<LI>Derive a new class from <B>CBaseFilter</B>.</LI>
+
+	<LI>Include member variables that define the pins on the filter. The pins must inherit from the <A HREF="cbasepinclass.htm"><B>CBasePin</B></A> class.</LI>
+
+	<LI>Override the pure virtual method <A HREF="cbasefiltergetpin.htm"><B>CBaseFilter::GetPin</B></A>, which retrieves pins on the filter.</LI>
+
+	<LI>Override the pure virtual method <A HREF="cbasefiltergetpincount.htm"><B>CBaseFilter::GetPinCount</B></A>, which retrieves the number of pins.</LI>
+
+	<LI>Provide methods for generating, processing, or rendering media samples.</LI>
+</UL>
+
+<P>Several base classes derive from <B>CBaseFilter</B>, including <A HREF="csourceclass.htm"><B>CSource</B></A>, <A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B></A>, and <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A>. It is usually easier to implement a filter with one of these specialized classes, rather than use <B>CBaseFilter</B> directly.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Amfilter.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterm_state.htm"><B>m_State</B></A></TD>
+<TD width=50%>Current state of the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterm_pclock.htm"><B>m_pClock</B></A></TD>
+<TD width=50%>Pointer to the filter's reference clock.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterm_tstart.htm"><B>m_tStart</B></A></TD>
+<TD width=50%>Reference time that corresponds to stream time 0.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterm_clsid.htm"><B>m_clsid</B></A></TD>
+<TD width=50%>Class identifier (CLSID) of the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterm_plock.htm"><B>m_pLock</B></A></TD>
+<TD width=50%>Pointer to a critical section that is used to serialize state changes.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterm_pname.htm"><B>m_pName</B></A></TD>
+<TD width=50%>Filter name.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterm_pgraph.htm"><B>m_pGraph</B></A></TD>
+<TD width=50%>Pointer to the filter graph manager.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterm_psink.htm"><B>m_pSink</B></A></TD>
+<TD width=50%>Pointer to the <A HREF="imediaeventsinkinterface.htm"><B>IMediaEventSink</B></A> interface on the filter graph manager.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterm_pinversion.htm"><B>m_PinVersion</B></A></TD>
+<TD width=50%>Current version of the set of pins on this filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefiltercbasefilter.htm"><B>CBaseFilter</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefiltercbasefilter0.htm">~<B>CBaseFilter</B></A></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterstreamtime.htm"><B>StreamTime</B></A></TD>
+<TD width=50%>Retrieves the current stream time. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterisactive.htm"><B>IsActive</B></A></TD>
+<TD width=50%>Determines whether the filter is currently active (running or paused).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterisstopped.htm"><B>IsStopped</B></A></TD>
+<TD width=50%>Determines whether the filter is currently stopped.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilternotifyevent.htm"><B>NotifyEvent</B></A></TD>
+<TD width=50%>Sends an event notification to the filter graph manager.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefiltergetfiltergraph.htm"><B>GetFilterGraph</B></A></TD>
+<TD width=50%>Retrieves a pointer to the filter graph manager.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterreconnectpin.htm"><B>ReconnectPin</B></A></TD>
+<TD width=50%>Breaks an existing pin connection and reconnects it to the same pin, using a specified media type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefiltergetpinversion.htm"><B>GetPinVersion</B></A></TD>
+<TD width=50%>Retrieves a version number for the set of pins on this filter. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterincrementpinversion.htm"><B>IncrementPinVersion</B></A></TD>
+<TD width=50%>Increments the version number on the set of pins.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefiltergetsetupdata.htm"><B>GetSetupData</B></A></TD>
+<TD width=50%>Retrieves the registration data for the filter. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Pure Virtual Methods</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefiltergetpincount.htm"><B>GetPinCount</B></A></TD>
+<TD width=50%>Retrieves the number of pins.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefiltergetpin.htm"><B>GetPin</B></A></TD>
+<TD width=50%>Retrieves a pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IPersist Methods</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefiltergetclassid.htm"><B>GetClassID</B></A></TD>
+<TD width=50%>Retrieves the class identifier.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IMediaFilter Methods</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefiltergetstate.htm"><B>GetState</B></A></TD>
+<TD width=50%>Retrieves the filter's state (running, stopped, or paused).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefiltersetsyncsource.htm"><B>SetSyncSource</B></A></TD>
+<TD width=50%>Sets a reference clock for the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefiltergetsyncsource.htm"><B>GetSyncSource</B></A></TD>
+<TD width=50%>Retrieves the reference clock that the filter is using.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterstop.htm"><B>Stop</B></A></TD>
+<TD width=50%>Stops the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterpause.htm"><B>Pause</B></A></TD>
+<TD width=50%>Pauses the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterrun.htm"><B>Run</B></A></TD>
+<TD width=50%>Runs the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IBaseFilter Methods</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterenumpins.htm"><B>EnumPins</B></A></TD>
+<TD width=50%>Enumerates the pins on this filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterfindpin.htm"><B>FindPin</B></A></TD>
+<TD width=50%>Retrieves the pin with the specified identifier.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterqueryfilterinfo.htm"><B>QueryFilterInfo</B></A></TD>
+<TD width=50%>Retrieves information about the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterjoinfiltergraph.htm"><B>JoinFilterGraph</B></A></TD>
+<TD width=50%>Notifies the filter that it has joined or left a filter graph.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterqueryvendorinfo.htm"><B>QueryVendorInfo</B></A></TD>
+<TD width=50%>Retrieves a string containing vendor information.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IAMovieSetup Merthods</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterregister.htm"><B>Register</B></A></TD>
+<TD width=50%>Adds the filter to the registry.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasefilterunregister.htm"><B>Unregister</B></A></TD>
+<TD width=50%>Removes the filter from the registry.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

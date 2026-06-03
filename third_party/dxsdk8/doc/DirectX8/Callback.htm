@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating a DirectSetup Callback Function</TITLE>
+<META NAME="MS-HAID" CONTENT="creating_a_directsetup_callback_function_dsetup"></META>
+<META NAME="MS-HKWD" CONTENT="DirectSetup">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="creating_a_directsetup_callback_function_dsetup"></A>Creating a DirectSetup Callback Function</H3>
+
+<P>To customize the setup process, first create a callback function that conforms to the <A HREF="../Reference/Functions/directxsetupcallbackfunction.htm"><B>DirectXSetupCallbackFunction</B></A> prototype, as in the following declaration:</P>
+
+<PRE>DWORD WINAPI DirectXSetupCallbackFunction(
+        DWORD dwReason,  
+        DWORD dwMsgType, 
+        LPSTR szMessage, 
+        LPSTR szName, 
+        void *pInfo);
+</PRE>
+
+<P>In this example, adapted from the <A HREF="../Samples/Dinstall.htm">Dinstall Sample</A> application, the name of the function is the same as that of the prototype, but this is optional. The parameter names differ slightly from those in the prototype declared in the Dsetup.h header file and are used throughout the following discussion.</P>
+
+<H4>Parameters</H4>
+
+<P>The <I>dwReason</I> parameter indicates why the callback function has been called. The possible values are listed and explained in the reference for <A HREF="../Reference/Functions/directxsetupcallbackfunction.htm"><B>DirectXSetupCallbackFunction</B></A>.</P>
+
+<P>The <I>dwMsgType</I> parameter receives flags equivalent to those that Microsoft&reg; DirectSetup would, by default, pass to <B>MessageBox</B>, such as those controlling which buttons and icons are displayed. Of special interest are the button flags, which you use to determine what return values are expected. If this value is 0, the event never requires user input, and DirectSetup normally displays a status message.</P>
+
+<P>The <I>szMessage</I> parameter receives the same text that DirectSetup would otherwise pass to the status dialog box or to <B>MessageBox</B>. </P>
+
+<P>When a driver is a candidate for upgrading, its name is passed in the <I>szName</I> parameter, and <I>pInfo</I> points to information about how the upgrade is to be handled&mdash;for example, whether DirectSetup recommends that the old driver be kept or upgraded. For more information, see <A HREF="Callback.htm">Creating a DirectSetup Callback Function</A>.</P>
+
+<P>The way your callback function interprets the parameters is entirely up to you. Typically, you would choose which messages to display (based on <I>dwReason</I>) and when to present the user with alternatives, and you would modify the interface accordingly.</P>
+
+<H4>Return Value</H4>
+
+<P>The value returned by your callback function must conform to the following rules:
+
+<UL>
+	<LI>When <I>dwMsgType</I> is 0, the return value must be IDOK. In this case, there are no choices to be made by the user. (Your application, of course, is free to display a status message, even though no input is required.)</LI>
+
+	<LI>If <I>dwMsgType</I> is nonzero, the return value must be the same as would have been returned by <B>MessageBox</B>, given the equivalent choice by the user.</LI>
+</UL>
+
+<P>To determine the appropriate return value in the second case, test <I>dwMsgType</I> for the buttons that would normally have been put in a message box. The following example, from the <B>GetReply</B> function in Dinstall, shows how this is done:</P>
+
+<PRE>/* The global g_wReply identifies the custom dialog button
+   that has been selected by the user. */
+ 
+switch (dwMsgType &amp; 0x0000000F)
+{
+   / * There would normally have been an OK and a Cancel button.
+       IDBUT1 is equivalent to the OK button. If the user did not
+       choose that, it was a Cancel. */
+    case MB_OKCANCEL:
+        wDefaultButton = (g_wReply == IDBUT1) ? IDOK : IDCANCEL;
+        break;
+ 
+    / * And so on with the other button combinations. */
+    case MB_OK:
+        wDefaultButton = IDOK;
+        break;
+    case MB_RETRYCANCEL:
+        wDefaultButton = (g_wReply == IDBUT1) ? IDRETRY : IDCANCEL;
+        break;
+    case MB_ABORTRETRYIGNORE:
+        if (g_wReply == IDBUT1)
+            wDefaultButton = IDABORT;
+        else if (g_wReply == IDBUT2)
+            wDefaultButton = IDRETRY;
+        else
+            wDefaultButton = IDIGNORE;
+        break;
+    case MB_YESNOCANCEL:
+        if (g_wReply == IDBUT1)
+            wDefaultButton = IDYES;
+        else if (g_wReply == IDBUT2)
+            wDefaultButton = IDNO;
+        else
+            wDefaultButton = IDCANCEL;
+        break;
+    case MB_YESNO:
+        wDefaultButton = (g_wReply == IDBUT1) ? IDYES : IDNO;
+        break;
+    default:
+        wDefaultButton = IDOK;
+}
+</PRE>
+
+<P>This routine translates button clicks from the custom interface into the equivalent button identifiers in the standard dialog box that DirectSetup would otherwise create. The <I>wDefaultButton</I> variable is set to the identifier of the equivalent standard dialog box button, and this value is ultimately returned from the callback function.</P>
+
+<P>You do not necessarily have to give the user a choice, even when<I> dwMsgType</I> is nonzero. You might decide, for example, to upgrade drivers automatically even if DirectSetup would normally ask for confirmation from the user. The Dinstall sample does this when the user has asked to see only problem messages and the driver upgrade is considered safe, as follows:</P>
+
+<PRE>case DSETUP_CB_UPGRADE_SAFE:
+    switch (dwMsgType &amp; 0x0000000F)
+    {
+        case MB_YESNO:
+        case MB_YESNOCANCEL:
+            return IDYES;
+        case MB_OKCANCEL:
+        case MB_OK:
+        default:
+            return IDOK;
+    }
+    break;
+</PRE>
+
+<P>The callback function returns either IDYES or IDOK, depending on which button would have represented a positive choice in a dialog box asking the user whether or not the upgrade should proceed.</P>
+
+<H3><A NAME="setting_the_callback_function_dsetup"></A>Setting the Callback Function</H3>
+
+<P>Before calling <A HREF="../Reference/Functions/directxsetup.htm">DirectXSetup</A>, notify DirectSetup that you want to use a callback by calling the <A HREF="../Reference/Functions/directxsetupsetcallback.htm"><B>DirectXSetupSetCallback</B></A> function, passing a pointer to the callback as a parameter. The following example shows how this is done:</P>
+
+<PRE>DirectXSetupSetCallback(
+        (DSETUP_CALLBACK) DirectXSetupCallbackFunction);
+</PRE>
+
+<H3><A NAME="using_upgrade_flags_in_the_callback_function_dsetup"></A>Using Upgrade Flags in the Callback Function</H3>
+
+<P>When the application-defined callback function <A HREF="../Reference/Functions/directxsetupcallbackfunction.htm"><B>DirectXSetupCallbackFunction</B></A> is called by the <A HREF="../Reference/Functions/directxsetup.htm"><B>DirectXSetup</B></A> function, it is passed a parameter that contains the reason that the callback function was invoked. If the reason is DSETUP_CB_MSG_CHECK_DRIVER_UPGRADE, the <I>pInfo</I> parameter points to a <A HREF="../Reference/Structures/dsetup_cb_upgradeinfo.htm">DSETUP_CB_UPGRADEINFO</A> structure containing flags that summarize the <B>DirectXSetup </B>function recommendations on how to perform the upgrade of Microsoft&reg; DirectX&reg; components and drivers. The structure member containing the flags is called <B>UpgradeFlags</B>.</P>
+
+<P>The flags fall into the following categories:
+
+<DL>
+<DT><B>Primary Upgrade Flags</B></DT>
+
+<DD>These flags are mutually exclusive. One of them is always present in the <B>UpgradeFlags</B> structure member. You can extract it by performing a bitwise <B>AND</B> operation with DSETUP_CB_UPGRADE_TYPE_MASK.
+
+<P class=indent1>DSETUP_CB_UPGRADE_FORCE</P>
+
+
+<P class=indent1>DSETUP_CB_UPGRADE_KEEP</P>
+
+
+<P class=indent1>DSETUP_CB_UPGRADE_SAFE</P>
+
+
+<P class=indent1>DSETUP_CB_UPGRADE_UNKNOWN</P>
+</DD>
+
+<DT><B>Secondary Upgrade Flags</B></DT>
+
+<DD>Either one or both of these flags can be present.
+
+<P class=indent1>DSETUP_CB_UPGRADE_CANTBACKUP</P>
+
+
+<P class=indent1>DSETUP_CB_UPGRADE_HASWARNINGS</P>
+</DD>
+
+<DT><B>Device Active Flag</B></DT>
+
+<DD>This flag is present if the device whose driver is being upgraded is active. It can be combined with any of the others.
+
+<P class=indent1>DSETUP_CB_UPGRADE_DEVICE_ACTIVE</P>
+</DD>
+
+<DT><B>Device Class Flags</B></DT>
+
+<DD>These flags are mutually exclusive. One of them is always present.
+
+<P class=indent1>DSETUP_CB_UPGRADE_DISPLAY</P>
+
+
+<P class=indent1>DSETUP_CB_UPGRADE_MEDIA</P>
+
+</DD>
+</DL>
+
+<P>In summary: every time the <I>Reason</I> parameter has the value DSETUP_CB_MSG_CHECK_DRIVER_UPGRADE, the <B>UpgradeFlags</B> member of the structure pointed to by <I>pInfo</I> contains one Primary Upgrade Flag, zero or more Secondary Upgrade Flags, zero or one Device Active Flag, and one Device Class Flag.</P>
+
+<P>If the <B>UpgradeFlags</B> member is set to DSETUP_CB_UPGRADE_KEEP, the DirectX component or device driver cannot be upgraded without causing Microsoft&reg; Windows&reg; to cease functioning properly. The <B>DirectXSetup</B> function does not perform an upgrade on the component or driver.</P>
+
+<P>A value of DSETUP_CB_UPGRADE_FORCE in <B>UpgradeFlags</B> means that the component or driver must<I> </I>be upgraded for Windows to function properly. The <B>DirectXSetup</B> function upgrades the driver or component. It is possible that the upgrade might adversely affect some programs on the system. When the <B>DirectXSetup</B> function detects this condition, the <B>UpgradeFlags</B> member is set to (DSETUP_CB_UPGRADE_FORCE | DSETUP_CB_UPGRADE_HAS_WARNINGS). When this occurs, the <B>DirectXSetup</B> function performs the upgrade but issues a warning to the user.</P>
+
+<P>Components and drivers are considered safe for upgrade if they do not adversely affect the operation of Windows when they are installed. In this case, the <B>UpgradeFlags</B> member is set to DSETUP_CB_UPGRADE_SAFE. It is possible that the upgrade can be safe for Windows but still cause problems for programs installed on the system. When <B>DirectXSetup</B> detects this condition, the <B>UpgradeFlags</B> member contains the value (DSETUP_CB_UPGRADE_SAFE | DSETUP_CB_UPGRADE_HAS_WARNINGS). If this condition occurs, the default action for the <B>DirectXSetup </B>function is not to perform the upgrade.</P>
+
+<H3><A NAME="overriding_defaults_in_the_callback_function_dsetup"></A>Overriding Defaults in the Callback Function</H3>
+
+<P>The application-defined function <A HREF="../Reference/Functions/directxsetupcallbackfunction.htm"><B>DirectXSetupCallbackFunction</B></A> can override some of the default behaviors of the <A HREF="../Reference/Functions/directxsetup.htm"><B>DirectXSetup</B></A><B> </B>function through its return value.</P>
+
+<P>For example, the default behavior for <B>DirectXSetup</B> is not to install a component if the upgrade type in the structure pointed to by the <I>pInfo</I> parameter is set to (DSETUP_CB_UPGRADE_SAFE | DSETUP_CB_UPGRADE_HAS_WARNINGS). In this case, the <I>MsgType</I> parameter of the callback function is set to (MB_YESNO | MB_DEFBUTTON2). Without a callback function, DirectSetup would present the user with a dialog box whose default button was <B>No</B>. If the callback function does not seek user input but accepts the default, it returns IDNO. To override the default, the callback function returns IDYES. If it does override the default, the <B>DirectXSetup </B>function notifies the user.</P>
+
+
+</BODY>
+</HTML>

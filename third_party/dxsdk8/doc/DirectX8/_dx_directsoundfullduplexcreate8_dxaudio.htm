@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectSoundFullDuplexCreate8</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_directsoundfullduplexcreate8_dxaudio"></A><SUP></SUP>DirectSoundFullDuplexCreate8</H1>
+
+<P>The <B>DirectSoundFullDuplexCreate8</B> function creates the DirectSound and DirectSoundCapture objects and returns the <A HREF="_dx_idirectsoundfullduplex8_dxaudio.htm"><B>IDirectSoundFullDuplex8</B></A> interface. <B>IDirectSoundFullDuplex8</B> requires Microsoft® Windows®&nbsp;XP Home Edition or Windows&nbsp;XP Professional, but can be used on other operating systems for convenience to set up the other objects necessary for full-duplex operations.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT WINAPI DirectSoundFullDuplexCreate8(
+  LPCGUID  </B><I>pcGuidCaptureDevice</I><B>, </B>
+<B>  LPCGUID  </B><I>pcGuidRenderDevice</I><B>,</B>
+<B>  LPCDSCBUFFERDESC  </B><I>pcDSCBufferDesc</I><B>, </B>
+<B>  LPCDSBUFFERDESC  </B><I>pcDSBufferDesc</I><B>, </B>
+<B>  HWND  </B><I>hWnd</I><B>,</B>
+<B>  DWORD  </B><I>dwLevel</I><B>, </B>
+<B>  LPDIRECTSOUNDFULLDUPLEX*  </B><I>ppDSFD</I><B>,</B>
+<B>  LPDIRECTSOUNDCAPTUREBUFFER8  *</B><I>ppDSCBuffer8</I><B>,</B>
+<B>  LPDIRECTSOUNDBUFFER8  *</B><I>ppDSBuffer8</I><B>, </B>
+<B>  LPUNKNOWN  </B><I>pUnkOuter</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pcGuidCaptureDevice</I></P>
+
+<P class=indent>Address of the GUID that identifies the sound capture device for full duplex input. Must be one of the GUIDs returned by <A HREF="_dx_directsoundcaptureenumerate_dxaudio.htm"><B>DirectSoundCaptureEnumerate</B></A>, or NULL for the default capture device, or one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=42%><B>Value</B></TD>
+<TD class=blue width=58%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSDEVID_DefaultCapture</TD>
+<TD width=58%>System-wide default audio capture device.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSDEVID_DefaultVoiceCapture</TD>
+<TD width=58%>Default voice capture device.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><I>pcGuidRenderDevice</I></P>
+
+<P class=indent>Address of the GUID that identifies the sound render device for full-duplex output. Must be one of the GUIDs returned by <A HREF="_dx_directsoundenumerate_dxaudio.htm"><B>DirectSoundEnumerate</B></A>, or NULL for the default render device, or one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=42%><B>Value</B></TD>
+<TD class=blue width=58%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSDEVID_DefaultPlayback</TD>
+<TD width=58%>System-wide default audio playback device.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>DSDEVID_DefaultVoicePlayback</TD>
+<TD width=58%>Default voice playback device.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><I>pcDSCBufferDesc</I></P>
+
+<P class=indent>Address of a <A HREF="_dx_dscbufferdesc_dxaudio.htm"><B>DSCBUFFERDESC</B></A> structure that specifies the characteristics of the capture buffer.</P>
+
+<P class=dt><I>pcDSBufferDesc</I></P>
+
+<P class=indent>Address of a <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A> structure that specifies the characteristics of the render buffer.</P>
+
+<P class=dt><I>hWnd</I></P>
+
+<P class=indent>Handle to the application window.</P>
+
+<P class=dt><I>dwLevel</I></P>
+
+<P class=indent>Cooperative level for the DirectSound object. For more information, see <A HREF="_dx_idirectsound8_setcooperativelevel_dxaudio.htm"><B>IDirectSound8::SetCooperativeLevel</B></A>.</P>
+
+<P class=dt><I>ppDSFD</I></P>
+
+<P class=indent>Address of a variable that receives the <A HREF="_dx_idirectsoundfullduplex8_dxaudio.htm"><B>IDirectSoundFullDuplex8</B></A> interface pointer.</P>
+
+<P class=dt><I>ppDSCBuffer8</I></P>
+
+<P class=indent>Address of a variable that receives the <A HREF="_dx_idirectsoundcapturebuffer8_dxaudio.htm"><B>IDirectSoundCaptureBuffer8</B></A> interface of the capture buffer.</P>
+
+<P class=dt><I>ppDSBuffer8</I></P>
+
+<P class=indent>Address of a variable that receives the <A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> interface of the render buffer.</P>
+
+<P class=dt><I>pUnkOuter</I></P>
+
+<P class=indent>Address of the controlling object's <B>IUnknown</B> interface for COM aggregation. Must be NULL, because aggregation is not supported.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the function succeeds, it returns DS_OK. If it fails, the return value may be one of the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_allocated_dxaudio">DSERR_ALLOCATED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidcall_dxaudio">DSERR_INVALIDCALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidparam_dxaudio">DSERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_noaggregation_dxaudio">DSERR_NOAGGREGATION</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_nodriver_dxaudio">DSERR_NODRIVER</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_outofmemory_dxaudio">DSERR_OUTOFMEMORY</A> </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in Dsound.h.<BR>
+<B>&nbsp;&nbsp;Import Library: </B>Use Dsound.lib.</P>
+
+</BODY>
+</HTML>

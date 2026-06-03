@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Working with Guide Store Collections (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="workingwithguidestorecollectionsc"></A><SUP></SUP>Working with Guide Store Collections (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>All objects in the Guide Store are organized in top-level collections that can be retrieved by using the following methods:
+
+<UL type=disc>
+	<LI><A HREF="iguidestoreget_channellineups.htm"><B>IGuideStore::get_ChannelLineups</B></A></LI>
+
+	<LI><A HREF="iguidestoreget_channels.htm"><B>IGuideStore::get_Channels</B></A></LI>
+
+	<LI><A HREF="iguidestoreget_guidedataproviders.htm"><B>IGuideStore::get_GuideDataProviders</B></A></LI>
+
+	<LI><A HREF="iguidestoreget_metapropertysets.htm"><B>IGuideStore::get_MetaPropertySets</B></A></LI>
+
+	<LI><A HREF="iguidestoreget_objects.htm"><B>IGuideStore::get_Objects</B></A></LI>
+
+	<LI><A HREF="iguidestoreget_programs.htm"><B>IGuideStore::get_Programs</B></A></LI>
+
+	<LI><A HREF="iguidestoreget_scheduleentries.htm"><B>IGuideStore::get_ScheduleEntries</B></A></LI>
+
+	<LI><A HREF="iguidestoreget_services.htm"><B>IGuideStore::get_Services</B></A></LI>
+</UL>
+
+<P>In addition, many different methods of objects and collections can be used to retrieve collections that are subsets of the top-level collections. For example, you can use <A HREF="ichannellineupget_channels.htm"><B>IChannelLineup::get_Channels</B></A> to retrieve a collection of channels associated with a particular channel lineup. The objects in this collection are not new objects; they are simply a subset of the collection retrieved by <B>IGuideStore::get_Channels</B>.</P>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;Do not use any of the <B>Remove</B> methods to narrow down collections of objects. These methods permanently delete the specified object from the database. To remove unwanted objects from a collection, obtain a subset of the collection.</P>
+
+<P>Most collection objects have a <B>get_ItemsByKey</B> method that can be used to retrieve a sorted collection of objects sharing a common MetaPropertyType. For example, you might use <A HREF="iprogramsget_itemsbykey.htm"><B>IPrograms::get_ItemsByKey</B></A> to display a list of programs sorted by title, as shown in the following example, where <I>g_pGuideStore</I> is an initialized <A HREF="iguidestoreinterface.htm"><B>IGuideStore</B></A> interface pointer. </P>
+
+<PRE class=syntax><CODE>IPrograms* ProgramsByTitle()
+{
+  IPrograms* pProgs = NULL;
+  IPrograms* pProgsByTitle = NULL;
+  IMetaPropertySets* pMPSets = NULL;
+  IMetaPropertyType* pMPType = NULL;
+  HRESULT hr;
+ 
+  // Find the standard MetaPropertyType for the key.
+  if (SUCCEEDED(hr = g_pGuideStore-&gt;get_MetaPropertySets(&amp;pMPSets)))
+  {
+    if (SUCCEEDED(hr = pMPSets-&gt;get_Lookup(_bstr_t("Description.Title"),
+          &amp;pMPType))) 
+    {
+    // Retrieve all programs.
+      if (SUCCEEDED(hr = g_pGuideStore-&gt;get_Programs(&amp;pProgs))) 
+      {
+        // Retrieve programs sorted by title.
+        hr = pProgs-&gt;get_ItemsByKey(pMPType, NULL, 0, VT_BSTR,
+                    &amp;pProgsByTitle);
+      }
+    }
+  }
+  if (pProgs) pProgs-&gt;Release();
+  if (pMPSets) pMPSets-&gt;Release();
+  if (pMPType) pMPType-&gt;Release();
+
+  if (FAILED(hr)) return NULL;
+ 
+  return pProgsByTitle;
+}
+</CODE></PRE>
+
+<P>In most cases, the metaproperties of the type specified by the first parameter to <B>get_ItemsByKey</B> will all contain values of the same variant type. Nonetheless, you must specify the variant type in the fourth parameter. Any objects that have a different variant type in the metaproperty value are not included in the retrieved collection.</P>
+
+<P>All collections that have a <B>get_ItemsByKey</B> method also have a <B>get_ItemWithKey</B> method. This method can be called only on collections created by using <B>get_ItemsByKey</B>. It retrieves the first item whose key metaproperty has a value exactly matching the one specified in the parameter. For example, the following code retrieves a Program object from the collection created in the previous example, where the key metaproperty is of type "Title".</P>
+
+<PRE class=syntax><CODE>IProgram* pProg;
+VARIANT index;
+index.vt = VT_BSTR;
+index.bstrVal = _bstr_t("Evening News");
+ 
+HRESULT hr = pProgsByTitle-&gt;get_ItemWithKey(index, &amp;pProg);
+</CODE></PRE>
+
+<P>The call to <B>get_ItemWithKey</B> returns E_INVALIDARG if no matching item is found.</P>
+
+<P>The <B>get_ItemWithKey</B> method retrieves only the first matching item. To locate multiple matching items, such as different episodes of a program, you must iterate through the collection by using the <B>get_Item</B> property. Alternatively, you can create a subset of objects that meet a certain condition. For more information, see <A HREF="comparingmetapropertiesc.htm">Comparing Metaproperties (C++)</A>.</P>
+
+</BODY>
+</HTML>

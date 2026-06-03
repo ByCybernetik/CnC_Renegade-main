@@ -1,0 +1,30 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>FVF Vertex Buffers</TITLE>
+<META NAME="MS-HAID" CONTENT="fvf_vertex_buffers_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex buffers">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="fvf_vertex_buffers_graphics"></A>FVF Vertex Buffers</H3>
+
+<devlang value="cpp">
+<P>Setting the FVF parameter of the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvertexbuffer.htm"><B>IDirect3DDevice8::CreateVertexBuffer</B></A> method to a nonzero value, which must be a valid FVF code, indicates that the buffer content is to be characterized by an FVF code. A vertex buffer that is created with an FVF code is referred to as an FVF vertex buffer. Some methods or uses of <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/idirect3ddevice8.htm"><B>IDirect3DDevice8</B></A> require FVF vertex buffers, and others require non-FVF vertex buffers. FVF vertex buffers are required as the destination vertex buffer argument for <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/processvertices.htm"><B>IDirect3DDevice8::ProcessVertices</B></A>. </P>
+</devlang>
+
+ 
+
+
+<P>FVF vertex buffers can be bound to a source data stream for any stream number. However, FVF vertex buffers are not allowed to be used for inputs to programmed vertex shaders</P>
+
+<P>The presence of the D3DFVF_XYZRHW component on FVF vertex buffers indicates that the vertices in that buffer have been processed. Vertex buffers used for <B>ProcessVertices</B> destination vertex buffers must be post-processed. Vertex buffers used for fixed function shader inputs can be either pre- or post-processed. If the vertex buffer is post-processed, then the shader is effectively bypassed and the data is passed directly to the primitive clipping and setup module.</P>
+
+<P>FVF vertex buffers can be used with vertex shaders. Also, vertex streams can represent the same vertex formats that non-FVF vertex buffers can. They do not have to be used to input data from separate vertex buffers. The additional flexibility of the new vertex streams enables applications that need to keep their data separate to work better, but it is not required. If the application can maintain interleaved data in advance, then that is a performance boost. If the application will only interleave the data before every rendering call, then it should enable the application programming interface (API) or hardware to do this with multiple streams.</P>
+
+<P>The most important things with vertex performance is to use a 32-byte vertex, and to maintain good cache ordering.</P>
+
+</BODY>
+</HTML>

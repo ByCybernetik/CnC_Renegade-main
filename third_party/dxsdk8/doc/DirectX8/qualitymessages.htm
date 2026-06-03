@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Quality Messages</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="qualitymessages"></A><SUP></SUP>Quality Messages</H3>
+
+<P>Quality messages are defined with the <A HREF="qualitystructure.htm">Quality</A> structure. This structure contains the following members:
+
+<UL type=disc>
+	<LI><B>Type:</B> Defined by the <A HREF="qualitymessagetypeenumeration.htm"><B>QualityMessageType</B></A> enumeration; either Famine, indicating that the filter is receiving too little data, or Flood, indicating that the filter is receiving too much data.</LI>
+
+	<LI><B>Proportion:</B> The requested adjustment in the data rate, from a baseline of 1000. For example, 750 indicates 75% and 1500 indicates 150%.</LI>
+
+	<LI><B>Late:</B> Reference time indicating how late the most recent sample arrived. The value is negative if the sample arrived early.</LI>
+
+	<LI><B>TimeStamp:</B> The time stamp on the most recent sample.</LI>
+</UL>
+
+<P>For example, suppose that a sample with a time stamp of 240 milliseconds (ms) reaches the renderer at 280 ms, stream time. The renderer creates a quality message of type Famine. The sample arrived 40 ms late, so the <B>Late</B> member is 400000. (All reference times are in 100-nanosecond units.) The <B>TimeStamp</B> member is 2400000.</P>
+
+<P>For the <B>Proportion</B> member, the renderer might use a running average to calculate the value. Perhaps samples have been arriving on time, and this sample is an anomaly. In that case the renderer might request only a small correction. On the other hand, if samples are consistently late, the renderer might request a larger correction.</P>
+
+<P>Quality control is handled through the <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A> interface. It contains two methods.
+
+<UL type=disc>
+	<LI><A HREF="iqualitycontrolnotify.htm"><B>Notify</B></A>: Sends a quality message.</LI>
+
+	<LI><A HREF="iqualitycontrolsetsink.htm"><B>SetSink</B></A>: Specifies a custom quality manager.</LI>
+</UL>
+
+<P>An object that implements <B>IQualityControl</B> receives quality messages through its <B>Notify</B> method. It can either handle the message or pass the message to another object. If the application calls the object's <B>SetSink</B> method, the object should delegate quality control to the specified quality manager.</P>
+
+</BODY>
+</HTML>

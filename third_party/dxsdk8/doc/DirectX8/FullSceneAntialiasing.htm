@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Full-Scene Antialiasing</TITLE>
+<META NAME="MS-HAID" CONTENT="full_scene_antialiasing_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Antialiasing">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="full_scene_antialiasing_graphics"></A>Full-Scene Antialiasing</H4>
+
+<P>Full-scene antialiasing refers to blurring the edges of each polygon in the scene as it is rasterized in a single pass&mdash;no second pass is required. Full-scene antialiasing, when supported, only affects triangles and groups of triangles; lines cannot be antialiased by using Microsoft&reg; Direct3D&reg; services. Full-scene antialiasing is done in Direct3D by using multisampling on each pixel. When multisampling is enabled all subsamples of a pixel are updated in one pass, but when used for other effects that involve multiple rendering passes, the application can specify that only some subsamples are to be affected by a given rendering pass. This latter approach enables simulation of motion blur, depth of field focus effects, reflection blur, and so on.</P>
+
+<P>In both cases, the various samples recorded for each pixel are blended together and output to the screen. This enables the improved image quality of antialiasing or other effects.</P>
+
+<devlang value="cpp">
+<P>Before creating a device with the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3D8/createdevice.htm"><B>IDirect3D8::CreateDevice</B></A> method, you need to determine if full-scene antialiasing is supported. Do this by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3D8/checkdevicemultisampletype.htm"><B>IDirect3D8::CheckDeviceMultiSampleType</B></A> method as shown in the code example below.</P>
+
+<PRE>/*
+ * The code below assumes that pD3D is a valid pointer 
+ * to a IDirect3D8 interface.
+ */
+
+if( SUCCEEDED(pD3D-&gt;CheckDeviceMultiSampleType( D3DADAPTER_DEFAULT, 
+                                                D3DDEVTYPE_HAL , D3DFMT_R8G8B8, 
+                                                FALSE, D3DMULTISAMPLE_2_SAMPLES ) ) )
+    // Full-scene antialiasing is supported. Enable it here.
+</PRE>
+
+<P>The first parameter that <B>CheckDeviceMultiSampleType</B> accepts is an ordinal number that denotes the display adapter to query. This sample uses D3DADAPTER_DEFAULT to specify the primary display adapter. The second parameter is a value from the <A HREF="../../../Reference/CPP/D3D/Enums/d3ddevtype.htm"><B>D3DDEVTYPE</B></A> enumerated type, specifying the device type. The third parameter specifies the format of the surface. The fourth parameter tells Direct3D whether to inquire about full-windowed multisampling (TRUE) or full-scene antialiasing (FALSE). This sample uses FALSE to tell Direct3D that it is inquiring about full-scene antialiasing. The last parameter specifies the multisampling technique that you want to test. Use a value from the <A HREF="../../../Reference/CPP/D3D/Enums/d3dmultisample_type.htm"><B>D3DMULTISAMPLE_TYPE</B></A> enumerated type. This sample tests to see if two levels of multisampling are supported.</P>
+
+<P>If the device supports the level of multisampling that you want to use, the next step is to set the presentation parameters by filling in the appropriate members of the <A HREF="../../../Reference/CPP/D3D/Structures/d3dpresent_parameters.htm"><B>D3DPRESENT_PARAMETERS</B></A> structure to create a multisample rendering surface. After that, you can create the device. The sample code below shows how to set up a device with a multisampling render surface.</P>
+
+<PRE>/*
+ * The example below assumes that pD3D is a valid pointer 
+ * to a IDirect3D8 interface, d3dDevice is a pointer to a 
+ * IDirect3DDevice8 interface, and hWnd is a valid handle
+ * to a window.
+ */
+
+D3DPRESENT_PARAMETER d3dPP
+ZeroMemory( &amp;d3dPP, sizeof( d3dPP ) );
+d3dPP.Windowed        = FALSE
+d3dPP.SwapEffect      = D3DSWAPEFFECT_DISCARD;
+d3dPP.MultiSampleType = D3DMULTISAMPLE_2_SAMPLES;
+pD3D-&gt;CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, hWnd,
+                   D3DCREATE_SOFTWARE_VERTEXPROCESSING,
+                   &amp;d3dpp, &amp;d3dDevice)</PRE>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;To use multisampling, the <I>SwapEffect</I> member of D3DPRESENT_PARAMETER must be set to D3DSWAPEFFECT_DISCARD.</P>
+
+<P>The last step is to enable multisampling antialiasing by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A> method and setting the D3DRS_MULTISAMPLEANTIALIAS to TRUE. After setting this value to TRUE, any rendering that you do will have multisampling applied to it. You might want to enable and disable multisampling, depending on what you are rendering.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

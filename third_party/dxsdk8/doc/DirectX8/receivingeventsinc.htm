@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Receiving Events in C++</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="receivingeventsinc"></A><SUP></SUP>Receiving Events in C++</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>In a television application, various objects send events, including the Video Control. The application can listen for these events and respond to them. For example, the Video Control sends an event when the video window is clicked or receives a keystroke.&nbsp; </P>
+
+<P>Objects send events using COM connection points. To catch an event, the client implements an event interface. The object fires events by calling methods on that interface. For example, the Video Control sends events through the <A HREF="_imsvidctleventsinterface.htm"><B>_IMSVidCtlEvents</B></A> interface. The mouse-click event is <A HREF="_imsvidctleventsclick.htm"><B>_IMSVidCtlEvents::Click</B></A>.</P>
+
+<P>In COM terminology, the event interface is the <I>outgoing</I> interface, the object that sends the events is the <I>source</I>, and any object that receives events is a <I>sink</I>. Typically the outgoing interface is a dispinterface, so the sink must implement <B>IDispatch</B>. The source fires events by calling <B>IDispatch::Invoke</B> with the dispatch identifier (dispid) of the method.</P>
+
+<P>To receive events:
+
+<UL type=disc>
+	<LI>Implement the outgoing interface. </LI>
+
+	<LI>Call the <B>IConnectionPointContainer::FindConnectionPoint</B> method to retrieve a connection point from the Video Control. Pass in the interface identifier (IID) of the outgoing interface. The <B>FindConnectionPoint</B> method returns a pointer to the <B>IConnectionPoint</B> interface. </LI>
+
+	<LI>Call the <B>IConnectionPoint::Advise</B> method to establish the connection.</LI>
+</UL>
+
+<P>The following code sets up the connection point between the client and the Video Control:</P>
+
+<PRE class=syntax><CODE>HRESULT hr;
+DWORD dwCookie;
+CComPtr&lt;IMSVidCtl&gt; m_pVideoControl; // Pointer to the Video Control.
+CComPtr&lt;IUnknown&gt; pSink; // Pointer to the event sink.
+
+/* Intialize m_pVideoControl and pSink (not shown). */
+
+// Query for IConnectionPointContainer.
+CComQIPtr&lt;IConnectionPointContainer&gt; pContainer(m_pVideoControl);
+if (pContainer)  
+{
+    // Find the connection point.
+    CComPtr&lt;IConnectionPoint&gt; pConnectPt;
+    hr = pContainer-&gt;FindConnectionPoint(DIID__IMSVidCtlEvents, 
+            &amp;pConnectPt);
+    if (SUCCEEDED(hr))
+    {
+        hr = pConnectPt-&gt;Advise(pUnk, &amp;dwCookie);
+    }
+}
+</CODE></PRE>
+
+<P>The <B>Advise</B> method returns a token (also called a <I>cookie</I>) that identifies the connection. The source object continues to fire events until the sink breaks the connection. To break the connection, call the <B>IConnectionPoint::Unadvise</B> method and pass in the same token:</P>
+
+<PRE class=syntax><CODE>hr = pConnectPt-&gt;Unadvise(dwCookie);
+</CODE></PRE>
+
+</BODY>
+</HTML>

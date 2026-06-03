@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Container Form</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_container_form_dxaudio"></A><SUP></SUP>Container Form</H1>
+
+<P>The container form is a chunk that contains other chunks such as segment or <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> forms. It can be contained within a segment or script file. It is organized as follows:</P>
+
+<PRE class=syntax><CODE>RIFF ( 'DMCN' 
+  &lt;conh-ck&gt;   // Container header chunk.
+  [&lt;guid-ck&gt;]   // GUID for container.
+  [&lt;vers-ck&gt;]   // Optional version information.
+  [&lt;UNFO-list&gt;] // Name, author, copyright information, comments.
+  &lt;cosl-list&gt;   // List of objects.
+)
+</CODE></PRE>
+
+<P class=blue><B>&lt;conh-ck&gt;</B></P>
+
+<P>This chunk contains a header structure.</P>
+
+<PRE class=syntax><CODE>&lt;conh-ck&gt; -&gt; 'conh' ( &lt;<A HREF="_dx_dmus_io_container_header_dxaudio.htm">DMUS_IO_CONTAINER_HEADER</A>&gt; )
+</CODE></PRE>
+
+<P class=blue><B>&lt;guid-ck&gt;, &lt;vers-ck&gt;, &lt;UNFO-list&gt;</B></P>
+
+<P>For information on these three chunks, see <A HREF="_dx_common_chunks_dxaudio.htm">Common Chunks</A>.</P>
+
+<P class=blue><B>&lt;cosl-list&gt;</B></P>
+
+<P>The final element of the container form is an array of chunks that describe the objects in the container.</P>
+
+<PRE class=syntax><CODE>&lt;cosl-list&gt; -&gt; LIST ( 'cosl'
+  &lt;cobl-list&gt;... 
+  )
+</CODE></PRE>
+
+<P>Each object is stored in the following format:</P>
+
+<PRE class=syntax><CODE>&lt;cobl-list&gt; -&gt; LIST( 'cobl'
+  [&lt;coba-ck&gt;]  
+  &lt;cobh-ck&gt;   // Required header
+  [&lt;data&gt; ] or [ DMRF-list ]
+</CODE></PRE>
+
+<P>The first element is an alias, or alternative name by which this object is known within the container.</P>
+
+<PRE class=syntax><CODE>&lt;coba-ck&gt; -&gt; coba( &lt;WCHAR&gt;... )  // Null-terminated string
+</CODE></PRE>
+
+<P>The second element header for the object.</P>
+
+<PRE class=syntax><CODE>&lt;cobh-ck&gt; -&gt; cobh ( &lt;<A HREF="_dx_dmus_io_contained_object_header_dxaudio.htm">DMUS_IO_CONTAINED_OBJECT_HEADER</A>&gt; )
+</CODE></PRE>
+
+<P>The header is normally followed by object data of the type specified in &lt;cobh-ck&gt;. This can be in the form of a RIFF chunk such as a <A HREF="_dx_segment_form_dxaudio.htm">Segment Form</A> or a <A HREF="_dx_style_form_dxaudio.htm">Style Form</A>. If it is a DMRF-list, it is a reference to the object. For more information on DMRF, see <A HREF="_dx_reference_list_dxaudio.htm">Reference List</A>.</P>
+
+</BODY>
+</HTML>

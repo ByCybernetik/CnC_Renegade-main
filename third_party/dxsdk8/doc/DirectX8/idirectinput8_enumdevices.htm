@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInput8::EnumDevices</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinput8_enumdevices_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="EnumDevices (IDirectInput8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinput8_enumdevices_dinput"></A>IDirectInput8::EnumDevices</H1>
+
+<P>Enumerates available devices.</P>
+
+<PRE class=syntax><B>HRESULT EnumDevices(
+  DWORD</B><I> dwDevType</I><B>,              </B>
+<B>  LPDIENUMDEVICESCALLBACK</B><I> lpCallback</I><B>,  </B>
+<B>  LPVOID</B><I> pvRef</I><B>,                 </B>
+<B>  DWORD</B><I> dwFlags                 </I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>dwDevType</I></DT>
+
+<DD>Device type filter.
+
+<P>To restrict the enumeration to a particular type of device, set this parameter to a DI8DEVTYPE_* value. See <A HREF="../../Structs/dideviceinstance.htm"><B>DIDEVICEINSTANCE</B></A>.
+
+
+<P>To enumerate a class of devices, use one of the following values.
+
+
+<DL>
+<DT>DI8DEVCLASS_ALL</DT>
+
+<DD>All devices.</DD>
+
+<DT>DI8DEVCLASS_DEVICE</DT>
+
+<DD>All devices that do not fall into another class.</DD>
+
+<DT>DI8DEVCLASS_GAMECTRL</DT>
+
+<DD>All game controllers.</DD>
+
+<DT>DI8DEVCLASS_KEYBOARD</DT>
+
+<DD>All keyboards. Equivalent to DI8DEVTYPE_KEYBOARD.</DD>
+
+<DT>DI8DEVCLASS_POINTER</DT>
+
+<DD>All devices of type DI8DEVTYPE_MOUSE and DI8DEVTYPE_SCREENPOINTER.
+</DD>
+</DL>
+</DD>
+
+<DT><I>lpCallback</I></DT>
+
+<DD>Address of a callback function to be called once for each device enumerated. See <A HREF="../../Callback/dienumdevicescallback.htm"><B>DIEnumDevicesCallback</B></A>.</DD>
+
+<DT><I>pvRef</I></DT>
+
+<DD>Application-defined 32-bit value to be passed to the enumeration callback each time it is called.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>Flag value that specifies the scope of the enumeration. This parameter can be one or more of the following values:
+
+<DL>
+<DT>DIEDFL_ALLDEVICES</DT>
+
+<DD>All installed devices are enumerated. This is the default behavior.</DD>
+
+<DT>DIEDFL_ATTACHEDONLY</DT>
+
+<DD>Only attached and installed devices.</DD>
+
+<DT>DIEDFL_FORCEFEEDBACK</DT>
+
+<DD>Only devices that support force feedback.</DD>
+
+<DT>DIEDFL_INCLUDEALIASES</DT>
+
+<DD>Include devices that are aliases for other devices.</DD>
+
+<DT>DIEDFL_INCLUDEHIDDEN</DT>
+
+<DD>Include hidden devices. For more information about hidden devices, see <A HREF="../../Structs/didevcaps.htm"><B>DIDEVCAPS</B></A>.</DD>
+
+<DT>DIEDFL_INCLUDEPHANTOMS</DT>
+
+<DD>Include phantom (placeholder) devices.
+</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK.</P>
+
+<P>If the method fails, the return value can be one of the following error values:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notinitialized_dinput">DIERR_NOTINITIALIZED</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+
+<P>All installed devices can be enumerated, even if they are not present. For example, a flight stick might be installed on the system but not currently plugged into the computer. Set the <I>dwFlags</I> parameter to indicate whether only attached or all installed devices should be enumerated. If the DIEDFL_ATTACHEDONLY flag is not present, all installed devices are enumerated. </P>
+
+<P>A preferred device type can be passed as a <I>dwDevType </I>filter so that only the devices of that type are enumerated.</P>
+
+<p class="note"><b>Note</b>&nbsp;&nbsp;The order in which devices are enumerated by DirectInput is not guaranteed.</p>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="idirectinput8_enumdevicesbysemantics.htm"><B>IDirectInput8::EnumDevicesBySemantics</B></A></P>
+
+</BODY>
+</HTML>

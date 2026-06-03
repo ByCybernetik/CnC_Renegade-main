@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CImagePalette::MakeIdentityPalette</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cimagepalettemakeidentitypalette"></A><SUP></SUP>CImagePalette::MakeIdentityPalette</H3>
+
+<P>Modifies the <B>PALETTEENTRY</B> structure to create an identity palette. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT MakeIdentityPalette(
+</B>    <B>PALETTEENTRY</B> <I>*pEntry</I>,
+    <B>INT</B> <I>iColours</I><B>,</B>
+    <B>LPSTR</B> <I>szDevice</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pEntry </I></P>
+
+<P class=indent>Pointer to an array of prospective palette colors. </P>
+
+<P class=dt><I>iColours </I></P>
+
+<P class=indent>Number of colors in the array. </P>
+
+<P class=dt><I>szDevice </I></P>
+
+<P class=indent>Pointer to string that contains the name of the destination device. If omitted, this parameter defaults to the main device. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns NOERROR if successful or S_FALSE if unsuccessful. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When a palette is installed in a window, GDI does a fair job of compressing the requested colors where possible. So, for example, if the array contains five entries of black, they will be compressed into one palette entry. This is useful for most applications; however, when drawing video it will force GDI to map the pixels in the supplied image to the compressed palette (which results in serious performance penalties). </P>
+
+<P>Therefore, the <B>PALETTEENTRY</B> fields supplied must be adjusted so that they will never have colors compressed. This means that when the window displaying the image has the foreground focus, the palette created by this object will map directly to the palette selected in the display device: a so-called identity palette. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cimagepaletteclass.htm"><B>CImagePalette</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

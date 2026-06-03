@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DV Muxer Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dvmuxerfilter"></A><SUP></SUP>DV Muxer Filter</H1>
+
+<P>This filter combines a digital video (DV)&#0150;encoded video stream with one or two audio streams to produce an interleaved DV stream. To write the stream to an AVI file, connect this filter to the <A HREF="avimuxfilter.htm">AVI Mux</A> filter and connect the <B>AVI Mux</B> to the <A HREF="filewriterfilter.htm">File Writer</A> filter. For more information, see <A HREF="digitalvideoindirectshow.htm">Digital Video in DirectShow</A>.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>Filter Interfaces</TD>
+<TD width=50%><A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A>, <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Media Types</TD>
+<TD width=50%><B>Video:</B> MEDIATYPE_Video, MEDIASUBTYPE_dvsd, FORMAT_VideoInfo<BR>
+<B>Audio:</B> MEDIATYPE_Audio, MEDIASUBTYPE_PCM, FORMAT_WaveFormatEx </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Interfaces</TD>
+<TD width=50%><A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A>, <A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Media Types</TD>
+<TD width=50%>MEDIATYPE_Interleaved, MEDIASUBTYPE_dvsd, FORMAT_DvInfo </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Interfaces</TD>
+<TD width=50%><A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Filter CLSID</TD>
+<TD width=50%>CLSID_DVMux </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Property Page CLSID</TD>
+<TD width=50%>No property page</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Executable</TD>
+<TD width=50%>qdv.dll</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="merit.htm">Merit</A></TD>
+<TD width=50%>MERIT_UNLIKELY</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="directshowfiltercategories.htm">Filter Category</A></TD>
+<TD width=50%>CLSID_LegacyAmFilterCategory</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The DV Muxer can create two audio input pins. It supports the audio formats shown in the following table.</P>
+<TABLE>
+<TR><TH COLSPAN="3">Audio Pin 1</TH><TH COLSPAN="3">Audio Pin 2</TH><TH ROWSPAN="2">Output Format</TH></TR>
+<TR><TH>Sample Rate (kHz)</TH><TH>Bits/Sample</TH><TH>Channels</TH><TH>Sample Rate</TH><TH>Bits/Sample</TH><TH>Channels</TH></TR>
+
+<TR><TD>32</TD>            <TD>16</TD> <TD>Mono</TD>             <TD ALIGN="CENTER" COLSPAN="3">Unconnected</TD>    <TD>SD 2 Channel</TD></TR>
+<TR><TD>32</TD>            <TD>16</TD> <TD>Stereo</TD>           <TD ALIGN="CENTER" COLSPAN="3">Unconnected</TD>    <TD>SD 4 Channel</TD></TR>
+<TR><TD>44.1 or 48</TD>    <TD>16</TD> <TD>Stereo or Mono</TD>   <TD ALIGN="CENTER" COLSPAN="3">Unconnected</TD>    <TD>SD 2 Channel</TD></TR>
+<TR><TD ALIGN="CENTER" COLSPAN="3">Unconnected</TD>    <TD>32</TD>            <TD>16</TD> <TD>Stereo or Mono</TD>   <TD>Disallowed</TD></TR>
+<TR><TD ALIGN="CENTER" COLSPAN="3">Unconnected</TD>    <TD>44.1 or 48</TD>    <TD>16</TD> <TD>Mono</TD>             <TD>Disallowed</TD></TR>
+<TR><TD ALIGN="CENTER" COLSPAN="3">Unconnected</TD>    <TD>44.1 or 48</TD>    <TD>16</TD> <TD>Stereo</TD>           <TD>SD 2 Channel</TD></TR>
+
+
+<TR><TD>32</TD>   <TD>16</TD>    <TD>Mono</TD>              <TD>32</TD>    <TD>16</TD>    <TD>Mono</TD>             <TD>SD 2 Channel</TD></TR>
+<TR><TD>32</TD>   <TD>16</TD>    <TD>Stereo or Mono*</TD>   <TD>32</TD>    <TD>16</TD>    <TD>Stereo or Mono*</TD>  <TD>SD 4 Channel</TD></TR>
+<TR><TD>44.1</TD> <TD>16</TD>    <TD>Mono</TD>              <TD>44.1</TD>  <TD>16</TD>    <TD>Mono</TD>             <TD>SD 2 Channel</TD></TR>
+<TR><TD>48</TD>   <TD>16</TD>    <TD>Mono</TD>              <TD>48</TD>    <TD>16</TD>    <TD>Mono</TD>             <TD>SD 2 Channel</TD></TR>
+<TR><TD COLSPAN="7">* <I>If at least one input pin is stereo.</I></TD></TR>
+</TABLE>
+<P>For the purpose of this table, audio pin 1 is defined as the first input pin connected to an audio source, and audio pin 2 is defined as the second input pin connected to an audio source. Once an audio pin is connected, this numbering scheme remains in effect unless both audio pins are disconnected. For example, if you connect both audio pins and then disconnect audio pin 1, the remaining pin is still considered pin 2.</P>
+
+<P>Audio supplied to pin 1 is recorded to the first audio block of the DV frames (CH1), and audio supplied to pin 2 is recorded to the second audio block (CH2). Exception: if the filter has a single stereo input at 44.1 kHz or 48 kHz, the left audio channel is recorded to the first audio block, and the right audio channel is recorded to the second audio block.</P>
+
+<P>For SD 4-channel output: If the input is stereo, the left track is recorded to CHa or CHc, and the right track is recorded to CHb or CHd. If the input is mono, the audio is recorded to CHa or CHc, and CHb and CHd are silent.</P>
+
+<P>By connecting and disconnecting audio pin 1, it is possible to reach a disallowed format. In that case, the filter's <A HREF="imediafilterpause.htm"><B>IMediaFilter::Pause</B></A> method returns VFW_E_NOT_CONNECTED. This limitation prevents a situation in which the first audio block has no audio, but the second audio block does have audio. The second block should have audio only if the first block also has audio.</P>
+
+<P>The DV Muxer does not permit audio inputs with different sampling rates. However, graph-building methods such as <A HREF="igraphbuilderconnect.htm"><B>IGraphBuilder::Connect</B></A> will typically add the <A HREF="acmwrapperfilter.htm">ACM Wrapper</A> filter, which will convert the second audio stream to match the first stream's sampling rate.</P>
+
+<P>If the audio input is 48 kHz or 32 kHz, the audio output is locked. (It is not possible to lock 44.1-kHz audio.)</P>
+
+<P>If no audio pins are connected, the output contains the audio data from the incoming DV frames. This might be silence, or valid audio data.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CQueue Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cqueueclass"></A><SUP></SUP>CQueue Class</H3>
+
+<P>The <B>CQueue</B> class template implements a simple, statically sized queue.</P>
+
+<P>The class constructor specifies the size of the queue. Use the <A HREF="cqueueputqueueobject.htm"><B>CQueue::PutQueueObject</B></A> to put an item on the queue, and the <A HREF="cqueuegetqueueobject.htm"><B>CQueue::GetQueueObject</B></A> method to dequeues an item. If the queue is full, the <B>PutQueueObject</B> method blocks until an item is dequeued. If the queue is empty, the <B>GetQueueObject</B> blocks until an item is queued. The template parameter specifies the type of item. For example:</P>
+
+<PRE class=syntax><CODE>CQueue&lt;int&gt; number_queue;
+number_queue.PutQueueObject(7);
+</CODE></PRE>
+
+<P>The class uses two semaphores to control queuing operations, a "get" semaphore and a "put" semaphore. The <B>GetQueueObject</B> method waits on the "get" semaphore (using the <B>WaitForSingleObject</B> function) and releases the "put" semaphore (using the <B>ReleaseSemaphore</B> function). The <B>PutQueueObject</B> method waits on the "put" semaphore and releases the "get" semaphore. The class uses a critical section to serialize queuing operations among multiple threads.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Wxutil.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cqueuecqueue.htm"><B>CQueue</B></A><B><U> </U></B></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cqueuecqueue0.htm"><B>~CQueue</B></A><B><U> </U></B></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cqueuegetqueueobject.htm">GetQueueObject</A> </TD>
+<TD width=50%>Retrieves the next item from the queue.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cqueueputqueueobject.htm">PutQueueObject</A> </TD>
+<TD width=50%>Puts an item onto the queue.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

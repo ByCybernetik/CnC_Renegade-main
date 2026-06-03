@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Getting Object Descriptors</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_getting_object_descriptors_dxaudio"></A><SUP></SUP>Getting Object Descriptors</H1>
+
+<P>Once you have loaded an object, you can use its <A HREF="_dx_idirectmusicobject8_dxaudio.htm"><B>IDirectMusicObject8</B></A> interface to retrieve information about it in a <A HREF="_dx_dmus_objectdesc_dxaudio.htm"><B>DMUS_OBJECTDESC</B></A> structure.</P>
+
+<P>The following code example, in which <I>pStyle</I> is a valid pointer to an <A HREF="_dx_idirectmusicstyle8_dxaudio.htm"><B>IDirectMusicStyle8</B></A> interface, uses the <A HREF="_dx_idirectmusicobject8_getdescriptor_dxaudio.htm"><B>IDirectMusicObject8::GetDescriptor</B></A> method to obtain the name of a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr>:</P>
+
+<PRE class=syntax><CODE>IDirectMusicObject8 *pIObject;
+DMUS_OBJECTDESC Desc;
+ 
+if (SUCCEEDED(pStyle-&gt;QueryInterface(IID_IDirectMusicObject8,
+    (void **) &amp;pIObject)))
+{
+  if (SUCCEEDED(pIObject-&gt;GetDescriptor(&amp;Desc)))
+  {
+    if (Desc.dwValidData &amp; DMUS_OBJ_NAME)
+    {
+    // Desc.wszName contains the name of the style.
+    }
+  }
+  pIObject-&gt;Release();
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

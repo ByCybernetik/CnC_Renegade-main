@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Audio Subtypes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="audiosubtypes"></A><SUP></SUP>Audio Subtypes</H3>
+
+<P>The following table describes the audio media subtypes.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>GUID</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>MEDIASUBTYPE_PCM</TD>
+<TD width=51%>PCM audio.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>MEDIASUBTYPE_PCMAudioObsolete</TD>
+<TD width=51%>Obsolete. Do not use.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>MEDIASUBTYPE_MPEG1Packet</TD>
+<TD width=51%>MPEG1 Audio packet.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>MEDIASUBTYPE_MPEG1Payload</TD>
+<TD width=51%>MPEG1 Audio Payload.</TD>
+</TR>
+</TABLE><BR>
+
+<P>The <B>wFormatTag</B> field in the <A HREF="waveformatexstructure.htm"><B>WAVEFORMATEX</B></A> structure specifies the audio format type. The format type is generally FORMAT_WaveFormatEx. Media samples are generally whole number of samples as specified in the <B>wBitsPerSample</B> field in the <B>WAVEFORMATEX</B> structure. This is not necessarily true for MPEG audio samples that can come from packetized streams and are therefore not necessarily packaged on sample / frame boundaries. For MPEG audio the <nobr><a ID="PopUp" HREF="#directshow:time_stamp" CLASS="PopLink"><U>time stamp</U></a></nobr> in a media sample is the time stamp for the first frame whose first byte is contained in the media sample. </P>
+
+<P>Media subtypes are defined for each <B>wFormatTag</B> as follows: 
+
+<UL type=disc>
+	<LI>The Data1 subfield of the Media Subtype is the same as the <B>wFormatTag</B> value. </LI>
+
+	<LI>The Data 2 field is 0. </LI>
+
+	<LI>The Data 3 field is 0x0010. </LI>
+
+	<LI>The Data 4 field is 0x80, 0x00, 0x00, 0xAA, 0x00, 0x38, 0x9B, 0x71. </LI>
+</UL>
+
+<P>Thus, for PCM audio the subtype GUID would be: </P>
+
+<PRE class=syntax><CODE>{00000001-0000-0010-8000-00AA00389B71}
+</CODE></PRE>
+
+<P>Older filters may use GUID_NULL as the subtype so this should be checked for. However, registration of a filter with the explicit subtype greatly improves the speed of graph loading, especially when the given filter is not required. The <A HREF="createaudiomediatype.htm"><B>CreateAudioMediaType</B></A> function can be used to create an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure from a <B>WAVEFORMATEX </B>structure. </P>
+
+</BODY>
+</HTML>

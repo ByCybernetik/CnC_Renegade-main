@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseObject Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbaseobjectclass"></A><SUP></SUP>CBaseObject Class</H3>
+
+<P>The <B>CBaseObject</B> class is an abstract class for implementing Microsoft® DirectShow® objects. To implement Component Object Model (COM) objects, use the <A HREF="cunknownclass.htm"><B>CUnknown</B></A> class, which derives from <B>CBaseObject</B>.</P>
+
+<P>Most of the DirectShow classes derive from <B>CBaseObject</B>. This class provides debugging assistance by keeping a count of all the DirectShow objects active during run time. The object count is stored in a class-static member variable:</P>
+
+<PRE class=syntax><CODE>class CBaseObject
+{
+private:
+    static LONG m_cObjects;  // Total number of objects active. 
+/* ... */
+};
+</CODE></PRE>
+
+<P>In debug builds, the DLL will assert if it is unloaded while the object count is greater than zero. This makes it easier to track down leaks caused by reference-counting problems. </P>
+
+<P>The <B>CObject</B> constructor takes one argument, a debugging name for the object. This name is stored in a global table in the DLL. The <A HREF="dbgdumpobjectregister.htm"><B>DbgDumpObjectRegister</B></A> function formats a list of the objects active in the DLL, and sends it to the debug output.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Combase.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Class Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseobjectcbaseobject.htm"><B>CBaseObject</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseobjectcbaseobject0.htm"><B>~CBaseObject</B></A></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseobjectobjectsactive.htm"><B>ObjectsActive</B></A></TD>
+<TD width=50%>Retrieves the count of active objects.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

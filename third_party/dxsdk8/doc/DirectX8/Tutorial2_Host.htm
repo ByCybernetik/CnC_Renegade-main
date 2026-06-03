@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Tutorial 2: Hosting a Session</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_tutorial2_play"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0">
+
+<TABLE CLASS="buttonbarshade" CELLSPACING=0>
+<TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+
+<h2><A NAME="_dx_tutorial2_play"></A>Tutorial 2: Hosting a Session</h2>
+
+<p>This tutorial extends Tutorial 1, and discusses how to create an address object and advertise your application as a session host. Refer to <a href="Tutorial1_EnumerateSP.htm">Tutorial 1: Creating a DirectPlay Object and Enumerating Service Providers</a> for the initial steps in this tutorial. The complete sample code for this tutorial is included with the Microsoft&reg; DirectX&reg; software development kit (SDK) and can be found at (SDK root)\Samples\Multimedia\DirectPlay\Tutorials\Tut02_Host.</p>
+
+<p><B>Note</B>&nbsp;&nbsp;The error handling code for the examples in this document has been deleted for clarity. See the tutorial sample for a complete version of the code.</p>
+
+<h3>User's Guide</h3>
+<p>When you run this tutorial sample, a Microsoft&reg; MS-DOS&reg; command window opens and a message prints on the screen telling you that you are "currently hosting."  To stop hosting, press any key.  </p>
+	
+<h3><a name="Creating_an_Address_Object">Creating an Address Object</a></h3>
+<p>The first step in hosting a session is to create a DirectPlay address object (CLSID_DirectPlay8Address) that contains the address of of the device that you host the session on. At a minimum, each address object must contain a service provider.  The simplest way to specify a service provider is to call the address object's <a href="../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address_setsp.htm">IDirectPlay8Address::SetSP</a> method. You can optionally specify a particular adapter. If no adapter is specified, and it is allowed, DirectPlay attempts to host the session on all adapters associated with the given service provider. See <a href="../Understand/Networking/DPAddressing.htm">DirectPlay Addressing</a> for further information on DirectPlay addressing.</p>
+
+<P>The following excerpt from the tutorial sample illustrates how to create an address object for a TCP/IP protocol service provider.</p>
+
+<pre>
+IDirectPlay8Address*  g_pDeviceAddress = NULL;
+.
+.
+.
+    // Create our IDirectPlay8Address Device Address
+    hr = CoCreateInstance( CLSID_DirectPlay8Address, NULL,
+                                       CLSCTX_INPROC_SERVER,
+                                       IID_IDirectPlay8Address,
+                                       (LPVOID*) &amp;g_pDeviceAddress ); 
+    // Set the SP for our Device Address
+    hr = g_pDeviceAddress->SetSP(&amp;CLSID_DP8SP_TCPIP );
+
+
+</pre>
+
+<h3><a name="Hosting_a_Session">Hosting a Session</a></h3>
+<p>Once you have created the address object, you must then create a description of your application. To do so, assign appropriate values to the members of a <a href="../CPP_Ref/Structs/dpn_application_desc.htm">DPN_APPLICATION_DESC</a> structure. The information that you can provide includes:</p>
+
+<ul>
+<li>The application's GUID</li>
+<li>The maximum number of players (optional)</li>
+<li>The session name (optional)</li>
+<li>A session password (optional)</li>
+<li>Application-specific data (optional)</li>
+</ul>
+
+<p>The application GUID uniquely identifies an application, not a particular session. Different applications should not have the same GUID.  If you specify a maximum player count of 0, there is no limit on the number of players that can join the session.</p>
+
+<p>To begin hosting a session, call <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_host.htm">IDirectPlay8Peer::Host</a>. The following excerpt from the tutorial sample illustrates how host a session with an unlimited number of players.</p>
+
+<pre>
+    DPN_APPLICATION_DESC    dpAppDesc;
+.
+.
+.
+    // Set up the application description.
+    ZeroMemory(&amp;dpAppDesc, sizeof(DPN_APPLICATION_DESC));
+    dpAppDesc.dwSize = sizeof(DPN_APPLICATION_DESC);
+    dpAppDesc.guidApplication = g_guidApp;
+
+    // We are now ready to host the application.
+    hr = g_pDP->Host( &amp;dpAppDesc,          // AppDesc
+                      &amp;g_pDeviceAddress, 1,// Device Address
+                      NULL, NULL,              // Reserved
+                      NULL,                    // Player Context
+                      0);                      // dwFlags
+</pre>
+
+<p>Hosting a DirectPlay session causes a host player to be created with the player name and data specified when you called the <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_setpeerinfo.htm">IDirectPlay8Peer::SetPeerInfo</a> method. When the player is created, you are notified through your DirectPlay message handler.</p>
+
+<h3><a name="Terminating_the_Application">Terminating the Application</a></h3>
+
+<P>If a DirectPlay peer object was successfully initialized, you should first close the object by calling <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_close.htm">IDirectPlay8Peer::Close</a>; then release all active objects and terminate the application. See Tutorial 1 for further discussion.</p>
+
+</body>
+</html>

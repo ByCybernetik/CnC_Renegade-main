@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Metaproperties</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="metaproperties"></A><SUP></SUP>Metaproperties</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>Metaproperties contain miscellaneous information about Guide Store objects.</P>
+
+<P>Metaproperty types, and the properties themselves, are contained in a variety of objects, as summarized in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Object</B></TD>
+<TD class=blue width=33%><B>Description</B></TD>
+<TD class=blue width=34%><B>Data</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>MetaPropertySets</TD>
+<TD width=33%>Manages a collection of MetaPropertySet objects.</TD>
+<TD width=34%>Collection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>MetaPropertySet</TD>
+<TD width=33%>Manages a collection of MetaPropertyType objects.</TD>
+<TD width=34%>Name; collection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>MetaPropertyType</TD>
+<TD width=33%>Defines type of property; can be used to create MetaProperty objects.</TD>
+<TD width=34%>Name.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>MetaProperties</TD>
+<TD width=33%>Manages a collection of MetaProperty objects.</TD>
+<TD width=34%>Collection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>MetaProperty</TD>
+<TD width=33%>Defines type and value of property.</TD>
+<TD width=34%>MetaPropertyType; value.</TD>
+</TR>
+</TABLE><BR>
+
+<P>Another object, MetaPropertyCondition, is used to compare an existing or hypothetical MetaProperty object against all objects in a MetaProperties collection. </P>
+
+<P>Using MetaProperty and MetaPropertyType objects as selection criteria, an application can query the Guide Store for a collection of program, service, or schedule objects that contain a specified set of characteristics. For example, it might do the following:
+
+<UL type=disc>
+	<LI>Find all comedy programs.</LI>
+
+	<LI>Find all programs on channels that show mostly sports.</LI>
+
+	<LI>Find all programs suitable for family viewing that begin between 6:00 p.m. and 9:00 p.m.</LI>
+
+	<LI>Find all action movies with a western theme that are broadcast in Spanish.</LI>
+</UL>
+
+<P>An application can add MetaProperty and MetaPropertyType objects to schedule entries or programs. For example, an application might have access to a separate database of movies with critical ratings from zero to five stars. To apply information from this database to the Guide Store, it first creates a MetaPropertyType object called a "star". Then it finds all programs in the Guide Store repository that are movies, based on the standard metaproperties supplied by the EPG, and compares their names with entries in its private database. When it finds a match, it creates a new MetaProperty object containing the star rating and adds this to the MetaProperties collection attached to the Program object. The star rating of each movie can then be used as a selection criterion in preparing a schedule of programs that might interest the user.</P>
+
+<P>Similarly, a client application might create a MetaPropertyType called "favorite". Each user is given the opportunity to tag certain programs as favorites. When a program is tagged, the name of the user is assigned to a MetaProperty object, which is then added to the Program object's MetaProperties collection. Subsequent queries determine whether any of the favorites are to be broadcast in a specified time period, enabling the application to present a personalized schedule for the user.</P>
+
+</BODY>
+</HTML>

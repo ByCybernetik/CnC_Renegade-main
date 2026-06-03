@@ -1,0 +1,492 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Working with LCIDs</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="workingwithlcidsscript"></A><SUP></SUP>Working with LCIDs</H3>
+
+<P>The LCID, or "locale identifer," is a 32-bit data type into which are packed several different values that help to identify a particular geographical region. One of these internal values is the "primary language ID" which identifies the basic language of the region or locale, such as English, Spanish, or Russian. </P>
+
+<P>MSWebDVD requires a complete valid LCID as an input parameter for two methods: <A HREF="selectdefaultaudiolanguagemethod.htm"><B>SelectDefaultAudioLanguage</B></A> and <A HREF="selectdefaultsubpicturelanguagemethod.htm"><B>SelectDefaultSubpictureLanguage</B></A>. This can be any valid LCID recognized by Windows®, and even some that are not recognized by Windows. (It is not necessary that the host system actually support the locale with fonts, keyboard mappings, and so on.) The following table lists some common LCIDs as well as well as some less common ones that are valid for MSWebDVD even through Windows does not recognize them by default. This is not a complete list of all possible LCIDs. </P>
+
+<P class=blue><B>Some Valid LCIDs</B></P>
+
+<TABLE border=0 cellpadding=5 cols=6 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=16%>Afrikaans</TD>
+<TD width=17%>0x0436</TD>
+<TD width=17%>Albanian</TD>
+<TD width=16%>0x041c</TD>
+<TD width=17%>Arabic (Algeria)</TD>
+<TD width=17%>0x1401</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Arabic (Bahrain)</TD>
+<TD width=17%>0x3c01</TD>
+<TD width=17%>Arabic (Egypt)</TD>
+<TD width=16%>0x0c01</TD>
+<TD width=17%>Arabic (Iraq)</TD>
+<TD width=17%>0x0801</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Arabic (Jordan)</TD>
+<TD width=17%>0x2c01</TD>
+<TD width=17%>Arabic (Kuwait)</TD>
+<TD width=16%>0x3401</TD>
+<TD width=17%>Arabic (Lebanon)</TD>
+<TD width=17%>0x3001</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Arabic (Libya)</TD>
+<TD width=17%>0x1001</TD>
+<TD width=17%>Arabic (Morocco)</TD>
+<TD width=16%>0x1801</TD>
+<TD width=17%>Arabic (Oman)</TD>
+<TD width=17%>0x2001</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Arabic (Qatar)</TD>
+<TD width=17%>0x4001</TD>
+<TD width=17%>Arabic (Saudi Arabia)</TD>
+<TD width=16%>0x0401</TD>
+<TD width=17%>Arabic (Syria)</TD>
+<TD width=17%>0x2801</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Arabic (Tunisia)</TD>
+<TD width=17%>0x1c01</TD>
+<TD width=17%>Arabic (U.A.E.)</TD>
+<TD width=16%>0x3801</TD>
+<TD width=17%>Arabic (Yemen)</TD>
+<TD width=17%>0x2401</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Basque</TD>
+<TD width=17%>0x042d</TD>
+<TD width=17%>Belarusian</TD>
+<TD width=16%>0x0423</TD>
+<TD width=17%>Bulgarian</TD>
+<TD width=17%>0x0402</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Catalan</TD>
+<TD width=17%>0x0403</TD>
+<TD width=17%>Chinese (Hong Kong SAR)</TD>
+<TD width=16%>0x0c04</TD>
+<TD width=17%>Chinese (PRC)</TD>
+<TD width=17%>0x0804</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Chinese (Singapore)</TD>
+<TD width=17%>0x1004</TD>
+<TD width=17%>Chinese (Taiwan)</TD>
+<TD width=16%>0x0404</TD>
+<TD width=17%>Croatian</TD>
+<TD width=17%>0x041a</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Czech</TD>
+<TD width=17%>0x0405</TD>
+<TD width=17%>Danish</TD>
+<TD width=16%>0x0406</TD>
+<TD width=17%>Dutch (Belgian)</TD>
+<TD width=17%>0x0813</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Dutch (Standard)</TD>
+<TD width=17%>0x0413</TD>
+<TD width=17%>English (Australian)</TD>
+<TD width=16%>0x0c09</TD>
+<TD width=17%>English (Belize)</TD>
+<TD width=17%>0x2809</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>English (Canadian)</TD>
+<TD width=17%>0x1009</TD>
+<TD width=17%>English (Caribbean)</TD>
+<TD width=16%>0x2409</TD>
+<TD width=17%>English (Ireland)</TD>
+<TD width=17%>0x1809</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>English (Jamaica)</TD>
+<TD width=17%>0x2009</TD>
+<TD width=17%>English (New Zealand)</TD>
+<TD width=16%>0x1409</TD>
+<TD width=17%>English (South Africa)</TD>
+<TD width=17%>0x1c09</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>English (Trinidad)</TD>
+<TD width=17%>0x2c09</TD>
+<TD width=17%>English (United Kingdom)</TD>
+<TD width=16%>0x0809</TD>
+<TD width=17%>English (United States)</TD>
+<TD width=17%>0x0409</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Estonian</TD>
+<TD width=17%>0x0425</TD>
+<TD width=17%>Faeroese</TD>
+<TD width=16%>0x0438</TD>
+<TD width=17%>Farsi</TD>
+<TD width=17%>0x0429</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Finnish</TD>
+<TD width=17%>0x040b</TD>
+<TD width=17%>French (Belgian)</TD>
+<TD width=16%>0x080c</TD>
+<TD width=17%>French (Canadian)</TD>
+<TD width=17%>0x0c0c</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>French (Luxembourg)</TD>
+<TD width=17%>0x140c</TD>
+<TD width=17%>French (Standard)</TD>
+<TD width=16%>0x040c</TD>
+<TD width=17%>French (Swiss)</TD>
+<TD width=17%>0x100c</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>German (Austrian)</TD>
+<TD width=17%>0x0c07</TD>
+<TD width=17%>German (Liechtenstein)</TD>
+<TD width=16%>0x1407</TD>
+<TD width=17%>German (Luxembourg)</TD>
+<TD width=17%>0x1007</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>German (Standard)</TD>
+<TD width=17%>0x0407</TD>
+<TD width=17%>German (Swiss)</TD>
+<TD width=16%>0x0807</TD>
+<TD width=17%>Greek</TD>
+<TD width=17%>0x0408</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Hebrew</TD>
+<TD width=17%>0x040d</TD>
+<TD width=17%>Hungarian</TD>
+<TD width=16%>0x040e</TD>
+<TD width=17%>Icelandic</TD>
+<TD width=17%>0x040f</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Indonesian</TD>
+<TD width=17%>0x0421</TD>
+<TD width=17%>Italian (Standard)</TD>
+<TD width=16%>0x0410</TD>
+<TD width=17%>Italian (Swiss)</TD>
+<TD width=17%>0x0810</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Japanese</TD>
+<TD width=17%>0x0411</TD>
+<TD width=17%>Korean</TD>
+<TD width=16%>0x0412</TD>
+<TD width=17%>Korean (Johab)</TD>
+<TD width=17%>0x0812</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Latvian</TD>
+<TD width=17%>0x0426</TD>
+<TD width=17%>Lithuanian</TD>
+<TD width=16%>0x0427</TD>
+<TD width=17%>Malay (Malaysian)</TD>
+<TD width=17%>0x043e</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Malay (Brunei)</TD>
+<TD width=17%>0x083e</TD>
+<TD width=17%>Norwegian (Bokmal)</TD>
+<TD width=16%>0x0414</TD>
+<TD width=17%>Norwegian (Nynorsk)</TD>
+<TD width=17%>0x0814</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Polish</TD>
+<TD width=17%>0x0415</TD>
+<TD width=17%>Portuguese (Brazil)</TD>
+<TD width=16%>0x0416</TD>
+<TD width=17%>Portuguese (Portugal)</TD>
+<TD width=17%>0x0816</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Romanian</TD>
+<TD width=17%>0x0418</TD>
+<TD width=17%>Russian</TD>
+<TD width=16%>0x0419</TD>
+<TD width=17%>Serbian (Cyrillic)</TD>
+<TD width=17%>0x0c1a</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Serbian (Latin)</TD>
+<TD width=17%>0x081a</TD>
+<TD width=17%>Slovak</TD>
+<TD width=16%>0x041b</TD>
+<TD width=17%>Slovenian</TD>
+<TD width=17%>0x0424</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Spanish (Argentina)</TD>
+<TD width=17%>0x2c0a</TD>
+<TD width=17%>Spanish (Bolivia)</TD>
+<TD width=16%>0x400a</TD>
+<TD width=17%>Spanish (Chile)</TD>
+<TD width=17%>0x340a</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Spanish (Colombia)</TD>
+<TD width=17%>0x240a</TD>
+<TD width=17%>Spanish (Costa Rica)</TD>
+<TD width=16%>0x140a</TD>
+<TD width=17%>Spanish (Dominican Republic)</TD>
+<TD width=17%>0x1c0a</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Spanish (Ecuador)</TD>
+<TD width=17%>0x300a</TD>
+<TD width=17%>Spanish (El Salvador)</TD>
+<TD width=16%>0x440a</TD>
+<TD width=17%>Spanish (Guatemala)</TD>
+<TD width=17%>0x100a</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Spanish (Honduras)</TD>
+<TD width=17%>0x480a</TD>
+<TD width=17%>Spanish (Mexican)</TD>
+<TD width=16%>0x080a</TD>
+<TD width=17%>Spanish (Modern Sort)</TD>
+<TD width=17%>0x0c0a</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Spanish (Nicaragua)</TD>
+<TD width=17%>0x4c0a</TD>
+<TD width=17%>Spanish (Panama)</TD>
+<TD width=16%>0x180a</TD>
+<TD width=17%>Spanish (Paraguay)</TD>
+<TD width=17%>0x3c0a</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Spanish (Peru)</TD>
+<TD width=17%>0x280a</TD>
+<TD width=17%>Spanish (Puerto Rico)</TD>
+<TD width=16%>0x500a</TD>
+<TD width=17%>Spanish (Traditional Sort)</TD>
+<TD width=17%>0x040a</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Spanish (Uruguay)</TD>
+<TD width=17%>0x380a</TD>
+<TD width=17%>Spanish (Venezuela)</TD>
+<TD width=16%>0x200a</TD>
+<TD width=17%>Swahili</TD>
+<TD width=17%>0x0441</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Swedish</TD>
+<TD width=17%>0x041d</TD>
+<TD width=17%>Swedish (Finland)</TD>
+<TD width=16%>0x081d</TD>
+<TD width=17%>Thai</TD>
+<TD width=17%>0x041e</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=16%>Turkish</TD>
+<TD width=17%>0x041f</TD>
+<TD width=17%>Ukrainian</TD>
+<TD width=16%>0x0422</TD>
+<TD width=17%>&nbsp;</TD>
+<TD width=17%>&nbsp;</TD>
+</TR>
+</TABLE><BR>
+
+<P>Several MSWebDVD methods and properties return locale identifier (LCID) values that identify which languages are available on the soundtracks or subtitles. To make use of this information, your application will need to extract the primary language ID from the returned LCID. To do this, perform a bitwise AND operation on the value of <I>iLCID</I> and 0x3FF. (The primary language ID is contained in the least significant 10 bits of the LCID.) The following code snippet shows how to do this.</P>
+
+<PRE class=syntax><CODE>iPrimaryLang = iLCID &amp; 0x3FF;
+</CODE></PRE>
+
+<P>To obtain a human-readable string from the primary language ID, call GetLangFromLangID as shown in this example: </P>
+
+<PRE class=syntax><CODE>sLanguage = DVD.GetLangFromLangID(iPrimaryLang);
+</CODE></PRE>
+
+<P>See the Microsoft® Platform SDK for more information on LCIDs and language identifiers. </P>
+
+<P>The following table lists the primary language IDs for the LCIDs in the table above. </P>
+
+<P class=blue><B>Some Valid Primary Language IDs</B></P>
+
+<TABLE border=0 cellpadding=5 cols=8 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=12%>Afrikaans</TD>
+<TD width=13%>0x36</TD>
+<TD width=12%>Albanian</TD>
+<TD width=13%>0x1c</TD>
+<TD width=12%>Arabic</TD>
+<TD width=13%>0x01</TD>
+<TD width=12%>Basque</TD>
+<TD width=13%>0x2d</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=12%>Belarusian</TD>
+<TD width=13%>0x23</TD>
+<TD width=12%>Bulgarian</TD>
+<TD width=13%>0x02</TD>
+<TD width=12%>Catalan</TD>
+<TD width=13%>0x03</TD>
+<TD width=12%>Chinese</TD>
+<TD width=13%>0x04</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=12%>Croatian</TD>
+<TD width=13%>0x1a</TD>
+<TD width=12%>Czech</TD>
+<TD width=13%>0x05</TD>
+<TD width=12%>Danish</TD>
+<TD width=13%>0x06</TD>
+<TD width=12%>Dutch</TD>
+<TD width=13%>0x13</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=12%>English</TD>
+<TD width=13%>0x09</TD>
+<TD width=12%>Estonian</TD>
+<TD width=13%>0x25</TD>
+<TD width=12%>Faeroese</TD>
+<TD width=13%>0x38</TD>
+<TD width=12%>Farsi</TD>
+<TD width=13%>0x29</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=12%>Finnish</TD>
+<TD width=13%>0x0b</TD>
+<TD width=12%>French</TD>
+<TD width=13%>0x0c</TD>
+<TD width=12%>German</TD>
+<TD width=13%>0x07</TD>
+<TD width=12%>Greek</TD>
+<TD width=13%>0x08</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=12%>Hebrew</TD>
+<TD width=13%>0x0d</TD>
+<TD width=12%>Hungarian</TD>
+<TD width=13%>0x0e</TD>
+<TD width=12%>Icelandic</TD>
+<TD width=13%>0x0f</TD>
+<TD width=12%>Indonesian</TD>
+<TD width=13%>0x21</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=12%>Italian</TD>
+<TD width=13%>0x10</TD>
+<TD width=12%>Japanese</TD>
+<TD width=13%>0x11</TD>
+<TD width=12%>Korean</TD>
+<TD width=13%>0x12</TD>
+<TD width=12%>Latvian</TD>
+<TD width=13%>0x26</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=12%>Lithuanian</TD>
+<TD width=13%>0x27</TD>
+<TD width=12%>Malay</TD>
+<TD width=13%>0x3e</TD>
+<TD width=12%>Norwegian</TD>
+<TD width=13%>0x14</TD>
+<TD width=12%>Polish</TD>
+<TD width=13%>0x15</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=12%>Portuguese</TD>
+<TD width=13%>0x16</TD>
+<TD width=12%>Romanian</TD>
+<TD width=13%>0x18</TD>
+<TD width=12%>Russian</TD>
+<TD width=13%>0x19</TD>
+<TD width=12%>Serbian</TD>
+<TD width=13%>0x1a</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=12%>Slovak</TD>
+<TD width=13%>0x1b</TD>
+<TD width=12%>Slovenian</TD>
+<TD width=13%>0x24</TD>
+<TD width=12%>Spanish</TD>
+<TD width=13%>0x0a</TD>
+<TD width=12%>Swahili</TD>
+<TD width=13%>0x41</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=12%>Swedish</TD>
+<TD width=13%>0x1d</TD>
+<TD width=12%>Thai</TD>
+<TD width=13%>0x1e</TD>
+<TD width=12%>Turkish</TD>
+<TD width=13%>0x1f</TD>
+<TD width=12%>Ukrainian</TD>
+<TD width=13%>0x22</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

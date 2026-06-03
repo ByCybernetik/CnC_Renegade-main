@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Video Port Pins</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="videoportpins"></A><SUP></SUP>Video Port Pins</H3>
+
+<P>A capture device with a hardware video port might use the video port extensions (VPE) in Microsoft® DirectX®. If so, the capture filter will have a video port (VP) pin. On Windows® 98SE, Windows 2000, and Windows Me, the VP pin must connect to the <A HREF="overlaymixerfilter.htm">Overlay Mixer</A> filter, and the Overlay Mixer must connect to the <A HREF="videorendererfilter.htm">Video Renderer</A> filter. On Windows XP Home Edition and Windows XP Professional, the VP pin connects to the <A HREF="videoportmanager.htm">Video Port Manager</A> (as shown in the diagram on that filter’s reference page).</P>
+
+<P>No video data travels from the VP pin through the filter graph. Instead, video frames are produced in hardware and sent directly to video memory. The VP pin allows control messages to be sent to the hardware. It is very important to connect the VP pin, even if you're only interested in capture functionality, since if you leave the pin unconnected, your capture graph will not work. This is different from preview pins, which can remain unconnected. Always connect the VP pin to input pin 0 if you are using the Overlay Mixer.</P>
+
+<P>The Video Renderer filter does not receive any video data from the Overlay Mixer. It controls the video window, however, so the filter graph must include it. You can make the video window a child of your application window by querying the filter graph manager for the <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interface. For more information, see <A HREF="settingthevideowindow.htm">Setting the Video Window</A>.</P>
+
+<P>The following illustration shows a capture graph with a video port pin. (This diagram does not apply to filter graphs on Windows XP Home Edition and Windows XP Professional.)</P>
+
+<P><IMG SRC="vpe_graph.gif" ALT="Filter graph with video port pin " BORDER=0></P>
+
+<P>The following code example connects a video port pin to the Overlay Mixer. It uses the <A HREF="icapturegraphbuilder2findpin.htm"><B>ICaptureGraphBuilder2::FindPin</B></A> method to find the capture filter's video port pin and the Overlay Mixer's input pin 0. (You could use the <A HREF="ibasefilterenumpins.htm"><B>IBaseFilter::EnumPins</B></A> method instead.) For brevity, the example omits error checking.</P>
+
+<PRE class=syntax><CODE>IPin *pPinOut,  // Video port pin on capture filter. 
+     *pPinIn;   // Input pin on Overlay Mixer.
+IBaseFilter *pOvMix = NULL;
+
+// Find the video port pin.
+pCGB-&gt;FindPin(
+    pCaptureFilter,           // Pointer to capture filter.
+    PINDIR_OUTPUT,            // Find an output pin.
+    &amp;PIN_CATEGORY_VIDEOPORT,  // Find a video port pin.
+    NULL,                     // Any media type.
+    TRUE,                     // Pin must be unconnected.
+    0,                        // Retrieve first matching pin.
+    &amp;pPinOut                  // Address of pointer to pin.
+);
+
+// Create the overlay mixer.
+CoCreateInstance(CLSID_OverlayMixer, NULL, CLSCTX_INPROC,
+        IID_IBaseFilter, (void **)&amp;pOvMix);
+
+// Add it to the filter graph.
+pGraph-&gt;AddFilter(pOvMix, L"Overlay Mixer");
+
+// Retrieve input pin 0 on the overlay mixer.
+pCGB-&gt;FindPin(pOvMix, PINDIR_INPUT, NULL, NULL, TRUE, 0, &amp;pPinIn);
+
+//Connect the two pins.
+pGraph-&gt;Connect(pPinOut, pPinIn);
+</CODE></PRE>
+
+<P>You can use similar code to connect the Overlay Mixer to the Video Renderer, or call <A HREF="igraphbuilderrender.htm"><B>IGraphBuilder::Render</B></A> with the Overlay Mixer's output pin.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IPinFlowControl::Block</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ipinflowcontrolblock"></A><SUP></SUP>IPinFlowControl::Block</H3>
+
+<P>The <B>Block</B> method blocks or unblocks the flow of data from the pin.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Block(
+</B>  <B>DWORD</B> <I>dwBlockFlags</I><B>,</B>
+  <B>HANDLE</B> <I>hEvent</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwBlockFlags</I></P>
+
+<P class=indent>[in] Flag that indicates whether to block or unblock the pin. Must be one of the following values: 
+
+<UL type=disc>
+	<LI>Zero: Unblock data flow from the pin.</LI>
+
+	<LI>AM_PIN_FLOW_CONTROL_BLOCK: Block data flow from the pin.</LI>
+</UL>
+
+<P class=dt><I>hEvent</I></P>
+
+<P class=indent>[in] Handle to an event object, or NULL. If this parameter is non-NULL, the method is asynchronous and returns immediately. The event is signaled when the operation completes. If this parameter is NULL, the method is synchronous and does not complete until the pin is blocked. If <I>dwBlockFlags</I> is zero, this parameter must be NULL.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>Pin is already unblocked.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_PIN_ALREADY_BLOCKED</TD>
+<TD width=50%>Pin is already blocked on another thread.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_PIN_ALREADY_BLOCKED_ON_THIS_THREAD</TD>
+<TD width=50%>Pin is already blocked on the calling thread.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method can be synchronous or asynchronous:
+
+<UL type=disc>
+	<LI>To call it asynchronously, use the <B>CreateEvent</B> function to create an event object. Pass the event handle in the <I>hEvent</I> parameter. The method returns immediately and signals the event when the operation has completed. Call a wait function such as <B>WaitForSingleObject</B> to wait for the event.</LI>
+
+	<LI>To call this method synchronously, set the <I>hEvent</I> parameter to NULL. The method blocks until it completes. The method might not complete until the pin is ready to deliver a sample. If the filter is paused, the method might block indefinitely. Therefore, you should not call this method synchronously from your main application thread.</LI>
+</UL>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ipinflowcontrolinterface.htm"><B>IPinFlowControl</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

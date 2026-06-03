@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Vertex Tweening</TITLE>
+<META NAME="MS-HAID" CONTENT="using_vertex_tweening_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex tweening">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="using_vertex_tweening_graphics"></A>Using Vertex Tweening</H4>
+
+<H4>Determining Support for Vertex Tweening</H4>
+
+<devlang value="cpp">
+<P>To determine if Microsoft&reg; Direct3D&reg; supports vertex tweening, check for the D3DVTXPCAPS_TWEENING flag in the <B>VertexProcessingCaps</B> member of the <A HREF="../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> structure. The following code example uses the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/getdevicecaps.htm"><B>IDirect3DDevice8::GetDeviceCaps</B></A> method to determine if tweening is supported.</P>
+
+<PRE>//
+// This example assumes that m_d3dDevice is 
+// a valid pointer to a IDirect3DDevice8 interface.
+//
+
+D3DCAPS8 d3dCaps;
+
+m_d3dDevice-&gt;GetDeviceCaps( &amp;d3dCaps );
+if( 0 != (d3dCaps.VertexProcessingCaps &amp; D3DVTXPCAPS_TWEENING) )
+    //Vertex tweening is supported.
+</PRE>
+</devlang>
+
+ 
+
+
+<H4>Setting Vertex Declaration</H4>
+
+<P>To use vector tweening, you must first set up a custom vertex type that uses a second normal or a second position. The following code example shows a sample declaration that includes both a second point and a second position.</P>
+
+<devlang value="cpp">
+<PRE>struct TEX_VERTEX
+{
+    D3DVECTOR position;
+    D3DVECTOR normal;
+    D3DVECTOR position2;
+    D3DVECTOR normal2;
+};
+
+//Create a vertex buffer with the type TEX_VERTEX.
+</PRE>
+
+<P>The next step is to set the current declaration. The code example below shows how to do this.</P>
+
+<PRE>DWORD decl[]
+{
+    D3DVSD_STREAM(0),
+    D3DVSD_REG( D3DVSDE_POSITION, D3DVSDT_FLOAT3 ) // Position 1
+    D3DVSD_REG( D3DVSDE_NORMAL, D3DVSDT_FLOAT3 )   // Normal 1
+    D3DVSD_REG( D3DVSDE_POSITION2, D3DVSDT_FLOAT3) // Position 2
+    D3DVSD_REG( D3DVSDE_NORMAL2, D3DVSDT_FLOAT3 )  // Normal 2
+    D3DVSD_END()
+};
+</PRE>
+</devlang>
+
+ 
+
+<P>For more information on creating a custom vertex type and a vertex buffer, see <A HREF="../objectgeometry/vertexbuffers/createVertexBuffer.htm">Creating a Vertex Buffer</A>.</P>
+
+<P class=note><B>Notes</B>&nbsp;&nbsp;When vertex tweening is enabled, a second position or a second normal must be present in the current declaration.</P>
+
+<H4>Fixed-Function Tweening</H4>
+
+<P>The code example below shows how to implement fixed-function vertex tweening after a vertex type and declaration are set.</P>
+
+<devlang value="cpp">
+<PRE>//Variables used for this example
+DWORD handle;
+float TweenFactor = 0.3f;
+</PRE>
+
+<P>The first step is to use the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvertexshader.htm"><B>IDirect3DDevice8::CreateVertexShader</B></A> method to create a vertex shader, as shown in the code example below.</P>
+
+<PRE>m_d3dDevice-&gt;CreateVertexShader( decl, NULL, &amp;handle, 0 );</PRE>
+
+<P>The first parameter accepted by <B>CreateVertexShader</B> is a pointer to a vector shader declaration. This example uses the declaration declared above. The second parameter accepts a pointer to a vertex shader function array. This example does not use a vertex shader function, so this parameter is set to NULL. The third parameter accepts a pointer to a vertex shader handle representing the returned vertex. The fourth parameter specifies the usage controls for the vertex shader. You can use the D3DUSAGE_SOFTWAREPROCESSING flag to indicate that the vertex shader should use software vertex processing. This example sets this parameter to zero to indicate that vertex processing should be done in hardware.</P>
+
+<P>The next step is to set the current vertex shader by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setvertexshader.htm"><B>IDirect3DDevice8::SetVertexShader</B></A> method as shown in the code example below.</P>
+
+<PRE>m_d3dDevice-&gt;SetVertexShader( handle );
+</PRE>
+
+<P><B>SetVertexShader</B> accepts a handle to a vertex shader. The value for this parameter can be a handle returned by <B>CreateVertexShader</B> or an FVF code. This example uses the handle returned from <B>CreateVertexShader </B>called in the last step.</P>
+
+<P>The next step is to set the current render state to enable vertex tweening, set the tween factor, and set the stream source. The code example below uses <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A> and <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setstreamsource.htm"><B>IDirect3DDevice8::SetStreamSource</B></A> to accomplish this.</P>
+
+<PRE>m_d3dDevice-&gt;SetRenderState( D3DRS_VERTEXBLEND, D3DVBF_TWEENING );
+m_d3dDevice-&gt;SetRenderState( D3DRS_TWEENFACTOR, *(DWORD*) &amp;TweenFactor );
+m_d3dDevice-&gt;SetStreamSource( 0 ,vb, 12*sizeof(float));
+</PRE>
+</devlang>
+
+ 
+
+<P>If you have more than one stream specified for the current vertex shader, you need to call <B>SetStreamSource</B> for each stream that will be used for the tweening effect. At this point, vertex tweening is enabled. A call to any rendering function automatically has vertex tweening applied to it.</P>
+
+
+</BODY>
+</HTML>

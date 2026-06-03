@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdControl2::SelectVideoModePreference</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdcontrol2selectvideomodepreference"></A><SUP></SUP>IDvdControl2::SelectVideoModePreference</H3>
+
+<P>The <B>SelectVideoModePreference</B> method sets the specified video mode display (wide screen, letterbox, or pan-scan) for playback. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SelectVideoModePreference(
+</B>  <B>ULONG</B> <I>ulPreferredDisplayMode</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ulPreferredDisplayMode</I></P>
+
+<P class=indent>[in] Value that specifies the new display mode for DVD content. Member of the <A HREF="dvd_preferred_display_modeenumeration.htm"><B>DVD_PREFERRED_DISPLAY_MODE</B></A> enumeration.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code </B></TD>
+<TD class=blue width=50%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_DVD_INVALIDDOMAIN</TD>
+<TD width=50%>Invalid domain.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_DVD_OPERATION_INHIBITED</TD>
+<TD width=50%>UOP control prohibits the operation.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method changes the default video window's aspect ratio and can also specify a default aspect ratio conversion mechanism. </P>
+
+<P>For anamorphic 16 x 9 source video, formed by stretching the 720 x 480 source video to a 16 x 9 aspect ratio. </P>
+
+<P><B>Widescreen</B>&nbsp;&nbsp;The 16 x 9 source video should be placed and stretched into the largest 16 x 9 area of the client output window. The highlights are relative to the inside of the 16 x 9 area. Black bars should be added to either the top/bottom or to the sides to maintain a 16 x 9 area. </P>
+
+<P><B>Pan Scan</B>&nbsp;&nbsp;The video shown is computed by taking a 4 x 3 subwindow from the stretched 16 x 9 video (the horizontal offset is provided in the MPEG-2 video's window's offset). The 4 x 3 subwindow is placed into the largest 4 x 3 area of the output client window. The highlight's coordinates are relative to the 4 x 3 output window (and have no relationship to the source 16 x 9 video). Black bars should be added to either the top/bottom or to the sides to maintain a 4 x 3 area. </P>
+
+<P><B>Letterbox</B>&nbsp;&nbsp;A 4 x 3 display area is formed by taking the largest 4 x 3 area of the output client window. Black bars should be added to either the top/bottom or to the sides to maintain a 4 x 3 area. The source 16 x 9 video is placed in the largest 16 x 9 subwindow inside of the 4 x 3 subwindow. Black bars should be added to the top and bottom of the subwindow to maintain a 16 x 9 area. The highlight's coordinates are relative to the 4 x 3 subwindow (and have no relationship to the source 16 x 9 video). It is technically possible for a disk to specify a highlight that lies outside of the 16 x 9 area (but still in the 4 x 3 window). </P>
+
+<P>For 4 x 3 video, the video is placed in the largest 4 x 3 output area of the output client window. Black bars should be added to either the top/bottom or to the sides to maintain a 4 x 3 area. </P>
+
+<P>The following table shows the Annex J command name to which this method name corresponds, and the domains in which this method is valid.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Annex J Command Name</B></TD>
+<TD class=blue width=51%><B>Valid Domains</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>Video_PresentationMode_Change </TD>
+<TD width=51%>DVD_DOMAIN_VideoManagerMenu<BR>
+DVD_DOMAIN_VideoTitleSetMenu<BR>
+DVD_DOMAIN_Title<BR>
+DVD_DOMAIN_Stop</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdcontrol2interface.htm"><B>IDvdControl2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Working with Multiple Monitor Systems</TITLE>
+<META NAME="MS-HAID" CONTENT="working_with_multiple_monitor_systems_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Tips">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="working_with_multiple_monitor_systems_graphics"></A>Working with Multiple Monitor Systems</H2>
+
+<devlang value="cpp">
+<P>The concept of exclusive full-screen mode is retained in Microsoft&reg; DirectX&reg; 8.x, but it is kept entirely implicit in the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3D8/createdevice.htm"><B>IDirect3D8::CreateDevice</B></A> and <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/reset.htm"><B>IDirect3DDevice8::Reset</B></A> method calls. Whenever a device is successfully reset or created in full-screen operation, the Microsoft&reg; Direct3D&reg; object that created the device is marked as owning all adapters on that system. This state is known as exclusive mode, and at this point the Direct3D object owns exclusive mode. Exclusive mode means that devices created by any other Direct3D8 object can neither assume full-screen operation nor allocate video memory. In addition, when a Direct3D8 object assumes exclusive mode, all devices other than the device that went full-screen are placed into the lost state. For information on how to handle lost devices, see <A HREF="../../UsingDirect3D/AboutDevices/lostdevices.htm">Lost Devices</A>.</P>
+</devlang>
+
+ 
+
+<P>Along with exclusive mode, the Direct3D8 object is informed of the focus window to be used by the device. Exclusive mode is released when the last full-screen device owned by that Direct3D8 object is either reset to windowed mode or destroyed.</P>
+
+<P>Devices can be divided into two categories when a Direct3D8 object owns exclusive mode. The first category of devices are those that were created by the same Direct3D8 object that created the device that is already full-screen, have the same focus window as the device that is already full-screen, and represent a different adapter from any full-screen device. Devices in this category have no restrictions concerning their ability to be reset or created and are not placed into the lost state. Devices in this category can even be placed into full-screen mode.</P>
+
+<P>Devices not in this category, which would be those created by a different Direct3D8 object, or with a different focus window, or for some adapter with a device already full-screen cannot be reset and remain in the lost state until exclusive mode is lost.</P>
+
+<P>The practical implication is that a multiple monitor application can place several devices in full-screen mode, but only if all these devices are for different adapters, were created by the same Direct3D8 object, and all share the same focus window.</P>
+
+<devlang value="cpp">
+<P class=note><B>Note</B> When you create a new device using the same <a href="../../../reference/cpp/d3d/interfaces/idirect3d8/idirect3d8.htm"><B>IDirect3D8</B></a> object and focus window, your original device will lose it's surfaces. You will need to call <a href="../../../reference/cpp/d3d/interfaces/idirect3ddevice8/reset.htm"><b>IDirect3DDevice8::Reset</b></a> on the first device in order for your application to use it. For example, to create two devices, do the following:</P>
+</devlang>
+
+ 
+
+<P class=note>
+    <ol>
+        <li>Create Device 1.</li>
+        <li>Create Device 2.</li>
+        <li>Reset Device 1.</li>
+    </ol>
+</P>
+
+</BODY>
+</HTML>

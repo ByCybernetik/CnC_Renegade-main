@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>AM_DVDCOPY_SET_COPY_STATE</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="am_dvdcopy_set_copy_state"></A><SUP></SUP>AM_DVDCOPY_SET_COPY_STATE</H3>
+
+<P><A HREF="dvdcopyprotectionpropertyset.htm">DVD Copy Protection Property Set</A> </P>
+
+<P>Determines the copy protection state of the filter. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct AM_DVDCOPY_SET_COPY_STATE {
+&nbsp;&nbsp;&nbsp;&nbsp;ULONG DVDCopyState;
+} AM_DVDCOPY_SET_COPY_STATE, *PAM_DVDCOPY_SET_COPY_STATE;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>DVDCopyState </B></P>
+
+<P class=indent>Copy protection state of the filter. Member of the <A HREF="am_dvdcopystate.htm"><B>AM_DVDCOPYSTATE</B></A> enumerated data type. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Both the <A HREF="ikspropertysetget.htm"><B>IKsPropertySet::Get</B></A> and <A HREF="ikspropertysetset.htm"><B>IKsPropertySet::Set</B></A> methods are supported on this property. The <B>Get</B> method is called first to determine if authentication is required. If a filter provides multiple pins that use the same authenticator, such as a hardware DVD decoder, the decoder might respond with <B>AM_DVDCOPYSTATE_AUTHENTICATION_NOT_REQUIRED</B> on some pins to indicate that the key exchange algorithm only needs to be applied once. The filter should respond with<B> AM_DVDCOPYSTATE_AUTHENTICATION_REQUIRED</B> to get the copy protection state property on the first pin where this property is issued. </P>
+
+<P>The<B> Set</B> method is used to indicate which phase of copy protection negotiation the filter is entering. Specify these by setting the required flag in the <A HREF="am_dvdcopystate.htm"><B>AM_DVDCOPYSTATE</B></A> enumerated type. </P>
+
+<P>The <B>AM_PROPERTY_DVDCOPY_SET_COPY_STATE</B> property uses this structure.</P>
+
+</BODY>
+</HTML>

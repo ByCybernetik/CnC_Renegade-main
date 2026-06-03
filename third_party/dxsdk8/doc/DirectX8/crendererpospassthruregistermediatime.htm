@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CRendererPosPassThru::RegisterMediaTime</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="crendererpospassthruregistermediatime"></A><SUP></SUP>CRendererPosPassThru::RegisterMediaTime</H3>
+
+<P>The <B>RegisterMediaTime</B> method caches the time stamps from the current sample.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT RegisterMediaTime(
+</B>    <B>IMediaSample</B> <I>*pMediaSample</I>
+<B>);</B>
+
+<B>HRESULT RegisterMediaTime(</B>
+    <B>LONGLONG</B> <I>StartTime</I><B>,</B>
+    <B>LONGLONG</B> <I>EndTime</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pMediaSample</I></P>
+
+<P class=indent>Pointer to the <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface of the sample.</P>
+
+<P class=dt><I>StartTime</I></P>
+
+<P class=indent>Sample start time, in 100-nanosecond units.</P>
+
+<P class=dt><I>EndTime</I></P>
+
+<P class=indent>Sample end time, in 100-nanosecond units.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those listed in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_MEDIA_TIME_NOT_SET</TD>
+<TD width=50%>The sample is not time-stamped.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method stores the time stamps from the current sample. The <A HREF="crendererpospassthrugetmediatime.htm"><B>CRendererPosPassThru::GetMediaTime</B></A> method retrieves the same values.</P>
+
+<P>The filter should call this method for each sample that it receives. The method is overloaded to accept either a pointer to the sample, or the time stamp values themselves.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="crendererpospassthruclass.htm"><B>CRendererPosPassThru</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

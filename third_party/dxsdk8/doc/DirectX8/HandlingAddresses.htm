@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Handling Addresses</TITLE>
+<META NAME="MS-HAID" CONTENT="handling_addresses_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="networking">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="handling_addresses_dplay"></A>Handling Addresses</H4>
+
+<devlang="cpp">
+<P>If you call the <B>Host</B>, <B>EnumHosts</B>, or <B>Connect</B> methods exposed by the <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm"><B>IDirectPlay8Peer</B></A>, <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client.htm"><B>IDirectPlay8Client</B></A>, or <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server.htm"><B>IDirectPlay8Server</B></A> you must pass address objects as parameters. If Microsoft&reg; DirectPlay&reg; does not have sufficient address information, the method that you called will fail, and it will return <A HREF="../../CPP_Ref/return_values.htm#dpnerr_addressing_dplay">DPNERR_ADDRESSING</A>. However, it is not necessary to have all the information in the address object at the time you call the method.</P>
+</devlang>
+
+ 
+
+<P>All address objects must have the service provider GUID set. However, it is possible to omit other data values.</P>
+
+<UL>
+	<LI>You can omit the device if the service provider supports all adapters.</LI>
+
+	<LI>You can omit the port number for IP and IPX service providers for the <B>Host</B>, <B>EnumHosts</B>, and<B> Connect</B> methods. DirectPlay will assign a port number. This number may vary.</LI>
+
+	<LI>If you set the OKTOQUERYFORADDRESSING flag, the service provider can display a dialog box asking the user for the information needed to complete the address. If the user does not supply sufficient information, the method will fail. If the OKTOQUERYFORADDRESSING flag is not set, no dialog box will be displayed. If the address you pass to the method is insufficient, the method will fail. In the last two cases, the error value that is returned will be DPNERR_ADDRESSING.</LI>
+</UL>
+
+<P>There are two important issues for IP and IPX service providers that you need to be aware of. Failing to handle them properly may cause your application to fail.</P>
+
+<UL>
+	<LI>If you set the NOBROADCASTFALLBACK flag when you call an enumeration method, you must supply a hostname. If you do not do so, the method will fail and return DPNERR_ADDRESSING.</LI>
+
+	<LI>If you do not specify a port, do not assume that DirectPlay will always choose the same port number. The only way to be certain of the port number is to specify it in your address. If you do not specify a port number, you must retrieve the actual value later, after the command is in progress.</LI>
+</UL>
+
+<P class=note><B>Note:</B>&nbsp;&nbsp;Application developers who choose to override the default DirectPlay 8 dialog for TCP/IP are strongly urged to implement a solution that allows the user to override the port used for a connection or enumeration. One possible solution is to enable users to follow the host name with a colon and then the port, as implemented by the default DirectPlay 8 TCP/IP dialog, for example: host.domain.com:8090. Another possible solution is to add a field to the UI that enables the user to enter a port.</P>
+
+</BODY>
+</HTML>

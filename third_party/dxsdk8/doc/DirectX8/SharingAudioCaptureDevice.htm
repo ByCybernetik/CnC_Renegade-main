@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Sharing the Audio Capture Device</TITLE>
+<META NAME="MS-HAID" CONTENT="implementing_capture_focus_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="voice">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="implementing_capture_focus_dplay"></A>Sharing the Audio Capture Device</H2>
+
+<devlang value="cpp">
+
+<p>The most recent versions of Microsoft&reg; Windows&reg;, Windows Millennium Edition, and Windows XP allow the audio capture device to be shared between different processes. However, in Microsoft Windows 95, Windows 98, and Windows 2000 operating systems, the audio capture device is a <I>shared resource</I> and can be opened by only one process at a time.  To use audio capture on these operating systems, your application must be designed to effectively handle resource ownership and coordination issues. This document discusses how multiple Microsoft&reg; DirectPlay&reg; Voice applications can share the same audio capture device on any Windows operating system.</p>
+
+<h3>Coordinating Shared Resources</h3>
+
+<p>Resource ownership becomes a problem when a physical resource such the audio capture device is a shared resource. If one application owns the shared audio capture device, other applications cannot open it. In the past, this limitation rarely posed problems because few applications used audio capture. However, the increasing popularity of technologies such as voice recognition means that applications can no longer assume that they can have exclusive ownership of the audio capture device. For instance, a lobby operator might want to implement a voice chat feature to help clients set up game sessions. However, if the lobby client application owns the audio capture device, the game application will not be able to use audio capture and its voice features will be effectively disabled.</p>
+
+<p>Resource coordination is the process by which two or more applications manage ownership of a shared resource. For example, if two voice communication applications are running, the foreground application is typically the only application that needs the audio capture device. When focus changes, ownership of the audio capture device needs to shift to the new foreground application. For instance, after a group of players have finished using a lobby's voice chat feature to set up their session, they will launch their game applications. At that point, the game application moves to the foreground and acquires ownership of the audio capture device for game-related voice features.</p>
+
+<p>DirectPlay Voice handles the problem of sharing the audio capture device through a feature called <I>capture focus</I>. Capture focus operates on a per-device basis, and allows multiple DirectPlay Voice applications to share a single audio capture device regardless of which version of Windows is installed on the system. As long as capture focus is enabled, any number of DirectPlay Voice application instances can have the same audio capture device open. Capture focus also provides a way for DirectPlay Voice applications to coordinate their use of the audio capture device. Capture focus is not available to applications that are not using DirectPlay Voice. </p>
+
+<h3>Using Capture Focus</h3>
+<p>DirectPlay Voice automatically coordinates the use of the audio capture device for all DirectPlay Voice applications that have enabled capture focus. If multiple DirectPlay Voice applications are running with capture focus enabled, focus is normally coordinated in the following way.</p>
+
+<ul>
+<li>The application whose window is in the foreground has capture focus and can capture audio.</li>
+<li>An application retains capture focus until another DirectPlay Voice application that has enabled capture focus gains the foreground. </li>
+<li>None of the other applications can capture audio until they acquire capture focus.</li>
+</ul>
+
+<p>The shift in capture focus normally occurs after the shift in window focus. Typically, your application will acquire capture focus one to two seconds after your window gains the foreground.</p>
+
+<p>Capture focus is enabled by default. To disable capture focus, you must set the DVSOUNDCONFIG_NOFOCUS flag in the <B>dwFlags</B> member of the <a href="../CPP_Ref/Structs/dvsounddeviceconfig.htm">DVSOUNDDEVICECONFIG</a> structure when you call <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm">IDirectPlayVoiceClient::Connect</a> to connect to a voice session. </p>
+
+<p><B>Note</B>&nbsp;&nbsp;Use of the DVSOUNDCONFIG_NOFOCUS flag is not recommended. If you set this flag and an instance of your application successfully opens the audio capture device, no other DirectPlay Voice applications will be able to use that device.</p> 
+
+<p>To specify which window you want DirectPlay Voice to use for focus determination, assign its window handle to the <B>hwndApp</B> member of the <B>DVSOUNDDEVICECONFIG</B> structure when you connect to the voice session. You should use the window handle of your application's top-level window for focus determination. Do not use the desktop window. Doing so may lead to inconsistent determination of focus.</p>
+
+<p>When capture focus shifts, DirectPlay sends a <a href="../CPP_Ref/Messages/dvmsgid_lostfocus.htm">DVMSGID_LOSTFOCUS</a> message to the application that has lost focus. Once an application receives this message, audio capture stops until the application regains focus. DirectPlay sends a <a href="../CPP_Ref/Messages/dvmsgid_gainfocus.htm">DVMSGID_GAINFOCUS</a> message to the application that has gained focus. This message indicates that the application has started capturing audio. It will continue to do so until it loses focus to another application.</p>
+
+
+<p><B>Note</B> &nbsp;This document describes how to share capture focus between different processes. However, it is possible to share capture focus among multiple instances within a single process if each instance has a unique window handle.</p>
+
+
+<h4>Strict Mode</h4>
+
+<p>By default, your application loses capture focus only if another capture focus-enabled DirectPlay Voice application gains the foreground. Your application can retain capture focus even if it is no longer the foreground application. It must only be higher in the z-order than any other capture focus-enabled application. If you want your application to have capture focus only when it is the foreground application, specify <I>strict mode</I>. In strict mode, a DirectPlay Voice application must be active and at the top of the z-order in order to have capture focus. If it loses that status to any other application, audio capture will cease. To specify strict mode, set the DVSOUNDCONFIG_STRICTFOCUS flag in the <B>dwFlags</B> member of the <B>DVSOUNDDEVICECONFIG</B> when you connect to the voice session.</p>
+
+<h4>Muting Capture Focus</h4>
+<p>You can give up capture focus programmatically by muting audio capture. To mute audio capture, call <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_setclientconfig.htm">IDirectPlayVoiceClient::SetClientConfig</a>, and set the DVCLIENTCONFIG_RECORDMUTE flag in the <B>dwFlags</B> member of the <B>DVCLIENTCONFIG</B> structure. When you mute audio capture, your application loses capture focus and the last application that had capture focus gains it again. If no other application has capture focus enabled, DirectPlay simply stops audio capture. You can unmute audio capture and attempt to regain capture focus by calling <B>IDirectPlayVoiceClient::SetClientConfig</B> without the DVCLIENTCONFIG_RECORDMUTE flag. However, this action does not necessarily return capture focus to your application.</p>
+
+
+<ul>
+<li>If yours is the only capture focus-enabled application, you will immediately regain capture focus.</li>
+
+<li>If your application is higher in the z-order than any other capture focus-enabled application, you will immediately regain capture focus even if you are not the foreground application. In particular, when you mute audio capture, capture focus often passes an application application below yours in the z-order. If that order does not change, you will regain capture focus when you unmute audio capture.</li>
+
+<li>If capture focus has passed to another capture focus-enabled application that is higher than yours in the z-order, you do not immediately regain capture focus. Your application must become the foreground application in order to regain capture focus.</li>
+
+<li>If you are in strict mode, you will regain capture focus only if your application is at the top of the z-order. Your application must become the foreground application in order to regain capture focus.</li>
+
+</ul>
+</devlang>
+
+</BODY>
+</HTML>

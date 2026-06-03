@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CSourceSeeking::ChangeStart</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="csourceseekingchangestart"></A><SUP></SUP>CSourceSeeking::ChangeStart</H3>
+
+<P>The <B>ChangeStart</B> method is called when the start position changes.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>virtual HRESULT ChangeStart(void) PURE;
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <A HREF="csourceseekingsetpositions.htm"><B>CSourceSeeking::SetPositions</B></A> method calls this method if the start position changes. This method is pure virtual; the derived class must implement it. After a seek operation, time stamps should restart from zero. Media times should reflect the new start time. The following example shows a possible implementation:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyStream::ChangeStart( )
+{
+    m_rtSampleTime = 0;          // Reset the time stamps.
+    m_rtMediaTime = m_rtStart;   // Reset the media times.
+    UpdateFromSeek();
+    return S_OK;
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="csourceseekingclass.htm"><B>CSourceSeeking</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Reading Wave Files</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_reading_wave_files_dxaudio"></A><SUP></SUP>Reading Wave Files</H3>
+
+<P>This topic explains how to load data from wave files into DirectSound buffers without the help of the DirectMusic loader and performance. Most applications do not need to work directly with wave data and buffers. For the preferred method of loading and playing waves, see <A HREF="_dx_loading_audio_data_dxaudio.htm">Loading Audio Data</A> and <A HREF="_dx_playing_sounds_dxaudio.htm">Playing Sounds</A>.</P>
+
+<P>Wave files are in the Resource Interchange File Format (RIFF), which consists of a variable number of chunks containing either header information (for example, the wave format of sound samples) or data (the samples themselves). The Win32 API supplies functions for opening and closing RIFF files, seeking chunks, and so on. The names of these functions all start with "mmio". </P>
+
+<P>The DirectSound API does not include methods for handling wave files. However, the Dsutil.cpp file used by many of the SDK sample applications implements a <B>CWaveFile</B> class that has the following public methods:
+
+<UL type=disc>
+	<LI><B>Open</B>. Opens a file for reading and retrieves the wave format, or opens the file for writing and writes the header chunks.</LI>
+
+	<LI><B>GetSize</B>. Returns the size of the data chunk, after <B>Open</B> has been called.</LI>
+
+	<LI><B>Read</B>. Copies a portion of the data chunk into a buffer and advances the read cursor.</LI>
+
+	<LI><B>Write</B>. Writes from a buffer to the data chunk and advances the write cursor.</LI>
+
+	<LI><B>ResetFile</B>. Sets the read and write cursors to the beginning of the data chunk.</LI>
+
+	<LI><B>Close</B>. Closes the file.</LI>
+</UL>
+
+<P>The first step in reading a wave file is to call the <B>CWaveFile::Open</B> method. This verifies that the file is in RIFF format and gets information about the wave format. The parameters are the filename, NULL for the format, and the WAVEFILE_READ flag. The method returns an <B>HRESULT</B>.</P>
+
+<P>The following code opens a wave file:</P>
+
+<PRE class=syntax><CODE>CWaveFile waveFile;
+ 
+if (FAILED(waveFile.Open("mywave.wav", NULL, WAVEFILE_READ)))
+{
+  waveFile.Close();
+}
+</CODE></PRE>
+
+<P>The application can now begin copying data from the file to a secondary sound buffer. Normally you don't create the sound buffer until you have obtained the format of the wave. The following code creates a <nobr><a ID="PopUp" HREF="#directxaudio:static_buffer" CLASS="PopLink"><U>static buffer</U></a></nobr> just large enough to hold all the data in the file: </P>
+
+<PRE class=syntax><CODE>LPDIRECTSOUNDBUFFER  lpdsbStatic;
+DSBUFFERDESC   dsbdesc;
+ 
+memset(&amp;dsbdesc, 0, sizeof(DSBUFFERDESC)); 
+dsbdesc.dwSize = sizeof(DSBUFFERDESC); 
+dsbdesc.dwFlags = 0; 
+ 
+/* The wave format and size of the data chunk are stored in
+// CWaveFile after CWaveFile::Open has been called. 
+ 
+dsbdesc.dwBufferBytes = waveFile.GetSize(); 
+dsbdesc.lpwfxFormat = waveFile.m_pwfx; 
+ 
+// lpds is a valid IDirectSound8 pointer.
+ 
+if FAILED(lpds-&gt;CreateSoundBuffer(&amp;dsbdesc, &amp;lpdsbStatic, NULL))
+{
+  // Error handling.
+  .
+  .
+  .
+}
+</CODE></PRE>
+
+<P>Now the buffer can be filled with data. Because in this case the application is not streaming the data, the entire buffer is locked from the beginning. There is no wraparound, so only a single pointer and byte count are required.</P>
+
+<PRE class=syntax><CODE>LPVOID lpvAudio1;
+DWORD  dwBytes1;
+ 
+if FAILED(lpdsbStatic-&gt;Lock(
+    0,      // Offset of lock start.
+    0,      // Size of lock; ignored in this case.
+    &amp;lpvAudio1,   // Address of lock start.
+    &amp;dwBytes1,  // Number of bytes locked.
+    NULL,     // Wraparound start; not used.
+    NULL,     // Wraparound size; not used.
+    DSBLOCK_ENTIREBUFFER))  
+{
+  // Error handling.
+  .
+  .
+  .
+}
+</CODE></PRE>
+
+<P>The <B>CWaveFile::Read</B> method can then be used to fill the buffer, as follows:</P>
+
+<PRE class=syntax><CODE>DWORD dwBytesRead;
+ 
+waveFile.Read((BYTE*)lpvAudio1, dwBytes1, &amp;dwBytesRead);
+ </CODE></PRE>
+
+<P>Finally, the application unlocks the buffer and closes the wave file:</P>
+
+<PRE class=syntax><CODE>lpdsbStatic-&gt;Unlock(lpvAudio1, dwBytes1, NULL, 0);
+waveFile.Close();
+</CODE></PRE>
+
+<P>For a <nobr><a ID="PopUp" HREF="#directxaudio:streaming_buffer" CLASS="PopLink"><U>streaming buffer</U></a></nobr>, you would typically call <B>CWaveFile::Read</B> at regular intervals determined by the movement of the play cursor. If the locked portion of the buffer wraps around, call the method once for each segment of the lock. </P>
+
+<P>For more information on streaming, see <A HREF="_dx_using_streaming_buffers_dxaudio.htm">Using Streaming Buffers</A> and <A HREF="_dx_play_buffer_notification_dxaudio.htm">Play Buffer Notification</A>. </P>
+
+<P>See the sample applications in the DirectX&nbsp; SDK installation for more examples of using the <B>CWaveFile</B> class.</P>
+
+</BODY>
+</HTML>

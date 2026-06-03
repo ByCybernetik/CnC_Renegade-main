@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting the Video Window</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="settingthevideowindow"></A><SUP></SUP>Setting the Video Window</H1>
+
+<P>This article describes how to attach video playback to a particular window. It presents a sample program and explains the concepts required to understand the sample. The sample program builds on the one presented in <A HREF="howtoplayafile.htm">How To Play a File</A>.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>In the sample program presented in this article, most of the code performs standard windowing operations, and is not discussed in this section. In particular, the functions <B>WindowProc</B> and <B>WinMain</B> contain a typical framework for Microsoft® Windows® applications. The application-defined functions PlayFile and CleanUp are the ones of interest.</P>
+
+<P>When you render a video file, the filter graph will contain a video renderer filter. The video renderer takes uncompressed video data as input and renders it to the screen inside a window. Unless you specify otherwise, the video playback window is a top-level window with its own borders and title bar. It is more likely, however, that you will want the video to appear in a particular window created by your application. The solution is to make the renderer's video window a child of the application window. You can accomplish this by setting properties on the video window to specify the owner, style, and position of the window. To do this, use the Filter Graph Manager's <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interface. </P>
+
+<P>First, create an instance of the filter graph manager and construct the filter graph (through a call to the <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A> method). For more information on how to do this, see <A HREF="howtoplayafile.htm">How To Play a File</A>.</P>
+
+<P>Then, before starting playback, set the properties on the video window, as follows:
+
+<OL>
+	<LI>Attach the video playback window to the desired parent window. To do this, call the <A HREF="ivideowindowput_owner.htm"><B>IVideoWindow::put_Owner</B></A> method and pass it a handle to the owner window. This method takes a variable of type OAHWND, so cast the handle to this type, if necessary: 
+<PRE class=syntax><CODE>IVideoWindow    *pVidWin = NULL;
+pGraph-&gt;QueryInterface(IID_IVideoWindow, (void **)&amp;pVidWin);
+pVidWin-&gt;put_Owner((OAHWND)g_hwnd);
+</CODE></PRE>
+</LI>
+
+	<LI>Change the style of the video window to a child window. To do this, call the <A HREF="ivideowindowput_windowstyle.htm"><B>IVideoWindow::put_WindowStyle</B></A> method and pass it a combination of style flags. The WS_CHILD flag indicates that the window is a child window; the WS_CLIPSIBLINGS flag prevents the window from drawing inside the client area of another child window. 
+<PRE class=syntax><CODE>pVidWin-&gt;put_WindowStyle(WS_CHILD | WS_CLIPSIBLINGS);
+</CODE></PRE>
+</LI>
+
+	<LI>Set the position of the video window by calling the <A HREF="ivideowindowsetwindowposition.htm"><B>IVideoWindow::SetWindowPosition</B></A> method. This method takes device coordinates specifying the left edge (x-axis), top edge (y-axis), width, and height of the window. The sample program stretches the video window to fill the entire parent window: 
+<PRE class=syntax><CODE>RECT grc;
+GetClientRect(g_hwnd, &amp;grc);
+pVidWin-&gt;SetWindowPosition(0, 0, grc.right, grc.bottom);
+</CODE></PRE>
+</LI>
+</OL>
+
+<P>The <B>GetClientRect</B> function fills a <B>RECT</B> structure with the coordinates of the window's client area. The coordinates are relative to the upper-left corner of the client area, so the <B>left</B> and <B>top</B> members are both zero and the <B>right</B> and <B>bottom</B> members define the width and height, respectively. </P>
+
+<P>Before the application exits, it is important that you set the visibility of the video window to false. Otherwise, a video image remains on the screen and the user cannot get rid of it. Then, reset the owner to NULL; otherwise, messages are sent to the wrong window, likely causing errors.</P>
+
+<PRE class=syntax><CODE>HRESULT hr = pVidWin-&gt;put_Visible(OAFALSE);
+hr = pVidWin-&gt;put_Owner(NULL);   
+</CODE></PRE>
+
+<P class=blue><B>Sample Code</B></P>
+
+<P>The following sample program renders a file named Test.avi inside an application window. For brevity, it omits the following features:
+
+<UL type=disc>
+	<LI>It does not resize the video window when the parent window is resized. To accomplish this, call <A HREF="ivideowindowsetwindowposition.htm"><B>IVideoWindow::SetWindowPosition</B></A> again in response to a WM_SIZE message on the parent window.</LI>
+
+	<LI>It performs no error checking.</LI>
+
+	<LI>It stretches the video window without regard to the aspect ratio of the source. To determine the aspect ratio, use the <A HREF="ibasicvideointerface.htm"><B>IBasicVideo</B></A> interface. </LI>
+
+	<LI>It does not handle end-of-stream events. For information on how to do this, see <A HREF="respondingtoevents.htm">Responding to Events</A>.</LI>
+</UL>
+
+<PRE class=syntax><CODE>#include &lt;windows.h&gt;
+#include &lt;dshow.h&gt;
+
+#define CLASSNAME "VideoWindow"
+
+IGraphBuilder   *pGraph = NULL;
+IMediaControl   *pMediaControl = NULL;
+IVideoWindow    *pVidWin = NULL;
+HWND            g_hwnd;
+
+void PlayFile(void)
+{
+    // Create the filter graph manager.
+    CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC, 
+        IID_IGraphBuilder, (void **)&amp;pGraph);
+    pGraph-&gt;QueryInterface(IID_IMediaControl, (void **)&amp;pMediaControl);
+    pGraph-&gt;QueryInterface(IID_IVideoWindow, (void **)&amp;pVidWin);
+
+    // Build the graph. 
+    pGraph-&gt;RenderFile(L"Test.avi", NULL);
+
+    //Set the video window.
+    pVidWin-&gt;put_Owner((OAHWND)g_hwnd);
+    pVidWin-&gt;put_WindowStyle(WS_CHILD | WS_CLIPSIBLINGS);
+
+    RECT grc;
+    GetClientRect(g_hwnd, &amp;grc);
+    pVidWin-&gt;SetWindowPosition(0, 0, grc.right, grc.bottom);
+
+    // Run the graph.
+    pMediaControl-&gt;Run();
+}
+
+void CleanUp(void)
+{
+    pVidWin-&gt;put_Visible(OAFALSE);
+    pVidWin-&gt;put_Owner(NULL);   
+    pMediaControl-&gt;Release();
+    pVidWin-&gt;Release();
+    pGraph-&gt;Release();
+}
+
+// Message handler.
+long FAR PASCAL WindowProc( HWND hwnd, UINT msg, UINT wParam, LONG lParam)
+{
+    switch (msg)
+    {
+        case WM_DESTROY:
+            CleanUp();
+            PostQuitMessage(0);
+            break;
+        default:
+            return (DefWindowProc(hwnd, msg, wParam, lParam));
+    }
+    return(NULL);
+}
+
+// Main.
+int PASCAL WinMain( HINSTANCE hInst, HINSTANCE hPrevInst, LPSTR  lpCmdLine, 
+    int nCmdShow )
+{
+    MSG         msg;
+    WNDCLASS    wc;
+
+    CoInitialize(NULL);
+
+    ZeroMemory(&amp;wc, sizeof wc);
+    wc.lpfnWndProc  = WindowProc;
+    wc.hInstance    = hInst;
+    wc.hIcon        = LoadIcon( NULL, IDI_APPLICATION );
+    wc.hCursor      = LoadCursor( NULL, IDC_ARROW );
+    wc.hbrBackground = (HBRUSH)GetStockObject( BLACK_BRUSH );
+    wc.lpszMenuName = NULL;
+    wc.lpszClassName = CLASSNAME;
+    RegisterClass( &amp;wc );
+
+    g_hwnd = CreateWindow(
+        CLASSNAME,
+        "DirectShow Sample",
+        WS_OVERLAPPEDWINDOW,
+        CW_USEDEFAULT,
+        CW_USEDEFAULT,
+        CW_USEDEFAULT,
+        CW_USEDEFAULT,
+        NULL,
+        NULL,
+        hInst,
+        NULL);
+
+    ShowWindow( g_hwnd, nCmdShow );
+    UpdateWindow( g_hwnd );
+    PlayFile();
+
+    while( GetMessage( &amp;msg, NULL, 0, 0 ) )
+    {
+        TranslateMessage( &amp;msg );
+        DispatchMessage( &amp;msg );
+    }
+
+    CoUninitialize();
+    return msg.wParam;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Buffered and Immediate Data</TITLE>
+<META NAME="MS-HAID" CONTENT="buffered_and_immediate_data_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="using device data">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="buffered_and_immediate_data_dinput"></A>Buffered and Immediate Data</H3>
+
+<P>Microsoft® DirectInput® supplies two types of data: buffered and immediate. Buffered data is a record of events that are stored until an application retrieves them. Immediate data is a snapshot of the current state of a device.</P>
+
+<P>You might use immediate data in an application that is concerned only with the current state of a device—for example, a flight combat simulation that responds to the current position of the joystick and the state of one or more buttons. Buffered data might be the better choice where events are more important than states—for example, in an application that responds to movement of the mouse and button clicks. You can also use both types of data, as you might, for example, if you wanted to get immediate data for joystick axes but buffered data for the buttons.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;If you are using <A HREF="../ActionMap/ActionMapping.htm">Action Mapping</A>, you will want to retrieve buffered data because the buffered data packets contain the application-defined data associated with the input. Doing so means that you are responsible for tracking the position of absolute axes, since events but not states are reported in buffered data packets.</P>
+
+<devlang value="cpp">
+<P>An application retrieves immediate data by calling the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicestate.htm"><B>IDirectInputDevice8::GetDeviceState</B></A> method. As the name implies, this method returns the current state of the device—for example, whether each button is up or down. The method provides no data about what has happened with the device since the last call, apart from implicit information that you can derive by comparing the current state with the last one. For example, if a user presses and releases a button between two calls to <B>GetDeviceState</B>, your application will never be given this input. On the other hand, if the user is holding a button down, <B>GetDeviceState</B> continues reporting that fact until the user releases it. </P>
+
+<P>This way of reporting the device state is different from the way Microsoft Windows® reports events with one-time messages such as WM_LBUTTONDOWN. It is more like the results from the Microsoft Win32® <B>GetKeyboardState</B> function. If you are polling a device with <B>GetDeviceState</B>, you are responsible for determining what constitutes a button click, a double-click, a single keystroke, and so on, and for ensuring that your application does not keep responding to a button-down or key-down state when it's not appropriate to do so.</P>
+
+<P>With buffered data, events are stored until you are ready to deal with them. Every time a button or key is pressed or an axis is moved, information about the event is placed in a <A HREF="../../CPP_Ref/Structs/dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structure in the buffer. If the buffer overflows, new data is lost. Your application reads the buffer with a call to <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A>. You can read any number of items at a time.</P>
+
+<P>Reading an item normally deletes it from the buffer, but you also have the choice of peeking without deleting.</P>
+
+<P>To get buffered data, you must first set the buffer size with the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A> or <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setactionmap.htm"><B>IDirectInputDevice8::SetActionMap</B></A> method. (See the example under <A HREF="../Devices/DeviceProperties.htm">Device Properties</A>.) Set the buffer size before acquiring the device for the first time. For reasons of efficiency, the default size of the buffer is 0, and you cannot obtain buffered data unless you change this value. The size of the buffer is measured in items of data for that type of device, not in bytes.</P>
+
+<P>Check the value of the <I>pdwInOut</I> parameter after a call to the <B>GetDeviceData</B> method. The number of items retrieved from the buffer is returned in this variable.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;For devices that do not generate interrupts, such as analog joysticks, DirectInput does not obtain any data until you call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_poll.htm"><B>IDirectInputDevice8::Poll</B></A> method. For more information, see <A HREF="PollingEventNotification.htm">Polling and Event Notification</A>.</P>
+
+<P>For examples of retrieving buffered data, see <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A>.</P>
+</devlang>
+
+ 
+
+<P>See also:
+
+<UL>
+	<LI><A HREF="TimeStampsSequenceNumbers.htm">Time Stamps and Sequence Numbers</A> </LI>
+
+	<LI><A HREF="MouseData.htm">Mouse Data</A> </LI>
+
+	<LI><A HREF="KeyboardData.htm">Keyboard Data</A> </LI>
+
+	<LI><A HREF="JoystickData.htm">Joystick Data</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

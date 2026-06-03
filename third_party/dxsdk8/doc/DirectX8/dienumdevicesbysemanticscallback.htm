@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIEnumDevicesBySemanticsCallback</TITLE>
+<META NAME="MS-HAID" CONTENT="dienumdevicesbysemanticscallback_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="callback function prototypes">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dienumdevicesbysemanticscallback_dinput"></A>DIEnumDevicesBySemanticsCallback</H1>
+
+
+
+<P>Application-defined callback function that receives Microsoft&reg; DirectInput&reg; devices as a result of a call to the <A HREF="../Ifaces/IDirectInput8/idirectinput8_enumdevicesbysemantics.htm"><B>IDirectInput8::EnumDevicesBySemantics</B></A> method.</P>
+
+<PRE class=syntax><B>BOOL CALLBACK DIEnumDevicesBySemanticsCallback(
+  LPCDIDEVICEINSTANCE</B><I> lpddi</I><B>,  </B>
+  <B>LPDIRECTINPUTDEVICE8</B>  <I>lpdid</I>, 
+  <B>DWORD</B>  <I>dwFlags</I>, 
+  <B>DWORD</B>  <I>dwRemaining</I>, 
+<B>  LPVOID</B><I> pvRef  </I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>lpddi</I></DT>
+
+<DD>Address of a <A HREF="../Structs/dideviceinstance.htm"><B>DIDEVICEINSTANCE</B></A> structure that describes the device instance.</DD>
+
+<DT><I>lpdid</I></DT>
+
+<DD>Pointer to the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8.htm"><B>IDirectInputDevice8</B></A> interface for the device.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>Flags that provide information about why the device is being enumerated. This can be a combination of action-mapping flags and one usage flag. At least one action-mapping flag is always present.
+
+<P>The following action-mapping flags are defined.
+
+
+<DL>
+<DT>DIEDBS_MAPPEDPRI1</DT>
+
+<DD>The device is being enumerated because priority 1 actions can be mapped to the device.</DD>
+
+<DT>DIEDBS_MAPPEDPRI2</DT>
+
+<DD>The device is being enumerated because priority 2 actions can be mapped to the device.</DD>
+</DL>
+
+
+<P>The following usage flags are defined.
+
+
+<DL>
+<DT>DIEDBS_RECENTDEVICE</DT>
+
+<DD>The device is being enumerated because the commands described by the action-mapping flags were recently used.</DD>
+
+<DT>DIEDBS_NEWDEVICE</DT>
+
+<DD>The device is being enumerated because the device was installed recently. Devices described by this flag have not been used with this game before.</DD>
+</DL>
+</DD>
+
+<DT><I>dwRemaining</I></DT>
+
+<DD>Number of devices, after this one, remaining to be enumerated.</DD>
+
+<DT><I>pvRef</I></DT>
+
+<DD>The application-defined value passed to <A HREF="../Ifaces/IDirectInput8/idirectinput8_enumdevicesbysemantics.htm"><B>IDirectInput8::EnumDevicesBySemantics</B></A> as the <I>pvRef</I> parameter.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns DIENUM_CONTINUE to continue the enumeration or DIENUM_STOP to stop the enumeration.</P>
+
+<H4>Remarks</H4>
+
+<P>If a single hardware device can function as more than one DirectInput device type, it is enumerated as each device type that it supports. For example, a keyboard with a built-in mouse is enumerated twice: once as a keyboard and once as a mouse. The product GUID is the same for each device, however.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in dinput.h.<BR>
+<B>&nbsp;&nbsp;Import Library: </B>User-defined.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="dienumdevicescallback.htm"><B>DIEnumDevicesCallback</B></A></P>
+
+</BODY>
+</HTML>

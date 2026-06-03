@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdInfo2::GetButtonAtPosition</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdinfo2getbuttonatposition"></A><SUP></SUP>IDvdInfo2::GetButtonAtPosition</H3>
+
+<P>The <B>GetButtonAtPosition</B> method retrieves the button located at the specified point within the display window. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetButtonAtPosition(
+</B>  <B>POINT</B> <I>point</I><B>,</B>
+  <B>ULONG</B> <B>*</B><I>puButtonIndex</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>point</I></P>
+
+<P class=indent>[in] Current mouse pointer position as retrieved through the Win32 WM_MOUSEMOVE message. </P>
+
+<P class=dt><I>puButtonIndex</I></P>
+
+<P class=indent>[out] Pointer to a variable of type ULONG that receives the index (from 1 through 36) of the button at the current mouse pointer position. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns one of the following <B>HRESULT</B> values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Return code </B></TD>
+<TD class=blue width=51%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_INVALIDARG</TD>
+<TD width=51%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>The <I>puButtonIndex</I> parameter is invalid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_DVD_NO_BUTTON</TD>
+<TD width=51%>No button at <I>point</I>.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method is typically called in response to a mouse pointer move within a DVD menu display window. Be sure to check for success in the <B>HRESULT</B> before trying to retrieve the button number; this method only sets the value of <I>puButtonIndex</I> if a button is found at the specified point. DVD buttons do not necessarily have highlighted rectangles, button rectangles can overlap, and button rectangles do not always correspond to the visual representation of the buttons. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdcontrol2activatebutton.htm"><B>IDvdControl2::ActivateButton</B></A> </LI>
+
+	<LI><A HREF="idvdinfo2interface.htm"><B>IDvdInfo2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

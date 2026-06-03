@@ -1,0 +1,160 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MPEG-1 Media Types</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="mpeg1mediatypes"></A><SUP></SUP>MPEG-1 Media Types</H3>
+
+<P>The following information summarizes the media types used by Microsoft DirectShow for MPEG data. </P>
+
+<P>MPEG-1 System Stream </P>
+
+<P class=indent>Major type: MEDIATYPE_Stream </P>
+
+<P>Minor type: MEDIASUBTYPE_MPEG1System </P>
+
+<P class=indent>Format: None </P>
+
+<P class=indent>Sample contents: BYTE stream; no alignment </P>
+
+<P>MPEG-1 System Stream off Video CD </P>
+
+<P class=indent>Major type: MEDIATYPE_Stream </P>
+
+<P>Minor type: MEDIASUBTYPE_MPEG1VideoCD </P>
+
+<P class=indent>Format: None </P>
+
+<P class=indent>Sample contents: BYTE stream; no alignment </P>
+
+<P>MPEG-1 Audio Packet </P>
+
+<P class=indent>Major type: MEDIATYPE_Audio </P>
+
+<P>Minor type: MEDIASUBTYPE_MPEG1Packet </P>
+
+<P class=indent>Format: MPEG1WAVEFORMAT </P>
+
+<P class=indent>Sample contents: Single MPEG-1 packet including packet header </P>
+
+<P>MPEG-1 Audio payload </P>
+
+<P class=indent>Major type: MEDIATYPE_Audio </P>
+
+<P>Minor type: MEDIASUBTYPE_MPEG1Payload </P>
+
+<P class=indent>Format: MPEG1WAVEFORMAT </P>
+
+<P class=indent>Sample contents: Byte-aligned MPEG-1 audio data </P>
+
+<P>MPEG-1 Video Packet </P>
+
+<P class=indent>Major type: MEDIATYPE_Video </P>
+
+<P>Minor type: MEDIASUBTYPE_MPEG1Packet </P>
+
+<P class=indent>Format: VIDEOINFO + Video sequence header </P>
+
+<P class=indent>Sample contents: Single MPEG-1 packet including packet header </P>
+
+<P>MPEG-1 Video payload </P>
+
+<P class=indent>Major type: MEDIATYPE_Video </P>
+
+<P>Minor type: MEDIASUBTYPE_MPEG1Payload </P>
+
+<P class=indent>Format: VIDEOINFO + Video sequence header </P>
+
+<P class=indent>Sample contents: Byte-aligned MPEG-1 video data </P>
+
+<P>MPEG-1 Native Video Stream </P>
+
+<P class=indent>Major type: MEDIATYPE_Stream </P>
+
+<P>Minor type: MEDIASUBTYPE_ MPEG1Video </P>
+
+<P class=indent>Format: None </P>
+
+<P class=indent>Sample contents: Array of video stream bytes (no system layer) </P>
+
+<P>MPEG-1 Native Audio Stream </P>
+
+<P class=indent>Major type: MEDIATYPE_Stream </P>
+
+<P>Minor type: MEDIASUBTYPE_ MPEG1Audio </P>
+
+<P class=indent>Format: None </P>
+
+<P class=indent>Sample contents: Array of audio stream bytes (no system layer) </P>
+
+<P>The various filters will support pins as follows.</P>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Filter</B></TD>
+<TD class=blue width=33%><B>Direction</B></TD>
+<TD class=blue width=34%><B>Media type(s)</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>System layer splitter </TD>
+<TD width=33%>Input </TD>
+<TD width=34%>MPEG-1 system stream 
+<P>MPEG-1 system stream off Video CD </P>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>System layer splitter </TD>
+<TD width=33%>Output </TD>
+<TD width=34%>MPEG-1 Audio packet or MPEG-1 Audio data </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>System layer splitter </TD>
+<TD width=33%>Output </TD>
+<TD width=34%>MPEG-1 Video packet or MPEG-1 Video data </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Software Audio CODEC </TD>
+<TD width=33%>Input </TD>
+<TD width=34%>MPEG-1 Audio data or MPEG-1 Audio packet </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Software Video CODEC </TD>
+<TD width=33%>Input </TD>
+<TD width=34%>MPEG-1 Video data or MPEG-1 Video packet </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Software Audio CODEC </TD>
+<TD width=33%>Output </TD>
+<TD width=34%>PCM audio mono or stereo, input sampling rate, input sampling rate divided by 2 or input sampling rate divided by 4 </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Software Video CODEC </TD>
+<TD width=33%>Output </TD>
+<TD width=34%>Uncompressed video in Y41P, YUY2, UYVY, RGB24, RGB32, RGB565, RGB555 and RGB8 formats </TD>
+</TR>
+</TABLE><BR>
+
+<P>MPEG-1 Video packet and payload media types contain a complete sequence header so that data can be played from the middle of a file without needing a sequence header to initialize the video playback. </P>
+
+<P>The video sequence header is appended to the video data type for MPEG video so that play can begin from the middle of a stream. The length of this field is up to 140 bytes (it includes the sequence header start code&#0151;0x000001B3&#0151;at the start and any quantization matrices found in the first sequence header encountered). </P>
+
+</BODY>
+</HTML>

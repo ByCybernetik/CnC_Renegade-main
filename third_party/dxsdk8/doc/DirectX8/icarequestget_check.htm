@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICARequest::get_Check</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icarequestget_check"></A><SUP></SUP>ICARequest::get_Check</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The <B>get_Check</B> method queries all of the existing policies for denials.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT get_Check(</B>
+  <B>long*  </B><I>pcDenials</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>pcDenials</I></P>
+
+<P class=indent>[out]&nbsp; Pointer to a variable that receives the total number of denials on the request, and all of its components.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The Video Control calls this method after it receives a new tune request. The method first removes all existing denials from the request, and from the components of the request. Then it queries each policy by calling the <A HREF="icapolicycheckrequest.htm"><B>ICAPolicy::CheckRequest</B></A> method. The policies should add any appropriate denials at that time. They can add denials to the request or to components of the request.</P>
+
+<P>The <I>pcDenials</I> parameter receives the total number of denials that were added. To retrieve denials on the request, call the <A HREF="icarequestget_denials.htm"><B>ICARequest::get_Denials</B></A> method. To retrieve denials on components, call the <A HREF="icarequestget_components.htm"><B>ICARequest::get_Components</B></A> method, and then call <A HREF="icacomponentget_denials.htm"><B>ICAComponent::get_Denials</B></A> on each component. If any components have denials, the <A HREF="icarequestget_countdeniedcomponents.htm"><B>ICARequest::get_CountDeniedComponents</B></A> method returns a value greater than zero.</P>
+
+<P>This method causes the <A HREF="_icarequesteventscheckstarted.htm"><B>_ICARequestEvents::CheckStarted</B></A> and <A HREF="_icarequesteventscheckcomplete.htm"><B>_ICARequestEvents::CheckComplete</B></A> events to fire.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="icarequestinterface.htm"><B>ICARequest</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

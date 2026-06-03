@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Channels</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_channels_dxaudio"></A><SUP></SUP>Channels</H1>
+
+<P>A channel is a destination for a message that is specific to one part in the performance. For example, a channel might receive a note-on message that causes the instrument on that channel to make a sound, or a program-change message that assigns a different instrument to that part. See <A HREF="_dx_midi_channel_messages_dxaudio.htm">MIDI Channel Messages</A>.</P>
+
+<P>Under the MIDI 1.0 standard, there are 16 MIDI channels, meaning that no more than 16 instruments can be playing at one time. To support this standard but at the same time make more channels available to applications, DirectMusic creates channel groups. Up to 65,536 channel groups can exist at one time, each containing 16 channels, for a total of over one million channels. A particular port can be assigned any number of channel groups, up to its capability to support them. MIDI hardware ports have only a single channel group.</P>
+
+<P>System-exclusive messages address all 16 channels within a channel group, but not other channel groups. </P>
+
+<P>Every part in a DirectMusic performance has a unique performance channel, sometimes called a PChannel. The performance channel represents a particular MIDI channel in a particular group on a particular port. When a band is selected by a performance, each instrument in that band is mapped to a performance channel, so the part on that channel will play on that instrument.</P>
+
+<P>When audiopaths are being used, identical performance channels on different audiopaths are mapped to different output channels. </P>
+
+
+
+<H3><A NAME="_dx_channel_priority_dxaudio"></A>Channel Priority</H3>
+
+<P>The number of notes that can be played simultaneously is limited by the number of <I>voices</I> available on the port. A voice is a set of resources dedicated to the synthesis of a single note or wave being played on a channel. In the event that more notes are playing than there are available voices, one or more notes must be suppressed by the synthesizer. The choice is determined by the <I>priority</I> of the voice currently playing the note, which is based in turn on the priority of the channel. By default, channels are ranked according to their index value, except that channel 10, the MIDI percussion channel, is ranked highest.</P>
+
+<P>Applications and synthesizers can set their own channel priorities. For more information, see the Remarks for <A HREF="_dx_idirectmusicport8_getchannelpriority_dxaudio.htm"><B>IDirectMusicPort8::GetChannelPriority</B></A>. See also <A HREF="_dx_dmus_channel_priority_pmsg_dxaudio.htm"><B>DMUS_CHANNEL_PRIORITY_PMSG</B></A>.</P>
+
+</BODY>
+</HTML>

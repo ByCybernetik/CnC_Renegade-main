@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IStreamBuilder::Backout</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="istreambuilderbackout"></A><SUP></SUP>IStreamBuilder::Backout</H3>
+
+<P>The <B>Backout</B> method undoes steps taken in <A HREF="istreambuilderrender.htm"><B>Render</B></A>. This includes disconnecting and removing any filters that were added inside <B>Render</B>. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Backout(
+</B>  <B>IPin</B> <B>*</B><I>ppinOut</I><B>,</B>
+  <B>IGraphBuilder *</B><I>pGraph</I>
+<B>)</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppinOut</I></P>
+
+<P class=indent>[in] Pointer to this pin's <A HREF="ipininterface.htm">IPin</A> interface. </P>
+
+<P class=dt><I>pGraph</I></P>
+
+<P class=indent>[in] Pointer to the filter graph manager's <A HREF="igraphbuilderinterface.htm"><B>IGraphBuilder</B></A> interface. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. A return code of S_OK indicates to the graph builder that the disconnect was successful. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The following code illustrates how to implement this method on an output pin: </P>
+
+<PRE class=syntax><CODE>STDMETHODIMP CMyOutputPin::BackOut(IPin *pOutputPin, IGraphBuilder *pBuilder)
+{
+    HRESULT hr = S_OK;
+    if (m_Connected != NULL) {
+        FILTER_INFO fi;
+
+        // Find the filter pointer for the pin connected to my pin.
+        hr = m_Connected-&gt;QueryFilterInfo(&amp;fi);
+        if (SUCCEEDED(hr)) {
+            if (fi.pFilter != NULL) {
+                //  Disconnect.
+                pBuilder-&gt;Disconnect(m_Connected);
+                pBuilder-&gt;Disconnect(pOutputPin);
+                // Remove the filter we added from the graph.
+                pBuilder-&gt;RemoveFilter(fi.pFilter);
+                fi.pFilter-&gt;Release();
+            } else {
+                hr = E_UNEXPECTED;
+            }
+        }
+    }
+    return hr;
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A> </LI>
+
+	<LI><A HREF="istreambuilderinterface.htm"><B>IStreamBuilder </B>Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

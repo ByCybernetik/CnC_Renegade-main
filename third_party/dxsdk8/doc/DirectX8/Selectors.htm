@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Source Register Selectors</TITLE>
+<META NAME="MS-HAID" CONTENT="source_register_selectors_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<b>pixel shader versions 1.1, 1.2, 1.3, 1.4</b>)</TD></TR>
+</TABLE>
+<H1><A NAME="source_register_selectors_graphics"></A>Source Register Selectors</H1>
+
+<P>This modifier replicates a single channel of a source-register argument to all channels.</P>
+
+<PRE class=syntax>source register.<b>channel</b>
+</PRE>
+
+<TABLE><TR><TH ROWSPAN=2>Source register selectors</TH><TH ROWSPAN=2>Syntax</TH><TH COLSPAN=5>Version</TH></TR>
+<TR><TH>1.0</TH> <TH>1.1</TH> <TH>1.2</TH> <TH>1.3</TH> <TH>1.4</TH></TR>
+
+<TR><TD>Red replicate</TD>     <TD> source register.r</TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>X</TD></TR>
+<TR><TD>Green replicate</TD>    <TD> source register.g</TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>X</TD></TR>
+<TR><TD>Blue replicate</TD>    <TD>source register.b</TD> <TD> </TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+<TR><TD>Alpha replicate</TD>    <TD>source register.a</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+</TABLE><BR>
+
+<ul>
+<li>Red replicate. Replicates the red channel to all channels.</li>
+<li>Green replicate. Replicates the green channel to all channels.</li>
+<li>Blue replicate. Replicates the blue channel to all channels.</li>
+<li>Alpha replicate. Replicates the alpha channel to to all channels.</li>
+</ul>
+
+<H4>Register</H4>
+
+<P>Source register. For more about register types, see <A HREF="../Registers/registers.htm">Registers</A>.</P>
+
+<p>In version 1.1, 1.2, and 1.3, blue replicate is available only on the source register of arithmetic instruction, which uses an alpha <A HREF="destregisterwritemasks.htm">destination register write mask</A>.</p>
+
+<H4>Remarks</H4>
+<p>Source register selectors are applied before any <A HREF="sourceRegisterModifiers.htm">source register modifiers</A> and before the instruction executes.</p>
+
+<p>Copying the contents of a channel into one or more other channels is commonly referred to as "swizzling."</p>
+
+<p>These selectors are valid on source registers for arithmetic instructions. The four selectors operate on different channels.</p>
+
+<p>An alternate syntax for the r,g,b,a channels is x,y,z,w.</p>
+
+<p>Source selectors and source modifiers may be combined freely. In this example, register r0 uses the invert, bias, and signed scaling modifier, as well as the green selector. The contents of the source register are unaffected; the modifier  modifies only the data read.</p> 
+<PRE>
+-r0_bx2.g
+</pre>
+<p>To understand the order of the execution of these modifiers and selectors, see <A HREF="../architecture/orderofoperations.htm">Order of Operations</A>.
+</p>
+
+<p>This operator can be used in conjunction with the <A HREF="invert.htm">Invert</A> or <A HREF="negate.htm">Negate</A> operators.</p>
+
+<p>Alpha replicate functionality is analogous to the D3DTA_ALPHAREPLICATE flag in the Microsoft&reg; DirectX&reg; 6.0 and 7.0 multitexture syntax.</p>
+
+<H4>Example</H4>
+
+<p>The examples below illustrate each of the four selectors.</p>
+<PRE>
+// Replicate the red color channel to the all channels before
+// doing the multiply.
+mul r0, r0, r1.r    // the result is r1.rgba = r1.r
+					
+// Replicate the green color channel to the all channels before
+// doing the multiply.
+mul r0, r0, r1.g    // the result is r1.rgba = r1.g
+
+// Replicate the blue color channel to the all channels before
+// doing the multiply.
+mul r0, r0, r1.b    // the result is r1.rgba = r1.b
+					
+// For ps 1.1, 1.2, 1.3, the blue replicate example 
+// would require a destination write mask.					
+mul r0.a, r0, r1.b					
+
+// alpha replicate
+mul r0, r0, r1.a    ; Replicate the alpha color channel to all channels.
+
+</PRE>
+
+
+</BODY>
+</HTML>
+
+

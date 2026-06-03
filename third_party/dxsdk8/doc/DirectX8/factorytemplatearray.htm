@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Factory Template Array</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="factorytemplatearray"></A><SUP></SUP>Factory Template Array</H3>
+
+<P>The factory template contains the following public member variables:</P>
+
+<PRE class=syntax><CODE>const WCHAR *              m_Name;                // Name
+const CLSID *              m_ClsID;               // CLSID
+LPFNNewCOMObject           m_lpfnNew;             // Function to create an instance
+                                                  //   of the component
+LPFNInitRoutine            m_lpfnInit;            // Initialization function (optional)
+const AMOVIESETUP_FILTER * m_pAMovieSetup_Filter; // Set-up information (for filters)
+</CODE></PRE>
+
+<P>The two function pointers, <B>m_lpfnNew</B> and <B>m_lpfnInit</B>, use the following type definitions:</P>
+
+<PRE class=syntax><CODE>typedef CUnknown *(CALLBACK *LPFNNewCOMObject)(LPUNKNOWN pUnkOuter, HRESULT *phr);
+typedef void (CALLBACK *LPFNInitRoutine)(BOOL bLoading, const CLSID *rclsid);
+</CODE></PRE>
+
+<P>The first is the instantiation function for the component. The second is an optional initialization function. If you provide an initialization function, it is called from inside the DLL entry-point function. (The DLL entry-point function is discussed later in this article.)</P>
+
+<P>Suppose you are creating a DLL that contains a component named CMyComponent, which inherits from <B>CUnknown</B>. You must provide the following items in your DLL:
+
+<UL type=disc>
+	<LI>The initialization function, a public method that returns a new instance of CMyComponent.</LI>
+
+	<LI>A global array of factory templates, named <B>g_Templates.</B> This array contains the factory template for CMyComponent.</LI>
+
+	<LI>A global variable named <B>g_cTemplates</B> that specifies the size of the array.</LI>
+</UL>
+
+<P>The following example shows how to declare these items:</P>
+
+<PRE class=syntax><CODE>// Public method that returns a new instance. 
+CUnknown * WINAPI CMyComponent::CreateInstance(LPUNKNOWN pUnk, HRESULT *pHr) 
+{
+    CMyComponent *pNewObject = new CMyComponent(NAME("My Component"), pUnk, pHr );
+    if (pNewObject == NULL) {
+        *phr = E_OUTOFMEMORY;
+    }
+    return pNewObject;
+} 
+
+CFactoryTemplate g_Templates[1] = 
+{
+    { 
+      L"My Component",                // Name
+      &amp;CLSID_MyComponent,             // CLSID
+      CMyComponent::CreateInstance,   // Method to create an instance of MyComponent
+      NULL,                           // Initialization function
+      NULL                            // Set-up information (for filters)
+    }
+};
+int g_cTemplates = sizeof(g_Templates) / sizeof(g_Templates[0]);    
+</CODE></PRE>
+
+<P>The <B>CreateInstance</B> method calls the class constructor and returns a pointer to the new class instance. The parameter <I>pUnk</I> is a pointer to the aggregating <B>IUnknown</B>. You can simply pass this parameter to the class constructor. The parameter <I>pHr</I> is a pointer to an HRESULT value. The class constructor sets this to an appropriate value, but if the constructor fails, set the value to E_OUTOFMEMORY. </P>
+
+<P>The <A HREF="name.htm"><B>NAME</B></A> macro generates a string in debug builds but resolves to NULL in retail builds. It is used in this example to give the component a name that appears in debug logs but does not occupy memory in the final version.</P>
+
+<P>The <B>CreateInstance</B> method can have any name, because the class factory refers to the function pointer in the factory template. However, <B>g_Templates</B> and <B>g_cTemplates</B> are global variables that the class factory expects to find, so they must have exactly those names. </P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>What's New in DirectPlay</TITLE>
+<META NAME="MS-HAID" CONTENT="what_s_new_in_directplay_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="introduction to DirectPlay">
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="what_s_new_in_directplay_dplay"></A>What's New in DirectPlay</H1>
+
+<H2>New Features for DirectPlay 8.1</h2>
+
+<p>Microsoft&reg; DirectX 8.1&reg; is a major release primarily for DirectX graphics. The improvements for Microsoft  DirectPlay&reg; are primarily performance enhancements.</p>
+
+<p>To find out more about the new features in DirectX, see <A HREF="../Intro/DX8WhatsNew.htm">What's New in DirectX 8.1.</A>
+
+<H2>New Features for DirectPlay 8.0</h2>
+
+<P>The networking component of DirectX has undergone a major revision. DirectPlay introduces a new set of interfaces that enable games to have more direct access to the hardware, providing better performance.</P>
+
+<P>The following list describes some of the new DirectPlay features.
+
+<devlang value="cpp">
+<DL>
+<DT><B>Interfaces have been completely rewritten.</B></DT>
+
+<DD>The complexity of creating a networked application has been dramatically simplified by separating the interfaces for creating peer-to-peer and client/server sessions. The interfaces for creating DirectPlay transport sessions, which are defined in the Dplay8.h header file, are now:
+
+<DL>
+<DT><A HREF="CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm"><B>IDirectPlay8Peer</B></A></DT>
+
+<DD>Provides methods for creating peer-to-peer sessions.</DD>
+
+<DT><A HREF="CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client.htm"><B>IDirectPlay8Client</B></A></DT>
+
+<DD>Provides methods for creating the client-side portion of a client/server application.</DD>
+
+<DT><A HREF="CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server.htm"><B>IDirectPlay8Server</B></A></DT>
+
+<DD>Provides methods for creating the server-side portion of a client/server application.</DD>
+</dl>
+</DD>
+
+<DT><B>Lobbying is now independent from the rest of DirectPlay.</B></DT>
+
+<DD>DirectPlay has removed the requirement that a lobby client work only with a DirectPlay application. This will allow either the lobby service provider or the application to implement DirectPlay independently. Lobby implementation is now separated into two simplified interfaces that are defined in the Dplobby8.h header file. 
+<dl>
+
+<DT><A HREF="CPP_Ref/Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient.htm"><B>IDirectPlay8LobbyClient</B></A></DT>
+
+<DD>This interface is used to manage a lobby client and for enumerating and launching lobby-aware applications.</DD>
+
+<DT><A HREF="CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication.htm"><B>IDirectPlay8LobbiedApplication</B></A></DT>
+
+<DD>This interface is used to register a lobby launchable application with the system so it can be lobby launched. It also is used to get the connection information from the lobby to enable game launching without querying the user.</DD>
+</dl>
+</dd>
+
+
+<DT><B>Voice transmission has been added.</B></DT>
+
+<DD>DirectPlay Voice provides a set of interfaces to add real-time voice communication to an application. The following interfaces are defined in the Dvoice.h header file.
+
+<dl>
+<DT><A HREF="CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient.htm"><B>IDirectPlayVoiceClient</B></A></DT>
+
+<DD>Provides methods to create and manage clients in a DirectPlay Voice session.</DD>
+
+<DT><A HREF="CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver.htm"><B>IDirectPlayVoiceServer</B></A></DT>
+
+<DD>Provides methods to host and manage a DirectPlay Voice session.</DD>
+
+<DT><A HREF="CPP_Ref/Ifaces/IDirectPlayVoiceTest/idirectplayvoicetest.htm"><B>IDirectPlayVoiceTest</B></A></DT>
+
+<DD>Used to test DirectPlay Voice audio configurations.</DD>
+</dl>
+</dd>
+
+
+<DT><B>Addressing information has moved from GUID-based data to URL-based data format.</B></DT>
+
+<DD>Previous versions of DirectPlay used binary chunks of data with GUID addresses that were difficult to implement and that humans could not read. In DirectX 8.1, DirectPlay introduces the representation of addresses in URL format. A set of interfaces, defined in Dpaddr.h, is used to create and manipulate the new addressing format.
+
+<DL>
+<DT><A HREF="CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address.htm"><B>IDirectPlay8Address</B></A></DT>
+
+<DD>Provides generic addressing methods used to create and manipulate DirectPlay addresses.</DD>
+
+<DT><A HREF="CPP_Ref/Ifaces/IDirectPlay8AddressIP/idirectplay8addressip.htm"><B>IDirectPlay8AddressIP</B></A></DT>
+
+<DD>Provides IP provider-specific addressing services.</DD>
+</DL>
+</DD>
+
+<DT><B>Higher scalability and better memory management have been added.</B></DT>
+
+<DD>Increases in consumer bandwidth have dramatically affected network game design and implementation. Improved DirectPlay thread-pool management makes it easier to for the developer to design scalable, more robust applications that can support massive multiplayer online applications.</DD>
+
+<DT><B>Better support for firewalls and network address translators has been added.</B></DT>
+<DD>Writing network games that traverse <a href="Understand/Networking/nats.htm">network address translators</a> (NATs), firewalls, and other Internet connection sharing (ICS) methods can be difficult, particularly for non-guaranteed (UDP) traffic. Because DirectPlay 8.1 has been developed with these issues in mind, it will support NAT solutions where possible. The DirectPlay 8 TCP/IP service provider uses a single, developer-selectable UDP port for game data, making it possible to configure firewalls and NATs appropriately. Additionally, DirectPlay makes use of UDP so that, for client/server games, clients behind some NATs will be able to connect to games without additional configuration.</DD>
+
+<DT><B>Tutorials have been added.</B></DT>
+<DD>Step-by-step instructions for creating multiplayer games are now included in the SDK. The tutorials cover how to create peer-to-peer and client/server applications, as well as how to add voice communications and add lobby launching to your application.  See <a href="CPP_Tut/PlayCPPTutorials.htm">DirectPlay C/C++ Tutorials</a>.</DD>
+
+<DT><B>Test your application under a variety of network conditions with DP8Sim</b></DT>
+<DD>You can now use a network simulator tool, <a href="Using/TestingNetworkPerformance.htm">DP8Sim</a>, to help you predict how your application will perform under network conditions such as high latency or packet loss.  DP8Sim is a simulated TCP/IP service provider applied on top of your existing network characteristics.  A simple user interface (UI) allows you to easily change the simulated network settings and monitor your application's performance.</DD>
+</dl>
+</devlang>
+
+ 
+
+
+</BODY>
+</HTML>

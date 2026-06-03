@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Alpha Blending</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="alphablending"></A><SUP></SUP>Alpha Blending</H3>
+
+<P>This article describes alpha blending in Microsoft® DirectShow® Editing Services (DES).</P>
+
+<P>Alpha measures the transparency of a pixel or image. In 32-bit uncompressed RGB video, four components define each pixel: an alpha channel (A) and three color components (RGB). A pixel with an alpha value of zero is completely transparent. A pixel with an alpha value of 255 is opaque. Between these values, the pixel has various degrees of transparency.</P>
+
+<P>DirectShow defines two media types for 32-bit RGB video:
+
+<UL type=disc>
+	<LI>MEDIASUBTYPE_ARGB32: The video is 32-bit RGB with a valid alpha channel.</LI>
+
+	<LI>MEDIASUBTYPE_RGB32: Pixels are 32 bits, but the alpha channel is not necessarily valid.</LI>
+</UL>
+
+<P>To perform alpha blending in DES, set the video group's uncompressed media type to MEDIASUBTYPE_ARGB32. In C++, call the <A HREF="iamtimelinegroupsetmediatype.htm"><B>IAMTimelineGroup::SetMediaType</B></A> method. In the XTL format, setting the <A HREF="bitdepthattribute.htm"><B>bitdepth</B></A> attribute of the <A HREF="groupelement.htm"><B>group</B></A> element to 32 accomplishes this as well. </P>
+
+<P>Next, you need video data that contains an alpha channel. There are several options: 
+
+<UL type=disc>
+	<LI>You can use an AVI file that already has 32-bit RGB video with alpha data. Currently, alpha is not supported for MPEG or Microsoft® Windows Media™ Format (WMF) source files.</LI>
+
+	<LI>DES supports 32-bit bitmap (.bmp) and Targa (.tga) files with alpha data.</LI>
+
+	<LI>You can write a custom source filter that creates 32-bit RGB data with alpha. The output media type must be MEDIASUBTYPE_ARGB32. Use the filter as the subobject in a timeline source object.</LI>
+</UL>
+
+<P>If your video source does not have alpha, you can use an effect that creates alpha data. The <A HREF="alphasettereffect.htm">Alpha Setter Effect</A> sets the alpha channel for the entire image to a constant value. To vary the alpha over time, use the <A HREF="ipropertysetterinterface.htm"><B>IPropertySetter</B></A> interface with the Alpha Setter Effect. The original source does not have to be 32 bits, as long as the group's uncompressed media type is MEDIASUBTYPE_ARGB32. You can also create your own custom Microsoft® DirectX® Transform effect that creates alpha data.</P>
+
+<P>Finally, pass the video to an effect or transition that performs alpha blending. The <A HREF="compositortransition.htm">Compositor Transition</A> and the <A HREF="smptewipetransition.htm">SMPTE Wipe Transition</A> both perform alpha blending. The <A HREF="keytransition.htm">Key Transition</A> can key by alpha value. Some third-party DirectX Transform objects also support alpha blending.</P>
+
+<P>The following sample XTL project performs alpha blending:</P>
+
+<PRE class=syntax><CODE>&lt;timeline&gt;
+&lt;group type="video" bitdepth="32" width="320" height="240"&gt;
+&lt;track&gt;
+  &lt;clip start="0" stop="6" src="c:\Example.avi" /&gt;
+&lt;/track&gt;
+&lt;track&gt;
+  &lt;clip start="0" stop="6" src="c:\Example2.avi"&gt;
+    &lt;!-- Alpha Setter effect. --&gt;
+    &lt;effect clsid="{506D89AE-909A-44f7-9444-ABD575896E35}" start="0" stop="6"&gt;
+      &lt;param name="alpha" value="255"&gt;
+        &lt;linear time="6" value="0" /&gt;
+      &lt;/param&gt;
+    &lt;/effect&gt;
+  &lt;/clip&gt;
+  &lt;!-- Key transition, with alpha keying. --&gt;
+  &lt;transition clsid="{C5B19592-145E-11d3-9F04-006008039E37}" start="0" stop="6"&gt;
+    &lt;param name="KeyType" value="3" /&gt;  
+  &lt;/transition&gt;
+&lt;/track&gt;
+&lt;/group&gt;
+&lt;/timeline&gt;
+</CODE></PRE>
+
+</BODY>
+</HTML>

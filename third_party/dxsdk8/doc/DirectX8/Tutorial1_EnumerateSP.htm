@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Tutorial 1: Creating a DirectPlay Object and Enumerating Service Providers</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_tutorial1_play"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0">
+
+<TABLE CLASS="buttonbarshade" CELLSPACING=0>
+<TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+
+<h2><A NAME="_dx_tutorial1_play"></A>Tutorial 1: Creating a DirectPlay Object and Enumerating Service Providers</h2>
+<p>This series of tutorials demonstrate how to implement a simple peer-to-peer multiplayer game using Microsoft&reg; DirectPlay&reg; 8.1. This tutorial outlines the initial steps: creating a DirectPlay object and enumerating the available network service providers. Subsequent tutorials build on this foundation to take you through the key steps needed to construct a simple peer-to-peer console application. Much of the information in these tutorials can also be applied to client/server applications. The complete sample code for this tutorial is included with the Microsoft&reg; DirectX&reg; Software Development Kit (SDK) and can be found at (SDK root)\Samples\Multimedia\DirectPlay\Tutorials\Tut01_EnumSP.</p>
+
+<p>For a general discussion of peer-to-peer applications, see<a href="../Understand/PeerToPeer/P2PSessions.htm">Peer-to-Peer Sessions</a>.</p>
+
+<ul>
+<li><a href="#Users_Guide">User's Guide</a></li>
+<li><a href="#Creating _a_DirectPlay_Peer_Object">Creating a DirectPlay Peer Object</a></li>
+<li><a href="#Selecting_a _Service_Provider">Enumerating Service Providers</a></li>
+<li><a href="#Terminating_a_DirectPlay_Application">Terminating a DirectPlay Application</a></li>
+</ul>
+
+<p><B>Note</B>&nbsp;&nbsp;The error handling code for the examples in this document has been deleted for clarity. See the tutorial sample for a complete version of the code.</p>
+
+<h3><a name="Users_Guide">User's Guide</a></h3>
+<p>When you run this tutorial sample, a Microsoft&reg; MS-DOS&reg; command window opens and the application prints the service providers found on your computer.  To end the tutorial, press any key.</p>
+
+<h3><a name="Creating _a_DirectPlay_Peer_Object">Creating a DirectPlay Peer Object</a></h3>
+
+<p>One of the first things a peer-to-peer application must do is create and initialize a DirectPlay peer object (CLSID_DirectPlay8Peer). To create a DirectPlay peer object, call <b>CoCreateInstance</b>, and request a pointer to an <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm">IDirectPlay8Peer</a> interface. All of your subsequent interaction with DirectPlay and your fellow players will be through this interface.</p>
+
+<p>Once you have created the peer object, you must initialize it by calling the <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_initialize.htm">IDirectPlay8Peer::Initialize</a> method. This method takes three parameters:</p>
+
+<ul>
+<li>A player context value</li>
+<li>A pointer to your callback message handling function</li>
+<li>A flag</li>
+</ul>
+
+<p>The message handler is a key part of a DirectPlay application. You communicate with DirectPlay by calling methods on a DirectPlay interface. DirectPlay in turn communicates with your application by sending messages to your message handler, much like Microsoft&reg; Windows&reg; sends messages to a window procedure. See <a href="../Understand/Callbacks/CallbackAndMultithreading.htm">DirectPlay Callback Functions and Multithreading Issues</a> for details on how to implement a message handler. </p>
+
+<P>The player context value is an application defined value that is returned each time a message is sent to your message handler. See <a href="../Using/ContextValues/PlayerContextValue.htm">Using Player Context Values</a> for a discussion of how to handle player context values.</p>
+
+<p>There is only one flag value that can be set, DPNINITIALIZE_DISABLEPARAMVAL. Setting this flag disables parameter validation for all DirectPlay methods. While setting this flag improves your application's performance, you should only do so with an application that has been thoroughly tested.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to create and initialize a DirectPlay peer object.</p>
+
+<pre>
+#include &lt;dplay8.h&gt;
+.
+.
+.
+// Create the IDirectPlay8Peer Object
+   hr = CoCreateInstance( CLSID_DirectPlay8Peer, NULL, 
+                                       CLSCTX_INPROC_SERVER,
+                                       IID_IDirectPlay8Peer, 
+                                       (LPVOID*) &amp;g_pDP);
+    
+// Initialize DirectPlay
+   hr = g_pDP->Initialize(NULL, DirectPlayMessageHandler, 0);
+
+</pre>
+
+<h3><a name="Selecting_a _Service_Provider">Enumerating Service Providers</a></h3>
+
+<P>DirectPlay is an application programming interface (API) that allows game players to easily connect with each other and exchange messages, regardless of the underlying transport protocol. It enables you to use one or more service providers when hosting, connecting to, or enumerating sessions. To determine which service providers are available on your system, DirectPlay allows your application to enumerate your system's valid installed service providers as well as their adapters.</p>
+
+<p>To enumerate your service providers, call <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_enumserviceproviders.htm">IDirectPlay8Peer::EnumServiceProviders</a>. This method fills an application-supplied buffer with information about the valid service providers on your system.  As you do not know the minimum size of the buffer prior to calling this method, you should call it twice. The first time, specify a zero-length buffer and the method returns the required size. Use this size value in your second method call and DirectPlay fills the buffer with valid data. See <a href="../Using/Enums/UsingDPEnums.htm">Using DirectPlay Enumerations</a> for further information on DirectPlay enumeration.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to enumerate available service providers.</p>
+
+<pre>
+    DPN_SERVICE_PROVIDER_INFO*  pdnSPInfo       = NULL;
+    DPN_SERVICE_PROVIDER_INFO*  pdnSPInfoEnum   = NULL;
+    DWORD                       dwItems         = 0;
+    DWORD                       dwSize          = 0;
+    DWORD                       i;
+
+    // Determine the required buffer size
+    hr = g_pDP->EnumServiceProviders(NULL, NULL, NULL, &amp;dwSize, &amp;dwItems, 0);
+
+     pdnSPInfo = (DPN_SERVICE_PROVIDER_INFO*) new BYTE[dwSize];
+    
+    //Fill the buffer with service provider information
+    hr = g_pDP->EnumServiceProviders(NULL, NULL, pdnSPInfo, &amp;dwSize, &amp;dwItems, 0)
+
+    // Print the provider descriptions
+    pdnSPInfoEnum = pdnSPInfo;
+    for (i = 0; i &lt; dwItems; i++)
+    {
+        printf("Found Service Provider:  %S\n", pdnSPInfoEnum->pwszName);
+        pdnSPInfoEnum++;
+    }
+
+</pre>
+
+<h3><a name="Terminating_a_DirectPlay_Application">Terminating a DirectPlay Application</a></h3>
+
+<p>If a DirectPlay peer object was successfully initialized by calling <b>IDirectPlay8Peer::Initialize</b>, it should be closed by calling IDirectPlay8Peer::Close. You should then release all active objects before terminating the application. A DirectPlay object can be reused once it has been closed, provided that it is re-initialized by calling IDirectPlay8Peer::Initialize.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to close and release DirectPlay objects.</p>
+<pre>
+
+hr = g_pDP->Close(0); 
+
+g_pDP->Release();
+g_pDP = NULL;
+
+</pre>
+
+</body>
+</html>

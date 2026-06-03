@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPL_MSGID_SESSION_STATUS</TITLE>
+<META NAME="MS-HAID" CONTENT="dpl_msgid_session_status_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpl_msgid_session_status_dplay"></A>DPL_MSGID_SESSION_STATUS</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; generates the DPL_MSGID_SESSION_STATUS message when the session has been updated with a call to the <A HREF="../Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_updatestatus.htm"><B>IDirectPlay8LobbiedApplication::UpdateStatus</B></A> method.</P>
+
+<H1><A NAME="dpl_message_session_status_dplay"></A>DPL_MESSAGE_SESSION_STATUS</H1>
+
+<P>The <B>DPL_MESSAGE_SESSION_STATUS</B> structure contains information for the DPL_MSGID_SESSION_STATUS system message. </P>
+
+<PRE class=syntax>typedef struct _DPL_MESSAGE_SESSION_STATUS{
+    DWORD dwSize;
+    DPNHANDLE hSender;
+    DWORD dwStatus;
+    PVOID pvConnectionContext;
+} DPL_MESSAGE_SESSION_STATUS, *PDPL_MESSAGE_SESSION_STATUS;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of the <B>DPL_MESSAGE_SESSION_STATUS</B> message structure. The application must set this member before it uses the structure.</DD>
+
+<DT><B>hSender</B></DT>
+
+<DD>The handle of the application that sent the status update message.</DD>
+
+<DT><B>dwStatus</B></DT>
+
+<DD>Updated status of the session. This member can be set to one of the following values.
+
+<DL>
+<DT>DPLSESSION_CONNECTED</DT>
+
+<DD>The lobbied application is currently connected to a session.</DD>
+
+<DT>DPLSESSION_COULDNOTCONNECT</DT>
+
+<DD>The lobbied application could not connect to the session.</DD>
+
+<DT>DPLSESSION_DISCONNECTED</DT>
+
+<DD>The lobbied application is currently disconnected from the session.</DD>
+
+<DT>DPLSESSION_TERMINATED</DT>
+
+<DD>The connection between session host and the lobbied application has been terminated.</DD>
+
+<DT>DPLSESSION_HOSTMIGRATED</DT>
+
+<DD>The host of a peer-to-peer session has migrated. The local client is not the new host.</DD>
+
+<DT>DPLSESSION_HOSTMIGRATEDHERE</DT>
+
+<DD>The host of a peer-to-peer session has migrated. The local client is the new host.</DD>
+</DL>
+
+<DT><B>pvConnectionContext</B></DT>
+
+<DD>Context value that has been set for the connection.
+</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DPN_OK.</p>
+<H4>Remarks</H4>
+
+<P>For lobbied applications, the context value is set through the <B>pvConnectionContext</B> member of the <A HREF="dpl_msgid_connect.htm#dpl_message_connect_dplay"><B>DPL_MESSAGE_CONNECT</B></A> message structure. When your message handler receives this message, whatever you set this member to before returning will be the context value for that connection. </P>
+
+<P>For lobby clients, the <I>pvConnectionContext</I> in the <A HREF="../Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient_connectapplication.htm"><B>IDirectPlay8LobbyClient::ConnectApplication</B></A> method will be used as the connection's context value if the connection is successful. </P>
+
+<P>Context values are not shared between lobby client and lobbied application. For example, if you set your context value for a lobby connection in your <B>IDirectPlay8LobbyClient</B> interface to pointer A and in your <B>IDirectPlay8LobbiedApplication</B> interface you set it to pointer B, indications in your <B>IDirectPlay8LobbyClient</B> interface will have pointer A as their context value and in your <B>IDirectPlay8LobbiedApplication</B> interface pointer B will be the context value. </P>
+
+<P>You can also set your context values to NULL if you do not want to use this feature. </P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplobby8.h.
+
+</BODY>
+</HTML>

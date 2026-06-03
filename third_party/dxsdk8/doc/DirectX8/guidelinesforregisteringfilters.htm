@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Guidelines for Registering Filters</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="guidelinesforregisteringfilters"></A><SUP></SUP>Guidelines for Registering Filters</H3>
+
+<P>The filter registry information determines how the Filter Graph Manager functions during <A HREF="intelligentconnect.htm">Intelligent Connect</A>. Thus, it affects every application written for DirectShow, not just the ones that will use your filter. You should make sure that your filter behaves correctly, by following these guidelines.
+
+<OL>
+	<LI>Do you need the filter data in the registry? For many custom filters, there is no reason to make the filter visible to the Filter Mapper or the System Device Enumerator. As long as you register the DLL, your application can create the filter using <B>CoCreateInstance</B>. In that case, simply omit the <A HREF="amoviesetup_filterstructure.htm"><B>AMOVIESETUP_FILTER</B></A> structure from the factory template. (One drawback is that your filter will not be visible in GraphEdit. To get around this, you can create a private "Testing" category using the <A HREF="ifiltermapper2createcategory.htm"><B>IFilterMapper2::CreateCategory</B></A> method. You should only do this for debug builds.)</LI>
+
+	<LI>Choose the correct filter category. The default “DirectShow Filters” category is for general purpose filters. Whenever appropriate, register your filter in a more specific category. When <B>IFilterMapper2</B> searches for a filter, it ignores any category whose merit is MERIT_DO_NOT_USE or less. Categories not intended for normal playback have low merit.</LI>
+
+	<LI>Avoid specifying MEDIATYPE_None, MEDIASUBTYPE_None, or GUID_NULL in the <A HREF="amoviesetup_mediatypestructure.htm"><B>AMOVIESETUP_MEDIATYPE</B></A> information for a pin. <B>IFilterMapper2</B> treats these as wildcards, which can slow the graph-building process. </LI>
+
+	<LI>Choose the lowest merit value possible. Here are some guidelines:
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Type of filter</B></TD>
+<TD class=blue width=50%><B>Recommended merit</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Default renderer</TD>
+<TD width=50%>MERIT_PREFERRED. For standard media types, however, a custom renderer should never be the default.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Non-default renderer</TD>
+<TD width=50%>MERIT_DO_NOT_USE or MERIT_UNLIKELY</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Mux</TD>
+<TD width=50%>MERIT_DO_NOT_USE</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Decoder</TD>
+<TD width=50%>MERIT_NORMAL</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Spitter, parser</TD>
+<TD width=50%>MERIT_NORMAL or lower</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Special purpose filter; any filter that is created directly by the application</TD>
+<TD width=50%>MERIT_DO_NOT_USE</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Capture</TD>
+<TD width=50%>MERIT_DO_NOT_USE</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>"Fallback" filter; for example, the <A HREF="colorspaceconverterfilter.htm">Color Space Converter Filter</A></TD>
+<TD width=50%>MERIT_UNLIKELY</TD>
+</TR>
+</TABLE><BR>
+
+<P class=tl>If you are giving a filter a merit of MERIT_DO_NOT_USE, consider whether you need to register the filter information. (See item 1 at the top of this list.)</P></LI>
+
+	<LI>Do not register a filter in the "DirectShow Filters" category that accepts 24-bit RGB. Your filter will interfere with the Color Space Converter filter. </LI>
+</OL>
+
+</BODY>
+</HTML>

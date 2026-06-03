@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+<HEAD>
+    <TITLE>IDirect3DBaseTexture8::SetLOD</TITLE>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <META NAME="MS-HAID" CONTENT="idirect3dbasetexture8_setlod_graphics"></META>
+    <META NAME="MS-HKWD" CONTENT="SetLOD (IDirect3DBaseTexture8) [C++]">
+    <SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H1><A NAME="idirect3dbasetexture8_setlod_graphics"></A>IDirect3DBaseTexture8::SetLOD</H1>
+
+<P>Sets the most detailed level of detail (LOD) for a managed texture. </P>
+
+<PRE class=syntax><B>DWORD</B> <B>SetLOD(</B>
+<B>  DWORD</B><I> LODNew</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>LODNew</I></DT>
+<DD>[in] Most detailed LOD value to set for the mipmap chain.</DD>
+</DL>
+
+<H4>Return Values</H4>
+<P>A <B>DWORD</B> value, clamped to the maximum LOD value (one less than the total number of levels). Subsequent calls to this method will return the clamped value, not the LOD value that was previously set.</P>
+
+<H4>Applies To</H4>
+<P>This method applies to the following interfaces, which inherit from <A HREF="idirect3dbasetexture8.htm"><B>IDirect3DBaseTexture8</B></A>.
+
+<UL>
+	<LI><A HREF="../IDirect3DCubeTexture8/idirect3dcubetexture8.htm"><B>IDirect3DCubeTexture8</B></A></LI>
+	<LI><A HREF="../IDirect3DTexture8/idirect3dtexture8.htm"><B>IDirect3DTexture8</B></A></LI>
+	<LI><A HREF="../IDirect3DVolumeTexture8/idirect3dvolumetexture8.htm"><B>IDirect3DVolumeTexture8</B></A></LI>
+</UL>
+
+<H4>Remarks</H4>
+<P><B>SetLOD</B> is used for LOD control of managed textures. This method returns 0 on nonmanaged textures.</P>
+
+<P><B>SetLOD</B> communicates to the Microsoft&reg; Direct3D&reg; texture manager the most detailed mipmap in the chain that should be loaded into local video memory. For example, in a five-level mipmap chain, setting <I>LODNew </I>to 2 indicates that the texture manager should load only mipmap levels 2 through 4 into local video memory at any given time. </P>
+
+<P>More specifically, if the texture was created with the dimensions of 256&times;256, setting the most detailed level to 0 indicates that 256&times;256 is the largest mipmap available, setting the most detailed level to 1 indicates that 128&times;128 is the largest mipmap available, and so on, up to the most detailed mip level (the smallest texture size) for the chain.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+<H4>See Also</H4>
+<P><A HREF="getlod.htm"><B>IDirect3DBaseTexture8::GetLOD</B></A></P>
+
+</BODY>
+</HTML>

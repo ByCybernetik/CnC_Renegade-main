@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 5. Process Output</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="step5processoutput"></A><SUP></SUP>Step 5. Process Output</H3>
+
+<P>Whereas the <B>ProcessInput</B> method delivers one input buffer at a time, the <A HREF="imediaobjectprocessoutput.htm"><B>ProcessOutput</B></A> method generates output for all the output streams at once. The application passes an array of <A HREF="dmo_output_data_bufferstructure.htm"><B>DMO_OUTPUT_DATA_BUFFER</B></A> structures, with one structure for every output stream. The structure contains a pointer to an output buffer (allocated by the application) and various fields that are filled in by the DMO.</P>
+
+<P>In the <B>ProcessOutput</B> method, the DMO generates as much data as possible, given the size of the output buffers. If it fills an output buffer before it processes all of the data, it sets the DMO_OUTPUT_DATA_BUFFERF_INCOMPLETE flag in the structure's <B>dwStatus</B> member. When the method returns, check each structure for this flag. If the flag is present, call <B>ProcessOutput</B> again.</P>
+
+<P>After streaming begins, the DMO can always accept input, or produce output, or both. Therefore, either <B>GetInputStatus</B> returns the DMO_INPUT_STATUSF_ACCEPT_DATA flag, or <B>ProcessOutput</B> returns the DMO_OUTPUT_DATA_BUFFERF_INCOMPLETE flag. The application keeps data flowing by testing for these flags and calling <B>ProcessInput</B> or <B>ProcessOutput</B>.</P>
+
+</BODY>
+</HTML>

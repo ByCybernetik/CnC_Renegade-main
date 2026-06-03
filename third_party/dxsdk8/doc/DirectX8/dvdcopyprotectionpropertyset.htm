@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVD Copy Protection Property Set</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dvdcopyprotectionpropertyset"></A><SUP></SUP>DVD Copy Protection Property Set</H1>
+
+<P>The DVD Copy Protection property set provides authentication of copy protection information from hardware or software decrypters. Use this property set to prevent unauthorized copying from prerecorded DVD-Video. </P>
+
+<P>Microsoft provides software that facilitates the authentication process required by the encryption scheme, thus enabling a DVD-ROM drive to authenticate and transfer keys with a DVD decrypter. Microsoft has no current plans to ship a DVD decrypter and, instead, is providing operating system code that will act as the agent to enable authentication of either hardware or software decrypters. </P>
+
+<P>The DVD navigator initiates and controls the key exchange process. The DVD minidriver needs only to implement the following properties. Other components handle the rest. </P>
+
+<P>Each DVD input stream will receive copy protection properties. This is true even if the same hardware controls all DVD streams. </P>
+
+<P>The following information presents the necessary constants and data types to use for this property set in calls to <A HREF="ikspropertysetinterface.htm"><B>IKsPropertySet</B></A> methods. It provides values for the <B>GUID</B> (<I>guidPropSet</I>), property ID (<I>dwPropID</I>), and property data type (<I>pPropData</I>) parameters. </P>
+
+<P>Property Set GUID: AM_KSPROPSETID_CopyProt </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Property ID</B></TD>
+<TD class=blue width=50%><B>Data type used by the specified property</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_PROPERTY_COPY_MACROVISION</TD>
+<TD width=50%><A HREF="am_copy_macrovision.htm"><B>AM_COPY_MACROVISION</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_PROPERTY_DVDCOPY_CHLG_KEY</TD>
+<TD width=50%><A HREF="am_dvdcopy_chlgkey.htm"><B>AM_DVDCOPY_CHLGKEY</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_PROPERTY_DVDCOPY_DEC_KEY2</TD>
+<TD width=50%><A HREF="am_dvdcopy_buskey.htm"><B>AM_DVDCOPY_BUSKEY</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_PROPERTY_DVDCOPY_DISC_KEY</TD>
+<TD width=50%><A HREF="am_dvdcopy_disckey.htm"><B>AM_DVDCOPY_DISCKEY</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_PROPERTY_DVDCOPY_DVD_KEY1</TD>
+<TD width=50%><A HREF="am_dvdcopy_buskey.htm"><B>AM_DVDCOPY_BUSKEY</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_PROPERTY_DVDCOPY_REGION</TD>
+<TD width=50%>The DVD_REGION structure. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_PROPERTY_DVDCOPY_SET_COPY_STATE</TD>
+<TD width=50%><A HREF="am_dvdcopy_set_copy_state.htm"><B>AM_DVDCOPY_SET_COPY_STATE</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_PROPERTY_DVDCOPY_TITLE_KEY</TD>
+<TD width=50%><A HREF="am_dvdcopy_titlekey.htm"><B>AM_DVDCOPY_TITLEKEY</B></A> </TD>
+</TR>
+</TABLE><BR>
+
+<P>The following list provides the DVD Copy Protection property IDs and descriptions. </P>
+
+<P>AM_PROPERTY_COPY_MACROVISION </P>
+
+<P class=indent>This is a set-only property. This property sets the Macrovision level for the NTSC encoder on the output end of the receiving pin. </P>
+
+<P>AM_PROPERTY_DVDCOPY_CHLG_KEY </P>
+
+<P class=indent>Both get and set operations are supported on this property. A get operation requests the decoder to provide its bus challenge key. A set operation provides the decoder with the bus challenge key from the DVD drive. The data passed in this property will be a structure of type <A HREF="am_dvdcopy_chlgkey.htm"><B>AM_DVDCOPY_CHLGKEY</B></A>. </P>
+
+<P>AM_PROPERTY_DVDCOPY_DEC_KEY2 </P>
+
+<P class=indent>This is a get-only property. This property requests that the decoder's bus key 2 be transferred to the DVD drive. The data passed will be a structure of type <A HREF="am_dvdcopy_buskey.htm"><B>AM_DVDCOPY_BUSKEY</B></A>. </P>
+
+<P>AM_PROPERTY_DVDCOPY_DISC_KEY </P>
+
+<P class=indent>Set-only property. This provides disc key. The key is a structure of type <A HREF="am_dvdcopy_disckey.htm"><B>AM_DVDCOPY_DISCKEY</B></A>. </P>
+
+<P>AM_PROPERTY_DVDCOPY_DVD_KEY1 </P>
+
+<P class=indent>This is a set-only property. This property provides the DVD drive bus key 1 to the decoder. The data passed will be a structure of type <A HREF="am_dvdcopy_buskey.htm"><B>AM_DVDCOPY_BUSKEY</B></A>. </P>
+
+<P>AM_PROPERTY_DVDCOPY_SET_COPY_STATE </P>
+
+<P class=indent>Both get and set are supported on this property. Get is called first to determine if authentication is required. The set properties are indications as to which phase of copy protection negotiation the filter is entering. The data passed will be a structure of type <A HREF="am_dvdcopy_set_copy_state.htm"><B>AM_DVDCOPY_SET_COPY_STATE</B></A>. </P>
+
+<P>AM_PROPERTY_DVDCOPY_REGION </P>
+
+<P class=indent>Region code requests the region definition that the decoder is allowed to play in as defined by the DVD consortium. This region is defined by the following structure: </P>
+
+<PRE class=syntax><CODE>typedef struct _DVD_REGION {
+   UCHAR CopySystem;   //specifies whether the disk is copy protected
+   UCHAR RegionData;    //information about the region from decoder
+   UCHAR SystemRegion;  //information about region from DVD drive
+   UCHAR Reserved; //reserved
+} DVD_REGION, *PDVD_REGION;</CODE></PRE>
+
+<P>AM_PROPERTY_DVDCOPY_TITLE_KEY </P>
+
+<P class=indent>This is a set-only property. This provides title key from current content. The key is a structure of type <A HREF="am_dvdcopy_titlekey.htm"><B>AM_DVDCOPY_TITLEKEY</B></A>. </P>
+
+<P>Use the <A HREF="ikspropertysetinterface.htm"><B>IKsPropertySet</B></A> interface to set, retrieve, and query for support of these properties. </P>
+
+<P>This property set uses the following data types. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Data type</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="am_copy_macrovision.htm"><B>AM_COPY_MACROVISION</B></A> </TD>
+<TD width=50%>Macrovision level for the NTSC encoder. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="am_copy_macrovision_level.htm"><B>AM_COPY_MACROVISION_LEVEL</B></A> </TD>
+<TD width=50%>Macrovision level. The <A HREF="am_copy_macrovision.htm"><B>AM_COPY_MACROVISION</B></A> structure uses this data type. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="am_dvdcopy_buskey.htm"><B>AM_DVDCOPY_BUSKEY</B></A> </TD>
+<TD width=50%>DVD bus key. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="am_dvdcopy_chlgkey.htm"><B>AM_DVDCOPY_CHLGKEY</B></A> </TD>
+<TD width=50%>DVD challenge key. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="am_dvdcopy_disckey.htm"><B>AM_DVDCOPY_DISCKEY</B></A> </TD>
+<TD width=50%>DVD disc key. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="am_dvdcopy_set_copy_state.htm"><B>AM_DVDCOPY_SET_COPY_STATE</B></A> </TD>
+<TD width=50%>Determines the copy protection state of the filter. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="am_dvdcopystate.htm"><B>AM_DVDCOPYSTATE</B></A> </TD>
+<TD width=50%>Copy protection state. The <A HREF="am_dvdcopy_set_copy_state.htm"><B>AM_DVDCOPY_SET_COPY_STATE</B></A> structure uses this data type. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="am_dvdcopy_titlekey.htm"><B>AM_DVDCOPY_TITLEKEY</B></A> </TD>
+<TD width=50%>DVD title key from the current content. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

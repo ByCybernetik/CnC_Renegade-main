@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::Pause</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserendererpause"></A><SUP></SUP>CBaseRenderer::Pause</H3>
+
+<P>The <B>Pause</B> method pauses the filter.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>HRESULT Pause(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>The transition is complete.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE </TD>
+<TD width=50%>Transition is not complete.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method overrides the <A HREF="cbasefilterpause.htm"><B>CBaseFilter::Pause</B></A> method. It performs the following steps:
+
+<UL type=disc>
+	<LI>Calls the <B>CBaseFilter::Pause</B> method.</LI>
+
+	<LI>Commits the allocator. (See <A HREF="imemallocatorcommit.htm"><B>IMemAllocator::Commit</B></A>.) </LI>
+
+	<LI>If the previous state was stopped, the filter releases any sample it is holding. (The sample is no longer valid.)</LI>
+
+	<LI>Calls the <A HREF="cbaserenderercompletestatechange.htm"><B>CBaseRenderer::CompleteStateChange</B></A> method and returns the value.</LI>
+</UL>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

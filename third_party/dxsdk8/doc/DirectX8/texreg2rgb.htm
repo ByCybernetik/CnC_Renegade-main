@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>texreg2rgb</TITLE>
+<META NAME="MS-HAID" CONTENT="texreg2rgb_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+<META NAME="MS-HKWD" CONTENT="texreg2rgb">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.2 and 1.3</B>)</TD></TR>
+</TABLE>
+<H1><A NAME="texreg2rgb_graphics"></A>texreg2rgb</H1>
+
+<P>Interprets the red, green, and blue (RGB) color components of the source register as texture address data in order to sample the texture at the stage corresponding to the destination register number. The result is stored in the destination register.</P>
+
+<PRE class=syntax>
+texreg2rgb dest, src
+</PRE>
+
+<H4>Registers</H4>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Argument</TH> <TH ROWSPAN=2>Description</TH> <TH COLSPAN=4>Registers</TH><TH ROWSPAN=2>Version</TH></TR>
+
+<TR><TH>v<sub>n</sub></TH> <TH>c<sub>n</sub></TH> <TH>t<sub>n</sub></TH> <TH>r<sub>n</sub></TH> </TR>
+
+<TR> <TD>dest</TD> <TD>Destination register</TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD> </TD> <TD>1.2, 1.3</TD></TR>
+<TR> <TD>src</TD> <TD>Source register</TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD> </TD> <TD>1.2, 1.3</TD></TR>
+</TABLE>
+
+<H4>Remarks</H4>
+
+
+<p>This instruction is useful for color-space remapping operations. It supports two-dimensional (2-D) and three-dimensional (3-D) coordinates. It can be used just like the <A HREF="texreg2ar.htm"><B>texreg2ar</B></A> or <A HREF="texreg2gb.htm"><B>texreg2gb</B></A> to remap 2-D data. However, this instruction also supports 3-D data so it can be used with cube maps and 3-D volume textures.</P>
+
+<pre>
+// Here is an example of the sequence the instruction follows.
+tex t(n)
+texreg2rgb t(m), t(n)     where m > n
+</pre>
+
+<p>Here is more detail about how the remapping is accomplished.</p>
+<pre>
+// The first instruction loads the texture color (RGBA) into register tn.
+tex tn 
+
+// The second instruction remaps the color.
+t(m)<sub>RGB</sub> = TextureSample(stage m)<sub>RGB</sub> using t(n)<sub>RGB</sub> as coordinates.
+</pre>
+
+
+
+
+</BODY>
+</HTML>

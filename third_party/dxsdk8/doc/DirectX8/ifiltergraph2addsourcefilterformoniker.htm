@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IFilterGraph2::AddSourceFilterForMoniker</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ifiltergraph2addsourcefilterformoniker"></A><SUP></SUP>IFilterGraph2::AddSourceFilterForMoniker</H3>
+
+<P>The <B>AddSourceFilterForMoniker</B> method adds a source filter based on a moniker. For example, you can obtain a moniker for a system device, such as a video capture device, and add a video capture filter for that device. (For more information about system device monikers, see the <A HREF="icreatedevenuminterface.htm"><B>ICreateDevEnum</B></A>interface.) </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT AddSourceFilterForMoniker(
+</B>  <B>IMoniker *</B><I>pMoniker</I><B>,</B>
+  <B>IBindCtx *</B><I>pCtx</I><B>,</B>
+  <B>LPCWSTR</B> <I>lpcwstrFilterName</I><B>,</B>
+  <B>IBaseFilter **</B><I>ppFilter</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pMoniker</I></P>
+
+<P class=indent>[in] Pointer to an <B>IMoniker</B> interface. </P>
+
+<P class=dt><I>pCtx</I></P>
+
+<P class=indent>[in] Pointer to an <B>IBindCtx</B> bind context interface. </P>
+
+<P class=dt><I>lpcwstrFilterName</I></P>
+
+<P class=indent>[in] Pointer to the filter's name. </P>
+
+<P class=dt><I>ppFilter</I></P>
+
+<P class=indent>[out] Address of a variable that receives an <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface pointer. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns and <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_DUPLICATE_NAME</TD>
+<TD width=50%>Success; but the specified name was a duplicate, so the Filter Graph Manager modified the name.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_DUPLICATE_NAME</TD>
+<TD width=50%>Failed to add a filter with a duplicate name.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_CANNOT_LOAD_SOURCE_FILTER</TD>
+<TD width=50%>The source filter for could not be loaded.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_UNKNOWN_FILE_TYPE</TD>
+<TD width=50%>The media type of this file is not recognized.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When adding a source filter for the given moniker to the graph, the COM <B>IMoniker::BindToStorage</B> member function will query for an <B>IStream</B> interface. If this fails, <B>IMoniker::BindToObject</B> will try to retrieve an <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ifiltergraph2interface.htm"><B>IFilterGraph2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

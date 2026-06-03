@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaControl::GetState</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediacontrolgetstate"></A><SUP></SUP>IMediaControl::GetState</H3>
+
+<P>The <B>GetState</B> method retrieves the state of the filter graph&#0151;paused, running, or stopped.</P>
+
+<P>State transitions are not necessarily synchronous. Therefore, when you call this method, the filter graph might be in transition to a new state. In that case, the method blocks until the transition completes or until the specified time-out elapses.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetState(
+</B>  <B>LONG</B> <I>msTimeout</I><B>,</B>
+  <B>OAFilterState *</B><I>pfs</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>msTimeout</I></P>
+
+<P class=indent>[in] Duration of the time-out, in milliseconds, or INFINITE to specify an infinite time-out.</P>
+
+<P class=dt><I>pfs</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives a member of the <A HREF="filter_stateenumeration.htm"><B>FILTER_STATE</B></A> enumeration.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_STATE_INTERMEDIATE</TD>
+<TD width=50%>The filter graph is still in transition to the indicated state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_CANT_CUE</TD>
+<TD width=50%>The filter graph is paused, but cannot cue data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Applications can use this method to determine whether playback has started after a call to <A HREF="imediacontrolrun.htm"><B>IMediaControl::Run</B></A>. Generally, applications should have their own mechanism for tracking which state they have put the filter graph into. Applications typically use the current state to determine which user interface controls are enabled or disabled. For example, once the graph goes into the running state, the application might disable a "Play" button and enable "Stop" and "Pause" buttons.</P>
+
+<P>If the filter graph is in a transition to a new state, the returned state is the new state, not the previous state.</P>
+
+<P>This method returns an error if there is a call on another thread to change the state while this method is blocked.</P>
+
+<P>Avoid specifying a time-out of INFINITE, because threads cannot process messages while waiting in <B>GetState</B>. If you call <B>GetState</B> from the thread that processes Windows messages, specify small wait times on the call in order to remain responsive to user input. This is especially important when the source is streaming over a network or from the Internet because state transitions in these environments can take significantly more time to complete.</P>
+
+<P>For more information about filter graph states, see <A HREF="dataflowinthefiltergraph.htm">Data Flow in the Filter Graph</A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediacontrolinterface.htm"><B>IMediaControl</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

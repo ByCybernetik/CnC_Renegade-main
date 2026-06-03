@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAsyncReader::Request</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iasyncreaderrequest"></A><SUP></SUP>IAsyncReader::Request</H3>
+
+<P>The <B>Request</B> method queues an asynchronous request for data. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Request(
+</B>  <B>IMediaSample</B> <B>*</B><I>pSample</I><B>,</B>
+<B>  DWORD_PTR</B> <I>dwUser</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pSample</I></P>
+
+<P class=indent>Pointer to the <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface of a media sample provided by the caller. </P>
+
+<P class=dt><I>dwUser</I></P>
+
+<P class=indent>[in] Specifies an arbitrary value that is returned when the request completes. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=55%><B>Return code</B></TD>
+<TD class=blue width=45%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=55%>S_OK </TD>
+<TD width=45%>Success. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=55%>VFW_E_BADALIGN </TD>
+<TD width=45%>The buffer is not aligned correctly.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=55%>VFW_E_SAMPLE_TIME_NOT_SET</TD>
+<TD width=45%>The sample was not time stamped.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=55%>VFW_E_WRONG_STATE</TD>
+<TD width=45%>The pin is flushing.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=55%>HRESULT_FROM_WIN32(ERROR_HANDLE_EOF) </TD>
+<TD width=45%>The requested start position is past the end of the file.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=55%>E_OUTOFMEMORY</TD>
+<TD width=45%>Insufficient memory.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Before calling this method, retrieve a media sample from the pin's allocator. Time stamp the sample with the byte offsets you are requesting, first and last inclusive, multiplied by 10,000,000. Byte offsets are relative to the start of the stream. </P>
+
+<P>The start and stop positions should match the alignment that was decided when the pins connected. Otherwise, the method might return VFW_E_BADALIGN. If the agreed alignment is coarser than the actual alignment of the stream, the stop position might exceed the real duration. If so, the method rounds the stop position down to the actual alignment.</P>
+
+<P>Although it is technically a violation of COM rules, the caller must leave an outstanding reference count on the sample. The <B>Request</B> method does not call <B>AddRef</B> or <B>Release</B>, so the reference count is needed to keep the sample active. </P>
+
+<P>The method returns before the request completes. Call the <A HREF="iasyncreaderwaitfornext.htm"><B>IAsyncReader::WaitForNext</B></A> method to wait for the request. Do not reuse the original media sample while the request is pending. The <B>WaitForNext</B> method returns a pointer to the original sample. If the request succeeded, the sample contains the requested data. The <B>WaitForNext</B> method also returns whatever value is specified in the <I>dwUser</I> parameter. The caller can use this value to identify the sample.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following example shows a possible helper function for an input pin, to queue requests:</P>
+
+<PRE class=syntax><CODE>CMyPin::QueueSample(long cbFirst, long cbLast, DWORD dwuser)
+{
+    IMediaSample* pSample;
+    HRESULT hr = m_pAlloc-&gt;GetBuffer(&amp;pSample, NULL, NULL, 0);
+    if (FAILED(hr)) { return hr; }
+
+    LONGLONG tStart = cbFirst * 10000000, tStop = cbLast * 10000000;
+    pSample-&gt;SetTime(&amp;tCurrent, &amp;tStopThis);
+    hr = m_pReader-&gt;Request(pSample, dwuser);
+    if (FAILED(hr))
+    {
+        pSample-&gt;Release();
+    }
+    return hr;
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

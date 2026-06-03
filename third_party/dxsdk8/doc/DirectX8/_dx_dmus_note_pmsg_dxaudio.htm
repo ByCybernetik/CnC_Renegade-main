@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_NOTE_PMSG</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_note_pmsg_dxaudio"></A><SUP></SUP>DMUS_NOTE_PMSG</H1>
+
+<P>The <B>DMUS_NOTE_PMSG</B> structure contains message data for a MIDI note.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>typedef struct DMUS_NOTE_PMSG {
+  DMUS_PMSG_PART
+  MUSIC_TIME mtDuration;
+  WORD   wMusicValue;
+  WORD   wMeasure;
+  short  nOffset;
+  BYTE   bBeat;
+  BYTE   bGrid;
+  BYTE   bVelocity;
+  BYTE   bFlags;
+  BYTE   bTimeRange;
+  BYTE   bDurRange;
+  BYTE   bVelRange;
+  BYTE   bPlayModeFlags;
+  BYTE   bSubChordLevel;
+  BYTE   bMidiValue;
+  char   cTranspose;
+} DMUS_NOTE_PMSG;
+</CODE></B></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>DMUS_PMSG_PART</B></P>
+
+<P class=indent>Macro for common message members. See <A HREF="_dx_dmus_pmsg_dxaudio.htm"><B>DMUS_PMSG</B></A>.</P>
+
+<P class=dt><B>mtDuration</B></P>
+
+<P class=indent>Duration of the note.</P>
+
+<P class=dt><B>wMusicValue</B></P>
+
+<P class=indent>Description of the note. In most play modes, this is a packed array of 4-bit values, as follows.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=32%><B>Value</B></TD>
+<TD class=blue width=68%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=32%>Octave</TD>
+<TD width=68%>In the range from &#0150;2 through 14. The note is transposed up or down by the octave times 12.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=32%>Chord position</TD>
+<TD width=68%>In the range from 0 through 15, although it should never be above 3. The first position in the chord is 0.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=32%>Scale position</TD>
+<TD width=68%>In the range from 0 through 15. Typically it is only from 0 through 2, but it is possible to have a one-note chord and have everything above the chord be interpreted as a scale position. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=32%>Accidental</TD>
+<TD width=68%>In the range from &#0150;8 through 7, but typically in the range from &#0150;2 through 2. This represents an offset that takes the note out of the scale. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent>In the fixed-play modes, the music value is a MIDI note value in the range from 0 through 127.</P>
+
+<P class=dt><B>wMeasure</B></P>
+
+<P class=indent>Measure in which this note occurs.</P>
+
+<P class=dt><B>nOffset</B></P>
+
+<P class=indent>Offset from the grid at which this note occurs, in music time.</P>
+
+<P class=dt><B>bBeat</B></P>
+
+<P class=indent>Beat (in measure) at which this note occurs.</P>
+
+<P class=dt><B>bGrid</B></P>
+
+<P class=indent>Grid offset from the beat at which this note occurs.</P>
+
+<P class=dt><B>bVelocity</B></P>
+
+<P class=indent>Note <nobr><a ID="PopUp" HREF="#directxaudio:velocity" CLASS="PopLink"><U>velocity</U></a></nobr>.</P>
+
+<P class=dt><B>bFlags</B></P>
+
+<P class=indent>See <A HREF="_dx_dmus_notef_flags_dxaudio.htm"><B>DMUS_NOTEF_FLAGS</B></A>.</P>
+
+<P class=dt><B>bTimeRange</B></P>
+
+<P class=indent>Range by which to randomize time.</P>
+
+<P class=dt><B>bDurRange</B></P>
+
+<P class=indent>Range by which to randomize duration.</P>
+
+<P class=dt><B>bVelRange</B></P>
+
+<P class=indent>Range by which to randomize velocity.</P>
+
+<P class=dt><B>bPlayModeFlags</B></P>
+
+<P class=indent>Play mode determining how the music value is related to the chord and subchord. For a list of values, see <A HREF="_dx_dmus_playmode_flags_dxaudio.htm"><B>DMUS_PLAYMODE_FLAGS</B></A>.</P>
+
+<P class=dt><B>bSubChordLevel</B></P>
+
+<P class=indent>Subchord level that the note uses. See <A HREF="_dx_dmus_subchord_dxaudio.htm"><B>DMUS_SUBCHORD</B></A>.</P>
+
+<P class=dt><B>bMidiValue</B></P>
+
+<P class=indent>MIDI note value, converted from <B>wMusicValue</B>.</P>
+
+<P class=dt><B>cTranspose</B></P>
+
+<P class=indent>Transposition to add to <B>bMidiValue</B> after conversion from <B>wMusicValue</B>.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When the output tool receives a message with DMUS_NOTEF_NOTEON in <B>bFlags</B>, it sends a MIDI note-on message to the synthesizer. It then clears the DMUS_NOTEF_NOTEON flag, adds <B>mtDuration</B> to the time stamp, and requeues the message so that the note is turned off at the appropriate time.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_sendpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::SendPMsg</B></A></LI>
+
+	<LI><A HREF="_dx_music_values_and_midi_notes_dxaudio.htm">Music Values and MIDI Notes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

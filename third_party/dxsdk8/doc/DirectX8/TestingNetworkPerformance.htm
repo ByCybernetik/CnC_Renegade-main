@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Testing Network Performance with the DP8Sim</TITLE>
+<META NAME="MS-HAID" CONTENT="testing_network_performance_with_dp8sim_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="tools [DirectPlay]">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H2><A NAME="testing_network_performance_with_dp8sim_dplay"></A>Testing Network Performance with DP8Sim</H2>
+
+<p>The DP8Sim tool is a simulated Microsoft&reg; DirectPlay&reg; 8.1 service provider that allows you to test your DirectPlay application in a variety of network conditions, such as high latency and packet loss.  DP8Sim is not a replacement for testing in the real deployment environment, but it can help you predict how your application will perform.</p>
+
+<p class="note"><b>Note</b>&nbsp;&nbsp;DP8Sim is implemented on top of the existing DirectPlay8 TCP/IP Service Provider. The settings are also applied on top of the existing network characteristics.  Therefore, it is intended to be used on a high-speed local area network (LAN) where normal latency and packet loss are negligible.</p>
+
+<h3>Path</h3>
+<p>Executable: (SDK Root)\bin\dp8simui.exe</p>
+<p>DLL: (SDK Root)\bin\dp8sim.dll</p>
+
+<h3>User's Guide</h3>
+<p>The configuration utility, dp8simui.exe, is the user interface for controlling dp8sim.dll. Both files must reside in the same directory. When you start the configuration utility, it will automatically register the dp8sim.dll component object model (COM) objects.  You can also manually register the dynamic link library (DLL) by typing the following command at your Microsoft MS-DOS&reg; prompt.</p>
+<pre>
+regsvr32.exe dp8sim.dll
+</pre>
+
+<p>When you run the configuration utility, it will prompt you to enable the network simulator for the DirectPlay TCP/IP service provider.  Any existing DirectPlay sessions will not use the network simulator if the DirectPlay interface was created prior to enabling the simulator.</p>
+
+<p>Once the simulator is enabled, you can control various network options.  There are also predefined network settings that may be useful.</p>
+
+<p>The options for sending (receiving) are:</p>
+	<ul>
+
+	<li><i>Bandwidth</i> (bytes/second).  The total available outbound (inbound) bandwidth for
+  all players in bytes per second.  All packets have their latency increased in proportion to their size according to this value.  If the application sends (receives) more than this amount, later packets are queued behind
+  earlier ones.  Use 0 (zero) for unlimited bandwidth, up to the real underlying
+  network bandwidth.</li>
+  <li><i>Drop percentage</i> (0 to 100 percent).  The random frequency as a percentage for an individual
+  outbound (inbound) packet to be dropped.  Each packet stands the
+  same chance of being dropped, regardless of other packets.  Note that
+  this does not necessarily model the behavior of all networks.  Packet
+  loss on the Internet, for example, tends to be erratic, with packet loss high at some times and low at others.  A value of 1 means that an average of 1 out of every 100 packets is dropped.  A value of 100
+  means every packet is dropped.  Use 0 if you do not want to drop any packets other than loss
+  due to the real underlying network.</li>
+  <li><i>Minimum latency</i> (milliseconds).  The minimum delay in
+  milliseconds for outbound (inbound) packets.  The actual delay for an individual packet is chosen
+  randomly between this minimum value and the maximum latency value.
+  Note that the delay is applied on top of any delay imposed by bandwidth
+  limitations.  Use 0 if you do not want to have a lower bound for artificial latency
+  beyond the real underlying network.</li>
+  <li><i>Maximum latency</i> (milliseconds).  The maximum delay in
+  milliseconds for outbound (inbound) packets.  The actual delay for an individual packet is chosen
+  randomly between the minimum latency value and this maximum value.
+  If this value is lower than the minimum latency value, it is
+  automatically set to equal the minimum value.  Note that the delay is
+  applied on top of any delay imposed by bandwidth limitations.  Use 0 if you do not want to
+  have an upper bound for artificial latency beyond the real
+  underlying network.</li>
+  </ul>
+
+<p class="note"><b>Note</b>&nbsp;&nbsp;These options apply for in-game data only.  Host enumerations and responses are not subject to the simulation.</p>
+
+<p>To make modifications, use the <b>Apply</b> and <b>Revert</b> buttons.  Click <b>Apply</b> to change the settings and <b>Revert</b> to restore the previous settings.</p>
+
+<p>At the bottom of the configuration utility window, the send and receive statistics for all affected DirectPlay interfaces are displayed.  The <b>Refresh</b> button updates the statistics and <b>Clear</b> resets the statistics to 0.</p>
+
+<devlang value="cpp">
+<p>While the simulation is enabled, the name returned for the TCP/IP service provider by the <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_enumserviceproviders.htm"><b>IDirectPlay8Peer::EnumServiceProviders</b></a>, <a href="../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_enumserviceproviders.htm"><b>IDirectPlay8Client::EnumServiceProviders</b></a>, and <a href="../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_enumserviceproviders.htm"><b>IDirectPlay8Server::EnumServiceProviders</b></a> methods will be appended with "(Network Simulator)."</p>
+</devlang>
+
+<p>When you close the configuration utility, you will be asked if you want to disable the network simulator.  Disabling the simulator prevents subsequent DirectPlay sessions from being affected by DP8Sim, but existing sessions will continue to use the existing network settings.  If you leave DP8Sim enabled, subsequent DirectPlay sessions will continue to use the existing network settings even when the configuration utility is not running.</p>
+
+<p>To unregister dp8sim.dll, type the following at the MS-DOS command prompt.</p>
+<pre>
+regsvr32.exe /u dp8sim.dll
+</pre>
+
+<p>For more information about network performance, see <a href="../Understand/Networking/OptimizingNetworkUsage.htm">Optimizing Network Usage</a>.
+
+</BODY>
+</HTML>
+

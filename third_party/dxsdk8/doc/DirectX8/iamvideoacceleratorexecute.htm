@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMVideoAccelerator::Execute</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamvideoacceleratorexecute"></A><SUP></SUP>IAMVideoAccelerator::Execute</H3>
+
+<P>The <B>Execute</B> method performs a decompression operation.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Execute(
+</B>  <B>DWORD</B> <I>dwFunction</I><B>,</B>
+  <B>LPVOID</B> <I>lpPrivateInputData</I><B>,</B>
+  <B>DWORD</B> <I>cbPrivateInputData</I><B>,</B>
+  <B>LPVOID</B> <I>lpPrivateOutputData</I><B>,</B>
+  <B>DWORD</B> <I>cbPrivateOutputData</I><B>,</B>
+  <B>DWORD</B> <I>dwNumBuffers</I><B>,</B>
+  <B>const AMVABUFFERINFO</B> <B>*</B><I>pamvaBufferInfo</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwFunction</I></P>
+
+<P class=indent>[in] Function number. This can be zero if this argument is the default or is ignored.</P>
+
+<P class=dt><I>lpPrivateInputData</I></P>
+
+<P class=indent>[in] Pointer to private input data passed to the driver.</P>
+
+<P class=dt><I>cbPrivateInputData</I></P>
+
+<P class=indent>[in] Length of private input data.</P>
+
+<P class=dt><I>lpPrivateOutputData</I></P>
+
+<P class=indent>[in] Pointer to private output data passed to the driver.</P>
+
+<P class=dt><I>cbPrivateOutputData</I></P>
+
+<P class=indent>[in] Length of private data buffer.</P>
+
+<P class=dt><I>dwNumBuffers</I></P>
+
+<P class=indent>[in] Number of <B>AMVABUFFERINFO </B>structures.</P>
+
+<P class=dt><I>pamvaBufferInfo</I></P>
+
+<P class=indent>[in] Pointer to a list of <B>AMVABUFFERINFO</B> structures to be passed.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value that depends on the implementation of the interface. <B>HRESULT</B> can include one of the following standard constants, or other values not listed.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG </TD>
+<TD width=50%>Argument is invalid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_NOTIMPL</TD>
+<TD width=50%>Method is not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER </TD>
+<TD width=50%>Null pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Success.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>It is only valid to call this method after the pins are connected.</P>
+
+<P>The associated buffer list is passed along with a function number (defaulting to zero) and any necessary private data describing the decompression operation. For example, decompressed reference frame information is passed in the buffer list. The buffer list order is important and is defined by the particular decompression operation being performed.</P>
+
+<P>Private data can be passed to and from a driver.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamvideoacceleratorinterface.htm"><B>IAMVideoAccelerator</B> Interface</A></LI>
+
+	<LI><A HREF="amvabufferinfostructure.htm"><B>AMVABUFFERINFO</B> Structure</A></LI>
+</UL>
+
+</BODY>
+</HTML>

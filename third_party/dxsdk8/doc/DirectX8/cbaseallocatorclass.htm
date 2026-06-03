@@ -1,0 +1,218 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseAllocator Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbaseallocatorclass"></A><SUP></SUP>CBaseAllocator Class</H3>
+
+<P><IMG SRC="filter10.gif" ALT="CBaseAllocator Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CBaseAllocator</B> class is an abstract base class that implements an allocator. Allocators expose the <A HREF="imemallocatorinterface.htm"><B>IMemAllocator</B></A> interface.</P>
+
+<P>An <I>allocator</I> is an object that allocates memory buffers. The allocator maintains a list of available buffers. When a client (generally a filter) requests a buffer, the allocator retrieves one from the list. The client fills the buffer with data, and might pass the buffer to another object. Eventually the buffer is released and the allocator returns it to the list of available buffers.</P>
+
+<P>Each buffer is encapsulated by an object called a <I>media sample</I>. Media samples are a way to package pointers to memory blocks within the Component Object Model (COM) framework. Media samples expose the <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface, and are implemented using the <A HREF="cmediasampleclass.htm"><B>CMediaSample</B></A> class. A media sample contains a pointer to the associated buffer, which can be accessed by calling the <A HREF="imediasamplegetpointer.htm"><B>IMediaSample::GetPointer</B></A> method.</P>
+
+<P>Typically, the allocator will allocate a contiguous block of memory. Then it creates media samples that contain pointers to addresses within that block. The following illustration shows the relationship between the allocator, the media samples, and the memory block.</P>
+
+<P><IMG SRC="memalloc.gif" ALT="How an Allocator Delivers Samples " BORDER=0></P>
+
+<P>To use this class, perform the following steps:
+
+<OL>
+	<LI>Call the <A HREF="cbaseallocatorsetproperties.htm"><B>CBaseAllocator::SetProperties</B></A> method to specify the buffer requirements, including the number of buffers and the size of each buffer.</LI>
+
+	<LI>Call the <A HREF="cbaseallocatorcommit.htm"><B>CBaseAllocator::Commit</B></A> method to allocate the buffers.</LI>
+
+	<LI>Call the <A HREF="cbaseallocatorgetbuffer.htm"><B>CBaseAllocator::GetBuffer</B></A> method to retrieve media samples. This method blocks until the next sample becomes available.</LI>
+
+	<LI>When you are done with each sample, call the <B>IUnknown::Release</B> method on the sample. The sample is not deleted when its reference count reaches zero. Instead, the sample returns to the allocator's free list.</LI>
+
+	<LI>When you are done using the allocator, call the <A HREF="cbaseallocatordecommit.htm"><B>CBaseAllocator::Decommit</B></A> method to free the memory for the buffers.</LI>
+</OL>
+
+<P>The <B>Commit</B> method calls the virtual method <A HREF="cbaseallocatoralloc.htm"><B>CBaseAllocator::Alloc</B></A>, which allocates the memory for the buffers. The <B>Decommit</B> method calls the pure virtual method <A HREF="cbaseallocatorfree.htm"><B>CBaseAllocator::Free</B></A>, which frees the memory. Derived classes must override these two methods.</P>
+
+<P>The <A HREF="cmemallocatorclass.htm"><B>CMemAllocator</B></A> base class derives from <B>CBaseAllocator</B>. The filter base classes use the <B>CMemAllocator</B> class.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Amfilter.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_lfree.htm"><B>m_lFree</B></A></TD>
+<TD width=50%>Pointer to a list of available (free) media samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_hsem.htm"><B>m_hSem</B></A></TD>
+<TD width=50%>Semaphore that is signaled when a sample becomes available.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_lwaiting.htm"><B>m_lWaiting</B></A></TD>
+<TD width=50%>Count of threads waiting for samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_lcount.htm"><B>m_lCount</B></A></TD>
+<TD width=50%>Number of buffers to provide.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_lallocated.htm"><B>m_lAllocated</B></A></TD>
+<TD width=50%>Number of buffers currently allocated.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_lsize.htm"><B>m_lSize</B></A></TD>
+<TD width=50%>Size of each buffer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_lalignment.htm"><B>m_lAlignment</B></A></TD>
+<TD width=50%>Alignment of each buffer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_lprefix.htm"><B>m_lPrefix</B></A></TD>
+<TD width=50%>Prefix of each buffer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_bchanged.htm"><B>m_bChanged</B></A></TD>
+<TD width=50%>Flag indicating whether the buffer requirements have changed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_bcommitted.htm"><B>m_bCommitted</B></A></TD>
+<TD width=50%>Flag indicating whether the allocator has been committed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_bdecommitinprogress.htm"><B>m_bDecommitInProgress</B></A></TD>
+<TD width=50%>Flag indicating whether a decommit operation is in progress.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_pnotify.htm"><B>m_pNotify</B></A></TD>
+<TD width=50%>Pointer to a callback interface, which is called when samples are released.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorm_fenablereleasecallback.htm"><B>m_fEnableReleaseCallback</B></A></TD>
+<TD width=50%>Flag indicating whether the release callback is enabled.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatoralloc.htm"><B>Alloc</B></A></TD>
+<TD width=50%>Allocates memory for the buffers. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorcbaseallocator.htm"><B>CBaseAllocator</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorcbaseallocator0.htm">~<B>CBaseAllocator</B></A></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorsetnotify.htm"><B>SetNotify</B></A></TD>
+<TD width=50%>Obsolete.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorgetfreecount.htm"><B>GetFreeCount</B></A></TD>
+<TD width=50%>Retrieves the number of media samples that are not in use.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatornotifysample.htm"><B>NotifySample</B></A></TD>
+<TD width=50%>Releases any threads that are waiting for samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorsetwaiting.htm"><B>SetWaiting</B></A></TD>
+<TD width=50%>Increments the count of waiting threads.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Pure Virtual Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorfree.htm"><B>Free</B></A></TD>
+<TD width=50%>Releases the buffer memory during a decommit operation, after the last media sample is released.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IMemAllocator Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorsetproperties.htm"><B>SetProperties</B></A></TD>
+<TD width=50%>Specifies the number of buffers to allocate and the size of each buffer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorgetproperties.htm"><B>GetProperties</B></A></TD>
+<TD width=50%>Retrieves the number of buffers that the allocator will create, and the buffer properties.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorcommit.htm"><B>Commit</B></A></TD>
+<TD width=50%>Allocates the memory for the buffers.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatordecommit.htm"><B>Decommit</B></A></TD>
+<TD width=50%>Decommits the buffers.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorgetbuffer.htm"><B>GetBuffer</B></A></TD>
+<TD width=50%>Retrieves a media sample that contains a buffer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseallocatorreleasebuffer.htm"><B>ReleaseBuffer</B></A></TD>
+<TD width=50%>Returns a media sample to the list of free media samples.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

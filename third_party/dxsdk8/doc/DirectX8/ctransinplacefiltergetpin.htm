@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CTransInPlaceFilter::GetPin</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="ctransinplacefiltergetpin"></A><SUP></SUP>CTransInPlaceFilter::GetPin</H3>
+
+<P>The <B>GetPin</B> method retrieves a pin.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual CBasePin *GetPin(
+</B>    <B>int</B> <I>n</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>n</I></P>
+
+<P class=indent>Number of the specified pin, indexed from zero. On this filter, pin 0 is the input pin, and pin 1 is the output pin.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns a pointer to the <A HREF="cbasepinclass.htm"><B>CBasePin</B></A> object that implements the pin, or NULL if the method fails.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method overrides the <A HREF="ctransformfiltergetpin.htm"><B>CTransformFilter::GetPin</B></A> method. The first time the method is called, it creates both pins.</P>
+
+<P>This method does not increment the reference count on the returned pin, so the returned pin does not have an outstanding reference count. If the caller needs to keep a reference on the pin, it should call the <B>IUnknown::AddRef</B> method on the pin.</P>
+
+<P>If the filter uses the default <A HREF="ctransinplaceinputpinclass.htm"><B>CTransInPlaceInputPin</B></A> and <A HREF="ctransinplaceoutputpinclass.htm"><B>CTransInPlaceOutputPin</B></A> pins, you probably do not need to override this method. If the filter uses pins that extend those classes, however, you must override this method to create pins of that type.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

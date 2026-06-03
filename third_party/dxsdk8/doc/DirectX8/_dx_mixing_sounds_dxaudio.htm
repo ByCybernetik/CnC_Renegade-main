@@ -1,0 +1,29 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Mixing Sounds</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_mixing_sounds_dxaudio"></A><SUP></SUP>Mixing Sounds</H3>
+
+<P>It is easy to mix multiple streams with DirectSound. You simply create secondary sound buffers, obtaining an <A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> interface for each sound. You then play the buffers simultaneously. DirectSound takes care of the mixing in the <nobr><a ID="PopUp" HREF="#directxaudio:primary_buffer" CLASS="PopLink"><U>primary buffer</U></a></nobr> and plays the result.</P>
+
+<P>The DirectSound mixer produces the best sound quality if all your application's sounds use the same wave format and the hardware output format is matched to the format of the sounds. If this is done, the mixer does not need to perform any format conversion.</P>
+
+<P>Your application can change the hardware output format by creating a primary sound buffer object and calling the <A HREF="_dx_idirectsoundbuffer8_setformat_dxaudio.htm"><B>IDirectSoundBuffer8::SetFormat</B></A> method. This primary buffer object is for control purposes only; creating it is not the same as obtaining write access to the primary buffer as described under <A HREF="_dx_writing_to_the_primary_buffer_dxaudio.htm">Writing to the Primary Buffer</A>, and you do not need the DSSCL_WRITEPRIMARY cooperative level. However, you do need a cooperative level of DSSCL_PRIORITY or higher in order to call the <B>SetFormat</B> method. DirectSound will restore the hardware format to the format specified in the last call every time the application gains the input focus.</P>
+
+<P>You must set the format of the primary buffer before creating any secondary buffers.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>With WDM drivers, setting the primary buffer format has no effect. The format is determined by the kernel mixer. For more information, see <A HREF="_dx_directsound_driver_models_dxaudio.htm">DirectSound Driver Models</A>.</P>
+
+</BODY>
+</HTML>

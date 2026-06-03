@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Tutorial 7: Creating a Lobbyable Application</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_tutorial7_play"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0">
+
+<TABLE CLASS="buttonbarshade" CELLSPACING=0>
+<TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+
+
+<H2><A NAME="_dx_tutorial7_play"></A>Tutorial 7: Creating a Lobbyable Application</H2>
+<p>A lobby is an application whose primary purpose is to enable players to meet and arrange games. It involves two separate application:
+
+<ul>
+<li>A lobby server application. This application is implemented by the lobby operator and resides on a remote computer.</li>
+<li>A lobby client application. This application is implemented by the lobby operator and runs on client systems. It allows the lobby server to communicate with client systems.</li>
+</ul>
+
+<p>In order for a game application to take full advantage of lobby launching, it must be able to communicate with the lobby client application. This tutorial extends Tutorial 6 and discusses how to use Microsoft&reg; DirectPlay&reg; 8.1 to make a peer-to-peer application "lobbyable." Much of this information also applies to client/server applications. For further information on DirectPlay lobby support, see <a href="../Understand/Lobbies/DPLobbies.htm">DirectPlay Lobbies</a>. The complete sample code for this tutorial is included with the Microsoft&reg; DirectX&reg; software development kit (SDK) and can be found at (SDK root)\Samples\Multimedia\DirectPlay\Tutorials\Tut07_LobbyLaunch.</p>
+
+<ul>
+<li><a href="#Users_Guide">User's Guide</a></li>
+<li><a href="#Detecting_a_Lobby_Launch">Detecting a Lobby Launch</a></li>
+<li><a href="#Handling_the_DPL_MSGID_CONNECT_Message">Handling the DPL_MSGID_CONNECT Message</a></li>
+<li><a href="#Obtaining_Connection_Settings">Obtaining Connection Settings</a></li>
+<li><a href="#Starting_the_Session">Starting the Session</a></li>
+<li><a href="#Terminating_the_Session">Terminating a Lobbied Session</a></li>
+<li><a href="#Registering_an_Application_as_Lobbyable">Registering an Application as Lobbyable</a></li>
+</ul>
+<p>&nbsp;</p>
+<p>Refer to the preceding tutorials for a discussion of the initial steps in the process.</p>
+<ul>
+<li><a href="Tutorial1_EnumerateSP.htm">Tutorial 1: Creating a DirectPlay Object and Enumerating Service Providers</a></li>
+<li><a href="Tutorial2_Host.htm">Tutorial 2: Hosting a Session</a></li>
+<li><a href="Tutorial4_Connect.htm">Tutorial 4: Connecting to a Session</a></li>
+<li><a href="Tutorial5_Send.htm">Tutorial 5: Sending Messages to Other Peers</a></li>
+<li><a href="Tutorial6_HostMigration.htm">Tutorial 6: Handling Host Migration</a></li>
+</ul>
+
+<p><B>Note</B>&nbsp;&nbsp;The error handling code for the examples in this document have been deleted for clarity. See the tutorial sample for a complete version of the code.</p> 
+
+<h3><a name="Users_Guide">User's Guide</a></h3>
+<p>When you run this tutorial sample, a Microsoft&reg; MS-DOS&reg; command window opens and you have the choice to either Host or Connect.</p>  
+
+<p>If you choose Host, do the following:</p>
+<ol>
+<li>Enter a session name. A message prints on the screen telling you that you are "currently hosting."</li>
+<li>Choose to Send or Exit. If you choose Send, you will be prompted to enter a text string.
+If you choose Exit, the session ends.</li>
+</ol>
+
+<p> If you choose Connect, do the following:</p>
+<ol>
+<li>Enter an IP address. If a session is found at that address, you will be connected. If the address does not exist or if no session is found at the address, the application prints error messages.</li>  
+<li>Once connected, choose Send or Exit. If you choose Send, you are prompted to enter a text string. If you choose Exit, the session ends. </li>
+</ol> 
+
+<p>You can run this sample twice&mdash;once to host a session and once to connect.  When connecting, enter your computer's IP address.  Once connected, you can send messages between the host and the client applications.  To test host migration, close the host application.  The client application is notified that it is the new host. </p>
+
+<h3><a name="Detecting_a_Lobby_Launch">Detecting a Lobby Launch</a></h3>	
+<p>Once your application is launched, you must determine whether you were launched by a lobby, or by some other means. To detect a lobby launch, you must first create a DirectPlay lobbied application object (CLSID_DirectPlay8LobbiedApplication).</p>
+
+<p>Once the lobbied application object has been created, you must initialize it by calling <a href="../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_initialize.htm">IDirectPlay8LobbiedApplication::Initialize</a>. This call takes four parameters: </p>
+
+<ul>
+<li>A context value. This value is included with each message that the lobbied application object sends to your message handler.</li>
+<li>A pointer to your lobbied application message handling function. This is a standard DirectPlay message handler, which processes messages from the lobbied application object.</li>
+<li>A pointer to a lobby handle.</li>
+<li>A flag field.</li>
+</ul>
+
+<p>There is only one flag value that can be set, DPNINITIALIZE_DISABLEPARAMVAL. Setting this flag disables parameter validation for methods on this instance of the DirectPlay lobbied application object. While setting this flag improves your application's performance, you should only do so with an application that has been thoroughly tested.</p>
+
+
+<p>After the call to <b>IDirectPlay8LobbiedApplication::Initialize</b> returns, examine the lobby handle. If your application was lobby-launched, the variable is set to a valid lobby handle. If your application was not lobby-launched, the lobby handle is set to NULL.</p>
+
+
+<p>The following excerpt from the tutorial sample illustrates how to detect a lobby launch.</p>
+
+<pre>
+#include &lt;dplay8.h&gt;
+#include &lt;dplobby8.h&gt;
+
+BOOL  g_bLobbyLaunched = FALSE;   // TRUE if lobby launched
+
+IDirectPlay8lobbiedApplication * g_pLobbiedApp = NULL;
+.
+.
+.
+hr = CoCreateInstance(CLSID_DirectPlay8LobbiedApplication, NULL, 
+                      CLSCTX_INPROC_SERVER,
+                      IID_IDirectPlay8LobbiedApplication, 
+                      (LPVOID*) &amp;g_pLobbyApp);
+.
+.
+.
+// Initialize the lobbied application object
+hr = g_pLobbyApp->Initialize(NULL, LobbyAppMessageHandler, &amp;g_hLobbyHandle, 0);
+
+//Determine whether the application was lobby-launched
+g_bLobbyLaunched = (g_hLobbyHandle != NULL);  
+</pre>
+
+<h3><a name="Handling_the_DPL_MSGID_CONNECT_Message">Handling the DPL_MSGID_CONNECT Message</a></h3>
+<p>If you were lobby launched, your lobbied application message handler receives a <a href="../CPP_Ref/Messages/dpl_msgid_connect.htm">DPL_MSGID_CONNECT</a> message following your call to <b>IDirectPlay8LobbiedApplication::Initialize</b>. This message carries with it a variety of information, including the ID that you use to send messages to the lobby client. When you process this message, you should call <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_registerlobby.htm">IDirectPlay8Peer::RegisterLobby</a>. Doing so allows applications to automatically propagate game status to the lobby client application.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to handle <b>DPL_MSGID_CONNECT</b>.</p>
+
+<pre>
+HRESULT WINAPI LobbyAppMessageHandler(PVOID pvUserContext, DWORD dwMessageId, PVOID pMsgBuffer)
+{
+.
+.
+.
+    switch (dwMessageId)
+    {
+    .
+	.
+	.
+        case DPL_MSGID_CONNECT:
+        {
+            PDPL_MESSAGE_CONNECT pConnectMsg;
+            DPNHANDLE	            g_hLobbyClient;
+            IDirectPlay8Peer*       g_pDP;
+
+            pConnectMsg = (PDPL_MESSAGE_CONNECT)pMsgBuffer;
+            PDPL_CONNECTION_SETTINGS pSettings = pConnectMsg->pdplConnectionSettings;
+            g_hLobbyClient = pConnectMsg->hConnectId;
+            
+            //Register with the lobby
+            hr = g_pDP->RegisterLobby( g_hLobbyClient, g_pLobbiedApp, DPNLOBBY_REGISTER);
+            
+            //Check for connection settings            
+            if( pSettings == NULL )
+               {
+                // There are no connection settings from the lobby
+               }
+            else
+                {
+                 // You have connection settings
+				}
+           
+</pre>
+
+<p><b>Note:</b> Your message handler might receive the <B>DPL_MSGID_CONNECT</B> message before the <B>IDirectPlay8LobbiedApplication::Initialize</B> method returns. Your message handler should be prepared to handle the message appropriately.</p>
+
+<h3><a name="Obtaining_Connection_Settings">Obtaining Connection Settings</a></h3>
+
+<p>If your application was lobby-launched, the lobby client has the option of providing you with connection settings. To determine whether you have been given connection settings, examine the <a href="../CPP_Ref/Structs/dpl_connection_settings.htm">DPL_CONNECTION_SETTINGS</a> structure that accompanies the <B>DPL_MSGID_CONNECT</B> message. If no connection settings are specified, you must query the user. See <a href="Tutorial1_EnumerateSP.htm">Tutorial 1</a> for details.</p>
+
+<p>The <b>DPL_CONNECTION_SETTINGS</b> structure also provides you with a variety of other information that you will need to begin the session, including:</p>
+
+<ul>
+<li>A flag indicating whether you are to be the session host</li>
+<li>A DPN_APPLICATION_DESC structure with a description of the session</li>
+<li>The address of the host, unless you have been selected as host</li>
+</ul>
+
+<h3><a name="Starting_the_Session">Starting the Session</a></h3>
+<p>Once you have selected your service provider, start the session much like you would a non-lobbied peer-to-peer session. You should first create a DirectPlay peer object, and call <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_setpeerinfo.htm">IDirectPlay8Peer::SetPeerInfo</a> to establish your player's name. You should make this method call synchronous by setting the DPNOP_SYNC flag. Otherwise, there is a risk that the method might not return before you attempt to connect to the session.</p>
+
+<p>If the lobby has selected you as host, you need to start hosting the session by calling <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_host.htm">IDirectPlay8Peer::Host</a>. The other players typically receive your address through their lobby clients and send you connection requests. If you are not the host, get the address of the session host from the <b>DPL_CONNECTION_SETTINGS</b> structure and  call the <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_connect.htm">IDirectPlay8Peer::Connect</a> method to connect to the session.</p>
+
+<p>From this point on, the session proceeds much like a non-lobbied session. See the preceding tutorials for further details.</p>
+
+<h3><a name="Terminating_the_Session">Terminating a Lobbied Session</a></h3>
+
+<p>You should next call <a href="../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_close.htm">IDirectPlay8LobbiedApplication::Close</a> to close the connection to the lobbied application object. If a DirectPlay peer object was successfully initialized you should close the object by calling <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_close.htm">IDirectPlay8Peer::Close</a>; then release all active objects and terminate the application. See <a href="Tutorial1_EnumerateSP.htm">Tutorial 1</a> for further discussion.</p>
+
+<h3><a name="Registering_an_Application_as_Lobbyable">Registering an Application as Lobbyable</a></h3>		
+
+<p>An application must be registered before it can be properly lobby launched. You only need to register the application once, typically during your installation procedure. Registration provides DirectPlay with a variety of information about your application, including:</p>
+
+<ul>
+<li>The application's unique GUID</li>
+<li>The application's name</li>
+<li>The name and path of the application's executable file</li>
+<li>The name and path of a launcher application (optional)</li>
+</ul>
+
+<p>To register your application, you must create a DirectPlay lobbied application object and call <a href="../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_registerprogram.htm">IDirectPlay8LobbiedApplication::RegisterProgram</a>. Do not attempt to manually enter application information in the registry. Failure to use <b>IDirectPlay8LobbiedApplication::RegisterProgram</b> might make your application nonportable and incompatible with later versions of DirectPlay. </p>
+
+<p>The following excerpt from the tutorial sample illustrates how to register a lobbyable application.</p>
+ <pre>
+
+	DPL_PROGRAM_DESC	dplDesc;
+ 
+	ZeroMemory(&amp;dplDesc, sizeof(DPL_PROGRAM_DESC));
+	dplDesc.dwSize = sizeof(DPL_PROGRAM_DESC);
+	dplDesc.guidApplication = g_guidApp; //The application GUID
+	dplDesc.pwszApplicationName = L"MyApplicationName";
+	dplDesc.pwszExecutableFilename = L"MyApp.exe";
+	dplDesc.pwszExecutablePath = L"C:\...\MyAppFolder";
+
+	hr = g_pLobbyApp->RegisterProgram(&amp;dplDesc, 0);
+</pre>
+
+<p>When you uninstall a registered lobbyable application, you should unregister it. Your uninstall procedure should create a DirectPlay lobbied application object, and unregister the application by calling the <a href="../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_unregisterprogram.htm">IDirectPlay8LobbiedApplication::UnRegisterProgram</a> method.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to unregister a lobbyable application.</p>
+
+<pre>
+HRESULT UnRegister()
+{
+	HRESULT		hr = S_OK;
+	hr = g_pLobbyApp->UnRegisterProgram(&amp;g_guidApp, 0);
+	return hr;
+}
+</pre>
+	
+</body>
+</html>
+
+

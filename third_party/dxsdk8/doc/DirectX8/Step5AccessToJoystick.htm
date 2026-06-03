@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 5: Gaining Access to the Joystick</TITLE>
+<META NAME="MS-HAID" CONTENT="step_5_gaining_access_to_the_joystick_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_5_gaining_access_to_the_joystick_dinput"></A>Step 5: Gaining Access to the Joystick</H3>
+
+<P>After your application sets a joystick's behavior, it can acquire access to the device by calling the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_acquire.htm"><B>IDirectInputDevice8::Acquire</B></A> method. The application must acquire the device before retrieving data from it. The <B>Acquire</B> method accepts no parameters.</P>
+
+<P>The Joystick sample performs initial acquisition in the message loop as the application is activated. This loop also automatically reacquires the device whenever the application regains focus after having lost it. Acquisition is also performed if access to the joystick is lost or a <A HREF="../../CPP_Ref/return_values.htm#dierr_inputlost_dinput">DIERR_INPUTLOST</A> error is returned when the application attempts to get input data. This is shown in the following code sample.</P>
+
+<PRE>hr = g_pJoystick-&gt;Poll(); 
+if (FAILED(hr)) 
+{
+    hr = g_pJoystick-&gt;Acquire();
+    while(hr == DIERR_INPUTLOST) 
+        hr = g_pJoystick-&gt;Acquire();
+    return S_OK; 
+}
+</PRE>
+
+<P>Once your application can gain access to the joystick go to <A HREF="Step6RetrievingFromJoystick.htm">Step 6: Retrieving Data from the Joystick</A>.</P>
+
+</BODY>
+</HTML>

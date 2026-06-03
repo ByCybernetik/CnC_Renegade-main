@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CDrawImage::UpdateColourTable</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cdrawimageupdatecolourtable"></A><SUP></SUP>CDrawImage::UpdateColourTable</H3>
+
+<P>The <B>UpdateColourTable</B> method updates the palette associated with a sample. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>void UpdateColourTable(
+</B>    <B>HDC</B> <I>hdc</I><B>,</B>
+    <B>BITMAPINFOHEADER</B> <I>*pbmi</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>hdc </I></P>
+
+<P class=indent>Device context containing the sample image. </P>
+
+<P class=dt><I>pbmi </I></P>
+
+<P class=indent>Pointer to the <A HREF="bitmapinfoheaderstructure.htm"><B>BITMAPINFOHEADER</B></A> structure containing the new palette. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>No return value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This member function is applicable only when using samples allocated through a <A HREF="cimageallocatorclass.htm"><B>CImageAllocator</B></A> (or derived class) object. <B>CImageAllocator</B> creates samples that are created with the Microsoft Win32 <B>CreateDIBSection</B> function. When a palettized buffer is allocated through <B>CreateDIBSection</B>, a palette is passed in that is associated with that buffer. </P>
+
+<P>Should the palette be changed, the new palette must be associated with the buffer before drawing it (this is done through the Win32 <B>SetDIBColorTable</B> function and internally with the <B>UpdateColourTable</B> member function). The drawing code knows to update the palette because the palette version it stores in the sample will differ from the palette version it keeps internally. </P>
+
+<P>In essence, the sample gets an initial palette version when created. When the palette is changed (probably by a filter), it tells the draw object to increment its palette version (through the <A HREF="cdrawimageincrementpaletteversion.htm">IncrementPaletteVersion</A> member function). When the draw object next comes to draw the sample, it will see that the sample has an old palette version and will know to call <B>UpdateColourTable</B> on it. </P>
+
+<P>The draw object knows the type of buffer used for samples through the <A HREF="cdrawimagenotifyallocator.htm">NotifyAllocator</A> member function. If it is called with TRUE, the buffers passed to it must be allocated by a <A HREF="cimageallocatorclass.htm"><B>CImageAllocator</B></A> (or derived class) object. If it is called with FALSE, the buffers should be allocated in standard system memory (or other memory accessible to GDI in the same manner). </P>
+
+<P>When the allocator is decommitted, it will typically delete all the samples it holds on to. When it is subsequently committed, the samples will be created again with their initial palette versions. At this point, the allocator should also reset the palette version in the draw object so that they remain in sync. An allocator can do this by calling the <A HREF="cdrawimageresetpaletteversion.htm"><B>Reset</B>PaletteVersion</A> member function. </P>
+
+<P>This is a protected member function. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cdrawimageclass.htm"><B>CDrawImage</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

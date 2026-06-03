@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Handling DVD Event Notifications</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="handlingdvdeventnotificationsscript"></A><SUP></SUP>Handling DVD Event Notifications</H3>
+
+<P>The MSWebDVD object sends notifications to an application-specified method when certain events take place, such as when the DVD domain changes, when a new parental management level is encountered, when it is about to enter an angle block, and so on. The event parameters can contain additional information related to the event. Error messages and warnings are also sent in this way. To capture the various DVD event notifications, enter the following HTML SCRIPT tag below the OBJECT tag for the <B>MSWebDVD</B> object. </P>
+
+<PRE class=syntax><CODE>&lt;SCRIPT LANGUAGE="JScript" FOR=DVD EVENT="DVDNotify(EventCode, Param1, Param2)"&gt;
+    ProcessDVDEvent(EventCode, Param1, Param2)
+&lt;/SCRIPT&gt;
+</CODE></PRE>
+
+<P>Then, in script, define the event codes and the <I>ProcessDVDEvent</I> function, as shown in the next code example. (You may give your event handling function any name; it isn't required to be "ProcessEvents." For more information about the event codes, see <A HREF="dvdeventnotificationcodes.htm">DVD Event Notification Codes</A>.</P>
+
+<PRE class=syntax><CODE>&lt;SCRIPT LANGUAGE="JScript"&gt;
+
+// DVD event codes are valued 257 through 283
+var EC_DVDBASE = 256;
+
+var EC_DVD_DOMAIN_CHANGE = (EC_DVDBASE + 1);
+var EC_DVD_TITLE_CHANGE = (EC_DVDBASE + 2);
+var EC_DVD_CHAPTER_START = (EC_DVDBASE + 3);
+var EC_DVD_AUDIO_STREAM_CHANGE = (EC_DVDBASE + 4);
+var EC_DVD_SUBPICTURE_STREAM_CHANGE = (EC_DVDBASE + 5);
+var EC_DVD_ANGLE_CHANGE  = (EC_DVDBASE + 6);
+var EC_DVD_BUTTON_CHANGE = (EC_DVDBASE + 7);
+var EC_DVD_VALID_UOPS_CHANGE = (EC_DVDBASE + 8);
+var EC_DVD_STILL_ON  = (EC_DVDBASE + 9);
+var EC_DVD_STILL_OFF  = (EC_DVDBASE + 10);
+var EC_DVD_CURRENT_TIME  = (EC_DVDBASE + 11); // not used by MSWebDVD
+var EC_DVD_ERROR  = (EC_DVDBASE + 12);
+var EC_DVD_WARNING  = (EC_DVDBASE + 13);
+var EC_DVD_CHAPTER_AUTOSTOP  = (EC_DVDBASE + 14);
+var EC_DVD_NO_FP_PGC  = (EC_DVDBASE + 15);
+var EC_DVD_PLAYBACK_RATE_CHANGE  = (EC_DVDBASE + 16);
+var EC_DVD_PARENTAL_LEVEL_CHANGE  = (EC_DVDBASE + 17);
+var EC_DVD_PLAYBACK_STOPPED  = (EC_DVDBASE + 18);
+var EC_DVD_ANGLES_AVAILABLE  = (EC_DVDBASE + 19);
+var EC_DVD_PLAYPERIOD_AUTOSTOP  = (EC_DVDBASE + 20);
+var EC_DVD_BUTTON_AUTO_ACTIVATED  = (EC_DVDBASE + 21);
+var EC_DVD_CMD_START  = (EC_DVDBASE + 22);            // not used by MSWebDVD
+var EC_DVD_CMD_END = (EC_DVDBASE + 23);               // not used by MSWebDVD
+var EC_DVD_DISC_EJECTED  = (EC_DVDBASE + 24);
+var EC_DVD_DISC_INSERTED  = (EC_DVDBASE + 25);
+var EC_DVD_CURRENT_HMSF_TIME  = (EC_DVDBASE + 26);
+var EC_DVD_KARAOKE_MODE  = (EC_DVDBASE + 27);
+
+var nCurDomain;
+var nCurParentalLevel;
+  
+function ProcessDVDEvent(EventCode, Param1, Param2)
+{
+    switch (EventCode)
+    {
+    case EC_DVD_DOMAIN_CHANGE:
+        nCurDomain = Param1;
+        // do something
+        break;
+    case EC_DVD_PARENTAL_LEVEL_CHANGE:
+        nCurParentalLevel = Param1;
+        // do something
+        break;
+    
+    // handle any other events you are interested in
+    
+    default:
+        break;
+    }
+}
+&lt;/SCRIPT&gt;
+</CODE></PRE>
+
+</BODY>
+</HTML>

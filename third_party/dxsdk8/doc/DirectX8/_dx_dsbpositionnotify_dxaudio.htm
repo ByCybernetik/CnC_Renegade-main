@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DSBPOSITIONNOTIFY</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dsbpositionnotify_dxaudio"></A><SUP></SUP>DSBPOSITIONNOTIFY</H1>
+
+<P>The <B>DSBPOSITIONNOTIFY</B> structure describes a notification position. Used by the <A HREF="_dx_idirectsoundnotify8_setnotificationpositions_dxaudio.htm"><B>IDirectSoundNotify8::SetNotificationPositions</B></A> method.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct {
+  DWORD   dwOffset;
+  HANDLE  hEventNotify;
+} DSBPOSITIONNOTIFY, *LPDSBPOSITIONNOTIFY;
+ 
+typedef const DSBPOSITIONNOTIFY *LPCDSBPOSITIONNOTIFY;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwOffset</B></P>
+
+<P class=indent>Offset from the beginning of the buffer where the notify event is to be triggered, or DSBPN_OFFSETSTOP.</P>
+
+<P class=dt><B>hEventNotify</B></P>
+
+<P class=indent>Handle to the event to be signaled when the offset has been reached.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The DSBPN_OFFSETSTOP value in the <B>dwOffset</B> member causes the event to be signaled when playback or capture stops, either because the end of the buffer has been reached (and playback or capture is not looping) or because the application called the <A HREF="_dx_idirectsoundbuffer8_stop_dxaudio.htm"><B>IDirectSoundBuffer8::Stop</B></A> or <A HREF="_dx_idirectsoundcapturebuffer8_stop_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::Stop</B></A> method.</P>
+
+<P>When using DSBCAPS_LOCDEFER and DSBCAPS_NOTIFY along with any voice management flag, it is possible that a sound that has notifications set, but not yet reached, may be terminated by the voice manager. In this event, the notification event will not occur.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in Dsound.h.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Line 21 Decoder Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="line21decoderfilter"></A><SUP></SUP>Line 21 Decoder Filter</H1>
+
+<P>The <B>Line 21 Decoder</B> filter is used in filter graphs running on Microsoft® Windows® 9.x and Windows 2000 platforms. On Microsoft Windows XP Home Edition and Windows XP Professional, the <A HREF="line21decoder2filter.htm">Line 21 Decoder 2</A> filter is used whenever the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A> is in the graph.</P>
+
+<P>This filter accepts line 21 data in either the standard byte pair format or, in the case of DVD, as a packet for the whole group of pictures (GOP). For every GOP in the DVD video stream, there can be a user data packet that has that particular GOP's header information and line 21 data.</P>
+
+<P>On the input pin the filter connects to any line 21 data provider, e.g., a DVD video decoder that has a line 21 data output pin, or the CC Decoder WDM filter (via KsProxy) that provides line 21 data from the VBI stream coming into a TVTuner/video capture card. </P>
+
+<P>The filter decodes the line 21 data into bitmaps and passes them to the downstream filter, either to a secondary pin on the <A HREF="overlaymixerfilter.htm">Overlay Mixer</A> or to the <A HREF="videorendererfilter.htm">Video Renderer</A>. (The Overlay Mixer's primary pin always takes the main video stream.)</P>
+
+<P>See <A HREF="dvdfiltergraphconfiguration.htm">DVD Filter Graph Configuration</A> for a diagram that shows a typical DVD filter graph using the Line 21 Decoder.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>Filter Interfaces</TD>
+<TD width=50%><A HREF="iamline21decoderinterface.htm"><B>IAMLine21Decoder</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Media Types</TD>
+<TD width=50%><B>Major Type:</B> MEDIATYPE_AUXLine21Data<BR>
+<B>Subtype</B>: 
+<UL type=disc>
+	<LI>MEDIASUBTYPE_Line21_BytePair [standard line 21]</LI>
+
+	<LI>MEDIASUBTYPE_Line21_GOPPacket [DVD line 21]
+<P class=tl><B>Format Type</B>: FORMAT_VideoInfo or none.</P></LI>
+</UL>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Interfaces</TD>
+<TD width=50%>None.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Media Types</TD>
+<TD width=50%>Major type: MEDIATYPE_Video<BR>
+Subtype: 
+<UL type=disc>
+	<LI>MEDIASUBTYPE_RGB8</LI>
+
+	<LI>MEDIASUBTYPE_RGB555</LI>
+
+	<LI>MEDIASUBTYPE_RGB565</LI>
+
+	<LI>MEDIASUBTYPE_RGB24</LI>
+
+	<LI>MEDIASUBTYPE_RGB32
+<P class=tl><B>Format Type:</B> FORMAT_VideoInfo</P></LI>
+</UL>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Interfaces</TD>
+<TD width=50%>None.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Filter CLSID</TD>
+<TD width=50%>CLSID_Line21Decoder</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Property Page CLSID</TD>
+<TD width=50%>None</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Executable</TD>
+<TD width=50%>qdvd.dll</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="merit.htm">Merit</A></TD>
+<TD width=50%>MERIT_NORMAL</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="directshowfiltercategories.htm">Filter Category</A></TD>
+<TD width=50%>CLSID_LegacyAmFilterCategory</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

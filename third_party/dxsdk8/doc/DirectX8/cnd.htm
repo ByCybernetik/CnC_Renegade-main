@@ -1,0 +1,115 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>cnd</TITLE>
+<META NAME="MS-HAID" CONTENT="cnd_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="cnd">
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</B>)</TD></TR>
+</TABLE>
+<H1><A NAME="cnd_graphics"></A>cnd </H1>
+
+<P>Conditionally chooses between src1 and src2, based on the comparison src0 &gt; 0.5.</P>
+
+<PRE class=syntax>
+cnd dest, src0, src1, src2
+</PRE>
+
+<H4>Registers</H4>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Argument</TH> <TH ROWSPAN=2>Description</TH> <TH COLSPAN=4>Registers</TH><TH ROWSPAN=2>Version</TH></TR>
+
+<TR><TH>v<sub>n</sub></TH> <TH>c<sub>n</sub></TH> <TH>t<sub>n</sub></TH> <TH>r<sub>n</sub></TH> </TR>
+
+<TR> <TD ROWSPAN=3>dest</TD> <TD ROWSPAN=3>Destination register</TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD>1.0</TD></TR>
+<TR> <TD> </TD> <TD> </TD> <TD>x</TD> <TD>x</TD> <TD>1.1, 1.2, 1.3</TD></TR>
+<TR> <TD> </TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD>1.4</TD></TR>
+
+<TR> <TD>src0</TD> <TD ROWSPAN=4>Source register</TD> 
+<TD> </TD><TD> </TD> <TD> </TD> <TD>r0.a</TD> <TD>1.0, 1.1, 1.2, 1.3</TD></TR>
+
+<TR> <TD>src1, src2</TD>  
+<TD>x</TD><TD>x</TD> <TD>x</TD> <TD>x</TD> <TD>1.0, 1.1, 1.2, 1.3</TD></TR>
+
+<TR> <TD ROWSPAN=2>src0, src1, src2</TD>  
+<TD> </TD><TD>x</TD> <TD> </TD> <TD>x</TD> <TD>1.4 <A HREF="Phase.htm">phase</A> 1</TD></TR>
+<TD>x</TD><TD>x</TD> <TD> </TD> <TD>x</TD> <TD>1.4 <B>phase</b> 2</TD></TR>
+</TABLE>
+
+<p>To learn more about registers, see <A HREF="../Registers/Registers.htm">Registers</A>.</p>
+
+<H4>Remarks</H4>
+
+<p>For versions 1.0 to 1.3, src0 must be r0.a. Version 1.4 has no such restriction.</p>
+<PRE>
+// Version 1.1 to 1.3
+if (r0.a &gt; 0.5)
+  dest = src1
+else
+  dest = src2
+
+// Version 1.4 compares each channel separately.
+for each component in src0
+{
+   if (src0.component &gt; 0.5)
+     dest.component = src1.component
+   else
+     dest.component = src2.component
+}
+</pre>
+
+<H4>Example</h4>
+
+<p>These examples show a four-channel comparison done in a version 1.4 shader, as well as a single-channel comparison possible in a version 1.1 shader.</p>
+
+<PRE>
+// Version 1.4 compares all four components.
+ps.1.4
+def c0, -0.5, 0.5, 0, 0.6
+def c1  0,0,0,0
+def c2  1,1,1,1
+
+cnd r1, c0, c1, c2   // r0 contains 1,1,1,0 because,
+// r1.x = c2.x because c0.x &le; 0.5
+// r1.y = c2.y because c0.y &le; 0.5
+// r1.z = c2.z because c0.z &le; 0.5
+// r1.w = c1.w because c0.w &gt; 0.5
+
+
+// Version 1.1 to 1.3 compares against the replicated alpha channel 
+// of r0 only.
+ps.1.1
+def c0, -0.5, 0.5, 0, 0.6
+def c1  0,0,0,0
+def c2  1,1,1,1
+mov r0, c0
+cnd r1, r0.a, c1, c2   // r1 gets assigned 0,0,0,0 because 
+// r0.a &gt; 0.5, therefore r1.xyzw = c1.xyzw
+
+</pre>
+
+<pre>
+// This example compares two values, A and B, to each other. 
+// This example assumes A is loaded into v0 and B is loaded into v1.
+// Both A and B must be in the range of -1 to +1, and since the
+// color registers (v<sub>n</sub>) are defined to be between 0 and 1,
+// the restriction happens to be satisfied in this example.
+
+// The shader is shown below.
+ps.1.0                // version instruction
+sub r0, v0, v1_bias   // r0 = A - (B - 0.5)
+cnd r0, r0.a, c0, c1  // r0 = ( A &gt; B ? c0 : c1 )
+
+// The result in r0 is c0 if A &gt; B. Otherwise, the result in r0 is c1.
+
+</pre>
+
+
+
+</BODY>
+</HTML>

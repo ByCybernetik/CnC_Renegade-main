@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Send Prioritization</TITLE>
+<META NAME="MS-HAID" CONTENT="send_prioritization_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="networking">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="send_prioritization_dplay"></A>Send Prioritization</H4>
+
+<P>Messages often vary widely in importance. Some are time-critical and must be delivered as quickly as possible. Others can be delayed if necessary or, possibly, not sent at all. One issue with congestion control algorithms is that an application might create messages faster than they can be sent. Unsent messages must then be held in a queue until an outgoing slot opens up. If all unsent messages are held in a single pending-message queue, high priority messages might be blocked while waiting for lower priority messages to be sent first.</P>
+
+<P>The Microsoft&reg; DirectPlay&reg; protocol solves this problem by having three pending message queues: low, medium, and high priority. When a slot opens up in the sent-message queue, the protocol selects the next message to be sent as follows:</P>
+
+<OL>
+	<LI>Send the oldest message in the high-priority queue.</LI>
+
+	<LI>If there are no messages in the high-priority queue, send the oldest message in the medium-priority queue.</LI>
+
+	<LI>If there are no messages in the medium-priority queue, send the oldest message in the low-priority queue.</LI>
+</OL>
+
+<P>This priority mechanism enables you to get your time-critical messages out as quickly as possible, even when less important messages have already been submitted.</P>
+
+<p><B>Note </B> All DirectPlay Voice messages are sent with medium priority and a timeout value of 1.5 seconds. Any messages that should not be preempted by voice traffic should sent with high priority.</p>
+
+<H4>Send Timeouts</H4>
+
+<P>One of the consequences of throttling is that messages might spend a relatively long time in a pending-message queue, especially if they are low priority. Some messages might stay long enough to have been superseded by subsequent messages. These messages are no longer relevant. For example, your application might periodically send player-location update messages. Each update is independent of the others and supersedes any previous updates. If you have two player-location updates in the pending message queue, only the most recent one needs to be sent.</P>
+
+<P>The DirectPlay protocol enables you to handle the problem of outdated messages by adding an optional timeout value to the message. If the message is still in a pending-message queue when the timeout expires, the message will be canceled.</P>
+
+<H4>Disconnection</H4>
+
+<P>When an application sends a disconnect message, the message is placed at the end of the low-priority pending-message queue, and the protocol stops accepting outgoing messages. This practice guarantees that all pending messages are sent before the link is disconnected. The disconnect message is sent as a reliable sequential message to guarantee that it arrives, but not before all other messages in the queue have been delivered.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,206 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICreatePropBagOnRegKey::Create</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icreatepropbagonregkeycreate"></A><SUP></SUP>ICreatePropBagOnRegKey::Create</H3>
+
+<P>The <B>Create</B> method creates a property bag that can store information in the system registry.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Create(</B>
+  <B>HKEY</B>  <I>hkey</I><B>,</B>
+  <B>LPCOLESTR</B>  <I>subkey</I><B>,</B>
+  <B>DWORD</B>  <I>ulOptions</I><B>,</B>
+  <B>DWORD</B>  <I>samDesired</I><B>,</B>
+  <B>REFIID</B>  <I>iid</I><B>,</B>
+  <B>LPVOID*</B>  <I>ppBag</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>hkey</I></P>
+
+<P class=indent>[in]&nbsp; Specifies a handle to the registry key.</P>
+
+<P class=dt>&nbsp;&nbsp;<I>subkey</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the subkey.</P>
+
+<P class=dt>&nbsp;&nbsp;<I>ulOptions</I></P>
+
+<P class=indent>[in]&nbsp; Reserved; must be zero.</P>
+
+<P class=dt>&nbsp;&nbsp;<I>samDesired</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the desired access rights to the key. The value can be any combination of flags from the <I>samDesired</I> parameter in the Win32 <B>RegOpenKeyEx</B> function.</P>
+
+<P class=dt>&nbsp;&nbsp;<I>iid</I></P>
+
+<P class=indent>Specifies the interface identifier (IID) of a property bag interface. Use the value IID_IPropertyBag or IID_IPropertyBag2.</P>
+
+<P class=dt>&nbsp;&nbsp;<I>ppBag</I></P>
+
+<P class=indent>[out]&nbsp; Address of a variable that receives the interface specified by the <I>iid</I> parameter.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_NOTIMPL</TD>
+<TD width=50%>The specified IID is not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method creates a property bag and returns a pointer to the <B>IPropertyBag</B> or <B>IPropertyBag2</B> interface, depending on the value of the <I>iid</I> parameter. The returned property bag can access the specified registry key, using the access rights given in the <I>samDesired</I> parameter. The various property bag methods require different access rights, as follows:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Required Access Rights</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><B>IPropertyBag::Read</B></TD>
+<TD width=50%>KEY_READ</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><B>IPropertyBag::Write</B></TD>
+<TD width=50%>KEY_WRITE</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><B>IPropertyBag2::CountProperties</B></TD>
+<TD width=50%>KEY_QUERY_VALUE | KEY_ENUMERATE_SUB_KEYS</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><B>IPropertyBag2::GetPropertyInfo</B></TD>
+<TD width=50%>KEY_QUERY_VALUE | KEY_ENUMERATE_SUB_KEYS</TD>
+</TR>
+</TABLE><BR>
+
+<P>If you write a value of VT_EMPTY or VT_NULL the property is removed from the bag and the corresponding registry values are deleted. </P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>To create a default tune request in the registry, first create a tune request object and query it for the <B>IPersistPropertyBag</B> interface. Then call <B>IPersistPropertyBag::Save</B> with a pointer to the property bag:</P>
+
+<PRE class=syntax><CODE>ICreatePropBagOnRegKey *pCreateRegBag;
+IPropertyBag *pRegBag;
+IPersistPropertyBag *pPersist;
+ITuneRequest *pTuneReq;
+
+// Create an instance of the CreatePropBagOnRegKey object
+// and obtain a pointer to the interface.
+CoCreateInstance(CLSID_CreatePropBagOnRegKey, NULL, CLSCTX_INPROC_SERVER,
+    IID_ICreatePropBagOnRegKey, (void**)&amp;pCreateRegBag);
+//Create the property bag.
+pCreateRegBag-&gt;Create(HKEY_CURRENT_USER,
+    OLESTR("SOFTWARE\\Microsoft\\MSVidCtl\\DefaultTuneRequest"),
+&nbsp;&nbsp;&nbsp;&nbsp;0,&nbsp;KEY_READ | KEY_WRITE, IID_IPropertyBag,&nbsp;(void**)&amp;pRegBag);
+
+// Assume that pTuneReq is a pointer to a valid tune request, which has 
+// been created as specified elsewhere in this documentation.
+pTuneReq-&gt;QueryInterface(IID_IPersistPropertyBag, (void**)&amp;pPersist);
+
+// Save the property bag to the registry.
+pPersist-&gt;Save(pRegBag, FALSE, TRUE);
+
+// Clean up.
+pCreateRegBag-&gt;Release();
+pRegBag-&gt;Release();
+pPersist-&gt;Release();
+pTuneReq-&gt;Release();
+</CODE></PRE>
+
+<P>The following example loads the default tune request and returns an <A HREF="itunerequestinterface.htm"><B>ITuneRequest</B></A> interface pointer:</P>
+
+<PRE class=syntax><CODE>HRESULT LoadDefaultTuneReq(ITuneRequest **ppTuneReq)
+{
+    HRESULT hr;
+    *ppTuneReq = NULL;
+    CComPtr&lt;ICreatePropBagOnRegKey&gt; pCreateRegBag;
+    hr = pCreateRegBag.CoCreateInstance(CLSID_CreatePropBagOnRegKey, 
+        NULL, CLSCTX_INPROC_SERVER);
+    if (FAILED(hr)) return hr;
+
+    //Create the property bag.
+    CComPtr&lt;IPropertyBag&gt; pRegBag;
+    hr = pCreateRegBag-&gt;Create(HKEY_CURRENT_USER,
+        OLESTR("SOFTWARE\\Microsoft\\MSVidCtl"), 0, KEY_READ,
+        IID_IPropertyBag, reinterpret_cast&lt;void**&gt;(&amp;pRegBag));
+    if (FAILED(hr)) return hr;
+
+    // Read the default tune request from the property bag.
+    CComVariant var;
+    hr = pRegBag-&gt;Read(OLESTR("DefaultTuneRequest"), &amp;var, NULL);
+    if (FAILED(hr)) return hr;
+    
+    // Make sure we got a tune request object.
+    CComQIPtr&lt;ITuneRequest&gt; pTune;
+    switch (var.vt)
+    {
+    case VT_UNKNOWN:
+        pTune = var.punkVal;
+        break;
+    case VT_DISPATCH:
+        pTune = var.pdispVal;
+        break;
+    }
+    if (pTune)
+    {
+        *ppTuneReq = pTune.Detach();
+        return S_OK;
+    }
+    return E_FAIL; 
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="icreatepropbagonregkeyinterface.htm"><B>ICreatePropBagOnRegKey</B> <B>Interface</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Writing to a Wave File</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_writing_to_a_wave_file_dxaudio"></A><SUP></SUP>Writing to a Wave File</H3>
+
+<P>The DirectSound API does not include methods for writing to wave files. However, the Dsutil.cpp file used by many of the SDK sample applications implements a <B>CWaveFile</B> class that has the following public methods:
+
+<UL type=disc>
+	<LI><B>Open</B>. Opens a file for writing and retrieves the wave format, or opens the file for writing and writes the header chunks.</LI>
+
+	<LI><B>GetSize</B>. Returns the size of the data chunk, after <B>Open</B> or <B>ResetFile</B> has been called.</LI>
+
+	<LI><B>Read</B>. Copies a portion of the data chunk into a buffer and advances the read cursor.</LI>
+
+	<LI><B>Write</B>. Writes from a buffer to the data chunk and advances the write cursor.</LI>
+
+	<LI><B>ResetFile</B>. Sets the read and write cursors to the beginning of the data chunk.</LI>
+
+	<LI><B>Close</B>. Closes the file.</LI>
+</UL>
+
+<P>The first step in writing a wave file is to call the <B>CWaveFile::Open</B> method. This creates the file and writes the wave format chunk. The parameters are the filename, a pointer to an initialized <B>WAVEFORMATEX</B> structure, and the WAVEFILE_WRITE flag. The method returns an <B>HRESULT</B>.</P>
+
+<P>The following code opens a wave file for writing:</P>
+
+<PRE class=syntax><CODE>CWaveFile   g_pWaveFile;
+WAVEFORMATEX  wfxInput;
+ 
+ZeroMemory( &amp;wfxInput, sizeof(wfxInput));
+wfxInput.wFormatTag = WAVE_FORMAT_PCM;
+wfxInput.nSamplesPerSec = 22050
+wfxInput.wBitsPerSample =  8; 
+wfxInput.nChannels = 1;
+wfxInput.nBlockAlign = 
+  wfxInput.nChannels * (wfxInput.wBitsPerSample / 8);
+wfxInput.nAvgBytesPerSec = 
+  wfxInput.nBlockAlign * wfxInput.nSamplesPerSec;
+
+g_pWaveFile = new CWaveFile;
+if (FAILED(g_pWaveFile-&gt;Open("mywave.wav", &amp;wfxInput,
+    WAVEFILE_WRITE)))
+{
+  g_pWaveFile-&gt;Close();
+}
+</CODE></PRE>
+
+<P>The application can now begin copying data from the capture buffer to the file. The following function is called each time the read cursor reaches a notification position. The following global variables are used:
+
+<UL type=disc>
+	<LI><I>g_pDSBCapture</I> is a pointer to the <B>IDirectSoundCapture</B> interface of the capture buffer.</LI>
+
+	<LI><I>g_dwNextCaptureOffset</I> tracks the buffer offset of the next block of data that will be copied to the file. </LI>
+
+	<LI><I>g_dwCaptureBufferSize</I> is the size of the capture buffer, used in calculating wraparound.</LI>
+</UL>
+
+<PRE class=syntax><CODE>HRESULT RecordCapturedData() 
+{
+  HRESULT hr;
+  VOID* pbCaptureData  = NULL;
+  DWORD dwCaptureLength;
+  VOID* pbCaptureData2 = NULL;
+  DWORD dwCaptureLength2;
+  VOID* pbPlayData   = NULL;
+  UINT  dwDataWrote;
+  DWORD dwReadPos;
+  LONG lLockSize;
+ 
+  if (NULL == g_pDSBCapture)
+    return S_FALSE;
+  if (NULL == g_pWaveFile)
+    return S_FALSE;
+ 
+  if (FAILED (hr = g_pDSBCapture-&gt;GetCurrentPosition( 
+    NULL, &amp;dwReadPos)))
+    return hr;
+ 
+  // Lock everything between our private cursor 
+  // and the read cursor, allowing for wraparound.
+ 
+  lLockSize = dwReadPos - g_dwNextCaptureOffset;
+  if( lLockSize &lt; 0 ) lLockSize += g_dwCaptureBufferSize;
+ 
+  if( lLockSize == 0 ) return S_FALSE;
+ 
+  if (FAILED(hr = g_pDSBCapture-&gt;Lock( 
+      g_dwNextCaptureOffset, lLockSize, 
+      &amp;pbCaptureData, &amp;dwCaptureLength, 
+      &amp;pbCaptureData2, &amp;dwCaptureLength2, 0L)))
+    return hr;
+ 
+  // Write the data. This is done in two steps
+  // to account for wraparound.
+
+  if (FAILED( hr = g_pWaveFile-&gt;Write( dwCaptureLength, 
+      (BYTE*)pbCaptureData, &amp;dwDataWrote)))
+    return hr; 
+ 
+  if (pbCaptureData2 != NULL)
+  {
+    if (FAILED(hr = g_pWaveFile-&gt;Write( 
+        dwCaptureLength2, (BYTE*)pbCaptureData2, 
+        &amp;dwDataWrote)))
+      return hr; 
+  }
+ 
+  // Unlock the capture buffer.
+ 
+ g_pDSBCapture-&gt;Unlock( pbCaptureData, dwCaptureLength, 
+    pbCaptureData2, dwCaptureLength2  );
+  
+  // Move the capture offset along.
+ 
+  g_dwNextCaptureOffset += dwCaptureLength; 
+  g_dwNextCaptureOffset %= g_dwCaptureBufferSize; 
+  g_dwNextCaptureOffset += dwCaptureLength2; 
+  g_dwNextCaptureOffset %= g_dwCaptureBufferSize; 
+ 
+  return S_OK;
+}
+</CODE></PRE>
+
+<P>When capturing is finished, the application closes the wave file.</P>
+
+<PRE class=syntax><CODE>g_pWaveFile-&gt;Close();
+</CODE></PRE>
+
+<P>The <B>CWaveFile::Close</B> method writes the chunk sizes to the file before closing it.</P>
+
+</BODY>
+</HTML>

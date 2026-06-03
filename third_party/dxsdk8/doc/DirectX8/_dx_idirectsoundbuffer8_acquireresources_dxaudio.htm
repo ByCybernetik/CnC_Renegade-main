@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectSoundBuffer8::AcquireResources</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectsoundbuffer8_acquireresources_dxaudio"></A><SUP></SUP>IDirectSoundBuffer8::AcquireResources</H3>
+
+<P>The <B>AcquireResources </B>method allocates resources for a buffer that was created with the DSBCAPS_LOCDEFER flag in the <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A> structure. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT AcquireResources(
+  DWORD</B><I> dwFlags</I><B>,</B>
+<B>  DWORD </B><I>dwEffectsCount,</I>
+<B>  LPDWORD </B><I>pdwResultCodes</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>Flags specifying how resources are to be allocated for a buffer created with the DSBCAPS_LOCDEFER flag. For a list of values, see the voice management and voice allocation flags for <A HREF="_dx_idirectsoundbuffer8_play_dxaudio.htm"><B>IDirectSoundBuffer8::Play</B></A>.</P>
+
+<P class=dt><I>dwEffectsCount</I></P>
+
+<P class=indent>Value that specifies the number of elements in the <I>pdwResultFlags</I> array, or 0 if <I>pdwResultCodes</I> is NULL.</P>
+
+<P class=dt><I>pdwResultCodes</I></P>
+
+<P class=indent>Address of an array of <B>DWORD</B> variables that receives information about the effects associated with the buffer. This array must contain one element for each effect that was assigned to the buffer by <A HREF="_dx_idirectsoundbuffer8_setfx_dxaudio.htm"><B>IDirectSoundBuffer8::SetFX</B></A>. For each effect, one of the following values is returned.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSFXR_LOCHARDWARE</TD>
+<TD width=50%>Effect is instantiated in hardware.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSFXR_LOCSOFTWARE </TD>
+<TD width=50%>Effect is instantiated in software.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSFXR_FAILED</TD>
+<TD width=50%>No effect was created because resources weren't available.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSFXR_PRESENT</TD>
+<TD width=50%>The effect is available but was not created because the method failed for some other reason.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSFXR_UNKNOWN</TD>
+<TD width=50%>No effect was created because the effect isn't registered on the system. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent>This parameter can be NULL if result codes are not wanted.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is DS_OK or DS_INCOMPLETE.</P>
+
+<P>If the method fails, the return value may be one of the following error values:</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_controlunavail_dxaudio">DSERR_CONTROLUNAVAIL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidcall_dxaudio">DSERR_INVALIDCALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidparam_dxaudio">DSERR_INVALIDPARAM</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Normally, buffers created with DSBCAPS_LOCDEFER are not allocated resources until <A HREF="_dx_idirectsoundbuffer8_play_dxaudio.htm"><B>IDirectSoundBuffer8::Play</B></A> is called. <B>IDirectSoundBuffer8::AcquireResources</B> can be used to allocate resources for deferred buffers. By doing so, the application can retrieve information about effects processing and set effect parameters before the buffer is played.</P>
+
+<P>If the method fails, check the values in <I>pdwResultCodes</I> to determine which effects caused the failure.</P>
+
+<P>A buffer with acquired resources that is not yet playing is not a candidate for premature termination by the voice management flags passed to the <B>Play</B> method.</P>
+
+<P>Resources that have been acquired by <B>AcquireResources</B> are released when playback is stopped. </P>
+
+<P>If the method is called on a buffer on which it has already been called, the status of the effects is returned but no additional resources are allocated.</P>
+
+<P>The <I>dwEffectsCount</I> parameter to this function must be the same as the one passed in the call to <A HREF="_dx_idirectsoundbuffer8_setfx_dxaudio.htm"><B>IDirectSoundBuffer8::SetFX</B></A>.</P>
+
+<P>If an attempt is made to acquire resources for a buffer with the DSBCAPS_LOCHARDWARE flag on a system where hardware acceleration is not available, the method fails with either DSERR_CONTROLUNAVAIL or DSERR_INVALIDCALL, depending on the operating system.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_dsbcaps_dxaudio.htm"><B>DSBCAPS</B></A></LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_setfx_dxaudio.htm"><B>IDirectSoundBuffer8::SetFX</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

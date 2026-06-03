@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Peer::SetGroupInfo</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8peer_setgroupinfo_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="SetGroupInfo (IDirectPlay8Peer) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8peer_setgroupinfo_dplay"></A>IDirectPlay8Peer::SetGroupInfo</H1>
+
+<P>Sets a block of data associated with a group, including the name of the group.</P>
+
+<P>Calling this method generates a <A HREF="../../Messages/dpn_msgid_group_info.htm"><B>DPN_MSGID_GROUP_INFO</B></A> message, which is sent to all the peers connected to the application.</P>
+
+<PRE class=syntax><B>HRESULT SetGroupInfo(
+const DPNID</B> <I>dpnid</I>,
+<B>DPN_GROUP_INFO *const</B> <I>pdpnGroupInfo</I>,
+<B>PVOID const</B> <I>pvAsyncContext</I>,
+<B>DPNHANDLE *const</B> <I>phAsyncHandle</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>dpnid</I></DT>
+
+<DD>[in] Variable of type <B>DPNID </B>that specifies the identifier of the group whose data block will be modified.</DD>
+
+<DT><I>pdpnGroupInfo</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Structs/dpn_group_info.htm"><B>DPN_GROUP_INFO</B></A> structure that describes the group data to set. To change the values of the <B>pwszName</B> or <B>pvData</B> members, you must set the corresponding DPNINFO_NAME or DPNINFO_DATA flags in the <B>dwInfoFlags</B> member.</DD>
+
+<DT><I>pvAsyncContext</I></DT>
+
+<DD>[in] Pointer to the user-supplied context, which is returned in the <B>pvUserContext</B> member of the <A HREF="../../Messages/dpn_msgid_async_op_complete.htm"><B>DPN_MSGID_ASYNC_OP_COMPLETE</B></A> system message.</DD>
+
+<DT><I>phAsyncHandle</I></DT>
+
+<DD>[out] A <B>DPNHANDLE</B>. A value will be returned. However, Microsoft&reg; DirectPlay&reg; 8.1 does not permit cancellation of this operation, so the value cannot be used.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Flag that controls how this method is processed. The following flag can be set for this method:
+
+<DL>
+<DT>DPNSETGROUPINFO_SYNC</DT>
+
+<DD>Causes the method to process synchronously.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if this method is processed synchronously and is successful. By default, this method is run asynchronously and normally returns <A HREF="../../return_values.htm#dpnsuccess_pending_dplay">DPNSUCCESS_PENDING</A>. It can also return one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidgroup_dplay">DPNERR_INVALIDGROUP</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Transmission of nonstatic information should be handled with the <B>IDirectPlay8Peer::SendTo</B> method because of the high cost of using the <B>IDirectPlay8Peer::SetGroupInfo</B> method.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

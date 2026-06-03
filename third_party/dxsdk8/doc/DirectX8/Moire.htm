@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <META NAME="MS-HAID" CONTENT="moire_sample_graphics"></META>
+    <TITLE>Moire Sample</TITLE>
+    <META NAME="MS-HKWD" CONTENT="Samples (Graphics)">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H2><A NAME="moire_sample_graphics"></A>Moire Sample</H2>
+
+<H4>Description</H4>
+<P>The moire sample shows how to use the Microsoft&reg; DirectX&reg; software development kit (SDK) screen saver framework to write a screen saver that uses Microsoft&reg; Direct3D&reg;.  The screen saver framework is similar to the sample application framework, using many methods and variables with the same names.  After writing a program with the screen saver framework, you end up with a fully-functional Microsoft&reg; Windows&reg; screen saver, rather than with a regular Windows application.</P>
+
+<P>The moire screen saver appears as a mesmerizing sequence of spinning lines and colors.  It uses texture transformation and alpha blending to create a highly animated scene, even though the polygons that make up the scene do not move at all.</P>
+
+
+<H4>Path</H4>
+<P>Source: (SDK root)\Samples\Multimedia\Direct3D\ScreenSavers\Moire</P>
+<P>Executable: (SDK root)\Samples\Multimedia\Direct3D\Bin</P>
+
+<H4>User's Guide</H4>
+<P>Moire.scr can be started in five modes: configuration, preview, full, test, and password-change.  You can choose some modes by clicking the right mouse button (right-click) on the moire.scr file and choosing Configure or Preview.  Or you can start moire.scr from the command line with the following command-line parameters:
+
+<TABLE>
+    <TR><TD>-c</td><TD>Configuration mode</td></tr>
+    <TR><TD>-t</td><TD>Test mode</td></tr>
+    <TR><TD>-p</td><TD>Preview mode</td></tr>
+    <TR><TD>-a</td><TD>Password-change mode</td></tr>
+    <TR><TD>-s</td><TD>Full mode</td></tr>
+</table>
+
+<P>When the screen saver is running in full mode, press any key or move the mouse to exit.</P>
+
+
+<H4>Programming Notes</H4>
+
+<P>Programs that use the screen saver framework are very similar to programs that use the Direct3D sample application framework.  Each screen saver needs to create a class derived from the main application class, <b>CD3DScreensaver</b>.  To provide functionality specific to each screen saver, the screen saver implements its own versions of the virtual functions <b>FrameMove</b>, <b>Render</b>, <b>InitDeviceObjects</b>, and so forth.</P>
+
+
+<p>Screen savers can be written to be multimonitor-compatible, without much extra effort.  If you do not want your screen saver to run on multiple monitors, you can just set the <i>m_bOneScreenOnly</i> variable to TRUE.  This value is set to FALSE by default.  The function <b>SetDevice</b> will be called each time the device changes.  The way that moire deals with this is to create a structure called <i>DeviceObjects</i>, which contains all device-specific pointers and values. <i>CMoireScreensaver</i> holds an array of <i>DeviceObjects</i> structures, called <i>m_DeviceObjectsArray</i>.  When <b>SetDevice</b> is called,  <i>m_pDeviceObjects</i> is changed to point to the <i>DeviceObjects</i> structure for the specified device.  When rendering, <i>m_rcRenderTotal</i> refers to the rendering area that spans all monitors, and <i>m_rcRenderCurDevice</i> refers to the rendering area for the current device's monitor.
+
+The function <b>SetProjectionMatrix</b> shows one way to set up a projection matrix that makes proper use of these variables to either render a scene that spans all the monitors, or display a copy of the scene on each monitor. The projection matrix used depends on the value of <i>m_bAllScreensSame</i>, which you can enable the user to control in the configuration dialog.
+
+<P>The <b>ReadSettings</b> function is called by the screen saver framework at program startup time, to read various screen saver settings from the registry. <b>DoConfig</b> is called when the user wants to configure the screen saver settings. The program should respond to this by creating a dialog box with controls for the various screen saver settings. This dialog box should also have a button called <b>Display Settings</b> which, when pressed, should call <b>DoScreenSettingsDialog</b>. This common dialog box allows the user to configure what renderer and display mode should be used on each monitor. You should set the member variable <i>m_strRegPath</i> to a registry path that will hold the screen saver's settings. You can use this variable in your registry read/write functions. The screen saver framework will also use this variable to store information about the default display mode in some cases.</P>
+
+<P>This sample uses common DirectX code that consists of programming elements such as helper functions. This code is shared with other samples in the DirectX SDK. You can find the common headers and source code in (SDK root)\Samples\Multimedia\Common.</P>
+
+</BODY>
+</HTML>

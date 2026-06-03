@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>DDS File Layout for Textures</TITLE>
+<META NAME="MS-HAID" CONTENT="dds_file_layout_for_textures_graphics"></META>
+    <META NAME="MS-HKWD" CONTENT="DDS file format">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H1><A NAME="dds_file_layout_for_textures_graphics"></A>DDS File Layout for Textures</H1>
+
+<P>For simple uncompressed textures, the file should contain DDSD_PITCH and a DDPF_RGB pixel format surface.  The pitch value should be DWORD-aligned.  In this case, the main image should be (<i>dwPitchOrLinearSize</i> &times; <i>dwHeight</i>) bytes total.</P> 
+<p>If the file also contains mipmaps, the DDSD_MIPMAPCOUNT, DDSCAPS_MIPMAP, and DDSCAPS_COMPLEX flags should be set, and the dwMipMapCount field should contain the total number of levels defined in the file (for a 256-by-256 image, this field would be 9).  The pitch for each mipmap-level image is computed from <i>dwWidth</i> and the pixel format, which is then DWORD-aligned.  For example, a 256-by-256 main image, with a pixel format of R8G8B8 (three bytes per pixel) and all mipmap levels, would contain the following:</p>
+
+<TABLE>
+<TR><TD>"DDS ",<BR>(256, 256),<BR>(pitch=768),<BR>(pixel format=R8G8B8,<BR>bitcount=24),<BR>(mipmapcount=9),<BR>(TEXTURE, PITCH, COMPLEX, MIPMAP, RGB)</TD><TD>128 bytes</TD></TR>
+<TR><TD>256 x 256 main image</TD><TD>196608 bytes</TD></TR>
+<TR><TD>128 x 128 mipmap image</TD><TD>49152 bytes</TD></TR>
+<TR><TD>64 x 64 mipmap image</TD><TD>12288 bytes</TD></TR>
+<TR><TD>32 x 32 mipmap image</TD><TD>3072 bytes</TD></TR>
+<TR><TD>16 x 16 mipmap image</TD><TD>768 bytes</TD></TR>
+<TR><TD>8 x 8 mipmap image</TD><TD>192 bytes</TD></TR>
+<TR><TD>4 x 4 mipmap image</TD><TD>48 bytes</TD></TR>
+<TR><TD>2 x 2 mipmap image</TD><TD>12 bytes</TD></TR>
+<TR><TD>1 x 1 mipmap image</TD><TD>4 bytes</TD></TR>
+</TABLE>
+
+<P>For simple compressed textures, the file should contain DDSD_LINEARSIZE and a DDPF_FOURCC pixel format surface.  In this case, the image should be <i>dwPitchOrLinearSize</i> bytes total.  If the file contains mipmaps, the DDSD_MIPMAPCOUNT, DDSCAPS_COMPLEX, DDSCAPS_MIPMAP, and <i>dwMipMapCount</i> fields should be set.</P>  
+<p>For DXTn compressed formats, the size of each mipmap level image is one-fourth the size of the previous, with a minimum of 8 (DXT1) or 16 (DXT2-5) bytes (this is  true only for square textures). For example, a 256-by-256 main image, with a pixel format of DXT1 and all mipmap levels, would contain the following:</p>
+
+<TABLE>
+<TR><TD>"DDS ",<BR>(256, 256),<BR>(linearsize=32768),<BR>(pixel format=DXT1),<BR>(mipmapcount=9),<BR>(TEXTURE, LINEARSIZE, COMPLEX, MIPMAP, FOURCC)</TD><TD>128 bytes</TD></TR>
+<TR><TD>256 x 256 main image</TD><TD>32768 bytes</TD></TR>
+<TR><TD>128 x 128 mipmap image</TD><TD>8192 bytes</TD></TR>
+<TR><TD>64 x 64 mipmap image</TD><TD>2048 bytes</TD></TR>
+<TR><TD>32 x 32 mipmap image</TD><TD>512 bytes</TD></TR>
+<TR><TD>16 x 16 mipmap image</TD><TD>128 bytes</TD></TR>
+<TR><TD>8 x 8 mipmap image</TD><TD>32 bytes</TD></TR>
+<TR><TD>4 x 4 mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>2 x 2 mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>1 x 1 mipmap image</TD><TD>8 bytes</TD></TR>
+</TABLE>
+
+<P>If mipmaps are generated, all levels down to 1-by-1 are usually written.  Some tools may not support partial mipmap chains.</P>
+
+<P>When computing DXTn compressed sizes for non-square textures, the following formula should be used at each mipmap level:</P>
+
+<P><b>max</b>(1, <i>width</i> &divide; 4) &times; <b>max</b>(1, <i>height</i> &divide; 4) &times; 8 (DXT1) or 16 (DXT2-5)</P>
+
+<P>A 256-by-64 main image, with a pixel format of DXT1 and all mipmap levels, would contain the following:</P>
+
+<TABLE>
+<TR><TD>"DDS ",<BR>(256, 64),<BR>(linearsize=8192),<BR>(pixel format=DXT1),<BR>(mipmapcount=9),<BR>(TEXTURE, LINEARSIZE, COMPLEX, MIPMAP, FOURCC)</TD><TD>128 bytes</TD></TR>
+<TR><TD>256 x 64 main image</TD><TD>8192 bytes</TD></TR>
+<TR><TD>128 x 32 mipmap image</TD><TD>2048 bytes</TD></TR>
+<TR><TD>64 x 16 mipmap image</TD><TD>512 bytes</TD></TR>
+<TR><TD>32 x 8 mipmap image</TD><TD>128 bytes</TD></TR>
+<TR><TD>16 x 4 mipmap image</TD><TD>32 bytes</TD></TR>
+<TR><TD>8 x 2 mipmap image</TD><TD>16 bytes</TD></TR>
+<TR><TD>4 x 1 mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>2 x 1 mipmap image</TD><TD>8 bytes</TD></TR>
+<TR><TD>1 x 1 mipmap image</TD><TD>8 bytes</TD></TR>
+</TABLE>
+
+</BODY>
+</HTML>

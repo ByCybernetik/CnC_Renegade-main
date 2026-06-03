@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseInputPin Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbaseinputpinclass"></A><SUP></SUP>CBaseInputPin Class</H3>
+
+<P><IMG SRC="filter07.gif" ALT="CBaseInputPin Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CBaseInputPin</B> class is an abstract base class for implementing input pins. This class adds support for the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface, in addition to the <A HREF="ipininterface.htm"><B>IPin</B></A> interface support provided by <A HREF="cbasepinclass.htm"><B>CBasePin</B></A>.</P>
+
+<P>To use this class, derive a new class and override at least the following methods:
+
+<UL type=disc>
+	<LI><A HREF="cbaseinputpinbeginflush.htm"><B>CBaseInputPin::BeginFlush</B></A></LI>
+
+	<LI><A HREF="cbaseinputpinendflush.htm"><B>CBaseInputPin::EndFlush</B></A></LI>
+
+	<LI><A HREF="cbaseinputpinreceive.htm"><B>CBaseInputPin::Receive</B></A></LI>
+
+	<LI><A HREF="cbasepincheckmediatype.htm"><B>CBasePin::CheckMediaType</B></A></LI>
+
+	<LI><A HREF="cbasepingetmediatype.htm"><B>CBasePin::GetMediaType</B></A></LI>
+</UL>
+
+<P>Depending on the function of the pin, you might need to override additional methods in <B>CBaseInputPin</B> or <B>CBasePin</B>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Amfilter.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinm_pallocator.htm"><B>m_pAllocator</B></A></TD>
+<TD width=50%>Pointer to the memory allocator.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinm_breadonly.htm"><B>m_bReadOnly</B></A></TD>
+<TD width=50%>Flag that indicates whether the allocator produces read-only media samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinm_bflushing.htm"><B>m_bFlushing</B></A></TD>
+<TD width=50%>Flag that indicates whether the pin is currently flushing.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinm_sampleprops.htm"><B>m_SampleProps</B></A></TD>
+<TD width=50%>Properties of the most recent sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpincbaseinputpin.htm"><B>CBaseInputPin</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpincbaseinputpin0.htm"><B>~CBaseInputPin</B></A></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinbreakconnect.htm"><B>BreakConnect</B></A></TD>
+<TD width=50%>Releases the pin from a connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinisreadonly.htm"><B>IsReadOnly</B></A></TD>
+<TD width=50%>Queries whether the allocator uses read-only media samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinisflushing.htm"><B>IsFlushing</B></A></TD>
+<TD width=50%>Queries whether the filter is currently flushing.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpincheckstreaming.htm"><B>CheckStreaming</B></A></TD>
+<TD width=50%>Determines whether the pin can accept samples. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinpassnotify.htm"><B>PassNotify</B></A></TD>
+<TD width=50%>Passes a quality-control message to the appropriate object.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpininactive.htm"><B>Inactive</B></A></TD>
+<TD width=50%>Notifies the pin that the filter is no longer active. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinsampleprops.htm"><B>SampleProps</B></A></TD>
+<TD width=50%>Retrieves the properties of the most recent sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IPin Methods</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinbeginflush.htm"><B>BeginFlush</B></A></TD>
+<TD width=50%>Begins a flush operation.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinendflush.htm"><B>EndFlush</B></A></TD>
+<TD width=50%>Ends a flush operation.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IMemInputPin Methods</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpingetallocator.htm"><B>GetAllocator</B></A></TD>
+<TD width=50%>Retrieves the memory allocator proposed by this pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinnotifyallocator.htm"><B>NotifyAllocator</B></A></TD>
+<TD width=50%>Specifies an allocator for the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpingetallocatorrequirements.htm"><B>GetAllocatorRequirements</B></A></TD>
+<TD width=50%>Retrieves the allocator properties requested by the input pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinreceive.htm"><B>Receive</B></A></TD>
+<TD width=50%>Receives the next media sample in the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinreceivemultiple.htm"><B>ReceiveMultiple</B></A></TD>
+<TD width=50%>Receives multiple samples in the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinreceivecanblock.htm"><B>ReceiveCanBlock</B></A></TD>
+<TD width=50%>Determines whether calls to the <A HREF="cbaseinputpinreceive.htm"><B>CBaseInputPin::Receive</B></A> method might block.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IQualityControl Methods</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseinputpinnotify.htm"><B>Notify</B></A></TD>
+<TD width=50%>Receives a quality-control message.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

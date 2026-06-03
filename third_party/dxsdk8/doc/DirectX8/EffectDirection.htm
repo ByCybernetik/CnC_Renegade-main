@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Effect Direction</TITLE>
+<META NAME="MS-HAID" CONTENT="effect_direction_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="force feedback [DirectInput], effect direction">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="effect_direction_dinput"></A>Effect Direction</H3>
+
+<devlang value="cpp">
+<P>Directions can be defined for one or more axes. As with the mouse and joystick, the x-axis increases from left to right, and the y-axis increases from far to near. For three-dimensional devices, the z-axis increases from up to down.</P>
+
+<P>The direction of an effect is the direction from which it comes. An effect with a direction along the negative y-axis tends to push the stick along the positive y-axis (toward the user). If the user must push the stick toward the left to counteract an effect, the effect has a left direction; that is, it lies on the negative x-axis.</P>
+
+<P>Direction can be expressed in <I>polar, spherical,</I> or <I>Cartesian</I> coordinates.</P>
+
+<P>Polar coordinates are expressed as a single angle, in hundredths of a degree clockwise from whatever zero-point, or true north, has been established for the effect. Normally this is the negative y-axis; that is, away from the user. Thus an effect with a polar coordinate of 9,000 has a direction of east, or to the user's right, and the user must exert force to the right to counteract it.</P>
+
+<P>Spherical coordinates are also in hundredths of a degree but can contain two or more angles For each angle, the direction is rotated in the positive direction of the next axis. For a 3-D device, the first angle would normally be rotated from the positive x-axis toward the positive y-axis (clockwise from east), and the second angle would be rotated toward the positive z-axis (down). Thus a force with a direction of (0, 0) would be to the user's right and parallel to the tabletop. A direction of 27,000 for the first angle and 4,500 for the second would be directly away from the user (270 degrees clockwise from east) and angling toward the floor (45 degrees downward from the tabletop); to counteract a force with this direction, the user would have to push forward and down.</P>
+
+<P>Cartesian coordinates are similar to 3-D vectors. If you draw a straight line on graph paper with an origin of (0, 0) at the center of the page, the direction of the line can be defined by the coordinates of any intersection that it crosses, regardless of the distance from the origin. A direction of (1, –2) and a direction of (5, –10) are exactly the same.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The coordinates used in creating force-feedback effects define only direction, not magnitude or distance. </P>
+
+<P>When an effect is created or modified, the <B>cAxes</B>, <B>rgdwAxes</B>, and <B>rglDirection</B> members of the <A HREF="../../CPP_Ref/Structs/dieffect.htm"><B>DIEFFECT</B></A> structure are used to specify the direction of the force.</P>
+
+<P>The <B>cAxes</B> member specifies the number of axes involved in the effect. This will also be the number of elements in each of the arrays pointed to by the next two members. </P>
+
+<P>The array pointed to by <B>rgdwAxes</B> identifies the axes to which the effects will be applied. If the DIEFF_OBJECTOFFSETS flag has been set, the axes are identified by the offsets within the data format structure. These offsets are most readily identified by using the DIJOFS_* defines. (For a list of these values, see <A HREF="../../CPP_Ref/Consts/joystick_device_constants.htm">Joystick Device Constants</A>.)</P>
+
+<P>Finally, the <B>rglDirection</B> member specifies the direction of the force.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The <B>cAxes</B> and <B>rgdwAxes</B> members cannot be modified once they have been set. An effect always has the same axis list.</P>
+
+<P>Regardless of whether you are using Cartesian, polar, or spherical coordinates, you must provide exactly as many elements in <B>rglDirection</B> as there are axes in the array pointed to by <B>rgdwAxes</B>. </P>
+
+<P>In the polar coordinate system, north (0 degrees) lies along the vector (0, –1), where the elements of the vector correspond to the elements in the axis list pointed to by <B>rgdwAxes</B>. Normally those axes are x and y, so north is directly along the negative y-axis; that is, away from the user. The last element of <I>rglDirection</I> must be 0. </P>
+
+<P>In the example in <A HREF="CreatingAnEffect.htm">Creating an Effect</A>, the direction of a two-dimensional force is defined in polar coordinates. The force has a south direction—it comes from the direction of the user, so the user has to pull the stick to counteract it. The direction is 180 degrees clockwise from north, and can be assigned as follows:</P>
+
+<PRE>LONG  lDirection[2] = { 18000, 0 };
+</PRE>
+
+<P>For greater clarity, the assignment could also be expressed this way:</P>
+
+<PRE>LONG  lDirection[2] = { 180 * DI_DEGREES, 0 };
+</PRE>
+
+<P>For spherical coordinates, presuming that you are working with a three-axis device, the same direction is assigned as follows:</P>
+
+<PRE>LONG  lDirection[3] = { 90 * DI_DEGREES, 0, 0 }
+</PRE>
+
+<P>The first angle is measured in hundredths of a degree from the (1, 0) direction, rotated in the direction of (0, 1); the second angle is measured in hundredths of a degree toward (0, 0, 1). The elements of the vector notation again correspond to elements in the array pointed to by the <B>rgdwAxes</B> member. Assume that the elements of this array represent the x, y, and z axes, in that order. The point of origin is at x = 1 and y = 0; that is, to the user's right. The direction of rotation is toward the positive y-axis (0, 1); that is, toward the user, or clockwise. The force in the example is 90 degrees clockwise from the right; that is, south. Because the second element of <I>lDirection</I> is 0, there is no rotation on the third axis.</P>
+
+<P>How do you accomplish the same thing with Cartesian coordinates? Presuming that you have used the DIEFF_CARTESIAN flag in the <B>dwFlags</B> member, you would specify the direction like this:</P>
+
+<PRE>LONG  lDirection[2] = { 0, 1 };
+</PRE>
+
+<P>Here again, the elements of the array correspond to the axes listed in the array pointed to by <B>rgdwAxes</B>. The example sets the x-axis to 0 and the y-axis to 1; that is, the direction lies directly along the positive y-axis, or to the south.</P>
+
+<P>The theory of effect directions can be difficult to grasp, but the practice is fairly straightforward. </P>
+</devlang>
+
+ 
+
+<H4><A NAME="examples_of_setting_effect_direction_dinput"></A>Examples of Setting Effect Direction</H4>
+
+<devlang value="cpp">
+<H4>Single-Axis Effects</H4>
+
+<P>Setting up the direction for a single-axis effect is easy because there is nothing to specify. Put the DIEFF_CARTESIAN flag in the <B>dwFlags</B> member of the <A HREF="../../CPP_Ref/Structs/dieffect.htm"><B>DIEFFECT</B></A> structure and set <B>rglDirection</B> to point to a single <B>LONG</B> containing the value 0.</P>
+
+<P>The following code example sets up the direction and axis parameters for an x-axis effect:</P>
+
+<PRE>DIEFFECT eff;
+LONG     lZero  = 0;                       // No direction
+DWORD    dwAxis = DIJOFS_X;                // X-axis effect
+ 
+ZeroMemory(&amp;eff, sizeof(DIEFFECT));
+eff.cAxes        = 1;                                     // One axis
+eff.dwFlags      = DIEFF_CARTESIAN | DIEFF_OBJECTOFFSETS; // Flags
+eff.rglDirection = &amp;lZero;                                // Direction
+eff.rgdwAxes     = &amp;dwAxis;                         // Axis for effect</PRE>
+
+<H4>Two-Axis Effects with Polar Coordinates</H4>
+
+<P>Setting up the direction for a polar two-axis effect is only a little more complicated. Set the DIEFF_POLAR flag in <B>dwFlags</B> and set <B>rglDirection</B> to point to an array of two <B>LONG</B>s. The first element in this array is the direction from which you want the effect to come. The second element in the array must be 0.</P>
+
+<P>The following example sets up the direction and axis parameters for a two-axis effect coming from the east:</P>
+
+<PRE>DIEFFECT eff;
+LONG     rglDirection[2] = { 90 * DI_DEGREES, 0 }; 
+DWORD    rgdwAxes[2]     = { DIJOFS_X, DIJOFS_Y };   // X- and y-axis
+ 
+ZeroMemory(&amp;eff, sizeof(DIEFFECT));
+eff.cAxes        = 2;                                  // Two axes
+eff.dwFlags      = DIEFF_POLAR | DIEFF_OBJECTOFFSETS;  // Flags
+eff.rglDirection = rglDirection;                       // Direction
+eff.rgdwAxes     = rgdwAxes;                     // Axis for effect
+</PRE>
+
+<H4>Two-Axis Effects with Cartesian Coordinates</H4>
+
+<P>Setting up the direction for a Cartesian two-axis effect is a bit trickier. Set the DIEFF_CARTESIAN flag in <B>dwFlags</B>, and again set <B>rglDirection</B> to point to an array of two <B>LONG</B>s. This time the first element in the array is the x-coordinate of the direction vector, and the second is the y-coordinate.</P>
+
+<P>The following code example sets up the direction and axis parameters for a two-axis effect coming from the east:</P>
+
+<PRE>DIEFFECT eff;
+LONG     rglDirection[2] = { 1, 0 };            // Positive x = east
+DWORD    rgdwAxes[2]     = { DIJOFS_X, DIJOFS_Y };  // X- and y-axis
+ 
+ZeroMemory(&amp;eff, sizeof(DIEFFECT));
+eff.cAxes = 2;                                       // Two axes
+eff.dwFlags = DIEFF_CARTESIAN | DIEFF_OBJECTOFFSETS; // Flags
+eff.rglDirection = rglDirection;                     // Direction
+eff.rgdwAxes = rgdwAxes;                       // Axis for effect
+</PRE>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

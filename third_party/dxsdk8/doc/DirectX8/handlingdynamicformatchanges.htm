@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Handling Dynamic Format Changes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="handlingdynamicformatchanges"></A><SUP></SUP>Handling Dynamic Format Changes</H3>
+
+<P>Video renderers in DirectShow accept only video formats that can be drawn efficiently. For example, the window-based run-time renderer will accept only the RGB format that matches the current display device mode (for example, RGB565 when the display is set to 65,536 colors). As a last resort, it also accepts 8-bit palettized formats, as most display cards can draw this format efficiently. When the renderer has Microsoft® DirectDraw® loaded, it might later ask the source filter to switch to something that can be written onto a DirectDraw surface and drawn directly through display hardware. In some cases, the renderer's upstream filter might try to change the video format while the video is playing. This often occurs when a video stream has a palette change. It is most often the video decompressor that initiates a dynamic format change. </P>
+
+<P>An upstream filter attempting to change formats dynamically should always call the <A HREF="ipinqueryaccept.htm"><B>IPin::QueryAccept</B></A> method on the renderer input pin (for filters based on <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A>, this is implemented in <A HREF="ctransformfiltercheckinputtype.htm"><B>CTransformFilter::CheckInputType</B></A>). The formats a renderer will allow an upstream filter to change dynamically are undefined. However, at a very minimum, it should allow the upstream filter to change palettes. When an upstream filter changes media types, it will attach the format to the first sample delivered in that new type. If the renderer holds many samples in a queue waiting to be rendered, it should delay changing the format until the sample with the type change is actually about to be rendered. </P>
+
+<P>In order to force a decoder to provide DirectDraw-ready formats with a negative biHeight, the renderer must request a custom format change.</P>
+
+<P>When the renderer is paused, it should call QueryAccept on the upstream pin to see which of these formats the decoder can provide.&nbsp; A decoder might not enumerate all the types it can accept, so the renderer should offer some types even if the decoder doesn’t advertise them.</P>
+
+<P>If the decoder succeeds QueryAccept, the renderer next tells the decoder to switch to the new format, by putting the new media type on the sample the renderer give to the decoder from the renderer’s allocator (using IMediaSample::SetMediaType). This only works if the renderer has provided the allocator. Override NotifyAllocator to fail unless you are given your own allocator given to the decoder in GetAllocator. Now the decoder will give you samples in this new format.</P>
+
+<P>Some decoders have a bug that requires the renderer to set biHeight to a negative number when asking for any YUV type, or else they will draw the image upside down.</P>
+
+<P>Whenever a format change is detected by the video renderer, it should send an <A HREF="ec_display_changed.htm">EC_DISPLAY_CHANGED</A> notification. Most video renderers pick a format during connection so that the format can be drawn efficiently through GDI. If the user changes the current display mode without restarting the computer, a renderer might find itself with a bad image format connection and should send this notification. The first parameter should be the pin that needs reconnecting. The Filter Graph Manager will arrange for the filter graph to be stopped and the pin reconnected. During the subsequent reconnection, the renderer can accept a more appropriate format. </P>
+
+<P>Whenever a video renderer detects a palette change in the stream it should send the <A HREF="ec_palette_changed.htm">EC_PALETTE_CHANGED</A> notification to the Filter Graph Manager. The DirectShow video renderers detect whether a palette has really changed in dynamic format or not. The video renderers do this not only to filter out the number of <B>EC_PALETTE_CHANGED</B> notifications sent but also to reduce the amount of palette creation, installation, and deletion required. </P>
+
+<P>Finally, the video renderer might also detect that the size of the video has changed, in which case, it should send the <A HREF="ec_video_size_changed.htm">EC_VIDEO_SIZE_CHANGED</A> notification. An application might use this notification to negotiate space in a compound document. The actual video dimensions are available through the <A HREF="ibasicvideointerface.htm"><B>IBasicVideo</B></A> control interface. The DirectShow renderers detect whether the video has actually changed size or not prior to sending these events. </P>
+
+</BODY>
+</HTML>

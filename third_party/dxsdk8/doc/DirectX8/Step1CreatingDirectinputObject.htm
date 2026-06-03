@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 1: Creating the DirectInput Object</TITLE>
+<META NAME="MS-HAID" CONTENT="step_1_creating_the_directinput_object_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_1_creating_the_directinput_object_dinput"></A>Step 1: Creating the DirectInput Object</H3>
+
+<P>The first step in setting up the Microsoft® DirectInput® system is to create a single DirectInput object as overall manager. This is done with a call to the <B>DirectInput8Create</B> function.</P>
+
+<PRE>// HINSTANCE  g_hinst; // initialized earlier
+HRESULT         hr; 
+LPDIRECTINPUT8  g_lpDI; 
+ 
+hr = DirectInput8Create(g_hinst, DIRECTINPUT_VERSION, 
+        IID_IDirectInput8, (void**)&amp;g_lpDI, NULL); 
+if FAILED(hr) 
+{ 
+    // DirectInput not available; take appropriate action 
+} 
+ </PRE>
+
+<P>The first parameter for <B>DirectInput8Create</B> is the instance handle to the application or DLL that is creating the object.</P>
+
+<P>The second parameter tells the DirectInput object which version of the DirectInput system should be used. You can design your application to be compatible with earlier versions of DirectInput. For more information, see <A HREF="../../Tips/ProgrammingTipsTools.htm#designing_for_previous_versions_of_directinput_dinput">Designing for Previous Versions of DirectInput</A>.</P>
+
+<P>The third parameter determines which interface is returned. Most applications obtain the most recent version, by passing IID_IDirectInput8.</P>
+
+<P>The fourth parameter is the address of a variable that is initialized with a valid interface pointer if the call succeeds.</P>
+
+<P>The last parameter specifies the address of the controlling object's <B>IUnknown</B> interface for use in COM aggregation. Because most applications do not use aggregation, the value of this parameter is usually NULL.</P>
+
+<P>After creating a single DirectInput object as overall manager, go to <A HREF="Step2CreatingKeyboardDevice.htm">Step 2: Creating the DirectInput Keyboard Device</A>.</P>
+
+</BODY>
+</HTML>

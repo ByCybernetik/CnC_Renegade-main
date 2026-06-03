@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Depth Buffers</TITLE>
+<META NAME="MS-HAID" CONTENT="depth_buffers_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="Direct3D, depth buffers">
+<META NAME="MS-HKWD" CONTENT="depth buffers [Graphics]">
+<META NAME="MS-HKWD" CONTENT="buffers [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="depth_buffers_graphics"></A>Depth Buffers</H2>
+
+<P>A depth buffer, often called a z-buffer or a w-buffer, is a property of the device that stores depth information to be used by Microsoft&reg; Direct3D&reg;. When Direct3D renders a 3-D scene to a target surface, it can use the memory in an associated depth-buffer surface as a workspace to determine how the pixels of rasterized polygons occlude one another. Direct3D uses an off-screen Direct3D surface as the target to which final color values are written. The depth-buffer surface that is associated with the render-target surface is used to store depth information that tells Direct3D how deep each visible pixel is in the scene. </P>
+
+<P>When a 3-D scene is rasterized with depth buffering enabled, each point on the rendering surface is tested. The values in the depth buffer can be a point's z-coordinate or its homogeneous w-coordinate&mdash;from the point's (x,y,z,w) location in projection space. A depth buffer that uses z values is often called a z-buffer, and one that uses w values is called a w-buffer. Each type of depth buffer has advantages and disadvantages, which are discussed later.</P>
+
+<P>At the beginning of the test, the depth value in the depth buffer is set to the largest possible value for the scene. The color value on the rendering surface is set to either the background color value or the color value of the background texture at that point. Each polygon in the scene is tested to see if it intersects with the current coordinate (x,y) on the rendering surface. If it does, the depth value&mdash;which will be the z coordinate in a z-buffer, and the w coordinate in a w-buffer&mdash;at the current point is tested to see if it is smaller than the depth value stored in the depth buffer. If the depth of the polygon value is smaller, it is stored in the depth buffer and the color value from the polygon is written to the current point on the rendering surface. If the depth value of the polygon at that point is larger, the next polygon in the list is tested. This process is shown in the following illustration.</P>
+
+<P><IMG SRC="../../../../../../Art/zbuffer.gif" ALT="" BORDER=0></P>
+
+<devlang value="cpp">
+<P class=note><B>Note</B>&nbsp;&nbsp;Although most applications don't use this feature, you can change the comparison that Direct3D uses to determine which values are placed in the depth buffer and subsequently the render-target surface. To do so, change the value for the <A HREF="../../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_zfunc_graphics">D3DRS_ZFUNC</A> render state.</P>
+</devlang>
+
+<P>Nearly all 3-D accelerators on the market support z-buffering, making z-buffers the most common type of depth buffer today. However ubiquitous, z-buffers have their drawbacks. Due to the mathematics involved, the generated z values in a z-buffer tend not to be distributed evenly across the z-buffer range (typically 0.0 to 1.0, inclusive). Specifically, the ratio between the far and near clipping planes strongly affects how unevenly z values are distributed. Using a far-plane distance to near-plane distance ratio of 100, 90% of the depth buffer range is spent on the first 10% of the scene depth range. Typical applications for entertainment or visual simulations with exterior scenes often require far-plane/near-plane ratios of anywhere between 1000 to 10000. At a ratio of 1000, 98% of the range is spent on the 1st 2% of the depth range, and the distribution becomes worse with higher ratios. This can cause hidden surface artifacts in distant objects, especially when using 16-bit depth buffers, the most commonly supported bit-depth. </P>
+
+<P>A w-based depth buffer, on the other hand, is often more evenly distributed between the near and far clip planes than a z-buffer. The key benefit is that the ratio of distances for the far and near clipping planes is no longer an issue. This allows applications to support large maximum ranges, while still getting relatively accurate depth buffering close to the eye point. A w-based depth buffer isn't perfect, and can sometimes exhibit hidden surface artifacts for near objects. Another drawback to the w-buffered approach is related to hardware support: w-buffering isn't supported as widely in hardware as z-buffering.</P>
+
+<P>Z-buffering requires overhead during rendering. Various techniques can be used to optimized rendering when using z-buffers. For details, see <A HREF="../../../../Appendix/Tips/PerformanceOptimizations.htm#z_buffer_performance_graphics">Z-Buffer Performance</A>.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The actual interpretation of a depth value is specific to the 3-D renderer.</P>
+
+<P>This section presents information on using depth buffers for hidden line and hidden surface removal.</P>
+
+<P>Additional information is contained in the following topics.</P>
+
+<UL>
+	<LI><A HREF="QueryDepthBufferSupport.htm">Querying for Depth Buffer Support</A></LI>
+
+	<LI><A HREF="CreateDepthBuffer.htm">Creating a Depth Buffer</A> </LI>
+
+	<LI><A HREF="EnableDepthBuffer.htm">Enabling Depth Buffering</A></LI>
+
+	<LI><A HREF="RetrieveDepthBuffer.htm">Retrieving a Depth Buffer</A></LI>
+
+	<LI><A HREF="ClearDepthBuffer.htm">Clearing Depth Buffers</A> </LI>
+
+	<LI><A HREF="DepthBufferWriteAccess.htm">Changing Depth Buffer Write Access</A> </LI>
+
+	<LI><A HREF="DepthBufferCompareFunctions.htm">Changing Depth Buffer Comparison Functions</A> </LI>
+
+	<LI><A HREF="UsingZBias.htm">Using Z-Bias</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

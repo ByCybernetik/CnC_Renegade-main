@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICaptureGraphBuilder::SetOutputFileName</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icapturegraphbuildersetoutputfilename"></A><SUP></SUP>ICaptureGraphBuilder::SetOutputFileName</H3>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;The <B>ICaptureGraphBuilder </B>interface is deprecated.</P>
+
+<P>Creates the rendering section of the filter graph, which will save bits to disk with the specified file name. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetOutputFileName(
+</B>    <B>const</B> <B>GUID</B> <I>*pType</I><B>,</B>
+    <B>LPCOLESTR</B> <I>lpwstrFile</I><B>,</B>
+    <B>IBaseFilter</B> <I>**ppf</I>,
+    <B>IFileSinkFilter</B> <I>**pSink</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pType </I></P>
+
+<P class=indent>[in] Pointer to a <B>GUID</B> representing the media subtype. Must be <CODE>&amp;MEDIASUBTYPE_Avi</CODE>. </P>
+
+<P class=dt><I>lpwstrFile </I></P>
+
+<P class=indent>[in] Pointer to a wide-character string containing the output file name. </P>
+
+<P class=dt><I>ppf </I></P>
+
+<P class=indent>[out] Address of a pointer to an <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface representing the multiplexer filter. This method increments the reference count on the <B>IBaseFilter</B> interface so you must decrement the reference count by using the <B>Release</B> method on this parameter when done using the filter. </P>
+
+<P class=dt><I>pSink </I></P>
+
+<P class=indent>[out] Address of a pointer to an <A HREF="ifilesinkfilterinterface.htm"><B>IFileSinkFilter</B></A> interface representing the file writer. This method increments the reference count on the <B>IFileSinkFilter</B> interface so you must decrement the reference count using <B>Release</B> when done using the filter. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL </TD>
+<TD width=50%>Failure. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG </TD>
+<TD width=50%>Invalid argument. Audio-Video Interleaved (AVI) is the only supported output format. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY </TD>
+<TD width=50%>Out of memory. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER </TD>
+<TD width=50%>Null pointer argument. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_UNEXPECTED </TD>
+<TD width=50%>Unexpected error occurred. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>NOERROR </TD>
+<TD width=50%>Success. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Instance of the AVI multiplexer filter was successfully created. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method inserts the multiplexer and the file writer into the filter graph and calls <A HREF="ifilesinkfiltersetfilename.htm"><B>IFileSinkFilter::SetFileName</B></A> to set the output file name. </P>
+
+<P>You can use the <I>ppf</I> parameter returned by this method as the <I>pfRenderer</I> parameter in calls to <A HREF="icapturegraphbuilderrenderstream.htm"><B>RenderStream</B></A>. </P>
+
+<P>You can use the <I>pSink</I> parameter from this method in a call to <A HREF="ifilesinkfiltersetfilename.htm"><B>SetFileName</B></A> to change the file name set by <B>ICaptureGraphBuilder::SetOutputFileName</B>. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="icapturegraphbuilderinterface.htm"><B>ICaptureGraphBuilder</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Camera Space Transformations</TITLE>
+<META NAME="MS-HAID" CONTENT="camera_space_transformation_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Lights and materials">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="camera_space_transformation_graphics"></A>Camera Space Transformations</H4>
+
+<P>Vertices in the camera space are computed by transforming the object vertices with the world view matrix.</P>
+
+<P>V = V * wvMatrix</P>
+
+<br>
+
+<P>Vertex normals, in camera space, are computed by transforming the object normals with the inverse transpose of the world view matrix. The world view matrix may or may not be symmetrical.</P>
+
+<P>N = N * (wvMatrix<SUP>-1</SUP>)<SUP>T</SUP></P>
+
+<p>The matrix inversion and matrix transpose operate on a 4&times;4 matrix. The multiply combines the normal with the 3&times;3 portion of the resulting 4&times;4 matrix.</p>
+<br>
+
+<P>If the render state, <I>D3DRENDERSTATE_NORMALIZENORMALS</i> is set to TRUE, vertex normal vectors are normalized after transformation to camera space as follows:</P>
+
+<P>N = norm(N)</P>
+
+<br>
+
+<P>Light position in camera space is computed by transforming the light source position with the view matrix.</P>
+
+<P>Lp = Lp * vMatrix</P>
+
+<br>
+
+<P>The direction to the light in camera space for a directional light is computed by multiplying the light source direction by the view matrix, normalizing, and negating the result.</P>
+
+<P>L<sub>dir</sub> = -norm(L<sub>dir</sub> * vMatrix)</P>
+
+<br>
+
+<P>For the D3DLIGHT_POINT and D3DLIGHT_SPOT the direction to light is computed as follows:</P>
+
+<P>L<sub>dir</sub> = norm(L<sub>dir</sub>), where the parameters are defined in the following table.</P>
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=18%>Parameter</TH><TH align=left width=20%>Default value</TH>
+<TH align=left width=30%>Type</TH><TH align=left width=32%>Description</TH></TR>
+
+<TD width=18%>L<sub>dir</sub></TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD><TD width=32%>Direction vector from object vertex to the light</TD>
+</TR>
+
+<TR VALIGN="top"><TD width=18%>V</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Vertex position</TD></TR>
+
+<TR VALIGN="top"><TD width=18%>wvMatrix</TD><TD width=20%>Identity</TD>
+<TD width=30%>D3DMATRIX</TD><TD width=32%>Composite matrix containing the world and view transforms</TD></TR>
+
+<TR VALIGN="top"><TD width=18%>N</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Vertex normal</TD></TR>
+
+<TR VALIGN="top"><TD width=18%>Lp</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Light position</TD></TR>
+
+<TR VALIGN="top"><TD width=18%>vMatrix</TD><TD width=20%>Identity</TD>
+<TD width=30%>D3DMATRIX</TD><TD width=32%>Matrix containing the view transform</TD></TR>
+
+</TABLE>
+
+
+</BODY>
+</HTML>

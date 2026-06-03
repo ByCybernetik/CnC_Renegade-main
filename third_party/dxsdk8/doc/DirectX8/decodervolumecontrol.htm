@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Decoder Volume Control</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="decodervolumecontrol"></A><SUP></SUP>Decoder Volume Control</H1>
+
+<P>Applications control audio volume through the <A HREF="ibasicaudiointerface.htm"><B>IBasicAudio</B></A> interface. An <B>IBasicAudio</B> interface handler is provided for KSProxy. For a decoder to handle the volume commands from KSProxy, it must add several registry keys in its setup script and support the <B>KSPROPSETID_Wave</B> property set. </P>
+
+<P>Create some new registry keys for the driver: </P>
+
+<PRE class=syntax><CODE>  HKLM\SYSTEM\
+    CurrentControlSet\Control
+      DeviceClasses
+        (decoder guid, eg 2721AE....)
+          (Pnp id, eg ##?#VDGENDEV#...)
+            #GLOBAL
+              Device Parameters
+                CLSID      REG_SZ   {17CCA...}
+                  FriendlyName   REG_SZ   WDM DVD Driver
+                    Interfaces &lt;--- create this key
+                    {b9f8ac3e-0f71-11d2-b72c-00c04fb6bd3d} &lt;-- also create this key, it is not a value)
+      MediaInterfaces
+        {b9f8ac3e-0f71-11d2-b72c-00c04fb6bd3d} &lt;-- create this key
+          (default)      REG_SZ   'KsProxy IBasicAudio handler' &lt;-- set this value
+          IID   REG_SZ   56 a8 68 b3 0a d4 11 ce b0 3a 00 20 af 0b a7 70   &lt;-- create this string value
+</CODE></PRE>
+
+<P>To implement volume control, the driver also must support <B>KSPROPSETID_Wave</B>, along with KsProperty.Id = KSPROPERTY_WAVE_VOLUME. This property is passed to the driver through the <A HREF="ikspropertysetget.htm"><B>IKsPropertySet::Get</B></A> and <A HREF="ikspropertysetset.htm"><B>IKsPropertySet::Set</B></A> methods. The LeftAttenuation and RightAttentuation fields specify the left/right speaker volumes as linear values from 0x0000 to 0xffff. </P>
+
+</BODY>
+</HTML>

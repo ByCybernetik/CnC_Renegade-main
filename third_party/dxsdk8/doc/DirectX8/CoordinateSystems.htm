@@ -1,0 +1,38 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>3-D Coordinate Systems</TITLE>
+<META NAME="MS-HAID" CONTENT="3_d_coordinate_systems_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="3_d_coordinate_systems_graphics"></A>3-D Coordinate Systems</H4>
+
+<P>Typically 3-D graphics applications use two types of Cartesian coordinate systems: left-handed and right-handed. In both coordinate systems, the positive x-axis points to the right, and the positive y-axis points up. You can remember which direction the positive z-axis points by pointing the fingers of either your left or right hand in the positive x-direction and curling them into the positive y-direction. The direction your thumb points, either toward or away from you, is the direction that the positive z-axis points for that coordinate system. The following illustration shows these two coordinate systems. </P>
+
+<P><IMG SRC="../../../../../Art/leftrght.gif" ALT="" BORDER=0></P>
+<devlang value="cpp">
+<P>Microsoft&reg; Direct3D&reg; uses a left-handed coordinate system. If you are porting an application that is based on a right-handed coordinate system, you must make two changes to the data passed to Direct3D.</P> 
+
+<UL>
+	<LI>Flip the order of triangle vertices so that the system traverses them clockwise from the front. In other words, if the vertices are v0, v1, v2, pass them to Direct3D as v0, v2, v1. </LI>
+
+	<LI>Use the view matrix to scale world space by –1 in the z-direction. To do this, flip the sign of the _31, _32, _33, and _34 member of the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dmatrix.htm"><B>D3DMATRIX</B></A> structure that you use for your view matrix. </LI>
+</UL>
+
+<P>To obtain what amounts to a right-handed world, use the <A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixperspectiverh.htm"><B>D3DXMatrixPerspectiveRH</B></A> and <A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixorthorh.htm"><B>D3DXMatrixOrthoRH</B></A> functions to define the projection transform. However, be careful to use the corresponding <A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixlookatrh.htm"><B>D3DXMatrixLookAtRH</B></A> function, reverse the backface-culling order, and lay out the cube maps accordingly. </P>
+</devlang>
+
+ 
+
+<P>Although left-handed and right-handed coordinates are the most common systems, there is a variety of other coordinate systems used in 3-D software. For example, it is not unusual for 3-D modeling applications to use a coordinate system in which the y-axis points toward or away from the viewer, and the z-axis points up. In this case, right-handedness is defined as any positive axis (x, y, or z) pointing toward the viewer. Left-handedness is defined as any positive axis (x, y, or z) pointing away from the viewer. If you are porting a left-handed modeling application where the z-axis points up, you must do a rotation on all the vertex data in addition to the previous steps.</P>
+
+<P>The essential operations performed on objects defined in a 3-D coordinate system are translation, rotation, and scaling. You can combine these basic transformations to create a transform matrix. For details, see <A HREF="../../transforms/matrices/transformations.htm">3-D Transformations</A>.</P>
+
+<P>When you combine these operations, the results are not commutative&mdash;the order in which you multiply matrices is important.</P>
+
+</BODY>
+</HTML>

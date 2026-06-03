@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 2: Retrieve the Buffer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_step_2_retrieve_the_buffer_dxaudio"></A><SUP></SUP>Step 2: Retrieve the Buffer</H1>
+
+<P>By using the <A HREF="_dx_idirectmusicaudiopath8_getobjectinpath_dxaudio.htm"><B>IDirectMusicAudioPath8::GetObjectInPath</B></A> method, you can retrieve interfaces to objects that form part of the path. In the case of the <A HREF="_dx_dmus_apath_dynamic_3d_dxaudio.htm">DMUS_APATH_DYNAMIC_3D</A> standard audiopath type, such objects could include the secondary buffer itself, the primary buffer, the DirectSound listener, or any <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMOs</U></a></nobr> set on buffers after the audiopath was created. The tutorial sample obtains the <A HREF="_dx_idirectsound3dbuffer8_dxaudio.htm"><B>IDirectSound3DBuffer8</B></A> interface to the buffer:</P>
+
+<PRE class=syntax><CODE><B>IDirectSound3DBuffer8</B>* pDSB = NULL;
+ 
+p3DAudioPath-&gt;GetObjectInPath( 
+  DMUS_PCHANNEL_ALL,  // Performance channel.
+  DMUS_PATH_BUFFER,   // Stage in the path.
+  0,                  // Index of buffer in chain.
+  GUID_NULL,          // Class of object.
+  0,                  // Index of object in buffer; ignored.
+  IID_IDirectSound3DBuffer, // GUID of desired interface.
+  (LPVOID*) &amp;pDSB     // Pointer that receives interface.
+);
+</CODE></PRE>
+
+<P>The parameters to <A HREF="_dx_idirectmusicaudiopath8_getobjectinpath_dxaudio.htm"><B>IDirectMusicAudioPath8::GetObjectInPath</B></A> can be a little tricky to set up properly. For information on which parameters are relevant for objects at different stages in the path, see <A HREF="_dx_retrieving_objects_from_an_audiopath_dxaudio.htm">Retrieving Objects from an Audiopath</A>. </P>
+
+<P>In this case, you are retrieving a secondary buffer that is used by all performance channels on this audiopath. Set the <I>dwPChannel</I> parameter to DMUS_PCHANNEL_ALL. </P>
+
+<P>Because the buffer you want is the first and in this case the only buffer in the chain, you pass 0 as <I>dwBuffer</I>. The DMUS_PATH_BUFFER stage contains only buffer objects, and not the DMOs attached to those buffers; therefore <I>dwIndex</I> is ignored.</P>
+
+<P>Next: <A HREF="_dx_step_3_change_buffer_parameters_dxaudio.htm">Step 3: Change Buffer Parameters</A></P>
+
+</BODY>
+</HTML>

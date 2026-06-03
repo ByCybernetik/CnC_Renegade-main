@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=Windows-1252">
+<TITLE>D3DXQuaternionSquadSetup</TITLE>
+<META NAME="MS-HAID" CONTENT="d3dxquaternionsquadsetup_graphicsd3dx"></META>
+<META NAME="MS-HKWD" CONTENT="Functions (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3dxquaternionsquadsetup_graphicsd3dx"></A>D3DXQuaternionSquadSetup</H1>
+
+<P>Setup control points for spherical quadrangle interpolation.</P>
+
+<PRE CLASS=syntax><B>void D3DXQuaternionSquadSetup(
+  D3DXQUATERNION* </B>      <I>pAOut</I><B>,</B>
+  <B>D3DXQUATERNION*</B>       <I>pBOut</I><B>,</B>
+  <B>D3DXQUATERNION*</B>       <I>pCOut</I><B>,</B>
+  <B>CONST D3DXQUATERNION*</B> <I>pQ0</I><B>,</B>
+  <B>CONST D3DXQUATERNION*</B> <I>pQ1</I><B>,</B>
+  <B>CONST D3DXQUATERNION*</B> <I>pQ2</I><B>,</B>
+  <B>CONST D3DXQUATERNION*</B> <I>pQ3</I> 
+<B>); </B></PRE>
+
+<H4>Parameters</H4>
+<DL>
+<DT><I>pAOut</I></DT>
+<DD>[out]  Pointer to AOut.</DD>
+
+<DT><I>pBOut</I></DT>
+<DD>[out]  Pointer to BOut.</DD>
+
+<DT><I>pCOut</I></DT>
+<DD>[out]  Pointer to COut.</DD>
+
+<DT><I>pQ0</I></DT>
+<DD>[in] Pointer to the input control point, Q0.</DD>
+
+<DT><I>pQ1</I></DT>
+<DD>[in]  Pointer to the input control point, Q1. </DD>
+
+<DT><I>pQ2</I></DT>
+<DD>[in]  Pointer to the input control point, Q2.</DD>
+
+<DT><I>pQ3</I></DT>
+<DD>[in]  Pointer to the input control point, Q3.</DD>
+
+</DL>
+
+<H4>Remarks</h4>
+
+<p>This function operates as shown below. It takes four control points (Q0, Q1, Q2, Q3), which are supplied to the inputs pQ0, pQ1, pQ2, and pQ3. The function then alters these values to find a curve that flows along the shortest path. The values of q0, q2, and q3 are calculated as shown below.</p>
+<PRE>
+q0 = |Q0 + Q1| &lt; |Q0 - Q1| ? -Q0 : Q0
+q2 = |Q1 + Q2| &lt; |Q1 - Q2| ? -Q2 : Q2
+q3 = |Q2 + Q3| &lt; |Q2 - Q3| ? -Q3 : Q3
+</PRE>
+
+<p>Having calculated the new Q values, the values for AOut, BOut, and COut are calculated as shown below.</p>
+
+<pre>
+AOut = q1 * <Font>e<sup>[-0.25 *( Ln[Exp(q1)*q2] + Ln[Exp(q1)*q0] ) ]</sup></font>
+BOut = q2 * <Font>e<sup>[-0.25 *( Ln[Exp(q2)*q3] + Ln[Exp(q2)*q1] ) ]</sup></font>
+COut = q2
+
+Note:
+Ln is the API method <A HREF="d3dxquaternionln.htm"><B>D3DXQuaternionLn</B></A>
+Exp is the API method <A HREF="d3dxquaternionexp.htm"><B>D3DXQuaternionExp</B></A>
+</pre>
+
+
+<H4>Example</h4>
+
+<P>The following example shows how to use a set of quaternion keys (Q0, Q1, Q2, Q3) to compute the inner quadrangle points (A, B, C). This ensures that the tangents are continuous across adjacent segments.</P>
+
+<PRE>
+        A     B
+  Q0    Q1    Q2    Q3
+</PRE>
+
+<P>This is how you can interpolate between Q1 and Q2.</P>
+
+<PRE>
+// rotation about the z axis
+D3DXQUATERNION Q0 = D3DXQUATERNION(0,  0, 0.707f, -.707f);
+D3DXQUATERNION Q1 = D3DXQUATERNION(0,  0, 0.000f, 1.000f);
+D3DXQUATERNION Q2 = D3DXQUATERNION(0,  0, 0.707f, 0.707f);
+D3DXQUATERNION Q3 = D3DXQUATERNION(0,  0, 1.000f, 0.000f);
+D3DXQUATERNION A, B, C, Qt;
+FLOAT time = 0.5f;
+
+D3DXQuaternionSquadSetup(&A, &B, &C, &Q0, &Q1, &Q2, &Q3);
+D3DXQuaternionSquad(&Qt, &Q1, &A, &B, &C, time);
+
+Note:
+C is +/- Q2 depending on the result of the function
+Qt is the result of the function
+
+The result is a rotation of 45 degrees around the z axis for time = 0.5.
+
+</PRE>
+
+
+
+
+
+<H4>Requirements</H4>
+
+<P><B>Header: </B>Declared in D3dx8math.h.<BR>
+<B>Import Library:</B> Use D3dx8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="d3dxquaternionsquad.htm"><B>D3DXQuaternionSquad</B></A></P>
+
+</BODY>
+</HTML>

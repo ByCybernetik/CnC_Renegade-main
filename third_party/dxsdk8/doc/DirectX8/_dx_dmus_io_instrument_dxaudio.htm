@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_IO_INSTRUMENT</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_io_instrument_dxaudio"></A><SUP></SUP>DMUS_IO_INSTRUMENT</H1>
+
+<P>The <B>DMUS_IO_INSTRUMENT</B> structure contains information about an instrument. Used in the <A HREF="_dx_band_form_dxaudio.htm">Band Form</A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_IO_INSTRUMENT {
+  DWORD  dwPatch;
+  DWORD  dwAssignPatch;
+  DWORD  dwNoteRanges[4];
+  DWORD  dwPChannel;
+  DWORD  dwFlags; 
+  BYTE bPan;
+  BYTE bVolume;
+  short  nTranspose;
+  DWORD  dwChannelPriority;
+  short  nPitchBendRange;
+} DMUS_IO_INSTRUMENT;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwPatch</B></P>
+
+<P class=indent>MSB, LSB, and program change to define instrument.</P>
+
+<P class=dt><B>dwAssignPatch</B></P>
+
+<P class=indent>MSB, LSB, and program change to assign to instrument when downloading.</P>
+
+<P class=dt><B>dwNoteRanges</B></P>
+
+<P class=indent>128 bits; one for each MIDI note that the instrument must be able to play.</P>
+
+<P class=dt><B>dwPChannel</B></P>
+
+<P class=indent><nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>Performance channel</U></a></nobr> that the instrument plays on.</P>
+
+<P class=dt><B>dwFlags</B></P>
+
+<P class=indent>Control flags. The following values are defined as shown.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_ASSIGN_PATCH</TD>
+<TD width=50%>The <B>dwAssignPatch</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_BANKSELECT </TD>
+<TD width=50%>The <B>dwPatch</B> member contains a valid bank select, both MSB and LSB.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_CHANNEL_PRIORITY</TD>
+<TD width=50%>The <B>dwChannelPriority</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_GM</TD>
+<TD width=50%>Instrument is from the General MIDI collection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_GS</TD>
+<TD width=50%>Instrument is from the Roland GS collection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_NOTERANGES </TD>
+<TD width=50%>The <B>dwNoteRanges</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_PAN </TD>
+<TD width=50%>The <B>bPan</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_PATCH</TD>
+<TD width=50%>The <B>dwPatch</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_PITCHBENDRANGE</TD>
+<TD width=50%>The <B>nPitchBendRange</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_TRANSPOSE</TD>
+<TD width=50%>The <B>nTranspose</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_USE_DEFAULT_GM_SET</TD>
+<TD width=50%>The default General MIDI instrument set should be downloaded to the port, even if the port has GM in hardware. When a MIDI file that contains an XG or GS reset&nbsp; is parsed, the bank-select message is sent, whether or not GUID_StandardMIDIFile was commanded on the band. In other words, GUID_StandardMIDIFile is effective only for pure GM files.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_VOLUME</TD>
+<TD width=50%>The <B>bVolume</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_IO_INST_XG</TD>
+<TD width=50%>Instrument is from the Yamaha XG collection.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>bPan</B></P>
+
+<P class=indent>Pan for the instrument.</P>
+
+<P class=dt><B>bVolume</B></P>
+
+<P class=indent>Volume for the instrument.</P>
+
+<P class=dt><B>nTranspose</B></P>
+
+<P class=indent>Number of semitones to transpose notes.</P>
+
+<P class=dt><B>dwChannelPriority</B></P>
+
+<P class=indent>Channel priority. For a list of defined values, see <A HREF="_dx_idirectmusicport8_getchannelpriority_dxaudio.htm"><B>IDirectMusicPort8::GetChannelPriority</B></A>.</P>
+
+<P class=dt><B>nPitchBendRange</B></P>
+
+<P class=indent>Number of semitones shifted by pitch bend.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicf.h.</P>
+
+</BODY>
+</HTML>

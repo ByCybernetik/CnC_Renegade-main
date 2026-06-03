@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPort8::GetFormat</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicport8_getformat_dxaudio"></A><SUP></SUP>IDirectMusicPort8::GetFormat</H3>
+
+<P>The <B>GetFormat </B>method retrieves information about the wave format specified in the <A HREF="_dx_dmus_portparams8_dxaudio.htm"><B>DMUS_PORTPARAMS8</B></A> structure passed to <A HREF="_dx_idirectmusic8_createport_dxaudio.htm"><B>IDirectMusic8::CreatePort</B></A>, and the recommended size of the buffer to use for wave output. The information can be used to create a compatible DirectSound buffer for the port.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetFormat(
+  LPWAVEFORMATEX </B><I>pWaveFormatEx</I><B>,</B>
+<B>  LPDWORD </B><I>pdwWaveFormatExSize</I>
+<B>  LPDWORD </B><I>pdwBufferSize</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pWaveFormatEx</I></P>
+
+<P class=indent>Address of the <A HREF="_dx_waveformatex_dxaudio.htm"><B>WAVEFORMATEX</B></A> structure that receives information about the format. This value can be NULL. See Remarks.</P>
+
+<P class=dt><I>pdwWaveFormatExSize</I></P>
+
+<P class=indent>Address of a variable that specifies or receives the size of the structure. See Remarks.</P>
+
+<P class=dt><I>pdwBufferSize</I></P>
+
+<P class=indent>Address of a variable that receives the recommended size of the DirectSound buffer.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Return values are determined by the implementation. If the method succeeds, it returns S_OK.</P>
+
+<P>If it fails, the method can return <A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A>.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <B>WAVEFORMATEX</B> structure can have a variable length that depends on the details of the format. Before retrieving the format description, the application should query the synthesizer object for the size of the format by calling this method and specifying NULL for the <I>pWaveFormatEx</I> parameter. The size of the structure is returned in the variable pointed to by <I>pdwWaveFormatExSize</I>. The application can then allocate sufficient memory and call <B>GetFormat</B> again to retrieve the format description.</P>
+
+<P>If <I>pWaveFormatEx</I> is not NULL, DirectMusic writes, at most, <I>pdwWaveFormatExSize</I> bytes to the structure.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicc.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicport8_dxaudio.htm"><B>IDirectMusicPort8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicport8_setdirectsound_dxaudio.htm"><B>IDirectMusicPort8::SetDirectSound</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

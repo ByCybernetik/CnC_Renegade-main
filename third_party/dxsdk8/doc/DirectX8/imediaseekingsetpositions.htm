@@ -1,0 +1,165 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaSeeking::SetPositions</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediaseekingsetpositions"></A><SUP></SUP>IMediaSeeking::SetPositions</H3>
+
+<P>The <B>SetPositions</B> method sets the current position and the stop position.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetPositions(
+</B>  <B>LONGLONG</B> <B>*</B><I>pCurrent</I><B>,</B>
+  <B>DWORD</B> <I>dwCurrentFlags</I><B>,</B>
+  <B>LONGLONG</B> <B>*</B><I>pStop</I><B>,</B>
+  <B>DWORD</B> <I>dwStopFlags</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pCurrent</I></P>
+
+<P class=indent>[in,out] Pointer to a variable that specifies the current position, in units of the current time format.</P>
+
+<P class=dt><I>dwCurrentFlags</I></P>
+
+<P class=indent>[in] Bitwise combination of flags. See Remarks.</P>
+
+<P class=dt><I>pStop</I></P>
+
+<P class=indent>[in,out] Pointer to a variable that specifies the stop time, in units of the current time format.</P>
+
+<P class=dt><I>dwStopFlags</I></P>
+
+<P class=indent>[in] Bitwise combination of flags. See Remarks.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_FALSE</TD>
+<TD width=51%>No position change. (Both flags specify no seeking.)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_INVALIDARG</TD>
+<TD width=51%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_NOTIMPL</TD>
+<TD width=51%>Method is not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <I>dwCurrentFlags</I> and <I>dwStopFlags</I> parameters define the type of seek. The following flags are defined:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Positioning Flags</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_SEEKING_NoPositioning</TD>
+<TD width=50%>No change in position. (The time parameter can be NULL.)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_SEEKING_AbsolutePositioning</TD>
+<TD width=50%>The specified position is absolute.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_SEEKING_RelativePositioning </TD>
+<TD width=50%>The specified position is relative to the previous value.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_SEEKING_IncrementalPositioning </TD>
+<TD width=50%>The stop position (<I>pStop</I>) is relative to the current position (<I>pCurrent</I>).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Modifier Flags</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_SEEKING_SeekToKeyFrame </TD>
+<TD width=50%>Seek to the nearest key frame. This might be faster, but less accurate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_SEEKING_ReturnTime </TD>
+<TD width=50%>Return the equivalent reference times.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_SEEKING_Segment </TD>
+<TD width=50%>Use segment seeking.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AM_SEEKING_NoFlush </TD>
+<TD width=50%>Do not flush.</TD>
+</TR>
+</TABLE><BR>
+
+<P>For each parameter, use one positioning flag. Optionally, include one or more modifier flags.</P>
+
+<P>If the AM_SEEKING_ReturnTime flag is specified, the method converts the position value to a reference time and returns it in the <I>pCurrent</I> or <I>pStop</I> variable. This flag is useful if you are using another time format, such as frames.</P>
+
+<P>The AM_SEEKING_Segment and AM_SEEKING_NoFlush flags support seamless looping:
+
+<UL type=disc>
+	<LI>If the AM_SEEKING_Segment flag is present, the source filter sends an <A HREF="ec_end_of_segment.htm">EC_END_OF_SEGMENT</A> event when it reaches the stop position, instead of calling <A HREF="ipinendofstream.htm"><B>IPin::EndOfStream</B></A>. The application can wait for this event and then issue another seek command.</LI>
+
+	<LI>If the AM_SEEKING_NoFlush flag is present, the graph does not flush data during the seek. Use this flag with AM_SEEKING_Segment.</LI>
+</UL>
+
+<P>To perform looping, the graph must report AM_SEEKING_CanDoSegments in the <A HREF="imediaseekinggetcapabilities.htm"><B>IMediaSeeking::GetCapabilities</B></A> method. Currently, only the <A HREF="waveparserfilter.htm">WAVE Parser Filter</A> supports this feature.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

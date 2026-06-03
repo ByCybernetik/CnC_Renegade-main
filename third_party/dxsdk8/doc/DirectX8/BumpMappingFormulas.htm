@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Bump Mapping Formulas</TITLE>
+<META NAME="MS-HAID" CONTENT="bump_mapping_formulas_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Bump mapping">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="bump_mapping_formulas_graphics"></A>Bump Mapping Formulas</H4>
+
+<P>Microsoft&reg; Direct3D&reg; applies the following formulas to the <I>D<SUB>u</SUB></I> and <I>D<SUB>v</SUB></I> components in each bump map pixel.</P>
+
+<P><IMG SRC="../../../../Art/dudv_transform.gif" ALT="" BORDER=0></P>
+
+<devlang value="cpp">
+<P>In these formulas, the <I>D<SUB>u</SUB></I> and <I>D<SUB>v</SUB></I> variables are taken directly from a bump map pixel and transformed by a 2&times;2 matrix to produce the output delta values <I>D<SUB>u</SUB><B>'</B></I> and <I>D<SUB>v</SUB><B>'</B></I>. The system uses the output values to modify the texture coordinates that address the environment map in the next texture stage. The coefficients of the transformation matrix are set though the <A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvmat00_graphics">D3DTSS_BUMPENVMAT00</A>, <A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvmat10_graphics">D3DTSS_BUMPENVMAT10</A>, <A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvmat01_graphics">D3DTSS_BUMPENVMAT01</A>, and <A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvmat11_graphics">D3DTSS_BUMPENVMAT11</A> texture stage states.</P>
+</devlang>
+
+ 
+
+<P>In addition to the <I>u</I> and <I>v</I> delta values, the system can compute a luminance value that it uses to modulate the color of the environment map in the next blending stage.</P>
+
+<P><IMG SRC="../../../../Art/l_transform.gif" ALT="" BORDER=0></P>
+
+<devlang value="cpp">
+<P>In this formula, <I>L<B>'</B></I> is the output luminance being computed. The <I>L</I> variable is the luminance value taken from a bump map pixel, which is multiplied by the scaling factor, <I>S</I>, and offset by the value in the variable <I>O</I>. The <A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvlscale_graphics">D3DTSS_BUMPENVLSCALE</A> and <A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvloffset_graphics">D3DTSS_BUMPENVLOFFSET</A> texture stage states control the values for the <I>S</I> and <I>O</I> variables in the formula. This formula is only applied when the texture blending operation for the stage that contains the bump map is set to D3DTOP_BUMPENVMAPLUMINANCE. When using D3DTOP_BUMPENVMAP, the system uses a value of 1.0 for <I>L<B>'</B></I>.</P>
+</devlang>
+
+ 
+
+<P>After computing the output delta values <I>D<SUB>u</SUB><B>'</B></I> and <I>D<SUB>v</SUB><B>'</B></I>, the system adds them to the texture coordinates in the next texture stage, and modulates the chosen color by the luminance to produce the color applied to the polygon.</P>
+
+</BODY>
+</HTML>

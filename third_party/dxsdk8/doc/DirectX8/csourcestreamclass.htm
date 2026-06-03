@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CSourceStream Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="csourcestreamclass"></A><SUP></SUP>CSourceStream Class</H3>
+
+<P><IMG SRC="source02.gif" ALT="CSourceStream Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CSourceStream</B> class provides an output pin for the <A HREF="csourceclass.htm"><B>CSource</B></A> filter class. </P>
+
+<P>For information on using this class, see <A HREF="csourceclass.htm"><B>CSource</B></A>. This class inherits the <A HREF="camthreadclass.htm"><B>CAMThread</B></A> class, which provides a worker thread for streaming data from the pin. The <B>CSourceStream</B> class implements the following helper methods to send requests to the thread:
+
+<UL type=disc>
+	<LI><A HREF="csourcestreamexit.htm"><B>CSourceStream::Exit</B></A></LI>
+
+	<LI><A HREF="csourcestreaminit.htm"><B>CSourceStream::Init</B></A></LI>
+
+	<LI><A HREF="csourcestreampause.htm"><B>CSourceStream::Pause</B></A></LI>
+
+	<LI><A HREF="csourcestreamrun.htm"><B>CSourceStream::Run</B></A></LI>
+
+	<LI><A HREF="csourcestreamstop.htm"><B>CSourceStream::Stop</B></A></LI>
+</UL>
+
+<P>The first request to the thread must be <B>Init</B>. The <B>Exit</B> request terminates the thread. In practice, it is not necessary to call any of these methods directly, because the pin's <A HREF="csourcestreamactive.htm"><B>CSourceStream::Active</B></A> and <A HREF="csourcestreaminactive.htm"><B>CSourceStream::Inactive</B></A> methods call them as needed.</P>
+
+<P>The class also provides several "handler" methods:
+
+<UL type=disc>
+	<LI><A HREF="csourcestreamonthreadcreate.htm"><B>CSourceStream::OnThreadCreate</B></A></LI>
+
+	<LI><A HREF="csourcestreamonthreaddestroy.htm"><B>CSourceStream::OnThreadDestroy</B></A></LI>
+
+	<LI><A HREF="csourcestreamonthreadstartplay.htm"><B>CSourceStream::OnThreadStartPlay</B></A></LI>
+</UL>
+
+<P>These do nothing in the base class, but the derived class can override them.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Source.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=47%><B>Protected Member Variables</B></TD>
+<TD class=blue width=53%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamm_pfilter.htm"><B>m_pFilter</B></A></TD>
+<TD width=53%>Pointer to the filter that contains this pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=47%><B>Protected Methods</B></TD>
+<TD class=blue width=53%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamonthreadcreate.htm"><B>OnThreadCreate</B></A></TD>
+<TD width=53%>Called when the streaming thread is initialized. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamonthreaddestroy.htm"><B>OnThreadDestroy</B></A></TD>
+<TD width=53%>Called when the streaming thread is about to exit. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamonthreadstartplay.htm"><B>OnThreadStartPlay</B></A></TD>
+<TD width=53%>Called at the start of the <A HREF="csourcestreamdobufferprocessingloop.htm"><B>CSourceStream::DoBufferProcessingLoop</B></A> method. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamactive.htm"><B>Active</B></A></TD>
+<TD width=53%>Notifies the pin that the filter is now active.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreaminactive.htm"><B>Inactive</B></A></TD>
+<TD width=53%>Notifies the pin that the filter is no longer active.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamgetrequest.htm"><B>GetRequest</B></A></TD>
+<TD width=53%>Waits for the next thread request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamcheckrequest.htm"><B>CheckRequest</B></A></TD>
+<TD width=53%>Checks if there is a thread request, without blocking.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamthreadproc.htm"><B>ThreadProc</B></A></TD>
+<TD width=53%>Thread procedure. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamdobufferprocessingloop.htm"><B>DoBufferProcessingLoop</B></A></TD>
+<TD width=53%>Generates media data and delivers it to the downstream input pin. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamcheckmediatype.htm"><B>CheckMediaType</B></A></TD>
+<TD width=53%>Determines if the pin accepts a specific media type. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamgetmediatype.htm"><B>GetMediaType</B></A></TD>
+<TD width=53%>Retrieves a preferred media type. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=47%><B>Public Methods</B></TD>
+<TD class=blue width=53%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamcsourcestream.htm"><B>CSourceStream</B></A></TD>
+<TD width=53%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamcsourcestream0.htm">~<B>CSourceStream</B></A></TD>
+<TD width=53%>Destructor method. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreaminit.htm"><B>Init</B></A></TD>
+<TD width=53%>Initializes the streaming thread.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamexit.htm"><B>Exit</B></A></TD>
+<TD width=53%>Signals the streaming thread to exit.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamrun.htm"><B>Run</B></A></TD>
+<TD width=53%>Signals the streaming thread to run.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreampause.htm"><B>Pause</B></A></TD>
+<TD width=53%>Signals the streaming thread to become active.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamstop.htm"><B>Stop</B></A></TD>
+<TD width=53%>Signals the streaming thread to stop.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=47%><B>Pure Virtual Methods</B></TD>
+<TD class=blue width=53%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="csourcestreamfillbuffer.htm"><B>FillBuffer</B></A></TD>
+<TD width=53%>Fills a media sample with data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=47%><B>IPin Methods</B></TD>
+<TD class=blue width=53%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="ipinqueryid.htm"><B>QueryId</B></A> </TD>
+<TD width=53%>Retrieves an identifier for the pin.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

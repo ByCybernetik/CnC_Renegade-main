@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Capture Buffer Notification</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_capture_buffer_notification_dxaudio"></A><SUP></SUP>Capture Buffer Notification</H3>
+
+<P>You may want your application to be notified when the read cursor reaches a certain point in the buffer, or when it reaches the end. The read cursor is at the point up to which it is safe to read data from the buffer. With the <A HREF="_dx_idirectsoundnotify8_setnotificationpositions_dxaudio.htm"><B>IDirectSoundNotify8::SetNotificationPositions</B></A> method, you can set any number of points within the buffer where events are to be signaled.</P>
+
+<P>First, obtain a pointer to the <A HREF="_dx_idirectsoundnotify8_dxaudio.htm"><B>IDirectSoundNotify8</B></A> interface. You can do this with the capture buffer's <B>QueryInterface</B> method, as shown in the example under <A HREF="_dx_play_buffer_notification_dxaudio.htm">Play Buffer Notification</A>.</P>
+
+<P>Next create an event object with the Win32 <B>CreateEvent</B> function. You put the handle to this event in the <B>hEventNotify</B> member of a <A HREF="_dx_dsbpositionnotify_dxaudio.htm"><B>DSBPOSITIONNOTIFY</B></A> structure, and in the <B>dwOffset</B> member of that structure, you specify the offset within the buffer where you want the event to be signaled. Then, you pass the address of the structure&#0151;or array of structures, if you want to set more than one notification position&#0151;to the <B>IDirectSoundNotify8::SetNotificationPositions</B> method.</P>
+
+<P>The following example sets up three notification positions in a one-second buffer. One event will be signaled when the read position nears the halfway point in the buffer, another will be signaled when it nears the end of the buffer, and the third will be signaled when capture stops. </P>
+
+<PRE class=syntax><CODE>#define cEvents  3
+ 
+// It is assumed that the following variables have
+// been properly initialized, and that wfx was included in the
+// buffer description when the buffer was created.
+//
+// LPDIRECTSOUNDNOTIFY8 lpDsNotify;
+// WAVEFORMATEX    wfx;  
+ 
+HANDLE     rghEvent[cEvents] = {0};
+DSBPOSITIONNOTIFY  rgdsbpn[cEvents];
+HRESULT    hr;
+int      i;
+ 
+// Create the events.
+for (i = 0; i &lt; cEvents; ++i)
+{
+  rghEvent[i] = CreateEvent(NULL, TRUE, FALSE, NULL);
+  if (NULL == rghEvent[i])
+  {
+    hr = GetLastError();
+    goto Error;
+  }
+}
+ 
+// Describe notifications. 
+ 
+rgdsbpn[0].dwOffset = (wfx.nAvgBytesPerSec/2) -1;
+rgdsbpn[0].hEventNotify = rghEvent[0];
+ 
+rgdsbpn[1].dwOffset = wfx.nAvgBytesPerSec - 1;
+rgdsbpn[1].hEventNotify = rghEvent[1];
+ 
+rgdsbpn[2].dwOffset = DSBPN_OFFSETSTOP;
+rgdsbpn[2].hEventNotify = rghEvent[2];
+ 
+// Create notifications.
+ 
+hr = lpDsNotify-&gt;SetNotificationPositions(cEvents, rgdsbpn);
+</CODE></PRE>
+
+</BODY>
+</HTML>

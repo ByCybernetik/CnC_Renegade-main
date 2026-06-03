@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using the Smart Tee Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="usingthesmartteefilter"></A><SUP></SUP>Using the Smart Tee Filter</H3>
+
+<P>When a filter provides separate capture and preview pins, you can capture from one while previewing from the other. However, even if the filter lacks a preview pin, you can do the same thing using the <A HREF="smartteefilter.htm">Smart Tee</A> filter. This filter splits data from a capture pin into two identical streams, one for capture and one for preview.</P>
+
+<P>The following illustration shows a graph with a Smart Tee filter.</P>
+
+<P><IMG SRC="smarttee.gif" ALT="Using the Smart Tee filter " BORDER=0></P>
+
+<P>To compensate for previewing and capturing from one pin, the Smart Tee filter performs two optimizations:
+
+<UL type=disc>
+	<LI>It delivers preview data only when doing so does not hurt capture performance.</LI>
+
+	<LI>It removes the time stamps from the preview stream. </LI>
+</UL>
+
+<P>The second feature requires some explanation: Live data always arrives slightly late at the renderer filter, because of <nobr><a ID="PopUp" HREF="#directshow:latency" CLASS="PopLink"><U>latency</U></a></nobr> in the graph. If preview data is time-stamped, the renderer might drop frames in order to catch up. However, no matter how many frames it drops, every frame is still late. Removing the time stamps prevents the renderer from dropping frames unnecessarily. For more information, see <A HREF="timeandclocksindirectshow.htm">Time and Clocks in DirectShow</A>.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>You can treat a video port pin as a kind of preview pin, so a filter with a VP pin does not need a Smart Tee filter. However, VP pins have a few special requirements. The next section describes these requirements.</P>
+
+</BODY>
+</HTML>

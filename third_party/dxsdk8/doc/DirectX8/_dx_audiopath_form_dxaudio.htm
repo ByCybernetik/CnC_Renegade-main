@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Audiopath Form</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_audiopath_form_dxaudio"></A><SUP></SUP>Audiopath Form</H1>
+
+<P>The following notation shows the organization of the audiopath form.</P>
+
+<PRE class=syntax><CODE>RIFF( 'DMAP' 
+  [&lt;guid-ck&gt;]    // GUID for path.
+  [&lt;vers-ck&gt;]    // Version information.
+  [&lt;UNFO-list&gt;]  // Name, author, copyright, comments.
+  [&lt;DMTG-form&gt;]  // Toolgraph.
+  [&lt;pcsl-list&gt;]  // Port configurations.
+  [&lt;dbfl-list&gt;]... // DirectSound buffer descriptors.
+)
+</CODE></PRE>
+
+<P>All elements are optional.</P>
+
+<P class=blue><B>&lt;guid-ck&gt;, &lt;vers-ck&gt;, &lt;UNFO-list&gt;</B></P>
+
+<P>For information on these three chunks, see <A HREF="_dx_common_chunks_dxaudio.htm">Common Chunks</A>.</P>
+
+<P class=blue><B>&lt;DMTG-form&gt;</B></P>
+
+<P>See <A HREF="_dx_toolgraph_form_dxaudio.htm">Toolgraph Form</A>.</P>
+
+<P class=blue><B>&lt;pcsl-list&gt;</B></P>
+
+<P>Information about the configuration of ports is stored in this list.</P>
+
+<PRE class=syntax><CODE>&lt;pcsl-list&gt; -&gt; LIST( 'pcsl'
+  &lt;pcfl-list&gt;...
+  )
+</CODE></PRE>
+
+<P>The port configuration list consists of an array of lists in the following format:</P>
+
+<PRE class=syntax><CODE>LIST( 'pcfl' 
+  &lt;pcfh-ck&gt;    // Header chunk.
+  &lt;pprh-ck&gt;    // Port parameters used to create the port.
+  [&lt;dbfl-list&gt;]... // DirectSound buffer descriptors.
+  [&lt;pchl-list&gt;]  // Pchannel-to-buffer assignments.
+  )
+</CODE></PRE>
+
+<P>The port configuration list consists of several chunks, starting with headers describing the port configuration and parameters:</P>
+
+<PRE class=syntax><CODE>&lt;pcfh-ck&gt; -&gt; pcfh( &lt;<A HREF="_dx_dmus_io_portconfig_header_dxaudio.htm">DMUS_IO_PORTCONFIG_HEADER</A>&gt; )
+ 
+&lt;pprh-ck&gt; -&gt; pprh( &lt;<A HREF="_dx_dmus_portparams8_dxaudio.htm">DMUS_PORTPARAMS8</A>&gt; )
+</CODE></PRE>
+
+<P>The optional buffer descriptors are each contained in a chunk with the following format.</P>
+
+<PRE class=syntax><CODE>&lt;dbfl-list&gt; -&gt; LIST( 'dbfl'
+  &lt;ddah-ck&gt;   // Buffer attributes header 
+  [&lt;DSBC-form&gt;] // Buffer configuration
+)
+</CODE></PRE>
+
+<P>This buffer description list begins with a header describing buffer attributes.</P>
+
+<PRE class=syntax><CODE>&lt;ddah-ck&gt; -&gt; ( 'ddah' &lt; <A HREF="_dx_dmus_io_buffer_attributes_header_dxaudio.htm">DMUS_IO_BUFFER_ATTRIBUTES_HEADER</A> &gt; )
+</CODE></PRE>
+
+<P>The header is followed by an optional <A HREF="_dx_directsound_buffer_configuration_form_dxaudio.htm">DirectSound Buffer Configuration Form</A>. This is not required for standard buffer types.</P>
+
+<P>The final chunk in the port configuration list is a list containing one or more assignments of <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr> to buffers.</P>
+
+<PRE class=syntax><CODE>pchl-list -&gt; LIST( 'pchl'
+  &lt;pchh-ck&gt;...  
+)
+</CODE></PRE>
+
+<P>This list consists of an array of chunks, each of which describes one assignment of channels to buffers.</P>
+
+<PRE class=syntax><CODE>&lt;pchh-ck&gt; -&gt; pchh(
+  &lt;<A HREF="_dx_dmus_io_pchanneltobuffer_header_dxaudio.htm">DMUS_IO_PCHANNELTOBUFFER_HEADER</A>&gt;
+  &lt;GUID&gt;... // Array of GUIDs specifying the buffers.
+)
+</CODE></PRE>
+
+<P class=blue><B>&lt;dbfl-list&gt;</B></P>
+
+<P>The last part of the audiopath form consists of optional buffer descriptors identical in format to those in the port configuration list, &lt;pcsl-list&gt;. </P>
+
+</BODY>
+</HTML>

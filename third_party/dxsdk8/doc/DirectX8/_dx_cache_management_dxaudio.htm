@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Cache Management</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_cache_management_dxaudio"></A><SUP></SUP>Cache Management</H1>
+
+<P>When an object is cached, the same instance of the object is always returned by the <A HREF="_dx_idirectmusicloader8_getobject_dxaudio.htm"><B>IDirectMusicLoader8::GetObject</B></A> method. </P>
+
+<P>The cache stores a pointer to the object. The memory for the object itself is managed by COM, and is not released until the reference count reaches zero. It is important to remember that releasing an object from the cache is not the same as releasing your application's COM reference to it.</P>
+
+<P>Caching is used extensively in the file-loading process to resolve links to objects. For example, two segments could reference the same <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr>. When the first segment loads, it calls the loader to get the style. The loader creates a style object, loads the data from disk, caches a pointer to the style object, and returns this pointer to the segment. If caching is enabled, when the second segment loads, it asks for the style, and the loader immediately returns the same pointer. Now both segments point to the same style. If caching is disabled, the second segment's request for the style causes a duplicate style object to be loaded from the file, at a cost in time and memory.</P>
+
+<P>Here's another example. A band object counts on the loader to keep the General MIDI <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> collection cached. Every time a band has to download a GM instrument, it gets the collection from the loader. If caching for CLSID_DirectMusicCollection is disabled, every patch change in a MIDI file causes a separate copy of the entire GM collection to be created. This is obviously undesirable.</P>
+
+<P>By default, caching is enabled for all object classes. You can disable caching for an object class, or for all objects, by using the <A HREF="_dx_idirectmusicloader8_enablecache_dxaudio.htm"><B>IDirectMusicLoader8::EnableCache</B></A> method. This method can also be used to re-enable caching for any or all object classes.</P>
+
+<P>If you want to clear the cache without disabling future caching, use the <A HREF="_dx_idirectmusicloader8_clearcache_dxaudio.htm"><B>IDirectMusicLoader8::ClearCache</B></A> method. It's not necessary to call this method before terminating your application, because the cache is automatically cleared when the loader is released. <B>ClearCache</B> is only useful if the application soundtrack is changing completely, with all new instruments and source files. </P>
+
+<P>To cache a single object when general caching is disabled, pass it to the <A HREF="_dx_idirectmusicloader8_cacheobject_dxaudio.htm"><B>IDirectMusicLoader8::CacheObject</B></A> method. </P>
+
+<P>You can remove an object from the cache, ensuring that it will be loaded again on the next call to <B>GetObject</B>, by using the <A HREF="_dx_idirectmusicloader8_releaseobject_dxaudio.htm"><B>IDirectMusicLoader8::ReleaseObject</B></A> or <A HREF="_dx_idirectmusicloader8_releaseobjectbyunknown_dxaudio.htm"><B>IDirectMusicLoader8::ReleaseObjectByUnknown</B></A> method. It is a good idea to call one of these methods<B> </B>before calling <B>Release</B> on an object, especially a segment. If you don't, a reference to the object remains in the cache, so the object continues to exist. As well as taking up memory, the object might retain certain state information. In the case of a segment, any instance that you load later will be taken from the cache, and the start point and loop points will be the same as they were when the previous instance was destroyed.</P>
+
+<P>For more information on cache management, see <A HREF="_dx_garbage_collection_dxaudio.htm">Garbage Collection</A>.</P>
+
+</BODY>
+</HTML>

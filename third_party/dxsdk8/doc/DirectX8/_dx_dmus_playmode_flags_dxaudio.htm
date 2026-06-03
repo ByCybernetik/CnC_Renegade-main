@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_PLAYMODE_FLAGS</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_playmode_flags_dxaudio"></A><SUP></SUP>DMUS_PLAYMODE_FLAGS</H1>
+
+<P>The <B>DMUS_PLAYMODE_FLAGS</B> enumerated type is used in various structures to specify play modes. The play mode determines how a <nobr><a ID="PopUp" HREF="#directxaudio:music_value" CLASS="PopLink"><U>music value</U></a></nobr> is transposed to a MIDI note.&nbsp; </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef enum enumDMUS_PLAYMODE_FLAGS {
+  DMUS_PLAYMODE_KEY_ROOT        =  1,
+  DMUS_PLAYMODE_CHORD_ROOT      =  2,
+  DMUS_PLAYMODE_SCALE_INTERVALS =  4,
+  DMUS_PLAYMODE_CHORD_INTERVALS =  8,
+  DMUS_PLAYMODE_NONE            = 16,
+} DMUS_PLAYMODE_FLAGS;
+</CODE></PRE>
+
+<P class=blue><B>Constants</B></P>
+
+<P class=dt>DMUS_PLAYMODE_KEY_ROOT</P>
+
+<P class=indent>Transpose over the key root.</P>
+
+<P class=dt>DMUS_PLAYMODE_CHORD_ROOT</P>
+
+<P class=indent>Transpose over the chord root.</P>
+
+<P class=dt>DMUS_PLAYMODE_SCALE_INTERVALS</P>
+
+<P class=indent>Use scale intervals from a scale pattern.</P>
+
+<P class=dt>DMUS_PLAYMODE_CHORD_INTERVALS</P>
+
+<P class=indent>Use chord intervals from a chord pattern.</P>
+
+<P class=dt>DMUS_PLAYMODE_NONE</P>
+
+<P class=indent>No mode. Indicates that the parent part's mode should be used.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The following defined values represent combinations of play mode flags:</P>
+
+<P class=dt>DMUS_PLAYMODE_ALWAYSPLAY</P>
+
+<P class=indent>Combination of DMUS_PLAYMODE_SCALE_INTERVALS, DMUS_PLAYMODE_CHORD_INTERVALS, and DMUS_PLAYMODE_CHORD_ROOT. If it is desirable to play a note that is above the top of the chord, this mode finds a position for the note by using intervals from the scale. Essentially, this mode is a combination of the normal and melodic playback modes, in which a failure in normal mode causes a second try in melodic mode.</P>
+
+<P class=dt>DMUS_PLAYMODE_FIXED</P>
+
+<P class=indent>Interpret the music value as a MIDI value. This is defined as 0 and signifies the absence of other flags. This flag is used for drums, sound effects, and sequenced notes that should not be transposed by the chord or scale.</P>
+
+<P class=dt>DMUS_PLAYMODE_FIXEDTOCHORD</P>
+
+<P class=indent>Same as DMUS_PLAYMODE_CHORD_ROOT. The music value is a fixed MIDI value, but it is transposed over the chord root. </P>
+
+<P class=dt>DMUS_PLAYMODE_FIXEDTOKEY</P>
+
+<P class=indent>Same as DMUS_PLAYMODE_KEY_ROOT. The music value is a fixed MIDI value, but it is transposed over the key root. </P>
+
+<P class=dt>DMUS_PLAYMODE_MELODIC</P>
+
+<P class=indent>Combination of DMUS_PLAYMODE_CHORD_ROOT and DMUS_PLAYMODE_SCALE_INTERVALS. The chord root is used, but the notes track only the intervals in the scale. The key root and chord intervals are ignored. This is useful for melodic lines that play relative to the chord root.</P>
+
+<P class=dt>DMUS_PLAYMODE_NORMALCHORD</P>
+
+<P class=indent>Combination of DMUS_PLAYMODE_CHORD_ROOT and DMUS_PLAYMODE_CHORD_INTERVALS. This is the prevalent playback mode. The notes track the intervals in the chord, which is based on the chord root. If the music value has a scale component, the additional intervals are pulled from the scale and added. If the chord does not have an interval to match the chord component of the music value, the note is silent.</P>
+
+<P class=dt>DMUS_PLAYMODE_PEDALPOINT</P>
+
+<P class=indent>Combination of DMUS_PLAYMODE_KEY_ROOT and DMUS_PLAYMODE_SCALE_INTERVALS. The key root is used, and the notes track only the intervals in the scale. The chord root and intervals are ignored. This is useful for melodic lines that play relative to the key root.</P>
+
+<P class=dt>DMUS_PLAYMODE_PEDALPOINTALWAYS</P>
+
+<P class=indent>Combination of DMUS_PLAYMODE_PEDALPOINT and DMUS_PLAYMODE_PEDALPOINTCHORD. Chord intervals are used if possible; otherwise scale intervals are used.</P>
+
+<P class=dt>DMUS_PLAYMODE_PEDALPOINTCHORD</P>
+
+<P class=indent>Combination of DMUS_PLAYMODE_MELODIC and DMUS_PLAYMODE_NORMALCHORD. The key root is used and the notes track only the intervals in the chord. The chord root and scale intervals are completely ignored. This is useful for chordal lines that play relative to the key root.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_dmus_io_stylenote_dxaudio.htm"><B>DMUS_IO_STYLENOTE</B></A> </LI>
+
+	<LI><A HREF="_dx_dmus_io_stylepart_dxaudio.htm"><B>DMUS_IO_STYLEPART</B></A> </LI>
+
+	<LI><A HREF="_dx_dmus_note_pmsg_dxaudio.htm"><B>DMUS_NOTE_PMSG</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_miditomusic_dxaudio.htm"><B>IDirectMusicPerformance8::MIDIToMusic</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_musictomidi_dxaudio.htm"><B>IDirectMusicPerformance8::MusicToMIDI</B></A></LI>
+
+	<LI><A HREF="_dx_music_values_and_midi_notes_dxaudio.htm">Music Values and MIDI Notes</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

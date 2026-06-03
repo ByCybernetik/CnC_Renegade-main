@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CPullPin::Seek</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cpullpinseek"></A><SUP></SUP>CPullPin::Seek</H3>
+
+<P>The <B>Seek</B> method sets the start and stop positions of the stream. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Seek(
+</B>    <B>REFERENCE_TIME </B><I>tStart</I>,
+    <B>REFERENCE_TIME </B><I>tStop</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>tStart </I></P>
+
+<P class=indent>Specifies the start position, in bytes multiplied by 10,000,000. </P>
+
+<P class=dt><I>tStop </I></P>
+
+<P class=indent>Specifies the stop position, in bytes multiplied by 10,000,000.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns S_OK if the method succeeds, or an error code otherwise. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the worker thread is running, the method pauses the thread, flushes the filter graph, and resumes the thread. The thread begins pulling data from the new start position. Otherwise, the new position values become effective whenever the thread is started.</P>
+
+<P>Positions are relative to the start of the original source. Multiply the desired byte offsets by the constant UNITS, which is defined in the base class library as 10,000,000.</P>
+
+<P>When the pin first connects, the stop and start positions default to the beginning and end of the stream.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cpullpinclass.htm"><B>CPullPin</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

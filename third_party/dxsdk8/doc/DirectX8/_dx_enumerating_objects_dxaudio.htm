@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Enumerating Objects</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_enumerating_objects_dxaudio"></A><SUP></SUP>Enumerating Objects</H1>
+
+<P>Use the <A HREF="_dx_idirectmusicloader8_enumobject_dxaudio.htm"><B>IDirectMusicLoader8::EnumObject</B></A> method to iterate through all objects of a given class, or of all classes, that have previously been listed in the internal database through a call to <A HREF="_dx_idirectmusicloader8_scandirectory_dxaudio.htm"><B>IDirectMusicLoader8::ScanDirectory</B></A> or calls to <A HREF="_dx_idirectmusicloader8_getobject_dxaudio.htm"><B>IDirectMusicLoader8::GetObject</B></A>. A description of each object found is returned in a <A HREF="_dx_dmus_objectdesc_dxaudio.htm"><B>DMUS_OBJECTDESC</B></A> structure.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>To be sure of finding all objects, call <B>ScanDirectory</B> first. <B>EnumObject</B> works by checking the internal database of objects, not by parsing disk files. </P>
+
+<P>The following example enumerates all listed <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> objects in the current search directory and displays information about each one by using the <B>TRACE</B> debugging macro. The loop continues until there are no more objects of that class to enumerate. </P>
+
+<PRE class=syntax><CODE>void myListStyles(
+    IDirectMusicLoader *pILoader)
+ 
+{
+  HRESULT hr = pILoader-&gt;SetSearchDirectory(
+    CLSID_DirectMusicStyle,
+    L"c:\\mymusic\\wassup",
+    TRUE);
+  if (SUCCEEDED(hr))
+  {
+    hr = pILoader-&gt;ScanDirectory(
+      CLSID_DirectMusicStyle,
+      L"sty",
+      L"stylecache");
+    if (hr == S_OK)  // Only if files were found.
+    {
+    DWORD dwIndex;
+    DMUS_OBJECTDESC Desc;
+    Desc.dwSize = sizeof(DMUS_OBJECTDESC);
+    for (dwIndex = 0; ;dwIndex++)
+    {
+      if (S_OK ==(pILoader-&gt;EnumObject(
+        CLSID_DirectMusicStyle,
+        dwIndex, &amp;Desc)))
+      {
+        TRACE("Name: %S, Category: %S, Path: %S\n",
+          Desc.wszName,
+          Desc.wszCategory,
+          Desc.wszFileName);
+      }
+      else break;
+    }
+    }
+  }
+}
+</CODE></PRE>
+
+<P>Notice that the example does not use the <B>SUCCEEDED</B> macro to test the result of the method call, because <B>EnumObject</B> returns a success code, S_FALSE, for an invalid index number. </P>
+
+</BODY>
+</HTML>

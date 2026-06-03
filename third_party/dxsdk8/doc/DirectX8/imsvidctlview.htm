@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMSVidCtl::View</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imsvidctlview"></A><SUP></SUP>IMSVidCtl::View</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The <B>View</B> method configures an input device for a specified tune request.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT View(</B>
+  <B>VARIANT*</B>  <I>pv</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>pv</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the tune request as a <B>VARIANT</B> type. Currently, this parameter must be a pointer to a valid tune request object that supports the <A HREF="itunerequestinterface.htm"><B>ITuneRequest</B></A> interface. The tune request must be initialized with all the tuning information required for the particular network type.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the Video Control already has an active input device, this method configures the device for the specified tune request. Otherwise, this method locates an input device that can handle the tune request and activates it. </P>
+
+<P>An input device typically corresponds to a source filter. The Video Control determines which filter to use by examining the network type on the tune request. For digital television, the input device will be a BDA Network Provider filter. For analog television, it will be a WDM TV Tuner filter. The specific name and implementation of the filter are device-dependent. </P>
+
+<P>After calling <B>View</B>, build and run the filter graph, using the following methods:
+
+<UL type=disc>
+	<LI>The <A HREF="imsvidctlbuild.htm"><B>IMSVidCtl::Build</B></A> method builds the rest of the filter graph, based on the selected input and the active features collection. The <B>Build</B> method leaves the graph in a stopped state. </LI>
+
+	<LI>The <A HREF="imsvidctlrun.htm"><B>IMSVidCtl::Run</B></A> method calls <B>Build</B> if the graph is not built, and puts the graph into a running state. When the filter graph runs, the video control starts playing the specified tune request.</LI>
+</UL>
+
+<P>If the filter graph is already built and running, an application can call <B>View</B> to specify a new tune request, either on the same network type or on a different network type. </P>
+
+<P>You can specify a particular input device by calling the <A HREF="imsvidctlput_inputactive.htm"><B>IMSVidCtl::put_InputActive</B></A> method and then calling <A HREF="imsvidinputdeviceview.htm"><B>IMSVidInputDevice::View</B></A> on the device, instead of calling <B>View</B> on the Video Control. This might be useful if the local system has multiple devices of the same type. The <B>IMSVidCtl::View</B> method is preferred, however, because it automatically locates the correct device type. </P>
+
+<P class=blue><B>Example Code</B></P>
+
+<PRE class=syntax><CODE>ITuneRequest *pTuneReq;
+/* Obtain the tune request (not shown). */
+CComVariant varTuneRequest = pTuneReq;
+pVideoControl-&gt;View(&amp;varTuneRequest);
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imsvidctlinterface.htm"><B>IMSVidCtl</B> Interface</A></LI>
+
+	<LI><A HREF="imsvidctlget_inputsavailable.htm"><B>IMSVidCtl::get_InputsAvailable</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

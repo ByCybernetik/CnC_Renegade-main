@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Device Control</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="devicecontrol"></A><SUP></SUP>Device Control</H3>
+
+<P>To control the device, call the <A HREF="iamexttransportput_mode.htm"><B>IAMExtTransport::put_Mode</B></A> method. Specify the new state by using one of the constants listed in the previous section. For example, to stop the device, use the following:</P>
+
+<PRE class=syntax><CODE>MyDevCap.pTransport-&gt;put_Mode(ED_MODE_STOP); 
+</CODE></PRE>
+
+<P>Because the camcorder is a physical device, there might be a lag between when the command is issued and when it completes. Your application should create a secondary thread that waits for the command to finish. When the command finishes, the thread can update the user interface. Use a critical section to serialize the state change.</P>
+
+<P>Some camcorders can notify the application when the state of the device changes. If the device supports this feature, the secondary thread can wait for the notification. If not, the application must poll the device at periodic intervals.</P>
+
+<P class=blue><B>Notification</B></P>
+
+<P>First declare a critical section variable, an event, and a thread handle. The critical section is used to synchronize the device state. The event is used to end the secondary thread when the application exits:</P>
+
+<PRE class=syntax><CODE>CRITICAL_SECTION csIssueCmd;
+HANDLE           hThreadEndEvent = CreateEvent(NULL, TRUE, FALSE, NULL); 
+HANDLE           hThread = 0;</CODE></PRE>
+
+<P>After you create an instance of the capture filter, create the secondary thread:</P>
+
+<PRE class=syntax><CODE>DWORD ThreadId;
+hThread = CreateThread(NULL, 0, ThreadProc, 0, 0, &amp;ThreadId);
+</CODE></PRE>
+
+<P>Within the secondary thread, make two calls to the <A HREF="iamexttransportgetstatus.htm"><B>IAMExtTransport::GetStatus</B></A> method. In the first call, pass the value ED_NOTIFY_HEVENT_GET. This call retrieves a handle to an event that will be signaled when an operation completes:</P>
+
+<PRE class=syntax><CODE>HANDLE hEvent = NULL;
+hr = MyDevCap.pTransport-&gt;GetStatus(ED_NOTIFY_HEVENT_GET, (long *)&amp;hEvent);
+</CODE></PRE>
+
+<P>In the second call, pass the value ED_MODE_CHANGE_NOTIFY, along with a pointer to a variable that will receive the device state:</P>
+
+<PRE class=syntax><CODE>LONG State;
+hr = MyDevCap.pTransport-&gt;GetStatus(ED_MODE_CHANGE_NOTIFY, &amp;State);
+</CODE></PRE>
+
+<P>If the device supports notification, the return value from this call is E_PENDING. Now wait for the event to be signaled. When the next operation completes, the event is signaled and the value of State specifies the new device state. At this point, you can update the user interface to reflect the new state.</P>
+
+<P>The following code shows the complete thread procedure. The function UpdateTransportState is assumed to be an application-defined function that updates the user interface. Note that the thread waits for two events: the notification event (hEvent) and the thread-termination event (hThreadEndEvent). Also note where the critical section is used to protect the device state variable.</P>
+
+<PRE class=syntax><CODE>DWORD WINAPI ThreadProc(void *pParam)
+{
+    HRESULT hr;
+    HANDLE  EventHandles[2];
+    HANDLE  hEvent = NULL;
+    DWORD   WaitStatus;
+    LONG    State;
+
+    // Get an event, which will be signaled when the next operation completes.   
+    hr = MyDevCap.pTransport-&gt;GetStatus(ED_NOTIFY_HEVENT_GET, (long *) &amp;hEvent);
+
+    while (hThread &amp;&amp; hEvent &amp;&amp; hThreadEndEvent) {
+        EnterCriticalSection(&amp;csIssueCmd);  
+            State = 0;
+            hr = MyDevCap.pTransport-&gt;GetStatus(ED_MODE_CHANGE_NOTIFY, &amp;State);
+        LeaveCriticalSection(&amp;csIssueCmd); 
+
+        if(hr == E_PENDING) {             // Device supports notification.
+            EventHandles[0] = hEvent;
+            EventHandles[1] = hThreadEndEvent;
+            WaitStatus = WaitForMultipleObjects(2, EventHandles, FALSE, INFINITE);
+            if(WAIT_OBJECT_0 == WaitStatus) {
+                UpdateTransportState(State);
+            } 
+            else {
+                break;  // End this thread.
+            }
+        } 
+        else {          
+            break;  // End this thread. (Device does not support notification.)
+        } 
+
+    } // while
+
+    // Cancel notification.
+    hr = MyDevCap.pTransport-&gt;GetStatus(ED_NOTIFY_HEVENT_RELEASE, (long *) &amp;hEvent);
+    return 1; 
+}
+</CODE></PRE>
+
+<P>Also use the critical section when you issue commands to the device, as follows:</P>
+
+<PRE class=syntax><CODE>// Issue the "stop" command.
+EnterCriticalSection(&amp;csIssueCmd); 
+    if(hr = MyDevCap.pTransport-&gt;put_Mode(ED_MODE_STOP), SUCCEEDED(hr))
+        UpdateTransportState(ED_MODE_STOP);
+LeaveCriticalSection(&amp;csIssueCmd); 
+</CODE></PRE>
+
+<P>Before the application exits, end the secondary thread:</P>
+
+<PRE class=syntax><CODE>if (hThread) 
+{
+    // Signaling this event will cause the thread to end.    
+    if (SetEvent(ThreadEndEvent)) {
+        // Wait for it to end.
+        WaitForSingleObjectEx(hThread, INFINITE, FALSE);
+}
+CloseHandle(hThreadEndEvent);
+CloseHandle(hThread);
+</CODE></PRE>
+
+<P class=blue><B>Polling the Device</B></P>
+
+<P>If the device does not support notification, then calling <B>IAMExtTransport::GetStatus</B> with the value ED_MODE_CHANGE_NOTIFY will return a value other than E_PENDING. In that case, you must poll the device to determine its state.</P>
+
+<P>You should still use a secondary thread and a critical section, as described earlier. The thread queries the device for its state at a regular interval. The following example shows one way to implement the thread:</P>
+
+<PRE class=syntax><CODE>DWORD WINAPI ThreadProc(void *pParam)
+{
+    HRESULT hr;
+    LONG State;
+    DWORD WaitStatus;
+
+    while (hThread &amp;&amp; hThreadEndEvent) 
+    {
+        EnterCriticalSection(&amp;csIssueCmd);  
+            State = 0;
+            hr = MyDevCap.pTransport-&gt;get_Mode(&amp;State);
+        LeaveCriticalSection(&amp;csIssueCmd); 
+        UpdateTransportState(State);
+
+        // Wait for a while, or until the thread ends. 
+        WaitStatus = WaitForSingleObjectEx(hThreadEndEvent, 200, FALSE); 
+        if (WaitStatus == WAIT_OBJECT_0)
+            break; // Exit thread now. 
+                   // Otherwise, the wait timed out. Time to poll again.
+    }
+    return 1;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,246 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>Tutorial 9: Creating a DirectPlay Client/Server Session</TITLE>
+    <META NAME="MS-HAID" CONTENT="_dx_tutorial9_dplay"></META>
+    <META NAME="MS-HKWD" CONTENT="tutorials (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H1><A NAME="_dx_tutorial9_dplay"></A>Tutorial 9: Creating a DirectPlay Client/Server Session</H1>
+
+<p>This tutorial shows you how to create a simple client/server session. Client/server sessions are often used for creating large-scale multiplayer games.  One advantage for using a client/server game rather than a peer-to-peer game is that the majority of the processing can be done on a separate computer&mdash;the server&mdash;and therefore you do not need to rely on the power of the client's computer. For more information about client/server sessions, see <a href="../Intro/ClientServerTopology.htm">Client/Server Topology</a> and <a href="../Understand/ClientServer/CSSessions.htm">Client/Server Sessions</a>.  </p>
+
+<p>Before beginning this tutorial, you should complete Tutorials 1 through 4, which describe how to create a peer-to-peer session; steps for creating a client/server session are very similar.  Rather than passing information directly from peer to peer however, a client/server session requires clients to pass information to each other indirectly, through the server.  No automatic method exists for the server to pass information from one client to another.  If you want this feature available to your users, you need to implement it in the server application.</p> 
+
+<p>The Microsoft&reg; DirectX&reg; Software Development Kit (SDK) includes the complete sample code for this tutorial. The sample code can be found at (SDK root)\Samples\Multimedia\DirectPlay\Tutorials\Tut09_ClientServer.
+</p>
+
+
+<p>This article contains the following sections.</p>
+
+<ul>
+<li><a href="#Users_Guide">User's Guide</a></li>
+<li><a href="#Setting_Up_the_Server">Setting Up the Server</a></li>
+<li><a href="#Setting_Up_a_Client">Setting Up a Client</a></li>
+<li><a href="#Server_Messages">Server Messages</a></li>
+<li><a href="#Client_Messages">Client Messages</a></li>
+<li><a href="#Terminating_the_Session">Terminating a Client/Server Session</a></li>
+</ul>
+<p class="note"><B>Note</B>&nbsp;&nbsp;The error handling code for the examples in this article is removed for clarity. For a complete version of the code, see the tutorial sample.</p>
+<h3><a name="Users_Guide">User's Guide</a></h3>
+<p>To play this tutorial sample, first run the server application.  Enter a session name.  A message prints on the screen telling you that you are "currently hosting."</p>
+<p>Once the server is hosting, you can run the client application.  Enter your computer's IP address and you will be connected to the session.  Once connected, choose Send or Exit. If you choose Send, you are prompted to enter a text string. If you choose Exit, the session ends. </p>
+
+<h3><a name="Setting_Up_the_Server">Setting Up the Server</a></h3>	
+
+<p>The server application is where the main part of the game's processing will most likely be done.  The server is responsible for updating clients about the game state, for example when a player joins or leaves the session. The following topics in this section describe the tasks needed to set up a server application. Each task is described in detail below.</p>
+<ol>
+<li>Create a DirectPlay Server Object</li>
+<li>Create the Server Address Object</li>
+<li>Begin Hosting</li>
+</ol>
+
+<h4>Create a DirectPlay Server Object</h4>
+
+<p>Creating a Microsoft&reg; DirectPlay&reg; server object is similar to <a href="Tutorial1_EnumerateSP.htm#Creating _a_DirectPlay_Peer_Object">Creating a DirectPlay Peer Object</a>.  The only difference is that when you call <b>CoCreateInstance</b>, you pass the class identifier of a server object (CLSID_DirectPlay8Server), the identifier of the interface (IID_IDirectPlay8Server), and the address of a pointer to an <a href="../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server.htm"><b>IDirectPlay8Server</b></a> interface, instead of the equivalent peer parameters. After you've created the DirectPlay server object, you can initialize it by calling the <a href="../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_initialize.htm"><b>IDirectPlay8Server::Initialize</b></a> method.</p>
+
+
+<p>The following excerpt from the tutorial sample illustrates how to create and initialize a DirectPlay server object.</p>
+<pre>
+    IDirectPlay8Client		*g_pDPServer = NULL;
+    .
+    .
+    .
+    // Create the IDirectPlay8Server object.
+    hr = CoCreateInstance(CLSID_DirectPlay8Server, NULL,
+                          CLSCTX_INPROC_SERVER,
+                          IID_IDirectPlay8Server, 
+                          (LPVOID*) &g_pDPServer);
+    
+
+    // Initialize DirectPlay.
+    hr = g_pDPServer->Initialize(NULL, DirectPlayMessageHandlerServer, 0);
+    
+</pre>
+
+
+<p>In the initialization, you pass the pointer to a <a href="../Using/ImplementingCallbackFunction.htm">callback function</a>, <b>DirectPlayMessageHandlerServer</b>, which handles messages received by the server.  </p>
+
+<h4>Create the Server Address Object</h4>
+<p>To host a session, you must specify the address of the host device. Do this by creating an <a href="../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address.htm"><b>IDirectPlay8Address</b></a> object and calling the <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address_setsp.htm">IDirectPlay8Address::SetSP</a></b> method. This step is identical to the step <a href="Tutorial2_Host.htm#Creating_an_Address_Object">Creating an Address Object</a> in <a href="Tutorial2_Host.htm">Tutorial 2: Hosting a Session</a>.</p>
+
+<h4>Begin Hosting</h4>
+
+<p>To begin hosting a DirectPlay server session, call the <a href="../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_host.htm"><b>IDirectPlay8Server::Host</b></a> method. This method takes the following parameters.</p>
+
+<ul>
+<li><i>pdnAppDesc</i>: A pointer to a <a href="../CPP_Ref/Structs/dpn_application_desc.htm">DPN_APPLICATION_DESC</a> </li>
+<li><i>prgpDeviceInfo</i>: A pointer to an array of <b>IDirectPlay8Address</b> objects </li>
+<li><i>cDeviceInfo</i>: The number of objects in the array of <b>IDirectPlay8Address</b> objects</li>
+<li><i>pdpSecurity</i> and <i>pdpCredentials</i>: Reserved parameters that must be set to NULL</li>
+<li><i>pvPlayerContext</i>: A pointer to the <a href="../Using/ContextValues/PlayerContextValue.htm">player context value</a> which may be set to NULL</li>
+<li><i>dwFlags</i>: An optional flag</li>
+</ul>
+<p>For more information about the parameters, see <a href="../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_host.htm"><b>IDirectPlay8Server::Host</b></a>.</p>
+
+
+<p>The following excerpt from the tutorial sample illustrates how to begin hosting a DirectPlay server session.</p>
+
+<pre>
+    // Prompt the user for the session name.
+    printf("\nPlease enter a session name.\n");
+    wscanf(L"%ls", wszSession);
+
+    // Set up the Application Description.
+    ZeroMemory(&dpAppDesc, sizeof(DPN_APPLICATION_DESC));
+    dpAppDesc.dwSize = sizeof(DPN_APPLICATION_DESC);
+    dpAppDesc.dwFlags = DPNSESSION_CLIENT_SERVER;        // Flag describing the application
+    dpAppDesc.guidApplication = g_guidApp;               // GUID for the application
+    dpAppDesc.pwszSessionName = wszSession;              // Session name
+
+    // Host the application.
+        hr = g_pDPServer->Host(&dpAppDesc,               // pdnAppDesc
+                               &g_pDeviceAddress, 1,     // prgpDeviceInfo, cDeviceInfo
+                               NULL, NULL,               // pdpSecurity, pdpCredentials
+                               NULL,                     // pvPlayerContext
+                               0);                       // dwFlags
+</pre>
+
+
+<h3><a name="Setting_Up_a_Client">Setting Up a Client</a></h3>
+<p>The client application is responsible for handling the user interface (UI) and processing messages from the server.  The following topics in this section describe the tasks needed to create a DirectPlay client application. Each task is described in detail below.</p>
+<ol>
+<li>Create a DirectPlay Client Object</li>
+<li>Create the Client Address Object</li>
+<li>Create the Server Address Object</li>
+<li>Enumerate the Hosts</li>
+<li>Connect to a Host</li>
+</ol>
+
+<h4>Create a DirectPlay Client Object</h4>
+
+<p>Setting up a client object is similar to <a href="Tutorial1_EnumerateSP.htm#Creating _a_DirectPlay_Peer_Object">Creating a DirectPlay Peer Object</a>. The only difference between setting up a client object and a peer object is that when you call <b>CoCreateInstance</b>, instead of passing the equivalent peer parameters, you pass the class identifier of a client object (CLSID_DirectPlay8Client), the identifier of the interface (IID_IDirectPlay8Client), and the address of a pointer to an <b>IDirectPlay8Client</b> interface. After you create the DirectPlay client object, you can initialize it by calling <a href="../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_initialize.htm"><b>IDirectPlay8Client::Initialize</b></a>. </p>
+
+<p>The following excerpt from the tutorial sample illustrates how to create and initialize a DirectPlay client object.</p>
+<pre>
+    // Create the IDirectPlay8Client object.
+    hr = CoCreateInstance(CLSID_DirectPlay8Client, NULL, 
+                          CLSCTX_INPROC_SERVER,
+                          IID_IDirectPlay8Client, 
+                          (LPVOID*) &g_pDPClient);
+   
+    // Initialize IDirectPlay8Client object.
+    hr = g_pDPClient->Initialize(NULL, DirectPlayMessageHandlerClient, 0);
+</pre>
+<p>In the initialization, you pass the pointer to a callback function, <b>DirectPlayMessageHandlerClient</b>, which handles messages the client receives.  In this sample, the <i>pvUserContext</i> parameter is set to NULL.  However, if you use the same message handler function for multiple interfaces, you should specify a value for <i>pvUserContext</i>. For more information, see <a href="../Using/ContextValues/PlayerContextValue.htm">Using Player Context Values</a>.</p> 
+
+<h4>Create the Client Device Address Object</h4>
+<p>For the client to connect to the server, you must specify the client's device address. Do this by creating an <b>IDirectPlay8Address</b> object and calling the <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address_setsp.htm">IDirectPlay8Address::SetSP</a></b> method. This step is identical to the step <a href="Tutorial2_Host.htm#Creating_an_Address_Object">Creating an Address Object</a> in <a href="Tutorial2_Host.htm">Tutorial 2: Hosting a Session</a>.</p>
+
+
+<h4>Create the Server Address Object</h4>
+<p>For the client to connect to the server, you must also create an <b>IDirectPlay8Address</b> object for the address of the server.  This step is identical to the step <a href="Tutorial2_Host.htm#Creating_an_Address_Object">Creating an Address Object</a> in <a href="Tutorial2_Host.htm">Tutorial 2: Hosting a Session</a>.</p>
+
+
+<h4>Enumerate Hosts</h4>
+
+<p>If you don't know the address of the server to which you want to connect, you can enumerate all of the available servers.  Follow the steps in <a href="Tutorial3_EnumerateHosts.htm">Tutorial 3: Enumerating Hosted Sessions</a> and replace all instances of the pointer to an <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm">IDirectPlay8Peer</a></b> interface with the pointer to an <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client.htm">IDirectPlay8Client</a></b> interface.</p>
+
+
+<h4>Connect to a Server</h4>
+
+<p>To connect to a DirectPlay client/server session, follow the same process you use to connect to a peer-to-peer session except that the <a href="../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_connect.htm"><b>IDirectPlay8Client::Connect</b></a> method does not take the <i>pvPlayerContext</i> parameter.  Therefore, the call to <b>Connect</b> is as follows:</p>
+
+<pre>
+        hr = g_pDPClient->Connect(&dpnAppDesc,         // pdnAppDesc
+                                  pHostAddress,        // pHostAddr
+                                  g_pDeviceAddress,    // pDeviceInfo
+                                  NULL,                // pdnSecurity
+                                  NULL,                // pdnCredentials
+                                  NULL, 0,             // pvUserConnectData, Size
+                                  NULL,                // pvAsyncContext
+                                  NULL,                // pvAsyncHandle
+                                  DPNCONNECT_SYNC);    // dwFlags
+</pre>
+<p>For more information, see <a href="Tutorial4_Connect.htm">Tutorial 4: Connecting to a Session</a>.</p>
+
+<h3><a name="Server_Messages">Server Messages</a></h3>
+<p>After the server is hosting and a client is connected, the client and server can send messages to each other.  If more than one client is connected, the server can send messages to a single player, a group of players, or all the players.  
+
+<h4>Sending Messages from the Server to Clients</h4>
+<p>The server can send a message to clients using the <a href="../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_sendto.htm"><b>IDirectPlay8Server::SendTo</b></a> method.  The following excerpt from the client/server tutorial sample illustrates how to call the <b>SendTo</b> method.</p>
+<pre>
+            hr = g_pDPServer->SendTo(DPNID_ALL_PLAYERS_GROUP,       // dpnid
+                                    &dpnBuffer,                     // pBufferDesc
+                                    1,                              // cBufferDesc
+                                    0,                              // dwTimeOut
+                                    NULL,                           // pvAsyncContext
+                                    NULL,                           // pvAsyncHandle
+                                    DPNSEND_SYNC |                  // dwFlags
+                                    DPNSEND_NOLOOPBACK);        
+</pre>
+
+
+<p>Setting the <i>dpnid</i> parameter to DPNID_ALL_PLAYERS_GROUP sends the message to all players connected to the session.  To specify a specific player or group, set <i>dpnid</i> to the specific player ID or group ID.  The <i>dpnBuffer</i> is a pointer to the <a href="../CPP_Ref/Structs/dpn_buffer_desc.htm">DPN_BUFFER_DESC</a> structure that contains the data to send. For a description of the message flags and the other parameters, see <a href="../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_sendto.htm">IDirectPlay8Server::SendTo</a>. 
+
+<h4>Receiving Messages from Clients</h4>
+<p>Messages received from the clients are processed by the <b>DirectPlayMessageHandlerServer</b> function.  The message handler function will typically take the following form.</p>
+<pre>
+HRESULT WINAPI DirectPlayMessageHandlerServer(PVOID pvUserContext, DWORD dwMessageId, PVOID pMsgBuffer)
+{
+    HRESULT     hr = S_OK;
+    switch (dwMessageId)
+    {
+        case DPN_MSGID_RECEIVE:
+        {
+            PDPNMSG_RECEIVE     pMsg;
+            pMsg = (PDPNMSG_RECEIVE) pMsgBuffer;
+            printf("\nReceived Message:  %S\n", (WCHAR*)pMsg->pReceiveData); //process data
+            break;
+        }
+       .
+       .
+       .
+       //Other cases
+    }
+
+    return hr;
+}
+</pre>
+<p>When a message is received, DirectPlay generates a DPN_MSGID_RECEIVE message.  The <b>DirectPlayMessageHandlerServer</b> function tells your application what to do with the data it received.  In this example, the text in the message data buffer displays on the player's screen. </p>
+
+<p>For other messages that you might want to include, see <a href="../Using/DXMessages/Client-Server.htm">Handling Client/Server Messages</a>.
+
+<h3><a name="Client_Messages">Client Messages</a></h3>
+
+<p>A client can send messages to and receive messages from only the server.  If a client wants to send a message to another client, the message must first be sent to the server.  The server application can implement a method to forward the message to other clients. </p>
+
+<h4>Sending Messages to the Server</h4>
+<p>A client can send a message to the server using the <b>IDirectPlay8Client::Send</b> method.  The following example from the client/server tutorial sample illustrates how to call the <b>Send</b> method.</p>
+<pre>
+             hr = g_pDPClient->Send(&dpnBuffer,             // pBufferDesc
+                                    1,                      // cBufferDesc
+                                    0,                      // dwTimeOut
+                                    NULL,                   // pvAsyncContext
+                                    NULL,                   // pvAsyncHandle
+                                    DPNSEND_SYNC);          // dwFlags
+</pre>
+<p>The <i>pBufferDesc</i> parameter is a pointer to a <a href="../CPP_Ref/Structs/dpn_buffer_desc.htm">DPN_BUFFER_DESC</a> structure that tells the application what data to send. The <i>dwTimeOut</i> parameter is set to 0, which means that the message  waits in the queue until it is either sent or the connection ends.  You can set <i>dwTimeOut</i> to a value so that the message is not sent unless it is sent within the specified number of milliseconds.  For a description of the message flags and the other parameters, see <a href="../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_send.htm">IDirectPlay8Client::Send</a>.</p>
+
+
+<h4>Receiving Messages from the Server</h4>
+<p>Messages received from the server are processed by the <b>DirectPlayMessageHandlerClient</b> function.  The client message handler function takes the same form as the <b>DirectPlayMessageHandlerServer</b> function.   For more information, see the example of a message handler function in the <b>Receiving Messages from Clients</b> section of <b><a href="#Server_Messages">Server Messages</a></b>.</p>
+
+  
+<h3><a name="Terminating_the_Session">Terminating a Client/Server Session</a></h3>
+<p>If a DirectPlay client or server object was successfully initialized, you should close the object by calling <a href="../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_close.htm">IDirectPlay8Client::Close</a> or <a href="../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_close.htm">IDirectPlay8Server::Close</a>, and then release all active objects and terminate the application. For further discussion on closing and releasing DirectPlay objects, see <a href="Tutorial1_EnumerateSP.htm">Tutorial 1</a>.  When a client closes the session, the server receives the DPN_MSGID_DESTROY_PLAYER message but the game will continue if other players are connected.  When the server closes the session, the clients receive the DPN_MSGID_TERMINATE_SESSION message and the session ends. For more information about handling these messages, see <a href="../Using/DXMessages/Client-Server.htm">Handling Client/Server Messages</a>.  </p>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>REGFILTERPINS Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="regfilterpinsstructure"></A><SUP></SUP>REGFILTERPINS Structure</H1>
+
+<P>The <B>REGFILTERPINS</B> structure contains pin information for registering a filter. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct {
+    LPWSTR            strName;
+    BOOL              bRendered;
+    BOOL              bOutput;
+    BOOL              bZero;
+    BOOL              bMany;
+    const CLSID       *clsConnectsToFilter;
+    const WCHAR       *strConnectsToPin;
+    UINT              nMediaTypes;
+    const REGPINTYPES *lpMediaType;
+} REGFILTERPINS;
+ 
+typedef REGFILTERPINS AMOVIESETUP_PIN, 
+    * PAMOVIESETUP_PIN, 
+    * FAR LPAMOVIESETUP_PIN;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>strName</B></P>
+
+<P class=indent>Name of the pin. (Obsolete.)</P>
+
+<P class=dt><B>bRendered</B></P>
+
+<P class=indent>If TRUE, the filter renders the input from this pin. (Applies only to input pins. For output pins, the value is always FALSE.)</P>
+
+<P class=dt><B>bOutput</B></P>
+
+<P class=indent>If TRUE, this pin is an output pin. Otherwise, the pin is an input pin.</P>
+
+<P class=dt><B>bZero</B></P>
+
+<P class=indent>If TRUE, the filter can have zero instances of this pin.</P>
+
+<P class=dt><B>bMany</B></P>
+
+<P class=indent>If TRUE, the filter can create more than one instance of this type of pin.</P>
+
+<P class=dt><B>clsConnectsToFilter</B></P>
+
+<P class=indent>Class identifier (CLSID) of the filter to which this pin connects. (Obsolete.)</P>
+
+<P class=dt><B>strConnectsToPin</B></P>
+
+<P class=indent>Name of the pin to which this pin connects. (Obsolete.)</P>
+
+<P class=dt><B>nMediaTypes</B></P>
+
+<P class=indent>Number of media types supported by this pin.</P>
+
+<P class=dt><B>lpMediaType</B></P>
+
+<P class=indent>Pointer to an array of <A HREF="regpintypesstructure.htm"><B>REGPINTYPES</B></A> structures, of size nMediaTypes.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This structure is used in the <A HREF="ifiltermapper2interface.htm"><B>IFilterMapper2</B></A> interface for filter registration. If you use this stucture, set the dwVersion member of the <A HREF="regfilter2structure.htm"><B>REGFILTER2</B></A> structure to 1. If you need to register a medium or pin category for the pin, use the <A HREF="regfilterpins2structure.htm"><B>REGFILTERPINS2</B></A> structure instead. In that case, set the REGFILTER2 structure's dwVersion member to 2.</P>
+
+<P>The equivalent AMOVIESETUP_PIN type is used in class factory templates (<A HREF="cfactorytemplateclass.htm"><B>CFactoryTemplate</B></A>).</P>
+
+<P>The strName, clsConnectsToFilter, and strConnectsToPin members are obsolete. Their values are not added to the registry.</P>
+
+<P>For more information, see <A HREF="howtoregisterdirectshowfilters.htm">How to Register DirectShow Filters</A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

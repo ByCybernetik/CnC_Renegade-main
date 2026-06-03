@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Windowless Mode with the VMR</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="usingwindowlessmodewiththevmr"></A><SUP></SUP>Using Windowless Mode with the VMR</H1>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>In Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional, the new <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer Filter</A> (VMR) is the default video renderer. The VMR supports many powerful features, including alpha blending of multiple video streams, but is also completely backward-compatible with existing applications. </P>
+
+<P>This section describes a new rendering mode, called <I>windowless mode</I>, that represents an improvement over the <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interface. For more information about the VMR, see <A HREF="usingthevideomixingrenderer.htm">Using the Video Mixing Renderer</A>.</P>
+
+<P class=blue><B>Windowed Mode versus Windowless Mode</B></P>
+
+<P>The older <A HREF="videorendererfilter.htm">Video Renderer Filter</A> creates its own window to display the video. If you want to show the video inside an application-defined window, you must set the video window as a child of the application window, using the <B>IVideoWindow</B> interface on the Filter Graph Manager. However, the existence of a separate video window causes some problems. Most importantly, there is a potential for deadlocks if inter-thread messages are sent inadvertently. Other drawbacks to windowed mode include the following:
+
+<UL type=disc>
+	<LI>The Filter Graph Manager forwards certain window messages to the Video Renderer. This is why the application must use the Filter Graph Manager's <B>IVideoWindow</B> interface, rather than communicate directly to the renderer.</LI>
+
+	<LI>Conversely, to receive mouse and keyboard events from the video window, the application must set a "message drain" so that the video window forwards those messages to the application.</LI>
+
+	<LI>To prevent clipping problems, the video window must have the right window styles.</LI>
+</UL>
+
+<P>To avoid these problems, the VMR supports drawing directly on the client area, using DirectDraw to draw the video and clip the video rectangle. This mode is called "windowless" because it does not use a child video window. Windowless mode significantly reduces the chance of deadlocks. The application does not have to set the owner window or the window styles. In fact, when the VMR is in windowless mode, it does not expose the <B>IVideoWindow</B> and <A HREF="ibasicvideo2interface.htm"><B>IBasicVideo2</B></A> interfaces, because they are unnecessary. </P>
+
+<P>To remain backward-compatible with existing applications, the VMR defaults to windowed mode. From the application's perspective, this mode behaves just like the old Video Renderer filter. Applications using windowless mode must explicitly configure the VMR. You will find, however, that windowless mode is more flexible and easier to use.</P>
+
+<P class=blue><B>Configuring the VMR for Windowless Mode</B></P>
+
+<P>To override the VMR's default behavior, you must configure the VMR for windowless mode before you build the filter graph. To do so, perform the following steps:
+
+<OL>
+	<LI>Create the Filter Graph Manager.</LI>
+
+	<LI>Create the VMR and add it to the filter graph.</LI>
+
+	<LI>Set the mode by calling <A HREF="ivmrfilterconfigsetrenderingmode.htm"><B>IVMRFilterConfig::SetRenderingMode</B></A> with the value VMRMode_Windowless. </LI>
+
+	<LI>Call <A HREF="ivmrwindowlesscontrolsetvideoclippingwindow.htm"><B>IVMRWindowlessControl::SetVideoClippingWindow</B></A> with a handle to the window where you want the video to appear.</LI>
+</OL>
+
+<P>Now you can build the rest of the filter graph by calling <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A> or other graph-building methods. The Filter Graph Manager automatically uses the instance of the VMR that you added to the graph. (For details on why this happens, see <A HREF="intelligentconnect.htm">Intelligent Connect</A>.) </P>
+
+<P>The following code shows a helper function that creates the VMR, adds it to the graph, and sets up windowless mode. This example assumes that you want to display only one stream, and that you are not mixing a static bitmap onto the video. To do either of these things, call the <A HREF="ivmrfilterconfigsetnumberofstreams.htm"><B>IVMRFilterConfig::SetNumberOfStreams</B></A> method. For details, see <A HREF="configuringforwindowlessmode.htm">Configuring For Windowless Mode</A>. </P>
+
+<PRE class=syntax><CODE>HRESULT InitWindowlessVMR( 
+    HWND hwndApp,                  // Window to hold the video. 
+    IGraphBuilder* pGraph,         // Pointer to the Filter Graph Manager. 
+    IVMRWindowlessControl** ppWc,  // Receives a pointer to the VMR.
+    ) 
+{ 
+    IBaseFilter* pVmr = NULL; 
+    IVMRWindowlessControl* pWc = NULL; 
+    *ppWc = NULL; 
+
+    // Create the VMR. 
+    HRESULT hr = CoCreateInstance(CLSID_VideoMixingRenderer, NULL, 
+                     CLSCTX_INPROC, IID_IBaseFilter, (void**)&amp;pVmr); 
+    if (SUCCEEDED(hr)) 
+    { 
+        // Add the VMR to the filter graph.
+        hr = pGraph-&gt;AddFilter(pVmr, L"Video Mixing Renderer"); 
+        if (SUCCEEDED(hr)) 
+        { 
+            IVMRFilterConfig* pConfig; 
+            hr = pVmr-&gt;QueryInterface(__uuidof(IVMRFilterConfig), 
+                        (void**)&amp;pConfig); 
+            if( SUCCEEDED(hr)) 
+            { 
+                // Set the rendering mode.  
+                hr = pConfig-&gt;SetRenderingMode(VMRMode_Windowless); 
+                pConfig-&gt;Release(); 
+            } 
+            hr = pVmr-&gt;QueryInterface(__uuidof(IVMRWindowlessControl), 
+                    (void**)&amp;pWc); 
+            if( SUCCEEDED(hr)) 
+            { 
+                // Set the window. 
+                hr = pWc-&gt;SetVideoClippingWindow(hwndApp); 
+                // Return an AddRef'd pointer. 
+                *ppWc = pWc; 
+            } 
+        } 
+        pVmr-&gt;Release(); 
+    } 
+    return hr; 
+} 
+</CODE></PRE>
+
+<P>The following code example uses the previous function to build a graph for file playback:</P>
+
+<PRE class=syntax><CODE>IVMRWindowlessControl *pWc = NULL;
+IGraphBuilder *pGraph = NULL;
+WCHAR g_wszVideoFile[] = L"C:\\Example.avi"
+hr = CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC_SERVER,
+                      IID_IGraphBuilder, (void**)&amp;pGraph);
+if (SUCCEEDED(hr))
+{
+    hr = InitWindowlessVMR(hwnd, pGraph, &amp;g_pWc);
+    if (SUCCEEDED(hr))
+    {
+        hr = g_pGraph-&gt;RenderFile(g_wszVideoFile, NULL);
+    }
+}
+</CODE></PRE>
+
+<P class=blue><B>Positioning the Video</B></P>
+
+<P>After you configure the VMR, you must set the position of the video. This involves two rectangles: the <I>source</I> rectangle and the <I>destination</I> rectangle. The source rectangle specifies the portion of the video to display. The destination rectangle specifies a region within the window's client area to receive the video. The VMR crops the video image to the source rectangle, and stretches the source rectangle to fill the destination rectangle. </P>
+
+<P>To set the position, call the <A HREF="ivmrwindowlesscontrolsetvideoposition.htm"><B>IVMRWindowlessControl::SetVideoPosition</B></A> method. You can also use the <A HREF="ivmrwindowlesscontrolgetnativevideosize.htm"><B>IVMRWindowlessControl::GetNativeVideoSize</B></A> method to get the native size of the video. The source rectangle must be equal to or smaller than the native video size. </P>
+
+<P>The following example sets the position to include the upper-left quadrant of the video image, displayed in the upper-left corner of the window: </P>
+
+<PRE class=syntax><CODE>void SetVideoPosition(HWND hwnd, IVMRWindowlessControl *pWc) 
+{ 
+    RECT rcSrc, rcDest; // Source and destination rectangles.
+    long lWidth, lHeight; 
+
+    g_pWc-&gt;GetNativeVideoSize(&amp;lWidth, &amp;lHeight, NULL, NULL); 
+    SetRect(&amp;rcSrc, 0, 0, lWidth/2, lHeight/2); 
+    GetClientRect(hwnd, &amp;rcDest); 
+    SetRect(&amp;rcDest, 0, 0, rcDest.right/2, rcDest.bottom/2); 
+
+    g_pWc-&gt;SetVideoPosition(&amp;rcSrc, &amp;rcDest); 
+}
+</CODE></PRE>
+
+<P class=blue><B>Handling Window Messages</B></P>
+
+<P>Because the VMR does not use its own window, the application must inform the VMR when it receives either a WM_PAINT message or a WM_DISPLAYCHANGE message. On WM_PAINT, call <A HREF="ivmrwindowlesscontrolrepaintvideo.htm"><B>IVMRWindowlessControl::RepaintVideo</B></A> to repaint the image. On WM_DISPLAYCHANGE, call <A HREF="ivmrwindowlesscontroldisplaymodechanged.htm"><B>IVMRWindowlessControl::DisplayModeChanged</B></A>. This method enables the VMR to take any actions that are needed to display the video at the new resolution or color depth. Also, on a WM_SIZE message the application should recalculate the position of the video and call <B>SetVideoPosition</B> again if necessary.</P>
+
+<P>The following example shows a WM_PAINT message handler. It paints a region defined by the client rectangle minus the video rectangle. Do not draw onto the video rectangle, because the VMR will paint over it, causing flickering. For the same reason, do not set a background brush in your window class.</P>
+
+<PRE class=syntax><CODE>void OnPaint(HWND hwnd) 
+{ 
+    PAINTSTRUCT ps; 
+    HDC         hdc; 
+    RECT        rcClient; 
+    GetClientRect(hwnd, &amp;rcClient); 
+    hdc = BeginPaint(hwnd, &amp;ps); 
+    if(g_pWc) 
+    { 
+        HRGN rgnClient = CreateRectRgnIndirect(&amp;rcClient); 
+        HRGN rgnVideo  = CreateRectRgnIndirect(&amp;g_rcDest);  // Saved from earlier.
+        CombineRgn(rgnClient, rgnClient, rgnVideo, RGN_DIFF);  // Paint on this region.
+
+        HBRUSH hbr = GetSysColorBrush(COLOR_BTNFACE); 
+        FillRgn(hdc, rgnClient, hbr); 
+        DeleteObject(hbr); 
+        DeleteObject(rgnClient); 
+        DeleteObject(rgnVideo); 
+
+        // Request the VMR to paint the video.
+        HRESULT hr = g_pWc-&gt;RepaintVideo(hwnd, hdc);  
+    } 
+    else  // No video image. Just paint the whole client area. 
+    { 
+        FillRect(hdc, &amp;rc2, (HBRUSH)(COLOR_BTNFACE + 1)); 
+    } 
+    EndPaint(hwnd, &amp;ps); 
+} 
+</CODE></PRE>
+
+<P>Although you must respond to WM_PAINT messages, there is nothing you need to do between WM_PAINT messages to update the video. </P>
+
+<P>As this example shows, windowless mode lets you treat the video image simply as a self-drawing region on the window. The <A HREF="vmrplayersample.htm">VMRPlayer Sample</A> demonstrates using windowless mode in a full featured UI, with controls, status windows, and so forth. It also demonstrates mixing two video streams.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::GetSampleTimes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserenderergetsampletimes"></A><SUP></SUP>CBaseRenderer::GetSampleTimes</H3>
+
+<P>The <B>GetSampleTimes</B> method retrieves the time stamps from a sample.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT GetSampleTimes(
+</B>    <B>IMediaSample</B> <I>*pMediaSample</I><B>,</B>
+    <B>REFERENCE_TIME</B> <I>*pStartTime</I><B>,</B>
+    <B>REFERENCE_TIME</B> <I>*pEndTime</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pMediaSample</I></P>
+
+<P class=indent>Pointer to the sample's <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface.</P>
+
+<P class=dt><I>pStartTime</I></P>
+
+<P class=indent>Pointer to a variable that receives the start time.</P>
+
+<P class=dt><I>pEndTime</I></P>
+
+<P class=indent>Pointer to a variable that receives the end time.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>The sample should be rendered immediately.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>The sample should be scheduled for rendering, based on the time stamps.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Do not render this sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_START_TIME_AFTER_END</TD>
+<TD width=50%>Bad time stamp: The end time is earlier than the start time.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The filter calls this method to determine how it should handle a sample. If the return value is S_OK, the filter renders the sample immediately. If the return value is S_FALSE, the filter schedules the sample for rendering, based on the time stamps. If the return value is an error code, the filter rejects the sample.</P>
+
+<P>This method returns S_OK if the sample has no time stamps, or if the filter does not have a reference clock. Otherwise, it returns the value of the <A HREF="cbaserenderershoulddrawsamplenow.htm"><B>CBaseRenderer::ShouldDrawSampleNow</B></A> method. In the base class, <B>ShouldDrawSampleNow</B> always returns S_FALSE. The derived class can override this behavior. For example, if the derived class implements quality control management, it might return E_FAIL to drop a sample.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

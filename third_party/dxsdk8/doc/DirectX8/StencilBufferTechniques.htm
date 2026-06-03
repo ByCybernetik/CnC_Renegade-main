@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Stencil Buffer Techniques</TITLE>
+<META NAME="MS-HAID" CONTENT="stencil_buffer_techniques_graphics"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="stencil buffer techniques [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="stencil_buffer_techniques_graphics"></A>Stencil Buffer Techniques</H3>
+
+<P>Applications use the stencil buffer to mask pixels in an image. The mask controls whether the pixel is drawn. </P>
+
+<P>The stencil buffer enables or disables drawing to the rendering target surface on a pixel-by-pixel basis. At its most fundamental level, it enables applications to mask sections of the rendered image so that they are not displayed. Applications often use stencil buffers for special effects such as dissolves, decaling, and outlining.</P>
+
+<devlang value="cpp">
+<P>Stencil buffer information is embedded in the z-buffer data. Your application can use the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3D8/checkdeviceformat.htm"><B>IDirect3D8::CheckDeviceFormat</B></A> method to check for hardware stencil support, as shown in the following code example. </P>
+
+<PRE>// Reject devices that cannot perform 8-bit stencil buffering. 
+// The following example assumes that pCaps is a valid pointer 
+// to an initialized D3DCAPS8 structure. 
+
+if( FAILED( m_pD3D-&gt;CheckDeviceFormat( pCaps-&gt;AdapterOrdinal,
+                                       pCaps-&gt;DeviceType,  
+                                       Format,  
+                                       D3DUSAGE_DEPTHSTENCIL, 
+                                       D3DRTYPE_SURFACE,
+                                       D3DFMT_D24S8 ) ) )
+        return E_FAIL;
+</PRE>
+
+<P><B>CheckDeviceFormat</B> allows you to choose a device to create based on the capabilities of that device. In this case, devices that do not support 8-bit stencil buffers are rejected. Note that this is only one possible use for <B>CheckDeviceFormat</B>; for details see <A HREF="../../UsingDirect3D/aboutdevices/usingdevices/DeterminingHardwareSupport.htm">Determining Hardware Support</A>.</P>
+</devlang>
+
+ 
+
+<devlang value="cpp">
+<P>To determine the stencil buffer limitations of a device, query the <B>StencilCaps</B> member of the <A HREF="../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> structure for its supported stencil buffer operations.</P>
+</devlang>
+
+ 
+
+<H4>How the Stencil Buffer Works</H4>
+
+<P>Microsoft&reg; Direct3D&reg; performs a test on the contents of the stencil buffer on a pixel-by-pixel basis. For each pixel in the target surface, it performs a test using the corresponding value in the stencil buffer, a stencil reference value, and a stencil mask value. If the test passes, Direct3D performs an action. The test is performed using the following steps.</P>
+
+<OL>
+	<LI>Perform a bitwise <B>AND</B> operation of the stencil reference value with the stencil mask.</LI>
+
+	<LI>Perform a bitwise <B>AND</B> operation of the stencil buffer value for the current pixel with the stencil mask.</LI>
+
+	<LI>Compare the result of step 1 to the result of step 2, using the comparison function.</LI>
+</OL>
+
+<P>These steps are shown in the following code example.</P>
+
+<devlang value="cpp">
+<PRE>(StencilRef &amp; StencilMask) CompFunc (StencilBufferValue &amp; StencilMask)
+</PRE>
+</devlang>
+
+ 
+
+<P><I>StencilBufferValue </I>is the contents of the stencil buffer for the current pixel. This code example uses the ampersand (&amp;) symbol to represent the bitwise <B>AND</B> operation. <I>StencilMask </I>represents the value of the stencil mask, and <I>StencilRef </I>represents the stencil reference value. <I>CompFunc </I>is the comparison function.</P>
+
+<devlang value="cpp">
+<P>The current pixel is written to the target surface if the stencil test passes, and is ignored otherwise. The default comparison behavior is to write the pixel, no matter how each bitwise operation turns out (D3DCMP_ALWAYS). You can change this behavior by changing the value of the <A HREF="../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_stencilfunc_graphics"><b>D3DRS_STENCILFUNC</b></A> render state, passing a member of the <A HREF="../../../Reference/CPP/D3D/Enums/d3dcmpfunc.htm"><B>D3DCMPFUNC</B></A> enumerated type to identify the desired comparison function. </P>
+</devlang>
+
+ 
+
+
+<P>Your application can customize the operation of the stencil buffer. It can set the comparison function, the stencil mask, and the stencil reference value. It can also control the action that Microsoft&reg; Direct3D&reg; takes when the stencil test passes or fails. For more information, see <A HREF="../../Appendix/DeviceStates/RenderStates/StencilBufferState.htm">Stencil Buffer State</A>.</P>
+
+
+<P>Microsoft&reg; Direct3D&reg; applications can achieve a wide range of special effects with the stencil buffer. Some of the more common effects are discussed in this section.</P> 
+
+<UL>
+	<LI><A HREF="DissolvesFadesAndSwipes.htm">Dissolves, Fades, and Swipes</A> </LI>
+
+	<LI><A HREF="Decaling.htm">Decaling</A></LI>
+
+	<LI><A HREF="Compositing.htm">Compositing</A></LI>
+
+	<LI><A HREF="OutlinesAndSilhouettes.htm">Outlines and Silhouettes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

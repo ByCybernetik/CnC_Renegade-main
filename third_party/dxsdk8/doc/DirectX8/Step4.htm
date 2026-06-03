@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 4: Rendering and Displaying a Scene</TITLE>
+<META NAME="MS-HAID" CONTENT="step_4_rendering_and_displaying_a_scene_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Tutorials (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_4_rendering_and_displaying_a_scene_graphics"></A>Step 4: Rendering and Displaying a Scene</H3>
+
+<P>To render and display the scene, the sample code in this step clears the back buffer to a blue color, transfers the contents of the back buffer to the front buffer, and presents the front buffer to the screen.</P>
+
+<P>To clear a scene, call the <A HREF="../../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/clear.htm"><B>IDirect3DDevice8::Clear</B></A> method.</P>
+
+<PRE>// Clear the back buffer to a blue color
+g_pd3dDevice-&gt;Clear( 0, NULL, D3DCLEAR_TARGET, D3DCOLOR_XRGB(0,0,255), 1.0f, 0 );
+</PRE>
+
+<P>The first two parameters accepted by <B>Clear</B> inform Microsoft&reg; Direct3D&reg; of the size and address of the array of rectangles to be cleared. The array of rectangles describes the areas on the render target surface to be cleared. </P>
+
+<P>In most cases, you use a single rectangle that covers the entire rendering target. You do this by setting the first parameter to 0 and the second parameter to NULL. The third parameter determines the method's behavior. You can specify a flag to clear a render-target surface, an associated depth buffer, the stencil buffer, or any combination of the three. This tutorial does not use a depth buffer, so D3DCLEAR_TARGET is the only flag used. The last three parameters are set to reflect clearing values for the render target, depth buffer, and stencil buffer. The CreateDevice sample project sets the clear color for the render target surface to blue (D3DCOLOR_XRGB(0,0,255)). The final two parameters are ignored by the <B>Clear</B> method because the corresponding flags are not present.</P>
+
+<P>After clearing the viewport, the CreateDevice sample project informs Direct3D that rendering will begin, then it signals that rendering is complete, as shown in the following code fragment.</P>
+
+<PRE>// Begin the scene.
+g_pd3dDevice-&gt;BeginScene();
+
+// Rendering of scene objects happens here.
+
+// End the scene.
+g_pd3dDevice-&gt;EndScene();
+</PRE>
+
+<P>The <A HREF="../../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/beginscene.htm"><B>IDirect3DDevice8::BeginScene</B></A> and <A HREF="../../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/endscene.htm"><B>IDirect3DDevice8::EndScene</B></A> methods signal to the system when rendering is beginning or is complete. You can call rendering methods only between calls to these methods. Even if rendering methods fail, you should call <B>EndScene</B> before calling <B>BeginScene</B> again.</P>
+
+<P>After rendering the scene, you display it by using the <A HREF="../../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/present.htm"><B>IDirect3DDevice8::Present</B></A> method.</P>
+
+<PRE>g_pd3dDevice-&gt;Present( NULL, NULL, NULL, NULL );
+</PRE>
+
+<P>The first two parameters accepted by <B>Present</B> are a source rectangle and destination rectangle. The sample code in this step presents the entire back buffer to the front buffer by setting these two parameters to NULL. The third parameter sets the destination window for this presentation. Because this parameter is set to NULL, the <B>hWndDeviceWindow</B> member of <B>D3DPRESENT_PARAMETERS</B> is used. The fourth parameter is the <I>DirtyRegion</I> parameter and in most cases should be set to NULL.</P>
+
+<P>The final step for this tutorial is shutting down the application, as described in <A HREF="step5.htm">Step 5: Shutting Down</A></P>
+
+</BODY>
+</HTML>

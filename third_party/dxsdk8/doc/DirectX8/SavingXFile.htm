@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Saving to an X File</TITLE>
+<META NAME="MS-HAID" CONTENT="saving_to_an_x_file_graphicsxof"></META>
+<META NAME="MS-HKWD" CONTENT="X Files">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="saving_to_an_x_file_graphicsxof"></A>Saving to an X File</H4>
+
+<P>Use the following procedure to save .x file templates and data to an .x file.</P> 
+
+<devlang value="cpp">
+<OL>
+	<LI>Use the <A HREF="../../../../Reference/CPP/XFile/Functions/directxfilecreate.htm"><B>DirectXFileCreate</B></A> function to create an <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFile/idirectxfile.htm"><B>IDirectXFile</B></A> object. </LI>
+
+	<LI>Use the <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFile/registertemplates.htm"><B>IDirectXFile::RegisterTemplates</B></A> method to inform the Microsoft&reg; DirectX&reg; file system about any templates that you will use. </LI>
+
+	<LI>Use the <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFile/createsaveobject.htm"><B>IDirectXFile::CreateSaveObject</B></A> method to create an <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFileSaveObject/idirectxfilesaveobject.htm"><B>IDirectXFileSaveObject</B></A> object. </LI>
+
+	<LI>Use the <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFileSaveObject/savetemplates.htm"><B>IDirectXFileSaveObject::SaveTemplates</B></A> method to save templates, if desired. </LI>
+
+	<LI>Loop through the objects to save. For each top-level object, perform the following steps. 
+<OL type=a>
+	<LI>Use the <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFileSaveObject/createdataobject.htm"><B>IDirectXFileSaveObject::CreateDataObject</B></A> method to create an <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFileData/idirectxfiledata.htm"><B>IDirectXFileData</B></A> object as a top-level object in the file. If the top-level data object has optional child objects, add them to the object by using the appropriate method from the next step. </LI>
+
+	<LI>Each <B>IDirectXFileData</B> object can have optional child objects if its template allows it. The child objects can be any of the three types of objects: <B>IDirectXFileData</B>, <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFileDataReference/idirectxfiledatareference.htm"><B>IDirectXFileDataReference</B></A>, or <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFileBinary/idirectxfilebinary.htm"><B>IDirectXFileBinary</B></A>. Loop through the objects you need to save, adding each optional child member to the object list in the manner appropriate to its type, as illustrated in the following steps. Then, if the object type is Data, call the <B>IDirectXFileSaveObject::CreateDataObject</B> method to create an <B>IDirectXFileData</B> object, and then call the <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFileData/adddataobject.htm"><B>IDirectXFileData::AddDataObject</B></A> method to add it as a child of the object. If the object type is Data Reference, call the <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFileData/adddatareference.htm"><B>IDirectXFileData::AddDataReference</B></A> method to create and add the data reference object as a child of the object. Or, if the object type is Binary, call the <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFileData/addbinaryobject.htm"><B>IDirectXFileData::AddBinaryObject</B></A> method to create and add the binary object as a child of the object.</LI>
+
+	<LI>Call the <A HREF="../../../../Reference/CPP/XFile/Interfaces/IDirectXFileSaveObject/savedata.htm"><B>IDirectXFileSaveObject::SaveData</B></A> method to save the data object and its children. </LI>
+
+	<LI>Release the <B>IDirectXFileData</B> object. </LI>
+</OL>
+</LI>
+
+	<LI>Release the <B>IDirectXFileSaveObject</B> object. </LI>
+
+	<LI>Release the <B>IDirectXFile</B> object. </LI>
+</OL>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

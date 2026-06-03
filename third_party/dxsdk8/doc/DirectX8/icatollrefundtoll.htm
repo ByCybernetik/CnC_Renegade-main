@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICAToll::RefundToll</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icatollrefundtoll"></A><SUP></SUP>ICAToll::RefundToll</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The <B>RefundToll</B> method refunds a paid toll.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>HRESULT RefundToll();
+</CODE></B></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P>This method takes no parameters.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>To determine whether the toll is refundable, call the <A HREF="icatollget_refundable.htm"><B>ICAToll::get_Refundable</B></A> method. A toll should be refundable at least until the user accesses the service. Anything further is at the discretion of the policy.</P>
+
+<P>When this method is called, the toll’s <A HREF="icapolicyinterface.htm"><B>ICAPolicy</B></A> pointer might be NULL. For example, the Conditional Access (CA) Manager might load the toll from persistent storage. The implementation must be prepared to handle this case. Possible strategies include the following:
+
+<UL type=disc>
+	<LI>The toll loads the policy from storage. (If so, it should add the policy to the CA Manager’s policies collection.) </LI>
+
+	<LI>The toll communicates directly to a shared database. </LI>
+
+	<LI>The method simply fails. For example, if the policy is implemented on a smart card and the user removes the card, the toll might be unable to process the refund. </LI>
+</UL>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="icatollinterface.htm"><B>ICAToll</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

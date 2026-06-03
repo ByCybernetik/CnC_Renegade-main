@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaObjectInPlace::Process</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="imediaobjectinplaceprocess"></A><SUP></SUP>IMediaObjectInPlace::Process</H3>
+
+<P>The <B>Process</B> method processes a block of data. The application supplies a pointer to a block of input data. The DMO processes the data in place.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Process(
+</B>    <B>ULONG</B> <I>ulSize</I><B>,</B>
+    <B>BYTE</B> <I>*pData</I>
+    <B>REFERENCE_TIME </B><I>refTimeStart</I><B>,</B>
+    <B>DWORD</B> <I>dwFlags</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ulSize</I></P>
+
+<P class=indent>[in] Size of the data, in bytes.</P>
+
+<P class=dt><I>pData</I></P>
+
+<P class=indent>[in, out] Pointer to a buffer of size <I>ulSize</I>. On input, the buffer holds the input data. If the method returns successfully, the buffer contains the output data.</P>
+
+<P class=dt><I>refTimeStart</I></P>
+
+<P class=indent>[in] Start time of the data.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>[in] Either DMO_INPLACE_NORMAL or DMO_INPLACE_ZERO. See Remarks for more information.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return Code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>Success. There is still data to process.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_TRUE</TD>
+<TD width=50%>Success. There is no remaining data to process.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the method fails, the buffer might contain garbage. The application should not use the contents of the buffer.</P>
+
+<P>The DMO might produce output data beyond the length of the input data. This is called an <I>effect tail</I>. For example, a reverb effect continues after the input reaches silence. If the DMO has an effect tail, this method returns S_FALSE.</P>
+
+<P>While the application has input data for processing, call the <B>Process</B> method with the <I>dwFlags</I> parameter set to DMO_INPLACE_NORMAL. If the last such call returns S_FALSE, call <B>Process</B> again, this time with a zeroed input buffer and the DMO_INPLACE_ZERO flag. The DMO will now fill the zeroed buffer with the effect tail. Continue calling <B>Process</B> in this way until the return value is S_TRUE, indicating that the DMO has finished processing the effect tail.</P>
+
+<P>If the DMO has no effect tail, this method always returns S_TRUE (or an error code).</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imediaobjectinplaceinterface.htm"><B>IMediaObjectInPlace</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

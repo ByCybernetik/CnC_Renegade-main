@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<META NAME="MS-HAID" CONTENT="register_modifiers_graphics"></META><TITLE>Register Modifiers</title>
+<META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<script src="../../../../../scripts/linkcss.js"></script>
+ <script src="../../../../../scripts/langref.js"></script>
+</head>
+<body topmargin="0"><table class="buttonbarshade" cellspacing=0><tr><td>&nbsp;</td></tr></table>
+<table class="buttonbartable" cellspacing=0>
+<tr id="hdr"><td class="runninghead" nowrap>Microsoft Directx 8.1 (<b>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</b>)</td></tr>
+</table>
+
+<h1><A NAME="source_register_modifiers_graphics"></A>Source Register Modifiers</H1>
+
+<p>Use source register modifiers to change the value read from a register before an instruction executes. The contents of a source register are left unchanged. Modifiers are useful for adjusting the range of register data in preparation for the instruction. A set of modifiers called <i>selectors</i> copies or replicates the data from a single channel (r,g,b,a) into the other channels.</p>
+
+<p>Version 1.4 shaders have modifier functionality specific to shader instructions <A HREF="../Instructions/texld.htm">texld</A> and <A HREF="../Instructions/texcrd.htm">texcrd</A>. These modifiers affect version 1.4 texture registers and are detailed in <A HREF="TextureRegisterModifiers.htm">Texture Register Modifiers</A>.</p>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Source register modifiers</TH> <TH ROWSPAN=2>Syntax</TH><TH COLSPAN=5>Version</TH></TR>
+<TR><TH>1.0</TH> <TH>1.1</TH> <TH>1.2</TH> <TH>1.3</TH> <TH>1.4</TH></TR>
+
+<TR><TD><A HREF="bias.htm">Bias</A></TD>    <TD>register_bias</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+<TR><TD><A HREF="Invert.htm">Invert</A></TD>    <TD>1 - register</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+<TR><TD><A HREF="negate.htm">Negate</A></TD>    <TD>- register</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR>
+<TR><TD><A HREF="scalex2.htm">Scale&times;2</A></TD>    <TD>register_x2</TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>X</TD></TR>
+<TR><TD><A HREF="signedscaling.htm">Signed Scaling</A></TD>    <TD>register_bx2</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD> <TD>X</TD></TR></TABLE>
+
+<p>Source register modifiers can be used only on arithmetic instructions. They cannot be used on texture address instructions. The exception to this is the <A HREF="scalex2.htm">signed scale</A> modifier (_bx2). For version 1.0 and 1.1, signed scale can be used on the source argument of any texm* instruction. For version 1.2 or 1.3, signed scale can be used on the source argument of any texture address instruction.</p>
+
+<p>Some modifier specific restrictions:</p>
+<ul>
+<li>Negate can be combined with either the bias, signed scaling, or scale&times;2 modifier. When combined, negate is executed last.</li>
+<li>Invert cannot be combined with any other modifier.</li>
+<li>Invert, negate, bias, signed scaling, and scale&times;2 can be combined with any of the selectors. </li>
+
+<li>Source register modifiers should not be used on constant registers because they will cause undefined results. For version 1.4, modifiers on constants are not allowed and will fail validation.</li>
+</ul>
+
+
+</BODY>
+</HTML>

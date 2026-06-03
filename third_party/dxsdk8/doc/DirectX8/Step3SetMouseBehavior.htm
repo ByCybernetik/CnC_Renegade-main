@@ -1,0 +1,29 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 3: Setting the Mouse Behavior</TITLE>
+<META NAME="MS-HAID" CONTENT="step_3_setting_the_mouse_behavior_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_3_setting_the_mouse_behavior_dinput"></A>Step 3: Setting the Mouse Behavior</H3>
+
+<P>Before it can gain access to the mouse, your application must set the mouse device's behavior using the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setcooperativelevel.htm"><B>IDirectInputDevice8::SetCooperativeLevel</B></A> method. This method accepts the handle to the window to be associated with the device. In Scrawl, the DISCL_EXCLUSIVE flag is included to ensure that this application is the only one that can have exclusive access to the device. This flag is combined with DISCL_FOREGROUND because Scrawl should not allow data input when another application is in the foreground.</P>
+
+<P>The following code sample attempts to set the device's cooperative level. If this attempt fails, FALSE is returned. It is assumed that <I>hWnd</I> is a valid window handle.</P>
+
+<PRE>hr = g_pMouse-&gt;SetCooperativeLevel(hWnd,
+               DISCL_EXCLUSIVE | DISCL_FOREGROUND);
+ 
+if (FAILED(hr)) {
+    return FALSE;
+}
+</PRE>
+
+<P>After setting the mouse behavior, go to <A HREF="Step4PreparingBufferedInput.htm">Step 4: Preparing for Buffered Input from the Mouse</A>.</P>
+
+</BODY>
+</HTML>

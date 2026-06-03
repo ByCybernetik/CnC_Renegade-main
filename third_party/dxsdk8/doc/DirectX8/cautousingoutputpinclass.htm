@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CAutoUsingOutputPin Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cautousingoutputpinclass"></A><SUP></SUP>CAutoUsingOutputPin Class</H3>
+
+<P>The <B>CAutoUsingOutputPin</B> class obtains and releases access to a <A HREF="cdynamicoutputpinclass.htm"><B>CDynamicOutputPin</B></A> object.</P>
+
+<P>When certain methods are called on <B>CDynamicOutputPin</B>, the caller must obtain access to the pin and then release that access. To obtain access, the caller uses the <A HREF="cdynamicoutputpinstartusingoutputpin.htm"><B>CDynamicOutputPin::StartUsingOutputPin</B></A> method. To release access, it calls the <A HREF="cdynamicoutputpinstopusingoutputpin.htm"><B>CDynamicOutputPin::StopUsingOutputPin</B></A> method. The <B>CAutoUsingOutputPin</B> class is a helper class that handles these tasks in its constructor and destructor methods. The following code example shows how to use this class:</P>
+
+<PRE class=syntax><CODE>CDynamicOutputPin *pPin;
+HRESULT hr = S_OK;  // Important! Initialize to S_OK.
+
+// Obtain a pointer to the pin (not shown).
+{
+    CAutoUsingOutputPin UsingPin(pPin, &amp;hr)
+    if (SUCCEEDED(hr)) {
+        // Safe to use the pin.
+        pPin-&gt;Deliver(pSample);
+    }
+} // Object goes out of scope here.
+
+// No longer safe to use the pin.
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Amfilter.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cautousingoutputpin.htm"><B>CAutoUsingOutputPin</B></A></TD>
+<TD width=50%>Constructor method. Obtains access to the specified pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cautolockcautousingoutputpin.htm"><B>~CAutoUsingOutputPin</B></A></TD>
+<TD width=50%>Destructor method. Releases access to the pin.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

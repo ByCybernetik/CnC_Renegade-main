@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Create Registry Information</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="createregistryinformation"></A><SUP></SUP>Create Registry Information</H3>
+
+<P>The Filter Graph Manager uses your filter's registry entries to configure your filter and its connections. You provide your filter's registry information in the <A HREF="amoviesetup_mediatypestructure.htm"><B>AMOVIESETUP_MEDIATYPE</B></A>, <A HREF="amoviesetup_pinstructure.htm"><B>AMOVIESETUP_PIN</B></A>, and <A HREF="amoviesetup_filterstructure.htm"><B>AMOVIESETUP_FILTER</B></A> structures. Typically, these structures are at the beginning of your filter implementation code. For more information about using these structures, see <A HREF="howtoregisterdirectshowfilters.htm">How to Register DirectShow Filters</A>. </P>
+
+<P>Perform the following steps to provide the three structures you need for filter registration: 
+
+<OL>
+	<LI>Provide the <A HREF="amoviesetup_mediatypestructure.htm"><B>AMOVIESETUP_MEDIATYPE</B></A> structure. This structure holds registry information about the media types your filter supports. For example: 
+<PRE class=syntax><CODE>    const AMOVIESETUP_MEDIATYPE sudPinTypes = 
+                    { &amp;MEDIATYPE_Video             // major type
+                    , &amp;MEDIASUBTYPE_NULL}  ;       // minor type
+</CODE></PRE>
+
+<P class=tl>The possible major types are MEDIATYPE_Stream, MEDIATYPE_Video, and MEDIATYPE_Audio. </P></LI>
+
+	<LI>Provide the <A HREF="amoviesetup_pinstructure.htm"><B>AMOVIESETUP_PIN</B></A> structure. This structure holds registry information about the pins your filter supports. </LI>
+
+	<LI>Provide the <A HREF="amoviesetup_filterstructure.htm"><B>AMOVIESETUP_FILTER</B></A> structure. This structure holds registry information about your filter object: its CLSID, description, number of pins, the pin structure's name, and your filter's merit. The <I>merit</I> controls the order in which the Filter Graph Manager accesses your filter. Possible merit values are MERIT_PREFERRED, MERIT_NORMAL, MERIT_UNLIKELY, and MERIT_DO_NOT_USE. For a description of merit values, see <A HREF="ifiltermapperregisterfilter.htm">IFilterMapper::RegisterFilter</A>. The following code shows an example of an <B>AMOVIESETUP_FILTER</B> structure: 
+<PRE class=syntax><CODE>    const AMOVIESETUP_FILTER
+    sudMyFilter = { &amp;CLSID_MyFilter         // clsID
+                , L"My Filter Description"  // strName
+                , MERIT_UNLIKELY            // dwMerit
+                , 2                         // nPins
+                , sudpPins };               // lpPin
+</CODE></PRE>
+</LI>
+</OL>
+
+</BODY>
+</HTML>

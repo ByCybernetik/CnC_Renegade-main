@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating Timeline Objects</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="creatingtimelineobjects"></A><SUP></SUP>Creating Timeline Objects</H3>
+
+<P>The sample code presented in this article starts with an empty timeline, but the same steps apply if you load an existing project and want to add objects to it.</P>
+
+<P>To create any type of object in the timeline, call the <A HREF="iamtimelinecreateemptynode.htm"><B>IAMTimeline::CreateEmptyNode</B></A> method. For example, the following code creates a new group:</P>
+
+<PRE class=syntax><CODE>IAMTimelineObj *pGroupObj = NULL;
+pTL-&gt;CreateEmptyNode(&amp;pGroupObj, TIMELINE_MAJOR_TYPE_GROUP);
+</CODE></PRE>
+
+<P>The second parameter is a member of the <A HREF="timeline_major_typeenumeratedtype.htm"><B>TIMELINE_MAJOR_TYPE</B></A> enumeration. It specifies the type of timeline object to create, such as a group or a track.</P>
+
+<P>The <B>CreateEmptyNode</B> method creates the object and returns a pointer to the object's <A HREF="iamtimelineobjinterface.htm"><B>IAMTimelineObj</B></A> interface. It also increments the reference count on the <B>IAMTimelineObj</B> interface, so you must release the interface when you finish using it. Do not call the <B>CoCreateInstance</B> function. Instead, always use <B>CreateEmptyNode</B> to create a timeline object, because it initializes the new object for use in a timeline.</P>
+
+<P>The <B>IAMTimelineObj</B> interface is a generic interface. It provides methods that are common to all types of timeline object. Each type of object exposes other interfaces as well. For example, groups expose the <A HREF="iamtimelinegroupinterface.htm"><B>IAMTimelineGroup</B></A> interface, among others. You can obtain pointers to the other interfaces by calling <B>QueryInterface</B>. </P>
+
+<P>After you create an object, it is not yet a part of the timeline. The method to add an object to the timeline depends on the object type. The following section describes how to add groups, compositions, and tracks to the timeline.</P>
+
+</BODY>
+</HTML>

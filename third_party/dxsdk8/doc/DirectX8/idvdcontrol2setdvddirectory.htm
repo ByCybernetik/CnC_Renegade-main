@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdControl2::SetDVDDirectory</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdcontrol2setdvddirectory"></A><SUP></SUP>IDvdControl2::SetDVDDirectory</H3>
+
+<P>The <B>SetDVDDirectory</B> method sets the DVD drive that the <A HREF="dvdnavigatorfilter.htm">DVD Navigator</A> filter will read from. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetDVDDirectory(
+</B>  <B>LPCWSTR </B> <I>pszwPath</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pszwPath</I></P>
+
+<P class=indent>[in] Variable of type LPCWSTR that specifies the path of the root directory. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code </B></TD>
+<TD class=blue width=50%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>The <I>pszwPath</I> parameter points to an invalid DVD path, or a DVD drive is not found while enumerating.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_UNEXPECTED</TD>
+<TD width=50%>The DVD Navigator is not initialized.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>The <I>pszwPath</I> parameter is NULL and the DVD Navigator can't find any DVD volume.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_DVD_INVALIDDOMAIN</TD>
+<TD width=50%>Invalid domain. For details, see Remarks.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If <I>pszwPath</I> is NULL, the DVD Navigator tries to select a DVD volume on any available drive. On startup, the DVD Navigator automatically looks for a drive, starting at drive C, with a VIDEO_TS folder in the root folder. It is therefore only necessary to call <B>SetDVDDirectory</B> when you have more than one DVD drive on a machine, or if your DVD drive letter is A or B. When specifying the path, include the video_ts folder.</P>
+
+<PRE class=syntax><CODE>SetDVDDirectory("e:\video_ts");
+</CODE></PRE>
+
+<P>Some DVD volumes may have their video in a directory named something other than "video_ts." The general idea is that an additional "DVD volume" (the set of .IFO. VOB, and .BUP files that would normally be stored in the VIDEO_TS directory) can be placed in a subdirectory on the disc. By changing the root to point to this directory, MSWebDVD will operate on this separate DVD volume. A new set of menus, titles, etc. will be available, independent of the titles in the VIDEO_TS root, which will no longer be accessible. Such directories are called "hidden directories." The following example shows how to set a hidden directory as the root, where "hidden" is a placeholder for whatever name the disc authors have given to the directory. </P>
+
+<PRE class=syntax><CODE>SetDVDDirectory("d:\\webdvd\\hidden");
+</CODE></PRE>
+
+<P>If the filter graph is running and the DVD Navigator finds a DVD in the directory specified by <I>pszwPath</I>, the DVD Navigator automatically begins playing the disc. This conforms with the DVD specification and ensures that the new disc is initialized properly. If you do not want the new disc to play automatically after <B>SetDVDDirectory</B> returns, you must set the DVD_ResetOnStop flag in <A HREF="idvdcontrol2setoption.htm"><B>IDvdControl2::SetOption</B></A> to TRUE and stop the filter graph through a call to <A HREF="imediacontrolstop.htm"><B>IMediaControl::Stop</B></A> on the Filter Graph Manager. If DVD_ResetOnStop is set to FALSE, then <B>SetDVDDirectory</B> returns VFW_E_DVD_INVALIDDOMAIN.</P>
+
+<P>This method is demonstrated in the DVDSample application in <B>CDvdCore::SetDirectory</B>.</P>
+
+<P>The following table shows the Annex J command name to which this method name corresponds, and the domains in which this method is valid.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Annex J Command Name</B></TD>
+<TD class=blue width=50%><B>Valid Domains</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>None</TD>
+<TD width=50%>DVD_DOMAIN_Stop</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdcontrol2interface.htm"><B>IDvdControl2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

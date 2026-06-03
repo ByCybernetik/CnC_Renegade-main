@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Periodic Effects</TITLE>
+<META NAME="MS-HAID" CONTENT="periodic_effects_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="force feedback">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="periodic_effects_dinput"></A>Periodic Effects</H4>
+
+<P>Periodic effects are waveform effects. Microsoft® DirectInput® defines the following waveforms:
+
+<UL>
+	<LI>Square<I>.</I></LI>
+
+	<LI>Sine<I>.</I></LI>
+
+	<LI>Cosine<I>.</I></LI>
+
+	<LI>Triangle<I>.</I></LI>
+
+	<LI>SawtoothUp<I>.</I> The waveform drops vertically after it reaches maximum positive force. See <A HREF="BasicConceptsForceFeedback.htm">Basic Concepts of Force Feedback</A> for an example.</LI>
+
+	<LI>SawtoothDown<I>.</I> The waveform rises vertically after it reaches maximum negative force.</LI>
+</UL>
+
+<P>An <A HREF="../../../Glossary/e.htm#envelope_glos" CLASS="POPUP">envelope</A> can be applied to periodic effects. See the example in <A HREF="BasicConceptsForceFeedback.htm">Basic Concepts of Force Feedback</A>.</P>
+
+<P>The phase of a periodic effect is the point along the waveform where the effect begins. Phase is measured in hundredths of a degree, from 0 to 35,999. The following table indicates where selected phase values (in degrees) lie along the various waveforms. <I>Max</I> is the top (+) or bottom (–) of the wave, and <I>Mid</I> is the midpoint, where no force is applied in either direction.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=23%>Waveform</TH>
+<TH align=left width=14%>0</TH>
+<TH align=left width=17%>90</TH>
+<TH align=left width=17%>180</TH>
+<TH align=left width=29%>270</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=23%>Square</TD>
+<TD width=14%>+Max</TD>
+<TD width=17%>+Max</TD>
+<TD width=17%>–Max</TD>
+<TD width=29%>–Max</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=23%>Sine</TD>
+<TD width=14%> Mid</TD>
+<TD width=17%>+Max</TD>
+<TD width=17%> Mid</TD>
+<TD width=29%>–Max</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=23%>Triangle</TD>
+<TD width=14%>+Max</TD>
+<TD width=17%> Mid</TD>
+<TD width=17%>–Max</TD>
+<TD width=29%> Mid</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=23%>SawtoothUp</TD>
+<TD width=14%>–Max</TD>
+<TD width=17%>–Max/2</TD>
+<TD width=17%> Mid</TD>
+<TD width=29%>+Max/2 (reaches<BR>
++Max just before the cycle repeats)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=23%>SawtoothDown</TD>
+<TD width=14%>+Max</TD>
+<TD width=17%>+Max/2</TD>
+<TD width=17%> Mid</TD>
+<TD width=29%>–Max/2 (reaches<BR>
+–Max just before the cycle repeats)</TD>
+</TR>
+</TABLE><BR>
+
+<P>A driver may round off a phase value to the nearest supported value. For example, for a sine effect some drivers support only values of 0 and 9,000 (to create a cosine); for other effects, only values of 0 and 18,000 are supported.</P>
+
+<devlang value="cpp"><P>To create a periodic force, pass one of the following values in the <I>rguid</I> parameter of the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_createeffect.htm"><B>IDirectInputDevice8::CreateEffect</B></A> method:
+
+<UL>
+	<LI>GUID_Square</LI>
+
+	<LI>GUID_Sine</LI>
+
+	<LI>GUID_Triangle</LI>
+
+	<LI>GUID_SawtoothUp</LI>
+
+	<LI>GUID_SawtoothDown </LI>
+</UL>
+
+<P>You can also pass any other GUID obtained by the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> method, provided the low byte of the <B>dwEffType</B> member of the <A HREF="../../CPP_Ref/Structs/dieffectinfo.htm"><B>DIEFFECTINFO</B></A> structure (<B>DIEFT_GETTYPE</B>(<B>dwEfftype</B>)) is equal to DIEFT_PERIODIC. In this way, you can use hardware-specific forces designed by the manufacturer. For example, a hardware device might support a periodic effect that rotates the stick in a small circle.</P>
+
+<P>The type-specific structure for periodic effects is <A HREF="../../CPP_Ref/Structs/diperiodic.htm"><B>DIPERIODIC</B></A>.</P>
+
+<P>Do not confuse the <I>period</I> of a periodic effect (<B>DIPERIODIC.dwPeriod</B>) with the <I>sample period (</I><B>DIEFFECT.dwSamplePeriod</B><I>)</I>. The period is the length of time that it takes to go through a complete wave cycle. The sample period, as for all effects, is the minimum time between actual adjustments of magnitude.</P></devlang>
+
+ 
+
+</BODY>
+</HTML>

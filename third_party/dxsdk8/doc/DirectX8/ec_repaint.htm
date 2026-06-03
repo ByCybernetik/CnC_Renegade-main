@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>EC_REPAINT</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ec_repaint"></A><SUP></SUP>EC_REPAINT</H3>
+
+<P>A video renderer requires a repaint.</P>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>lParam1 </I></P>
+
+<P class=indent>Pointer to the <A HREF="ipininterface.htm"><B>IPin</B></A> interface of the video renderer's input pin, or NULL. </P>
+
+<P class=dt><I>lParam2 </I></P>
+
+<P class=indent>Zero. </P>
+
+<P class=blue><B>Default Action</B></P>
+
+<P>The <I>lParam1</I> parameter might specify the video renderer's input pin. If so, the filter graph manager finds the output pin connected to that pin and queries it for the <A HREF="imediaeventsinkinterface.htm"><B>IMediaEventSink</B></A> interface. If the output pin supports <B>IMediaEventSink</B>, the filter graph manager calls <A HREF="imediaeventsinknotify.htm"><B>IMediaEventSink::Notify</B></A> with the EC_REPAINT event code. This gives the upstream filter the opportunity to re-send the last sample.</P>
+
+<P>If <I>lParam1</I> is NULL, or if the pin does not support <B>IMediaEventSink</B>, or if the <B>Notify</B> method fails, the filter graph manager handles the EC_REPAINT event by itself. Its behavior depends on the state of the graph:
+
+<UL type=disc>
+	<LI>Running: Ignores the event. (The renderer will receive the next sample in the stream.)</LI>
+
+	<LI>Paused: Seeks the graph to its current location, thereby flushing the filter and re-queuing the data.</LI>
+
+	<LI>Stopped: Pauses and stops the graph, thereby re-queuing the data.</LI>
+</UL>
+
+<P>By default, the filter graph manager does not pass this event to the application.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Video renderers send this message when they receive a WM_PAINT message and have no data to display.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="eventnotificationcodes.htm">Event Notification Codes</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Self-Controlling Segments</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_self_controlling_segments_dxaudio"></A><SUP></SUP>Self-Controlling Segments</H3>
+
+<P>A self-controlling segment ignores any control information from the control segment that duplicates control information in the self-controlling segment. For example, if the segment has a command track, it can use its own groove levels rather than the groove levels set by the control segment.</P>
+
+<P>Segments can define for each track where it gets its controlling information, as follows:
+
+<UL type=disc>
+	<LI>From tracks in the control segment. This is the default behavior.</LI>
+
+	<LI>From tracks in the primary segment, regardless of whether it is the control segment.</LI>
+
+	<LI>From tracks in the same segment.</LI>
+</UL>
+
+<P>Segments are usually configured to be self-controlling by the author. However, applications can configure individual tracks within segments by setting or clearing the following flags, using the <A HREF="_dx_idirectmusicsegment8_settrackconfig_dxaudio.htm"><B>IDirectMusicSegment8::SetTrackConfig</B></A> or <A HREF="_dx_idirectmusicsegmentstate8_settrackconfig_dxaudio.htm"><B>IDirectMusicSegmentState8::SetTrackConfig</B></A> method:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=58%><B>Flag</B></TD>
+<TD class=blue width=42%><B>Effect</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=58%>DMUS_TRACKCONFIG_OVERRIDE_ALL </TD>
+<TD width=42%>The track should get parameters from this segment before control and primary tracks. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=58%>DMUS_TRACKCONFIG_OVERRIDE_PRIMARY </TD>
+<TD width=42%>The track should get parameters from this segment before the primary segment tracks. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=58%>DMUS_TRACKCONFIG_FALLBACK </TD>
+<TD width=42%>The track should get parameters from this segment if the primary and control segments don't return the needed information.</TD>
+</TR>
+</TABLE><BR>
+
+<P>The following example code, where <I>pSegment</I> is an <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> interface pointer, instructs the style track to get all its parameters from other tracks in the same segment, ensuring that chords, groove levels, and mute commands do not come from the control segment.</P>
+
+<PRE class=syntax><CODE>HRESULT hr = pSegment -&gt;SetTrackConfig(CLSID_DirectMusicStyleTrack,
+    -1, DMUS_SEG_ALLTRACKS, DMUS_TRACKCONFIG_OVERRIDE_ALL, 0);
+</CODE></PRE>
+
+<P>For more information, see <A HREF="_dx_track_configuration_dxaudio.htm">Track Configuration</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Signal Format</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="signalformat"></A><SUP></SUP>Signal Format</H3>
+
+<P>A DV camcorder's signal format can be NTSC or PAL, either standard or long-play. To find out the signal format, call the <A HREF="iamexttransportgettransportbasicparameters.htm"><B>IAMExtTransport::GetTransportBasicParameters</B></A> method and pass in the ED_TRANSBASIC_INPUT_SIGNAL flag. The method returns a defined constant, indicating the format.</P>
+
+<P>The following code checks the signal format, and uses this value to calculates the average time per frame. The variable Mode receives the signal-format constant.</P>
+
+<PRE class=syntax><CODE>LONG Mode, AvgTimePerFrame;
+hr = MyDevCap.pTransport-&gt;GetTransportBasicParameters(
+        ED_TRANSBASIC_INPUT_SIGNAL, &amp;Mode, NULL);
+if (SUCCEEDED(hr))
+{
+    switch (Mode)
+    {
+    case ED_TRANSBASIC_SIGNAL_525_60_SD: // NTSC SD
+        AvgTimePerFrame = 33;  // 33 msec (29.97 FPS)
+        break;
+    case ED_TRANSBASIC_SIGNAL_525_60_SDL: // NTSC SDL
+        AvgTimePerFrame = 33;  
+        break;
+    case ED_TRANSBASIC_SIGNAL_625_50_SD: // PAL SD
+        AvgTimePerFrame = 40;  // 40 msec (25 FPS)
+        break;
+    case ED_TRANSBASIC_SIGNAL_625_50_SDL: // PAL SDL
+        AvgTimePerFrame = 40;  
+        break;
+    default: 
+        // Unknown type
+        AvgTimePerFrame = 33; // Default
+        break;
+    }
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

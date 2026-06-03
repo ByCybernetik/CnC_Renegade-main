@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Effects in DirectSound</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_using_effects_in_directsound_dxaudio"></A><SUP></SUP>Using Effects in DirectSound</H1>
+
+<P>Playback effects in a pure DirectSound application are handled in fundamentally the same way as in an application that uses the DirectMusic performance and audiopaths. For more information, see <A HREF="_dx_using_effects_dxaudio.htm">Using Effects</A>. Because there are no audiopaths in a DirectSound application, you always work directly with buffers.</P>
+
+<P>To use effects, a DirectSound application must call <B>CoInitialize</B> to initialize COM. Doing so does not preclude creating the DirectSound object by using <A HREF="_dx_directsoundcreate8_dxaudio.htm"><B>DirectSoundCreate8</B></A>.</P>
+
+<P>Effects might not work smoothly on very small buffers. DirectSound does not permit the creation of effects-capable buffers that hold less than DSBSIZE_FX_MIN milliseconds of data.</P>
+
+<P>Create a secondary buffer that is capable of holding a <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMO</U></a></nobr> by setting the DSBCAPS_CTRLFX flag in the <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A> structure.</P>
+
+<P>Implement effects on your secondary sound buffers by using <A HREF="_dx_idirectsoundbuffer8_setfx_dxaudio.htm"><B>IDirectSoundBuffer8::SetFX</B></A>. </P>
+
+<P>Obtain interfaces for effects by using <A HREF="_dx_idirectsoundbuffer8_getobjectinpath_dxaudio.htm"><B>IDirectSoundBuffer8::GetObjectInPath</B></A>. Note that this method, unlike <A HREF="_dx_idirectmusicaudiopath8_getobjectinpath_dxaudio.htm"><B>IDirectMusicAudioPath8::GetObjectInPath</B></A> and <A HREF="_dx_idirectmusicsegmentstate8_getobjectinpath_dxaudio.htm"><B>IDirectMusicSegmentState8::GetObjectInPath</B></A>, does not take a <I>dwStage</I> parameter, because DMOs are the only objects that can be retrieved from buffers.</P>
+
+</BODY>
+</HTML>

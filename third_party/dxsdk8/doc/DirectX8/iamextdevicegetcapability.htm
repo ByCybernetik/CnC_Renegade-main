@@ -1,0 +1,408 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMExtDevice::GetCapability</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamextdevicegetcapability"></A><SUP></SUP>IAMExtDevice::GetCapability</H3>
+
+<P>The <B>GetCapability</B> method retrieves the capabilities of the external device. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetCapability(
+</B>  <B>long</B> <I>Capability</I><B>,</B>
+  <B>long</B> <B>*</B><I>pValue</I><B>,</B>
+  <B>double</B> <B>*</B><I>pdblValue</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>Capability</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the capability to check. See Remarks for more information. </P>
+
+<P class=dt><I>pValue</I></P>
+
+<P class=indent>[out]&nbsp; Pointer to a variable that receives a <B>long</B> integer. See Remarks for more information.</P>
+
+<P class=dt><I>pdblValue</I></P>
+
+<P class=indent>[out]&nbsp; Pointer to a variable that receives a <B>double</B>. See Remarks for more information.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>When this method succeeds, it returns S_OK. Otherwise it returns an <B>HRESULT </B>error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <I>Capability</I> parameter is a flag that specifies which capability to check. The method returns the result either in the <I>pValue</I> parameter or in the <I>pdblValue</I> parameter, depending on the capability flag.</P>
+
+<P>For the following flags, the method returns the value OATRUE or OAFALSE in the <I>pValue</I> parameter. The value OATRUE indicates that the capability is present, while the value OAFALSE indicates it is absent.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Capability flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_AUDIO_INPUTS</TD>
+<TD width=50%>Device accepts audio input.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_CAN_MONITOR_SOURCES</TD>
+<TD width=50%>Device can send any input to the monitored output, regardless of the input that is currently selected.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_CAN_PREVIEW</TD>
+<TD width=50%>Device can preview.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=dt width=50%>ED_DEVCAP_CAN_RECORD </TD>
+<TD width=50%>Device can record. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_CAN_RECORD_STROBE</TD>
+<TD width=50%>Device can strobe record. This capability applies to multitrack devices that can record to selected tracks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_CAN_SAVE </TD>
+<TD width=50%>Device can save data. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_CTLTRK_READ</TD>
+<TD width=50%>Device can read control tracks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_HAS_AUDIO </TD>
+<TD width=50%>Device has audio. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_HAS_VIDEO </TD>
+<TD width=50%>Device has video. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_INDEX_READ</TD>
+<TD width=50%>Device can read index marks.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_NEEDS_CALIBRATING</TD>
+<TD width=50%>Device needs calibrating. See <A HREF="iamextdevicecalibrate.htm"><B>IAMExtDevice::Calibrate</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_TIMECODE_READ</TD>
+<TD width=50%>Device can read SMPTE time code.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_TIMECODE_WRITE</TD>
+<TD width=50%>Device can set SMPTE time code.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_USES_FILES </TD>
+<TD width=50%>Device has a built-in file system. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_VIDEO_INPUTS</TD>
+<TD width=50%>Device accepts video input.</TD>
+</TR>
+</TABLE><BR>
+
+<P>For the following flags, the method returns a defined constant in the <I>pValue</I> parameter.
+
+<UL type=disc>
+	<LI>ED_DEVCAP_DEVICE_TYPE: Returns the device type.</LI>
+</UL>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Returned Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_ATR </TD>
+<TD width=50%>Audio tape recorder </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_CG </TD>
+<TD width=50%>Character generator </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_DDR </TD>
+<TD width=50%>Digital disk recorder </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_DVE </TD>
+<TD width=50%>Digital video effects unit </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_GPI </TD>
+<TD width=50%>General purpose interface trigger </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_KEYER </TD>
+<TD width=50%>Video keyer </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_LASERDISK </TD>
+<TD width=50%>Laserdisc </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_MIXER_AUDIO </TD>
+<TD width=50%>Audio mixer </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_MIXER_VIDEO </TD>
+<TD width=50%>Video mixer </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_ROUTER </TD>
+<TD width=50%>Video router </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_TBC </TD>
+<TD width=50%>Timebase corrector </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_TCG </TD>
+<TD width=50%>Timecode generator/reader </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_VCR </TD>
+<TD width=50%>VCR, or camcorder with full VCR capabilities </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_WIPEGEN </TD>
+<TD width=50%>Video wipe generator </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_JOYSTICK </TD>
+<TD width=50%>Joystick </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_KEYBOARD </TD>
+<TD width=50%>Keyboard </TD>
+</TR>
+</TABLE><BR>
+
+<UL type=disc>
+	<LI>ED_DEVCAP_SYNC_ACCURACY: Returns an indication of the device's synchronization accuracy.</LI>
+</UL>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Returned Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_SYNCACC_PRECISE</TD>
+<TD width=50%>Device has precise accuracy.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_SYNCACC_FRAME</TD>
+<TD width=50%>Device is frame accurate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_SYNCACC_ROUGH</TD>
+<TD width=50%>Device is less than frame accurate.</TD>
+</TR>
+</TABLE><BR>
+
+<UL type=disc>
+	<LI>ED_DEVCAP_NORMAL_RATE: Returns the device's normal frame rate.</LI>
+</UL>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Returned Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_RATE_24</TD>
+<TD width=50%>24 frames per second (fps)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_RATE_25</TD>
+<TD width=50%>25 fps</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_RATE_2997</TD>
+<TD width=50%>29.997 fps</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_RATE_30</TD>
+<TD width=50%>30 fps</TD>
+</TR>
+</TABLE><BR>
+
+<UL type=disc>
+	<LI>ED_DEVCAP_SEEK_TYPE: Returns an indication of the device's seeking accuracy.</LI>
+</UL>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Returned Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_SEEK_PERFECT</TD>
+<TD width=50%>Device can seek within one video frame without a signal break.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_SEEK_FAST</TD>
+<TD width=50%>Device can seek quickly, with a short break in the signal.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_SEEK_SLOW</TD>
+<TD width=50%>Device seeks slowly; e.g., tape transport.</TD>
+</TR>
+</TABLE><BR>
+
+<P>For the following flags, the method returns a numeric value in the <I>pValue</I> parameter.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Capability Flag</B></TD>
+<TD class=blue width=50%><B>Returned Value</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_EXTERNAL_DEVICE_ID</TD>
+<TD width=50%>Manufacturer-specific identifier.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_PREROLL</TD>
+<TD width=50%>Device preroll time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_POSTROLL</TD>
+<TD width=50%>Device postroll time.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>DV Implementation</B></P>
+
+<P><A HREF="msdvdriver.htm">MSDV</A> supports the following behaviors.
+
+<UL type=disc>
+	<LI>The ED_DEVCAP_DEVICE_TYPE flag returns the device type.</LI>
+</UL>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Returned Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_CAMERA</TD>
+<TD width=50%>Simple camera that can record or pause-record, but lacks full VCR capabilities.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_DVHS</TD>
+<TD width=50%>Device supports D-VHS format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_UNKNOWN</TD>
+<TD width=50%>Unknown device type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVTYPE_VCR</TD>
+<TD width=50%>Device has full VCR capabilities.</TD>
+</TR>
+</TABLE><BR>
+
+<UL type=disc>
+	<LI>The ED_DEVCAP_NORMAL_RATE flag returns the camcorder's frame rate.</LI>
+</UL>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Returned Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_RATE_25</TD>
+<TD width=50%>25 fps (default NTSC frame rate)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_RATE_2997</TD>
+<TD width=50%>29.997 fps (default PAL frame rate)</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamextdeviceinterface.htm"><B>IAMExtDevice</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

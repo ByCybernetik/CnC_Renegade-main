@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::GetParam</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_getparam_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::GetParam</H3>
+
+<P>The <B>GetParam </B>method retrieves data from a track inside the control segment.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetParam(
+  REFGUID</B> <I>rguidType</I><B>, </B>
+<B>  DWORD</B> <I>dwGroupBits</I><B>,</B>
+<B>  DWORD</B> <I>dwIndex</I><B>, </B>
+<B>  MUSIC_TIME</B> <I>mtTime</I><B>,</B>
+<B>  MUSIC_TIME*</B><I> pmtNext,</I>
+<B>  void*</B> <I>pParam</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>rguidType</I></P>
+
+<P class=indent>Reference to (C++) or address of (C) the identifier of the type of data to obtain. See <A HREF="_dx_standard_track_parameters_dxaudio.htm">Standard Track Parameters</A>.</P>
+
+<P class=dt><I>dwGroupBits</I></P>
+
+<P class=indent>Group of the track from which to obtain the data (see Remarks). Set this value to 0xFFFFFFFF for all groups. </P>
+
+<P class=dt><I>dwIndex</I></P>
+
+<P class=indent>Index of the track in the group from which to obtain the data.</P>
+
+<P class=dt><I>mtTime</I></P>
+
+<P class=indent>Time from which to obtain the data, in performance time.</P>
+
+<P class=dt><I>pmtNext</I></P>
+
+<P class=indent>Address of a variable that receives the time (relative to <I>mtTime</I>) until which the data is valid. If this returns a value of 0, either the data is always valid, or it is not known when it might become invalid. If this information is not needed, <I>pmtNext</I> can be set to NULL. See Remarks.</P>
+
+<P class=dt><I>pParam</I></P>
+
+<P class=indent>Address of an allocated structure in which the data is to be returned. The structure must be of the appropriate kind and size for the data type identified by <I>rguidType</I>.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_get_unsupported_dxaudio">DMUS_E_GET_UNSUPPORTED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_no_master_clock_dxaudio">DMUS_E_NO_MASTER_CLOCK</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_not_found_dxaudio">DMUS_E_NOT_FOUND</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_track_not_found_dxaudio">DMUS_E_TRACK_NOT_FOUND</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Normally, the primary segment is the control segment. However, a secondary segment can be designated as a control segment when it is played. For more information, see <A HREF="_dx_control_segments_dxaudio.htm">Control Segments</A>.</P>
+
+<P>The data returned in <I>*pParam</I> can become invalid before the time returned in *<I>pmtNext</I> if another control segment is cued.</P>
+
+<P>Each track belongs to one or more groups, and each group is represented by a bit in <I>dwGroupBits</I>. For more information, see <A HREF="_dx_idirectmusicsegment8_inserttrack_dxaudio.htm"><B>IDirectMusicSegment8::InsertTrack</B></A> and <A HREF="_dx_identifying_the_track_dxaudio.htm">Identifying the Track</A>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_getparamex_dxaudio.htm"><B>IDirectMusicPerformance8::GetParamEx</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_gettime_dxaudio.htm"><B>IDirectMusicPerformance8::GetTime</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_setglobalparam_dxaudio.htm"><B>IDirectMusicPerformance8::SetGlobalParam</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_setparam_dxaudio.htm"><B>IDirectMusicPerformance8::SetParam</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicsegment8_getparam_dxaudio.htm"><B>IDirectMusicSegment8::GetParam</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusictrack8_getparamex_dxaudio.htm"><B>IDirectMusicTrack8::GetParamEx</B></A> </LI>
+
+	<LI><A HREF="_dx_performance_parameters_dxaudio.htm">Performance Parameters</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

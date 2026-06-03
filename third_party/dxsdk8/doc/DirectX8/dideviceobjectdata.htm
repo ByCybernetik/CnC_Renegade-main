@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIDEVICEOBJECTDATA</TITLE>
+<META NAME="MS-HAID" CONTENT="dideviceobjectdata_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dideviceobjectdata_dinput"></A>DIDEVICEOBJECTDATA</H1>
+
+<P>Contains buffered device information. This structure is used with the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A> and the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_senddevicedata.htm"><B>IDirectInputDevice8::SendDeviceData</B></A> methods.</P>
+
+<PRE class=syntax>typedef struct DIDEVICEOBJECTDATA { 
+    DWORD    dwOfs; 
+    DWORD    dwData; 
+    DWORD    dwTimeStamp; 
+    DWORD    dwSequence; 
+    UINT_PTR uAppData;
+} DIDEVICEOBJECTDATA, *LPDIDEVICEOBJECTDATA; 
+ 
+typedef const DIDEVICEOBJECTDATA *LPCDIDEVICEOBJECTDATA;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwOfs</B></DT>
+
+<DD>For <B>GetDeviceData</B>, the offset into the current data format of the object whose data is being reported; that is, the location in which the <B>dwData</B> would have been stored if the data had been obtained by a call to the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicestate.htm"><B>IDirectInputDevice8::GetDeviceState</B></A> method. If the device is accessed as a mouse, keyboard, or joystick, the <B>dwOfs</B> member is one of the <A HREF="../Consts/mouse_device_constants.htm">mouse device constants</A>, <A HREF="../Consts/keyboard_device_constants.htm">keyboard device constants</A>, or <A HREF="../Consts/joystick_device_constants.htm">joystick device constants</A>. If a custom data format has been set, it is an offset relative to the custom data format.
+
+<P>This member can be ignored if <A HREF="../../Using/ActionMap/ActionMapping.htm">Action Mapping</A> is being used. Instead, retrieve the action value from <B>uAppData</B>.
+
+
+<P>For <B>SendDeviceData</B>, the instance ID of the object to which the data is being sent, as obtained from the <B>dwType</B> member of a <A HREF="dideviceobjectinstance.htm"><B>DIDEVICEOBJECTINSTANCE</B></A> structure.
+</DD>
+
+<DT><B>dwData</B></DT>
+
+<DD>Data obtained from or sent to the device. 
+
+<P>For axis input, if the device is in relative axis mode, the relative axis motion is reported. If the device is in absolute axis mode, the absolute axis coordinate is reported.
+
+
+<P>For button input, only the low byte of <B>dwData</B> is significant. The high bit of the low byte is set if the button was pressed; it is clear if the button was released. 
+</DD>
+
+<DT><B>dwTimeStamp</B></DT>
+
+<DD>System time at which the input event was generated, in milliseconds. This value wraps around approximately every 50 days. See Remarks.
+
+<P>When the structure is used with the <B>SendDeviceData</B> method, this member must be 0.
+</DD>
+
+<DT><B>dwSequence</B></DT>
+
+<DD>Microsoft® DirectInput® sequence number for this event. All input events are assigned an increasing sequence number. This enables events from different devices to be sorted chronologically. Because this value can wrap around, care must be taken when comparing two sequence numbers. The <A HREF="../Macros/disequence_compare.htm"><B>DISEQUENCE_COMPARE</B></A> macro can be used to perform this comparison safely.
+
+<P>When the structure is used with the <B>SendDeviceData</B> method, this member must be 0.
+</DD>
+
+<DT><B>uAppData</B></DT>
+
+<DD>Application-defined action value assigned to this object in the last call to <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setactionmap.htm"><B>IDirectInputDevice8::SetActionMap</B></A>. This is the value in the <B>uAppData</B> member of the <A HREF="diaction.htm"><B>DIACTION</B></A> structure associated with the object. Ignore this value if you are not using action mapping.
+
+<P>When the structure is used with the <B>SendDeviceData</B> method, this member must be zero.
+
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>The system time returned in <B>dwTimeStamp</B> comes from the same clock used by the Microsoft® Win32® <B>GetTickCount</B> or <B>timeGetTime</B> functions, but it produces potentially more precise values. For example, on Microsoft® Windows® 95, the <B>GetTickCount</B> timer is updated only every 55 milliseconds, but the <B>dwTimeStamp</B> value is accurate to within 1 millisecond. Therefore, if you call <B>GetTickCount</B> and it returns <I>n</I>, and you then receive an event with a timestamp of <I>n</I> + <I>n1</I>, you cannot assume that the event took place exactly <I>n1</I> milliseconds after the call to <B>GetTickCount</B>.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

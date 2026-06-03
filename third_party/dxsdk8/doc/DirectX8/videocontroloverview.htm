@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Video Control Overview</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="videocontroloverview"></A><SUP></SUP>Video Control Overview</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The Video Control constructs and manages filter graphs for receiving television broadcasts. It also enables the new features provided by Microsoft TV Technologies in Microsoft Windows XP Home Edition and Windows XP Professional. The Video Control works both with digital TV devices that are compatible with Broadcast Driver Architecture, and with WDM-compatible analog TV devices that do not use BDA.</P>
+
+<P>In traditional DirectShow programming, an application creates an instance of a high-level object called the Filter Graph Manager, and uses it to create the filter graph. The filter graph is a set of components called filters, which are connected together to perform some task on a digital media stream. The application has access to individual filters in the graph, but the Filter Graph Manager is responsible for making the filters work together. </P>
+
+<P>Filter graphs for television applications are relatively complex; for example, see <A HREF="analogtvfiltergraph.htm">Analog TV Filter Graph</A>. Although it is possible to create a TV graph directly through the Filter Graph Manager, doing so is complicated and likely to be error-prone, especially for digital TV. The Video Control makes it convenient to build both analog and digital TV graphs. Moreover, unlike the Filter Graph Manager, the Video Control is fully Automation-compatible, so you can use it in Microsoft Visual Basic® applications or even Web pages, through script. </P>
+
+<P class=blue><B>Devices and Features</B></P>
+
+<P>Rather than expose individual filters to applications, the Video Control exposes higher level objects called <I>devices</I>. In some cases a device might represent a single filter. In other cases it might represent several filters, or a software component outside the graph. Unlike DirectShow filters, devices are Automation-compatible. Also, devices enable to underlying filter graph to change without affecting the application.</P>
+
+<P>Currently, the following types of device are supported: 
+
+<UL type=disc>
+	<LI>Input devices</LI>
+
+	<LI>Output devices</LI>
+
+	<LI>Features</LI>
+</UL>
+
+<P>Applications can communicate directly with these objects to perform various tasks, but the Video Control handles the low-level details of making these components work together as a unit. </P>
+
+<P>The following diagram illustrates the relationship between the application, the Video Control, and its associated objects.</P>
+
+<P><IMG SRC="mstv_vc_1.gif" ALT="Video Control and Application " BORDER=0></P>
+
+<P class=blue><B>Input Device Objects</B></P>
+
+<P>For this version of Windows XP Home Edition and Windows XP Professional, the documented input devices include only TV tuner cards. Applications can expose the input device objects to end users, for example to enable a user to switch between multiple TV tuner cards. The following types of TV tuner devices are supported:
+
+<UL type=disc>
+	<LI>Analog TV tuners compatible with the Windows Driver Model (WDM)</LI>
+
+	<LI>Digital TV tuners compatible with Broadcast Driver Architecture (BDA)</LI>
+</UL>
+
+<P class=blue><B>Output Device Objects</B></P>
+
+<P>For this version of Windows XP Home Edition and Windows XP Professional, the only supported output devices are the video renderer and the audio renderer.</P>
+
+<P>By default, the Video Control builds the filter graph with one video renderer and one audio renderer. The video renderer is always the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A> (VMR), for both analog and digital TV filter graphs. It never uses older filters such as the <A HREF="overlaymixerfilter.htm">Overlay Mixer Filter</A> or the <A HREF="videorendererfilter.htm">Video Renderer Filter</A>. The VMR’s mode of operation differs depending on the type of graph. For analog TV graphs, the Video Control puts the VMR into mixing mode and applications cannot modify this. Mixing mode is required to display closed captioning on analog TV pictures. For digital graphs, the Video Control puts the VMR into non-mixing mode. To enable video mixing, the application must activate the closed caption feature. (You can activate the feature without displaying the captions themselves, if desired.) For more information about the VMR, see <A HREF="usingthevideomixingrenderer.htm">Using the Video Mixing Renderer</A>. </P>
+
+<P>For audio, the Video Control uses whichever device is appropriate for the audio stream generated by the input device. If the sound card supports DirectSound, the Video Control uses it. </P>
+
+<P class=blue><B>Feature Objects</B></P>
+
+<P>Features are objects that represent a service on a television signal, or a client-side capability, or both. Applications determine which features to enable. This release of Windows XP Home Edition and Windows XP Professional supports the following features:
+
+<UL type=disc>
+	<LI><B>Data Services</B>: When this feature is active, the Video Control routes IP data present in an analog or digital television stream to the NDIS stack, where applications can access it via Winsock. This feature is also required to display closed captioning in analog broadcasts.</LI>
+
+	<LI><B>Conditional Access</B>: This features enables applications to enforce access policies that may exist on a given broadcast signal or the local machine. Any third party can provide an access policy. For example, content providers may install them for premium or pay-per-view content, or parents may install them to restrict what their children may watch. The Video Control does not enforce policies. The application should monitor events from this feature; if a policy denial occurs, the application should refuse to display the video. This feature is always enabled. </LI>
+
+	<LI><B>Closed Captioning</B>: When this feature is active, applications can enable and disable closed captioning at any time on any channel or service where it is available. On analog TV graphs, closed captioning requires both the closed captioning feature and the Data Services feature.</LI>
+</UL>
+
+</BODY>
+</HTML>

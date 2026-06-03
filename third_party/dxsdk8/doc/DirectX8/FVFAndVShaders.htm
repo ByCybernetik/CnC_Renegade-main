@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Flexible Vertex Formats and Vertex Shaders</TITLE>
+<META NAME="MS-HAID" CONTENT="flexible_vertex_formats_and_vertex_shaders_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="flexible_vertex_formats_and_vertex_shaders_graphics"></A>Flexible Vertex Formats and Vertex Shaders</H3>
+
+<P>Microsoft&reg; Direct3D&reg; has a simplified programming model for using the fixed function vertex processing pipeline with a single input stream, providing functionality very similar to that of previous DirectX releases. In this case, the vertex shader consists of a flexible vertex format (FVF) code that is passed in place of a vertex shader handle when setting the current vertex shader. The handle space for vertex shaders is managed by the run-time library so that handles that are valid FVF codes are reserved for this usage.</P>
+
+<P>Setting an FVF code as the current vertex shader causes the vertex processing to load from stream zero only, and to interpret the vertex elements as defined in the FVF code. </P>
+
+<P>The following code example illustrates how to use an FVF code as a vertex shader in your C++ application.</P>
+
+<P>First, define a structure for your custom vertex type and initialize the vertices. In this case, three vertices are initialized for rendering a triangle.</P>
+
+<devlang value="cpp">
+<PRE>// This code example assumes that d3dDevice is a
+// valid pointer to an IDirect3DDevice8 interface.
+
+struct CUSTOMVERTEX
+{
+    FLOAT x, y, z, rhw; // The transformed position for the vertex
+    DWORD color;        // The vertex color
+};
+
+#define D3DFVF_CUSTOMVERTEX (D3DFVF_XYZRHW|D3DFVF_DIFFUSE)
+
+CUSTOMVERTEX g_Vertices[] =
+{
+    { 150.0f,  50.0f, 0.5f, 1.0f, 0xffff0000, }, // x, y, z, rhw, color
+    { 250.0f, 250.0f, 0.5f, 1.0f, 0xff00ff00, },
+    {  50.0f, 250.0f, 0.5f, 1.0f, 0xff00ffff, },
+};
+</PRE>
+
+<P>Then, render the primitive using stream zero.</P>
+
+<PRE>d3dDevice-&gt;SetStreamSource( 0, g_pVB, sizeof(CUSTOMVERTEX) );
+d3dDevice-&gt;SetVertexShader( D3DFVF_CUSTOMVERTEX );
+d3dDevice-&gt;DrawPrimitive( D3DPT_TRIANGLELIST, 0, 1 );
+</PRE>
+</devlang>
+
+ 
+
+<P>For more information, see <A HREF="../../../../../ProgrammersGuide/ProgrammablePipeline/VertexShaders/VertexShaders.htm">Vertex Shaders</A>.</P>
+
+</BODY>
+</HTML>

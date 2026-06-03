@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Tutorial 3: Enumerating Hosted Sessions</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_tutorial3_play"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0">
+
+<TABLE CLASS="buttonbarshade" CELLSPACING=0>
+<TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+
+<h2><A NAME="_dx_tutorial3_play"></A>Tutorial 3: Enumerating Hosted Sessions</h2>
+
+<p>Before your application can join a peer-to-peer session, you need the address of the session host. In some cases, lobby-launched applications might give you the host address. With Microsoft&reg; DirectPlay&reg; 8.1, you can  use that address to connect to the session. There is no need to enumerate the available hosted sessions. However, if you do not have the address of a session host, you must obtain it by enumerating the available hosted sessions. This tutorial extends Tutorial 2, and discusses how to enumerate available hosts. The complete sample code for this tutorial is included with the Microsoft&reg; DirectX&reg; software development kit (SDK) and can be found at (SDK root)\Samples\Multimedia\DirectPlay\Tutorials\Tut03_EnumHosts.</p>
+
+<ul>
+<li><a href="#Users_Guide">User's Guide</a></li>
+<li><a href="#Initiating_Host_Enumeration">Initiating Host Enumeration</a></li>
+<li><a href="#Handling_Host_Responses">Handling Host Responses</a></li>
+<li><a href="#Terminating_the_Application">Terminating the Application</a></li>
+</ul>
+
+<p>Refer to the preceding tutorials for a discussion of the initial steps in the process:</p>
+<ul>
+<li><a href="Tutorial1_EnumerateSP.htm">Tutorial 1: Creating a DirectPlay Object and Enumerating Service Providers</a></li>
+<li><a href="Tutorial2_Host.htm">Tutorial 2: Hosting a Session</a></li>
+</ul>
+
+<p><B>Note</B>&nbsp;&nbsp;The error handling code for the examples in this document has been deleted for clarity. See the tutorial sample for a complete version of the code.</p>
+
+<h3><a name="Users_Guide">User's Guide</a></h3>
+<p>When you run this tutorial sample, a Microsoft&reg; MS-DOS&reg; command window opens and you have the choice to either Host or Connect. </p>
+<p>If you choose Host, enter a session name.  A message prints on the screen telling you that you are "currently hosting."  </p>
+<p>If you choose Connect, enter an IP address.  The application prints all the sessions found at the address on the screen. If the address does not exist, the application prints error messages.  If no session is found at the address, the sample ends. </p>
+
+<p>You can run this sample twice&mdash;once to host a session and once to connect.  When connecting, enter your computer's IP address.</p>
+
+<h3><a name="Initiating_Host_Enumeration">Initiating Host Enumeration</a></h3>
+
+<p>To enumerate hosts, you must basically advertise a description of the type of session that you are interested in, your target address, and  the device you perform the enumeration on. You then wait for any available hosts to respond.</p>
+
+<p>You describe your application by assigning values to a <a href="../CPP_Ref/Structs/dpn_application_desc.htm">DPN_APPLICATION_DESC</a> structure, as discussed in <a href="Tutorial2_Host.htm#Hosting_a_Session">Tutorial 2</a>. Tutorial 2 also describes how to <a href="Tutorial2_Host.htm#Creating_an_Address_Object">create an address object</a> to contain your address.</p>
+
+<p>To start the host enumeration, pass the <B>DPN_APPLICATION_DESC</B> structure and your address object to <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_enumhosts.htm">IDirectPlay8Peer::EnumHosts</a>. You can specify a host address if you want to direct your enumeration query to a particular address.  Otherwise, host enumeration queries are broadcast to every address in your TCP/IP subnet.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to start enumerating the available hosts at a specified address.</p>
+<pre>
+    ZeroMemory(&amp;dpAppDesc, sizeof(DPN_APPLICATION_DESC));
+    dpAppDesc.dwSize = sizeof(DPN_APPLICATION_DESC);
+    dpAppDesc.guidApplication = g_guidApp;
+
+    hr = g_pDP->EnumHosts( &amp;dpAppDesc,  // pApplicationDesc
+                                       g_pHostAddress,  // Host Address
+                                       g_pDeviceAddress,// Device Address
+                                       NULL, 0,   // pvUserEnumData, size
+                                       4,         // dwEnumCount
+                                       0,         // dwRetryInterval
+                                       0,         // dwTimeOut
+                                       NULL,      // pvUserContext
+                                       NULL,      // pAsyncHandle
+                                       DPNENUMHOSTS_SYNC); // dwFlags
+ </pre>
+
+ 
+<h3><a name="Handling_Host_Responses">Handling Host Responses</a></h3>
+<p>A host receives your query in the form of a <a href="../CPP_Ref/Messages/dpn_msgid_enum_hosts_query.htm">DPN_MSGID_ENUM_HOSTS_QUERY</a> message sent to their message handler. The associated structure includes the information that you passed to <b>IDirectPlay8::EnumHosts</b>. After examining this information, the host can respond to your query by returning DPN_OK, or reject the query by returning a different value.</p>
+
+<p>When a host responds affirmatively, your application's message handler  receives a <a href="../CPP_Ref/Messages/dpn_msgid_enum_hosts_response.htm">DPN_MSGID_ENUM_HOSTS_RESPONSE</a> message. The structure associated with the message contains information describing the session.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to process a <b>DPN_MSGID_ENUM_HOSTS_RESPONSE</b> message. Essentially, the message handler places the associated structure in a list, to be examined after the enumeration is finished. Refer to the tutorial sample for details.</p>
+
+<pre>
+HRESULT WINAPI DirectPlayMessageHandler( PVOID pvUserContext, DWORD dwMessageId, PVOID pMsgBuffer )
+{
+.
+.
+.
+  switch( dwMessageId )
+    {
+        case DPN_MSGID_ENUM_HOSTS_RESPONSE:
+        {
+            PDPNMSG_ENUM_HOSTS_RESPONSE     pEnumHostsResponseMsg;
+            const DPN_APPLICATION_DESC*     pAppDesc;
+            HOST_NODE*                      pHostNode = NULL;
+            WCHAR*                          pwszSession = NULL;
+        
+            pEnumHostsResponseMsg = (PDPNMSG_ENUM_HOSTS_RESPONSE) pMsgBuffer;
+            pAppDesc = pEnumHostsResponseMsg->pApplicationDescription;
+        .
+		.
+		.
+            // Copy the Host Address
+            pEnumHostsResponseMsg->pAddressSender->Duplicate(&amp;pHostNode->pHostAddress) 
+       
+            pHostNode->pAppDesc = new DPN_APPLICATION_DESC;
+        
+        
+            ZeroMemory(pHostNode->pAppDesc, sizeof(DPN_APPLICATION_DESC));
+            memcpy(pHostNode->pAppDesc, pAppDesc, sizeof(DPN_APPLICATION_DESC));      
+</pre>
+
+<p>When enumeration is finished, the <b>IDirectPlay8::EnumHosts</b> method returns, and your application can decide which session to join.</p>
+
+<h3><a name="Terminating_the_Application">Terminating the Application</a></h3>
+
+<P>If a DirectPlay peer object was successfully initialized you should first close the object by calling <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_close.htm">IDirectPlay8Peer::Close</a>. Then release all active objects and terminate the application. See Tutorial 1 for further discussion.</p>
+
+</body>
+</html>
+
+

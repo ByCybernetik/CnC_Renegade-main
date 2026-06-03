@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::FreePMsg</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_freepmsg_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::FreePMsg</H3>
+
+<P>The <B>FreePMsg </B>method frees a message.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT FreePMsg(
+  DMUS_PMSG*</B> <I>pPMSG</I>
+<B>); </B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pPMSG</I></P>
+
+<P class=indent>Address of a variable that contains a message to free. This message must have been allocated using the <A HREF="_dx_idirectmusicperformance8_allocpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::AllocPMsg</B></A> method.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_cannot_free_dxaudio">DMUS_E_CANNOT_FREE</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Most messages are released automatically by the performance after they have been processed, and <B>IDirectMusicPerformance8::FreePMsg</B> must not be called on a message that has been sent by using <A HREF="_dx_idirectmusicperformance8_sendpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::SendPMsg</B></A>. However, <B>IDirectMusicPerformance8::FreePMsg</B> can be used within <A HREF="_dx_idirectmusictool8_processpmsg_dxaudio.htm"><B>IDirectMusicTool8::ProcessPMsg</B></A> or <A HREF="_dx_idirectmusictool8_flush_dxaudio.htm"><B>IDirectMusicTool8::Flush</B></A> to free a message that is no longer needed. It must also be used to free notification messages.</P>
+
+<P>The method returns DMUS_E_CANNOT_FREE in the following cases:
+
+<UL type=disc>
+	<LI>If <I>pPMSG</I> is not a message allocated by <B>AllocPMsg</B>.</LI>
+
+	<LI>If it is in the performance queue because <A HREF="_dx_idirectmusicperformance8_sendpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::SendPMsg</B></A> was called on it. However, applications cannot assume that <B>FreePMsg</B> will return DMUS_E_CANNOT_FREE for all sent messages, because <B>SendPMsg</B> is not synchronous.</LI>
+
+	<LI>If it has already been freed.</LI>
+</UL>
+
+<P>If there is a value in the <B>pTool</B>, <B>pGraph</B>, or <B>punkUser</B> members (see <A HREF="_dx_dmus_pmsg_dxaudio.htm"><B>DMUS_PMSG</B></A>), each referenced object is released.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_directmusic_messages_dxaudio.htm">DirectMusic Messages</A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_allocpmsg_dxaudio.htm"><B>IDirectMusicPerformance8::AllocPMsg</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

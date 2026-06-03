@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Styles</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_using_styles_dxaudio"></A><SUP></SUP>Using Styles</H1>
+
+<P>The DirectMusic style object represents a collection of musical patterns, usually including embellishments and motifs, with a time signature, tempo, and band. It defines the basic rhythm and the notes to be played in each instrument part.</P>
+
+<P>For a conceptual overview, see <A HREF="_dx_styles_dxaudio.htm">Styles</A>.</P>
+
+<P>To obtain a style from a segment, use the <A HREF="_dx_idirectmusicsegment8_getparam_dxaudio.htm"><B>IDirectMusicSegment8::GetParam</B></A> method, as in the following example, where <I>dwStyleIndex</I> is the index of the style within the segment:</P>
+
+<PRE class=syntax><CODE>IDirectMusicStyle8** ppStyle;
+HRESULT hr = pSegment-&gt;GetParam( GUID_IDirectMusicStyle, 0xFFFFFFFF,
+        dwStyleIndex, 0, NULL, (VOID*)ppStyle );</CODE></PRE>
+
+<P>A style by itself does not contain enough information to create a segment of music at run time. For this you need two other components: a chordmap, which is a scheme of chord progressions, and a command track to set the <nobr><a ID="PopUp" HREF="#directxaudio:groove_level" CLASS="PopLink"><U>groove level</U></a></nobr> and embellishments as the music plays. The command track can come from a <nobr><a ID="PopUp" HREF="#directxaudio:template" CLASS="PopLink"><U>template</U></a></nobr> or be generated at run time from a shape. The chordmap generally comes from a chordmap file or resource.</P>
+
+<P>To create a segment with a command track based on a template, call the <A HREF="_dx_idirectmusiccomposer8_composesegmentfromtemplate_dxaudio.htm"><B>IDirectMusicComposer8::ComposeSegmentFromTemplate</B></A> method. See <A HREF="_dx_using_templates_dxaudio.htm">Using Templates</A>.</P>
+
+<P>To create a segment based on a shape, call the <A HREF="_dx_idirectmusiccomposer8_composesegmentfromshape_dxaudio.htm"><B>IDirectMusicComposer8::ComposeSegmentFromShape</B></A> method. You supply pointers to a style and a chordmap. You also supply a rate of harmonic motion, which controls the frequency of chord changes, and a shape constant, which determines the progression of groove levels and embellishments.</P>
+
+</BODY>
+</HTML>

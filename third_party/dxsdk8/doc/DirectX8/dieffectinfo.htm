@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIEFFECTINFO</TITLE>
+<META NAME="MS-HAID" CONTENT="dieffectinfo_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dieffectinfo_dinput"></A>DIEFFECTINFO</H1>
+
+<P>Used by the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> and <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_geteffectinfo.htm"><B>IDirectInputDevice8::GetEffectInfo</B></A> methods to return information about a particular effect supported by a device.</P>
+
+<PRE class=syntax>typedef struct DIEFFECTINFO { 
+    DWORD dwSize; 
+    GUID  guid; 
+    DWORD dwEffType; 
+    DWORD dwStaticParams;
+    DWORD dwDynamicParams;
+    TCHAR tszName[MAX_PATH]; 
+} DIEFFECTINFO, *LPDIEFFECTINFO; 
+ 
+typedef const DIEFFECTINFO  *LPCDIEFFECTINFO;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of the structure in bytes. During enumeration, the application can inspect this value to determine how many members of the structure are valid. This member must be initialized before the structure is passed to the <B>IDirectInputDevice8::GetEffectInfo</B> method.</DD>
+
+<DT><B>guid</B></DT>
+
+<DD>Identifier of the effect.</DD>
+
+<DT><B>dwEffType</B></DT>
+
+<DD>Zero or more of the following values:
+
+<DL>
+<DT>DIEFT_ALL</DT>
+
+<DD>Valid only for <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A><B>.</B> Enumerate all effects, regardless of type. This flag cannot be combined with any of the other flags.</DD>
+
+<DT>DIEFT_CONDITION</DT>
+
+<DD>The effect represents a condition. When creating or modifying a condition, the <B>lpvTypeSpecificParams</B> member of the <A HREF="dieffect.htm"><B>DIEFFECT</B></A> structure must point to an array of <A HREF="dicondition.htm"><B>DICONDITION</B></A> structures (one per axis), and the <B>cbTypeSpecificParams</B> member must be set to <B>cAxis</B> * <B>sizeof(DICONDITION)</B>.
+
+<P>Not all devices support all the parameters of conditions. Check the effect capability flags to determine which capabilities are available.
+
+
+<P>The flag can be passed to <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> to restrict the enumeration to conditions.
+</DD>
+
+<DT>DIEFT_CONSTANTFORCE</DT>
+
+<DD>The effect represents a constant-force effect. When creating or modifying a constant-force effect, the <B>lpvTypeSpecificParams</B> member of the <A HREF="dieffect.htm"><B>DIEFFECT</B></A> must point to a <A HREF="diconstantforce.htm"><B>DICONSTANTFORCE</B></A> structure, and the <B>cbTypeSpecificParams</B> member must be set to <B>sizeof</B>(<B>DICONSTANTFORCE</B>).
+
+<P>The flag can be passed to <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> to restrict the enumeration to constant-force effects.
+</DD>
+
+<DT>DIEFT_CUSTOMFORCE</DT>
+
+<DD>The effect represents a custom-force effect. When creating or modifying a custom-force effect, the <B>lpvTypeSpecificParams</B> member of the <A HREF="dieffect.htm"><B>DIEFFECT</B></A> structure must point to a <A HREF="dicustomforce.htm"><B>DICUSTOMFORCE</B></A> structure, and the <B>cbTypeSpecificParams</B> member must be set to <B>sizeof</B>(<B>DICUSTOMFORCE</B>).
+
+<P>The flag can be passed to <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> to restrict the enumeration to custom-force effects.
+</DD>
+
+<DT>DIEFT_DEADBAND</DT>
+
+<DD>The effect generator for this condition effect supports the <B>lDeadBand</B> parameter.</DD>
+
+<DT>DIEFT_FFATTACK</DT>
+
+<DD>The effect generator for this effect supports the <A HREF="../../../Glossary/a.htm#attack_glos" CLASS="POPUP">attack</A> <A HREF="../../../Glossary/e.htm#envelope_glos" CLASS="POPUP">envelope</A> parameter. If the effect generator does not support attack, the attack level and attack time parameters of the <A HREF="dienvelope.htm"><B>DIENVELOPE</B></A> structure are ignored by the effect.
+
+<P>If neither DIEFT_FFATTACK nor DIEFT_FFFADE is set, the effect does not support an envelope, and any provided envelope is ignored.
+</DD>
+
+<DT>DIEFT_FFFADE</DT>
+
+<DD>The effect generator for this effect supports the <A HREF="../../../Glossary/f.htm#fade_glos" CLASS="POPUP">fade</A> parameter. If the effect generator does not support fade, the fade level and fade time parameters of the <A HREF="dienvelope.htm"><B>DIENVELOPE</B></A> structure are ignored by the effect.
+
+<P>If neither DIEFT_FFATTACK nor DIEFT_FFFADE is set, the effect does not support an envelope, and any provided envelope is ignored.
+</DD>
+
+<DT>DIEFT_HARDWARE</DT>
+
+<DD>The effect represents a hardware-specific effect. For additional information on using a hardware-specific effect, consult the hardware documentation.
+
+<P>The flag can be passed to the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> method to restrict the enumeration to hardware-specific effects.
+</DD>
+
+<DT>DIEFT_PERIODIC</DT>
+
+<DD>The effect represents a periodic effect. When creating or modifying a periodic effect, the <B>lpvTypeSpecificParams</B> member of the <A HREF="dieffect.htm"><B>DIEFFECT</B></A> structure must point to a <B>DIPERIODIC</B> structure, and the <B>cbTypeSpecificParams</B> member must be set to <B>sizeof</B>(<B>DIPERIODIC</B>).
+
+<P>The flag can be passed to <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> to restrict the enumeration to periodic effects.
+</DD>
+
+<DT>DIEFT_POSNEGCOEFFICIENTS</DT>
+
+<DD>The effect generator for this effect supports two coefficient values for conditions, one for the positive displacement of the axis and one for the negative displacement of the axis. If the device does not support both coefficients, the negative coefficient in the <A HREF="dicondition.htm"><B>DICONDITION</B></A> structure is ignored, and the positive coefficient is used in both directions.</DD>
+
+<DT>DIEFT_POSNEGSATURATION</DT>
+
+<DD>The effect generator for this effect supports a maximum <A HREF="../../../Glossary/s.htm#saturation_glos" CLASS="POPUP">saturation</A> for both positive and negative force output. If the device does not support both saturation values, the negative saturation in the <A HREF="dicondition.htm"><B>DICONDITION</B></A> structure is ignored, and the positive saturation is used in both directions.</DD>
+
+<DT>DIEFT_RAMPFORCE</DT>
+
+<DD>The effect represents a ramp-force effect. When creating or modifying a ramp-force effect, the <B>lpvTypeSpecificParams</B> member of the <A HREF="dieffect.htm"><B>DIEFFECT</B></A> structure must point to a <A HREF="dirampforce.htm"><B>DIRAMPFORCE</B></A> structure, and the <B>cbTypeSpecificParams</B> member must be set to <B>sizeof</B>(<A HREF="dirampforce.htm"><B>DIRAMPFORCE</B></A>).
+
+<P>The flag can be passed to <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> to restrict the enumeration to ramp-force effects.
+</DD>
+
+<DT>DIEFT_SATURATION</DT>
+
+<DD>The effect generator for this effect supports the <A HREF="../../../Glossary/s.htm#saturation_glos" CLASS="POPUP">saturation</A> of condition effects. If the effect generator does not support saturation, the force generated by a condition is limited only by the maximum force that the device can generate.</DD>
+
+<DT>DIEFT_STARTDELAY</DT>
+
+<DD>The effect has a delay before it plays rather than beginning immediately. This can be used to offset effects so that they play in sequence.</DD>
+</DL>
+</DD>
+
+<DT><B>dwStaticParams</B></DT>
+
+<DD>Zero or more DIEP_* values describing the parameters supported by the effect. For example, if DIEP_ENVELOPE is set, the effect supports an envelope. For a list of possible values, see <A HREF="../Ifaces/IDirectInputEffect/idirectinputeffect_getparameters.htm"><B>IDirectInputEffect::GetParameters</B></A>.
+
+<P>It is not an error for an application to attempt to use effect parameters that are not supported by the device. The unsupported parameters are ignored.
+
+
+<P>This information is provided to enable the application to tailor its use of force feedback to the capabilities of the specific device.
+</DD>
+
+<DT><B>dwDynamicParams</B></DT>
+
+<DD>Zero or more DIEP_* values denoting parameters of the effect that can be modified while the effect is playing. For a list of possible values, see <A HREF="../Ifaces/IDirectInputEffect/idirectinputeffect_getparameters.htm"><B>IDirectInputEffect::GetParameters</B></A>.
+
+<P>If an application attempts to change a parameter while the effect is playing and the driver does not support modifying that effect dynamically, the driver is permitted to stop the effect, update the parameters, then restart it. For more information, see <A HREF="../Ifaces/IDirectInputEffect/idirectinputeffect_setparameters.htm"><B>IDirectInputEffect::SetParameters</B></A>. 
+</DD>
+
+<DT><B>tszName[MAX_PATH]</B></DT>
+
+<DD>Name of the effect; for example, "Sawtooth up" or "Constant force".
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>Use the <A HREF="../Macros/dieft_gettype.htm"><B>DIEFT_GETTYPE</B></A> macro to extract the effect type from the <B>dwEffType</B> flags.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

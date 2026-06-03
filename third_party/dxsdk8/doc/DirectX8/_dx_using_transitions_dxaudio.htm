@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Transitions</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_using_transitions_dxaudio"></A><SUP></SUP>Using Transitions</H1>
+
+<P>In order to avoid a sudden and perhaps discordant break when stopping one segment and beginning another, or when bringing the music to a close, you can have the composer object create an intermediate or closing segment that provides an appropriate transition.</P>
+
+<P>You have your choice of three techniques for composing transitional segments:
+
+<UL type=disc>
+	<LI>The <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A> method allows you to specify a segment in the <I>pTransition</I> parameter. This segment is used as a template for a newly composed transition. The transition is played at <I>i64StartTime</I>, and then the segment specified by <I>pSource</I> is played. </LI>
+
+	<LI>The <A HREF="_dx_idirectmusiccomposer8_autotransition_dxaudio.htm"><B>IDirectMusicComposer8::AutoTransition</B></A> method, given a pointer to the performance, creates a transition from the currently playing segment to a second segment of your choice, and then automatically cues the transitional segment and the second segment for playback, returning an <B>IDirectMusicSegmentState</B> interface for both. The transition begins playing immediately or on the next boundary, as specified in the <I>dwFlags</I> parameter. Optionally, the second segment can be NULL so that the transition is to silence. </LI>
+
+	<LI>The <A HREF="_dx_idirectmusiccomposer8_composetransition_dxaudio.htm"><B>IDirectMusicComposer8::ComposeTransition</B></A> method composes a transition from any point in one segment to the beginning of a second segment, or to silence, and returns an <B>IDirectMusicSegment</B> interface so that the application can play the transition.</LI>
+</UL>
+
+<P>The <B>AutoTransition</B> and <B>ComposeTransition</B> methods both take a <nobr><a ID="PopUp" HREF="#directxaudio:chordmap" CLASS="PopLink"><U>chordmap</U></a></nobr>, a command, and a set of flags as parameters: 
+
+<UL type=disc>
+	<LI>The chordmap, as usual, is used to create a chord track that defines the chord progression in the segment.</LI>
+
+	<LI>The command is one of the <A HREF="_dx_dmus_commandt_types_dxaudio.htm"><B>DMUS_COMMANDT_TYPES</B></A> enumeration. It determines which type of <nobr><a ID="PopUp" HREF="#directxaudio:pattern" CLASS="PopLink"><U>pattern</U></a></nobr>&#0151;either an ordinary groove pattern or one of the embellishments&#0151;is called for in the command track of the transitional segment. When the segment plays, an appropriate pattern is selected from the <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr>. </LI>
+
+	<LI>The flags are from <A HREF="_dx_dmus_composef_flags_dxaudio.htm"><B>DMUS_COMPOSEF_FLAGS</B></A> and further define the transition, principally its timing. The DMUS_COMPOSEF_MODULATE flag can be used to cause the transition to move smoothly from one tonality to another; it can't be used when there is no second segment, because there can be no modulation to silence.</LI>
+</UL>
+
+<P>Transitions created by <B>AutoTransition</B> and <B>ComposeTransition</B> are normally a single measure in length. However, they can be longer if the DMUS_COMPOSEF_LONG flag is included and the embellishment in the style is more than one measure long. They also contain at least two measures if they are of type DMUS_COMMANDT_ENDANDINTRO.</P>
+
+</BODY>
+</HTML>

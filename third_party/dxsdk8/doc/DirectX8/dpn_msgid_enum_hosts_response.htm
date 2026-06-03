@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPN_MSGID_ENUM_HOSTS_RESPONSE</TITLE>
+<META NAME="MS-HAID" CONTENT="dpn_msgid_enum_hosts_response_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpn_msgid_enum_hosts_response_dplay"></A>DPN_MSGID_ENUM_HOSTS_RESPONSE</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; sends the DPN_MSGID_ENUM_HOSTS_RESPONSE message to a peer or client's message handler to convey the host's response to an enumeration request.</P>
+
+<H1><A NAME="dpnmsg_enum_hosts_response_dplay"></A>DPNMSG_ENUM_HOSTS_RESPONSE</H1>
+
+<P>The <B>DPNMSG_ENUM_HOSTS_RESPONSE</B> structure contains information for the DPN_MSGID_ENUM_HOSTS_RESPONSE system message. </P>
+
+<PRE class=syntax>typedef struct _DPNMSG_ENUM_HOSTS_RESPONSE{
+    DWORD                         dwSize;
+    IDirectPlay8Address*          pAddressSender;
+    IDirectPlay8Address*          pAddressDevice;
+    const DPN_APPLICATION_DESC*   pApplicationDescription;
+    PVOID                         pvResponseData;
+    DWORD                         dwResponseDataSize;
+    PVOID                         pvUserContext;
+    DWORD                         dwRoundTripLatencyMS;
+} DPNMSG_ENUM_HOSTS_RESPONSE, *PDPNMSG_ENUM_HOSTS_RESPONSE;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of this structure.</DD>
+
+<DT><B>pAddressSender</B></DT>
+
+<DD>Pointer to an <A HREF="../Ifaces/IDirectPlay8Address/idirectplay8address.htm"><B>IDirectPlay8Address</B></A> interface specifying the address of the host responding to the enumeration. You must call <B>IDirectPlay8Address::AddRef</B> to increment the interface's reference count. Call <B>IDirectPlay8Address::Release</B> when you no longer need the interface.</DD>
+
+<DT><B>pAddressDevice</B></DT>
+
+<DD>Pointer an <B>IDirectPlay8Address</B> interface specifying the address of the device. You must call <B>IDirectPlay8Address::AddRef</B> to increment the interface's reference count. Call <B>IDirectPlay8Address::Release</B> when you no longer need the interface.</DD>
+
+<DT><B>pApplicationDescription</B></DT>
+
+<DD>Pointer to a <A HREF="../Structs/dpn_application_desc.htm"><B>DPN_APPLICATION_DESC</B></A> structure containing the application description. </DD>
+
+<DT><B>pvResponseData</B></DT>
+
+<DD>Pointer to the response data from the enumeration.</DD>
+
+<DT><B>dwResponseDataSize</B></DT>
+
+<DD>Size of the data pointed to in the <B>pvResponseData</B> member.</DD>
+
+<DT><B>pvUserContext</B></DT>
+
+<DD>Pointer to the user context value. This value is the same as the user context value passed to <A HREF="../Ifaces/IDirectPlay8Peer/idirectplay8peer_enumhosts.htm"><B>IDirectPlay8Peer::EnumHosts</B></A> or <A HREF="../Ifaces/IDirectPlay8Client/idirectplay8client_enumhosts.htm"><B>IDirectPlay8Client::EnumHosts</B></A>.</DD>
+
+<DT><B>dwRoundTripLatencyMS</B></DT>
+
+<DD>Latency measured in milliseconds.
+</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DPN_OK to continue the host enumeration.</p>
+<p>Return any other value to stop the host enumeration.</p>
+
+<H4>Remarks</H4>
+
+<P>Because there is no buffer to fill, this message does not generate a <A HREF="dpn_msgid_return_buffer.htm"><B>DPN_MSGID_RETURN_BUFFER</B></A> message.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

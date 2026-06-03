@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Device Types and Vertex Processing Requirements</TITLE>
+<META NAME="MS-HAID" CONTENT="device_types_and_vertex_processing_requirements_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex buffers">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="device_types_and_vertex_processing_requirements_graphics"></A>Device Types and Vertex Processing Requirements</H3>
+
+<P>The performance of vertex processing operations, including transformation and lighting, depends heavily on where the vertex buffer exists in memory and what type of rendering device is being used. Applications control the memory allocation for vertex buffers when they are created. When the D3DPOOL_SYSTEMMEM memory flag is set, the vertex buffer is created in system memory. When the D3DPOOL_DEFAULT memory flag is used, the device driver determines where the memory for the vertex buffer is best allocated, often referred to as driver-optimal memory. Driver-optimal memory can be local video memory, nonlocal video memory, or system memory. </P>
+
+<devlang value="cpp">
+<P>Setting the D3DUSAGE_SOFTWAREPROCESSING behavior flag when calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvertexbuffer.htm"><B>IDirect3DDevice8::CreateVertexBuffer</B></A> method specifies that the vertex buffer is to be used with software vertex processing. This flag is required for software vertex processing in mixed vertex processing mode. This flag is allowed in software vertex processing mode and disallowed in hardware vertex processing mode. Vertex buffers used with software vertex processing include the following:</P>
+
+<UL>
+	<LI>All input streams for <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/processvertices.htm"><B>IDirect3DDevice8::ProcessVertices</B></A>.</LI>
+
+	<LI>All input streams for <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawprimitive.htm"><B>IDirect3DDevice8::DrawPrimitive</B></A> and <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawindexedprimitive.htm"><B>IDirect3DDevice8::DrawIndexedPrimitive</B></A> when software vertex processing. For more information, see <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_softwarevertexprocessing_graphics">D3DRS_SOFTWAREVERTEXPROCESSING</A>.</LI>
+</UL>
+
+<P>The reasoning you use to determine the memory location&mdash;system or driver optimal&mdash;for vertex buffers is the same as that for textures. Vertex processing, including transformation and lighting, in hardware works best when the vertex buffers are allocated in driver-optimal memory, while software vertex processing works best with vertex buffers allocated in system memory. For textures, hardware rasterization works best when textures are allocated in driver-optimal memory, while software rasterization works best with system-memory textures. </P>
+
+<P><B>Note</B>&nbsp;&nbsp;Microsoft&reg; Direct3D&reg; supports standalone processing of vertices, without rendering any primitive with the <B>ProcessVertices</B> method. This standalone vertex processing is always performed in software on the host processor. Because of this, vertex buffers used as sources set with <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setstreamsource.htm"><B>IDirect3DDevice8::SetStreamSource</B></A> must be created with the D3DUSAGE_SOFTWAREPROCESSING flag. The functionality provided by <B>ProcessVertices</B> is identical to that of the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawprimitive.htm"><B>IDirect3DDevice8::DrawPrimitive</B></A> and <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawindexedprimitive.htm"><B>IDirect3DDevice8::DrawIndexedPrimitive</B></A> methods while using software vertex processing. </P>
+
+<P>If your application performs its own vertex processing and passes transformed, lit, and clipped vertices to rendering methods, then the application can directly write vertices to a vertex buffer allocated in driver-optimal memory. This technique prevents a redundant copy operation later. Note that this technique will not work well if your application reads data back from a vertex buffer, because read operations done by the host from driver-optimal memory can be very slow. Therefore, if your application needs to read during processing or writes data to the buffer erratically, a system-memory vertex buffer is a better choice.</P>
+
+<P>When using the Direct3D vertex processing features (by passing untransformed vertices to vertex-buffer rendering methods), processing can occur in either hardware or software depending on the device type and device creation flags. It is recommended that vertex buffers be allocated in pool D3DPOOL_DEFAULT for best performance in virtually all cases. When a device is using hardware vertex processing, there is a number of additional optimizations that may be done based on the flags D3DUSAGE_DYNAMIC and D3DUSAGE_WRITEONLY. See <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvertexbuffer.htm"><B>IDirect3DDevice8::CreateVertexBuffer</B></A> for more information on using these flags.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

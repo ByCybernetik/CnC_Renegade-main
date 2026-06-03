@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CVideoTransformFilter::AlterQuality</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cvideotransformfilteralterquality"></A><SUP></SUP>CVideoTransformFilter::AlterQuality</H3>
+
+<P>Receives a quality-control notification and provides an opportunity to alter the quality of the media stream. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT AlterQuality(
+</B>    <B>Quality</B> <I>q</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>q</I> </P>
+
+<P class=indent>Quality-control notification message. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns E_FAIL by default. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This member function overrides the <A HREF="ctransformfilteralterquality.htm"><B>CTransformFilter::AlterQuality</B></A> member function. It is called by the <A HREF="ctransformoutputpinnotify.htm"><B>CTransformOutputPin::Notify</B></A> member function before calling the <A HREF="cbaseinputpinpassnotify.htm"><B>CBaseInputPin::PassNotify</B></A> member function to pass the quality control message upstream. This function sets the <U><B>CVideoTransformFilter</B>::m_itrLate</U> member variable to the value of the <A HREF="qualitystructure.htm">Quality</A> structure's <B>Late</B> member so that the filter can determine whether to skip frames. It returns E_FAIL so that the renderer downstream will continue to handle quality control. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cvideotransformfilterclass.htm"><B>CVideoTransformFilter</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

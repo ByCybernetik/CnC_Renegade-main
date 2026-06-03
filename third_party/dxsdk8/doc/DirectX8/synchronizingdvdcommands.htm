@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Synchronizing DVD Commands</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="synchronizingdvdcommands"></A><SUP></SUP>Synchronizing DVD Commands</H3>
+
+<P>This section contains the following subtopics.
+
+<UL type=disc>
+	<LI><A HREF="#aboutcommandsynchronization">About Command Synchronization</A> </LI>
+
+	<LI><A HREF="#approach1nosynchronization">Approach 1: No Synchronization</A> </LI>
+
+	<LI><A HREF="#approach2simpleblockingwithoutsynchronization">Approach 2: Simple Blocking Without Synchronization</A> </LI>
+
+	<LI><A HREF="#approach3usingonlythesynchronizationobject">Approach 3: Using Only the Synchronization Object</A> </LI>
+
+	<LI><A HREF="#approach4synchronizationofonecommandatatimeusingevents">Approach 4: Synchronization of One Command at a Time Using Events</A> </LI>
+
+	<LI><A HREF="#approach5synchronizationusingeventsandidvdcmdobjects">Approach 5: Synchronization Using Events and <B>IDvdCmd</B> Objects</A> </LI>
+</UL>
+
+
+
+<H3><A NAME="aboutcommandsynchronization"></A>About Command Synchronization</H3>
+
+<P>Command synchronization is an advanced topic for developers who are familiar with the DVD Navigator and DVD navigation issues in general, and whose application requires the sophisticated functionality that command synchronization provides. If you are just starting out with the DVD Navigator, or if your application does not require command synchronization, simply use the various play commands as illustrated in Approach #1. You can always incorporate command synchronization later.</P>
+
+<P>The various playback methods in <B>IDvdControl2</B>&#0151;for example, <A HREF="idvdcontrol2playtitle.htm"><B>PlayTitle</B></A>&#0151;are asynchronous in nature. When the method is called, it immediately returns a result before it has carried out all the necessary steps. During the period between the successful return of the method call and the ultimate completion of the operation, other commands might be issued that put the DVD Navigator into a new DVD domain or new filter state that prevents the method from successfully completing all the necessary steps. For example, assume your application calls <B>PlayTitle</B>, and immediately afterward, the user clicks the Stop button. If the commands are not synchronized, the DVD Navigator can enter the DVD Stop domain before the disc begins playing at the specified location. This is because <B>PlayTitle</B> returns successfully before the entire operation is carried out. When the disc finally begins to play, the DVD Navigator is no longer in the correct state, and an error will result.</P>
+
+<P>Because many method calls depend on the DVD Navigator being in a particular state, applications need a way to synchronize commands. This involves the following two basic capabilities.
+
+<UL type=disc>
+	<LI>Knowing when an asynchronous operation is actually finished and what the final result is, as distinct from the return value of the method call, which only indicates whether an operation successfully started. </LI>
+
+	<LI>Being able to block the DVD Navigator from processing subsequent commands until an operation is completed. </LI>
+</UL>
+
+<P>The DVD Navigator gives applications these capabilities, along with several options for synchronizing commands. Each playback method in <B>IDvdControl2</B> has two parameters used for synchronization: an interface pointer to a synchronization object, and a set of DVD command flags. An application can use these parameters to implement command synchronization in various ways depending on its needs.</P>
+
+
+
+<H3><A NAME="approach1nosynchronization"></A>Approach 1: No Synchronization</H3>
+
+<P>To maintain the asynchronous nature of the method call, use the following syntax, where <I>pDVDControl2</I> is an <B>IDvdControl2</B> pointer. </P>
+
+<PRE class=syntax><CODE>    
+HRESULT hres = pDVDControl2-&gt;PlayTitle( uTitle, 
+                                        DVD_CMD_FLAG_None, // = 0
+                                        NULL);
+</CODE></PRE>
+
+
+
+<H3><A NAME="approach2simpleblockingwithoutsynchronization"></A>Approach 2: Simple Blocking Without Synchronization</H3>
+
+<P>This approach uses the DVD command flags to implement simple blocking without managing command synchronization objects. This is the simplest way to synchronize commands, because you do not have to manage synchronization objects or handle event notifications, but it does not enable you to determine the return status of any particular command.</P>
+
+<PRE class=syntax><CODE>HRESULT hres = pDVDControl2-&gt;PlayTitle( uTitle,
+                                        EC_DVD_CMD_FLAG_Block,         
+                                        NULL);
+</CODE></PRE>
+
+
+
+<H3><A NAME="approach3usingonlythesynchronizationobject"></A>Approach 3: Using Only the Synchronization Object</H3>
+
+<P>This approach is functionally equivalent to Approach 2. It provides another way to block the DVD Navigator directly without processing event notifications. When an application passes the address of an <A HREF="idvdcmdinterface.htm"><B>IDvdCmd</B></A> pointer, it receives a command synchronization object that is associated with this specific command. Calling the object's <B>WaitToEnd</B> function will block the DVD Navigator until the method successfully completes. In the meantime, new commands might be added to the queue. Be sure to release the object when you are done with it.</P>
+
+<PRE class=syntax><CODE>IDvdCmd* pObj;
+HRESULT hr = pDVDControl2-&gt;PlayTitle( uTitle,  0, &amp;pObj);
+if(SUCCEEDED(hr))
+{
+    pObj-&gt;WaitToEnd();
+    pObj-&gt;Release();
+}
+</CODE></PRE>
+
+
+
+<H3><A NAME="approach4synchronizationofonecommandatatimeusingevents"></A>Approach 4: Synchronization of One Command at a Time Using Events</H3>
+
+<P>By specifying the DVD_CMD_FLAG_SendEvents flag in the dwFlags parameter of the various "play" method calls(<A HREF="idvdcontrol2playchapter.htm"><B>PlayChapter</B></A>, <A HREF="idvdcontrol2playattimeintitle.htm"><B>PlayAtTimeInTitle</B></A>, and so on), the DVD Navigator will not block on the method call. Instead, it sends your application EC_DVD_CMD_START and EC_DVD_CMD_END (see <A HREF="dvdeventnotificationcodes.htm">DVD Event Notification Codes</A>) event notifications when the command begins and then when its entire asynchronous operation completes. This enables you to synchronize single events without managing <B>IDvdCmd</B> objects. By not using <B>IDvdCmd</B> objects, you cannot know for sure which command the event is associated with. For many situations, such information is probably not needed anyway, so this approach is sufficient in those cases.</P>
+
+<PRE class=syntax><CODE>// Call PlayChapterInTitle using "SendEvents".
+HRESULT hres = pDVDControl2-&gt;PlayChapterInTitle( uTitle, 0x2,
+                    DVD_CMD_FLAG_SendEvents, NULL);
+…
+// In the event notification handler function
+switch (lEvent)
+{   
+   case EC_DVD_CMD_END:
+     DoSomethingGeneric(); 
+     break;
+}
+     
+</CODE></PRE>
+
+
+
+<H3><A NAME="approach5synchronizationusingeventsandidvdcmdobjects"></A>Approach 5: Synchronization Using Events and IDvdCmd Objects</H3>
+
+<P>This approach provides the greatest control over command synchronization, but it is also the most complex to implement. It enables applications to know which command an event is associated with, so that the application can tailor its responses to the EC_DVD_CMD_END events. The first example shows a single-threaded solution, and the second example shows a multithreaded solution.</P>
+
+<PRE class=syntax><CODE>// In global code
+IDvdCmd* pGlobalObj=0;
+…
+// pGlobalObj is assigned by the Navigator BEFORE the event
+// is issued; otherwise the event can occur at (*1) before
+// pGlobalObj is assigned.
+HRESULT hres = pDVDControl2-&gt;PlayTitle( uTitle,
+DVD_CMD_FLAG_SendEvents, &amp;pGlobalObj );
+// (*1)
+If( FAILED( hres)) {
+pGlobalObj = NULL;
+}
+…
+switch (lEvent)
+{
+case EC_DVD_CMD_END:
+   IDvdCmd* pObj = GetDvdCmd( lParam1 );
+   HRESULT hres = HRESULT( lParam2 );
+If( NULL != pObj ) {
+    If(pGlobalObj == pObj ) {
+…
+pGlobalObj-&gt;Release();
+pGlobalObj = NULL;
+}
+pObj-&gt;Release();
+   }
+break;
+</CODE></PRE>
+
+<P>Use this approach when your event loop is on a separate thread.</P>
+
+<PRE class=syntax><CODE>// In global code
+IDvdCmd* pGlobalObj=0;
+CcritSect globalCritSect;
+…
+{
+CautoLock(globalCritSect );
+HRESULT hres = pDVDControl2-&gt;PlayTitle( uTitle,
+DVD_CMD_FLAG_SendEvents, &amp;pGlobalObj );
+If( FAILED( hres)) {
+pGlobalObj = NULL;
+}
+}
+…
+switch (lEvent)
+{
+case EC_DVD_CMD_COMPLETE:
+case EC_DVD_CMD_CANCEL:
+{
+CautoLock(globalCritSect );
+
+IDvdCmd* pObj = GetDvdCmd( lParam1 );
+HRESULT hres = HRESULT( lParam2 );
+If( NULL != pObj ) {
+If(pGlobalObj == obj ) {
+…
+pGlobalObj-&gt;Release();
+pGlobalObj = NULL;
+}
+pObj-&gt;Release();
+}
+break;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

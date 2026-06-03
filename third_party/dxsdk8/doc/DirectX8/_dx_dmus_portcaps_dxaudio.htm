@@ -1,0 +1,227 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_PORTCAPS</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_portcaps_dxaudio"></A><SUP></SUP>DMUS_PORTCAPS</H1>
+
+<P>The <B>DMUS_PORTCAPS</B> structure contains information about a port enumerated by a call to the <A HREF="_dx_idirectmusic8_enumport_dxaudio.htm"><B>IDirectMusic8::EnumPort</B></A> method. The structure is also used to return information through the <A HREF="_dx_idirectmusicport8_getcaps_dxaudio.htm"><B>IDirectMusicPort8::GetCaps</B></A> method.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_PORTCAPS {
+  DWORD dwSize;
+  DWORD dwFlags;
+  GUID  guidPort;
+  DWORD dwClass;
+  DWORD dwType;
+  DWORD dwMemorySize;
+  DWORD dwMaxChannelGroups;
+  DWORD dwMaxVoices;
+  DWORD dwMaxAudioChannels;
+  DWORD dwEffectFlags;
+  WCHAR wszDescription[DMUS_MAX_DESCRIPTION];
+} DMUS_PORTCAPS, *LPDMUS_PORTCAPS;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of the structure, in bytes. This member must be initialized to <B>sizeof(DMUS_PORTCAPS)</B> before the structure is passed to any method.</P>
+
+<P class=dt><B>dwFlags</B></P>
+
+<P class=indent>Flags describing various capabilities of the port. This field can contain one or more of the following values:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_AUDIOPATH</TD>
+<TD width=50%>Multiple outputs can be connected to DirectSound for audiopaths.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_DIRECTSOUND</TD>
+<TD width=50%>The port supports streaming wave data to DirectSound.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_DLS</TD>
+<TD width=50%>The port supports <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> Level 1 sample collections.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_DLS2</TD>
+<TD width=50%>The port supports DLS Level 2 sample collections.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_EXTERNAL</TD>
+<TD width=50%>The port connects to devices outside the host&#0151;for example, devices connected over an external MIDI port such as the MPU-401.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_GMINHARDWARE</TD>
+<TD width=50%>The synthesizer has its own GM instrument set, so GM instruments do not need to be downloaded.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_GSINHARDWARE</TD>
+<TD width=50%>This port contains the Roland GS sound set in hardware.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_MEMORYSIZEFIXED</TD>
+<TD width=50%>Memory available for DLS instruments cannot be adjusted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_SHAREABLE</TD>
+<TD width=50%>More than one port can be created that uses the same range of channel groups on the device. Unless this bit is set, the port can be opened only in exclusive mode. In exclusive mode, an attempt to create a port fails unless free channel groups are available to assign to the create request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_SOFTWARESYNTH</TD>
+<TD width=50%>The port is a software synthesizer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_WAVE</TD>
+<TD width=50%>Streaming and one-shot waves are supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_XGINHARDWARE</TD>
+<TD width=50%>The port contains the Yamaha XG extensions in hardware.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>guidPort</B></P>
+
+<P class=indent>Identifier of the port. This value can be passed to the <A HREF="_dx_idirectmusic8_createport_dxaudio.htm"><B>IDirectMusic8::CreatePort</B></A> method to get an <B>IDirectMusicPort8</B> interface for the port.</P>
+
+<P class=dt><B>dwClass</B></P>
+
+<P class=indent>Class of this port. The following classes are defined:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_INPUTCLASS</TD>
+<TD width=50%>Input port.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PC_OUTPUTCLASS</TD>
+<TD width=50%>Output port.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwType</B></P>
+
+<P class=indent>Type of this port. The following types are defined:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PORT_WINMM_DRIVER</TD>
+<TD width=50%>Windows multimedia driver.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PORT_USER_MODE_SYNTH</TD>
+<TD width=50%>User-mode synthesizer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_PORT_KERNEL_MODE</TD>
+<TD width=50%>WDM driver.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwMemorySize</B></P>
+
+<P class=indent>Amount of memory available to store DLS instruments. If the port is using system memory and the amount is therefore limited only by the available system memory, this member contains DMUS_PC_SYSTEMMEMORY.</P>
+
+<P class=dt><B>dwMaxChannelGroups</B></P>
+
+<P class=indent>Maximum number of channel groups supported by this port. A channel group is a set of 16 MIDI channels.</P>
+
+<P class=dt><B>dwMaxVoices</B></P>
+
+<P class=indent>Maximum number of voices that can be allocated when this port is opened. The value can be &#0150;1 if the driver does not support returning this parameter.</P>
+
+<P class=dt><B>dwMaxAudioChannels</B></P>
+
+<P class=indent>Maximum number of audio channels that can be rendered by the port. The value can be &#0150;1 if the driver does not support returning this parameter.</P>
+
+<P class=dt><B>dwEffectFlags</B></P>
+
+<P class=indent>Flags indicating what audio effects are available on the port. </P>
+
+<P class=indent>The following flags are defined:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_EFFECT_NONE</TD>
+<TD width=50%>No effects are supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_EFFECT_REVERB</TD>
+<TD width=50%>The port supports reverb.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_EFFECT_CHORUS</TD>
+<TD width=50%>The port supports chorus.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_EFFECT_DELAY</TD>
+<TD width=50%>The port supports delay.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>wszDescription</B></P>
+
+<P class=indent>Description of the port. This can be a system-generated name, such as L"MPU-401 Output Port [330]", or a user-specified friendly name, such as L"Port w/ External SC-55".</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicc.h.</P>
+
+</BODY>
+</HTML>

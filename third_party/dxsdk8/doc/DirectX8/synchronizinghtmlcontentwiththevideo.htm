@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Synchronizing HTML Content with the Video</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="synchronizinghtmlcontentwiththevideo"></A><SUP></SUP>Synchronizing HTML Content with the Video</H3>
+
+<P>By handling timecode events from the disc, a Web application can synchronize HTML content to the video. For example, you can cause images or text on the page to change at specified points in the video. The following code snippet shows one way to synchronize JScript function calls to timecode events: </P>
+
+<PRE class=syntax><CODE>//DVDTriggerPoints array holds frame count for each trigger. Must be in ascending order.
+//Use timecode2frames() to convert timecodes (hh:mm:ss:ff) to total number of frames.
+
+var DVDTriggerPoints = new Array(
+  timecode2frames("01:15:24:00"), 
+  timecode2frames("01:23:02:00"));
+
+//DVDTriggerProcs array holds functions to be called at each trigger point defined in DVDTimePoints.
+var DVDTriggerProcs = new Array(
+  "showDogPic();",
+  "showCatPic();");
+
+//DVDTriggerIndex keeps track of current trigger (it indexes DVDTriggerPoints and DVDTriggerProcs).
+var DVDTriggerIndex = 0;
+
+//Handle DVD Events
+function ProcessDVDEvent(EventCode, Param1, Param2) {
+  switch (EventCode) {
+     case EC_DVD_CURRENT_HMSF_TIME:
+          if(MSWebDVD.CurrentDomain == 4) {  //Don’t bother checking unless disc is playing.
+             if (DVDTriggerIndex &lt; DVDTimePoints.length) {  //Are there trigger points left to check?
+                currentDVDTime = (MSWebDVD.DVDTimeCode2bstr(Param1));
+                 if (timecode2frames(currentDVDTime)&gt;= DVDTriggerPoints[DVDTimeIndex]) {
+                     // if trigger point has passed, execute the associated function
+                    eval(DVDTriggerProcs[DVDTimeIndex++]);
+                 }
+             }
+          }
+       break;
+ 
+       // handle other events 
+   }
+}
+
+function timecode2frames(timeCode) {
+
+   if (timeCode != "undefined") {
+       return timeCode.substring(0,2)*108000
+       + timeCode.substring(3,5)*1800
+       + timeCode.substring(6,8)*30
+       + timeCode.substring(9,11);
+   } else {
+       return 0;
+   }
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Render from an Index Buffer</TITLE>
+<META NAME="MS-HAID" CONTENT="render_from_an_index_buffer_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Index buffers">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="render_from_an_index_buffer_graphics"></A>Render from an Index Buffer</H4>
+
+<devlang value="cpp">
+<P>Rendering index data from an index buffer requires a few steps. First, you need to set the stream source by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setstreamsource.htm"><B>IDirect3DDevice8::SetStreamSource</B></A> method.</P>
+
+<PRE>d3dDevice-&gt;SetStreamSource( 0, VB, sizeof(CUSTOMVERTEX) );
+</PRE>
+
+<P>The first parameter of <B>SetStreamSource</B> tells Microsoft&reg; Direct3D&reg; the source of the device data stream. The second parameter is the vertex buffer to bind to the data stream. The third parameter is the size of the component, in bytes. In the sample code above, the size of a CUSTOMVERTEX is used for the size of the component.</P>
+
+<P>The next step is to call the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setindices.htm"><B>IDirect3DDevice8::SetIndices</B></A> method to set the source of the index data.</P>
+
+<PRE>d3dDevice-&gt;SetIndices( IB, 0 );
+</PRE>
+
+<P>The first parameter that <B>SetIndices</B> accepts is the address of the index buffer to set. The second parameter is the starting point in the vertex stream.</P>
+
+<P>After setting the stream and indices source, use the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawindexedprimitive.htm"><B>IDirect3DDevice8::DrawIndexedPrimitive</B></A> method to render vertices that use indices from the index buffer.</P>
+
+<PRE>d3dDevice-&gt;DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0,
+                                   dwVertices, 0, dwIndices / 3);
+</PRE>
+
+<P>The second parameter that <B>DrawPrimitive</B> accepts is the minimum vertex index for vertices used during this call. The third parameter is the number of indices to use during this call starting from <I>BaseVertexIndex</I> + <I>MinIndex</I>. The fourth parameter is the location in the index array to start reading indices. The final parameter that <B>DrawPrimitive</B> accepts is the number of primitives to render. This parameter is a function of the primitive count and the primitive type. The code sample above uses triangles, so the number of primitives to render is the number of indices divided by three.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Client/Server Topology</TITLE>
+<META NAME="MS-HAID" CONTENT="client_server_topology_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="introduction to DirectPlay">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="client_server_topology_dplay"></A>Client/Server Topology</H3>
+
+<P>A client/server game consists of the individual players' computers, connected to a central server computer. Schematically, the topology of a four-player peer-to-peer game looks like:</P>
+
+<P><IMG SRC="../../Art/client-server.gif" ALT="" BORDER=0></P>
+
+<P>Game play is handled by having each user's game client communicate with the server. The server is responsible for passing information on to the other users. For instance, when one user moves, they send a message to the server. The server then sends messages to the other players to inform them of a change in game state. The server can have a number of responsibilities:</P>
+
+<UL>
+	<LI>Act as the session's messaging hub. Each computer only needs to send messages to the server. The server handles the logistics of synchronizing all the other users. This arrangement can substantially reduce message traffic, especially for large games.</LI>
+
+	<LI>Host the game. The server normally takes care of the tasks that must be handled by the session host in a peer-to-peer game.</LI>
+
+	<LI>Support many aspects of the game. The server often does much more than support game logistics. With many games, especially large ones, much of the processing that maintains the "game universe" takes place on the server. The game clients are primarily responsible for handling the user's UI.</LI>
+</UL>
+
+<P>A client/server game is normally arranged and launched through a <I>lobby client</I> application that resides on the user's computer. The lobby client acts as a link to a lobby server application that is normally running on a the same remote computer that is hosting the game. Once the game has been launched, the game server application becomes the host, and handles tasks such as admitting new users to the game.</P>
+
+<P>There are a number of advantages to client/server games:</P>
+
+<UL>
+	<LI>They are more efficient, especially for large-scale games. In particular, they scale much better than peer-to-peer games, because additional players only cause a linear increase in the messaging traffic. The client/server topology is necessary for massively-multiplayer games. </LI>
+
+	<LI>You not limited by the processing power of your users' computers. You can locate much of the processing required to maintain a large complex "game universe" on a single powerful computer, and let the users' computers handle the UI.</LI>
+
+	<LI>You can control key aspects of your game at a central site. For instance, you can often update the game or fix bugs by simply modifying the server application, avoiding the need to update large numbers of game clients.</LI>
+</UL>
+
+<P>However, once you have developed and shipped a peer-to-peer game, you are essentially finished. The game clients are largely self-sufficient. With a client/server game, you have an ongoing commitment to your users that goes beyond providing normal support services. You must also provide and maintain a game server computer and the associated software, along with the network links to handle all the messaging, for the lifetime of the application. In the case of massively multiplayer games, you may need to operate your servers for extended periods with few or no breaks in service, or risk angering users by disrupting their game play.</P>
+
+</BODY>
+</HTML>

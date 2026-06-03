@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Viewport Scaling</TITLE>
+<META NAME="MS-HAID" CONTENT="viewport_scaling_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Viewports and clipping">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="viewport_scaling_graphics"></A>Viewport Scaling</H4>
+
+<devlang value="cpp">
+<P>The dimensions used in the <B>X</B>, <B>Y</B>, <B>Width</B>, and <B>Height</B> members of the <A HREF="../../../Reference/CPP/D3D/Structures/d3dviewport8.htm"><B>D3DVIEWPORT8</B></A> structure for a viewport define the location and dimensions of the viewport on the render-target surface. These values are in screen coordinates, relative to the upper-left corner of the surface. </P>
+
+<P>Microsoft&reg; Direct3D&reg; uses the viewport location and dimensions to scale the vertices to fit a rendered scene into the appropriate location on the target surface. Internally, Direct3D inserts these values into a matrix that is applied to each vertex:</P>
+
+<P><IMG SRC="../../../../Art/vpscale.gif" ALT="" BORDER=0></P>
+
+<P>This matrix simply scales vertices according to the viewport dimensions and desired depth range and translates them to the appropriate location on the render-target surface. The matrix also flips the y-coordinate to reflect a screen origin at the top-left corner with y increasing downward. After this matrix is applied, vertices are still homogeneous&mdash;that is, they still exist as [x,y,z,w] vertices&mdash;and they must be converted to non-homogeneous coordinates before being sent to the rasterizer.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The viewport scaling matrix incorporates the <B>MinZ</B> and <B>MaxZ</B> members of the <B>D3DVIEWPORT8</B> structure to scale vertices to fit the depth range [<B>MinZ</B>, <B>MaxZ</B>]. This represents different semantics from previous releases of Microsoft DirectX, in which these members were used for clipping. </P>
+
+<P class=note>For more information, see <A HREF="viewportrectangle.htm">Viewport Rectangle</A> and <A HREF="clippingvolumes.htm">Clipping Volumes</A>. Applications typically set <B>MinZ</B> and <B>MaxZ</B> to 0.0 and 1.0 to cause the system to render to the entire depth range. However, you can use other values to achieve certain affects. You might set both values to 0.0 to force all objects into the foreground, or set both to 1.0 to render all objects into the background.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

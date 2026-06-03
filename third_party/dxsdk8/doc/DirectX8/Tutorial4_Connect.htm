@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Tutorial 4: Connecting to a Session</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_tutorial4_play"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0">
+
+<TABLE CLASS="buttonbarshade" CELLSPACING=0>
+<TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+
+
+<h2><A NAME="_dx_tutorial4_play"></A>Tutorial 4: Connecting to a Session</h2>
+<p>If you have found a session, you can then connect to it. This tutorial extends Tutorial 3 and discusses how to connect to a session. The complete sample code for this tutorial is included with the Microsoft&reg; DirectX&reg; software development kit (SDK) and can be found at (SDK root)\Samples\Multimedia\DirectPlay\Tutorials\Tut04_Connect.</p>
+
+<ul>
+<li><a href="#Users_Guide">User's Guide</a></li>
+<li><a href="#Connecting_to_a_Session">Connecting to a Session</a></li>
+<li><a href="#Terminating_the_Application">Terminating the Application</a></li>
+</ul>
+
+<p>Refer to the preceding tutorials for a discussion of the initial steps in the process:</p>
+<ul>
+<li><a href="Tutorial1_EnumerateSP.htm">Tutorial 1: Creating a DirectPlay Object and Enumerating Service Providers</a></li>
+<li><a href="Tutorial2_Host.htm">Tutorial 2: Hosting a Session</a></li>
+<li><a href="Tutorial3_EnumerateHosts.htm">Tutorial 3: Enumerating Hosted Sessions</a></li>
+</ul>
+
+	<p><B>Note</B>&nbsp;&nbsp;The error handling code for the examples in this document has been deleted for clarity. See the tutorial sample for a complete version of the code.</p>
+
+<h3><a name="Users_Guide">User's Guide</a></h3>
+<p>When you run this tutorial sample, a Microsoft&reg; MS-DOS&reg; command window opens and you have the choice to either Host or Connect. </p>
+<p> If you choose Host, enter a session name.  A message prints on the screen telling you that you are "currently hosting." </p>
+<p>If you choose Connect, enter an IP address.  If a session is found at that address, you will be connected.  If the address does not exist or if no session is found at the address, the application prints error messages.</p>
+<p>You can run this sample twice&mdash;once to host a session and once to connect.  When connecting, enter your computer's IP address.</p>
+	
+<h3><a name="Connecting_to_a_Session">Connecting to a Session</a></h3>
+
+<p>Once you have selected a host, you can connect to the session. To do so, you will need:</p>
+
+<ul>
+<li>A <a href="../CPP_Ref/Structs/dpn_application_desc.htm">DPN_APPLICATION_DESC</a> structure. The structure should include the application's GUID and a password if one is required for joining the session.</li>
+<li>The host address that you received when you enumerated the available hosts.</li>
+<li>An address object with your device address. See <a href="Tutorial2_Host.htm#Creating_an_Address_Object">Creating an Address Object</a> for a discussion of how to create an address object.</li>
+</ul>
+
+<p>To connect to a session, call <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_connect.htm">IDirectPlay8Peer::Connect</a>. The host receives a <a href="../CPP_Ref/Messages/dpn_msgid_indicate_connect.htm">DPN_MSGID_INDICATE_CONNECT</a> message with your information. The host might reject the connection at this point by returning a value other than DPN_OK. In that case, if <b>IDirectPlay8Peer::Connect</b> is called synchronously, as it is in the tutorial, the method returns an error value. If the connection is accepted, your DirectPlay message handler receives a <a href="../CPP_Ref/Messages/dpn_msgid_connect_complete.htm">DPN_MSGID_CONNECT_COMPLETE</a> message. You also receive a <a href="../CPP_Ref/Messages/dpn_msgid_create_player.htm">DPN_MSGID_CREATE_PLAYER</a> messages for yourself and each player already in the session.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to connect to a selected session.</p>
+
+<pre>
+    DPN_APPLICATION_DESC        dpnAppDesc;
+    IDirectPlay8Address*        pHostAddress = NULL;
+.
+.
+.
+    ZeroMemory(&amp;dpnAppDesc, sizeof(DPN_APPLICATION_DESC));
+    dpnAppDesc.dwSize = sizeof(DPN_APPLICATION_DESC);
+    dpnAppDesc.guidApplication = g_guidApp;
+.
+.
+.
+    hr = g_pDP->Connect(&amp;dpnAppDesc,    // Application Description
+                        pHostAddress,       // Host Address
+                        g_pDeviceAddress,   
+                        NULL,  
+                        NULL,
+                        NULL, 0, 
+                        NULL, 
+                        NULL,
+                        NULL, 
+                        DPNCONNECT_SYNC);
+
+        if( FAILED( hr))
+            //Failed Connecting to Host
+    }
+ </pre>
+
+<h3><a name="Terminating_the_Application">Terminating the Application</a></h3>
+
+<P>If a DirectPlay peer object was successfully initialized, you should first close the object by calling <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_close.htm">IDirectPlay8Peer::Close</a> then release all active objects and terminate the application. See Tutorial 1 for further discussion.</p>
+
+</body>
+</html>

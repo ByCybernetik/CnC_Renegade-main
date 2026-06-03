@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting Effects on Buffers</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_setting_effects_on_buffers_dxaudio"></A><SUP></SUP>Setting Effects on Buffers</H1>
+
+<P>If you are playing segments authored in DirectMusic Producer with audiopath configurations, any effects are set up when you create the audiopath from the configuration object. A standard audiopath might also contain effects. However, in some cases you may prefer to implement an effect on a custom audiopath at run time or add an effect to a standard audiopath. For example, you might want to add an effect to a standard audiopath so that you can apply the effect to wave or MIDI files.</P>
+
+<P>To apply an effect to an audiopath, first obtain an <A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> interface to a buffer on the path. Then set one or more effects on that buffer by using <A HREF="_dx_idirectsoundbuffer8_setfx_dxaudio.htm"><B>IDirectSoundBuffer8::SetFX</B></A>. </P>
+
+<P>To learn how to obtain a buffer interface, see <A HREF="_dx_retrieving_objects_from_an_audiopath_dxaudio.htm">Retrieving Objects from an Audiopath</A>. For information on how to identify standard audiopath buffers in the call to <B>GetObjectInPath</B>, see the audiopath types under <A HREF="_dx_standard_audiopaths_dxaudio.htm">Standard Audiopaths</A>.</P>
+
+<P>The following sample code sets a standard audiopath, retrieves a buffer from the path, and sets an echo effect on the buffer: </P>
+
+<PRE class=syntax><CODE>// Assume that pPerformance is a valid IDirectMusicPerformance8
+// interface pointer.
+ 
+IDirectMusicAudioPath*  g_p3DAudioPath;
+IDirectSoundBuffer8*  g_pDSBuffer;
+HRESULT       hr;
+ 
+// Create a standard audiopath with a source and 
+// environment reverb buffers. Don't activate the path;
+// SetFX fails if the buffer is running. 
+ 
+if( FAILED(hr = pPerformance-&gt;CreateStandardAudioPath(
+  DMUS_APATH_DYNAMIC_3D, 64, FALSE, &amp;g_p3DAudioPath)))
+  return hr;
+ 
+// Get the buffer in the audiopath.
+ 
+if( FAILED(hr = g_p3DAudioPath-&gt;GetObjectInPath(DMUS_PCHANNEL_ALL,
+  DMUS_PATH_BUFFER, 0, GUID_NULL, 0, IID_IDirectSoundBuffer8, 
+  (LPVOID*) &amp;g_pDSBuffer)))
+  return hr;
+ 
+// Describe the effect.
+ 
+DSEFFECTDESC dsEffect;
+dsEffect.dwSize = sizeof(DSEFFECTDESC);
+dsEffect.dwFlags = 0;
+dsEffect.guidDSFXClass = GUID_DSFX_STANDARD_ECHO;
+dsEffect.dwReserved1 = 0;
+dsEffect.dwReserved2 = 0;
+ 
+DWORD dwResults;
+ 
+// Set the effect
+if (FAILED(hr = g_pDSBuffer-&gt;SetFX(1, &amp;dsEffect, &amp;dwResults)))
+  return hr;
+ 
+// You can check the value of dwResults here to see if and how 
+// the effect was allocated.
+ 
+// Activate the path.
+ 
+g_p3DAudioPath-&gt;Activate(TRUE);
+</CODE></PRE>
+
+</BODY>
+</HTML>

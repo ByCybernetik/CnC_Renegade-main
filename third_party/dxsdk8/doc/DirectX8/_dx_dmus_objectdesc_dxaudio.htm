@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_OBJECTDESC</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_objectdesc_dxaudio"></A><SUP></SUP>DMUS_OBJECTDESC</H1>
+
+<P>The <B>DMUS_OBJECTDESC</B> structure is used to describe a loadable object. This structure is passed to the <A HREF="_dx_idirectmusicloader8_getobject_dxaudio.htm"><B>IDirectMusicLoader8::GetObject</B></A> method to identify the object that the loader should retrieve from storage. Information about an object is retrieved in this structure by the <A HREF="_dx_idirectmusicloader8_enumobject_dxaudio.htm"><B>IDirectMusicLoader8::EnumObject</B></A> and <A HREF="_dx_idirectmusicobject8_getdescriptor_dxaudio.htm"><B>IDirectMusicObject8::GetDescriptor</B></A> methods.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_OBJECTDESC {
+  DWORD   dwSize;
+  DWORD   dwValidData;
+  GUID    guidObject;
+  GUID    guidClass;
+  FILETIME  ftDate;
+  DMUS_VERSION  vVersion;
+  WCHAR   wszName[DMUS_MAX_NAME];
+  WCHAR   wszCategory[DMUS_MAX_CATEGORY];
+  WCHAR   wszFileName[DMUS_MAX_FILENAME];
+  LONGLONG  llMemLength;
+  LPBYTE    pbMemData;
+  IStream   *pStream
+} DMUS_OBJECTDESC, *LPDMUS_OBJECTDESC;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of the structure, in bytes. This member must be initialized to <B>sizeof(DMUS_OBJECTDESC) </B>before the structure is passed to any method.</P>
+
+<P class=dt><B>dwValidData</B></P>
+
+<P class=indent>Flags describing which members are valid and giving further information about some members. The following values are defined:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=40%><B>Flag</B></TD>
+<TD class=blue width=60%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_CATEGORY</TD>
+<TD width=60%>The <B>wszCategory</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_CLASS</TD>
+<TD width=60%>The <B>guidClass</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_DATE</TD>
+<TD width=60%>The <B>ftDate</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_FILENAME</TD>
+<TD width=60%>The <B>wszFileName</B> member is valid. The presence of this flag is assumed if DMUS_OBJ_FULLPATH is set.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_FULLPATH</TD>
+<TD width=60%>The <B>wszFileName</B> member contains either the full path of a file or a path relative to the application directory. The directory set by <A HREF="_dx_idirectmusicloader8_setsearchdirectory_dxaudio.htm"><B>IDirectMusicLoader8::SetSearchDirectory</B></A> is not searched. If this flag is not set, <B>wszFilename</B> is always assumed to be relative to the application directory, or to the search directory if <B>SetSearchDirectory</B> has been called for this object type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_LOADED</TD>
+<TD width=60%>The object is currently loaded in memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_MEMORY</TD>
+<TD width=60%>The object is in memory, and <B>llMemLength</B> and <B>pbMemData</B> are valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_NAME</TD>
+<TD width=60%>The <B>wszName</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_OBJECT</TD>
+<TD width=60%>The <B>guidObject</B> member is valid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_STREAM</TD>
+<TD width=60%>The <B>pStream</B> member contains a pointer to the data stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_URL</TD>
+<TD width=60%>The <B>wszFileName</B> member contains a URL. URLs are not currently supported by the DirectMusic loader.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>DMUS_OBJ_VERSION</TD>
+<TD width=60%>The <B>vVersion</B> member is valid.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>guidObject</B></P>
+
+<P class=indent>Unique identifier for this object.</P>
+
+<P class=dt><B>guidClass</B></P>
+
+<P class=indent>Unique identifier for the class of object. See <A HREF="directmusiccomponentguids.htm">DirectMusic Component GUIDs</A>. </P>
+
+<P class=dt><B>ftDate</B></P>
+
+<P class=indent>Date that the object was last edited.</P>
+
+<P class=dt><B>vVersion</B></P>
+
+<P class=indent><A HREF="_dx_dmus_version_dxaudio.htm"><B>DMUS_VERSION</B></A> structure containing version information.</P>
+
+<P class=dt><B>wszName</B></P>
+
+<P class=indent>Name of the object.</P>
+
+<P class=dt><B>wszCategory</B></P>
+
+<P class=indent>Category for the object.</P>
+
+<P class=dt><B>wszFileName</B></P>
+
+<P class=indent>File path. If DMUS_OBJ_FULLPATH is set, this is the full path; otherwise, it is the file name. If the <A HREF="_dx_idirectmusicloader8_setsearchdirectory_dxaudio.htm"><B>IDirectMusicLoader8::SetSearchDirectory</B></A> method has been called, this member must contain only a file name. </P>
+
+<P class=dt><B>llMemLength</B></P>
+
+<P class=indent>Size of data in memory.</P>
+
+<P class=dt><B>pbMemData</B></P>
+
+<P class=indent>Data in memory.</P>
+
+<P class=dt><B>pStream</B></P>
+
+<P class=indent>Address of the <B>IStream</B> interface of a custom stream that can be used to load the object into memory. In most cases this value should be NULL.See Remarks. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>At least one of <B>wszName</B>, <B>guidObject</B>, and <B>wszFileName</B> must contain valid data to retrieve the object by using the <B>IDirectMusicLoader8::GetObject</B> method. </P>
+
+<P>The name and category strings use 16-bit characters in the <B>WCHAR</B> format, not 8-bit ANSI characters. Be sure to convert as appropriate. You can use the C library <B>mbstowcs</B> function to convert from multibyte to Unicode and the <B>wcstombs</B> function to convert from Unicode back to multibyte.</P>
+
+<P>Instead of passing on object descriptor to <B>IDirectMusicLoader8::GetObject</B> or <A HREF="_dx_idirectmusicloader8_setobject_dxaudio.htm"><B>IDirectMusicLoader8::SetObject</B></A> with a filename or memory pointer, an application can pass a stream. This is done by setting the DMUS_OBJ_STREAM flag in <B>dwValidData</B> and a pointer to the stream in <B>pStream</B>. When the application calls <B>GetObject</B>, the loader saves the stream's current location, reads the object from the stream, and then restores the saved location. The application can continue reading from the stream without being affected by the call to <B>GetObject</B>.</P>
+
+<P>When <B>SetObject</B> is called with a stream, the loader makes a copy of the stream which is used if the object is later loaded. Thus an application can release a stream or continue to read from it after passing it to the loader by using <B>SetObject</B>.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+</BODY>
+</HTML>

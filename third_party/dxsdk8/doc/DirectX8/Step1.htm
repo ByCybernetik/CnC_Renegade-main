@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 1: Loading a Mesh Object</TITLE>
+<META NAME="MS-HAID" CONTENT="step_1_loading_a_mesh_object_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Tutorials (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_1_loading_a_mesh_object_graphics"></A>Step 1: Loading a Mesh Object</H3>
+
+<P>A Microsoft&reg; Direct3D&reg; application must first load a mesh before using it. The Meshes sample project loads the tiger mesh by calling <B>InitGeometry</B>, an application-defined function, after loading the required Direct3D objects.</P>
+
+<P>A mesh needs a material buffer that will store all the materials and textures that will be used. The function starts by declaring a material buffer as shown in the following code fragment.</P>
+
+<PRE>LPD3DXBUFFER pD3DXMtrlBuffer;
+</PRE>
+
+<P>The following code fragment uses the <A HREF="../../../../../Reference/CPP/D3DX/Functions/Mesh/d3dxloadmeshfromx.htm"><B>D3DXLoadMeshFromX</B></A> method to load the mesh.</P>
+
+<PRE>// Load the mesh from the specified file.
+if( FAILED( D3DXLoadMeshFromX( "tiger.x", D3DXMESH_SYSTEMMEM, 
+                               g_pd3dDevice, NULL, 
+                               &amp;pD3DXMtrlBuffer, &amp;g_dwNumMaterials, 
+                               &amp;g_pMesh ) ) )
+    return E_FAIL;
+</PRE>
+
+<P>The first parameter that <B>D3DXLoadMeshFromX</B> accepts is a pointer to a string that tells the name of the Microsoft DirectX&reg; file to load. This sample loads the tiger mesh from Tiger.x.</P>
+
+<P>The second parameter tells Direct3D how to create the mesh. The sample uses the D3DXMESH_SYSTEMMEM flag, which is equivalent to specifying both D3DXMESH_VB_SYSTEMMEM and D3DXMESH_IB_SYSTEMMEM. Both of these flags tell Direct3D to put the index buffer and vertex buffer for the mesh in system memory.</P>
+
+<P>The third parameter is a pointer to a Direct3D device that will be used to render the mesh.</P>
+
+<P>The fourth parameter is a pointer to an <A HREF="../../../../../Reference/CPP/D3DX/Interfaces/ID3DXBuffer/id3dxbuffer.htm"><B>ID3DXBuffer</B></A> object. This object will be filled with information about neighbors for each face. This information is not required for this sample, so this parameter is set to NULL.</P>
+
+<P>The fifth parameter also takes a pointer to a <B>ID3DXBuffer</B> object. After this method is finished, this object will be filled with D3DXMATERIAL structures for the mesh.</P>
+
+<P>The sixth parameter is a pointer to the number of D3DXMATERIAL structures placed into the <I>ppMaterials</I> array after the method returns.</P>
+
+<P>The seventh parameter is the address of a pointer to a mesh object, representing the loaded mesh.</P>
+
+<P>After loading the mesh object and material information, you need to extract the material properties and texture names from the material buffer. </P>
+
+<P>The Meshes sample project does this by first getting the pointer to the material buffer. The following code fragment uses the <A HREF="../../../../../Reference/CPP/D3DX/Interfaces/ID3DXBuffer/getbufferpointer.htm"><B>ID3DXBuffer::GetBufferPointer</B></A> method to get this pointer.</P>
+
+<PRE>D3DXMATERIAL* d3dxMaterials = (D3DXMATERIAL*)pD3DXMtrlBuffer-&gt;GetBufferPointer();
+</PRE>
+
+<P>The following code fragment creates new mesh and texture objects based on the total number of materials for the mesh.</P>
+
+<PRE>g_pMeshMaterials = new D3DMATERIAL8[g_dwNumMaterials];
+g_pMeshTextures  = new LPDIRECT3DTEXTURE8[g_dwNumMaterials];
+</PRE>
+
+<P>For each material in the mesh the following steps occur.</P>
+
+<P>The first step is to copy the material, as shown in the following code fragment.</P>
+
+<PRE>g_pMeshMaterials[i] = d3dxMaterials[i].MatD3D;
+</PRE>
+
+<P>The second step is to set the ambient color for the material, as shown in the following code fragment.</P>
+
+<PRE>g_pMeshMaterials[i].Ambient = g_pMeshMaterials[i].Diffuse;
+</PRE>
+
+<P>The final step is to create the texture for the material, as shown in the following code fragment.</P>
+
+<PRE>// Create the texture.
+if( FAILED( D3DXCreateTextureFromFile( g_pd3dDevice, 
+                                       d3dxMaterials[i].pTextureFilename, 
+                                       &amp;g_pMeshTextures[i] ) ) )
+    g_pMeshTextures[i] = NULL;
+}
+</PRE>
+
+<P>After loading each material, you are finished with the material buffer and need to release it by calling <A HREF="../../../../../../Intro/ProgramCPP/COM/iunknown_release.htm"><B>IUnknown::Release</B></A>.</P>
+
+<PRE>pD3DXMtrlBuffer-&gt;Release();
+</PRE>
+
+<P>The mesh, along with the corresponding materials and textures are loaded. The mesh is ready to be rendered to the display, as described in <A HREF="step2.htm">Step 2: Rendering a Mesh Object</A>.</P>
+
+</BODY>
+</HTML>

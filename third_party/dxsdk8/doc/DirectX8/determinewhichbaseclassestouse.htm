@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Determine Which Base Classes to Use</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="determinewhichbaseclassestouse"></A><SUP></SUP>Determine Which Base Classes to Use</H3>
+
+<P>Before choosing a base class for your transform filter, you must first decide whether your filter needs more than one input and output pin. If it does, you should derive your filter class from <A HREF="cbasefilterclass.htm"><B>CBaseFilter</B></A>. </P>
+
+<P>If your filter needs to perform a video transform, you should derive your filter class from <A HREF="cvideotransformfilterclass.htm"><B>CVideoTransformFilter</B></A>. </P>
+
+<P>Otherwise, you should derive your filter class from <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A> or <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A>. To determine which one to use, you must decide whether your filter must copy media samples or can transform them in place. Because every copy operation uses valuable CPU cycles, filter developers should avoid copying media samples, if possible. It is best to write a filter to modify media samples in place on an allocator acquired from another filter. In some cases, this isn't possible, and you must perform a copy operation. </P>
+
+<P>Where no copy is needed, the run-time overhead of a transform-in-place filter isn't much more than that of a function. However, by packaging the transform as a filter, you get the full flexibility of the filter graph architecture. </P>
+
+<P>Some reasons that you might write a filter as a copy transform filter rather than a transform-in-place filter are: 
+
+<UL type=disc>
+	<LI>If the transformation generates more data on output than there is space already allocated for the input (for example, a decompressor filter), or if the transformation generates less data on output and must consolidate memory. </LI>
+
+	<LI>If the original media data must be preserved. This is the case with the splitter, where the transform filter splits off a stream of data. </LI>
+
+	<LI>If a decompressor filter is performing temporal compression, relying on adjacent frames for information about what has changed frame to frame. In this case, you must make a separate copy, primarily because the decompressor can't allow another filter to have access to the original data to modify it. </LI>
+
+	<LI>If the filter relies on a queue; for example, a filter that creates a queue to help smooth the delivery of irregularly spaced video frames would need to copy the samples. </LI>
+</UL>
+
+<P>Once you determine whether the transform filter will copy media samples or transform them in place, you must decide which base class or classes to use and which member functions you must override and implement. You can then define your derived classes. </P>
+
+<P>Some member functions in the base classes must be overridden in your derived class because they are either declared as pure virtual in the base classes (they have no implementation), or have default implementations that do nothing but return an error value. </P>
+
+<P>You derive your filter class from the transform base classes <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A>, <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A>, or <A HREF="cvideotransformfilterclass.htm"><B>CVideoTransformFilter</B></A>, or from the more generic <A HREF="cbasefilterclass.htm"><B>CBaseFilter</B></A> filter class. Most of the connection, media type, and allocator negotiation code is handled in the base classes and inherited by the transform classes. The transform classes make it possible to create a filter by deriving just one filter class (no pin classes). The transform classes make assumptions about the workings of transform filters that make the process of creating a transform filter easier. </P>
+
+<P>To learn more about <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A> and <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A> and which of their member functions are typically overridden by the derived class, see <A HREF="usingthectransformfilterandctransinplacefilter.htm">Using the <B>CTransformFilter</B> and <B>CTransInPlaceFilter</B> Transform Base Classes</A>. </P>
+
+</BODY>
+</HTML>

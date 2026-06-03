@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Client::Close</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8client_close_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="Close (IDirectPlay8Client) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8client_close_dplay"></A>IDirectPlay8Client::Close</H1>
+
+<P>Closes the open connection to a session. This method must be called on any object that is successfully initialized with a call to the <A HREF="idirectplay8client_initialize.htm"><B>IDirectPlay8Client::Initialize</B></A> method.</P>
+
+
+<PRE class=syntax><B>HRESULT Close(
+const DWORD </B><I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Reserved. Must be 0.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or the following error value. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_uninitialized_dplay">DPNERR_UNINITIALIZED</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<p>Calling <b>Close</b> will cancel all outstanding operations, including data sent as guaranteed.  To make sure all messages are sent, wait for all outstanding  <b>Send</b> calls to complete before calling <b>Close</b>.</p>
+
+<P>If you do not want the application to wait, the application should call <B>IDirectPlay8Client::CancelAsyncOperation</B> to cancel all outstanding sends prior to calling <B>IDirectPlay8Client::Close</B> or doing a final release call on the <B>IDirectPlay8Client</B> interface. Failing to do so causes unpredictable results.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaSeeking::CheckCapabilities</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediaseekingcheckcapabilities"></A><SUP></SUP>IMediaSeeking::CheckCapabilities</H3>
+
+<P>The <B>CheckCapabilities</B> method queries whether a stream has specified seeking capabilities.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT CheckCapabilities(
+</B>  <B>DWORD</B> <B>*</B><I>pCapabilities</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pCapabilities</I></P>
+
+<P class=indent>[in, out] Pointer to a bitwise combination of one or more <A HREF="am_seeking_seeking_capabilitiesenumeration.htm"><B>AM_SEEKING_SEEKING_CAPABILITIES</B></A> attributes. When the method returns, the value indicates which of those attributes are available.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_FALSE</TD>
+<TD width=51%>Not all of the capabilities in <I>pCapabilities</I> are present.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>All capabilities in <I>pCapabilities</I> are present.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_FAIL</TD>
+<TD width=51%>No capabilities in <I>pCapabilities</I> are present.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If you are only interested in a few specific capabilities, calling this method is more efficient than calling <A HREF="imediaseekinggetcapabilities.htm"><B>IMediaSeeking::GetCapabilities</B></A>, which checks all the stream's seeking capabilities.</P>
+
+<P>Declare a <B>DWORD</B> value equal to the bitwise-OR combination of the <A HREF="am_seeking_seeking_capabilitiesenumeration.htm"><B>AM_SEEKING_SEEKING_CAPABILITIES</B></A> attributes that you want to test. Pass a pointer to this value in the <I>pCapabilities</I> parameter. When the method returns, <I>pCapabilities</I> contains a subset of the original bits, indicating which capabilities are present. The return value indicates whether some, none, or all of the requested capabilities are present.</P>
+
+<P>The following code example shows how to find out whether the stream supports forward seeking, backward seeking, and absolute seeking. </P>
+
+<PRE class=syntax><CODE>// Set flags for the capabilities you want to check.
+DWORD dwCaps = AM_SEEKING_CanSeekAbsolute | 
+             AM_SEEKING_CanSeekForwards |
+             AM_SEEKING_CanSeekBackwards;
+
+HRESULT hr = pMediaSeeking-&gt;CheckCapabilities(&amp;dwCaps);
+if(FAILED(hr)) 
+{
+    // The stream cannot seek.
+}
+else if (hr == S_OK) 
+{   
+    // The stream can seek forward, backward, and to an absolute position.
+}
+else if (hr == S_FALSE) // The stream might have some of the capabilities.
+{
+    if (dwCaps &amp; AM_SEEKING_CanSeekAbsolute)
+        // The stream can seek to an absolute position.
+    if (dwCaps &amp; AM_SEEKING_CanSeekAbsolute)
+        // The stream can seek forward.
+    if (dwCaps &amp; AM_SEEKING_CanSeekBackwards)
+        // The stream can seek backward.
+}</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Previewing a Project</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="previewingaproject"></A><SUP></SUP>Previewing a Project</H3>
+
+<P>To preview a project, first call <B>CoCreateInstance</B> to create an instance of the Basic Render Engine. The class identifier is CLSID_RenderEngine. Then call the <A HREF="irenderenginesettimelineobject.htm"><B>IRenderEngine::SetTimelineObject</B></A> method to specify the timeline that you are rendering.</P>
+
+<P>The first time that you preview the timeline, perform the following calls in the order listed:
+
+<OL>
+	<LI>Call <A HREF="irenderenginesetrenderrange.htm"><B>IRenderEngine::SetRenderRange</B></A> to specify which portion of the timeline to preview. <I>(Optional)</I></LI>
+
+	<LI>Call <A HREF="irenderengineconnectfrontend.htm"><B>IRenderEngine::ConnectFrontEnd</B></A> to build the front end of the graph.</LI>
+
+	<LI>Call <A HREF="irenderenginerenderoutputpins.htm"><B>IRenderEngine::RenderOutputPins</B></A>. This method connects each output pin to a video renderer or audio renderer, completing the graph.</LI>
+</OL>
+
+<P>The following code example shows these steps:</P>
+
+<PRE class=syntax><CODE>IRenderEngine *pRender = NULL; 
+hr = CoCreateInstance(CLSID_RenderEngine, NULL, 
+    CLSCTX_INPROC_SERVER, IID_IRenderEngine, (void**)&amp;pRender);
+
+hr = pRender-&gt;SetTimelineObject(pTL);
+hr = pRender-&gt;ConnectFrontEnd();
+hr = pRender-&gt;RenderOutputPins();
+</CODE></PRE>
+
+<P>Now run the filter graph. First, call the <A HREF="irenderenginegetfiltergraph.htm"><B>IRenderEngine::GetFilterGraph</B></A> method to retrieve a pointer to the Filter Graph Manager's <A HREF="igraphbuilderinterface.htm"><B>IGraphBuilder</B></A> interface. Then query the Filter Graph Manager for the <A HREF="imediacontrolinterface.htm"><B>IMediaControl</B></A> interface and call <A HREF="imediacontrolrun.htm"><B>IMediaControl::Run</B></A>, as shown in the following code:</P>
+
+<PRE class=syntax><CODE>IGraphBuilder   *pGraph = NULL;
+IMediaControl   *pControl = NULL;
+hr = pRender-&gt;GetFilterGraph(&amp;pGraph);
+hr = pGraph-&gt;QueryInterface(IID_IMediaControl, (void **)&amp;pControl);
+hr = pControl-&gt;Run();
+</CODE></PRE>
+
+<P>Use the Filter Graph Manager's <A HREF="imediaeventexinterface.htm"><B>IMediaEventEx</B></A> interface to wait for the preview to complete. You can also seek the graph using the Filter Graph Manager's <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> interface, just as you would with a file playback graph.</P>
+
+<P>To preview the project again, seek the graph back to time zero and call <B>Run</B> again. If you change the contents of the timeline, do the following:
+
+<OL>
+	<LI>Call <B>SetRenderRange</B>. <I>(Optional)</I></LI>
+
+	<LI>Call <B>ConnectFrontEnd</B>.</LI>
+
+	<LI>If the <B>ConnectFrontEnd</B> method returns S_WARN_OUTPUTRESET, call <B>RenderOutputPins</B>. (If <B>ConnectFrontEnd</B> returns S_OK, you can skip this step.)</LI>
+
+	<LI>Seek the graph back to time zero.</LI>
+
+	<LI>Run the graph.</LI>
+</OL>
+
+<P>The following example shows these steps:</P>
+
+<PRE class=syntax><CODE>hr = pRender-&gt;ConnectFrontEnd();
+if (hr == S_WARN_OUTPUTRESET)
+{
+    hr = pRender-&gt;RenderOutputPins();
+}
+LONGLONG llStart = 0; 
+hr = pSeek-&gt;SetPositions(&amp;llStart, AM_SEEKING_AbsolutePositioning, 0, 0); 
+hr = pControl-&gt;Run();
+</CODE></PRE>
+
+<P>For a complete example that loads and previews a project file, see <A HREF="loadingandpreviewingaproject.htm">Loading and Previewing a Project</A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="managingvideoeditingprojects.htm">Managing Video Editing Projects</A></LI>
+</UL>
+
+</BODY>
+</HTML>

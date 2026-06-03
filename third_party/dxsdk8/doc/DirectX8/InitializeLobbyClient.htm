@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Initializing a Lobby Client</TITLE>
+<META NAME="MS-HAID" CONTENT="initializing_a_lobby_client_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="lobby client">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="initializing_a_lobby_client_dplay"></A>Initializing a Lobby Client</H3>
+
+<devlang value="cpp">
+<P>Lobby clients are either launched by a lobby server or directly by a user. Once a lobby client is launched, it must be initialized before it can launch an application. Initialization involves the following tasks.</P>
+
+<UL>
+	<LI>Call <B>CoCreateInstance</B> to create a lobby client object (CLSID_DirectPlay8LobbyClient). Use the <I>riid</I> parameter to request a <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient.htm"><B>IDirectPlay8LobbyClient</B></A> interface (<B>IID_IDirectPlay8LobbyClient)</B>.</LI>
+
+	<LI>Call the lobby client's <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient_initialize.htm"><B>IDirectPlay8LobbyClient::Initialize</B></A> method. Pass the method a pointer to your lobby client's callback message handler. </LI>
+
+	<LI>Use the <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbyClient/idirectplay8lobbyclient_enumlocalprograms.htm"><B>IDirectPlay8LobbyClient::EnumLocalPrograms</B></A> method to enumerate the lobbyable applications on the user's system.</LI>
+</UL>
+
+<P>The first two steps create the lobby client object, and set up a communication link between that object and your lobby client. The final step determines what lobbyable applications are available on the user's system. You need this information in order to launch the selected application. </P>
+
+<P>The following code sample illustrates how to enumerate local applications. It is a simplified version of the <B>EnumRegisteredApplications</B> function in the SDK's LobbyClient sample. Error handling and dialog-box-related code has been deleted for clarity. See the LobbyClient sample in the SDK for the complete code.</P>
+
+<PRE>HRESULT EnumRegisteredApplications()
+{
+    HRESULT hr;
+    DWORD   dwSize     = 0;
+    DWORD   dwPrograms = 0;
+    DWORD   iProgram;
+    BYTE*   pData   = NULL;
+
+//g_pLobbyClient is a pointer to an IDirectPlay8LobbyClient interface
+//Start with a NULL data buffer. The required buffer size is
+//returned through dwSize.
+  hr = g_pLobbyClient-&gt;EnumLocalPrograms( NULL, pData, &amp;dwSize, &amp;dwPrograms, 0 );
+
+  if( dwSize == 0 )
+  {
+//No registered applications.
+  }
+//Set the data buffer to the appropriate size
+  pData = new BYTE[dwSize];
+  hr = g_pLobbyClient-&gt;EnumLocalPrograms( NULL, pData, &amp;dwSize, &amp;dwPrograms, 0 )
+
+//Cast the returned data to the appropriate structure type
+  DPL_APPLICATION_INFO* pAppInfo = (DPL_APPLICATION_INFO*) pData;
+
+//Enumerate the names of the registered applications
+  for( iProgram=0; iProgram&lt;dwPrograms; iProgram++ )
+  {
+    TCHAR strAppName[MAX_PATH];
+    DXUtil_ConvertWideStringToGeneric( strAppName, pAppInfo-&gt;pwszApplicationName );
+
+  }
+  SAFE_DELETE_ARRAY( pData );
+  return S_OK;
+}
+</PRE>
+</devlang>
+
+ 
+
+<P>You should store the application GUIDs of the registered applications because you need them to launch the application. </P>
+
+<P>Depending on the design of your lobby client, you may also want to do one or more of the following tasks.</P>
+
+<UL>
+	<LI>Perform any initialization that is not related to Microsoft&reg; DirectPlay&reg; , such as establishing a link with the lobby server.</LI>
+
+<devlang value="cpp">
+	<LI>Create a DirectPlay peer or DirectPlay client object (CLSID_DirectPlay8Peer or CLSID_DirectPlay8Client, respectively).</LI>
+</devlang>
+
+ 
+
+	<LI>Use the peer or client object's enumeration methods to enumerate available service providers, adapters, and so on.</LI>
+</UL>
+
+</BODY>
+</HTML>
+
+

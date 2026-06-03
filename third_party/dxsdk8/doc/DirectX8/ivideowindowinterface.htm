@@ -1,0 +1,236 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IVideoWindow Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="ivideowindowinterface"></A><SUP></SUP>IVideoWindow Interface</H1>
+
+<P>The <B>IVideoWindow</B> interface sets properties on the video window. Applications can use it to set the window owner, the position and dimensions of the window, and other properties.</P>
+
+<P>Both the <A HREF="videorendererfilter.htm">Video Renderer Filter</A> and the Filter Graph Manager expose this interface. Applications should use the Filter Graph Manager's version of this interface. The Filter Graph Manager forwards all method calls to the Video Renderer. It also forwards certain window messages, such as WM_DISPLAYCHANGE, that the Video Renderer requires in order to update itself. If you make the video window into a child window, the window no longer receives these messages directly. Thus, it relies on the Filter Graph Manager to forward them.</P>
+
+<P>However, if the filter graph contains more than one Video Renderer, the Filter Graph Manager only communicates with one of them (selected arbitrarily). Therefore, to work with multiple video windows, an application must use the <B>IVideoWindow</B> interface directly on the filters themselves. In that case, you must be sure to forward window messages to each Video Renderer, using the <A HREF="ivideowindownotifyownermessage.htm"><B>IVideoWindow::NotifyOwnerMessage</B></A> method. </P>
+
+<P>MFC applications which place the video window in a child window must define an empty WM_ERASEBKGND message handler, or the video display area will not repaint correctly. </P>
+
+<P>If the video renderer is not connected, all the methods on this interface return the error code VFW_E_NOT_CONNECTED. Properties set on a video renderer persist between successive connections and disconnections. Because this interface is Automation-compatible, Boolean values are OAFALSE (0) or OATRUE (&#0150;1). </P>
+
+<P><B>Filter Developers:</B> You can use the <A HREF="cbasevideowindowclass.htm"><B>CBaseVideoWindow</B></A> class to help implement this interface. </P>
+
+<P>In addition to the methods inherited from <B>IDispatch, </B>the<B> IVideoWindow</B>  interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_autoshow.htm"><B>get_AutoShow</B></A> </TD>
+<TD width=50%>Queries whether the video renderer automatically shows the video window when it receives video data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_backgroundpalette.htm"><B>get_BackgroundPalette</B></A> </TD>
+<TD width=50%>Queries whether the video window realizes its palette in the background. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_bordercolor.htm"><B>get_BorderColor</B></A> </TD>
+<TD width=50%>Retrieves the color that appears around the edges of the destination rectangle.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_caption.htm"><B>get_Caption</B></A> </TD>
+<TD width=50%>Retrieves the video window caption. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_fullscreenmode.htm"><B>get_FullScreenMode</B></A> </TD>
+<TD width=50%>Queries whether the video renderer is in full-screen mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_height.htm"><B>get_Height</B></A> </TD>
+<TD width=50%>Retrieves the height of the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_left.htm"><B>get_Left</B></A> </TD>
+<TD width=50%>Retrieves the video window's x-coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_messagedrain.htm"><B>get_MessageDrain</B></A> </TD>
+<TD width=50%>Retrieves the window that receives mouse and keyboard messages from the video window, if any. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_owner.htm"><B>get_Owner</B></A> </TD>
+<TD width=50%>Retrieves the video window's parent window, if any. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_top.htm"><B>get_Top</B></A> </TD>
+<TD width=50%>Retrieves the video window's y-coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_visible.htm"><B>get_Visible</B></A> </TD>
+<TD width=50%>Queries whether the video window is visible. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_width.htm"><B>get_Width</B></A> </TD>
+<TD width=50%>Retrieves the width of the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_windowstate.htm"><B>get_WindowState</B></A> </TD>
+<TD width=50%>Queries whether the video window is visible, hidden, minimized, or maximized. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_windowstyle.htm"><B>get_WindowStyle</B></A> </TD>
+<TD width=50%>Retrieves the window style on the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowget_windowstyleex.htm"><B>get_WindowStyleEx</B></A> </TD>
+<TD width=50%>Retrieves the extended window style on the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowgetmaxidealimagesize.htm"><B>GetMaxIdealImageSize</B></A> </TD>
+<TD width=50%>Retrieves the maximum ideal size for the video image. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowgetminidealimagesize.htm"><B>GetMinIdealImageSize</B></A> </TD>
+<TD width=50%>Retrieves the minimum ideal size for the video image. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowgetrestoreposition.htm"><B>GetRestorePosition</B></A> </TD>
+<TD width=50%>Retrieves the restored window position. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowgetwindowposition.htm"><B>GetWindowPosition</B></A> </TD>
+<TD width=50%>Retrieves the position of the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowhidecursor.htm"><B>HideCursor</B></A> </TD>
+<TD width=50%>Hides the cursor. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowiscursorhidden.htm"><B>IsCursorHidden</B></A> </TD>
+<TD width=50%>Queries whether the cursor is hidden. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindownotifyownermessage.htm"><B>NotifyOwnerMessage</B></A> </TD>
+<TD width=50%>Forwards a message to the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_autoshow.htm"><B>put_AutoShow</B></A> </TD>
+<TD width=50%>Specifies whether the video renderer automatically shows the video window when it receives video data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_backgroundpalette.htm"><B>put_BackgroundPalette</B></A> </TD>
+<TD width=50%>Specifies whether the video window realizes its palette in the background. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_bordercolor.htm"><B>put_BorderColor</B></A> </TD>
+<TD width=50%>Sets the color that appears around the edges of the destination rectangle.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_caption.htm"><B>put_Caption</B></A> </TD>
+<TD width=50%>Sets the video window caption. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_fullscreenmode.htm"><B>put_FullScreenMode</B></A> </TD>
+<TD width=50%>Enables or disables full-screen mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_height.htm"><B>put_Height</B></A> </TD>
+<TD width=50%>Sets the height of the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_left.htm"><B>put_Left</B></A> </TD>
+<TD width=50%>Sets the video window's x-coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_messagedrain.htm"><B>put_MessageDrain</B></A> </TD>
+<TD width=50%>Specifies a window to receive mouse and keyboard messages from the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_owner.htm"><B>put_Owner</B></A> </TD>
+<TD width=50%>Specifies a parent window for the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_top.htm"><B>put_Top</B></A> </TD>
+<TD width=50%>Sets the video window's y-coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_visible.htm"><B>put_Visible</B></A> </TD>
+<TD width=50%>Shows or hides the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_width.htm"><B>put_Width</B></A> </TD>
+<TD width=50%>Sets the width of the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_windowstate.htm"><B>put_WindowState</B></A> </TD>
+<TD width=50%>Shows, hides, minimizes, or maximizes the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_windowstyle.htm"><B>put_WindowStyle</B></A> </TD>
+<TD width=50%>Sets the window style on the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowput_windowstyleex.htm"><B>put_WindowStyleEx</B></A> </TD>
+<TD width=50%>Sets the extended window style on the video window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowsetwindowforeground.htm"><B>SetWindowForeground</B></A> </TD>
+<TD width=50%>Places the video window at the top of the Z order. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivideowindowsetwindowposition.htm"><B>SetWindowPosition</B></A> </TD>
+<TD width=50%>Sets the position of the video window. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

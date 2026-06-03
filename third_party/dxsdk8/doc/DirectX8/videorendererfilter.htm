@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Video Renderer Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="videorendererfilter"></A><SUP></SUP>Video Renderer Filter</H1>
+
+<P>The Video Renderer filter is a robust, all-purpose video renderer that you can connect to any video transform filter that produces decompressed video data.</P>
+
+<P class=indent><B><B>Note</B>&nbsp;&nbsp;&nbsp;</B>In Microsoft Windows XP Home Edition and Windows XP Professional, the default video renderer is the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A> (VMR). On these operating systems, the Video Renderer is deprecated. The VMR and the Video Renderer both have the friendly name "Video Renderer," but in Windows XP Home Edition and Windows XP Professional, DirectShow uses the Video Renderer only if the <A HREF="overlaymixerfilter.htm">Overlay Mixer</A> filter is explicitly added to the graph. </P>
+
+<P>The Video Renderer uses Microsoft® DirectDraw® and overlay surfaces, if the video card supports them. The Filter Graph Manager exposes the <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interface, which enables applications to set and retrieve properties on the Video Renderer. With newer video cards, the Video Renderer supports full-screen rendering. Otherwise, the Filter Graph Manager automatically switches to the <A HREF="fullscreenrendererfilter.htm">Full Screen Renderer</A> filter for full-screen mode. See <A HREF="ivideowindowput_fullscreenmode.htm"><B>IVideoWindow::put_FullScreenMode</B></A> for more information.</P>
+
+<P>In the debug version of Quartz.dll, the Video Renderer displays each frame's time stamps (start and stop times, respectively) on the video window. These numbers do not appear in the retail version of the DLL. </P>
+
+<P class=indent><B><B>Important</B></B>&nbsp;&nbsp;&nbsp;Normally, the video window processes messages on a separate thread, created by the Filter Graph Manager. Howerver, if an application directly creates the filter using <B>CoCreateInstance</B>, the video window processes messages on the application thread. In that case, the application thread must have a message loop, in order to dispatch messages to the video window. Also, the thread must not exit until the final <B>Release</B> call to the Video Renderer, which occurs when the Filter Graph Manager shuts down. Otherwise, the application might deadlock. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=46%>Filter Interfaces</TD>
+<TD width=54%><A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A>, <A HREF="ibasicvideointerface.htm"><B>IBasicVideo</B></A>, <A HREF="ibasicvideo2interface.htm"><B>IBasicVideo2</B></A>, <A HREF="idirectdrawvideointerface.htm"><B>IDirectDrawVideo</B></A>, <A HREF="ikspropertysetinterface.htm"><B>IKsPropertySet</B></A>, <A HREF="imediapositioninterface.htm"><B>IMediaPosition</B></A>, <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A>, <A HREF="iqualpropinterface.htm"><B>IQualProp</B></A>, <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=46%>Input Pin Media Types</TD>
+<TD width=54%>MEDIATYPE_Video</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=46%>Input Pin Interfaces</TD>
+<TD width=54%><A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A>, <A HREF="ioverlayinterface.htm"><B>IOverlay</B></A>, <A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="ipinconnectioninterface.htm"><B>IPinConnection</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=46%>Output Pin Media Types</TD>
+<TD width=54%>Not applicable.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=46%>Output Pin Interfaces</TD>
+<TD width=54%>Not applicable.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=46%>Filter CLSID</TD>
+<TD width=54%>CLSID_VideoRenderer</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=46%>Property Page CLSID</TD>
+<TD width=54%>No property page.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=46%>Executable</TD>
+<TD width=54%>quartz.dll</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=46%><A HREF="merit.htm">Merit</A></TD>
+<TD width=54%>Windows 98, Me, NT, 2000: MERIT_PREFERRED
+<P>Windows XP Home Edition and Windows XP Professional: MERIT_UNLIKELY</P>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=46%><A HREF="directshowfiltercategories.htm">Filter Category</A></TD>
+<TD width=54%>CLSID_LegacyAmFilterCategory</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The following remarks are intended for filter developers:</P>
+
+<P>The Video Renderer accepts YUV formats if the video graphics card supports YUV overlay surfaces. When it first connects to the upstream filter, however, the Video Renderer requires an RGB format that matches the color depth of the current monitor settings. For example, if the current display setting is 24-bit color, the upstream filter must be able to provide 24-bit RGB video. When the filter graph switches to a runing state, the Video Renderer negotiates a dynamic format change to the appropriate YUV color space. </P>
+
+<P>By connecting with an RGB type, the Video Renderer ensures that it can use GDI in case DirectDraw is not available. It will switch to GDI if another application is using the video memory, if the video rectangle straddles two monitors on a multi-monitor system, or if the video rectangle is completely obscured by another window.</P>
+
+<P>To negotiate a format change, the Video Renderer calls <A HREF="ipinqueryaccept.htm"><B>IPin::QueryAccept</B></A> with the new media type. If the upstream filter returns S_OK, the Video Renderer attaches the new media to the next sample. The upstream filter should call <A HREF="imediasamplegetmediatype.htm"><B>IMediaSample::GetMediaType</B></A> on each sample. If <B>GetMediaType</B> returns a non-NULL value, it indicates a format change, and the upstream filter should respond by switching output types. (Do not switch types in the <B>QueryAccept</B> method.) The upstream filter should accept at least the major RGB types, and ideally should support the common YUV types. During streaming, the Video Renderer might switch back and forth between YUV and RGB types any number of times. The Video Renderer does not accept dynamic format changes initiated by the upstream filter. </P>
+
+<P>When the Video Renderer draws to a DirectDraw overlay surface, it allocates a single buffer for its input pin. If the upstream filter attempts to force a connection using multiple buffers, the Video Renderer will be unable to use the overlay surface.</P>
+
+</BODY>
+</HTML>

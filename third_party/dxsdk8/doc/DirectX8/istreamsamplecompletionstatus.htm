@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IStreamSample::CompletionStatus</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="istreamsamplecompletionstatus"></A><SUP></SUP>IStreamSample::CompletionStatus</H3>
+
+<P>Retrieves the status of the current sample's latest asynchronous update. If the update isn't complete, you can force it to complete. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT CompletionStatus(</B>
+  <B>DWORD</B> <I>dwFlags</I>,
+  <B>DWORD</B> <I>dwMilliseconds</I>
+  );
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwFlags </I></P>
+
+<P class=indent>[in] Value that specifies whether to forcibly complete the update. This value is a combination of one or more of the following flags. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>COMPSTAT_NOUPDATEOK (0x01) </TD>
+<TD width=50%>Force the update to complete as soon as possible, even if the sample update isn't yet complete. If the sample is updating and you didn't set the COMPSTAT_WAIT flag, the method returns MS_S_PENDING. If the sample is waiting to be updated, this method removes it from the queue and returns MS_S_NOTUPDATED. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>COMPSTAT_WAIT (0x02) </TD>
+<TD width=50%>Wait until the sample finishes updating before returning from this method. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>COMPSTAT_ABORT (0x04) </TD>
+<TD width=50%>Forces the update to complete, even if it's currently updating. This leaves the sample data in an undefined state. Combine this value with the COMPSTAT_WAITFORCOMPLETION flag to ensure that the update canceled. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><I>dwMilliseconds </I></P>
+
+<P class=indent>[in] If the <I>dwFlags</I> parameter is COMPSTAT_WAIT, this value is the number of milliseconds to wait for the update to complete. Specify INFINITE to indicate that you want to wait until the sample updates before this call returns. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the following values. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_ABORT </TD>
+<TD width=50%>The update aborted. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>MS_S_ENDOFSTREAM </TD>
+<TD width=50%>The sample wasn't updated because it reached the end of the stream. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>MS_S_NOUPDATE </TD>
+<TD width=50%>The update was forcibly completed; the sample was not updated by the stream. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>MS_S_PENDING </TD>
+<TD width=50%>An asynchronous update is pending. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Success. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="istreamsampleinterface.htm"><B>IStreamSample</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

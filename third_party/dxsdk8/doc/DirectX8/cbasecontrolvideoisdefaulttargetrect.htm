@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseControlVideo::IsDefaultTargetRect</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasecontrolvideoisdefaulttargetrect"></A><SUP></SUP>CBaseControlVideo::IsDefaultTargetRect</H3>
+
+<P>The <B>IsDefaultTargetRect</B> method determines if the renderer is using the default target rectangle (pure virtual). </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>virtual HRESULT IsDefaultTargetRect(void) PURE;
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if the renderer is using the default target; otherwise, returns S_FALSE. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This member function must be implemented in the derived class. It is called by the <A HREF="cbasecontrolvideoisusingdefaultdestination.htm"><B>CBaseControlVideo::IsUsingDefaultDestination</B></A> member function. </P>
+
+<P>The following example demonstrates an implementation of this function in a derived class. </P>
+
+<PRE class=syntax><CODE>// Return S_OK if using the default target; otherwise, S_FALSE.
+HRESULT CVideoText::IsDefaultTargetRect()
+{
+    RECT TargetRect;
+
+    VIDEOINFO *pVideoInfo = (VIDEOINFO *) m_pRenderer-&gt;m_mtIn.Format();
+    BITMAPINFOHEADER *pHeader = HEADER(pVideoInfo);
+    m_pRenderer-&gt;m_DrawImage.GetTargetRect(&amp;TargetRect);
+
+    // Check the destination that matches the initial client area.
+
+    if (TargetRect.left != 0 || TargetRect.top != 0 ||
+            TargetRect.right != m_Size.cx ||
+                TargetRect.bottom != m_Size.cy) {
+                    return S_FALSE;
+    }
+    return S_OK;
+}
+</CODE></PRE>
+
+<P>In this example, CVideoText is a class derived from <A HREF="cbasecontrolvideoclass.htm"><B>CBaseControlVideo</B></A>, m_pRenderer holds an object of a class derived from <A HREF="cbasevideorendererclass.htm"><B>CBaseVideoRenderer</B></A>, and the m_DrawImage data member, defined in the derived class, holds a <A HREF="cdrawimageclass.htm"><B>CDrawImage</B></A> object. The m_mtIn data member, also defined in the derived class, holds a <A HREF="cmediatypeclass.htm"><B>CMediaType</B></A> object with media type of the input pin. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasecontrolvideoclass.htm"><B>CBaseControlVideo</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

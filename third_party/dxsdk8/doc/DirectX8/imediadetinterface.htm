@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaDet Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="imediadetinterface"></A><SUP></SUP>IMediaDet Interface</H1>
+
+<P>The <B>IMediaDet</B> interface retrieves information about a media file, such as the number of streams, and the media type, duration, and frame rate of each stream. It also contains methods for retrieving poster frames from a video stream. </P>
+
+<P>The <A HREF="mediadetector.htm">Media Detector (MediaDet)</A> object exposes this interface. </P>
+
+<P>To obtain information about a file using this interface, perform the following steps:
+
+<OL>
+	<LI>Create an instance of the Media Detector by calling <B>CoCreateInstance</B>. The class ID is CLSID_MediaDet.</LI>
+
+	<LI>Call <A HREF="imediadetput_filename.htm"><B>IMediaDet::put</B>_<B>Filename</B></A> to specify the name of the source file. (Alternatively, call <A HREF="imediadetput_filter.htm"><B>IMediaDet::put_Filter</B></A>.)</LI>
+
+	<LI>Call <A HREF="imediadetget_outputstreams.htm"><B>IMediaDet::get</B>_<B>OutputStreams</B></A> to obtain the number of output streams in the source.</LI>
+
+	<LI>Call <A HREF="imediadetput_currentstream.htm"><B>IMediaDet::put</B>_<B>CurrentStream</B></A> to specify a particular stream.</LI>
+
+	<LI>Call any of the following methods: <A HREF="imediadetget_streamtype.htm"><B>IMediaDet::get</B>_<B>StreamType</B></A>, <A HREF="imediadetget_streammediatype.htm"><B>IMediaDet::get</B>_<B>StreamMediaType</B></A>, <A HREF="imediadetget_streamlength.htm"><B>IMediaDet::get</B>_<B>StreamLength</B></A>, or <A HREF="imediadetget_framerate.htm"><B>IMediaDet::get</B>_<B>FrameRate</B></A>.</LI>
+</OL>
+
+<P>To retrieve poster frames, call <A HREF="imediadetgetbitmapbits.htm"><B>IMediaDet::GetBitmapBits</B></A> or <A HREF="imediadetwritebitmapbits.htm"><B>IMediaDet::WriteBitmapBits</B></A>. Alternatively, call <A HREF="imediadetenterbitmapgrabmode.htm"><B>IMediaDet::EnterBitmapGrabMode</B></A> and then <A HREF="imediadetgetsamplegrabber.htm"><B>IMediaDet::GetSampleGrabber</B></A> to obtain a pointer to the <A HREF="isamplegrabberinterface.htm"><B>ISampleGrabber</B></A> interface. All three of these methods put the media detector into a new mode, called <I>bitmap grab mode</I>. The informational methods described previously do not work in this mode. Therefore, obtain any information you need before retrieving poster frames, or else create new instances of the media detector for each stream.</P>
+
+<P>The <B>IMediaDet</B> interface does not support <A HREF="videoinfoheader2structure.htm"><B>VIDEOINFOHEADER2</B></A> formats, so you cannot use this interface to get interlaced fields or information about interlacing. Also, if the upstream decoder supports only <B>VIDEOINFOHEADER2</B>, you cannot use <B>IMediaDet</B>. This might be the case with an MPEG-2 decoder, for example.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent>Requires Qedit.h.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IMediaDet</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetenterbitmapgrabmode.htm"><B>EnterBitmapGrabMode</B></A></TD>
+<TD width=50%>Switches the media detector to bitmap grab mode and seeks the filter graph to a specified time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetget_currentstream.htm"><B>get_CurrentStream</B></A></TD>
+<TD width=50%>Retrieves the stream number currently used by the media detector.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetget_filename.htm"><B>get_Filename</B></A></TD>
+<TD width=50%>Retrieves the name of the source file currently used by the media detector.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetget_filter.htm"><B>get_Filter</B></A></TD>
+<TD width=50%>Retrieves a pointer to the source filter currently used by the media detector.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetget_framerate.htm"><B>get_FrameRate</B></A></TD>
+<TD width=50%>Retrieves the frame rate of the current stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetget_outputstreams.htm"><B>get_OutputStreams</B></A></TD>
+<TD width=50%>Retrieves the number of output streams contained in the media source.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetget_streamlength.htm"><B>get_StreamLength</B></A></TD>
+<TD width=50%>Retrieves the duration of the current stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetget_streammediatype.htm"><B>get_StreamMediaType</B></A></TD>
+<TD width=50%>Retrieves the media type of the current stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetget_streamtype.htm"><B>get_StreamType</B></A></TD>
+<TD width=50%>Retrieves the globally unique identifier (GUID) for the media type of the current stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetget_streamtypeb.htm"><B>get_StreamTypeB</B></A></TD>
+<TD width=50%>Retrieves a string representing the GUID of the media type for the current stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetgetbitmapbits.htm"><B>GetBitmapBits</B></A></TD>
+<TD width=50%>Retrieves a poster frame at the specified media time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetgetsamplegrabber.htm"><B>GetSampleGrabber</B></A></TD>
+<TD width=50%>Retrieves a pointer to the <A HREF="isamplegrabberinterface.htm"><B>ISampleGrabber</B></A> interface.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetput_currentstream.htm"><B>put_CurrentStream</B></A></TD>
+<TD width=50%>Specifies the stream number for the media detector to use.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetput_filename.htm"><B>put_Filename</B></A></TD>
+<TD width=50%>Specifies the name of the source file for the media detector to use.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetput_filter.htm"><B>put_Filter</B></A></TD>
+<TD width=50%>Specifies a source filter for the media detector to use.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediadetwritebitmapbits.htm"><B>WriteBitmapBits</B></A></TD>
+<TD width=50%>Retrieves a poster frame at the specified media time and writes it to a file.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

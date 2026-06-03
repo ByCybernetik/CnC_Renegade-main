@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseFilter::m_pLock</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasefilterm_plock"></A><SUP></SUP>CBaseFilter::m_pLock</H3>
+
+<P>Pointer to a critical section that is used to serialize state changes.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>CCritSec *m_pLock;
+</CODE></B></PRE>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This variable is initialized in the class constructor; see <A HREF="cbasefiltercbasefilter.htm"><B>CBaseFilter::CBaseFilter</B></A>.</P>
+
+<P>Hold this critical section during state transitions, or when a method accesses the state over several operations. The base class holds the critical section in the following methods:
+
+<UL type=disc>
+	<LI><A HREF="cbasefilterfindpin.htm"><B>CBaseFilter::FindPin</B></A></LI>
+
+	<LI><A HREF="cbasefiltergetsyncsource.htm"><B>CBaseFilter::GetSyncSource</B></A></LI>
+
+	<LI><A HREF="cbasefilterjoinfiltergraph.htm"><B>CBaseFilter::JoinFilterGraph</B></A></LI>
+
+	<LI><A HREF="cbasefilterisactive.htm"><B>CBaseFilter::IsActive</B></A></LI>
+
+	<LI><A HREF="cbasefiltersetsyncsource.htm"><B>CBaseFilter::SetSyncSource</B></A></LI>
+
+	<LI><A HREF="cbasefilterpause.htm"><B>CBaseFilter::Pause</B></A></LI>
+
+	<LI><A HREF="cbasefilterrun.htm"><B>CBaseFilter::Run</B></A></LI>
+
+	<LI><A HREF="cbasefilterstop.htm"><B>CBaseFilter::Stop</B></A></LI>
+</UL>
+
+<P>Do <I>not</I> hold this critical section during streaming operations (that is, when delivering samples to a downstream filter). Serialize streaming operations using a different critical section. Otherwise, it can cause deadlock. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasefilterclass.htm"><B>CBaseFilter</B> Class</A> </LI>
+
+	<LI><A HREF="threadsandcriticalsections.htm">Threads and Critical Sections</A></LI>
+</UL>
+
+</BODY>
+</HTML>

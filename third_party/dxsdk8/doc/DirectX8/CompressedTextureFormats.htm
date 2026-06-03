@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Compressed Texture Formats</TITLE>
+<META NAME="MS-HAID" CONTENT="compressed_texture_formats_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="compressed_texture_formats_graphics"></A>Compressed Texture Formats</H4>
+
+<P>This section contains information on the internal organization of compressed texture formats. You do not need these details to use compressed textures, because you can use Direct3DX functions for conversion to and from compressed formats. However, this information is useful if you want to operate on compressed surface data directly.</P>
+
+<P>Microsoft&reg; Direct3D&reg; uses a compression format that divides texture maps into 4&times;4 texel blocks. If the texture contains no transparency&mdash;is opaque&mdash;or if the transparency is specified by a 1-bit alpha, an 8-byte block represents the texture map block. If the texture map does contain transparent texels, using an alpha channel, a 16-byte block represents it.</P>
+
+<UL>
+	<LI><A HREF="alphatextures.htm">Opaque and One-Bit Alpha Textures</A></LI>
+
+	<LI><A HREF="textureWithAlphaChannels.htm">Textures with Alpha Channels</A></LI>
+</UL>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Any single texture must specify that its data is stored as 64 or 128 bits per group of 16 texels. If 64-bit blocks&mdash;that is, format DXT1&mdash;are used for the texture, it is possible to mix the opaque and 1-bit alpha formats on a per-block basis within the same texture. In other words, the comparison of the unsigned integer magnitude of color_0 and color_1 is performed uniquely for each block of 16 texels. </P>
+
+<P class=note>When 128-bit blocks are used, the alpha channel must be specified in either explicit (format DXT2 or DXT3) or interpolated mode (format DXT4 or DXT5) for the entire texture. As with color, once interpolated mode is selected, either eight interpolated alphas or six interpolated alphas mode can be used on a block-by-block basis. Again the magnitude comparison of alpha_0 and alpha_1 is done uniquely on a block-by-block basis.</P>
+
+<P class=note>The pitch for DXTn formats is different from what was returned in DirectX 7. It now refers the pitch of a row of blocks. For example, if you have a width of 16, then you will have a pitch of four blocks (4*8 for DXT1, 4*16 for DXT2-5). </P>
+
+</BODY>
+</HTML>

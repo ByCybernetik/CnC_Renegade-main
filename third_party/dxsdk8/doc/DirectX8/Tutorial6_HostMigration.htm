@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Tutorial 6: Handling Host Migration</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_tutorial6_play"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0">
+
+<TABLE CLASS="buttonbarshade" CELLSPACING=0>
+<TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+
+
+<h2><A NAME="_dx_tutorial6_play"></A>Tutorial 6: Handling Host Migration</h2>
+<p>A peer-to-peer session must have a host. This tutorial extends Tutorial 5 and discusses how to handle the situation that occurs when the host leaves the session. The complete sample code for this tutorial is included with the Microsoft&reg; DirectX&reg; software development kit (SDK) and can be found at (SDK root)\Samples\Multimedia\DirectPlay\Tutorials\Tut02_HostMigration.</p>
+
+<ul>
+<li><a href="#Users_Guide">User's Guide</a></li>
+<li><a href="#Host_Migration">Host Migration</a></li>
+<li><a href="#Terminating_the_Application">Terminating the Application</a></li>
+</ul>
+
+<p>Refer to the preceding tutorials for a discussion of the initial steps in the process:</p>
+<ul>
+<li><a href="Tutorial1_EnumerateSP.htm">Tutorial 1: Creating a DirectPlay Object and Enumerating Service Providers</a></li>
+<li><a href="Tutorial2_Host.htm">Tutorial 2: Hosting a Session</a></li>
+<li><a href="Tutorial3_EnumerateHosts.htm">Tutorial 3: Enumerating Hosted Sessions</a></li>
+<li><a href="Tutorial4_Connect.htm">Tutorial 4: Connecting to a Session</a></li>
+<li><a href="Tutorial5_Send.htm">Tutorial 5: Sending Messages to Other Peers</a></li>
+</ul>
+
+<p><B>Note</B>&nbsp;&nbsp;The error handling code for the examples in this document has been deleted for clarity. See the tutorial sample for a complete version of the code.</p>
+
+<h3><a name="Users_Guide">User's Guide</a></h3>
+<p>When you run this tutorial sample, a Microsoft&reg; MS-DOS&reg; command window opens and you have the choice to either Host or Connect.</p>  
+
+<p>If you choose Host, do the following:</p>
+<ol>
+<li>Enter a session name. A message prints on the screen telling you that you are "currently hosting."</li>
+<li>Choose to Send or Exit. If you choose Send, you will be prompted to enter a text string.
+If you choose Exit, the session ends.</li>
+</ol>
+
+<p> If you choose Connect, do the following:</p>
+<ol>
+<li>Enter an IP address. If a session is found at that address, you will be connected. If the address does not exist or if no session is found at the address, the application prints error messages.</li>  
+<li>Once connected, choose Send or Exit. If you choose Send, you are prompted to enter a text string. If you choose Exit, the session ends. </li>
+</ol> 
+
+<p>You can run this sample twice&mdash;once to host a session and once to connect.  When connecting, enter your computer's IP address.  Once connected, you can send messages between the host and the client applications.  To test host migration, close the host application.  The client application is notified that it is the new host. </p>
+
+<h3><a name="Host_Migration">Host Migration</a></h3>	
+
+<p>In a peer-to-peer game, there is nothing to prevent the session host from leaving before the game is finished. This situation typically occurs when the player decides to leave the game but might also result from a network problem that disconnects the player. Because a game must have a host, there are two possible ways to deal with this problem: stop the game, or choose a new host. The process of choosing a new host in the middle of a game is referred to as "host migration."</p>
+			
+<p>When a session host initially advertises a session, it must choose whether to allow host migration. If host migration is not allowed, the game terminates when the host leaves. To enable host migration in a session, the original session host must set the DPNSESSION_MIGRATE_HOST flag in the <b>dwFlag</b> member of the <a href="../CPP_Ref/Structs/dpn_application_desc.htm">DPN_APPLICATION_DESC</a> structure that is passed to the <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_host.htm">IDirectPlay8Peer::Host</a>. See <a href="Tutorial2_Host.htm">Tutorial 2: Hosting a Session</a> for more discussion of how to host a session.</p>
+
+<p>If host migration is enabled, the host can still force the session to terminate by calling the <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_terminatesession.htm">IDirectPlay8Peer::TerminateSession</a> method. Otherwise, DirectPlay selects a new session host.  When the host migrates, each remaining member's DirectPlay message handler receives a <a href="../CPP_Ref/Messages/dpn_msgid_host_migrate.htm">DPN_MSGID_HOST_MIGRATE</a> message. The associated structure includes the identifier of the new host, which may be any remaining player in the session including you.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to handle <b>DPN_MSGID_HOST_MIGRATE</b>.</p>
+    
+<pre>
+HRESULT WINAPI DirectPlayMessageHandler(void *pvContext, DWORD dwMsgId, void *pMsgBuffer)
+{
+switch( dwMsgId )
+{
+.
+.
+.
+  case DPN_MSGID_HOST_MIGRATE:
+        {
+            PDPNMSG_HOST_MIGRATE    pHostMigrateMsg;
+
+            pHostMigrateMsg = (PDPNMSG_HOST_MIGRATE) pMsgBuffer;
+
+            // See if we are the new host
+            if( pHostMigrateMsg->dpnidNewHost == g_dpnidLocalPlayer)
+                //You are the New Host;
+            else
+                //The new host is pHostMigrateMsg->dpnidNewHost
+
+            break;
+       }
+}
+}
+
+</pre>
+		  
+<h3><a name="Terminating_the_Application">Terminating the Application</a></h3>
+
+<P>If a DirectPlay peer object was successfully initialized, you should first close the object by calling <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_close.htm">IDirectPlay8Peer::Close</a>; then release all active objects and terminate the application. See Tutorial 1 for further discussion.</p>
+
+</body>
+</html>

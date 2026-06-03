@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Multithreading Issues</TITLE>
+<META NAME="MS-HAID" CONTENT="multithreading_issues_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Tips">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="multithreading_issues_graphics"></A>Multithreading Issues</H2>
+
+<devlang value="cpp">
+<P>Full-screen Microsoft&reg; Direct3D&reg; applications provide a window handle to the Direct3D run time. The window is hooked by the run time. This means that all messages passed to the application's window message procedure have first been examined by the Direct3D run time's own message-handling procedure. </P>
+
+<P>Display mode changes are affected by support routines built into the underlying operating system. When mode changes occur, the system broadcasts several messages to all applications. In Direct3D applications, the messages are received on the window procedure thread, which is not necessarily the same thread that called <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/reset.htm"><B>IDirect3DDevice8::Reset</B></A> or <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3D8/createdevice.htm"><B>IDirect3D8::CreateDevice</B></A> (or the final <A HREF="../../../../intro/programcpp/com/iunknown_release.htm"><B>IUnknown::Release</B></A> of <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/idirect3ddevice8.htm"><B>IDirect3DDevice8</B></A>, which can cause a display mode change). The Direct3D run time maintains several critical sections internally. Because at least one of these critical sections is held across the mode switch caused by <B>Reset</B> or <B>CreateDevice</B>, these critical sections are still held when the application receives the mode-change related window messages. </P>
+
+<P>This design has some implications for multithreaded applications. In particular, an application must be sure to strongly segregate its window message handling threads from its Direct3D threads. An application that causes a mode change on one thread but makes Direct3D calls on a different thread in its window procedure is in danger of deadlock.</P>
+
+<P>For these reasons, Direct3D is designed so that the methods <B>Reset</B>, <B>CreateDevice</B>, <B>TestCoorperativeLevel</B>, or the final <B>Release</B> of <B>IDirect3DDevice8</B> can only be called from the same thread that handles window messages.</P>
+</devlang>
+
+</BODY>
+</HTML>

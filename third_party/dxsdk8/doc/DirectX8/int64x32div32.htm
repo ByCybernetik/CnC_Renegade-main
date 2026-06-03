@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Int64x32Div32</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="int64x32div32"></A><SUP></SUP>Int64x32Div32</H3>
+
+<P>The <B>Int64x32Div32 </B>function implements the formula <CODE>((a*b)+rnd)/c</CODE> where <I>a</I> is a 64-bit value and <I>b</I>, <I>c</I>, and <I>rnd</I> are 32-bit values.</P>
+
+<P>Time stamps and seek times are 64-bit values, so this function is useful for performing conversions on 32-bit systems. For example, in MPEG-1 the system clock reference is 90-kHz, or 90,000 ticks per second. The formula to convert this to reference time (100-nanosecond units) is </P>
+
+<PRE class=syntax><CODE>(timestamp * 1000) / 9
+</CODE></PRE>
+
+<P>which can be calculated as <CODE>Int64x32Div32(</CODE>timestamp<CODE>, 1000, 9, 0)</CODE>. Use the <I>rnd</I> parameter as a rounding factor. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>LONGLONG WINAPI Int64x32Div32(
+</B>&nbsp;&nbsp;<B>LONGLONG</B> <I>a</I>,
+&nbsp;&nbsp;<B>LONG</B> <I>b</I>,
+&nbsp;&nbsp;<B>LONG</B> <I>c</I>,
+&nbsp;&nbsp;<B>LONG</B> <I>rnd</I>
+<B>);</B>
+
+</CODE></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns either the (a * b + rnd)/c calculation or one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>0x7FFFFFFFFFFFFFFF </TD>
+<TD width=50%>Overflow occurred because the result is too large (positive). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x8000000000000000 </TD>
+<TD width=50%>Overflow occurred because the result is too large (negative). </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Rounding on the division is toward zero. Division by zero is counted as an overflow condition. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="miscellaneoushelperfunctions.htm">Miscellaneous Helper Functions</A> </LI>
+
+	<LI><A HREF="llmuldiv.htm"><B>llMulDiv</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Adding Frames and Animations</TITLE>
+<META NAME="MS-HAID" CONTENT="adding_frames_and_animations_graphicsxof"></META>
+<META NAME="MS-HKWD" CONTENT="X Files">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="adding_frames_and_animations_graphicsxof"></A>Adding Frames and Animations</H4>
+
+<P>This section shows how to add frames and animations to a simple cube.</P> 
+
+<H4><A NAME="working_with_frames_graphicsxof"></A>Working with Frames</H4>
+
+<P>A frame is expected to take the following structure.</P>
+
+<PRE>Frame Aframe {        // The frame name is chosen for convenience.
+FrameTransformMatrix {
+...transform data...
+}
+[ Meshes ] and/or [ More frames]
+}
+</PRE>
+
+<P>Place the defined cube mesh inside a frame with an identity transform. Then apply an animation to this frame. </P>
+
+<PRE>Frame CubeFrame {
+FrameTransformMatrix {
+1.000000, 0.000000, 0.000000, 0.000000,
+0.000000, 1.000000, 0.000000, 0.000000,
+0.000000, 0.000000, 1.000000, 0.000000,
+0.000000, 0.000000, 0.000000, 1.000000;;
+}
+{CubeMesh}        // You could have the mesh inline, but this 
+                  // uses an object reference instead.
+}
+</PRE>
+
+<H4><A NAME="working_with_animationsets_and_animations_graphicsxof"></A>Working with AnimationSets and Animations</H4>
+
+<P>An animation is defined by a set of keys. A key is a time value associated with a scaling operation, an orientation, or a position. </P>
+
+<PRE>Animation Animation0 {        // The name is chosen for convenience.
+{ Frame that it applies to&amp;em;normally a reference }
+AnimationKey {
+...animation key data...
+}
+{ ...more animation keys... }
+}
+</PRE>
+
+<P>Animations are then grouped into AnimationSets:</P>
+
+<PRE>AnimationSet AnimationSet0 { // The name is chosen for convenience.
+{ an animation&mdash;could be inline or a reference }
+{ ... more animations ... } 
+} 
+</PRE>
+
+<P>Now take the cube through an animation. </P>
+
+<PRE>AnimationSet AnimationSet0 {
+Animation Animation0 {
+{CubeFrame}    // Use the frame containing the cube.
+AnimationKey {
+2;             // Position keys
+9;             // 9 keys
+10; 3; -100.000000, 0.000000, 0.000000;;,
+20; 3; -75.000000, 0.000000, 0.000000;;,
+30; 3; -50.000000, 0.000000, 0.000000;;,
+40; 3; -25.500000, 0.000000, 0.000000;;,
+50; 3; 0.000000, 0.000000, 0.000000;;,
+60; 3; 25.500000, 0.000000, 0.000000;;,
+70; 3; 50.000000, 0.000000, 0.000000;;,
+80; 3; 75.500000, 0.000000, 0.000000;;,
+90; 3; 100.000000, 0.000000, 0.000000;;;
+}
+}
+}
+</PRE>
+
+<P>For more information, see the <A HREF="../../../../../Reference/FileFormat/Templates/animation.htm"><B>Animation</B></A> and <A HREF="../../../../../Reference/FileFormat/Templates/animationset.htm"><B>AnimationSet</B></A> templates.</P>
+
+</BODY>
+</HTML>

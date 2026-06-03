@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Write a Transform Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="writeatransformfilter"></A><SUP></SUP>Write a Transform Filter</H3>
+
+<P>Writing a transform filter can be broken into the following discrete steps: 
+
+<OL>
+	<LI>Determine which base classes to use and derive the filter class (and pin classes, if necessary) from the base classes. 
+<P class=tl>In this step, create the header or headers for your filter. In many cases, you can use the transform base classes, derive your class from the correct transform filter class, and override a few member functions. In other cases, you can use the more generic base classes. These classes implement most of the connection and negotiation mechanism; but these classes also allow more flexibility at the cost of overriding more member functions. </P></LI>
+
+	<LI>Add the code necessary to instantiate the filter. 
+<P class=tl>This step requires adding a static <B>CreateInstance</B> member function to your derived class and also a global array that contains the name of the filter, a CLSID, and a pointer to that member function. </P></LI>
+
+	<LI>Add a <B>NonDelegatingQueryInterface</B> member function to pass out any unique interfaces in your filter. 
+<P class=tl>This step addresses the Component Object Model (COM) aspects of implementing interfaces, other than those in the base classes. </P></LI>
+
+	<LI>Override the appropriate base class member functions. 
+<P class=tl>This includes writing the transform function that is unique to your filter and overriding a few member functions that are necessary for the connection process, such as setting the allocator size or providing media types. </P></LI>
+</OL>
+
+</BODY>
+</HTML>

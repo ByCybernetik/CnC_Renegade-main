@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DLL Functions</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="dllfunctions"></A><SUP></SUP>DLL Functions</H3>
+
+<P>A DLL must implement the following functions so that it can be registered, unregistered, and loaded into memory.
+
+<UL type=disc>
+	<LI><B>DllMain:</B> The DLL entry point. The name <B>DllMain</B> is a placeholder for the library-defined function name. The DirectShow implementation uses the name <B>DllEntryPoint</B>. For more information, see the Platform SDK.</LI>
+
+	<LI><B>DllGetClassObject:</B> Creates a class factory instance. Described in the previous sections.</LI>
+
+	<LI><B>DllCanUnloadNow:</B> Queries whether the DLL can safely be unloaded.</LI>
+
+	<LI><B>DllRegisterServer:</B> Creates registry entries for the DLL.</LI>
+
+	<LI><B>DllUnregisterServer:</B> Removes registry entries for the DLL.</LI>
+</UL>
+
+<P>Of these, the first three are implemented by DirectShow. If your factory template provides an initialization function in the <B>m_lpfnInit</B> member variable, that function is called from inside the DLL entry-point function. For more information on when the system calls the DLL entry-point function, see <B>DllMain</B> in the Platform SDK.</P>
+
+<P>You must implement <B>DllRegisterServer</B> and <B>DllUnregisterServer</B>, but DirectShow provides a function named <A HREF="amoviedllregisterserver2.htm"><B>AMovieDllRegisterServer2</B></A> that does the necessary work. Your component can simply wrap this function, as shown in the following example:</P>
+
+<PRE class=syntax><CODE>STDAPI DllRegisterServer()
+{
+    return AMovieDllRegisterServer2( TRUE );
+}
+
+STDAPI DllUnregisterServer()
+{
+    return AMovieDllRegisterServer2( FALSE );
+}
+</CODE></PRE>
+
+<P>However, within <B>DllRegisterServer</B> and <B>DllUnregisterServer</B> you can customize the registration process as needed. If your DLL contains a filter, you might need to do some additional work. For more information, see <A HREF="howtoregisterdirectshowfilters.htm">How to Register DirectShow Filters</A>.</P>
+
+<P>In your module-definition (.def) file, export all the DLL functions except for the entry-point function. The following is an example .def file:</P>
+
+<PRE class=syntax><CODE>EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE
+    DllRegisterServer PRIVATE
+    DllUnregisterServer PRIVATE
+</CODE></PRE>
+
+<P>You can register the DLL using the Regsvr32.exe utility.</P>
+
+</BODY>
+</HTML>

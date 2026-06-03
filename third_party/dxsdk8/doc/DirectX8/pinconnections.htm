@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Pin Connections</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="pinconnections"></A><SUP></SUP>Pin Connections</H3>
+
+<P>Filters connect at their pins, through the <A HREF="ipininterface.htm"><B>IPin</B></A> interface. Output pins connect to input pins. Each pin connection has a media type, described by the <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure. </P>
+
+<P>An application connects filters by calling methods on the Filter Graph Manager, never by calling methods on the filters or pins themselves. The application can directly specify which filters to connect, by calling the <A HREF="ifiltergraphconnectdirect.htm"><B>IFilterGraph::ConnectDirect</B></A> or <A HREF="igraphbuilderconnect.htm"><B>IGraphBuilder::Connect</B></A> method; or it can connect filters indirectly, using a graph-building method such as <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A>.</P>
+
+<P>For the connection to succeed, both filters must be in the filter graph. The application can add a filter to the graph by calling the <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A> method. The Filter Graph Manager may add filters to the graph, as well. When a filter is added, the Filter Graph Manager calls the filter's <A HREF="ibasefilterjoinfiltergraph.htm"><B>IBaseFilter::JoinFilterGraph</B></A> method to notify the filter.</P>
+
+<P>The general outline of the connection process is the following:
+
+<OL>
+	<LI>The Filter Graph Manager calls <A HREF="ipinconnect.htm"><B>IPin::Connect</B></A> on the output pin, passing a pointer to the input pin.</LI>
+
+	<LI>If the output pin accepts the connection, it calls <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A> on the input pin.</LI>
+
+	<LI>If the input pin also accepts the connection, the connection attempt succeeds and the pins are connected.</LI>
+</OL>
+
+<P>Some pins can be disconnected and reconnected while the filter is active. This type of reconnection is called a <I>dynamic</I> reconnection. For more information, see <A HREF="dynamicgraphbuilding.htm">Dynamic Graph Building</A>. However, most filters do not support dynamic reconnection.</P>
+
+<P>Filters are usually connected in downstream order&#0151;in other words, the filter's input pins are connected before its output pins. A filter should always support this order of connection. Some filters also support connections in the opposite order&#0151;output pins first, followed by input pins. For example, it might be possible to connect a MUX filter's output pin to the file-writer filter, before connecting the MUX filter's input pins.</P>
+
+<P>When a pin's <B>Connect</B> or <B>ReceiveConnection</B> method is called, the pin must verify that it can support the connection. The details depend on the particular filter. The most common tasks include the following:
+
+<UL type=disc>
+	<LI>Check that the media type is acceptable</LI>
+
+	<LI>Negotiate an allocator</LI>
+
+	<LI>Query the other pin for required interfaces.</LI>
+</UL>
+
+</BODY>
+</HTML>

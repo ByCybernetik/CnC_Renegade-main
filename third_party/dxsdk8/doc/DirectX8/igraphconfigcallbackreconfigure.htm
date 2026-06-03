@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IGraphConfigCallback::Reconfigure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="igraphconfigcallbackreconfigure"></A><SUP></SUP>IGraphConfigCallback::Reconfigure</H3>
+
+<P>The <B>Reconfigure</B> method is a callback method passed to <A HREF="igraphconfigreconfigure.htm"><B>IGraphConfig::Reconfigure</B></A>. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Reconfigure(
+</B>  <B>PVOID</B> <I>pvContext</I><B>,</B>
+  <B>DWORD</B> <I>dwFlags</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pvContext</I></P>
+
+<P class=indent>Value passed in the <B>IGraphConfig::Reconfigure</B> method's <I>pvContext</I> parameter.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>Value passed in the <B>IGraphConfig::Reconfigure</B> method's <I>dwFlags</I> parameter.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. Otherwise, returns an <B>HRESULT</B> value indicating the cause of the error.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If your application or filter calls <B>IGraphConfig::Reconfigure</B>, you must implement this method and pass it as a callback. The <B>IGraphConfig::Reconfigure</B> method obtains a lock on the filter graph before calling your <B>Reconfigure</B> method. Your method then handles all the other details of dynamic graph building.</P>
+
+<P>If this method succeeds, <B>IGraphConfig::Reconfigure</B> tries to put all the filters in the graph back into a running state. If the method fails, <B>IGraphConfig::Reconfigure</B> returns whatever error code this method returned.</P>
+
+<P>This method allows for specialized graph rebuilding. For a more straightforward approach to dynamic graph building, see <A HREF="igraphconfigreconnect.htm"><B>IGraphConfig::Reconnect</B></A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="igraphconfigcallbackinterface.htm"><B>IGraphConfigCallback</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

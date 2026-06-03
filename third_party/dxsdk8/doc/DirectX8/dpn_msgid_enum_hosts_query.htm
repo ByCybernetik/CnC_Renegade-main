@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPN_MSGID_ENUM_HOSTS_QUERY</TITLE>
+<META NAME="MS-HAID" CONTENT="dpn_msgid_enum_hosts_query_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpn_msgid_enum_hosts_query_dplay"></A>DPN_MSGID_ENUM_HOSTS_QUERY</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; sends the DPN_MSGID_ENUM_HOSTS_QUERY message to the host's message handler when a peer or client is enumerating the available hosts.</P>
+
+<H1><A NAME="dpnmsg_enum_hosts_query_dplay"></A>DPNMSG_ENUM_HOSTS_QUERY</H1>
+
+<P>The <B>DPNMSG_ENUM_HOSTS_QUERY</B> structure contains information for the DPN_MSGID_ENUM_HOSTS_QUERY system message. </P>
+
+<PRE class=syntax>typedef struct _DPNMSG_ENUM_HOSTS_QUERY{
+    DWORD                dwSize;
+    IDirectPlay8Address* pAddressSender;
+    IDirectPlay8Address* pAddressDevice;
+    PVOID                pvReceivedData;
+    DWORD                dwReceivedDataSize;
+    DWORD                dwMaxResponseDataSize;
+    PVOID                pvResponseData;
+    DWORD                dwResponseDataSize;
+    PVOID                pvResponseContext;
+} DPNMSG_ENUM_HOSTS_QUERY, *PDPNMSG_ENUM_HOSTS_QUERY;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of this structure.</DD>
+
+<DT><B>pAddressSender</B></DT>
+
+<DD>Pointer an <A HREF="../Ifaces/IDirectPlay8Address/idirectplay8address.htm"><B>IDirectPlay8Address</B></A> interface specifying the address of the sender. You must call <B>IDirectPlay8Address::AddRef</B> to increment the interface's reference count. Call <B>IDirectPlay8Address::Release</B> when you no longer need the interface.</DD>
+
+<DT><B>pAddressDevice</B></DT>
+
+<DD>Pointer an <A HREF="../Ifaces/IDirectPlay8Address/idirectplay8address.htm"><B>IDirectPlay8Address</B></A> interface specifying the address of the device. You must call <B>IDirectPlay8Address::AddRef</B> to increment the interface's reference count. Call <B>IDirectPlay8Address::Release</B> when you no longer need the interface.</DD>
+
+<DT><B>pvReceivedData</B></DT>
+
+<DD>Pointer to the data received from the enumeration.</DD>
+
+<DT><B>dwReceivedDataSize</B></DT>
+
+<DD>Size of the data pointed to in the <B>pvReceivedData</B> member.</DD>
+
+<DT><B>dwMaxResponseDataSize</B></DT>
+
+<DD>Maximum allowed size for the enumeration response.</DD>
+
+<DT><B>pvResponseData</B></DT>
+
+<DD>Pointer to the response data from the enumeration. This data must be valid beyond the scope of the callback message handler. It cannot be stack-based. You will receive a <A HREF="dpn_msgid_return_buffer.htm"><B>DPN_MSGID_RETURN_BUFFER</B></A> message when Microsoft&reg; DirectPlay&reg; is finished with this buffer.</DD>
+
+<DT><B>dwResponseDataSize</B></DT>
+
+<DD>Size of the data pointed to in the <B>pvResponseData</B> member.</DD>
+
+<DT><B>pvUserContext</B></DT>
+
+<DD>Pointer to a response context value. This value will be passed to the host's message handler with the <A HREF="dpn_msgid_return_buffer.htm"><B>DPN_MSGID_RETURN_BUFFER</B></A> message as the <B>pvUserContext</B> member of the associated structure.</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DPN_OK.</p>
+<H4>Remarks</H4>
+
+<P>When you respond normally to this query, DirectPlay will send you a <B>DPN_MSGID_RETURN_BUFFER</B> message once the buffer is no longer needed. You can then safely free the buffer.</P>
+
+<P>You can reject the query by returning a value that is not equal to DPN_OK. However, when you reject a query, DirectPlay does not send a reply, does not need a reply buffer, and does not generate a <B>DPN_MSGID_RETURN_BUFFER</B> message.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

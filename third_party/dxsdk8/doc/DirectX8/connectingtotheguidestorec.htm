@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Connecting to the Guide Store (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="connectingtotheguidestorec"></A><SUP></SUP>Connecting to the Guide Store (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>The Guide Store, contained in Mstvgs.dll, is an in-process COM server. Because the Guide Store is single-threaded, COM needs to create an apartment for it. Use <B>CoCreateInstanceEx</B> and request the <A HREF="iguidestoreinterface.htm"><B>IGuideStore</B></A> (IID_IGuideStore) interface.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>There is no special debug version of the DLL.</P>
+
+<P>In the following example code, the application-defined InitGuideStore function initializes COM and opens the Guide Store. Global declarations and directives relevant to the function are also shown.</P>
+
+<PRE class=syntax><CODE>#define _WIN32_WINNT 0x0400    // Required for CoInitializeEx.
+#import &lt;mstvgs.dll&gt; no_namespace
+#include &lt;objbase.h&gt;
+IGuideStore*  g_pGuideStore;
+.
+.
+.
+BOOL InitGuideStore()
+{
+    HRESULT hr;
+ 
+    // Initialize COM.
+    hr = CoInitializeEx(0, COINIT_APARTMENTTHREADED);
+    if (FAILED(hr))
+    {
+        OutputDebugString("COM failed to initialize");
+        return FALSE;  
+    }
+ 
+    // Create the GuideStore object.
+    MULTI_QI arrInterface[1];
+    arrInterface[0].pIID = &amp;__uuidof(IGuideStore);
+    arrInterface[0].pItf = static_cast&lt;IUnknown*&gt; (g_pGuideStore);
+    arrInterface[0].hr = 0;
+    hr = CoCreateInstanceEx(__uuidof(GuideStore),
+                            0,   // No aggregation.
+                            CLSCTX_INPROC_SERVER,
+                            0,   // Create object on local machine.
+                            1,   // Number of MULTI_QI structures.
+                            &amp;arrInterface[0]);
+    if (FAILED(hr))
+    {
+          OutputDebugString("Unable to create the Guide Store object.");
+ 
+        // Shut down COM.
+        CoUninitialize();
+        return FALSE;
+    }
+ 
+    g_pGuideStore = static_cast&lt;IGuideStore*&gt; (arrInterface[0].pItf);
+ 
+  // Open the default database.
+    hr =   g_pGuideStore-&gt;Open(_bstr_t(""));
+    if (FAILED(hr))
+    {
+         OutputDebugString("Unable to open the Guide Store database");
+ 
+         // Shut down COM.
+         CoUninitialize();
+         return FALSE;    
+    }
+    return TRUE;
+}
+</CODE></PRE>
+
+<P>In the example, an empty string is passed to <A HREF="iguidestoreopen.htm"><B>IGuideStore::Open</B></A> to open the default database specified in the registry. If the registry key does not exist, a database named Guidestore.mgs is opened in the default media directory.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="usingtheguidestoreinmultithreadedapplicationsc.htm">Using the Guide Store in Multithreaded Applications (C++)</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

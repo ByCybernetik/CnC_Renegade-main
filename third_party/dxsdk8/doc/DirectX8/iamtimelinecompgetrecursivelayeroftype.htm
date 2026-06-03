@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMTimelineComp::GetRecursiveLayerOfType</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamtimelinecompgetrecursivelayeroftype"></A><SUP></SUP>IAMTimelineComp::GetRecursiveLayerOfType</H3>
+
+<P>The <B>GetRecursiveLayerOfType</B> method performs a depth-first ordering of the virtual tracks contained in this composition, and retrieves the <I>n</I>th virtual track from that ordering.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetRecursiveLayerOfType(
+</B>    <B>IAMTimelineObj</B> <I>**ppVirtualTrack</I><B>,</B>
+    <B>long</B> <I>WhichLayer</I><B>,</B>
+<B>    TIMELINE_MAJOR_TYPE</B> <I>Type</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppVirtualTrack</I></P>
+
+<P class=indent>[out] Address of a pointer that receives the virtual track's <A HREF="iamtimelineobjinterface.htm"><B>IAMTimelineObj</B></A> interface.</P>
+
+<P class=dt><I>WhichLayer</I></P>
+
+<P class=indent>Value that specifies which virtual track to retrieve, indexed from zero.</P>
+
+<P class=dt><I>Type</I></P>
+
+<P class=indent>Member of the <A HREF="timeline_major_typeenumeratedtype.htm"><B>TIMELINE_MAJOR_TYPE</B></A> enumerated type that specifies whether to include tracks in the search.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the following <B>HRESULT</B> values:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>No object of the specified type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Typically, an application will not need to call this method.</P>
+
+<P>If the <I>Type</I> parameter is TIMELINE_MAJOR_TYPE_TRACK, the depth-first ordering includes tracks. If not, it includes only compositions and groups. The object itself is included in the ordering.</P>
+
+<P>For example, in the following arrangement, starting from Composition A, the ordering would be B, C, F, D, E, A.</P>
+
+<P><IMG SRC="composition.gif" ALT="GetRecursiveLayerofType " BORDER=0></P>
+
+<P>If the method succeeds, the <B>IAMTimelineObj</B> interface that it returns has an outstanding reference count. Be sure to release the interface when you are finished using it.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="iamtimelinecompinterface.htm"><B>IAMTimelineComp</B> Interface</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CSeekingPassThru Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cseekingpassthruclass"></A><SUP></SUP>CSeekingPassThru Class</H3>
+
+<P>The <B>CSeekingPassThru</B> class is a helper object that creates <A HREF="cpospassthruclass.htm"><B>CPosPassThru</B></A> and <A HREF="crendererpospassthruclass.htm"><B>CRendererPosPassThru</B></A> objects.</P>
+
+<P>The <A HREF="cpospassthruclass.htm"><B>CPosPassThru</B></A> and <A HREF="crendererpospassthruclass.htm"><B>CRendererPosPassThru</B></A> classes are helper objects that pass seeking commands upstream. The <B>CSeekingPassThru</B> class is a helper object for creating these helper objects. DirectShow adds further support by packaging this class as a COM component. See <A HREF="seekingpassthru.htm"><B>SeekingPassThru</B></A> for more information.</P>
+
+<P>This class exposes the <A HREF="iseekingpassthruinterface.htm"><B>ISeekingPassThru</B></A> interface. The <A HREF="iseekingpassthruinit.htm"><B>ISeekingPassThru::Init</B></A> method initializes the object. After the object is initialized, the filter can query it for the <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> and <A HREF="imediapositioninterface.htm"><B>IMediaPosition</B></A> interfaces.</P>
+
+<P>Filters can call the <A HREF="createpospassthrufunction.htm"><B>CreatePosPassThru</B></A> helper function to create and initialize an instance of this object. The following code example is taken from a filter's <B>QueryInterface</B> method. It creates the helper object and queries it for a seeking interface:</P>
+
+<PRE class=syntax><CODE>if (riid == IID_IMediaPosition || riid == IID_IMediaSeeking) {
+    if (m_pPosition == NULL) 
+    {
+        HRESULT hr = CreatePosPassThru(GetOwner(), FALSE, 
+                        m_pFilter-&gt;m_pPin, &amp;m_pPosition);
+        if (FAILED(hr)) 
+            return hr;
+    }
+    return m_pPosition-&gt;QueryInterface(riid, ppv);
+}
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Seekpt.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B> </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cseekingpassthrucseekingpassthru.htm"><B>CSeekingPassThru</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cseekingpassthrucseekingpassthru0.htm"><B>~CSeekingPassThru</B></A></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cseekingpassthrucreateinstance.htm"><B>CreateInstance</B></A></TD>
+<TD width=50%>Creates an instance of the object.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>ISeekingPassThru Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cseekingpassthruinit.htm"><B>Init</B></A></TD>
+<TD width=50%>Initializes the object.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

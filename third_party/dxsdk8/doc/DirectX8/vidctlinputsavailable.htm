@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MSVidCtl.InputsAvailable</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="vidctlinputsavailable"></A><SUP></SUP>MSVidCtl.InputsAvailable</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The <B>InputsAvailable</B> property retrieves the input devices that are available within a specified category.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><I>objMSVidCtl</I>.<B>InputsAvailable(
+    </B><I>CategoryGuid<B> As </B></I><B>String
+)<I> As </I>MSVidInputDevices</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>strCategoryGuid</I></P>
+
+<P class=indent>Specifies a GUID that identifies the device category to enumerate. Supported categories include the following:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=42%><B>Value</B></TD>
+<TD class=blue width=58%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>{71985F4B-1CA1-11d3-9CC8-00C04F7971E0}</TD>
+<TD width=58%>BDA-compatible tuner devices</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=42%>{a799a800-a46d-11d0-a18c-00a02401dcd4}</TD>
+<TD width=58%>Non-BDA analog tuner devices.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Error Codes</B></P>
+
+<P>If the property fails, an error is raised and <B>Err.Number</B> is set to a value other than zero.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns a read-only <A HREF="msvidinputdevicesobjectvb.htm"><B>MSVidInputDevices</B></A> collection.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This property is read-only.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<PRE class=syntax><CODE>Const clsidAnalogTuners = "{a799a800-a46d-11d0-a18c-00a02401dcd4}"
+Dim objTuner As MSVidAnalogTunerDevice
+For Each objTuner in VideoControl.InputsAvailable(clsidAnalogTuners)
+    List1.AddItem objTuner.Name
+Next
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="msvidctlobjectvb.htm"><B>MSVidCtl</B> Object</A></LI>
+</UL>
+
+</BODY>
+</HTML>

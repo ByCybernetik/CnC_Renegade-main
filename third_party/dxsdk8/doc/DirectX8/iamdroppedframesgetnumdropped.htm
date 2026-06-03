@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMDroppedFrames::GetNumDropped</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamdroppedframesgetnumdropped"></A><SUP></SUP>IAMDroppedFrames::GetNumDropped</H3>
+
+<P>The <B>GetNumDropped</B> method retrieves the total number of frames that the filter has dropped since it started streaming. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetNumDropped(
+</B>  <B>long</B> <B>*</B><I>plDropped</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>plDropped</I></P>
+
+<P class=indent>[out]&nbsp; Pointer to a variable that receives the number of dropped frames. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT </B>value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=48%><B>Return code</B></TD>
+<TD class=blue width=52%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>S_OK</TD>
+<TD width=52%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=48%>E_POINTER</TD>
+<TD width=52%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The filter resets the count to zero when it transitions from stopped to paused.</P>
+
+<P>If your application uses the <A HREF="iamstreamcontrolinterface.htm"><B>IAMStreamControl</B></A> interface to control a pin, the driver might continue to count dropped and non-dropped frames while the pin is off. To get an accurate count, call this method once when you turn on the pin, and again when you turn off the pin. The difference is the total number of dropped frames. (If the start time occurs later than the call to <A HREF="iamstreamcontrolstartat.htm"><B>IAMStreamControl::StartAt</B></A>, the application should listen for the <A HREF="ec_stream_control_started.htm">EC_STREAM_CONTROL_STARTED</A> event.) These remarks also apply if your application uses the <A HREF="icapturegraphbuilder2controlstream.htm"><B>ICaptureGraphBuilder2::ControlStream</B></A> method. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamdroppedframesinterface.htm"><B>IAMDroppedFrames</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

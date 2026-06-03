@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IStreamBuilder::Render</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="istreambuilderrender"></A><SUP></SUP>IStreamBuilder::Render</H3>
+
+<P>The <B>Render</B> method completes rendering of the stream originating with this pin. This can involve adding filters to the filter graph and connecting them. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Render(
+</B>  <B>IPin</B> <B>*</B><I>ppinOut</I><B>,</B>
+  <B>IGraphBuilder *</B><I>pGraph</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppinOut</I></P>
+
+<P class=indent>[in] Pointer to this pin's <A HREF="ipininterface.htm"><B>IPin</B></A> interface. </P>
+
+<P class=dt><I>pGraph</I></P>
+
+<P class=indent>[in] Pointer to the filter graph manager's <A HREF="igraphbuilderinterface.htm"><B>IGraphBuilder</B></A> interface. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. A return code of S_OK indicates that the stream was successfully rendered. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The following code illustrates how to implement this method on an output pin: </P>
+
+<PRE class=syntax><CODE>STDMETHODIMP CMyOutputPin::Render(IPin *pOutputPin, IGraphBuilder *pBuilder)
+{
+    // This filter needs my special renderer connected to it.
+    IBaseFilter *pMyRenderer = NULL;
+    IPin *pMyRendererInputPin = NULL;
+    bool bAddedToGraph = false;
+
+    // Create my renderer.
+    HRESULT hr = CoCreateInstance(CLSID_MyRenderer, NULL, CLSCTX_INPROC, IID_IBaseFilter, (void **)&amp;pMyRenderer);
+    if (SUCCEEDED(hr)) {
+        // Add my renderer to the filter graph.
+        hr = pBuilder-&gt;AddFilter(pMyRenderer, L"My Renderer");
+    }
+    // Find my renderer's input pin.
+
+    if (SUCCEEDED(hr)) {
+            bAddedToGraph = true;
+            IEnumPins *pEnumPins;
+            hr = pMyRenderer-&gt;EnumPins(&amp;pEnumPins);
+            if (SUCCEEDED(hr)) {
+                DWORD nPins;
+                if (S_OK != pEnumPins-&gt;Next(1, &amp;pMyRendererInputPin, &amp;nPins)) {
+                    hr = E_UNEXPECTED;
+                }
+            }
+    }
+    if (SUCCEEDED(hr)) {
+        // Connect my renderer to my output pin.
+        hr = pBuilder-&gt;ConnectDirect(pOutputPin, pMyRendererInputPin);
+    }
+    if (FAILED(hr)) {
+        if (bAddedToGraph) {
+            pBuilder-&gt;RemoveFilter(pMyRenderer);
+        }
+        pMyRenderer-&gt;Release();
+    }
+    if (NULL != pMyRendererOutputPin) {
+        pMyRendererInputPin-&gt;Release();
+    }
+    return hr;
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A> </LI>
+
+	<LI><A HREF="istreambuilderinterface.htm"><B>IStreamBuilder </B>Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

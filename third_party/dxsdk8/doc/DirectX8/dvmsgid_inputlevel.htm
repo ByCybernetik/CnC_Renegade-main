@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVMSGID_INPUTLEVEL</TITLE>
+<META NAME="MS-HAID" CONTENT="dvmsgid_inputlevel_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dvmsgid_inputlevel_dplay"></A>DVMSGID_INPUTLEVEL</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; Voice generates the DVMSGID_INPUTLEVEL message periodically to notify the user of the input level from the microphone. The period of notification is set by the <B>dwNotifyPeriod</B> member of the <A HREF="../Structs/dvclientconfig.htm"><B>DVCLIENTCONFIG</B></A> structure. If the notification period is set to 0, this message will not be sent. In addition, if the client is running in half duplex mode, this message is not available.</P>
+
+<H1><A NAME="dvmsg_inputlevel_dplay"></A>DVMSG_INPUTLEVEL</H1>
+
+<P>The <B>DVMSG_INPUTLEVEL</B> structure contains information for the DVMSGID_INPUTLEVEL system message. </P>
+
+<PRE class=syntax>typedef struct {
+    DWORD dwSize;
+    DWORD dwPeakLevel;
+    LONG  lRecordVolume;
+    PVOID pvLocalPlayerContext;
+} DVMSG_INPUTLEVEL, *LPDVMSG_INPUTLEVEL, *PDVMSG_INPUTLEVEL;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of the <B>DVMSG_INPUTLEVEL</B> message structure. </DD>
+
+<DT><B>dwPeakLevel</B></DT>
+
+<DD>Integer representing peak level across the current frame, which corresponds to approximately 1/10 second of audio stream. The current frame typically lags 50-200 ms behind real-time. This value can range from 0 through 99, with 0 being completely silent and 99 being the highest possible input level.</DD>
+
+<DT><B>lRecordVolume</B></DT>
+
+<DD>Current recording volume for the client. The value can range from -10,000 to 0. This member is available even when automatic gain control is active.</DD>
+
+<DT><B>pvLocalPlayerContext</B></DT>
+
+<DD>Pointer to the context value set for the local player. This value is set through the <B>pvPlayerContext</B> member of the <A HREF="dvmsgid_createvoiceplayer.htm#dvmsg_createvoiceplayer_dplay"><B>DVMSG_CREATEVOICEPLAYER</B></A> message structure.
+</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DV_OK.</p>
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice.h.</P>
+
+</BODY>
+</HTML>

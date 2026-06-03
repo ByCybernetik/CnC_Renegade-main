@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IKsPin::KsQueryMediums</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ikspinksquerymediums"></A><SUP></SUP>IKsPin::KsQueryMediums</H3>
+
+<P>The <B>KsQueryMediums</B> method retrieves the mediums supported by a pin.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT KsQueryMediums(</B>
+  <B>KSMULTIPLE_ITEM **</B><I>ppmi</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>ppmi</I></P>
+
+<P class=indent>[out]&nbsp; Address of a pointer to a <A HREF="ksmultiple_itemstructure.htm"><B>KSMULTIPLE_ITEM</B></A><B> </B>structure.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an <B>HRESULT</B> error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method returns a task-allocated KSMULTIPLE_ITEM structure, which is followed by zero or more <A HREF="regpinmediumstructure.htm"><B>REGPINMEDIUM</B></A> structures. The <B>Count</B> member of the KSMULTIPLE_ITEM structure specifies the number of REGPINMEDIUM structures. Each REGPINMEDIUM structure defines a medium supported by the pin.</P>
+
+<P>The caller must free the returned structures, using the <B>CoTaskMemFree</B> function.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following helper function attempts to match a pin against a specified medium. </P>
+
+<P><CODE>HRESULT FindMatchingMedium(IPin *pPin, REGPINMEDIUM *pMedium, bool *pfMatch)</CODE></P>
+
+<P><CODE>{</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;IKsPin* pKsPin = NULL;</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;KSMULTIPLE_ITEM *pmi;</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;*pfMatch = false;</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;HRESULT hr = pPin-&gt;QueryInterface(IID_IKsPin, (void **)&amp;pKsPin);</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;if (FAILED(hr)) </CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return hr;&nbsp; // Pin does not support IKsPin.</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;hr = pKsPin-&gt;KsQueryMediums(&amp;pmi);</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;pKsPin-&gt;Release();</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;if (FAILED(hr))</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return hr;&nbsp; // Pin does not support mediums.</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;if (pmi-&gt;Count) </CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;{</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// Use pointer arithmetic to reference the first medium structure.</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REGPINMEDIUM *pTemp = (REGPINMEDIUM*)(pmi + 1);</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (ULONG i = 0; i &lt; pmi-&gt;Count; i++, pTemp++) </CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (pMedium-&gt;clsMedium == pTemp-&gt;clsMedium) </CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pfMatch = true;</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;CoTaskMemFree(pmi);</CODE></P>
+
+<P><CODE>&nbsp;&nbsp;&nbsp;&nbsp;return S_OK;</CODE></P>
+
+<P><CODE>}</CODE></P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method is used only with <A HREF="wdmstreamclassdriverfilters.htm">WDM Stream-Class Driver Filters</A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ikspininterface.htm"><B>IKsPin</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

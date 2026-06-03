@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>exp</TITLE>
+<META NAME="MS-HAID" CONTENT="exp_graphicsd3dx"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="exp">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>vertex shader versions 1.0, 1.1</B>)</TD></TR>
+</TABLE>
+<H1><A NAME="exp_graphicsd3dx"></A>exp</H1>
+
+<P>Provides exponential 2<SUP>x</SUP> with full precision to at least 1/2<SUP>20</SUP>.</P>
+
+<PRE class=syntax>exp dest, src0
+</PRE>
+
+<H4>Registers</H4>
+
+<DL>
+<DT><B>dest</B></DT>
+<DD>Destination register.</DD>
+
+<DT><B>src0</B></DT>
+<DD>Input source register.</DD>
+</DL>
+
+<p>To learn more about registers, see <A HREF="../Registers/Registers.htm">Registers</A>.</p>
+
+<H4>Remarks</H4>
+
+<PRE>
+float v = src0.w;
+dest.x = dest.y = dest.z = dest.w = (float)pow(2, v);  
+</PRE>
+
+<H4>Example</H4>
+<PRE>
+// This example changes the value of the vertex color
+
+// shader file
+vs.1.0
+m4x4 oPos, v0, c0	; transform vertices by view/projection matrix
+
+mov r0, c5   		; load gray into register r0
+mov r1, c4.y		; load 1's into register r1
+exp r1.x, c6.y		; change r1.x only
+        			; c6.y = 0.5 so r1.x = 2<sup>0.5</sup> = 1.4
+mul r2, r0, r1		; scale r0 by r1
+
+mov oD0,  r2		; output 
+
+// The exp instruction causes the red component to increase about 40% 
+// The resulting color is a dim red and is shown below
+</PRE>
+<IMG SRC="../../../../../Art/VSexp.jpg"></IMG>
+<PRE>
+// Additional code is used to initialize the constant registers
+
+<PRE>
+D3DXMATRIX mat, matView, matProj;
+D3DXMatrixMultiply(&mat, &matView, &matProj);
+D3DXMatrixTranspose(&mat, &mat);
+// set C0 with the view and projection matrix
+m_pd3dDevice->SetVertexShaderConstant(0, &mat, 4);
+
+// set register c4
+float colorGreen[4] = {0, 1, 0, 0};
+m_pd3dDevice->SetVertexShaderConstant(4, &colorGreen, 1);
+
+// set register c5
+float colorGray[] = {0.5f, 0.5f, 0.5f, 0.5f};
+m_pd3dDevice->SetVertexShaderConstant(5, &gray, 1);
+
+// set register c6
+float exp[] = {0.24f, 0.48f, 0.96f, 1.92f};
+m_pd3dDevice->SetVertexShaderConstant(6, &exp, 1);
+
+// The first SetVertexShaderConstant method binds the C0 register 
+// with the first row of the view/projection matrix (rows 2, 3, 4 are 
+// bound to registers C2, C3, c4 also). The m4x4 instruction (in the 
+// shader file) loads the data
+// The second SetVertexShaderConstant method binds the C4 register 
+// with the data for the color green. The next SetVertexShaderConstant 
+// method binds the C5 register with the data for the color gray. The last 
+// SetVertexShaderConstant method binds the C6 register with the data for 
+// the exponent values.
+</PRE>
+
+
+
+</BODY>
+</HTML>

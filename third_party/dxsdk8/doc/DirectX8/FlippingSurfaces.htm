@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Flipping Surfaces</TITLE>
+<META NAME="MS-HAID" CONTENT="flipping_surfaces_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="flipping_surfaces_graphics"></A>Flipping Surfaces</H4>
+
+<P>A Microsoft&reg; Direct3D&reg; application typically displays an animated sequence by generating the frames of the animation in back buffers and presenting them in sequence. Back buffers are organized into swap chains. A swap chain is a series of buffers that "flip" to the screen one after another. This can be used to render one scene in memory and then flip the scene to the screen when rendering is complete. This avoids the phenomenon known as <A HREF="../../../../../Glossary/t.htm#tearing_glos" CLASS="POPUP">tearing</A> and allows for smoother animation.</P>
+
+<devlang value="cpp">
+<P>Each device created in Direct3D has at least one swap chain. When you initialize the first Direct3D device, you set the <I>BackBufferCount</I> member of the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dpresent_parameters.htm"><B>D3DPRESENT_PARAMETERS</B></A> structure, which tells Direct3D the number of back buffers that will be in the swap chain. The call to <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3D8/createdevice.htm"><B>IDirect3D8::CreateDevice</B></A> then creates the Direct3D device and corresponding swap chain.</P>
+
+<P>When you use the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/present.htm"><B>IDirect3DDevice8::Present</B></A> method to request a surface flip operation, the pointers to surface memory for the front buffer and back buffers are swapped. Flipping is performed by switching pointers that the display device uses for referencing memory, not by copying surface memory. When a flipping chain contains a front buffer and more than one back buffer, the pointers are switched in a circular pattern, as shown in the following illustration.</P>
+
+<P><IMG SRC="../../../../../Art/trplflip.gif" ALT="" BORDER=0></P>
+
+<P>You can create addition swap chains for a device by calling <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createadditionalswapchain.htm"><B>IDirect3DDevice8::CreateAdditionalSwapChain</B></A>. An application can create one swap chain per view and associate each swap chain with a particular window. The application renders images in the back buffers of each swap chain, and then presents them individually. The two parameters that <B>CreateAdditionalSwapChain</B> takes are a pointer to a <B>D3DPRESENT_PARAMETERS</B> structure and the address of a pointer to an <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DSwapChain8/idirect3dswapchain8.htm"><B>IDirect3DSwapChain8</B></A> interface. You can then use <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DSwapChain8/present.htm"><B>IDirect3DSwapChain8::Present</B></A> to display the contents of the next back buffer to the front buffer. Note that a device can only have one full-screen swap chain.</P>
+
+<P>You can gain access to a specific back buffer by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/getbackbuffer.htm"><B>IDirect3DDevice8::GetBackBuffer</B></A> or <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DSwapChain8/getbackbuffer.htm"><B>IDirect3DSwapChain8::GetBackBuffer</B></A> methods, which return a pointer to a <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DSurface8/idirect3dsurface8.htm"><B>IDirect3DSurface8</B></A> interface that represents the returned back buffer surface. Note that calling this method increases the internal reference count on the <B>IDirect3DDevice8 </B>interface so be sure to call <A HREF="../../../../../intro/programcpp/com/iunknown_release.htm"><B>IUnknown::Release</B></A> when you are done using this surface or you will have a memory leak.</P>
+
+<P>Remember, Direct3D flips surfaces by swapping surface memory pointers within the swap chain, not by swapping the surfaces themselves. This means that you will always render to the back buffer that will be displayed next.</P>
+
+<P>It is important to note the distinction between a "flipping operation", as performed by a display adapter driver, and a "Present" operation applied to a swap chain created with D3DSWAPEFFECT_FLIP.</P>
+
+<P>The term "flip" conventionally denotes an operation that alters the range of video memory addresses that a display adapter uses to generate its output signal, thus causing the contents of a previously hidden back buffer to be displayed. In DirectX 8, the term is often used more generally to describe the presentation of a back buffer in any swap chain created with the D3DSWAPEFFECT_FLIP swap effect.</P>
+
+<P>While such "Present" operations are almost invariably implemented by flip operations when the swap chain is a full-screen one, they are necessarily implemented by copy operations when the swap chain is windowed. Furthermore, a display adapter driver may use flipping to implement Present operations against full-screen swap chains based on the D3DSWAPEFFECT_DISCARD, D3DSWAPEFFECT_COPY and D3DSWAPEFFECT_COPY_VSYNC swap effects.</P>
+
+<P>The discussion above applies to the commonly used case of a full-screen swap chain created with D3DSWAPEFFECT_FLIP. </P>
+
+<P>For a more general discussion of the different swap effects for both windowed and full-screen swap chains, see <A HREF="../../../../Reference/CPP/D3D/Enums/d3dswapeffect.htm"><B>D3DSWAPEFFECT</B></A>.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

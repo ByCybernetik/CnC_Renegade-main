@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICARequest::get_ResolveDenials</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icarequestget_resolvedenials"></A><SUP></SUP>ICARequest::get_ResolveDenials</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The <B>get_ResolveDenials</B> method attempts to resolve the denials associated with this request.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT get_ResolveDenials(</B>
+  <B>long*  </B><I>pcDenials</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>pcDenials</I></P>
+
+<P class=indent>[out]&nbsp; Pointer to a variable that receives the number of denials that remain unresolved, including denials on components.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method performs the following steps:
+
+<UL type=disc>
+	<LI>If <A HREF="icamanagerget_usedefaultui.htm"><B>ICAManager::get_UseDefaultUI</B></A> returns 1, the method presents a default user interface (UI) for resolving denials. The default UI enables the user to select tolls for payment. If <B>get_UseDefaultUI</B> returns 0, the method skips directly to the next step. </LI>
+
+	<LI>The method loops through the request’s denial collection, plus the denial collection of each component in the request. </LI>
+
+	<LI>For each denial, the method loops through all the tolls that the user has selected. </LI>
+
+	<LI>If a selected toll has denials, the method recursively calls <B>get_ResolveDenials</B> on it. The recursive call might (but might not) remove the denials.</LI>
+
+	<LI>For every toll with no denials, the method calls the <A HREF="icatollpaytoll.htm"><B>ICAToll::PayToll</B></A> method. The <B>PayToll</B> method might display another UI, depending on the implementation of that toll. If the <B>PayToll</B> method succeeds, the toll removes the denial.</LI>
+</UL>
+
+<P>This method provides some minimal default functionality for resolving denials. It is expected that most applications will not call this method, and will provide their own implementation for this functionality. To do so, the application should respond to <A HREF="_icamanagereventsrequestdenialadded.htm"><B>_ICAManagerEvents::RequestDenialAdded</B></A> events.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="icarequestinterface.htm"><B>ICARequest</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

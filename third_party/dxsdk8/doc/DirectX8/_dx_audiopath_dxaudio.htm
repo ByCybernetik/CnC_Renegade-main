@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>AudioPath</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_audiopath_dxaudio"></A><SUP></SUP>AudioPath</H1>
+
+<P class=blue><B>Description</B></P>
+
+<P>The AudioPath sample demonstrates how different sounds can be played on an audiopath, and how the parameters of all sounds are affected by changes made on the audiopath.</P>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectMusic\AudioPath</P>
+
+<P>Executable: <I>(SDK root)</I>\Samples\Multimedia\DirectMusic\Bin</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>Click <B>Lullaby</B>, <B>Snore</B>, and <B>Mumble</B> to play different sounds. Adjust the 3-D position of the sounds by using the sliders. Click <B>Rude Awakening</B> to play a different sound and stop all other sounds.</P>
+
+<P class=blue><B>Programming Notes</B></P>
+
+<P>This sample is very similar in form to the <A HREF="_dx_playaudio_dxaudio.htm">PlayAudio</A> sample. The AudioPath differs by showing some of the various uses of an audiopath.</P>
+
+<P>On WM_INITDIALOG, the <B>OnInitDialog</B> function does the following:
+
+<OL>
+	<LI>Calls <B>IDirectMusicPerformance8::CreateStandardAudioPath</B>, passing in DMUS_APATH_DYNAMIC_3D to create a 3-D audiopath represented by the <A HREF="_dx_idirectmusicaudiopath8_dxaudio.htm"><B>IDirectMusicAudioPath8</B></A> interface <I>g_p3DAudiopath</I>.</LI>
+
+	<LI>Uses the <B>CMusicManager</B> framework class to create <B>CMusicSegment</B> objects from a list of files.</LI>
+
+	<LI>Gets the <A HREF="_dx_idirectsound3dlistener8_dxaudio.htm"><B>IDirectSound3DListener8</B></A> interface from the audiopath.</LI>
+
+	<LI>Calls <A HREF="_dx_idirectsound3dlistener8_setrollofffactor_dxaudio.htm"><B>IDirectSound3DListener8::SetRolloffFactor</B></A> to change the rate at which the amplitude of sounds diminishes over distance.</LI>
+</OL>
+
+<P>When the 3-D position slider is changed, the <B>SetPosition</B> function does the following:
+
+<OL>
+	<LI>Calls <A HREF="_dx_idirectmusicaudiopath8_getobjectinpath_dxaudio.htm"><B>IDirectMusicAudioPath8::GetObjectInPath</B></A> to retrieve the <A HREF="_dx_idirectsound3dbuffer8_dxaudio.htm"><B>IDirectSound3DBuffer8</B></A> interface.</LI>
+
+	<LI>Calls <A HREF="_dx_idirectsound3dbuffer8_setposition_dxaudio.htm"><B>IDirectSound3DBuffer8::SetPosition</B></A> to set the position of the buffer.</LI>
+
+	<LI>Releases the buffer.</LI>
+</OL>
+
+<P>When a segment is played, the <B>PlaySegment</B> function does one of the following:
+
+<UL type=disc>
+	<LI>If the <B>Lullaby</B> button was clicked, the segment is played on the audiopath as the primary segment. </LI>
+
+	<LI>If <B>Snore</B> or <B>Mumble</B> was clicked, a secondary segment is played. </LI>
+
+	<LI>If <B>Rude Awakening</B> was clicked, all sounds on the audiopath are stopped because the audiopath is passed to <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A> as the <I>pFrom</I> parameter. The alarm sound is then played as a new primary segment.</LI>
+</UL>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_using_audiopaths_dxaudio.htm">Using Audiopaths</A></LI>
+</UL>
+
+</BODY>
+</HTML>

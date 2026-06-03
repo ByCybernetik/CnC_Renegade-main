@@ -1,0 +1,1 @@
+../../../Combat/scriptcommands.h

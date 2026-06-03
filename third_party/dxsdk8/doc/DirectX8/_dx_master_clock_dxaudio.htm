@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Master Clock</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_master_clock_dxaudio"></A><SUP></SUP>Master Clock</H3>
+
+<P>To guarantee accurate timing with an acceptably low latency, DirectMusic incorporates a master clock in kernel mode. This clock is based on a hardware timer. DirectMusic automatically selects the system clock as the master clock, but an application can select a different one, such as the wave-out crystal on a sound card.</P>
+
+<P>The master clock is a high-resolution timer that is shared by all processes, devices, and applications that are using DirectMusic. The clock is used to synchronize all audio playback in the system. It is a standard <A HREF="_dx_ireferenceclock_dxaudio.htm"><B>IReferenceClock</B></A> interface. The <A HREF="_dx_ireferenceclock_gettime_dxaudio.htm"><B>IReferenceClock::GetTime</B></A> method returns the current time as a 64-bit integer (defined as the <B>REFERENCE_TIME</B> type) in increments of 100 nanoseconds. </P>
+
+<P>To obtain an interface to the master clock, call the <A HREF="_dx_idirectmusic8_getmasterclock_dxaudio.htm"><B>IDirectMusic8::GetMasterClock</B></A> method.</P>
+
+<P>You can choose a different master clock for your application, but only if there are no other DirectMusic applications running. First you get descriptions of all devices that can serve as the master clock by using the <A HREF="_dx_idirectmusic8_enummasterclock_dxaudio.htm"><B>IDirectMusic8::EnumMasterClock</B></A> method. Once you have obtained the GUID of the device that you want to use as the master clock, you pass this to the <A HREF="_dx_idirectmusic8_setmasterclock_dxaudio.htm"><B>IDirectMusic8::SetMasterClock</B></A> method. </P>
+
+</BODY>
+</HTML>

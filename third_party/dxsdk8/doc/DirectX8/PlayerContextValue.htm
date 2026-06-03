@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Player Context Values</TITLE>
+<META NAME="MS-HAID" CONTENT="using_player_context_values_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="player context values">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+
+<H2><A NAME="using_player_context_values_dplay"></A>Using Player Context Values</H2>
+
+<devlang value="cpp">
+<P>Most applications will want to associate some data with each player. However, when you receive a message that is associated to a player, you need some way to access that data quickly. Player context values are designed to provide you with an efficient way to access your player data. </P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Only the <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm"><B>IDirectPlay8Peer</B></A> and <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server.htm"><B>IDirectPlay8Server</B></A> interfaces use player context values. They are not needed for the <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client.htm"><B>IDirectPlay8Client</B></A> interface because clients use this interface to communicate only with the server, not other clients.</P>
+
+<H3><A NAME="defining_a_player_context_value_dplay"></A>Defining a Player Context Value</H3>
+
+<P>To use player context values, you need to have a block of data on your system for each player, typically in the form of a structure. A player context value is normally an index into an array of pointers to the various players' data blocks. When you receive a message from a player, there is no need for time-consuming operations such as searching for the player's ID in a table. The index contained in the player context value allows you to quickly obtain the necessary pointer. </P>
+
+<P>You define a player context value when you handle the <A HREF="../../CPP_Ref/Messages/dpn_msgid_create_player.htm"><B>DPN_MSGID_CREATE_PLAYER</B></A> message that notifies you that a player has been added to the game. Host's can also define a player context value when they handle the <A HREF="../../CPP_Ref/Messages/dpn_msgid_indicate_connect.htm"><B>DPN_MSGID_INDICATE_CONNECT</B></A> message. That player context value will be set in the subsequent <B>DPN_MSGID_CREATE_PLAYER</B> message. When the host processes that message, it has the option of changing the player context value. To create a player context value:</P>
+
+<UL>
+	<LI>Allocate a structure to hold the player's data.</LI>
+
+	<LI>Add the structure pointer to your player data array.</LI>
+
+	<LI>Assign the index of that pointer to the <B>pvPlayerContext</B> member of the message's <A HREF="../../CPP_Ref/Messages/dpn_msgid_create_player.htm#dpnmsg_create_player_dplay"><B>DPNMSG_CREATE_PLAYER</B></A> structure.</LI>
+</UL>
+
+<P>Microsoft&reg; DirectPlay&reg; does not specify how you should obtain the data to populate the structure. Each game is responsible for handling that issue in its own way.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The only place you can define a player context value is in a <B>DPN_MSGID_CREATE_PLAYER</B> or <B>DPN_MSGID_INDICATE_CONNECT<U> </U></B>message handler. Once the <B>DPN_MSGID_CREATE_PLAYER</B> message handler returns, the player context value is set. For each subsequent message associated with that player, the player context value will be the same value that was set by the <B>DPN_MSGID_CREATE_PLAYER</B> message handler. You can modify the contents of the associated data structure, but you cannot change the player context value itself.</P>
+
+<H3><A NAME="managing_player_context_data_dplay"></A>Managing Player Context Data</H3>
+
+<P>While player context values are fairly straightforward to handle, there are a couple of issues that you need to be careful with.</P>
+
+<P>The player context value provides you with a quick way to obtain a valid memory address that will presumably be accessed each time a message arrives. However, you must be careful that different parts of your application do not access the data at the same time. Microsoft&reg; DirectPlay&reg; serializes messages associated with a particular player, which guarantees that you will never be handling two messages from the same player at the same time. As long as you only access the data structure from your callback message handler, you can safely access the structure. However, most applications will need to access player data outside the message handler.</P>
+
+<P>If your application accesses the data outside the callback message handler, you must prevent concurrent access by providing some sort of global mechanism to lock the structure. Even if your application does not require such locking in the early stages of development, you should assume that locking will eventually be required, and build it in from the beginning. If your player context values that are indexes into an array, you should also make sure that you read and update that array safely.</P>
+
+<P>Don't deallocate a player's data structure prematurely. When a player leaves the game, you will normally want to deallocate their data structure and free the associated memory. However, be careful about deallocating the structure as soon as you receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_destroy_player.htm"><B>DPN_MSGID_DESTROY_PLAYER</B></A> message. If your application accesses that structure outside the callback message handler, that data may still be in use when the message arrives. If you simply deallocate the structure as soon as the message arrives, you may cause other parts of your application to fail.</P>
+
+<P>To avoid prematurely deallocating the structure, you should not only provide an application-level locking mechanism, you should also implement some sort of reference counting. Increment this reference count when you create the structure, and every time you use it. Decrement the reference count every time you have finished with the structure, including in your <B>DPN_MSGID_DESTROY_PLAYER </B>message handler. As long as the reference count is non-zero, some part of your application is accessing the structure. Do not deallocate the structure until the reference count drops to zero.</P>
+</devlang>
+
+</BODY>
+</HTML>

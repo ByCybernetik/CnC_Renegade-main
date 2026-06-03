@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Custom Guide Store Objects (Visual Basic)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="customguidestoreobjectsvisualbasic"></A><SUP></SUP>Custom Guide Store Objects (Visual Basic)</H3>
+
+<P>The Guide Store is fully extensible. Applications can create their own objects and store these in the repository.</P>
+
+<P>Because Visual Basic does not support aggregation, custom objects must be generic objects that do not have unique methods or data. To create a collection of such objects, first retrieve a top-level collection of objects by using the <A HREF="guidestoreobjectsproperty.htm"><B>GuideStore.Objects</B></A> property. You can now add objects to this collection by using <A HREF="objectsaddnew.htm"><B>Objects.AddNew</B></A>. </P>
+
+<P>A generic object is not useful until you attach data to it, which is done by adding metaproperties. To associate metaproperties with an object, retrieve the metaproperties of the generic object by using <A HREF="guidestoremetapropertiesof.htm"><B>GuideStore.MetaPropertiesOf</B></A>. Add an existing <B>MetaProperty</B> object to this collection by using <A HREF="metapropertiesadd.htm"><B>MetaProperties.Add</B></A>, or create a new, initialized MetaProperty by using <A HREF="metapropertiesaddnew.htm"><B>MetaProperties.AddNew</B></A>. </P>
+
+<P>The following sample code creates a generic object to represent a writer, and assigns the writer's name as a metaproperty. For simplicity, error-checking is omitted.</P>
+
+<PRE class=syntax><CODE>Private Sub MakeNewWriter(varName As Variant)
+     
+  ' Create or retrieve the MetaPropertyType.
+ 
+  Dim MPType As MetaPropertyType
+  Dim MPSets As IMetaPropertySets
+  Set MPSets = g_gs.MetaPropertySets
+  Set MPType = MPSets.Lookup("Writer.Name")
+ 
+  ' Create a MetaProperty of that type.
+ 
+  Dim MP As MetaProperty
+  Set MP = MPType.New(0, varName)
+ 
+  ' Get the collection of all objects.
+ 
+  Dim AllObjects As Objects
+  Set AllObjects = g_gs.Objects
+
+  ' See if the object with the metaproperty already exists.
+
+  Dim MatchingObjects As Objects
+  Set MatchingObjects = AllObjects.ItemsWithMetaProperty(MP)
+  
+  ' If it doesn't, create it and give it the metaproperty.
+  
+  If MatchingObjects.count = 0 Then
+
+      ' Create a generic object.
+ 
+      Dim UnkWriter As IUnknown
+      Set UnkWriter = AllObjects.AddNew
+ 
+      ' Get a collection of the metaproperties of the new object.
+      ' This is an empty collection.
+    
+      Dim MPs As MetaProperties
+      Set MPs = g_gs.MetaPropertiesOf(UnkWriter)
+ 
+      ' Add the writer's name to the object's collection
+      ' of metaproperties.
+ 
+      MPs.Add MP
+ 
+   End If
+      
+End Sub
+</CODE></PRE>
+
+</BODY>
+</HTML>

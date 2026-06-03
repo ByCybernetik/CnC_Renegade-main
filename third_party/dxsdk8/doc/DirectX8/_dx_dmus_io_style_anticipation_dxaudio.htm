@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_IO_STYLE_ANTICIPATION</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_io_style_anticipation_dxaudio"></A><SUP></SUP>DMUS_IO_STYLE_ANTICIPATION</H1>
+
+<P>The <B>DMUS_IO_STYLE_ANTICIPATION</B> structure describes a resolution anticipation. Used in the <A HREF="_dx_style_form_dxaudio.htm">Style Form</A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_IO_STYLE_ANTICIPATION {
+  MUSIC_TIME  mtGridStart;
+  DWORD   dwVariation;
+  short   nTimeOffset;
+  BYTE    bTimeRange;
+} DMUS_IO_STYLE_ANTICIPATION;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>mtGridStart</B></P>
+
+<P class=indent>Offset within the part, in grids, at which the event is to play. See Remarks.</P>
+
+<P class=dt><B>dwVariation</B></P>
+
+<P class=indent>Variations, where each bit set specifies a valid variation.</P>
+
+<P class=dt><B>nTimeOffset</B></P>
+
+<P class=indent>Offset of the time from <B>mtGridStart</B>.</P>
+
+<P class=dt><B>bTimeRange</B></P>
+
+<P class=indent>Range by which to randomize time. See Remarks.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The time of the event can be calculated as follows, where <B>TimeSig</B> is a <A HREF="_dx_dmus_io_timesig_dxaudio.htm"><B>DMUS_IO_TIMESIG</B></A> structure containing the time signature:</P>
+
+<PRE class=syntax><CODE>mtEventTime = nTimeOffset + ((mtGridStart / TimeSig.wGridsPerBeat) * 
+((DMUS_PPQ * 4) / TimeSig.bBeat) + (mtGridStart % 
+TimeSig.wGridsPerBeat) * (((DMUS_PPQ * 4)/ TimeSig.bBeat) / 
+TimeSig.wGridsPerBeat))
+</CODE></PRE>
+
+<P>The value in <B>bTimeRange</B> is converted to music time when the event occurs, according to the formula given in the Remarks to <A HREF="_dx_dmus_io_stylenote_dxaudio.htm"><B>DMUS_IO_STYLENOTE</B></A>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicf.h.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInputDevice8::SendForceFeedbackCommand</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinputdevice8_sendforcefeedbackcommand_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="SendForceFeedbackCommand (IDirectInputDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinputdevice8_sendforcefeedbackcommand_dinput"></A>IDirectInputDevice8::SendForceFeedbackCommand</H1>
+
+<P>Sends a command to the device's force-feedback system.</P>
+
+<PRE class=syntax><B>HRESULT SendForceFeedbackCommand(
+  DWORD</B><I> dwFlags  </I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>dwFlags</I></DT>
+
+<DD>Single value indicating the desired change in state. The value can be one of the following:
+
+<DL>
+<DT>DISFFC_CONTINUE</DT>
+
+<DD>Paused playback of all active effects is to be continued. It is an error to send this command when the device is not in a paused state.</DD>
+
+<DT>DISFFC_PAUSE</DT>
+
+<DD>Playback of all active effects is to be paused. This command also stops the clock-on effects so that they continue playing to their full duration when restarted.
+
+<P>While the device is paused, new effects cannot be started, and existing ones cannot be modified. Doing so can cause the subsequent DISFFC_CONTINUE command to fail to perform properly.
+
+
+<P>To abandon a pause and stop all effects, use the DISFFC_STOPALL or DISFCC_RESET commands.
+</DD>
+
+<DT>DISFFC_RESET</DT>
+
+<DD>The device's force-feedback system is to be put in its startup state. All effects are removed from the device, are no longer valid, and must be recreated if they are to be used again. The device's actuators are disabled.</DD>
+
+<DT>DISFFC_SETACTUATORSOFF</DT>
+
+<DD>The device's force-feedback actuators are to be disabled. While the actuators are off, effects continue to play but are ignored by the device. Using the analogy of a sound playback device, they are muted, rather than paused.</DD>
+
+<DT>DISFFC_SETACTUATORSON</DT>
+
+<DD>The device's force-feedback actuators are to be enabled.</DD>
+
+<DT>DISFFC_STOPALL</DT>
+
+<DD>Playback of any active effects is to be stopped. All active effects are reset, but are still being maintained by the device and are still valid. If the device is in a paused state, that state is lost.
+
+<P>This command is equivalent to calling the <A HREF="../IDirectInputEffect/idirectinputeffect_stop.htm"><B>IDirectInputEffect::Stop</B></A> method for each effect playing.
+
+</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK.</P>
+
+<P>If the method fails, the return value can be one of the following error values:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_inputlost_dinput">DIERR_INPUTLOST</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notexclusiveacquired_dinput">DIERR_NOTEXCLUSIVEACQUIRED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notinitialized_dinput">DIERR_NOTINITIALIZED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_unsupported_dinput">DIERR_UNSUPPORTED</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>The device must be acquired at the exclusive cooperative level for this method to succeed.</P>
+
+
+<P class="note"><B>Note</B>&nbsp;&nbsp;When calling <B>GetForceFeedbackState</B>, it is possible for the state of the device returned not to match the expected state.  This might happen if commands recently sent by <B>SendForceFeedbackCommand</B> are still pending.  Wait a short period of time and then check the device state again. </P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

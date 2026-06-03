@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>Texture Resources</TITLE>
+<META NAME="MS-HAID" CONTENT="texture_resources_graphics"></META>
+    <SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+    <META NAME="MS-HKWD" CONTENT="Direct3D, texture resources">
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H3><A NAME="texture_resources_graphics"></A>Texture Resources</H3>
+
+<devlang value="cpp">
+<P>Texture resources are implemented in the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3Dtexture8/idirect3dtexture8.htm"><B>IDirect3DTexture8</B></A> interface. To obtain a pointer to a texture interface, call the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createtexture.htm"><B>IDirect3DDevice8::CreateTexture</B></A> method or any of the following D3DX functions.</P>
+
+<UL>
+	<LI><A HREF="../../../Reference/CPP/D3DX/Functions/Texture/d3dxcreatetexture.htm"><B>D3DXCreateTexture</B></A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3DX/Functions/Texture/d3dxcreatetexturefromfile.htm"><B>D3DXCreateTextureFromFile</B></A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3DX/Functions/Texture/d3dxcreatetexturefromfileex.htm"><B>D3DXCreateTextureFromFileEx</B></A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3DX/Functions/Texture/d3dxcreatetexturefromfileinmemory.htm"><B>D3DXCreateTextureFromFileInMemory</B></A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3DX/Functions/Texture/d3dxcreatetexturefromfileinmemoryex.htm"><B>D3DXCreateTextureFromFileInMemoryEx</B></A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3DX/Functions/Texture/d3dxcreatetexturefromresource.htm"><B>D3DXCreateTextureFromResource</B></A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3DX/Functions/Texture/d3dxcreatetexturefromresourceex.htm"><B>D3DXCreateTextureFromResourceEx</B></A></LI>
+
+</UL>
+
+<P>The following code example uses <B>D3DXCreateTextureFromFile</B> to load a texture from Tiger.bmp.</P>
+
+<PRE>// The following code example assumes that D3dDevice
+// is a valid pointer to an IDirect3DDevice8 interface.
+
+LPDIRECT3DTEXTURE8 pTexture;
+
+D3DXCreateTextureFromFile( d3dDevice, "tiger.bmp", &amp;pTexture);
+</PRE>
+
+<P>The first parameter that <B>D3DXCreateTextureFromFile</B> accepts is a pointer to an <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3Ddevice8/idirect3ddevice8.htm"><B>IDirect3DDevice8</B></A> interface. The second parameter tells Microsoft&reg; Direct3D&reg; the name of the file from which to load the texture. The third parameter takes the address of a pointer to a <B>IDirect3DTexture8</B> interface, representing the created texture object.</P>
+</devlang>
+
+ 
+
+<H4>Rendering with Texture Resources</H4>
+
+<P>Microsoft&reg; Direct3D&reg; supports multiple texture blending through the concept of texture stages. Each texture stage contains a texture and operations that can be performed on the texture. The textures in the texture stages form the set of current textures. For more information, see <A HREF="blending/TextureBlending.htm">Texture Blending</A>. The state of each texture is encapsulated in its texture stage. </P>
+
+<devlang value="cpp">
+<P>In a C++ application, the state of each texture must be set with the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settexturestagestate.htm"><B>IDirect3DDevice8::SetTextureStageState</B></A> method. Pass the stage number (0-7) as the value of the first parameter. Set the value of the second parameter to a member of the <A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm"><B>D3DTEXTURESTAGESTATETYPE</B></A> enumerated type. The final parameter is the state value for the particular texture state.</P>
+
+<P>Using texture interface pointers, your application can render a blend of up to eight textures. Set the current textures by invoking the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settexture.htm"><B>IDirect3DDevice8::SetTexture</B></A> method. Direct3D blends all current textures onto the primitives that it renders.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The <B>SetTexture</B> method increments the reference count of the texture surface being assigned. When the texture is no longer needed, you should set the texture at the appropriate stage to NULL. If you fail to do this, the surface will not be released, resulting in a memory leak.</P>
+
+<P>Your application can set the texture wrapping state for the current textures by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A> method. Pass a value from D3DRS_WRAP0 through D3DRS_WRAP7 as the value of the first parameter, and use a combination of the D3DWRAPCOORD_0, D3DWRAPCOORD_1, D3DWRAPCOORD_2, and D3DWRAPCOORD_3 flags to enable wrapping in the u, v, or w directions. </P>
+</devlang>
+
+ 
+
+<P>Your application can also set the texture perspective and texture filtering states. See <A HREF="filtering/TextureFiltering.htm">Texture Filtering</A>.</P>
+
+
+</BODY>
+</HTML>

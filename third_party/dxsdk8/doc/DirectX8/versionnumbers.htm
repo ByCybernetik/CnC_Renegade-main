@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Version Numbers</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="versionnumbers"></A><SUP></SUP>Version Numbers</H3>
+
+<P>At some point you might decide to alter or extend the format of your data. You will then wish you had a version number in all the old saved streams so you can tell, when you read them, whether they represent the old or new form. To assist you, this class writes and reads a version number. When it writes, it calls <A HREF="cpersiststreamgetsoftwareversion.htm">GetSoftwareVersion</A> to inquire as to the version of the software being used at the moment. (In effect, this is a version number of the data layout in the file.) It writes this as the first thing in the data. If you want to change the version, implement (override) <B>GetSoftwareVersion</B>. It reads the version number from the file into <B>mPS_dwFileVersion</B> before calling <A HREF="cpersiststreamreadfromstream.htm">ReadFromStream</A>, so in <B>ReadFromStream</B> you can check <B>mPS_dwFileVersion</B> to see if you are reading an old version file. Usually you should accept files whose version is no newer than the software version that is reading them. </P>
+
+<P class=blue><B>Protected Data Members</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>mPS_dwFileVersion </TD>
+<TD width=50%>Version number of the file. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>mPS_fDirty </TD>
+<TD width=50%>Data for this stream must be saved. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Member Functions</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpersiststreamcpersiststream.htm"><B>CPersistStream</B></A> </TD>
+<TD width=50%>Constructs a <A HREF="cpersiststreamclass.htm"><B>CPersistStream</B></A> object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpersiststreamsetdirty.htm">SetDirty</A> </TD>
+<TD width=50%>Indicates that the object must be saved to the stream. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Overridable Member Functions</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpersiststreamgetclassid.htm">GetClassID</A> </TD>
+<TD width=50%>Retrieves the class identifier of this stream. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpersiststreamgetsoftwareversion.htm">GetSoftwareVersion</A> </TD>
+<TD width=50%>Retrieves the version number for this file format. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpersiststreamreadfromstream.htm">ReadFromStream</A> </TD>
+<TD width=50%>Reads the filter's data from the stream. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpersiststreamsizemax.htm">SizeMax</A> </TD>
+<TD width=50%>Retrieves the number of bytes needed for data (not including version number). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpersiststreamwritetostream.htm">WriteToStream</A> </TD>
+<TD width=50%>Writes the filter's data to the stream. </TD>
+</TR>
+</TABLE><BR>
+
+<P><A HREF="cpersiststreamclass.htm"><B>CPersistStream</B></A> implements <B>IPersistStream</B>. For more implementation information, see the COM Reference in the Microsoft Platform SDK. </P>
+
+<P class=blue><B>Implemented IPersistStream Methods</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpersiststreamgetsizemax.htm">GetSizeMax</A> </TD>
+<TD width=50%>Retrieves the number of bytes needed for data (including version number). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpersiststreamisdirty.htm"><B>IsDirty</B></A> </TD>
+<TD width=50%>Checks if the object must be saved. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpersiststreamload.htm">Load</A> </TD>
+<TD width=50%>Loads the data from the stream into memory. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpersiststreamsave.htm">Save</A> </TD>
+<TD width=50%>Saves the data from memory to the stream. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

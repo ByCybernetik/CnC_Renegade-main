@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CAMThread::CallWorker</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="camthreadcallworker"></A><SUP></SUP>CAMThread::CallWorker</H3>
+
+<P>The <B>CallWorker</B> method signals the thread with a request.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>DWORD CallWorker(
+</B>    <B>DWORD</B> <I>dwParam</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwParam</I></P>
+
+<P class=indent>Request parameter. The derived class defines the meaning of the parameter.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns a value that is defined by the derived class.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <A HREF="camthreadgetrequest.htm"><B>CAMThread::GetRequest</B></A> and <A HREF="camthreadcheckrequest.htm"><B>CAMThread::CheckRequest</B></A> methods retrieve the value of the <I>dwParam</I> parameter. The <B>GetRequest</B> method blocks until <B>CallWorker</B> is called.</P>
+
+<P>This method blocks until the <A HREF="camthreadreply.htm"><B>CAMThread::Reply</B></A> method is called. The return value is the parameter given to <B>Reply</B>.</P>
+
+<P>This method holds the <A HREF="camthreadm_accesslock.htm"><B>CAMThread::m_AccessLock</B></A> lock to serialize requests. Therefore, do call this method from the thread itself or from any member function that executes in the context of the thread.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="camthreadclass.htm"><B>CAMThread</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

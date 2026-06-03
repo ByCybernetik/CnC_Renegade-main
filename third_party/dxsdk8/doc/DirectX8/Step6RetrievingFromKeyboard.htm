@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 6: Retrieving Data from the Keyboard</TITLE>
+<META NAME="MS-HAID" CONTENT="step_6_retrieving_data_from_the_keyboard_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_6_retrieving_data_from_the_keyboard_dinput"></A>Step 6: Retrieving Data from the Keyboard</H3>
+
+<P>Once a device is acquired, your application can start retrieving data from it. The simplest way to do this is to call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicestate.htm"><B>IDirectInputDevice8::GetDeviceState</B></A> method, which takes a snapshot of the device's state at the time of the call.</P>
+
+<P>The <B>GetDeviceState</B> method accepts two parameters: the size of a buffer to be filled with device state data, and a pointer to that buffer. For keyboards, always declare a buffer of 256 unsigned bytes.</P>
+
+<P>The following sample attempts to retrieve the state of the keyboard. If this fails, it calls an application-defined sample function to deallocate existing Microsoft® DirectInput® objects, if any. See <A HREF="TutSamples.htm#sample_function_2_di_term_dinput">Sample Function 2: DI_Term</A>.</P>
+
+<P>After retrieving the keyboard's current state, your application can respond to specific keys that were pressed down at the time of the call. Each element in the buffer represents a key. If an element's high bit is 1, the key was down at the moment of the call; otherwise, the key was up. To check the state of a given key, use the DirectInput <A HREF="../../CPP_Ref/Consts/keyboard_device_constants.htm"><B>Keyboard Device Constants</B></A> to index the buffer for a given key.</P>
+
+<P>The following skeleton function, called from the main loop of a hypothetical spaceship game, uses the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicestate.htm"><B>IDirectInputDevice8::GetDeviceState</B></A> method to poll the keyboard. It then checks to see if the LEFT ARROW, RIGHT ARROW, UP ARROW or DOWN ARROW keys were pressed when the device state was retrieved. This is accomplished with the <B>KEYDOWN</B> macro defined in the body of the function. The macro accepts a buffer's variable name and an index value, then checks the byte at the specified index to see if the high bit is set and returns TRUE if it is.</P>
+
+<PRE>void WINAPI ProcessKBInput() 
+{ 
+    #define KEYDOWN(name, key) (name[key] &amp; 0x80) 
+ 
+    char     buffer[256]; 
+    HRESULT  hr; 
+ 
+    hr = g_lpDIDevice-&gt;GetDeviceState(sizeof(buffer),(LPVOID)&amp;buffer); 
+    if FAILED(hr) 
+    { 
+         // If it failed, the device has probably been lost. 
+         // Check for (hr == DIERR_INPUTLOST) 
+         // and attempt to reacquire it here. 
+         return; 
+    } 
+ 
+    // Turn the spaceship right or left 
+    if (KEYDOWN(buffer, DIK_RIGHT)); 
+        // Turn right. 
+    else if(KEYDOWN(buffer, DIK_LEFT)); 
+        // Turn left. 
+ 
+    // Thrust or stop the spaceship 
+    if (KEYDOWN(buffer, DIK_UP)) ; 
+        // Move the spaceship forward. 
+    else if (KEYDOWN(buffer, DIK_DOWN)); 
+        // Stop the spaceship. 
+} 
+</PRE>
+
+<P>Now that your application can retrieve data from the keyboard, go to <A HREF="Step7ClosingTheSystem.htm"><B>Step 7: Closing Down the DirectInput System</B></A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectPlay Network Communication</TITLE>
+<META NAME="MS-HAID" CONTENT="directplay_network_communication_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="introduction to DirectPlay">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="directplay_network_communication_dplay"></A>DirectPlay Network Communication</H2>
+
+<P>The primary function of Microsoft&reg; DirectPlay&reg; is to provide you with efficient and flexible messaging support that largely isolates your application from the underlying network hardware and software. If you need to send a status update, you can simply call the relevant DirectPlay API, regardless of what kind of network link is involved. DirectPlay network service providers support communication over TCP/IP, IPX, modem, and serial links.</P>
+
+<H4>Notes</H4>
+
+<P>DirectPlay does not support secure communications.</P>
+
+<P>To use modems on Microsoft Windows&reg; 95 systems, you must install version 2.0 of the Telephony API (TAPI). You can download TAPI 2.0 from http://www.microsoft.com.</P>
+
+<H3><A NAME="directplay_transport_protocol_dplay"></A>DirectPlay Transport Protocol</H3>
+
+<P>The core of the Microsoft&reg; DirectPlay&reg; networking capabilities is the DirectPlay protocol. This transport-layer protocol has been completely overhauled for DirectPlay 8, and is now used for all messaging. The DirectPlay protocol is focused on making it simple for you to send data from the sending application to the target application, without needing to worry about what happens in between. The protocol offers a number of features that are tailored to the needs of multiplayer games, including:</P>
+
+<UL>
+	<LI>Reliable and unreliable delivery of messages. Reliable messages will be resent until the target application receives them. You can assign the delivery type on a message-by-message basis.</LI>
+
+	<LI>Sequential and non-sequential delivery of messages. Sequential messages will be passed to the target application in the order they were sent.</LI>
+
+	<LI>Message fragmentation and reassembly. If message size exceeds the capacity of a particular network, DirectPlay automatically fragments and reassembles the message.</LI>
+
+	<LI>Congestion control. DirectPlay automatically <I>throttles</I> your outgoing messages to a level that can be handled by the target. This feature prevents you from flooding the target with more messages than it can process.</LI>
+
+	<LI>Send prioritization. To ensure that the most important messages get sent first, DirectPlay enables you to designate messages as low, medium, or high priority. The high priority messages are sent to the front of the output queue, followed by medium and low priority messages.</LI>
+
+	<LI>Message timeouts. To prevent the outgoing message queue from being clogged with messages that have been superseded by more recent messages, DirectPlay enables you to assign a timeout value to all messages. When a message times out, it is removed from the outgoing message queue, regardless of whether it has been sent or not.</LI>
+</UL>
+
+<H3><A NAME="directplay_addresses_dplay"></A>DirectPlay Addresses</H3>
+
+<P>In order to deliver messages, each participant in a multiplayer game must have a unique address. Addresses can refer either to the computer that your application is running on (<I>device address</I>), or a computer that your application needs to communicate with (<I>host address</I>).</P>
+
+<P>Microsoft&reg; DirectPlay&reg; addresses are in the form of URL strings. These strings consist of a scheme, scheme separator, and data string in the following general format.</P>
+
+<PRE>x-directplay:/[<I>data string</I>]
+</PRE>
+
+<P>The data string contains several elements that specify everything that is needed to enable communication to take place between sender and target, over a variety of different types of network link.</P>
+
+<P>In use, the URL strings are embedded in a DirectPlay address object which is passed to or from DirectPlay API methods. You have the option of either manipulating the URL string directly, or using the methods exposed by the address object to handle each element of the data string separately.</P>
+
+</BODY>
+</HTML>
+
+
+
+

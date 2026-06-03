@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IOverlayNotify::OnClipChange</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ioverlaynotifyonclipchange"></A><SUP></SUP>IOverlayNotify::OnClipChange</H3>
+
+<P>The <B>OnClipChange</B> method provides notification that the window's visible region has changed. It is essential that any overlay hardware be updated to reflect the change to the visible region before returning from this method. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT</B> <B>OnClipChange(</B>
+  <B>const RECT</B> <B>*</B><I>pSourceRect</I><B>,</B>
+  <B>const RECT</B> <B>*</B><I>pDestinationRect</I><B>,</B>
+  <B>const RGNDATA</B> <B>*</B><I>pRgnData</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pSourceRect</I></P>
+
+<P class=indent>[in] Pointer to the region of the video to use. </P>
+
+<P class=dt><I>pDestinationRect</I></P>
+
+<P class=indent>[in] Pointer to the video destination. </P>
+
+<P class=dt><I>pRgnData</I></P>
+
+<P class=indent>[in] Pointer to the clipping information. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. If the method fails, it returns an <B>HRESULT</B> error code. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The calls to <B>OnClipChange</B> happen in synchronization with the window. It is called with an empty clip list to freeze the video before the window moves, and then called again when the window has stabilized with the new clip list. </P>
+
+<P>If the window rectangle is all zeros, the window is invisible. As is the case for AVI decoders, the decoder should save the image if it relies on the current image to decode the next one. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ioverlaynotifyinterface.htm"><B>IOverlayNotify</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

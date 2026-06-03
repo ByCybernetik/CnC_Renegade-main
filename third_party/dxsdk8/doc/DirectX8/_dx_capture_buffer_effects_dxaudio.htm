@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Capture Buffer Effects</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_capture_buffer_effects_dxaudio"></A><SUP></SUP>Capture Buffer Effects</H3>
+
+<P>Two capture buffer effects are available as kernel mode implementations on Microsoft® Windows®&nbsp;XP Home Edition and Windows&nbsp;XP Professional and later operating systems:
+
+<UL type=disc>
+	<LI>Acoustic echo cancellation (AEC)</LI>
+
+	<LI>Noise suppression</LI>
+</UL>
+
+<P>Both the <A HREF="_dx_directsoundfullduplexcreate8_dxaudio.htm"><B>DirectSoundFullDuplexCreate8</B></A> function and the <A HREF="_dx_idirectsoundcapture8_createcapturebuffer_dxaudio.htm"><B>IDirectSoundCapture8::CreateCaptureBuffer</B></A> method take as a parameter a <A HREF="_dx_dscbufferdesc_dxaudio.htm"><B>DSCBUFFERDESC</B></A> structure that points to an array of <A HREF="_dx_dsceffectdesc_dxaudio.htm"><B>DSCEFFECTDESC</B></A> structures describing desired effects. However, to use the Microsoft implementations you must create the capture buffer by using <B>DirectSoundFullDuplexCreate8</B>.</P>
+
+<P>In the <B>dwFlags</B> member for each <B>DSCEFFECTDESC</B> structure, you must specify either DSCFX_LOCHARDWARE or DSCFX_LOCSOFTWARE. In most cases, specify DSCFX_LOCSOFTWARE. Buffer creation fails if the effect is not available in the specified location. </P>
+
+<P>The effect is identified in the <B>guidDSCFXClass</B> member of the <B>DSCEFFECTDESC</B> structure. To obtain the Microsoft software implementation, specify DSCFX_MS_AEC or DSCFX_MS_NS in the <B>guidDSCFXInstance</B> member. To use another implementation available in hardware or software, obtain the class and instance GUID from the manufacturer.</P>
+
+<P>After the buffer has been created, you can retrieve information about the effects by using the <A HREF="_dx_idirectsoundcapturebuffer8_getfxstatus_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::GetFXStatus</B></A> method.</P>
+
+<P>Acoustic echo cancellation (AEC) is primarily of interest for applications that use voice communication from one site to another. Without echo cancellation, the signal from a microphone at site A is output from the speakers at site B, picked up by the microphone at site B, and rebroadcast at site A, possibly resulting in a feedback loop. AEC overcomes this problem by monitoring the incoming signal, adjusting it to take the room environment into account, and then removing it from the outgoing signal.</P>
+
+<P>AEC has the following limitations:
+
+<UL type=disc>
+	<LI>If the acoustic environment changes, the adaptive filter can take two seconds or more to adjust.</LI>
+
+	<LI>Any late reverberations occurring more than 128 milliseconds after the original signal are not removed from the outgoing signal.</LI>
+
+	<LI>Only one capture buffer at a time can use AEC.</LI>
+
+	<LI>AEC cannot be created if another application is capturing.</LI>
+</UL>
+
+<P>Use the <A HREF="_dx_idirectsoundcapturefxaec8_dxaudio.htm"><B>IDirectSoundCaptureFXAec8</B></A>·interface to set and retrieve AEC parameters on a capture buffer that contains this effect. You can also enable noise fill, which is a means of preventing complete silence when there is no new data in the outgoing signal.</P>
+
+<P>Noise suppression can be applied only if AEC is also enabled. The noise suppression capture effect removes constant background noise, such as fan noise. Use the <A HREF="_dx_idirectsoundcapturefxnoisesuppress8_dxaudio.htm"><B>IDirectSoundCaptureFXNoiseSuppress8</B></A> interface to set and retrieve parameters. </P>
+
+<P>The effect interfaces are obtained from the capture buffer object by using <A HREF="_dx_idirectsoundcapturebuffer8_getobjectinpath_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::GetObjectInPath</B></A>.</P>
+
+</BODY>
+</HTML>

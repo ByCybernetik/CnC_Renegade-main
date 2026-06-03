@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>WDM Overview</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="wdmoverview"></A><SUP></SUP>WDM Overview</H3>
+
+<P>WDM video capture was designed to resolve the problems inherent in the Video for Windows architecture. The main advantages of WDM video capture are: 
+
+<UL type=disc>
+	<LI>32 bit drivers. </LI>
+
+	<LI>Synergy between DirectShow and CSA. </LI>
+
+	<LI>Single class driver architecture for hardware (such as video ports and chip sets) that is shared between video capture devices and DVD/MPEG devices. </LI>
+
+	<LI>Television tuner, input selection, and support for fields, VBI, and video port extensions (VPE). </LI>
+
+	<LI>One driver works on Windows 98, Windows NT® 4.<I>x</I>, and Windows 2000 platforms. </LI>
+</UL>
+
+<P>Because of the large installed base of Video for Windows applications, Video for Windows drivers will continue to be used for devices that are primarily used for capturing movies. Version 1.1e of Video for Windows currently ships in Windows 98 to provide operating system support for these devices. However, the WDM video capture architecture provides optimal support for capture devices used primarily for TV viewing and video conferencing. </P>
+
+<P>DirectShow supplies backward compatibility for Video for Windows applications without the shortcomings of Video for Windows. WDM video capture aims to provide additional support for the following: USB conferencing cameras, 1394 DV devices, desktop cameras, TV viewing, multiple video streams support and VPE capture support. This support is provided through kernel-based streaming. </P>
+
+<P>WDM-based streaming extends the nonkernel streaming of DirectShow by providing a kernel connection. The WDM Stream Class Driver and other cross-process system software components process streaming services. The WDM Stream Class Driver is also responsible for calling a minidriver, which is a hardware-specific dynamic-link library (DLL) provided by IHVs to support device-specific controls. The minidriver and the Microsoft-provided WDM Stream Class Driver work together to provide low-level services for the lowest latency streaming, and DirectShow provides the higher-level features specific for your application. Because the Stream class supports a uniform streaming model for standard and custom data types, and supports data transfer between kernel drivers without requiring a transition to user mode, it is a highly efficient mode to use. </P>
+
+<P class=indent><B>Note</B>&nbsp;&nbsp;&nbsp;Starting in DirectX 8.09 and Windows XP Home Edition and Windows XP Professional, the AVStream class supercedes the Stream class. See the Windows DDK for more information.</P>
+
+<P>Previously, DirectShow filters transmitted data to and from the kernel whenever necessary to achieve things like decompression or rendering. Unfortunately, each of these transitions of the data stream from user mode to kernel mode was time-consuming because of the transition itself, and because of parameter validation, security validation, and possibly data copying, that must occur. </P>
+
+<P>Through kernel streaming, a stream makes fewer transitions between user and the kernel mode. It can be either partially or entirely produced and consumed in kernel mode. When streams are processed in kernel mode, the DirectShow filters merely expose control mechanisms to direct the streams. This greatly reduces the overhead associated with numerous transitions between modes. </P>
+
+<P>Kernel streams can pass data to the filter graph at appropriate points, depending on the application. The following diagram illustrates the transition to user mode. </P>
+
+<P><IMG SRC="wdmimg1.gif" ALT="Kernel streams " BORDER=0></P>
+
+<P>During video capture, the Stream class passes uncompressed video data back to the video capture filter for writing or rendering. Also, because kernel streaming supports multiple streams, other types of data contained in the stream, such as <nobr><a ID="PopUp" HREF="#directshow:timecode" CLASS="PopLink"><U>timecode</U></a></nobr> or closed captioning, could be passed up simultaneously. </P>
+
+</BODY>
+</HTML>

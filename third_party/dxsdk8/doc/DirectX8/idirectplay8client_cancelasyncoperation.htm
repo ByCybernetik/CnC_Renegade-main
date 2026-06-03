@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Client::CancelAsyncOperation</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8client_cancelasyncoperation_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="CancelAsyncOperation (IDirectPlay8Client) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8client_cancelasyncoperation_dplay"></A>IDirectPlay8Client::CancelAsyncOperation</H1>
+
+<P>Cancels asynchronous requests. Many methods of the <A HREF="idirectplay8client.htm"><B>IDirectPlay8Client</B></A> interface run asynchronously by default. Depending on the situation, you might want to cancel requests before they are processed. All the methods of this interface that can be run asynchronously return a <I>hAsyncHandle</I> parameter.</P>
+
+<P>Specific requests are canceled by passing the <I>hAsyncHandle</I> of the request in this method's <I>hAsyncHandle </I>parameter. You can cancel all pending asynchronous operations by calling this method, specifying NULL in the <I>hAsyncHandle </I>parameter, and specifying DPNCANCEL_ALL_OPERATIONS in the <I>dwFlags </I>parameter. If a specific handle is provided to this method, no flags should be set.</P>
+
+<PRE class=syntax><B>HRESULT CancelAsyncOperation(
+const</B> <B>DPNHANDLE</B> <I>hAsyncHandle</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>hAsyncHandle</I></DT>
+
+<DD>[in] Handle of the asynchronous operation to stop. You receive this handle when you call one of several methods that support asynchronous operations. This value can be set to NULL to stop all requests or a particular type of asynchronous request. If a particular handle is specified, the <I>dwFlags</I> parameter must be 0.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Flag that specifies which asynchronous request to canceled. You can set one of the following flags.
+
+<DL>
+<DT>DPNCANCEL_ENUM</DT>
+
+<DD>Cancel all asynchronous <A HREF="idirectplay8client_enumhosts.htm"><B>IDirectPlay8Client::EnumHosts</B></A> requests. A single <B>EnumHosts</B> request can be canceled by specifying the handle returned from the <B>EnumHosts</B> method.</DD>
+
+<DT>DPNCANCEL_CONNECT</DT>
+
+<DD>Cancel an asynchronous <A HREF="idirectplay8client_connect.htm"><B>IDirectPlay8Client::Connect</B></A> request.</DD>
+
+<DT>DPNCANCEL_SEND</DT>
+
+<DD>Cancel an asynchronous <A HREF="idirectplay8client_send.htm"><B>IDirectPlay8Client::Send</B></A> request.</DD>
+
+<DT>DPNCANCEL_ALL_OPERATIONS</DT>
+
+<DD>Cancel all asynchronous requests.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_cannotcancel_dplay">DPNERR_CANNOTCANCEL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidhandle_dplay">DPNERR_INVALIDHANDLE</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnsuccess_pending_dplay">DPNSUCCESS_PENDING</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>You can use this method to cancel an asynchronous operation for the <B>IDirectPlay8Client::Connect</B>, <B>IDirectPlay8Client::Send</B>, and <B>IDirectPlay8Client::EnumHosts</B> methods. Microsoft&reg; DirectPlay&reg; 8.1 does not support cancellation of other asynchronous operations.</P>
+
+<P>You can cancel a send by providing the handle returned from <A HREF="idirectplay8client_send.htm"><B>IDirectPlay8Client::Send</B></A> method. A <A HREF="../../Messages/dpn_msgid_send_complete.htm"><B>DPN_MSGID_SEND_COMPLETE</B></A> system message is still posted to the applications message handler for each asynchronous send that is sent without the DPNSEND_NOCOMPLETE flag set. Sends that are canceled by this method return DPNERR_USERCANCEL in their <B>hResultCode</B> member of the <B>DPN_MSGID_SEND_COMPLETE</B> message.</P>
+
+<P>If you set the DPNCANCEL_ALL_OPERATIONS, DPNCANCEL_CONNECT, DPNCANCEL_SEND, or DPNCANCEL_ENUM flags in <I>dwFlags</I>, DirectPlay will attempt to cancel all matching operations. This method will return an error if any attempted cancellation fails, even though some cancellations may have been successful.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The completion message might not arrive until after this method returns. Do not assume that the operation has been terminated until you have received a <B>DPN_MSGID_SEND_COMPLETE</B>, <B>DPN_MSGID_CONNECT_COMPLETE</B>, or <B>DPN_MSGID_ASYNC_OP_COMPLETE</B> message.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

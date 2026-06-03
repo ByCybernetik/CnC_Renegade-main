@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Type-1 Capture with Preview</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="type1capturewithpreview"></A><SUP></SUP>Type-1 Capture with Preview</H3>
+
+<P>To capture a type-1 file while previewing, use the filter graph shown in the following diagram.</P>
+
+<P><IMG SRC="dv1_cap.gif" ALT="Type-1 Capture with Preview " BORDER=0></P>
+
+<P>The <A HREF="smartteefilter.htm">Smart Tee</A> filter splits the interleaved DV stream, which enables you to capture the stream to a file while sending it to the <A HREF="dvsplitterfilter.htm">DV Splitter</A> for preview at the same time. You can build this graph in just a few lines of code, as follows:</P>
+
+<PRE class=syntax><CODE>ICaptureGraphBuilder2 *pBuilder;  // Capture graph builder.
+IBaseFilter           *pDV;       // MSDV.
+IBaseFilter           *pAviMux    // Avi Mux.
+
+// Initialize pDV (not shown). 
+// Create the Capture Graph Builder (not shown).
+
+// Create the file-writing section of the graph.
+hr = pBuilder-&gt;SetOutputFileName(&amp;MEDIASUBTYPE_Avi, 
+    OLESTR("C:\\Example1.avi"), &amp;pAviMux, 0);
+
+// Render the capture and preview streams.
+hr = pBuilder-&gt;RenderStream(&amp;PIN_CATEGORY_CAPTURE, &amp;MEDIATYPE_Interleaved, 
+    pDV, 0, pAviMux);
+hr = pBuilder-&gt;RenderStream(&amp;PIN_CATEGORY_PREVIEW, &amp;MEDIATYPE_Interleaved,
+    pDV, 0, 0);
+
+// Remember to release all interfaces!
+</CODE></PRE>
+
+<P>The <A HREF="icapturegraphbuilder2setoutputfilename.htm"><B>ICaptureGraphBuilder2::SetOutputFileName</B></A><B> </B>method connects the <A HREF="avimuxfilter.htm">AVI Mux</A> filter to the <A HREF="filewriterfilter.htm">File Writer</A> filter. The first call to <A HREF="icapturegraphbuilder2renderstream.htm"><B>ICaptureGraphBuilder2::RenderStream</B></A> automatically inserts the Smart Tee filter and connects it to the AVI Mux. The second call renders the Smart Tee filter's preview pin. Except for MSDV, every filter is automatically added to the graph by these two methods. </P>
+
+</BODY>
+</HTML>

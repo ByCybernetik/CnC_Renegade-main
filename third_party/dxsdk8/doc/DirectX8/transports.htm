@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Transports</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="transports"></A><SUP></SUP>Transports</H1>
+
+<P>In order to move media data through the filter graph, a DirectShow filter must support one of several possible protocols. These protocols are called <I>transports</I>. When two filters connect, they must support the same transport; otherwise they cannot exchange media data. Typically, a transport requires that one of the pins support a particular interface. When the filters connect, one pin queries the other for the interface.</P>
+
+<P>Most DirectShow filters hold media data in main memory, and deliver it to other filters across pin connections. This type of transport is called <I>local memory</I> transport. Although local memory transport is the most common transport in DirectShow, not all filters use it. For example, some filters send media data along a hardware path, and use pins only to deliver control information. For example, see the <A HREF="ioverlayinterface.htm"><B>IOverlay</B></A> interface. </P>
+
+<P>DirectShow defines two mechanisms for local memory transport, the <I>push</I> model and the <I>pull</I> model. In the push model, a source filter generates data and delivers it to the next filter downstream. That filter passively receives the data, processes it, and sends it further downstream. In the pull model, the source filter is connected to a parser filter. The parser filter requests data from the source filter. The source filter responds to the requests by delivering data. The push model uses the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface, and the pull model uses the <A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B></A> interface. </P>
+
+<P>The push model is more common than the pull model. Therefore, the articles that follow assume a push model. The last article in this section, <A HREF="pullmodel.htm">Pull Model</A>, describes how the <B>IAsyncReader</B> interface differs from <B>IMemInputPin</B>.</P>
+
+</BODY>
+</HTML>

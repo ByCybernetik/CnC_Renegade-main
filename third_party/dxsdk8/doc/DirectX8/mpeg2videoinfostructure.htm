@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MPEG2VIDEOINFO Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="mpeg2videoinfostructure"></A><SUP></SUP>MPEG2VIDEOINFO Structure</H1>
+
+<P>The <B>MPEG2VIDEOINFO</B> structure describes an MPEG-2 video stream. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct tagMPEG2VIDEOINFO {
+    VIDEOINFOHEADER2    hdr;
+    DWORD               dwStartTimeCode;   
+    DWORD               cbSequenceHeader;     
+    DWORD               dwProfile;     
+    DWORD               dwLevel;            
+    DWORD               dwFlags;            
+    DWORD               dwSequenceHeader[1];     
+} MPEG2VIDEOINFO;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>hdr </B></P>
+
+<P class=indent><A HREF="videoinfoheader2structure.htm"><B>VIDEOINFOHEADER2</B></A> structure. </P>
+
+<P class=dt><B>dwStartTimeCode </B></P>
+
+<P class=indent>25-bit "group-of-pictures" time code at start of data (not used for DVD). </P>
+
+<P class=dt><B>cbSequenceHeader </B></P>
+
+<P class=indent>Length of the <B>dwSequenceHeader</B> member, in bytes. (Zero for DVD.) </P>
+
+<P class=dt><B>dwProfile </B></P>
+
+<P class=indent><A HREF="mpeg2profileenumeration.htm"><B>MPEG2Profile</B></A> enumerated type member. </P>
+
+<P class=dt><B>dwLevel </B></P>
+
+<P class=indent><A HREF="mpeg2levelenumeration.htm"><B>MPEG2Level</B></A> enumerated type member. </P>
+
+<P class=dt><B>dwFlags </B></P>
+
+<P class=indent>Flag indicating preferences. Set one or a combination of the following values. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMMPEG2_DoPanScan </TD>
+<TD width=50%>If set, the MPEG-2 video decoder should crop the output image based on <nobr><a ID="PopUp" HREF="#directshow:pan_scan" CLASS="PopLink"><U>pan-scan</U></a></nobr> vectors in the picture display extension and change the picture aspect ratio accordingly. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMMPEG2_DVDLine21Field1 </TD>
+<TD width=50%>If set, the MPEG-2 decoder must be able to produce an output pin for DVD style closed-captioned data found in the Group Of Pictures (GOP) layer of field 1. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMMPEG2_DVDLine21Field2 </TD>
+<TD width=50%>If set, the MPEG-2 decoder must be able to produce an output pin for DVD style closed-captioned data found in the GOP layer of field 2. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMMPEG2_SourceIsLetterboxed </TD>
+<TD width=50%>If set, indicates that black bars have been encoded in the top and bottom of the video. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMMPEG2_FilmCameraMode </TD>
+<TD width=50%>If set, indicates "film mode" used for the 625/50 (line/field) content. If cleared, indicates that "camera mode" was used. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent>Set undefined flags to zero or connection will be rejected. </P>
+
+<P class=dt><B>dwSequenceHeader </B></P>
+
+<P class=indent>Sequence header including quantization matrices, if any. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

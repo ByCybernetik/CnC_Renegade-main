@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ISampleGrabber::SetCallback</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="isamplegrabbersetcallback"></A><SUP></SUP>ISampleGrabber::SetCallback</H3>
+
+<P>The <B>SetCallback</B> method specifies a callback method to call on incoming samples.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetCallback(
+</B>  <B>ISampleGrabberCB *</B><I>pCallback</I><B>,</B>
+  <B>long</B> <I>WhichMethodToCallback</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pCallback</I></P>
+
+<P class=indent>Pointer to an <A HREF="isamplegrabbercbinterface.htm"><B>ISampleGrabberCB</B></A> interface containing the callback method, or NULL to cancel the callback.</P>
+
+<P class=dt><I>WhichMethodToCallback</I></P>
+
+<P class=indent>Index specifying the callback method. Must be one of the following values. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value </B></TD>
+<TD class=blue width=51%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>0</TD>
+<TD width=51%>Call the <A HREF="isamplegrabbercbsamplecb.htm"><B>ISampleGrabberCB::SampleCB</B></A> method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>1</TD>
+<TD width=51%>Call the <A HREF="isamplegrabbercbbuffercb.htm"><B>ISampleGrabberCB::BufferCB</B></A> method.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code </B></TD>
+<TD class=blue width=50%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>Samples are not being buffered.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the sample is a Microsoft® DirectDraw® surface, the surface is locked during the callback. The Win16 lock (also called Win16Mutex) might be locked as well. Both of these locks create the potential for deadlock. If the callback thread waits for a thread that is trying to call a DirectDraw API, it can cause deadlock. In addition, if the Win16 lock is being held, deadlock can result if the callback holds a critical section or waits for another thread to complete any activity.</P>
+
+<P>Therefore, the callback should not perform any actions with the potential to block, such as holding a critical section or waiting on another thread. Also, do not call any GDI or USER32.DLL APIs that might cause a window to move. For more information about the Win16 lock, see Knowledge Base article Q125867, Understanding Win16Mutex (<A HREF="http://www.microsoft.com/isapi/redir.dll?Prd=DX&Sbp=UE&Ar=KB&Sba=Q125" TARGET="_blank"><U>http://support.microsoft.com/support/kb/articles/Q125/8/67.asp</U></A>).</P>
+
+<P>The data processing thread blocks until the callback method returns. If the callback does not return quickly, it can interfere with playback.</P>
+
+<P>Modifying the contents of the sample is not recommended. Either make a copy of the sample, or write a custom filter instead of using the Sample Grabber.</P>
+
+<P>The filter does not invoke the callback function for <nobr><a ID="PopUp" HREF="#directshow:preroll" CLASS="PopLink"><U>preroll</U></a></nobr> samples, or for samples in which the <B>dwStreamId</B> member of the <A HREF="am_sample2_propertiesstructure.htm"><B>AM_SAMPLE2_PROPERTIES</B></A> structure is anything other than AM_STREAM_MEDIA.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="isamplegrabberinterface.htm"><B>ISampleGrabber </B>Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

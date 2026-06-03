@@ -1,0 +1,230 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMExtTransport::GetStatus</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamexttransportgetstatus"></A><SUP></SUP>IAMExtTransport::GetStatus</H3>
+
+<P>The <B>GetStatus</B> method returns information about the transport's status. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetStatus(
+</B>  <B>long</B> <I>StatusItem</I><B>,</B>
+  <B>long</B> <B>*</B><I>pValue</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>StatusItem</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the status information to retrieve. See Remarks for more information. </P>
+
+<P class=dt><I>pValue</I></P>
+
+<P class=indent>[out]&nbsp; Pointer to variable that receives a <B>long</B> integer. See Remarks for more information.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>When this method succeeds, it returns S_OK. Otherwise it returns an <B>HRESULT </B>error code. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <I>StatusItem</I> parameter is a flag that specifies which status information to retrieve. The method returns in the information in the <I>pValue</I> parameter. Not every device supports every status flag. The following flags are defined: 
+
+<UL type=disc>
+	<LI>ED_MODE: Returns the current transport mode, such as pause or play. See <A HREF="iamexttransportput_mode.htm"><B>IAMExtTransport::put_Mode</B></A> for a list of constants that define the transport modes. As an alternative, you can set <I>StatusItem</I> equal to one of these constants, and <I>pValue</I> will receive the value OATRUE if the transport is currently in that mode, or OAFALSE otherwise.</LI>
+
+	<LI>ED_MEDIA_TYPE: Indicates the format of the media for this transport. Returns one of the following constants.
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_VHS</TD>
+<TD width=50%>VHS</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_SVHS</TD>
+<TD width=50%>S-VHS</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_HI8</TD>
+<TD width=50%>Hi-8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_UMATIC</TD>
+<TD width=50%>Umatic</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_DVC</TD>
+<TD width=50%>DV tape (DVC)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_1_INCH</TD>
+<TD width=50%>1-inch tape</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_D1</TD>
+<TD width=50%>D1 format</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_D2</TD>
+<TD width=50%>D2 format</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_D3</TD>
+<TD width=50%>D3 format</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_D5</TD>
+<TD width=50%>D5 format</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_DBETA</TD>
+<TD width=50%>Digital Betacam</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_BETA</TD>
+<TD width=50%>Betacam</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_8MM</TD>
+<TD width=50%>8-millimeter</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_DDR</TD>
+<TD width=50%>Digital disk recorder</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_SX</TD>
+<TD width=50%>Betacam SX</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_OTHER</TD>
+<TD width=50%>Other</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_CLV</TD>
+<TD width=50%>CLV (Constant Linear Velocity, or "standard play") laserdisc</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_CAV</TD>
+<TD width=50%>CAV (Constant Angular Velocity, or "extended play") laserdisc</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_LINK_MODE: Returns OATRUE if the transport's controls are linked to the filter graph's <B>Run</B>, <B>Stop</B>, and <B>Pause</B> methods, and OAFALSE otherwise. See <A HREF="iamexttransportput_mode.htm"><B>IAMExtTransport::put_Mode</B></A><B> </B>for more information.</LI>
+
+	<LI>ED_MEDIA_PRESENT: Returns OATRUE if the transport's media is present, or OAFALSE otherwise.</LI>
+
+	<LI>ED_MEDIA_LENGTH: Returns the length of the media, in units of the current time format (see <A HREF="iamexttransportsettransportbasicparameters.htm"><B>IAMExtTransport::SetTransportBasicParameters</B></A>).</LI>
+
+	<LI>ED_MEDIA_TRACK_COUNT: Returns the track count.</LI>
+
+	<LI>ED_MEDIA_TRACK_LENGTH: Returns the track length, in units of the current time format.</LI>
+
+	<LI>ED_MEDIA_SIDE: Indicates which side of the media is active.</LI>
+</UL>
+
+<P class=blue><B>DV and MPEG Camcorder Implementation</B></P>
+
+<P><A HREF="msdvdriver.htm">MSDV</A> supports the following status flags:
+
+<UL type=disc>
+	<LI>ED_MODE: See previous remarks.</LI>
+
+	<LI>ED_MEDIA_TYPE: Returns one of the following values.
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_VHS</TD>
+<TD width=50%>VHS tape.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_DVC</TD>
+<TD width=50%>DV tape.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_UNKNOWN</TD>
+<TD width=50%>Unknown type. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_NOT_PRESENT</TD>
+<TD width=50%>The transport is empty.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>ED_DEV_REMOVED_HEVENT_GET. Returns a handle to an event. The driver signals the event if the device is physically removed from the system.</LI>
+
+	<LI>ED_DEV_REMOVED_HEVENT_RELEASE. Releases the event handle obtained through the ED_DEV_REMOVED_HEVENT_GET flag.</LI>
+</UL>
+
+<P><A HREF="mstapedriver.htm">MSTape</A> supports an additional media format for the ED_MEDIA_TYPE flag.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_MEDIA_NEO</TD>
+<TD width=50%>Mini digital tape for MPEG-2 transport stream (D-VHS). </TD>
+</TR>
+</TABLE><BR>
+
+<P>Some of these flags are defined in the header file Xptrdefs.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamexttransportinterface.htm"><B>IAMExtTransport</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Audio Scripts</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_audio_scripts_dxaudio"></A><SUP></SUP>Audio Scripts</H1>
+
+<P>An audio script is a file containing variables and routines that can be accessed from within an application. It is written in a subset of Microsoft® Visual Basic® Scripting Edition called AudioVBScript. DirectMusic Producer includes an authoring environment for scripts and saves them in a special format that includes binary parameters as well as the text of the script.</P>
+
+<P>Scripts implement some of the key DirectX Audio objects and can perform basic functions such as the following:
+
+<UL type=disc>
+	<LI>Creating audiopaths</LI>
+
+	<LI>Setting audiopath volumes</LI>
+
+	<LI>Setting global parameters for the performance</LI>
+
+	<LI>Loading, playing, and stopping segments</LI>
+
+	<LI>Downloading bands</LI>
+</UL>
+
+<P>DirectX Audio scripts are designed to make it easier for application developers and sound designers to coordinate their efforts. Scripts enable sound designers to have greater and more immediate control over the soundtrack. The basic functionality of loading and playing sounds is performed by the script. The application contains generalized code that calls into the script.</P>
+
+<P>Here's an example of how this might be helpful. </P>
+
+<P>The sound effects for a certain game are stored as individual wave files. The game uses these sounds for events such as weapons firing and monsters grunting. Using conventional programming techniques, the developers load the individual sounds by file name and play them as secondary segments at appropriate points in the game. </P>
+
+<P>Suppose the sound designers want to make some changes. They decide, for example, that the boss monster should have a different grunt than his minions. They create the necessary files and hand them off to the developers, who implement the changes in code. Considerable time may pass before the sound designers are able to get a newly compiled version of the game and test it.</P>
+
+<P>Now imagine the same scenario using an audio script. Rather than hard-coding the actual sounds into the application, the developers might write code like the following to respond to a grunt. Assume that that <I>szGrunter</I> has been set to a string constant such as "Player", "Boss" or "Minion", and that <I>pdmScript</I> is an interface to the script object:</P>
+
+<PRE class=syntax><CODE>pdmScript-&gt;SetVariableVariant("Grunter", szGrunter, NULL);
+pdmScript-&gt;CallRoutine("PlayGrunt", NULL);</CODE></PRE>
+
+<P>This fragment of code sets the value of the <I>Grunter</I> variable in the script and calls the PlayGrunt script routine. The script author—most likely a member of the sound design team—decides what the routine does. For example, it might test the value of <I>Grunter</I> before deciding what sound to play. </P>
+
+<P>To change the response to the game situation, all that is required is an alteration in the text of the script, and the new routine can be tested immediately against the existing application.</P>
+
+<P>The scripting API is documented in the DirectMusic Producer Help file. For more information on how to implement a script in your application, see <A HREF="_dx_using_audio_scripts_dxaudio.htm">Using Audio Scripts</A>.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Audio scripts are not designed to be used on Web pages.</P>
+
+</BODY>
+</HTML>

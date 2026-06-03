@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMStreamConfig::GetNumberOfCapabilities</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamstreamconfiggetnumberofcapabilities"></A><SUP></SUP>IAMStreamConfig::GetNumberOfCapabilities</H3>
+
+<P>The <B>GetNumberOfCapabilities</B> method retrieves the number of format capabilities that this pin supports. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetNumberOfCapabilities(
+</B>  <B>int</B> <B>*</B><I>piCount</I><B>,</B>
+  <B>int</B> <B>*</B><I>piSize</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>piCount</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the number of format capabilities. </P>
+
+<P class=dt><I>piSize</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the size of the configuration structure in bytes. See Remarks for more information.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT </B>value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer value.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_CONNECTED</TD>
+<TD width=50%>The input pin is not connected.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>An output pin can support more than one set of format capabilities. This method returns the total number of capabilities that the pin supports; the number is returned in the <I>piCount</I> parameter. To retrieve a particular set of capabilities, call the <A HREF="iamstreamconfiggetstreamcaps.htm"><B>IAMStreamConfig::GetStreamCaps</B></A> method. Format capabilities are indexed from zero, so the value returned in <I>piCount</I> is one more than the upper bound.</P>
+
+<P>Depending on the pin's format type, the <B>GetStreamCaps</B> method returns either a <A HREF="video_stream_config_capsstructure.htm"><B>VIDEO_STREAM_CONFIG_CAPS</B></A> structure (for video) or an <A HREF="audio_stream_config_capsstructure.htm"><B>AUDIO_STREAM_CONFIG_CAPS</B></A> structure (for audio). The <I>piSize</I> parameter receives the size of the structure, in bytes. </P>
+
+<P>On some compression filters, this method fails if the filter's input pin is not connected.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamstreamconfiginterface.htm"><B>IAMStreamConfig</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

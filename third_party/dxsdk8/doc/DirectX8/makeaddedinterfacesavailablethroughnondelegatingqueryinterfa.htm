@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Make Added Interfaces Available Through NonDelegatingQueryInterface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="makeaddedinterfacesavailablethroughnondelegatingqueryinterfa"></A><SUP></SUP>Make Added Interfaces Available Through NonDelegatingQueryInterface</H3>
+
+<P>Only filters that add interfaces that are not in the base classes, such as those required for creating property pages, need implement the <B>IUnknown</B> member functions (called <B>INonDelegatingUnknown.</B> (See <A HREF="comhelperfunctions.htm">COM Helper Functions</A> in the base classes). The base classes provide default implementations of the <B>IUnknown</B> methods. <B>IUnknown</B> methods in any COM-based code retrieve interfaces from an object, and increment and decrement the reference counts of those interfaces. For example, the <B>IUnknown::QueryInterface</B> method retrieves interfaces from an object. </P>
+
+<P>DirectShow defines a special <B>IUnknown</B> class called <B>INonDelegatingUnknown</B>, whose methods do the same thing as <B>IUnknown</B>. (The reason for the name change is so that objects can be aggregated.) The <B>NonDelegatingQueryInterface</B> method is called whenever some object or application wants to query a pin or filter for any interfaces it implements. If your filter implements any interface outside those listed in the base class implementation, you will need to override the <B>NonDelegatingQueryInterface</B> method to return a pointer to the implemented interface. For example, the following code example overrides the member function to distribute references to the <B>ISpecifyPropertyPages</B> and <B>IPersistStream</B> interfaces:</P>
+
+<PRE class=syntax><CODE>// Reveal our persistent stream, property pages, and IGargle interfaces.
+STDMETHODIMP CGargle::NonDelegatingQueryInterface(REFIID riid, void **ppv) {
+
+    if (riid == IID_IGargle) {
+        return GetInterface((IGargle *) this, ppv);
+    } else if (riid == IID_ISpecifyPropertyPages) {
+        return GetInterface((ISpecifyPropertyPages *) this, ppv);
+    } else if (riid == IID_IPersistStream) {
+        AddRef();     // add a reference count to ourselves
+        *ppv = (void *)(IPersistStream *)this;
+        return NOERROR;
+
+    } else {
+        return CTransInPlaceFilter::NonDelegatingQueryInterface(riid, ppv);
+    }
+} // NonDelegatingQueryInterface
+</CODE></PRE>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>This sample calls the <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A> implementation of the member function to finish up. </P>
+
+</BODY>
+</HTML>

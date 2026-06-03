@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DotProduct3 Sample</TITLE>
+<META NAME="MS-HAID" CONTENT="dotproduct3_sample_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Samples (Graphics)">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="dotproduct3_sample_graphics"></A>DotProduct3 Sample</H2>
+
+<H4>Description</H4>
+
+<P>The DotProduct3 sample demonstrates an alternative approach to Microsoft&reg; Direct3D&reg; bump mapping. This technique is named after the mathematical operation that combines a light vector with a surface normal. The normals for a surface are traditional (x,y,z) vectors stored in RGBA format in a texture map&mdash;called a normal map for this technique.</P>
+
+<P>Not all cards support DotProduct3 blending texture stages, and not all cards support Direct3D bump mapping.</P>
+
+<H4>Path</H4>
+
+<P>Source: (SDK root)\Samples\Multimedia\Direct3D\BumpMapping\DotProduct3</P>
+
+<P>Executable: (SDK root)\Samples\Multimedia\Direct3D\Bin</P>
+
+<H4>User's Guide</H4>
+
+<P>The following table lists the keys that are implemented. You can use menu commands for the same controls.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=19%>Key</TH>
+<TH align=left width=81%>Action</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>ENTER</TD>
+<TD width=81%>Starts and stops the scene.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>SPACEBAR</TD>
+<TD width=81%>Advances the scene by a small increment.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>F2</TD>
+<TD width=81%>Prompts the user to select a new rendering device or display mode.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>ALT+ENTER</TD>
+<TD width=81%>Toggles between full-screen and windowed modes.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>ESC</TD>
+<TD width=81%>Exits the application.</TD>
+</TR>
+</TABLE><BR>
+
+<H4>Programming Notes</H4>
+
+<P>The lighting equation for simulating bump mapping involves using the dot product of the surface normal and the lighting vector. The lighting vector is passed into the texture factor, and the normals are encoded in a texture map. The blend stages look like this:</P>
+
+<PRE>SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_DOTPRODUCT3 );
+SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
+SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_TFACTOR );
+</PRE>
+
+<P>The next step is to store the normals in the texture. To do this, the components of a vector (XYZW) are each turned from a 32-bit floating value into a signed 8-bit integer and packed into a texture color (RGBA). The code shows how to do this using a custom-generated normal map, as well as one built from a bump mapping texture image.</P>
+
+<P>Not all cards support all features for bump mapping techniques. Some hardware has no, or limited, bump mapping support. For more information on bump mapping, refer to the Microsoft&reg; DirectX&reg; SDK documentation. </P>
+
+<P>This sample uses common DirectX code that consists programming elements such as helper functions. This code is shared with other samples in the DirectX SDK. You can find the common headers and source code in (SDK root)\Samples\Multimedia\Common.</P>
+
+</BODY>
+</HTML>

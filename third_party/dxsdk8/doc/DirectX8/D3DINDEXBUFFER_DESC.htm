@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>D3DINDEXBUFFER_DESC</TITLE>
+<META NAME="MS-HAID" CONTENT="d3dindexbuffer_desc_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Structures (Graphics)">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3dindexbuffer_desc_graphics"></A>D3DINDEXBUFFER_DESC</H1>
+
+<P>Describes an index buffer.</P>
+
+<PRE class=syntax>typedef struct _D3DINDEXBUFFER_DESC {
+    D3DFORMAT           Format;
+    D3DRESOURCETYPE     Type;
+    DWORD               Usage;
+    D3DPOOL             Pool;
+    UINT                Size;
+} D3DINDEXBUFFER_DESC;
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>Format</B></DT>
+
+<DD>Member of the <A HREF="../Enums/d3dformat.htm"><B>D3DFORMAT</B></A> enumerated type, describing the surface format of the index buffer data.</DD>
+
+<DT><B>Type</B></DT>
+
+<DD>Member of the <A HREF="../Enums/d3dresourcetype.htm"><B>D3DRESOURCETYPE</B></A> enumerated type, identifying this resource as an index buffer.</DD>
+
+<DT><B>Usage</B></DT>
+
+<DD>Combination of one or more of the following flags, specifying the usage for this resource.
+
+<DL>
+<DT>D3DUSAGE_DONOTCLIP</DT>
+
+<DD>Set to indicate that the index buffer content will never require clipping.</DD>
+
+<DT>D3DUSAGE_DYNAMIC</DT>
+
+<DD>Set to indicate that the index buffer requires dynamic memory use. This is useful for drivers because it enables them to decide where to place the buffer. In general, static index buffers are placed in video memory and dynamic index buffers are placed in accelerated graphics port (AGP) memory. Note that there is no separate static usage; if you do not specify D3DUSAGE_DYNAMIC the index buffer is made static. D3DUSAGE_DYNAMIC is strictly enforced through the D3DLOCK_DISCARD and D3DLOCK_NOOVERWRITE locking flags. As a result, D3DLOCK_DISCARD and D3DLOCK_NOOVERWRITE are only valid on index buffers created with D3DUSAGE_DYNAMIC; they are not valid flags on static vertex buffers. 
+
+<P>For more information about using dynamic index buffers, see <A HREF="../../../../ProgrammersGuide/Appendix/Tips/performanceoptimizations.htm#using_dynamic_vertex_and_index_buffers_graphics">Using Dynamic Vertex and Index Buffers</A>.
+
+
+<P>Note that D3DUSAGE_DYNAMIC cannot be specified on managed index buffers. For more information, see <A HREF="../../../../ProgrammersGuide/UsingDirect3D/AboutDevices/Resources/managingresources.htm">Managing Resources</A>.
+</DD>
+
+<DT>D3DUSAGE_RTPATCHES</DT>
+
+<DD>Set to indicate when the index buffer is to be used for drawing high-order primitives.</DD>
+
+<DT>D3DUSAGE_NPATCHES</DT>
+
+<DD>Set to indicate when the index buffer is to be used for drawing N patches.</DD>
+
+<DT>D3DUSAGE_POINTS</DT>
+
+<DD>Set to indicate when the index buffer is to be used for drawing point sprites or indexed point lists.</DD>
+
+<DT>D3DUSAGE_SOFTWAREPROCESSING</DT>
+
+<DD>Set to indicate that the buffer is to be used with software processing.</DD>
+
+<DT>D3DUSAGE_WRITEONLY</DT>
+
+<DD>Informs the system that the application writes only to the index buffer. Using this flag enables the driver to choose the best memory location for efficient write operations and rendering. Attempts to read from an index buffer that is created with this capability can result in degraded performance. </DD>
+</DL>
+</DD>
+
+<DT><B>Pool</B></DT>
+
+<DD>Member of the <A HREF="../Enums/d3dpool.htm"><B>D3DPOOL</B></A> enumerated type, specifying the class of memory allocated for this index buffer.</DD>
+
+<DT><B>Size</B></DT>
+
+<DD>Size of the index buffer, in bytes.
+</DD>
+</DL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8types.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../Interfaces/IDirect3DIndexBuffer8/getdesc.htm"><B>IDirect3DIndexBuffer8::GetDesc</B></A></P>
+
+</BODY>
+</HTML>

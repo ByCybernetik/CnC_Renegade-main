@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IGraphConfig::Reconfigure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="igraphconfigreconfigure"></A><SUP></SUP>IGraphConfig::Reconfigure</H3>
+
+<P>The <B>Reconfigure</B> method locks the filter graph and calls a callback function in the application or filter to perform a dynamic reconfiguration. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Reconfigure(
+</B>  <B>IGraphConfigCallback *</B><I>pCallback</I><B>,</B>
+  <B>PVOID</B> <I>pvContext</I><B>,</B>
+  <B>DWORD</B> <I>dwFlags</I><B>,</B>
+  <B>HANDLE</B> <I>hAbortEvent</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pCallback</I></P>
+
+<P class=indent>[in] Pointer to the <A HREF="igraphconfigcallbackinterface.htm"><B>IGraphConfigCallback</B></A> callback interface on the application or filter.</P>
+
+<P class=dt><I>pvContext</I></P>
+
+<P class=indent>[in] Pointer to a variable of type <B>PVOID</B> that is passed to the callback routine.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>[in] Application-defined flags that are passed to the callback routine.</P>
+
+<P class=dt><I>hAbortEvent</I></P>
+
+<P class=indent>[in] Handle to an event. If the caller is a filter calling on one of its data processing threads, this parameter should be a handle to an event that will be signaled when the filter is put into a stopped state. Otherwise, this parameter can be NULL. For more information, see Remarks.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful, or an error code otherwise. Possible errors include VFW_E_WRONG_STATE, if the method could not obtain a lock on the filter graph; whatever <B>HRESULT</B> was returned by the callback routine; or an error code indicating that the graph could not put the filters into a running state.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method is provided so that an application or filter can implement specialized dynamic graph building. In most cases, however, the <A HREF="igraphconfigreconnect.htm"><B>IGraphConfig::Reconnect</B></A> method is adequate, and should be preferred because it handles most of the implementation details.</P>
+
+<P>Before calling this method, block any streams as needed and push the data through the graph (see <A HREF="ipinflowcontrolblock.htm"><B>IPinFlowControl::Block</B></A> and <A HREF="igraphconfigpushthroughdata.htm"><B>IGraphConfig::PushThroughData</B></A>). If the callback method succeeds, <B>IGraphConfig::Reconfigure</B> attempts to put all the filters into a running state. (The caller must then unblock the data flow.) Otherwise, it returns whatever error code the callback method returned.</P>
+
+<P>If a filter calls this method on one of its own data processing threads, it creates the potential for a deadlock. The method obtains a lock on the filter graph, which can block the filter from stopping on receiving a call to <A HREF="imediafilterstop.htm"><B>IMediaFilter::Stop</B></A>. To prevent this situation, the method takes a handle to an event object provided by filter. The filter should signal the event if it receives a call to its <B>Stop</B> method. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="igraphconfiginterface.htm"><B>IGraphConfig</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Previewing the Project</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="previewingtheproject"></A><SUP></SUP>Previewing the Project</H3>
+
+<P>To preview the project, you need a component called a <I>render engine</I>, which builds a DirectShow filter graph from a timeline. The filter graph is what actually renders the project. You can use the render engine to preview a project or to write the final output file.</P>
+
+<P>This article does not go into detail about the render engine. For preview, you only need a few method calls. You can find a more thorough discussion, including how to write output files, in <A HREF="renderingaproject.htm">Rendering a Project</A>. The following code example shows how to construct a preview graph.</P>
+
+<PRE class=syntax><CODE>IRenderEngine *pRender = NULL; 
+hr = CoCreateInstance(CLSID_RenderEngine, NULL, CLSCTX_INPROC_SERVER,
+            IID_IRenderEngine, (void**) &amp;pRender);
+
+hr = pRender-&gt;SetTimelineObject(pTL);
+hr = pRender-&gt;ConnectFrontEnd( );
+hr = pRender-&gt;RenderOutputPins( );
+</CODE></PRE>
+
+<P>Create the render engine using the <B>CoCreateInstance</B> function. Then call the following methods on the render engine's <A HREF="irenderengineinterface.htm"><B>IRenderEngine</B></A> interface:
+
+<UL type=disc>
+	<LI><A HREF="irenderenginesettimelineobject.htm"><B>SetTimelineObject</B></A>. Specifies the timeline to use.</LI>
+
+	<LI><A HREF="irenderengineconnectfrontend.htm"><B>ConnectFrontEnd</B></A>. Builds a partial filter graph, with one output pin for each <nobr><a ID="PopUp" HREF="#directshow:group" CLASS="PopLink"><U>group</U></a></nobr> in the timeline.</LI>
+
+	<LI><A HREF="irenderenginerenderoutputpins.htm"><B>RenderOutputPins</B></A> Completes the preview graph by connecting each output pin to a video or audio renderer.</LI>
+</UL>
+
+<P>Once the graph is built, you can preview the project by running the graph, as you would with any DirectShow filter graph. First, obtain a pointer to the filter graph by calling the <A HREF="irenderenginegetfiltergraph.htm"><B>IRenderEngine::GetFilterGraph</B></A> method.</P>
+
+<PRE class=syntax><CODE>IGraphBuilder   *pGraph = NULL;
+hr = pRender-&gt;GetFilterGraph(&amp;pGraph);
+</CODE></PRE>
+
+<P>Query the filter graph for the <A HREF="imediacontrolinterface.htm"><B>IMediaControl</B></A> and <A HREF="imediaeventinterface.htm"><B>IMediaEvent</B></A> interfaces. Use these two interfaces to run the graph and wait for playback to complete. For an explanation of how to use these interfaces, see <A HREF="howtoplayafile.htm">How To Play a File</A> and <A HREF="respondingtoevents.htm">Responding to Events</A>. The following code shows one way to use these interfaces.</P>
+
+<PRE class=syntax><CODE>IMediaControl   *pControl = NULL;
+IMediaEvent     *pEvent = NULL;
+long evCode;
+pGraph-&gt;QueryInterface(IID_IMediaControl, (void **)&amp;pControl);
+pGraph-&gt;QueryInterface(IID_IMediaEvent, (void **)&amp;pEvent);
+hr = pControl-&gt;Run();
+hr = pEvent-&gt;WaitForCompletion(INFINITE, &amp;evCode);
+pControl-&gt;Stop();
+</CODE></PRE>
+
+<P>The code in this example blocks program execution until playback completes, because of the INFINITE parameter in the <A HREF="imediaeventwaitforcompletion.htm"><B>IMediaEvent::WaitForCompletion</B></A> method call. If something goes wrong during playback, however, it could cause the program to stop responding. In a real application, use a message loop to wait for playback to complete. It's also recommended that you provide the user with a way to interrupt playback.</P>
+
+<P>When you finish using the render engine, always call the <A HREF="irenderenginescrapit.htm"><B>IRenderEngine::ScrapIt</B></A> method. This method deletes the filter graph and releases any resources held by the render engine.</P>
+
+<PRE class=syntax><CODE>pRender-&gt;ScrapIt();
+</CODE></PRE>
+
+</BODY>
+</HTML>

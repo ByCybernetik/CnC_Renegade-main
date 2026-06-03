@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MSTape Driver</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="mstapedriver"></A><SUP></SUP>MSTape Driver</H1>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The MSTape driver supports D-VHS and MPEG camcorder devices. It is exposed to applications as the <A HREF="wdmvideocapturefilter.htm">WDM Video Capture</A> filter. Its functionality is similar to that of <A HREF="msdvdriver.htm">MSDV</A>, the DV camcorder driver:
+
+<UL type=disc>
+	<LI>It appears in the "Video Capture Sources" (CLSID_VideoInputDeviceCategory) and "WDM Streaming Rendering Devices" (AM_KSCATEGORY_RENDER) filter categories.</LI>
+
+	<LI>An application can create an instance of the filter using the <A HREF="icreatedevenuminterface.htm"><B>ICreateDevEnum</B></A> interface.</LI>
+
+	<LI>It has an output pin for capture and transport from the device, and an input pin for transport to the device. Only one pin can be connected at time.</LI>
+</UL>
+
+<P class=blue><B>Media Types</B></P>
+
+<P>The input pin supports one media type.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Major Type</B></TD>
+<TD width=65%>MEDIATYPE_Stream</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Subtype</B></TD>
+<TD width=65%>MEDIASUBTYPE_MPEG2_TRANSPORT_STRIDE; see <A HREF="mpeg2subtypes.htm">MPEG-2 Subtypes</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Sample Size</B></TD>
+<TD width=65%>192 x 256</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Format Block</B></TD>
+<TD width=65%><A HREF="mpeg2_transport_stride.htm"><B>MPEG2_TRANSPORT_STRIDE</B></A></TD>
+</TR>
+</TABLE><BR>
+
+<P>The output pin supports two media types.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Major Type</B></TD>
+<TD width=65%>MEDIATYPE_Stream</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Subtype</B></TD>
+<TD width=65%>MEDIASUBTYPE_MPEG2_TRANSPORT_STRIDE</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Sample Size</B></TD>
+<TD width=65%>192 x 256</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Format Block</B></TD>
+<TD width=65%><B>MPEG2_TRANSPORT_STRIDE</B></TD>
+</TR>
+</TABLE><BR>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Major Type</B></TD>
+<TD width=65%>MEDIATYPE_Stream</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Subtype</B></TD>
+<TD width=65%>MEDIASUBTYPE_MPEG2_TRANSPORT_STRIDE</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Sample Size</B></TD>
+<TD width=65%>188 x 256</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=35%><B>Format Block</B></TD>
+<TD width=65%>NULL</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Device Information</B></P>
+
+<P>The driver dynamically reads information from the device configuration ROM. The application can retrieve this information by binding the device moniker to a property bag and calling the <B>IPropertyBag::Read</B> method.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Property</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>UniqueID_Low</TD>
+<TD width=50%>Unique ID of the device (low <B>DWORD</B>).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>UniqueID_High</TD>
+<TD width=50%>Unique ID of the device (high <B>DWORD</B>)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VendorID</TD>
+<TD width=50%>Vendor ID.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ModelID</TD>
+<TD width=50%>Model ID.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VendorText</TD>
+<TD width=50%>Vendor name.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ModelText</TD>
+<TD width=50%>Device model name.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>UnitModelText</TD>
+<TD width=50%>Unit model name; may be the same as ModelText.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DeviceOPcr0Payload</TD>
+<TD width=50%>oPCR (Output Plug Control) payload. Example: 146 quadlets.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DeviceOPcr0DataRate</TD>
+<TD width=50%>oPCR data rate. Examples: 0 (S100), 1 (S200), or 2 (S400).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DeviceClassGUID</TD>
+<TD width=50%>GUID that identifies the device driver. For MSTape, this value is <CODE>{8C0F6AF2-0EDB-44C1-8AEB-59040BD830ED}</CODE>. This GUID is defined as MSTapeDeviceGUID in the header file Xprtdefs.h.</TD>
+</TR>
+</TABLE><BR>
+
+<P>The device ID is a 64-bit integer. The low <B>DWORD</B> is stored in the UniqueID_Low property, and the high <B>DWORD</B> is stored in the UniqueID_High property.</P>
+
+<P>For more information about device monikers, see <A HREF="usingthesystemdeviceenumerator.htm">Using the System Device Enumerator</A>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="controllingadvcamcorder.htm">Controlling a DV Camcorder</A></LI>
+</UL>
+
+</BODY>
+</HTML>

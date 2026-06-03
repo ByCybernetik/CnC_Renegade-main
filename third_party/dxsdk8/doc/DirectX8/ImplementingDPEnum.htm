@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Implementing a DirectPlay Enumeration</TITLE>
+<META NAME="MS-HAID" CONTENT="implementing_a_directplay_enumeration_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="enumeration">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="implementing_a_directplay_enumeration_dplay"></A>Implementing a DirectPlay Enumeration</H3>
+
+<devlang value="cpp">
+<P>Most Microsoft&reg; DirectPlay&reg; enumerations follow a standard pattern: call the appropriate enumeration method, and examine the returned data array. The exception to this pattern is host enumerations, which are discussed separately.</P>
+
+<P>Before you can call the method to obtain the data, you must allocate enough memory to contain the returned data block. However, you typically do not know, in advance, how large that array will be. Allocating a large enough block of memory to hold any conceivable array will work, but is inefficient. Instead DirectPlay is allows you query for the required array size, and then repeat the query to obtain the structure itself. </P>
+
+<P>The following procedure outlines how to enumerate the members of a group in a peer-to-peer game. The same general procedure is followed by all other types of enumeration, except for host enumerations. Because enumerations are often used to obtain a snapshot of information that might be changing, you should perform enumerations in a loop until you are successful.</P>
+
+<OL>
+	<LI>Call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_enumgroupmembers.htm"><B>IDirectPlay8Peer::EnumGroupMembers</B></A>. This method returns an integer array in the <I>prgdpnid</I> parameter that contains the ID of each player in the group. The <I>pcdpnid</I> parameter is used to indicate the number of elements in the array. Set the <I>pcdpnid</I> parameter to 0 to request the appropriate value. Set <I>prgdpnid</I> to NULL.</LI>
+
+	<LI>When the method returns, <I>pcdpnid</I> will point to the number of elements that will be in the array.</LI>
+
+	<LI>Allocate your array using the returned <I>pcdpnid</I> value, and assign the array to the <I>prgdpnid</I> parameter.</LI>
+
+	<LI>Set <I>pcdpnid</I> to the value that was returned in the first method call.</LI>
+
+	<LI>Call IDirectPlay8Peer::EnumGroupMembers again.</LI>
+
+	<LI>When the method returns the second time, check the return value. If successful, the method will return S_OK, and the array will contain the player's IDs.</LI>
+
+	<LI>If the method returns DPNERR_BUFFERTOOSMALL again, the number of players has increased since the previous method call. Return to step three and use the new <I>pcdpnid</I> value to increase the array size. Be careful not to leak memory.</LI>
+</OL>
+
+<P>In some cases, the method returns an array of structures. In that case, you follow the same procedure, but the value returned from the first method call gives you the size of the array in bytes, instead of the number of elements in the array. Refer to the individual method references for details.</P>
+</devlang>
+
+ 
+
+<P>For more information, see <A HREF="EnumeratingHosts.htm">Enumerating Hosts</A>.</P>
+
+</BODY>
+</HTML>

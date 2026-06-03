@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Server::GetGroupInfo</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8server_getgroupinfo_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="GetGroupInfo (IDirectPlay8Server) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8server_getgroupinfo_dplay"></A>IDirectPlay8Server::GetGroupInfo</H1>
+
+<P>Retrieves a block of data associated with a group, including the group name.</P>
+
+<P>This method is typically called after a <A HREF="../../Messages/dpn_msgid_group_info.htm"><B>DPN_MSGID_GROUP_INFO</B></A> system message is received, indicating that the group data has been modified.</P>
+
+<PRE class=syntax><B>HRESULT GetGroupInfo(
+const DPNID</B> <I>dpnid</I>,
+<B>DPN_GROUP_INFO *const</B> <I>pdpnGroupInfo</I>,
+<B>DWORD *const</B> <I>pdwSize</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>dpnid</I></DT>
+
+<DD>[in] Variable of type <B>DPNID</B> that specifies the identifier of the group whose data block will be retrieved.</DD>
+
+<DT><I>pdpnGroupInfo</I></DT>
+
+<DD>[out] Pointer to a <A HREF="../../Structs/dpn_group_info.htm"><B>DPN_GROUP_INFO</B></A> structure that describes the group data. If pdwSize is not set to NULL, you must set <I>pdpnGroupInfo</I>.dwSize to the size of a <B>DPN_GROUP_INFO</B> structure.</DD>
+
+<DT><I>pdwSize</I></DT>
+
+<DD>[in,out] Pointer to a variable of type <B>DWORD</B> that returns the size of the data, in bytes, in the <I>pdpnGroupInfo</I> parameter. If the buffer is too small, this method returns DPNERR_BUFFERTOOSMALL and this parameter contains the required size.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Flags describing the information returned for the group. Currently, both of the following flags are returned.
+
+<DL>
+<DT>DPNINFO_NAME</DT>
+
+<DD>The <B>DPN_PLAYER_INFO</B> structure contains the name set for the client.</DD>
+
+<DT>DPNINFO_DATA</DT>
+
+<DD>The <B>DPN_PLAYER_INFO</B> structure contains the data set for the client.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_buffertoosmall_dplay">DPNERR_BUFFERTOOSMALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidgroup_dplay">DPNERR_INVALIDGROUP</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Microsoft&reg; DirectPlay&reg; returns the <B>DPN_GROUP_INFO</B> structure, and the pointers assigned to the structure's <B>pwszName</B> and <B>pvData</B> members in a contiguous buffer. If the two pointers were set, you must have allocated enough memory for the structure, plus the two pointers. The most robust way to use this method is to first call it with <I>pdwSize</I> set to NULL. When the method returns, <I>pdwSize </I>will point to the correct value. Use that value to allocate memory for the structure and call the method a second time to retrieve the information.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

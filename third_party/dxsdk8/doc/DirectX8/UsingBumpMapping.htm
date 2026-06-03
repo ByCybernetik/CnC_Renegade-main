@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Bump Mapping</TITLE>
+<META NAME="MS-HAID" CONTENT="using_bump_mapping_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Bump mapping">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="using_bump_mapping_graphics"></A>Using Bump Mapping</H4>
+
+<H4>Detecting Support for Bump Mapping</H4>
+
+<P>A Microsoft&reg; Direct3D&reg; device can perform bump mapping if it supports either the D3DTOP_BUMPENVMAP or D3DTOP_BUMPENVMAPLUMINANCE texture blending operation. Additionally, applications should check the device capabilities to make sure the device supports an appropriate number of blending stages, usually at least three, and exposes at least one bump-mapping pixel format.</P>
+
+<P>The following code example checks device capabilities to detect support for bump mapping in the current device, using the given criteria.</P>
+
+<devlang value="cpp">
+<PRE>BOOL SupportsBumpMapping()
+{
+    D3DCAPS8 d3dCaps;
+
+    d3dDevice-&gt;GetDeviceCaps( &amp;d3dCaps );
+
+    // Does this device support the two bump mapping blend operations?
+    if ( 0 == d3dCaps.TextureOpCaps &amp; ( D3DTEXOPCAPS_BUMPENVMAP |
+                                         D3DTEXOPCAPS_BUMPENVMAPLUMINANCE ))
+        return FALSE;
+
+    // Does this device support up to three blending stages?
+    if( d3dCaps.MaxTextureBlendStages &lt; 3 )
+        return FALSE;
+
+    return TRUE;
+}
+</PRE>
+</devlang>
+
+ 
+
+<H4>Creating a Bump Map Texture</H4>
+
+<P>You create a bump map texture like any other texture. Your application verifies support for bump mapping and retrieves a valid pixel format, as discussed in <A HREF="#using_bump_mapping_graphics">Detecting Support for Bump Mapping</A>.</P>
+
+<P>After the surface is created, you can load each pixel with the appropriate delta values, and luminance, if the surface format includes luminance. The values for each pixel component are described in <A HREF="bumpmappixelformats.htm">Bump Map Pixel Formats</A>. </P>
+
+<H4><A NAME="d3drs_configuring_bump_mapping_parameters_graphics">Configuring Bump Mapping Parameters</A></H4>
+
+<P>When your application has created a bump map and set the contents of each pixel, you can prepare for rendering by configuring bump mapping parameters. Bump mapping parameters include setting the required textures and their blending operations, as well as the transformation and luminance controls for the bump map itself.</P>
+
+
+<OL>
+	<LI>Set the base texture map if used, bump map, and environment map textures into texture blending stages.</LI>
+
+	<LI>Set the color and alpha blending operations for each texture stage.</LI>
+
+	<LI>Set the bump map transformation matrix.</LI>
+
+	<LI>Set the luminance scale and offset values as needed.</LI>
+</OL>
+
+<devlang value="cpp">
+<P>The following code example sets three textures&mdash;the base texture map, the bump map, and a specular environment map&mdash;to the appropriate texture blending stages.</P>
+
+<PRE>    // Set the three textures.
+    d3dDevice-&gt;SetTexture( 0, d3dBaseTexture );
+    d3dDevice-&gt;SetTexture( 1, d3dBumpMap );
+    d3dDevice-&gt;SetTexture( 2, d3dEnvMap );
+</PRE>
+
+<P>After setting the textures to their blending stages, the following code example prepares the blending operations and arguments for each stage. </P>
+
+<PRE>    // Set the color operations and arguments to prepare for
+    // bump mapping.
+
+    // Stage 0: the base texture.
+    d3dDevice-&gt;SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_MODULATE );
+    d3dDevice-&gt;SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
+    d3dDevice-&gt;SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
+    d3dDevice-&gt;SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1 );
+    d3dDevice-&gt;SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE ); 
+    d3dDevice-&gt;SetTextureStageState( 0, D3DTSS_TEXCOORDINDEX, 1 );
+
+    // Stage 1: the bump map - Use luminance for this example.
+    d3dDevice-&gt;SetTextureStageState( 1, D3DTSS_TEXCOORDINDEX, 1 );
+    d3dDevice-&gt;SetTextureStageState( 1, D3DTSS_COLOROP, D3DTOP_BUMPENVMAPLUMINANCE);
+    d3dDevice-&gt;SetTextureStageState( 1, D3DTSS_COLORARG1, D3DTA_TEXTURE );
+    d3dDevice-&gt;SetTextureStageState( 1, D3DTSS_COLORARG2, D3DTA_CURRENT );
+
+    // Stage 2: a specular environment map.
+    d3dDevice-&gt;SetTextureStageState( 2, D3DTSS_TEXCOORDINDEX, 0 );
+    d3dDevice-&gt;SetTextureStageState( 2, D3DTSS_COLOROP, D3DTOP_ADD );
+    d3dDevice-&gt;SetTextureStageState( 2, D3DTSS_COLORARG1, D3DTA_TEXTURE );
+    d3dDevice-&gt;SetTextureStageState( 2, D3DTSS_COLORARG2, D3DTA_CURRENT );
+</PRE>
+
+<P>Once the blending operations and arguments are set, the following code example sets the 2&times;2 bump mapping matrix to the identity matrix by setting the <A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvmat00_graphics">D3DTSS_BUMPENVMAT00</A> and <A HREF="../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm#d3dtss_bumpenvmat11_graphics">D3DTSS_BUMPENVMAT11</A> texture stage states to 1.0. Setting the matrix to the identity causes the system to use the delta values in the bump map unmodified, but this is not a requirement. </P>
+
+<PRE>    // Set the bump mapping matrix.
+    //
+    // NOTE
+    //    These calls rely on the following inline shortcut function:
+    //       inline DWORD F2DW( FLOAT f ) { return *((DWORD*)&amp;f); }
+    d3dDevice-&gt;SetTextureStageState( 1, D3DTSS_BUMPENVMAT00, F2DW(1.0f) );
+    d3dDevice-&gt;SetTextureStageState( 1, D3DTSS_BUMPENVMAT01, F2DW(0.0f) );
+    d3dDevice-&gt;SetTextureStageState( 1, D3DTSS_BUMPENVMAT10, F2DW(0.0f) );
+    d3dDevice-&gt;SetTextureStageState( 1, D3DTSS_BUMPENVMAT11, F2DW(1.0f) );
+</PRE>
+
+<P>If you set the bump mapping operation to include luminance (D3DTOP_BUMPENVMAPLUMINANCE), you must set the luminance controls. The luminance controls configure how the system computes luminance before modulating the color from the texture in the next stage. For details, see <A HREF="bumpmappingformulas.htm">Bump Mapping Formulas</A>.</P>
+
+<PRE>    // Set luminance controls. This is only needed when using
+    // a bump map that contains luminance, and when the 
+    // D3DTOP_BUMPENVMAPLUMINANCE texture blending operation is
+    // being used.
+    //
+    // NOTE
+    //    These calls rely on the following inline shortcut function:
+    //       inline DWORD F2DW( FLOAT f ) { return *((DWORD*)&amp;f); }
+    d3dDevice-&gt;SetTextureStageState( 1, D3DTSS_BUMPENVLSCALE, F2DW(0.5f) );
+    d3dDevice-&gt;SetTextureStageState( 1, D3DTSS_BUMPENVLOFFSET, F2DW(0.0f) );
+</PRE>
+</devlang>
+
+ 
+
+
+<P>After your application configures bump mapping parameters, it can render as normal, and the rendered polygons receive bump mapping effects.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The preceding example shows parameters set for specular environment mapping. When performing diffuse light mapping, applications set the texture blending operation for the last stage to D3DTOP_MODULATE. For more information, see <A HREF="../../UsingDirect3D/Textures/Blending/LightMappingWithTextures/diffuselightmaps.htm">Diffuse Light Maps</A>.</P>
+
+
+</BODY>
+</HTML>

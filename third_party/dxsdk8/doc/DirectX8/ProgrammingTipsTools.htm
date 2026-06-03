@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Programming Tips and Tools</TITLE>
+<META NAME="MS-HAID" CONTENT="programming_tips_and_tools_dinput"></META>
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectInput, tips and tools">
+<META NAME="MS-HKWD" CONTENT="programming tips and tools [DirectInput]">
+<META NAME="MS-HKWD" CONTENT="tips and tools [DirectInput]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="programming_tips_and_tools_dinput"></A>Programming Tips and Tools</H1>
+
+<P>This topic covers the following specialized programming tips.
+
+<UL>
+	<LI><A HREF="#designing_for_previous_versions_of_directinput_dinput">Designing for Previous Versions of DirectInput</A></LI>
+
+	<LI><A HREF="#preventing_response_delays_during_debugging_dinput">Preventing Response Delays During Debugging</A></LI>
+	
+	<li><a href="#avoiding_duplicate_registry_keys">Avoiding Duplicate Registry Keys</a></li>
+
+	<LI><A HREF="#force_editor_dinput">Force Editor</A></LI>
+	
+	<LI><A HREF="#get_device_data">GetDeviceData and an Unacquired Device</a>
+</UL>
+
+
+<H2><A NAME="designing_for_previous_versions_of_directinput_dinput"></A>Designing for Previous Versions of DirectInput</H2>
+
+<devlang value="cpp">
+<P>In the <B>DirectInput8Create</B>, <B>IDirectInput8::Initialize</B>, <B>IDirectInputDevice8::Initialize</B>, and <B>IDirectInputEffect::Initialize</B> methods, you are required to pass the Microsoft&reg; DirectInput&reg; version number. This parameter specifies which version of Microsoft DirectX&reg; the DirectInput subsystem should emulate.</P>
+
+<P>Applications designed for the latest version of DirectInput should pass the value DIRECTINPUT_VERSION as defined in Dinput.h.</P>
+
+<P>Applications designed to run under previous versions should pass a value corresponding to the version of DirectInput for which they were designed, with the main version number in the high-order byte. For example, an application designed to run on DirectInput 3.0 should pass a value of 0x0300.</P>
+
+<P>If you define DIRECTINPUT_VERSION as 0x0300 before including the Dinput.h header file, the header file generates structure definitions compatible with DirectInput 3.0.</P>
+
+<P>If you do not define DIRECTINPUT_VERSION before including the Dinput.h header file, the header file generates structure definitions compatible with the current version of DirectInput. However, the DirectX 3–compatible structures are available under the same names with "_DX3" appended. For example, the DirectX 3–compatible <B>DIDEVCAPS</B> structure is called <B>DIDEVCAPS_DX3</B>.</P>
+
+<P>You must also use the appropriate versions of the DirectInput and DirectInputDevice interfaces. For versions of DirectX prior to DirectX 7.0, you must use <B>IDirectInput</B> and either <B>IDirectInputDevice</B> or <B>IDirectInputDevice2</B> (the latter is available for DirectX 5.0 or later).</P>
+</devlang>
+
+ 
+
+<H2><A NAME="preventing_response_delays_during_debugging_dinput"></A>Preventing Response Delays During Debugging</H2>
+
+<P>When using the keyboard or mouse with DirectInput under Microsoft Windows&reg; 2000, you might notice short delays in response when you step through code during a debugging session. This behavior occurs only in debug mode, so it is not seen by your application's end users. However, this behavior can be eliminated in debug mode as well by adding the emulation value to the following registry key.</P>
+
+<PRE><B>HKEY_LOCAL_MACHINE
+    SOFTWARE
+        Microsoft
+            DirectInput
+</B></PRE>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=30%>Name</TH>
+<TH align=left width=35%>Type</TH>
+<TH align=left width=35%>Data</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=30%>Emulation</TD>
+<TD width=35%>DWORD</TD>
+<TD width=35%>0x08 (for the keyboard)
+<P>0x10 (for the mouse)</P>
+<P>0x18 (for both)</P>
+</TD>
+</TR>
+</TABLE><BR>
+
+<P>Without changing how DirectInput returns data, this value invokes an emulation mode that is not susceptible to those delays. The Microsoft software development kit (SDK) includes two registry files&mdash;Mouse and Keyboard Emulation On.reg and Mouse and Keyboard Emulation Off.reg&mdash;to activate and deactivate this emulation mode. The files are located under (<I>SDK root</I>)\Samples\Multimedia\DirectInput\Bin.</P>
+
+<P><B>Note</B>&nbsp;&nbsp;The emulation value is supported only in debug mode when your device is using an Exclusive and Foreground cooperative level. You can switch to debug mode in the SDK Control Panel if you are using DirectX 8.0 or later.  If you are using earlier versions of DirectX, you must do a debug SDK install in order to get the correct debug DLL onto your machine.
+</P>
+
+<h2><a name="avoiding_duplicate_registry_keys"> Avoiding Duplicate Registry Keys</a></h2>
+<p>For every application that uses DirectInput 8.0 or later versions, DirectInput creates a key in the following registry.</p>
+<pre>
+<b>HKEY_CURRENT_USER</b>
+	SOFTWARE
+		Microsoft
+			DirectInput
+</pre>
+<p>This allows the independent hardware vendors (IHVs) to turn off their own device mapping for certain applications.  During debugging, however, each build will generate a new key which contains a time stamp and the file size.  To avoid generating multiple keys in the registry, use the binary value, <b>AppldFlag</b>.  </p>
+
+<p>The following table lists the possible values for <b>AppldFlag</b>.</p>
+<table>
+<tr><td>1</td><td>The time stamp is ignored when generating the key.</td></tr>
+<tr><td>2</td><td>The file size is ignored when generating the key.</td></tr>
+<tr><td>3</td><td>Both the time stamp and file size are ignored when generating the key.</td></tr>
+</table>
+<p>If <b>AppldFlag</b> is set to 3, all builds of applications with the same file name will use the same key.  </p>
+<p class="note"><b>Note</b>&nbsp;&nbsp;The <b>AppldFlag</b> value should be set only on test machines to avoid the possibility of two applications that ship with the same file name interfering with each other's input control mappings.
+</p>
+<H2><A NAME="force_editor_dinput"></A>Force Editor</H2>
+
+<H4>Description</H4>
+
+<P>The Force Editor application enables you to design force-feedback effects and test them singly or in combination. Effects can be saved to file and then loaded into DirectInput applications.</P>
+
+<H4>Path</H4>
+
+<P>Executable: (<I>SDK root</I>)\Bin\Dxutils\Fedit.exe</P>
+
+<H4>User's Guide</H4>
+
+<P>The Force Editor has its own documentation. Once you've launched Fedit.exe, press F1 for online Help. The Help file can also be launched directly.</P>
+
+<P>(<I>SDK root)</I>\Bin\Dxutils\Fedit.chm</P>
+
+<H2><A Name="get_device_data"></a>GetDeviceData and an Unacquired Device</h2>
+<P>When using the debug version of Microsoft DirectPlay&reg;, you may notice some unusual behavior from the <b>GetDeviceData</b> method when a device is unacquired. If you call <b>GetDeviceData</b> and the device is not acquired, random bytes will be placed in the device data buffer and the value of the <i>pdwInOut</i> parameter will not be changed.  Therefore, if your application does not check for the DPNERR_UNACQUIRED error code, your application will mistakenly determine that there is data in the buffer.</P>
+
+</BODY>
+</HTML>
+

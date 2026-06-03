@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CVideoTransformFilter::ShouldSkipFrame</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cvideotransformfiltershouldskipframe"></A><SUP></SUP>CVideoTransformFilter::ShouldSkipFrame</H3>
+
+<P>Determines if the filter should start, continue, or stop skipping frames. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>BOOL ShouldSkipFrame(
+</B>    <B>IMediaSample</B> <I>*pIn</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pIn </I></P>
+
+<P class=indent>Pointer to the received sample to be transformed or skipped. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns TRUE if the filter should skip this sample; otherwise, returns FALSE. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This member function sets the <B>m_bSkipping</B> member variable to FALSE if the sample is a key frame (sync point) and returns FALSE. This stops any skipping that has started. This member function starts skipping samples (sets <B>m_bSkipping</B> to TRUE and returns TRUE) only if all the following conditions are true. 
+
+<UL type=disc>
+	<LI>The average time to decode is more than one-fourth of the frame time. </LI>
+
+	<LI>The filter is running at least one frame late. </LI>
+
+	<LI>The next anticipated key frame is estimated to be no more than one frame early. </LI>
+
+	<LI>The occurrence of key frames is sufficiently frequent. </LI>
+</UL>
+
+<P>This member function sends an <A HREF="ec_quality_change.htm">EC_QUALITY_CHANGE</A> notification when sample skipping starts. After skipping starts, all samples are skipped until the next key frame arrives. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cvideotransformfilterclass.htm"><B>CVideoTransformFilter</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

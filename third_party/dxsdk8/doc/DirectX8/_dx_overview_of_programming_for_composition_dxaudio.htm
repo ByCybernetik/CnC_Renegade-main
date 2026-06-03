@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Overview of Programming for Composition</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_overview_of_programming_for_composition_dxaudio"></A><SUP></SUP>Overview of Programming for Composition</H1>
+
+<P>When you implement music composed at run time, you will use previously authored objects as building blocks. In consultation with the author or other content provider, you can choose to get the musical data in the form of small building blocks that offer you the greatest possible flexibility and variation at run time, or you can use larger prefabricated elements that define the form of the music more fully.</P>
+
+<P>Using the largest building blocks, you load highly structured segments based on <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>styles</U></a></nobr>, MIDI files, or waves that contain everything the performance needs in order to play the sound. All you have to do is load the segment and query for the <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> interface. You pass this interface pointer to the <A HREF="_dx_idirectmusicperformance8_playsegment_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegment</B></A> or <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A> method. The style playback engine selects <nobr><a ID="PopUp" HREF="#directxaudio:pattern" CLASS="PopLink"><U>pattern</U></a></nobr> variations from the style and plays them according to a fixed chord progression&#0151;or, in the case of a MIDI-based segment, simply plays the MIDI sequence. Band changes are usually contained in the segment as well.</P>
+
+<P>If you want to use smaller building blocks, you obtain the following elements:
+
+<UL type=disc>
+	<LI>Chordmaps, which are road maps of chord progressions. </LI>
+
+	<LI>Styles, which define a basic melody and rhythm with variations, motifs, and embellishments.</LI>
+
+	<LI>Template segments, which are structural plans that control various aspects of playback, including the length of the segment, whether it loops, where <nobr><a ID="PopUp" HREF="#directxaudio:groove_level" CLASS="PopLink"><U>groove level</U></a></nobr> changes and embellishment patterns are to be placed, and what types of chords in the chordmap are to serve as signposts. </LI>
+</UL>
+
+<P>You can construct a segment by combining any chordmap, style, and template, using the <A HREF="_dx_idirectmusiccomposer8_composesegmentfromtemplate_dxaudio.htm"><B>IDirectMusicComposer8::ComposeSegmentFromTemplate</B></A> method.</P>
+
+<P>To have even more flexibility in music composition at run time, you can create segments based on predefined <I>shapes</I> rather than templates, using the <A HREF="_dx_idirectmusiccomposer8_composesegmentfromshape_dxaudio.htm"><B>IDirectMusicComposer8::ComposeSegmentFromShape</B></A> method. The shape is used in creating the command and signpost tracks, which control the choice of embellishment patterns, the chord progression, and the frequency of chord changes.</P>
+
+<P>When playing segments, you can also control the band used to play the parts. Bands are typically authored right into styles and templates, but they can also be supplied as separate files. To make band changes dynamically, create a secondary segment containing only the band, using the <A HREF="_dx_idirectmusicband8_createsegment_dxaudio.htm"><B>IDirectMusicBand8::CreateSegment</B></A> method, and play this segment when it is time to assign instruments and instrument settings to the primary segment. For more information, see <A HREF="_dx_using_bands_dxaudio.htm">Using Bands</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Alpha Blending State</TITLE>
+<META NAME="MS-HAID" CONTENT="alpha_blending_state_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Render states">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="alpha_blending_state_graphics"></A>Alpha Blending State</H4>
+
+<P>The alpha value of a color controls its transparency. Enabling alpha blending allows colors, materials, and textures on a surface to be blended with transparency onto another surface. </P>
+
+<P>For more information, see <A HREF="../../../UsingDirect3D/textures/blending/alphatextureblending.htm">Alpha Texture Blending</A> and <A HREF="../../../UsingDirect3D/textures/blending/textureblending.htm">Texture Blending</A>.</P>
+
+<devlang value="cpp">
+<P>Applications written in C++ use the <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_alphablendenable_graphics">D3DRS_ALPHABLENDENABLE</A> render state to enable alpha transparency blending. The Microsoft&reg; Direct3D&reg; API allows many types of alpha blending. However, it is important to note the user's 3-D hardware might not support all the blending states allowed by Direct3D.</P>
+
+<P>The type of alpha blending that is done depends on the <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_srcblend_graphics">D3DRS_SRCBLEND</A> and <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_destblend_graphics">D3DRS_DESTBLEND</A><B> </B>render states. Source and destination blend states are used in pairs. The following code example demonstrates how the source blend state is set to D3DBLEND_SRCCOLOR and the destination blend state is set to D3DBLEND_INVSRCCOLOR.</P>
+
+<PRE>// This code example assumes that d3dDevice is a
+// valid pointer to an IDirect3DDevice8 interface.
+ 
+// Set the source blend state.
+d3dDevice-&gt;SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCCOLOR);
+ 
+// Set the destination blend state.
+d3dDevice-&gt;SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCCOLOR);
+</PRE>
+</devlang>
+
+ 
+
+
+<P>As a result of the calls in the preceding code example, Direct3D performs a linear blend between the source color&mdash;the color of the primitive that is rendered at the current location&mdash;and the destination color&mdash;the color at the current location in the frame buffer. This gives an appearance similar to tinted glass. Some of the color of the destination object seems to be transmitted through the source object. The rest of the color appears to be absorbed.</P>
+
+<P>Altering the source and destination blend states can give the appearance of emissive objects in a foggy or dusty atmosphere. For instance, if your application models flames, force fields, plasma beams, or similarly radiant objects in a foggy environment, set the source and destination blend states to D3DBLEND_ONE.</P>
+
+<P>Another application of alpha blending is to control the lighting in a 3-D scene, also called light mapping. Setting the source blend state to D3DBLEND_ZERO and the destination blend state to D3DBLEND_SRCALPHA darkens a scene according to the source alpha information. The source primitive is used as a light map that scales the contents of the frame buffer to darken it when appropriate. This produces monochrome light mapping.</P>
+
+<P>You can achieve color light mapping by setting the source alpha blending state to D3DBLEND_ZERO and the destination blend state to D3DBLEND_SRCCOLOR. </P>
+
+</BODY>
+</HTML>

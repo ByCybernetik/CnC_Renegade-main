@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Delivering Samples</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="deliveringsamples"></A><SUP></SUP>Delivering Samples</H3>
+
+<P>This article describes how a filter delivers a sample. It describes both the push model, using <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> methods, and the pull model, using <A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B></A>.</P>
+
+<P class=blue><B>Push Model: Delivering a Sample</B></P>
+
+<P>The output pin delivers a sample by calling the <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> method or the <A HREF="imeminputpinreceivemultiple.htm"><B>IMemInputPin::ReceiveMultiple</B></A> method, which is equivalent but delivers an array of samples. The input pin can block inside <B>Receive</B> (or <B>ReceiveMultiple</B>). If the pin might block, its <A HREF="imeminputpinreceivecanblock.htm"><B>IMemInputPin::ReceiveCanBlock</B></A> method should return S_OK. If the pin guarantees never to block, <B>ReceiveCanBlock</B> should return S_FALSE. The S_OK return value does not mean that <B>Receive</B> always blocks, just that it might. </P>
+
+<P>Although <B>Receive</B> can block to wait for a resource to become available, it should <I>not</I> block to wait for more data from the upstream filter. Doing so can cause a deadlock where the upstream filter waits for the downstream filter to release the sample, which never happens because the downstream filter is waiting on the upstream filter. If a filter has multiple input pins, however, one pin can wait for another pin to receive data. For example, the <A HREF="avimuxfilter.htm">AVI Mux</A> filter does this so that it can interleave audio and video data.</P>
+
+<P>A pin might reject a sample for a number of reasons: 
+
+<UL type=disc>
+	<LI>The pin is flushing (see <A HREF="flushing.htm">Flushing</A>). </LI>
+
+	<LI>The pin is not connected. </LI>
+
+	<LI>The filter is stopped. </LI>
+
+	<LI>Some other error occurred. </LI>
+</UL>
+
+<P>The <B>Receive</B> method should return S_FALSE in the first case, and a failure code in the other cases. The upstream filter should stop sending samples when the return code is anything other than S_OK. </P>
+
+<P>You can consider the first three cases to be "expected" failures, in the sense that the filter was in the wrong state to receive samples. An unexpected failure would be one that causes the pin to reject a sample even though the pin is in a receiving state. If an error of this type occurs, the pin should send an end-of-stream notification downstream, and send an <A HREF="ec_errorabort.htm">EC_ERRORABORT</A> event to the Filter Graph Manager.&nbsp; </P>
+
+<P>In the DirectShow base classes, the <A HREF="cbaseinputpincheckstreaming.htm"><B>CBaseInputPin::CheckStreaming</B></A> method checks for the general failure cases—flushing, stopped, and so forth. The derived class will need to check for failures that are specific to the filter. In case of an error, the <A HREF="cbaseinputpinreceive.htm"><B>CBaseInputPin::Receive</B></A> method sends the end-of-stream notification and the EC_ERRORABORT event.</P>
+
+<P class=blue><B>Pull Model: Requesting a Sample</B></P>
+
+<P>In the <B>IAsyncReader</B> interface, the input pin requests samples from the output pin by calling one of the following methods: 
+
+<UL type=disc>
+	<LI><A HREF="iasyncreaderrequest.htm"><B>IAsyncReader::Request</B></A> </LI>
+
+	<LI><A HREF="iasyncreadersyncread.htm"><B>IAsyncReader::SyncRead</B></A> </LI>
+
+	<LI><A HREF="iasyncreadersyncreadaligned.htm"><B>IAsyncReader::SyncReadAligned</B></A> </LI>
+</UL>
+
+<P>The <B>Request</B> method is asynchronous; the input pin calls <A HREF="iasyncreaderwaitfornext.htm"><B>IAsyncReader::WaitForNext</B></A> to wait for the request to complete. The other two methods are synchronous. </P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Clipping Volumes</TITLE>
+<META NAME="MS-HAID" CONTENT="clipping_volumes_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Viewports and clipping">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="clipping_volumes_graphics"></A>Clipping Volumes</H4>
+
+<P>The results of the projection matrix determine the clipping volume in projection space. Microsoft&reg; Direct3D&reg; defines the clipping volume in projection space as:</P>
+
+<P><IMG SRC="../../../../Art/clipfrml.gif" ALT="" BORDER=0></P>
+
+<P>In the preceding formulas, <I>X<SUB>c</SUB></I>, <I>Y<SUB>c</SUB></I>, <I>Z<SUB>c</SUB></I>, and <I>W<SUB>c</SUB></I> represent the vertex coordinates after the projection transformation is applied. Any vertices that have an x, y, or z component outside these ranges are clipped, if clipping is enabled (the default behavior). </P>
+
+<devlang value="cpp">
+<P>With the exception of vertex buffers, applications enable or disable clipping by way of the <A HREF="../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_clipping_graphics">D3DRS_CLIPPING</A> render state. Clipping information for vertex buffers is generated during processing, for more information see <A HREF="../../advancedtopics/objectgeometry/vertexbuffers/fixedfunctionvertexprocessing.htm">Fixed Function Vertex Processing</A> and <A HREF="../../advancedtopics/objectgeometry/vertexbuffers/programmablevertexprocessing.htm">Programmable Vertex Processing</A>.</P>
+
+<P>Direct3D does not clip transformed vertices of a primitive from a vertex buffer unless it comes from <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/processvertices.htm"><B>IDirect3DDevice8::ProcessVertices</B></A>. If you are doing your own transforms and need Direct3D to do the clipping you should not use vertex buffers; in this case, the application traverses the data to transform it, Direct3D traverses the data a second time to clip it, and then the driver renders the data which is inefficient. So, if the application transforms the data is should also clip the data.</P>
+
+</devlang>
+
+ 
+
+<P>When the device receives pre-transformed and lit vertices (TL-Vertices) that need to be clipped, in order to perform the clipping operation, the vertices are back transformed to the clipping space using the vertex's rhw and the viewport information. Clipping is then performed. Not all devices are capable of performing this back-transform in order to clip TL-vertices.</P>
+
+<P>The D3DPMISCCAPS_CLIPTLVERTS device capability indicates whether or not the device is capable of clipping TL-Vertices. If this capability is not set, then the application is responsible for clipping the TL-vertices that it intends to send down to the device to be rendered. The device is always capable of clipping TL-Vertices in the software vertex processing mode (either when the device itself is created in the software vertex processing mode or switched to the software vertex processing mode when created as a mixed mode vertex processing device using the D3DRS_SOFTWAREVERTEXPROCESSING renderstate).  
+
+</BODY>
+</HTML>

@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Identifying the Track</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_identifying_the_track_dxaudio"></A><SUP></SUP>Identifying the Track</H3>
+
+<P>When you set or retrieve a parameter by using <A HREF="_dx_idirectmusictrack8_setparamex_dxaudio.htm"><B>IDirectMusicTrack8::SetParamEx</B></A> or <A HREF="_dx_idirectmusictrack8_getparamex_dxaudio.htm"><B>IDirectMusicTrack8::GetParamEx</B></A>, the parameter is associated with the track on which the method is called. However, when you call <A HREF="_dx_idirectmusicperformance8_setparam_dxaudio.htm"><B>IDirectMusicPerformance8::SetParam</B></A>, <A HREF="_dx_idirectmusicperformance8_getparam_dxaudio.htm"><B>IDirectMusicPerformance8::GetParam</B></A>, <A HREF="_dx_idirectmusicsegment8_setparam_dxaudio.htm"><B>IDirectMusicSegment8::SetParam</B></A>, or <A HREF="_dx_idirectmusicsegment8_getparam_dxaudio.htm"><B>IDirectMusicSegment8::GetParam</B></A>, DirectMusic needs to find the appropriate track.</P>
+
+<P>Normally, you can let DirectMusic determine which track contains the desired parameter. To do this, set <I>dwGroupBits</I> to 0xFFFFFFFF and <I>dwIndex</I> to DMUS_SEG_ANYTRACK or DMUS_SEG_ALLTRACKS. For example, the following call to <A HREF="_dx_idirectmusicsegment8_setparam_dxaudio.htm"><B>IDirectMusicSegment8::SetParam</B></A> turns off the tempo track so that looping a segment does not reset the tempo:</P>
+
+<PRE class=syntax><CODE>pIDMSegment-&gt;SetParam(GUID_DisableTempo, 0xFFFFFFFF, 
+  DMUS_SEG_ALLTRACKS, 0, NULL);
+</CODE></PRE>
+
+<P>There are times, however, when you need to identify a track. Typically, this would be the case when a segment contains multiple tracks of the same type. To set or retrieve the parameter on the desired track, you must identify it by group and index value.</P>
+
+<P>Every track belongs to one or more groups, each group being represented by a bit in the <I>dwGroupBits</I> parameter of one of the methods under discussion. The track is assigned to a group or groups when it is inserted in the performance. See <A HREF="_dx_idirectmusicsegment8_inserttrack_dxaudio.htm"><B>IDirectMusicSegment8::InsertTrack</B></A>. In the case of segments loaded from a file, track groups are assigned by the author of the segment.</P>
+
+<P>A track is identified by a zero-based index value within each of the groups it belongs to. The index value is determined by the order in which the tracks were inserted.</P>
+
+<P>Suppose a segment contains the tracks shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=44%><B>Track</B></TD>
+<TD class=blue width=56%><B>Group Bits</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%>A</TD>
+<TD width=56%>0x1</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%>B</TD>
+<TD width=56%>0x2</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%>C</TD>
+<TD width=56%>0x1</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%>D</TD>
+<TD width=56%>0x3</TD>
+</TR>
+</TABLE><BR>
+
+<P>Group 1 contains tracks A, C, and D, and group 2 contains tracks B and D. If you call the set or get method with a value of 1 in <I>dwGroupBits</I> and a value of 0 in <I>dwIndex</I>, the parameter is retrieved from track A, which is the first track in group 1. If <I>dwIndex</I> is 1, the parameter is retrieved from track C, the second track in the group. Track D belongs to two groups, 1 and 2, so it can be identified as either <I>dwGroupBits</I> = 1 and <I>dwIndex</I> =2, or <I>dwGroupBits</I> = 2 and <I>dwIndex</I> = 1.</P>
+
+<P>If you set more than 1 bit in <I>dwGroupBits</I>, the parameter is retrieved from the <I>n</I>th track containing any of those bits, where <I>n</I> is the value in <I>dwIndex</I>.</P>
+
+</BODY>
+</HTML>

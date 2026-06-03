@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting Properties on Sources</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="settingpropertiesonsources"></A><SUP></SUP>Setting Properties on Sources</H3>
+
+<P>When you create a new source object, there are a few properties you are required to set and others you can optionally set. You must set the following properties.
+
+<UL type=disc>
+	<LI>The start and stop times, relative to the rest of the timeline. Call the <A HREF="iamtimelineobjsetstartstop.htm"><B>IAMTimelineObj::SetStartStop</B></A> method. Do not set overlapping times on source objects within the same track, or it will cause undefined behavior.</LI>
+
+	<LI>The media file to use as a source clip. Call the <A HREF="iamtimelinesrcsetmedianame.htm"><B>IAMTimelineSrc::SetMediaName</B></A>.</LI>
+
+	<LI>The media start and stop times, relative to the original source file. Call the <A HREF="iamtimelinesrcsetmediatimes.htm"><B>IAMTimelineSrc::SetMediaTimes</B></A> method. <I>Exception:</I> If the source is a still image, do not specify the media times. For more information about media times, see <A HREF="timeindirectshoweditingservices.htm">Time in DirectShow Editing Services</A>.</LI>
+</UL>
+
+<P>A source object inherits its media type from the parent group, so it is not necessary to specify a media type.</P>
+
+<P>Optional properties include the following:
+
+<UL type=disc>
+	<LI>The stretch mode. The stretch mode specifies how Microsoft® DirectShow® Editing Services (DES) renders a source whose size does not match the output dimensions. By default, DES stretches an image without preserving the aspect ratio. Alternatively, DES can crop an image or create a letterbox. Call the <A HREF="iamtimelinesrcsetstretchmode.htm"><B>IAMTimelineSrc::SetStretchMode</B></A> method to specify the stretch mode.</LI>
+
+	<LI>The duration of the source file. If you set this property before setting the media times, DES validates the media stop time and truncates the stop time if it exceeds the file duration. This can help avoid rendering errors later. You can obtain the duration of the file using the media detector, as described in <A HREF="usingthemediadetector.htm">Using the Media Detector</A>. Call the <A HREF="iamtimelinesrcsetmedialength.htm"><B>IAMTimelineSrc::SetMediaLength</B></A> method to specify the file duration.</LI>
+
+	<LI>The stream number. By default, a source object uses the first stream in the file that matches the media type of the parent group. If a file contains two or more streams of the same media type, select which stream to use by calling <A HREF="iamtimelinesrcsetstreamnumber.htm"><B>IAMTimelineSrc::SetStreamNumber</B></A>. You can use the media detector to find the number of streams.</LI>
+</UL>
+
+</BODY>
+</HTML>

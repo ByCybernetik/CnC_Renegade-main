@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>D3DDEVICE_CREATION_PARAMETERS</TITLE>
+<META NAME="MS-HAID" CONTENT="d3ddevice_creation_parameters_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Structures (Graphics)">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3ddevice_creation_parameters_graphics"></A>D3DDEVICE_CREATION_PARAMETERS</H1>
+
+<P>Describes the creation parameters for a device.</P>
+
+<PRE class=syntax>typedef struct _D3DDEVICE_CREATION_PARAMETERS {
+    UINT          AdapterOrdinal;
+    D3DDEVTYPE    DeviceType;
+    HWND          hFocusWindow;
+    DWORD         BehaviorFlags;
+} D3DDEVICE_CREATION_PARAMETERS;
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>AdapterOrdinal</B></DT>
+
+<DD>Ordinal number that denotes the display adapter. D3DADAPTER_DEFAULT is always the primary display adapter. 
+
+<P>Use this ordinal as the <I>Adapter</I> parameter for any of the <A HREF="../Interfaces/IDirect3D8/idirect3d8.htm"><B>IDirect3D8</B></A> methods. Note that different instances of Direct3D8 objects may use different ordinals. For example, adapters can enter and leave a system due to users adding or subtracting monitors from a multiple monitor system, or due to hot-swapping a laptop. Consequently, you should use this ordinal only in a <B>Direct3D8</B> known to be valid. The only two valid <B>Direct3D8</B> instances are the <B>Direct3D8</B> that created this <A HREF="../Interfaces/IDirect3DDevice8/idirect3ddevice8.htm"><B>IDirect3DDevice8</B></A> interface and the <B>Direct3D8</B> returned from <A HREF="../Interfaces/IDirect3DDevice8/getdirect3d.htm"><B>IDirect3DDevice8::GetDirect3D</B></A>,as called through this <B>IDirect3DDevice8</B> interface.
+</DD>
+
+<DT><B>DeviceType</B></DT>
+
+<DD>Member of the <A HREF="../Enums/d3ddevtype.htm"><B>D3DDEVTYPE</B></A> enumerated type. Denotes the amount of emulated functionality for this device. The value of this parameter mirrors the value passed to the <A HREF="../Interfaces/IDirect3D8/createdevice.htm"><B>IDirect3D8::CreateDevice</B></A> call that created this device.</DD>
+
+<DT><B>hFocusWindow</B></DT>
+
+<DD>Window handle to which focus belongs for this Microsoft&reg; Direct3D&reg; device. The value of this parameter mirrors the value passed to the <B>IDirect3D8::CreateDevice</B> call that created this device.</DD>
+
+<DT><B>BehaviorFlags</B></DT>
+
+<DD>A combination of one or more of the following flags that control global behaviors of the Microsoft&reg; Direct3D&reg; device.
+
+<DL>
+<DT>D3DCREATE_FPU_PRESERVE</DT>
+
+<DD>The calling application does not want Direct3D to modify the FPU state in ways that are visible to the application. In this mode, Direct3D saves and restores the FPU state every time it needs to modify the FPU state. </DD>
+
+<DT>D3DCREATE_HARDWARE_VERTEXPROCESSING</DT>
+
+<DD>Specifies hardware vertex processing.</DD>
+
+<DT>D3DCREATE_MIXED_VERTEXPROCESSING</DT>
+
+<DD>Specifies mixed (both software and hardware) vertex processing.</DD>
+
+<DT>D3DCREATE_MULTITHREADED</DT>
+
+<DD>Requests multithread-safe behavior. This causes Direct3D to take the global critical section more frequently. </DD>
+
+<DT>D3DCREATE_PUREDEVICE</DT>
+
+<DD>Specifies hardware rasterization, transform, lighting, and shading. </DD>
+
+<DT>D3DCREATE_SOFTWARE_VERTEXPROCESSING </DT>
+
+<DD>Specifies software vertex processing.</DD>
+</DL>
+
+
+<P>The value of this parameter mirrors the value passed to the <B>IDirect3D8::CreateDevice</B> call that created this device.
+
+</DD>
+</DL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8types.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../Interfaces/IDirect3DDevice8/getcreationparameters.htm"><B>IDirect3DDevice8::GetCreationParameters</B></A>, <A HREF="../Interfaces/IDirect3D8/createdevice.htm"><B>IDirect3D8::CreateDevice</B></A></P>
+
+</BODY>
+</HTML>

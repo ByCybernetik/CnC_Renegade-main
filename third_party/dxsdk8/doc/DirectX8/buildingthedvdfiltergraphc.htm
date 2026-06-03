@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Building the DVD Filter Graph</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="buildingthedvdfiltergraphc"></A><SUP></SUP>Building the DVD Filter Graph</H3>
+
+<P>The recommended way to build the DVD playback filter graph is to have a <A HREF="dvdgraphbuilder.htm">DVD Graph Builder</A> object do it for you automatically. This approach is demonstrated below and in the DVD sample application. If you need to build your DVD filter graph manually, you can do so by following the basic rules of graph building discussed elsewhere in the DirectShow documentation. Generally, you should not manually add, remove, connect, or disconnect individual filters in the graph created by the DVD Graph Builder, because doing so might confuse the cleanup code.</P>
+
+<P>When creating an instance of the DVD Graph Builder object, an application receives a pointer to the object’s <A HREF="idvdgraphbuilderinterface.htm"><B>IDvdGraphBuilder</B></A> interface. Call <A HREF="idvdgraphbuildergetfiltergraph.htm"><B>IDvdGraphBuilder::GetFiltergraph</B></A> to obtain the filter graph manager’s <A HREF="igraphbuilderinterface.htm"><B>IGraphBuilder</B></A> interface, and then call <B>QueryInterface</B> on <B>IGraphBuilder</B> to obtain <A HREF="imediaeventexinterface.htm"><B>IMediaEventEx</B></A>. Use this interface to begin receiving events before building the rest of the graph. This will ensure that your application receives events from the DVD Navigator when it is initialized. To build the graph, simply call the <A HREF="idvdgraphbuilderrenderdvdvideovolume.htm"><B>IDvdGraphBuilder::RenderDvdVideoVolume</B></A> method. For more information, see <A HREF="buildingthefiltergraph.htm">Building the Filter Graph</A>.</P>
+
+<P>On Windows XP Home Edition and Windows XP Professional, the DVD Graph Builder<B> </B>will always use the Video Mixing Renderer (VMR) in the graph, unless:
+
+<UL type=disc>
+	<LI>a) the caller queries interfaces found only the Overlay Mixer, such as <A HREF="imixerpinconfig2interface.htm"><B>IMixerPinConfig2</B></A>. This sends a hint to the DVD Graph Builder that the application wants to use the Overlay Mixer and not the VMR. Windows Media Player also has a dialog box option to force the use of the Overlay Mixer. </LI>
+
+	<LI>b) the installed decoder is not VMR-compatible. During graph building, the new <A HREF="iamdecodercapsinterface.htm"><B>IAMDecoderCaps</B></A> interface is used to check for the decoder's VMR support. If that is not present, the DVD Graph Builder will use the Overlay Mixer.</LI>
+
+	<LI>c) while using a hardware decoder, the decoder cannot connect to the Video Port Manager (VPM). If a decoder cannot use the VPM, then it cannot use the VMR, and so the DVD Graph Builder then tries to build a graph using the Overlay Mixer.</LI>
+
+	<LI>d) the display card is known to have insufficient resources and/or capabilities to support the VMR but does not correctly report this in the driver. (Some known cases are hard-coded into the DVD Graph Builder.)</LI>
+
+	<LI>e) the connection between the decoder and the VMR fails for any reason, usually due to a lack of VRAM to create the necessary surfaces. In these cases, the DVD Graph Builder switches off VMR use and tries to use the Overlay Mixer to build a graph.</LI>
+</UL>
+
+</BODY>
+</HTML>

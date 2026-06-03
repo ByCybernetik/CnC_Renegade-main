@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaControl::Run</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediacontrolrun"></A><SUP></SUP>IMediaControl::Run</H3>
+
+<P>The <B>Run</B> method runs all the filters in the filter graph. While the graph is running, data moves through the graph and is rendered.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>HRESULT Run(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>The graph is preparing to run, but some filters have not completed the transition to a running state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>All filters in the graph completed the transition to a running state.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the filter graph is stopped, this method pauses the graph before running. If the graph is already running, the method returns S_OK but has no effect.</P>
+
+<P>The graph runs until the application calls the <A HREF="imediacontrolpause.htm"><B>IMediaControl::Pause</B></A> or <A HREF="imediacontrolstop.htm"><B>IMediaControl::Stop</B></A> method. When playback reaches the end of the stream, the graph continues to run, but the filters do not stream any more data. At that point, the application can pause or stop the graph. For information about the end-of-stream event, see <A HREF="imediacontrolpause.htm"><B>IMediaControl::Pause</B></A> and <A HREF="ec_complete.htm">EC_COMPLETE</A>.</P>
+
+<P>This method does not seek to the beginning of the stream. Therefore, if you run the graph, pause it, and then run it again, playback resumes from the paused position. If you run the graph after it has reached the end of the stream, nothing is rendered. To seek the graph, use the <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> interface.</P>
+
+<P>If the return value is S_FALSE, you can wait for the transition to complete by calling the <A HREF="imediacontrolgetstate.htm"><B>IMediaControl::GetState</B></A> method. If the method fails, some filters might be in a running state. In a multistream graph, entire streams might be playing successfully. The application must determine whether to stop the graph.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediacontrolinterface.htm"><B>IMediaControl</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

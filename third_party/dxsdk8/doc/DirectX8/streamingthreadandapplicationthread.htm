@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>The Streaming and Application Threads</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="streamingthreadandapplicationthread"></A><SUP></SUP>The Streaming and Application Threads</H3>
+
+<P>Any DirectShow application contains at least two important threads: the application thread, and one or more streaming threads. Samples are delivered on the streaming threads, and state changes happen on the application thread. The main streaming thread is created by a source or parser filter. Other filters might create worker threads that deliver samples, and these are considered streaming threads as well. </P>
+
+<P>Some methods are called on the application thread, while others are called on a streaming thread. For example:
+
+<UL type=disc>
+	<LI>Streaming thread(s): <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A>, <A HREF="imeminputpinreceivemultiple.htm"><B>IMemInputPin::ReceiveMultiple</B></A>, <A HREF="ipinendofstream.htm"><B>IPin::EndOfStream</B></A>, <A HREF="imemallocatorgetbuffer.htm"><B>IMemAllocator::GetBuffer</B></A>. </LI>
+
+	<LI>Application thread: <A HREF="imediafilterpause.htm"><B>IMediaFilter::Pause</B></A>, <A HREF="imediafilterrun.htm"><B>IMediaFilter::Run</B></A>, <A HREF="imediafilterstop.htm"><B>IMediaFilter::Stop</B></A>, <A HREF="imediaseekingsetpositions.htm"><B>IMediaSeeking::SetPositions</B></A>, <A HREF="ipinbeginflush.htm"><B>IPin::BeginFlush</B></A>, <A HREF="ipinendflush.htm"><B>IPin::EndFlush</B></A>.</LI>
+
+	<LI>Either: <A HREF="ipinnewsegment.htm"><B>IPin::NewSegment</B></A>.</LI>
+</UL>
+
+<P>Having a separate streaming thread allows data to flow through the graph while the application thread waits for user input. The danger of multiple threads, however, is that a filter may create resources when it pauses (on the application thread), use them inside a streaming method, and destroy them when it stops (also on the application thread). If you are not careful, the streaming thread might try to use the resources after they are destroyed. The solution is to protect resources using critical sections, and synchronize streaming methods with state changes. </P>
+
+<P>A filter needs one critical section to protect the filter state. The <A HREF="cbasefilterclass.htm"><B>CBaseFilter</B></A> class has a member variable for this critical section, <A HREF="cbasefilterm_plock.htm"><B>CBaseFilter::m_pLock</B></A>. This critical section is called the <I>filter lock</I>. Also, each input pin needs a critical section to protect resources used by the streaming thread. These critical sections are called <I>streaming locks</I>; you must declare them in your derived pin class. It is easiest to use the <A HREF="ccritsecclass.htm"><B>CCritSec</B></A> class, which wraps a Windows <B>CRITICAL_SECTION</B> object and can be locked using the <A HREF="cautolockclass.htm"><B>CAutoLock</B></A> class. The <B>CCritSec</B> class also provides some useful debugging functions. For more information, see <A HREF="criticalsectiondebuggingfunctions.htm">Critical Section Debugging Functions</A>.</P>
+
+<P>When a filter stops or flushes, it must synchronize the application thread with the streaming thread. To avoid deadlocking, it must first unblock the streaming thread, which might be blocked for several reasons:
+
+<UL type=disc>
+	<LI>It is waiting to get a sample inside the <A HREF="imemallocatorgetbuffer.htm"><B>IMemAllocator::GetBuffer</B></A> method, because all of the allocator's samples are in use.</LI>
+
+	<LI>It is waiting for another filter to return from a streaming method, such as <B>Receive</B>.</LI>
+
+	<LI>It is waiting inside one of its own streaming methods, for some resource to become available.</LI>
+
+	<LI>It is a renderer filter waiting for the presentation time of the next sample</LI>
+
+	<LI>It is a renderer filter waiting inside the <B>Receive</B> method while paused.</LI>
+</UL>
+
+<P>Therefore, when the filter stops or flushes, it must do the following:
+
+<UL type=disc>
+	<LI>Release any sample it is holding for any reason. Doing so unblocks the <B>GetBuffer</B> method.</LI>
+
+	<LI>Return from any streaming method as quickly as possible. If a streaming method is waiting for a resource, it must stop waiting immediately.</LI>
+
+	<LI>Start rejecting samples in <B>Receive</B>, so that the streaming thread does not access any more resources. (The <A HREF="cbaseinputpinclass.htm"><B>CBaseInputPin</B></A> class handles this automatically.) </LI>
+
+	<LI>The <B>Stop</B> method must decommit all of the filter's allocators. (The <B>CBaseInputPin</B> class handles this automatically.) </LI>
+</UL>
+
+<P>Flushing and stopping both happen on the application thread. A filter stops in response to the <A HREF="imediacontrolstop.htm"><B>IMediaControl::Stop</B></A> method. The Filter Graph Manager issues the stop command in upstream order, starting from the renderers and working backward to the source filters. The stop command happens completely inside the filter's <B>CBaseFilter::Stop</B> method. When the method returns, the filter should be in a stopped state.</P>
+
+<P>Flushing typically occurs because of a seek command. A flush command starts from the source or parser filter, and travels downstream. Flushing happens in two stages: The <A HREF="ipinbeginflush.htm"><B>IPin::BeginFlush</B></A> method informs a filter to discard all pending and incoming data; the <A HREF="ipinendflush.htm"><B>IPin::EndFlush</B></A> method signals the filter to accept data again. Flushing requires two stages because the <B>BeginFlush</B> call is on the application thread, during which the streaming thread continues to deliver data. Therefore, some samples may arrive after the <B>BeginFlush</B> call. The filter should discard these. Any samples that arrive after the <B>EndFlush</B> call are guaranteed to be new, and should be delivered.</P>
+
+<P>The sections that follow contain code samples showing how to implement the most important filter methods, such as <B>Pause</B>, <B>Receive</B>, and so forth, in ways that avoid deadlocks and race conditions. Every filter has different requirements, however, so you will need to adapt these examples to your particular filter.</P>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;The <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A> and <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A> base classes handle many of the issues described in this article. If you are writing a transform filter, <I>and</I> your filter does not wait on events inside a streaming method, or hold onto to samples outside of <B>Receive</B>, then these base classes should be sufficient. </P>
+
+</BODY>
+</HTML>

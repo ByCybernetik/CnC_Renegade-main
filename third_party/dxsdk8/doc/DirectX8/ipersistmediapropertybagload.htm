@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IPersistMediaPropertyBag::Load</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ipersistmediapropertybagload"></A><SUP></SUP>IPersistMediaPropertyBag::Load</H3>
+
+<P>The <B>Load</B> method loads properties from the media property bag into the filter.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Load(
+</B>  <B>IMediaPropertyBag *</B><I>pPropBag</I><B>,</B>
+  <B>IErrorLog</B> <B>*</B><I>pErrorLog</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pPropBag</I></P>
+
+<P class=indent>[in] Pointer to the <A HREF="imediapropertybaginterface.htm"><B>IMediaPropertyBag</B></A> interface of a media property bag created by the caller.</P>
+
+<P class=dt><I>pErrorLog</I></P>
+
+<P class=indent>[in] Reserved. Set the value to NULL.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>STG_E_ACCESSDENIED</TD>
+<TD width=50%>Access denied.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_WRONG_STATE</TD>
+<TD width=50%>Filter graph is not in a stopped state.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Call this method on the <A HREF="avimuxfilter.htm">AVI Mux</A> filter to write the properties into the AVI stream. The following code example writes an IART (author name) INFO chunk to the stream.</P>
+
+<PRE class=syntax><CODE>IPersistMediaPropertyBag *pPersist = NULL;
+IMediaPropertyBag *pBag = NULL;
+VARIANT val;
+
+// Query the AVI Mux filter for IPersistMediaPropertyBag (not shown).
+
+CoCreateInstance(CLSID_MediaPropertyBag, NULL, CLSCTX_INPROC,
+        IID_IMediaPropertyBag, (LPVOID *)&amp;pBag);
+
+val.vt = VT_BSTR;
+val.bstrVal = SysAllocString(L"Author Name");
+pBag-&gt;Write(L"INFO/IART", &amp;val);
+pPersist-&gt;Load(pBag, NULL);
+VariantClear(&amp;val);
+</CODE></PRE>
+
+<P>The <A HREF="avisplitterfilter.htm">AVI Splitter</A> filter and the <A HREF="waveparserfilter.htm">WAVE Parser</A> do not support this method.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ipersistmediapropertybaginterface.htm"><B>IPersistMediaPropertyBag</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

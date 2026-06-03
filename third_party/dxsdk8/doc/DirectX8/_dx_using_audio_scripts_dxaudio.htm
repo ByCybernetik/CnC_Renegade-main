@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Audio Scripts</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_using_audio_scripts_dxaudio"></A><SUP></SUP>Using Audio Scripts</H1>
+
+<P>Scripts are objects authored in an application that contains a script editor, such as DirectMusic Producer. Although they consist mainly of text, script objects also contain a few binary parameters.</P>
+
+<P>For a conceptual overview, see <A HREF="_dx_audio_scripts_dxaudio.htm">Audio Scripts</A>.</P>
+
+<P>Load a script by using the <A HREF="_dx_idirectmusicloader8_getobject_dxaudio.htm"><B>IDirectMusicLoader8::GetObject</B></A> method. Obtain the <A HREF="_dx_idirectmusicscript8_dxaudio.htm"><B>IDirectMusicScript8</B></A> interface, then call <A HREF="_dx_idirectmusicscript8_init_dxaudio.htm"><B>IDirectMusicScript8::Init</B></A> to associate the script with a performance.</P>
+
+<P>The following code loads and initializes a script. Assume that <I>g_pLoader</I> is an <A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A> interface, <I>g_PPerformance</I> is an <A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A> interface, and <I>wstrFileName</I> contains the name of the file.</P>
+
+<PRE class=syntax><CODE>IDirectMusicScript8*  pScript = NULL;
+DMUS_SCRIPT_ERRORINFO errInfo;
+HRESULT     hr;
+ 
+if (SUCCEEDED(hr = g_pLoader-&gt;LoadObjectFromFile( 
+    CLSID_DirectMusicScript, IID_IDirectMusicScript8,
+    wstrFileName, (LPVOID*) &amp;pScript)))
+{
+  hr = pScript-&gt;Init( g_pPerformance, &amp;errInfo);
+}
+</CODE></PRE>
+
+<P>Apart from <B>Init</B>, the methods of <B>IDirectMusicScript8</B> have three main purposes:
+
+<UL type=disc>
+	<LI>Set and retrieve the value of variables declared in the script. Because script routines do not accept parameters, variables are the only way for the script and the application to exchange information.</LI>
+
+	<LI>Call routines. A routine must finish executing before the application thread can continue.</LI>
+
+	<LI>Enumerate routines and variables. These methods are of interest chiefly to script-editing applications.</LI>
+</UL>
+
+<P>All the methods of <B>IDirectMusicScript8</B>, except the enumeration methods, retrieve error information in a <A HREF="_dx_dmus_script_errorinfo_dxaudio.htm"><B>DMUS_SCRIPT_ERRORINFO</B></A> structure. An error can occur if a variable is not found or code within a routine fails to execute.</P>
+
+<P>Scripts can also be used without being directly loaded or called by the application. A segment authored in DirectMusic Producer can contain a script track that triggers calls to routines in one or more scripts.</P>
+
+</BODY>
+</HTML>

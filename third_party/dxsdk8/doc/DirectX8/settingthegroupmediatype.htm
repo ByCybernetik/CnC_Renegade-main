@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting the Group Media Type</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="settingthegroupmediatype"></A><SUP></SUP>Setting the Group Media Type</H3>
+
+<P>All groups must define an uncompressed media type, either audio or video. The uncompressed media type is the format that viewers see or hear during playback. Typically, the final output will be in a compressed format. For more information, see <A HREF="renderingaproject.htm">Rendering a Project</A>.</P>
+
+<P>To set the uncompressed format, create an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure and fill it with the appropriate major type, subtype, and format header. For video, set the width, height, and bit depth in the format header. For audio, set the sample rate in the format header. If you set only the major type, DES provides reasonable defaults for the other values. In practice, you should set the values explicitly to control the output. The <A HREF="cmediatypeclass.htm"><B>CMediaType</B></A> base class provides a convenient way to manage the AM_MEDIA_TYPE structure. If you prefer, you can work directly with the AM_MEDIA_TYPE structure.</P>
+
+<P>After initializing the media type structure, call the <A HREF="iamtimelinegroupsetmediatype.htm"><B>IAMTimelineGroup::SetMediaType</B></A> method to set the media type for the group.</P>
+
+<P>The following example specifies 16-bit RGB video, 320 pixels wide by 240 pixels high.</P>
+
+<PRE class=syntax><CODE>AM_MEDIA_TYPE mtGroup;  
+mtGroup.majortype = MEDIATYPE_Video;
+mtGroup.subtype = MEDIASUBTYPE_RGB555;
+
+// Set format headers.
+mtGroup.pbFormat = (BYTE*)CoTaskMemAlloc(sizeof(VIDEOINFOHEADER));
+VIDEOINFOHEADER *pVideoHeader = (VIDEOINFOHEADER*)mtGroup.pbFormat;
+ZeroMemory(pVideoHeader, sizeof(VIDEOINFOHEADER));
+pVideoHeader-&gt;bmiHeader.biBitCount = 16;
+pVideoHeader-&gt;bmiHeader.biWidth = 320;
+pVideoHeader-&gt;bmiHeader.biHeight = 240;
+pVideoHeader-&gt;bmiHeader.biPlanes = 1;
+pVideoHeader-&gt;bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+pVideoHeader-&gt;bmiHeader.biSizeImage = DIBSIZE(pVideoHeader-&gt;bmiHeader);
+
+// Set the format type and size.
+mtGroup.formattype = FORMAT_VideoInfo;
+mtGroup.cbFormat = sizeof(VIDEOINFOHEADER);
+
+// Set the sample size.
+mtGroup.bFixedSizeSamples = TRUE;
+mtGroup.lSampleSize = DIBSIZE(pVideoHeader-&gt;bmiHeader);
+
+// Now use this media type for the group.
+pGroup-&gt;SetMediaType(&amp;mtGroup);
+
+// Clean up.
+CoTaskMemFree(mtGroup.pbFormat);
+</CODE></PRE>
+
+<P>You can also use the <A HREF="cmediatypeclass.htm"><B>CMediaType</B></A> class in the <A HREF="directshowbaseclasses.htm">DirectShow Base Classes</A> to manage media types. It contains some useful helper methods, and automatically releases the format block. Here is the previous example rewritten to use <B>CMediaType</B>:</P>
+
+<PRE class=syntax><CODE>CMediaType mtGroup;
+mtGroup.SetType(&amp;MEDIATYPE_Video);
+mtGroup.SetSubtype(&amp;MEDIASUBTYPE_RGB555);
+
+VIDEOINFOHEADER *pVideoHeader = (VIDEOINFOHEADER*)
+    mtGroup.AllocFormatBuffer(sizeof(VIDEOINFOHEADER));
+ZeroMemory(pVideoHeader, sizeof(VIDEOINFOHEADER));
+pVideoHeader-&gt;bmiHeader.biBitCount = 16;
+pVideoHeader-&gt;bmiHeader.biWidth = 320;
+pVideoHeader-&gt;bmiHeader.biHeight = 240;
+pVideoHeader-&gt;bmiHeader.biPlanes = 1;
+pVideoHeader-&gt;bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+pVideoHeader-&gt;bmiHeader.biSizeImage = DIBSIZE(pVideoHeader-&gt;bmiHeader);
+
+mtGroup.SetFormatType(&amp;FORMAT_VideoInfo);
+mtGroup.SetSampleSize(DIBSIZE(pVideoHeader-&gt;bmiHeader));
+
+// Note implicit cast to AM_MEDIA_TYPE*.
+pGroup-&gt;SetMediaType(&amp;mtGroup);
+</CODE></PRE>
+
+</BODY>
+</HTML>

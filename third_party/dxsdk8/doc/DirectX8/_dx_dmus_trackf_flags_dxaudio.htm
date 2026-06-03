@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_TRACKF_FLAGS</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_trackf_flags_dxaudio"></A><SUP></SUP>DMUS_TRACKF_FLAGS</H1>
+
+<P>The <B>DMUS_TRACKF_FLAGS</B> enumerated type is used in the <I>dwFlags</I> parameter of the <A HREF="_dx_idirectmusictrack8_play_dxaudio.htm"><B>IDirectMusicTrack8::Play</B></A> and <A HREF="_dx_idirectmusictrack8_playex_dxaudio.htm"><B>IDirectMusicTrack8::PlayEx</B></A> methods.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef enum enumDMUS_TRACKF_FLAGS {
+  DMUS_TRACKF_SEEK   = 1,
+  DMUS_TRACKF_LOOP   = 2,
+  DMUS_TRACKF_START  = 4,
+  DMUS_TRACKF_FLUSH  = 8,
+  DMUS_TRACKF_DIRTY  = 0x10,
+  DMUS_TRACKF_NOTIFY_OFF = 0x20,
+  DMUS_TRACKF_PLAYOFF  = 0x40,
+  DMUS_TRACKF_LOOPEND  = 0x80,
+  DMUS_TRACKF_STOP   = 0x100,
+  DMUS_TRACKF_RECOMPOSE  = 0x200,
+  DMUS_TRACKF_CLOCK  = 0x400,
+} DMUS_TRACKF_FLAGS;
+</CODE></PRE>
+
+<P class=blue><B>Constants</B></P>
+
+<P class=dt>DMUS_TRACKF_SEEK</P>
+
+<P class=indent><B>IDirectMusicTrack8::Play</B> was called in response to seeking, meaning that the <I>mtStart</I> parameter is not necessarily the same as the <I>mtEnd</I> of the previous call.</P>
+
+<P class=dt>DMUS_TRACKF_LOOP</P>
+
+<P class=indent><B>Play</B> was called in response to a loop.</P>
+
+<P class=dt>DMUS_TRACKF_START</P>
+
+<P class=indent>This is the first call to <B>IDirectMusicTrack8::Play</B>. DMUS_TRACKF_SEEK can also be set if the track is not playing from the beginning.</P>
+
+<P class=dt>DMUS_TRACKF_FLUSH</P>
+
+<P class=indent><B>Play</B> was called in response to a flush or invalidation that requires the track to replay something that it played previously. In this case, DMUS_TRACKF_SEEK is set, as well.</P>
+
+<P class=dt>DMUS_TRACKF_DIRTY</P>
+
+<P class=indent>A control segment has begun or ended. Tracks that normally wait until <B>mtNext</B> to call <A HREF="_dx_idirectmusictrack8_getparam_dxaudio.htm"><B>IDirectMusicTrack8::GetParam</B></A> or<A HREF="_dx_idirectmusictrack8_getparamex_dxaudio.htm"> <B>IDirectMusicTrack8::GetParamEx</B></A><B> </B>should make the call right away, instead of waiting, because their data might now be invalid. For more information on setting control segments, see <A HREF="_dx_dmus_segf_flags_dxaudio.htm"><B>DMUS_SEGF_FLAGS</B></A>.</P>
+
+<P class=dt>DMUS_TRACKF_NOTIFY_OFF</P>
+
+<P class=indent>Track is not to send notifications. </P>
+
+<P class=dt>DMUS_TRACKF_PLAYOFF</P>
+
+<P class=indent>Track is not to play, but can still send notifications.</P>
+
+<P class=dt>DMUS_TRACKF_LOOPEND</P>
+
+<P class=indent>End of range is also a loop end.</P>
+
+<P class=dt>DMUS_TRACKF_STOP</P>
+
+<P class=indent>End of range is also end of playing this segment.</P>
+
+<P class=dt>DMUS_TRACKF_RECOMPOSE</P>
+
+<P class=indent>Track should be recomposed on each loop. A signpost track is recomposed using a different chord progression, and a melody formulation track is recomposed using different melody fragments. </P>
+
+<P class=dt>DMUS_TRACKF_CLOCK</P>
+
+<P class=indent>Time parameters are in reference time. Valid only for <A HREF="_dx_idirectmusictrack8_playex_dxaudio.htm"><B>IDirectMusicTrack8::PlayEx</B></A>.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When <B>Play</B> is called in response to a repeat, DMUS_TRACKF_LOOP and DMUS_TRACKF_SEEK are set.</P>
+
+<P>To support invalidation, tracks must support seeking..</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmplugin.h.</P>
+
+</BODY>
+</HTML>

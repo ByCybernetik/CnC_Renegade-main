@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>How a Timeline Is Rendered</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="howatimelineisrendered"></A><SUP></SUP>How a Timeline Is Rendered</H3>
+
+<P>The tree diagram shown in the previous section does not indicate how the overlapping tracks and compositions are rendered. For this purpose, it is helpful to consider the timeline as a time sequence, rather than as a node structure. The following illustration shows a simple project with two video tracks and two audio tracks. The arrow at the top represents the direction of the timeline, starting from time 0.</P>
+
+<P><IMG SRC="timeline2.gif" ALT="Timeline illustration " BORDER=0></P>
+
+<P>First, consider the video group. Track 1 has a higher <I>priority</I> than Track 0. Wherever Track 1 contains a video source, that source obscures anything in Track 0. Where Track 1 is empty, Track 0 "shows through." When the video is rendered, it begins with Source A. Then, it cuts to Source C, obscuring the last part of Source A and the beginning of Source B. Finally, when Source C ends, it cuts to Source B (already in progress).</P>
+
+<P>The audio group behaves differently: All tracks are simply mixed together. The audio begins with Source D, switches to a mix of Source D and Source E, and finishes with Source D by itself again.</P>
+
+</BODY>
+</HTML>

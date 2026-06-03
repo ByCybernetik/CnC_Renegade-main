@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicThru8::ThruChannel</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicthru8_thruchannel_dxaudio"></A><SUP></SUP>IDirectMusicThru8::ThruChannel</H3>
+
+<P>The <B>ThruChannel </B>method establishes or breaks a thruing connection between a channel on a capture port and a channel on another port.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT ThruChannel(
+  DWORD </B><I>dwSourceChannelGroup</I><B>, </B>
+<B>  DWORD </B><I>dwSourceChannel</I><B>, </B>
+<B>  DWORD </B><I>dwDestinationChannelGroup</I><B>,</B>
+<B>  DWORD </B><I>dwDestinationChannel</I><B>,</B>
+<B>  LPDIRECTMUSICPORT </B><I>pDestinationPort</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwSourceChannelGroup</I></P>
+
+<P class=indent>Channel group on the capture port. This value is always 1. </P>
+
+<P class=dt><I>dwSourceChannel</I></P>
+
+<P class=indent>Source channel.</P>
+
+<P class=dt><I>dwDestinationChannelGroup</I></P>
+
+<P class=indent>Channel group on the destination port.</P>
+
+<P class=dt><I>dwDestinationChannel</I></P>
+
+<P class=indent>Destination channel.</P>
+
+<P class=dt><I>pDestinationPort</I></P>
+
+<P class=indent>Address of the <A HREF="_dx_idirectmusicport8_dxaudio.htm"><B>IDirectMusicPort8</B></A> interface for the destination channel. Set this value to NULL to break an existing thruing connection.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_notimpl_dxaudio">E_NOTIMPL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_invalidarg_dxaudio">E_INVALIDARG</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_port_not_render_dxaudio">DMUS_E_PORT_NOT_RENDER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>System-exclusive messages are not transmitted to the destination port.</P>
+
+<P>Thruing to the Microsoft software synthesizer or other synthesizers that do not have a constant latency is not recommended. Thruing is done as soon as possible upon reception of the incoming MIDI events. Because of the comparatively high latency of the software synthesizer (compared with a hardware port) and the fact that it renders blocks of audio data at the same time, each event is delayed by a small, essentially random amount of time before it plays. This random offset shows up as jitter in the playback of the data. Latency of other devices (such as an MPU-401 port) is small enough that jitter does not occur.</P>
+
+<P>If an application needs to thru to the software synthesizer, it should add a small offset to the incoming note event time stamps to compensate for the rendering latency of the synthesizer.</P>
+
+<P>The following code example obtains the <B>IDirectMusicThru8 </B>interface and establishes a thru connection between all channels on group 1 of the capture port and the equivalent channels on a destination port.</P>
+
+<PRE class=syntax><CODE>HRESULT SetupOneToOneThru(
+  IDirectMusicPort8 *pCapturePort,
+  IDirectMusicPort8 *pRenderPort)
+{
+  HRESULT hr;
+  IDirectMusicThru8 *pThru;
+ 
+  hr = pCapturePort-&gt;QueryInterface(IID_IDirectMusicThru8,
+    (void**)&amp;pThru);
+  if (FAILED(hr)) 
+    return hr;
+ 
+  for (DWORD dwChannel = 0; dwChannel &lt; 16; dwChannel++)
+  {
+    hr = pThru-&gt;ThruChannel(1, dwChannel,
+    1, dwChannel, (IDirectMusicPort*)pRenderPort);
+    if (FAILED(hr))
+    break;  
+  }
+ 
+  pThru-&gt;Release();
+  return hr;
+}
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B></P>
+
+<P><A HREF="_dx_idirectmusicthru8_dxaudio.htm"><B>IDirectMusicThru8</B></A><U> </U></P>
+
+</BODY>
+</HTML>

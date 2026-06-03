@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Lights</TITLE>
+<META NAME="MS-HAID" CONTENT="using_lights_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Lights and materials">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H3><A NAME="using_lights_graphics"></A>Using Lights</H3>
+
+
+
+<H4>Setting and Retrieving Light Properties</H4>
+
+<devlang value="cpp">
+<P>You set lighting properties in a C++ application by preparing a <A HREF="../../../Reference/CPP/D3D/Structures/d3dlight8.htm"><B>D3DLIGHT8</B></A> structure and then calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setlight.htm"><B>IDirect3DDevice8::SetLight</B></A> method. The <B>SetLight</B> method accepts the index at which the device should place the set of light properties to its internal list of light properties, and the address of a prepared <B>D3DLIGHT8</B> structure that defines those properties. You can call <B>SetLight</B> with new information as needed to update the light's illumination properties.</P>
+
+<P>The system allocates memory to accommodate a set of lighting properties each time you call the <B>SetLight</B> method with an index that has never been assigned properties. Applications can set a number of lights, with only a subset of the assigned lights enabled at a time. Check the <B>MaxActiveLights</B> member of the <A HREF="../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> structure when you retrieve device capabilities to determine the maximum number of active lights supported by that device. If you no longer need a light, you can disable it or overwrite it with a new set of light properties.</P>
+
+<P>The following C++ code example prepares and sets properties for a white point-light whose emitted light will not attenuate over distance.</P>
+
+<PRE>/*
+ * For the purposes of this example, the d3dDevice variable
+ * is a valid pointer to an IDirect3DDevice8 interface.
+ */
+D3DLIGHT8 d3dLight;
+HRESULT   hr;
+
+// Initialize the structure.
+ZeroMemory(&amp;d3dLight, sizeof(D3DLIGHT8));
+
+// Set up a white point light.
+d3dLight.Type = D3DLIGHT_POINT;
+d3dLight.Diffuse.r  = 1.0f;
+d3dLight.Diffuse.g  = 1.0f;
+d3dLight.Diffuse.b  = 1.0f;
+d3dLight.Ambient.r  = 1.0f;
+d3dLight.Ambient.g  = 1.0f;
+d3dLight.Ambient.b  = 1.0f;
+d3dLight.Specular.r = 1.0f;
+d3dLight.Specular.g = 1.0f;
+d3dLight.Specular.b = 1.0f;
+
+// Position it high in the scene and behind the user.
+// Remember, these coordinates are in world space, so
+// the user could be anywhere in world space, too. 
+// For the purposes of this example, assume the user
+// is at the origin of world space.
+d3dLight.Position.x = 0.0f;
+d3dLight.Position.y = 1000.0f;
+d3dLight.Position.z = -100.0f;
+
+// Don't attenuate.
+d3dLight.Attenuation0 = 1.0f; 
+d3dLight.Range        = 1000.0f;
+
+// Set the property information for the first light.
+hr = d3dDevice-&gt;SetLight(0, &amp;d3dLight);
+if (FAILED(hr))
+{
+    // Code to handle the error goes here.
+}
+</PRE>
+</devlang>
+
+ 
+
+
+<P>You can update a set of light properties with another call to <B>SetLight</B> at any time. Just specify the index of the set of light properties to update and the address of the <B>D3DLIGHT8</B> structure that contains the new properties.</P>
+
+<devlang value="cpp">
+<P class=note><B>Note</B>&nbsp;&nbsp;Assigning a set of light properties to the device does not enable the light source whose properties are being added. Enable a light source by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/lightenable.htm"><B>IDirect3DDevice8::LightEnable</B></A> method for the device.</P>
+
+<P>You can retrieve all the properties for an existing light source from C++ by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/getlight.htm"><B>IDirect3DDevice8::GetLight</B></A> method for the device. When calling the <B>GetLight</B> method, pass in the first parameter the zero-based index of the light source for which the properties will be retrieved, and supply the address of a <A HREF="../../../Reference/CPP/D3D/Structures/d3dlight8.htm"><B>D3DLIGHT8</B></A> structure in the second parameter. The device fills the <B>D3DLIGHT8</B> structure to describe the lighting properties it uses for the light source at that index.</P>
+
+<P>The following code example illustrates this process.</P>
+
+<PRE>/*
+ * For the purposes of this example, the pd3dDevice variable
+ * is a valid pointer to an IDirect3DDevice8 interface.
+ */
+HRESULT hr;
+D3DLIGHT8 light;
+
+// Get the property information for the first light.
+hr = pd3dDevice-&gt;GetLight(0, &amp;light);
+if (FAILED(hr))
+{
+    // Code to handle the error goes here.
+}
+</PRE>
+
+<P>If you supply an index outside the range of the light sources assigned in the device, the <B>GetLight</B> method fails, returning <A HREF="../../../Reference/CPP/D3D/returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A>.</P>
+</devlang>
+
+ 
+
+<H4></A>Enabling and Disabling Lights</H4>
+
+<devlang value="cpp">
+<P>Once you assign a set of light properties for a light source in a scene, the light source can be activated by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/lightenable.htm"><B>IDirect3DDevice8::LightEnable</B></A> method for the device. New light sources are disabled by default. The <B>LightEnable</B> method accepts two parameters. Set the first parameter to the zero-based index of the light source to be affected by the method, and set the second parameter to TRUE to enable the light or FALSE to disable it. </P>
+
+<P>The following code example illustrates the use of this method by enabling the first light source in the device's list of light source properties.</P>
+
+<PRE>/*
+ * For the purposes of this example, the d3dDevice variable
+ * is a valid pointer to an IDirect3DDevice8 interface.
+ */
+HRESULT hr;
+
+hr = pd3dDevice-&gt;LightEnable(0, TRUE);
+if (FAILED(hr))
+{
+    // Code to handle the error goes here.
+}
+</PRE>
+
+<P>Check the <B>MaxActiveLights</B> member of the <A HREF="../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> structure when you retrieve device capabilities to determine the maximum number of active lights supported by that device.
+</P>
+<P>If you enable or disable a light that has no properties that are set with <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setlight.htm"><B>IDirect3DDevice8::SetLight</B></A>, the <B>LightEnable</B> method creates a light source with the properties listed in following table and enables or disables it.</P>
+</devlang>
+
+ 
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=38%>Member</TH>
+<TH align=left width=62%>Default</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Type</B></TD>
+<TD width=62%>D3DLIGHT_DIRECTIONAL</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Diffuse</B></TD>
+<TD width=62%>(R:1, G:1, B:1, A:0)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Specular </B></TD>
+<TD width=62%>(R:0, G:0, B:0, A:0)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Ambient </B></TD>
+<TD width=62%>(R:0, G:0, B:0, A:0)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Position </B></TD>
+<TD width=62%>(0, 0, 0)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Direction </B></TD>
+<TD width=62%>(0, 0, 1)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Range </B></TD>
+<TD width=62%>0</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Falloff </B></TD>
+<TD width=62%>0</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Attenuation0 </B></TD>
+<TD width=62%>0</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Attenuation1 </B></TD>
+<TD width=62%>0</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Attenuation2 </B></TD>
+<TD width=62%>0</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Theta </B></TD>
+<TD width=62%>0</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=38%><B>Phi</B></TD>
+<TD width=62%>0</TD>
+</TR>
+</TABLE><BR>
+
+
+
+</BODY>
+</HTML>

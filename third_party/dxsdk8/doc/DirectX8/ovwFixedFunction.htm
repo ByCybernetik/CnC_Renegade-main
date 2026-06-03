@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Fixed Function Vertex and Pixel Processing</TITLE>
+<META NAME="MS-HAID" CONTENT="fixed_function_vertex_and_pixel_processing_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="Direct3D, fixed function vertex processing">
+<META NAME="MS-HKWD" CONTENT="Direct3D, fixed function pixel processing">
+<META NAME="MS-HKWD" CONTENT="Direct3D, vertex processing">
+<META NAME="MS-HKWD" CONTENT="Direct3D, pixel processing">
+<META NAME="MS-HKWD" CONTENT="vertex processing [Graphics]">
+<META NAME="MS-HKWD" CONTENT="pixel processing [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="fixed_function_vertex_and_pixel_processing_graphics"></A>Fixed Function Vertex and Pixel Processing</H3>
+
+<P>The part of Microsoft&reg; Direct3D&reg; that pushes geometry through the fixed function geometry pipeline is the transformation engine. It locates the model and viewer in the world, projects vertices for display on the screen, and clips vertices to the viewport. The transformation engine also performs lighting computations to determine diffuse and specular components at each vertex. </P>
+
+<P>The geometry pipeline takes vertices as input. The transformation engine applies three transformations&mdash;the world, view, and projection transformations&mdash;to the vertices, clips the result, and passes everything to the rasterizer. The following image illustrates the sequence of steps.</P>
+
+<P><IMG SRC="../../../../../Art/pipeline.gif" ALT="" BORDER=0></P>
+
+<P>At the head of the pipeline, no transformations have been applied, so all of a model's vertices are declared relative to a local coordinate system&mdash;this is a local origin and an orientation. This orientation of coordinates is often referred to as <A HREF="../../../../../Glossary/m.htm#model_space_glos" CLASS="POPUP">model space</A>, and individual coordinates are called <A HREF="../../../../../Glossary/m.htm#model_coordinates_glos" CLASS="POPUP">model coordinates</A>.</P>
+
+<P>The first stage of the geometry pipeline transforms a model's vertices from their local coordinate system to a coordinate system that is used by all the objects in a scene. The process of reorienting the vertices is called the <A HREF="../../../../../Glossary/w.htm#world_transformation_glos">world transformation</A>. This new orientation is commonly referred to as <A HREF="../../../../../Glossary/w.htm#world_space_glos" CLASS="POPUP">world space</A>, and each vertex in world space is declared using <A HREF="../../../../../Glossary/w.htm#world_coordinates_glos" CLASS="POPUP">world coordinates</A>. </P>
+
+<P>In the next stage, the vertices that describe your 3-D world are oriented with respect to a camera. That is, your application chooses a point-of-view for the scene, and world space coordinates are relocated and rotated around the camera's view, turning world space into <A HREF="../../../../../Glossary/c.htm#camera_space_glos" CLASS="POPUP">camera space</A>. This is the <A HREF="../../../../../Glossary/v.htm#view_transformation_glos" CLASS="POPUP">view transformation</A>. </P>
+
+<P>The next stage is the <A HREF="../../../../../Glossary/p.htm#projection_transformation_glos" CLASS="POPUP">projection transformation</A>. In this part of the pipeline, objects are usually scaled with relation to their distance from the viewer in order to give the illusion of depth to a scene; close objects are made to appear larger than distant objects, and so on. For simplicity, this documentation refers to the space in which vertices exist after the projection transformation as <A HREF="../../../../../Glossary/p.htm#projection_space_glos" CLASS="POPUP">projection space</A>. Some graphics books might refer to projection space as post-perspective homogeneous space. Not all projection transformations scale the size of objects in a scene. A projection such as this is sometimes called an affine or orthogonal projection.</P>
+
+<P>In the final part of the pipeline, any vertices that will not be visible on the screen are removed, so that the rasterizer doesn't take the time to calculate the colors and shading for something that will never be seen. This process is called clipping. After clipping, the remaining vertices are scaled according to the viewport parameters and converted into screen coordinates. The resulting vertices&mdash;seen on the screen when the scene is rasterized&mdash;exist in <A HREF="../../../../../Glossary/s.htm#screen_space_glos" CLASS="POPUP">screen space</A>.</P>
+
+<P>More information on the vertex formats is contained in <A HREF="VertexFormats/VFormats.htm">Vertex Formats</A>.</P>
+
+<P>More information on legacy vertex formats is contained in <A HREF="LegacyFVFFormat.htm">Legacy FVF Format</A>.</P>
+
+</BODY>
+</HTML>

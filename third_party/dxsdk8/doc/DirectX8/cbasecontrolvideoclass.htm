@@ -1,0 +1,314 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseControlVideo Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbasecontrolvideoclass"></A><SUP></SUP>CBaseControlVideo Class</H3>
+
+<P><IMG SRC="wctrl02.gif" ALT="CBaseControlVideo Class Hierarchy" BORDER=0></P>
+
+<P>The <B>CBaseControlVideo</B> class implements the <A HREF="ibasicvideointerface.htm"><B>IBasicVideo</B></A> dual interface and controls the video properties of a generic video window. Generally, a <B>CBaseControlVideo</B> object is a video renderer that draws video into a window on the display. </P>
+
+<P>The <B>CBaseControlVideo</B> class supports both properties and methods. Properties are more easily accessible from many Automation controllers (such as the Microsoft® Visual Basic® programming system). However, some operations require applications to be able to change several properties simultaneously; for this reason, methods are provided that enable a number of related properties to be changed. </P>
+
+<P>Many <B>CBaseControlVideo</B> member functions require only that the video renderer be connected to a filter graph. If it is not connected, member functions will return VFW_E_NOT_CONNECTED. Properties set on a video renderer persist between successive connections and disconnections. All applications should ensure that they reset the renderer properties before starting a presentation. </P>
+
+<P>When working with video, the application can select a portion of the video to use. This portion is the source rectangle that the <B>CBaseControlVideo</B> object controls. <B>CBaseControlVideo</B> enables your application to set and retrieve the source rectangle. All the rectangles that <B>CBaseControlVideo</B> uses employ top, left, width, and height rather than top, left, right, and bottom, which is favored in Microsoft Win32® programming. When no source rectangle has been set, the properties of the source rectangle return the full, native video size. </P>
+
+<P class=blue><B>Protected Data Members</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=49%>m_pFilter </TD>
+<TD width=51%>Pointer to an owning media filter. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>m_pInterfaceLock </TD>
+<TD width=51%>Externally defined critical section. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>m_pPin </TD>
+<TD width=51%>Control of the media types for connection. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Member Functions</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="#cbasecontrolvideoclass"><B>CBaseControlVideo</B></A> </TD>
+<TD width=51%>Constructs a <A HREF="#cbasecontrolvideoclass"><B>CBaseControlVideo</B></A> object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="cbasecontrolvideocopyimage.htm"><B>CopyImage</B></A> </TD>
+<TD width=51%>Creates a memory copy of a video image. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="cbasecontrolvideogetimagesize.htm"><B>GetImageSize</B></A> </TD>
+<TD width=51%>Retrieves video image size information. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="cbasecontrolvideosetcontrolvideopin.htm"><B>SetControlVideoPin</B></A> </TD>
+<TD width=51%>Sets the pin with which this object should synchronize. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Overridable Member Functions</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideochecksourcerect.htm"><B>CheckSourceRect</B></A> </TD>
+<TD width=50%>Determines if a source rectangle is valid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideochecktargetrect.htm"><B>CheckTargetRect</B></A> </TD>
+<TD width=50%>Determines if a target rectangle is valid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideogetsourcerect.htm"><B>GetSourceRect</B></A> </TD>
+<TD width=50%>Retrieves the current source video rectangle (pure virtual). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideogetstaticimage.htm"><B>GetStaticImage</B></A> </TD>
+<TD width=50%>Returns the current image in a memory buffer (pure virtual). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideogettargetrect.htm"><B>GetTargetRect</B></A> </TD>
+<TD width=50%>Retrieves the current target video rectangle (pure virtual). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideogetvideoformat.htm"><B>GetVideoFormat</B></A> </TD>
+<TD width=50%>Retrieves the <A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A> structure containing the video format. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoisdefaultsourcerect.htm"><B>IsDefaultSourceRect</B></A> </TD>
+<TD width=50%>Determines if the renderer is using the default source rectangle (pure virtual). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoisdefaulttargetrect.htm"><B>IsDefaultTargetRect</B></A> </TD>
+<TD width=50%>Determines if the renderer is using the default target rectangle (pure virtual). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoonupdaterectangles.htm"><B>OnUpdateRectangles</B></A> </TD>
+<TD width=50%>Called when the source or target rectangle changes. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoonvideosizechange.htm"><B>OnVideoSizeChange</B></A> </TD>
+<TD width=50%>Passes EC_VIDEO_SIZE_CHANGED to the application. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideosetdefaultsourcerect.htm"><B>SetDefaultSourceRect</B></A> </TD>
+<TD width=50%>Sets the default source video rectangle (pure virtual). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideosetdefaulttargetrect.htm"><B>SetDefaultTargetRect</B></A> </TD>
+<TD width=50%>Sets the default target video rectangle (pure virtual). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideosetsourcerect.htm"><B>SetSourceRect</B></A> </TD>
+<TD width=50%>Sets the current source video rectangle (pure virtual). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideosettargetrect.htm"><B>SetTargetRect</B></A> </TD>
+<TD width=50%>Sets the current target rectangle (pure virtual). </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Implemented IBasicVideo Methods</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_avgtimeperframe.htm"><B>get_AvgTimePerFrame</B></A> </TD>
+<TD width=50%>Retrieves an approximate average time per frame. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_biterrorrate.htm"><B>get_BitErrorRate</B></A> </TD>
+<TD width=50%>Retrieves an approximate bit error rate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_bitrate.htm"><B>get_BitRate</B></A> </TD>
+<TD width=50%>Retrieves an approximate bit rate for the video. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideogetcurrentimage.htm"><B>GetCurrentImage</B></A> </TD>
+<TD width=50%>Retrieves a memory rendering of the current image. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_destinationheight.htm"><B>get_DestinationHeight</B></A> </TD>
+<TD width=50%>Retrieves the current destination rectangle's height. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_destinationleft.htm"><B>get_DestinationLeft</B></A> </TD>
+<TD width=50%>Retrieves the current destination rectangle's left coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideogetdestinationposition.htm"><B>GetDestinationPosition</B></A> </TD>
+<TD width=50%>Retrieves the current destination position. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_destinationtop.htm"><B>get_DestinationTop</B></A> </TD>
+<TD width=50%>Retrieves the current destination rectangle's top coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_destinationwidth.htm"><B>get_DestinationWidth</B></A> </TD>
+<TD width=50%>Retrieves the current destination rectangle's width. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_sourceheight.htm"><B>get_SourceHeight</B></A> </TD>
+<TD width=50%>Retrieves the current source rectangle's height. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_sourceleft.htm"><B>get_SourceLeft</B></A> </TD>
+<TD width=50%>Retrieves the current source rectangle's left coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideogetsourceposition.htm"><B>GetSourcePosition</B></A> </TD>
+<TD width=50%>Retrieves the current source position. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_sourcetop.htm"><B>get_SourceTop</B></A> </TD>
+<TD width=50%>Retrieves the current source rectangle's top coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_sourcewidth.htm"><B>get_SourceWidth</B></A> </TD>
+<TD width=50%>Retrieves the current source rectangle's width. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_videoheight.htm"><B>get_VideoHeight</B></A> </TD>
+<TD width=50%>Retrieves the native video height. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideogetvideopaletteentries.htm"><B>GetVideoPaletteEntries</B></A> </TD>
+<TD width=50%>Retrieves a range of palette entries for the video. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideogetvideosize.htm"><B>GetVideoSize</B></A> </TD>
+<TD width=50%>Retrieves the width and height of the native video. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoget_videowidth.htm"><B>get_VideoWidth</B></A> </TD>
+<TD width=50%>Retrieves the native video width. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoisusingdefaultdestination.htm"><B>IsUsingDefaultDestination</B></A> </TD>
+<TD width=50%>Determines if the renderer is using the default destination window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoisusingdefaultsource.htm"><B>IsUsingDefaultSource</B></A> </TD>
+<TD width=50%>Determines if the renderer is using the default source window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoput_destinationheight.htm"><B>put_DestinationHeight</B></A> </TD>
+<TD width=50%>Sets the destination rectangle's height. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoput_destinationleft.htm"><B>put_DestinationLeft</B></A> </TD>
+<TD width=50%>Sets the destination rectangle's left coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoput_destinationtop.htm"><B>put_DestinationTop</B></A> </TD>
+<TD width=50%>Sets the destination rectangle's top coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoput_destinationwidth.htm"><B>put_DestinationWidth</B></A> </TD>
+<TD width=50%>Sets the destination rectangle's width. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoput_sourceheight.htm"><B>put_SourceHeight</B></A> </TD>
+<TD width=50%>Sets the source rectangle's height. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoput_sourceleft.htm"><B>put_SourceLeft</B></A> </TD>
+<TD width=50%>Sets the source rectangle's left coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoput_sourcetop.htm"><B>put_SourceTop</B></A> </TD>
+<TD width=50%>Sets the source rectangle's top coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideoput_sourcewidth.htm"><B>put_SourceWidth</B></A> </TD>
+<TD width=50%>Sets the source rectangle's width. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideosetdefaultdestinationposition.htm"><B>SetDefaultDestinationPosition</B></A> </TD>
+<TD width=50%>Sets the default destination position again. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideosetdefaultsourceposition.htm"><B>SetDefaultSourcePosition</B></A> </TD>
+<TD width=50%>Sets the default source position again. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideosetdestinationposition.htm"><B>SetDestinationPosition</B></A> </TD>
+<TD width=50%>Sets the destination rectangle position. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolvideosetsourceposition.htm"><B>SetSourcePosition</B></A> </TD>
+<TD width=50%>Sets the source rectangle position. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

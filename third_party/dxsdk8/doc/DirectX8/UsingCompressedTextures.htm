@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Compressed Textures</TITLE>
+<META NAME="MS-HAID" CONTENT="using_compressed_textures_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="using_compressed_textures_graphics"></A>Using Compressed Textures</H4>
+
+<H3>Determining Support for Compressed Textures</H3>
+
+<devlang value="cpp">
+<P>Before your application creates a rendering device, it can determine if the device supports texturing from compressed texture surfaces by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3D8/checkdeviceformat.htm"><B>IDirect3D8::CheckDeviceFormat</B></A> method. This method determines whether a surface format can be used as a texture on a device representing the adapter. To test the adapter, specify any pixel format that uses the DXT1, DXT2, DXT3, DXT4, or DXT5 four character codes (FOURCCs). If <B>CheckDeviceFormat</B> returns D3D_OK, the device can create texture directly from a compressed texture surface that uses that format. If so, you can use compressed texture surfaces directly with Microsoft&reg; Direct3D&reg; by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settexture.htm"><B>IDirect3DDevice8::SetTexture</B></A> method. The following code example shows how to determine if the adapter supports a compressed texture format.</P>
+
+<PRE>BOOL IsCompressedTextureFormatOk( D3DFORMAT TextureFormat, 
+                                  D3DFORMAT AdapterFormat ) {
+    HRESULT hr = pD3D-&gt;CheckDeviceFormat( D3DADAPTER_DEFAULT,
+                                          D3DDEVTYPE_HAL,
+                                          AdapterFormat,
+                                          0,
+                                          D3DRTYPE_TEXTURE,
+                                          TextureFormat);
+
+    return SUCCEEDED( hr );
+}
+</PRE>
+</devlang>
+
+ 
+
+<P>If the device does not support texturing from compressed texture surfaces, you can still store texture data in a compressed format surface, but you must convert any compressed textures to a supported format before they can be used for texturing. </P>
+
+<H3>Creating Compressed Textures</H3>
+
+<devlang value="cpp">
+<P>After creating a device that supports a compressed texture format on the adapter, you can create a compressed texture resource. Call <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createtexture.htm"><B>IDirect3DDevice8::CreateTexture</B></A> and specify a compressed texture format for the <I>Format</I> parameter.</P>
+
+<P>Before loading an image into a texture object, retrieve a pointer to the texture surface by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DTexture8/getsurfacelevel.htm"><B>IDirect3DTexture8::GetSurfaceLevel</B></A> method.</P>
+</devlang>
+
+ 
+
+<P>Now you can use any Direct3DX function that begins with D3DXLoadSurface to load an image into the surface that was retrieved by using <B>GetSurfaceLevel</B>. These functions handle conversion to and from compressed texture formats.</P>
+
+<devlang="cpp">
+<P>You can create and convert compressed texture (DDS) files using the <A HREF="../../../Samples/CPP/dxtextool.htm">DXTex Tool</A> supplied with the SDK. You can also create your own DDS files.</P>
+</devlang>
+
+ 
+
+<P>The advantage of this behavior is that an application can copy the contents of a compressed surface to a file without calculating how much storage is required for a surface of a particular width and height in the specific format.</P>
+
+<P>The following table shows the five types of compressed textures. For more information on how the data is stored, see <A HREF="compressedtextureformats.htm">Compressed Texture Formats</A>. You only need this information if you are writing your own compression routines. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=20%>FOURCC</TH>
+<TH align=left width=48%>Description</TH>
+<TH align=left width=32%>Alpha-premultiplied?</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%>DXT1</TD>
+<TD width=48%>Opaque / one-bit alpha</TD>
+<TD width=32%>N/A</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%>DXT2</TD>
+<TD width=48%>Explicit alpha</TD>
+<TD width=32%>Yes</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%>DXT3</TD>
+<TD width=48%>Explicit alpha</TD>
+<TD width=32%>No</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%>DXT4</TD>
+<TD width=48%>Interpolated alpha</TD>
+<TD width=32%>Yes</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=20%>DXT5</TD>
+<TD width=48%>Interpolated alpha</TD>
+<TD width=32%>No</TD>
+</TR>
+</TABLE><BR>
+
+<P><B>Note</B>&nbsp;&nbsp;When you transfer data from a non-premultiplied format to a premultiplied format, Direct3D scales the colors based on the alpha values. Transferring data from a premultiplied format to a non-premultiplied format is not supported. If you try to transfer data from a premultiplied-alpha source to a non-premultiplied-alpha destination, the method returns D3DERR_INVALIDCALL. If you transfer data from a premultiplied-alpha source to a destination that has no alpha, the source color components, which have been scaled by alpha, are copied as is.</P>
+
+<devlang value="cpp">
+<H3>Decompressing Compressed Texture Surfaces</H3>
+
+<P>As with compressing a texture surface, decompressing a compressed texture is performed through Microsoft&reg; Direct3D&reg; copying services. </P>
+
+<P>To copy a compressed texture surface to a uncompressed texture surface, use the function <A HREF="../../../../Reference/CPP/D3DX/Functions/Texture/d3dxloadsurfacefromsurface.htm"><B>D3DXLoadSurfaceFromSurface</b></A>.  This functions handles compression to and from compressed and uncompressed surfaces.</P>
+
+
+</devlang>
+
+</BODY>
+</HTML>

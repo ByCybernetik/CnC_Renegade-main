@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Selecting and Paying Tolls (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="selectingandpayingtollsc"></A><SUP></SUP>Selecting and Paying Tolls (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>When a policy creates a denial and its associated tolls, the application must display them and enable the user to select tolls for payment. When you design the application's UI, consider the following points:
+
+<UL type=disc>
+	<LI>To unblock the request, the user must resolve every denial.</LI>
+
+	<LI>For each denial, it is sufficient to pay one toll to resolve the denial.</LI>
+
+	<LI>If a toll has secondary denials, the user must resolve all of them before paying the toll.</LI>
+
+	<LI>The denial/toll tree is arbitrarily deep.</LI>
+</UL>
+
+<P>When a policy adds a toll to a denial, the CA Manager fires an <A HREF="_icamanagereventsdenialtolladded.htm"><B>_ICAManagerEvents::DenialTollAdded</B></A> event. If a policy adds a secondary denial to a toll, the CA Manager fires an <A HREF="_icamanagereventstolldenialadded.htm"><B>_ICAManagerEvents::TollDenialAdded</B></A> event. It also fires events when a policy removes a toll or a denial. The application can use these events to keep its UI updated. </P>
+
+<P>The user might need to resolve several denials, so toll payment happens in two stages:
+
+<OL>
+	<LI>Select which tolls to pay by calling the <A HREF="icatollselect.htm"><B>ICAToll::Select</B></A> method. This method sets the toll's state to <B>Selected</B>, unselects any other tolls in the same collection, and triggers an <A HREF="_icamanagereventstollstatechanged.htm"><B>_ICAManagerEvents::TollStateChanged</B></A> event. </LI>
+
+	<LI>Retrieve the denials collection on the request and call the <A HREF="icadenialspayselectedtolls.htm"><B>ICADenials::PaySelectedTolls</B></A> method. This method traverses the denial/toll tree, depth first, and calls the <A HREF="icatollpaytoll.htm"><B>ICAToll::PayToll</B></A> method on every toll that is both selected <I>and</I> not blocked by a denial. Each toll implements its own <B>PayToll</B> method, possibly with its own UI, such as a dialog box.</LI>
+</OL>
+
+<P>In a typical application, the user will initiate these actions. For example, the application might call <B>Select</B> when the user clicks on a toll, and call <B>PaySelectedTolls</B> when the user clicks a "Pay Tolls" button. Call the <A HREF="icadenialsget_countselected.htm"><B>ICADenials::get_CountSelected</B></A> method to determine whether the user has selected enough tolls to unblock the request. </P>
+
+<P>The following example shows an outline of what to do. The details will depend on your application's UI.</P>
+
+<PRE class=syntax><CODE>// Event handler for the toll-added event.
+void __stdcall OnTollDenied(ICADenial *pDenial, ICAToll *pToll, long cCount)
+{
+    CComBSTR bstrDesc;
+    pToll-&gt;get_Description(Short, &amp;bstrDesc);
+    UpdateUISomehow(bstrDesc);
+}
+
+// The user selected a toll.
+void UserSelectedSomeToll(ICAToll *pToll)
+{
+    CComPtr&lt;ICARequest&gt; pReq;
+    CComPtr&lt;ICADenials&gt; pDenials;
+    long cSelected;
+
+    // Select the toll object.
+    pToll-&gt;Select(TRUE);
+
+    // Are enough tolls selected to resolve the denial?
+    m_pCAManager-&gt;get_ActiveRequest(&amp;pReq);
+    pReq-&gt;get_Denials(&amp;pDenials);
+    pDenials-&gt;get_CountSelected(&amp;cSelected);
+    if (cSelected &gt; 0)
+    {
+        // Enable a "Pay Tolls" button. 
+        EnableWindow(GetDlgItem(m_hwnd, IDC_PAYTOLL), TRUE);
+    }
+}
+
+// The user wants to pay the selected tolls.
+void OnPayTollsClick()
+{
+    CComPtr&lt;ICARequest&gt; pReq;
+    CComPtr&lt;ICADenials&gt; pDenials;
+    m_pCAManager-&gt;get_ActiveRequest(&amp;pReq);
+    pReq-&gt;get_Denials(&amp;pDenials);
+    pDenials-&gt;PaySelectedTolls();
+}
+</CODE></PRE>
+
+<P class=blue><B>Refunding Paid Tolls</B></P>
+
+<P>The CA Manager keeps a collection of paid tolls. Whenever the user pays a toll, the owning policy copies that toll into the collection. The toll's <A HREF="icatollget_refundable.htm"><B>ICAToll::get_Refundable</B></A> method indicates whether the user can obtain a refund for the toll. The value depends on the implementation of the toll and the owning policy. If the toll is refundable, you can refund it by calling the <A HREF="icatollrefundtoll.htm"><B>ICAToll::RefundToll</B></A> method. </P>
+
+</BODY>
+</HTML>

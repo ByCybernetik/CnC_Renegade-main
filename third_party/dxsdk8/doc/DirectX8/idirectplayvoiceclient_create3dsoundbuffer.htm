@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlayVoiceClient::Create3DSoundBuffer</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplayvoiceclient_create3dsoundbuffer_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="Create3DSoundBuffer (IDirectPlayVoiceClient) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplayvoiceclient_create3dsoundbuffer_dplay"></A>IDirectPlayVoiceClient::Create3DSoundBuffer</H1>
+
+<P>Retrieves a 3-D sound buffer for a player or group. You can use the methods of the 3-D sound buffer object to change the virtual 3-D position of incoming voice transmissions from the specified group or player.</P>
+
+<PRE class=syntax><B>HRESULT Create3DSoundBuffer(
+DVID</B> <I>dvID</I>,
+<B>LPDIRECTSOUNDBUFFER </B><I>lpdsSourceBuffer</I>,
+<B>DWORD</B> <I>dwPriority</I>,
+<B>DWORD</B> <I>dwFlags</I>,
+<B>LPDIRECTSOUND3DBUFFER*</B> <I>lpUserBuffer</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>dvID</I></DT>
+
+<DD>[in] Variable of type <B>DVID</B> that specifies the identification of the player or group that the user wants to reserve a buffer for. You can also specify DVID_REMAINING to create a 3-D user buffer for all players or groups that do not have a user buffer. If DVID_REMAINING is specified, the <I>lpdsSourceBuffer</I> parameter must be set to NULL and the <I>dwPriority</I> and <I>dwFlags</I> parameters must be set to 0.</DD>
+
+<DT><I>lpdsSourceBuffer</I></DT>
+
+<DD>[in] Pointer to an <B>IDirectSoundBuffer </B>interface, which is used to create the Microsoft&reg; DirectPlay&reg; Voice main buffer. This can be either NULL or a user-created Microsoft DirectSound&reg; buffer. If this member is set to NULL, then DirectPlay Voice creates a buffer for you.</DD>
+
+<DT><I>dwPriority</I></DT>
+
+<DD>[in] Direct pass-through. This value is passed in the <I>dwPriority </I>parameter when the call to <B>IDirectSoundBuffer::Play</B> is made. For more information, see <B>IDirectSoundBuffer8::Play</B>. This parameter must be 0 if <I>lpdsSourceBuffer</I> parameter is set to NULL.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Direct pass-through. This value is passed to the <I>dwFlags </I>parameter when the call to <B>IDirectSoundBuffer::Play</B><I> </I>is made. For more information, see <B>IDirectSoundBuffer8::Play</B>. This parameter must be 0 if <I>lpdsSourceBuffer</I> is set to NULL.</DD>
+
+<DT><I>lpUserBuffer</I></DT>
+
+<DD>[in] Pointer to memory where the reserved buffer is placed.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns DV_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_alreadybuffered_dplay">DVERR_ALREADYBUFFERED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidobject_dplay">DVERR_INVALIDOBJECT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidparam_dplay">DVERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidpointer_dplay">DVERR_INVALIDPOINTER</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_notallowed_dplay">DVERR_NOTALLOWED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_notconnected_dplay">DVERR_NOTCONNECTED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_notinitialized_dplay">DVERR_NOTINITIALIZED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_outofmemory_dplay">DVERR_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_sessionlost_dplay">DVERR_SESSIONLOST</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>If the DirectPlay voice session is a mixing server session, this method fails and returns DVERR_NOTALLOWED. </P>
+
+<P>Although you can access all the member functions of the 3-D sound buffer object, because the DirectPlay voice client uses the buffer to stream incoming audio, do not use the <B>Lock</B>, <B>UnLock</B>, or <B>Play</B> methods of the DirectSound3DBuffer object.</P>
+
+<P>If the user specifies a buffer, DirectPlay uses that buffer for the player's or group's buffer. User-created buffers have the following restrictions.
+
+<UL>
+	<LI>The buffer must be 22 kilohertz, 16-bit, Mono format.</LI>
+
+	<LI>The buffer must be at least 1 second in length.</LI>
+
+	<LI>The buffer must have been created with the DSBCAPS_GETCURRENTPOSITION2 and DSBCAPS_CTRL3D flags.</LI>
+
+	<LI>The buffer must not be a primary buffer.</LI>
+
+	<LI>The buffer must not be playing when it is passed to DirectPlay.</LI>
+</UL>
+
+<P>If the buffer is not the right format, the method will return DVERR_INVALIDBUFFER.</P>
+
+<P>The buffer must not be locked when you pass it to DirectPlay. When the buffer for the individual user is no longer required or when a player leaves the voice session, it is important to call <B>IDirectPlayVoiceClient::Delete3DSoundBuffer</B></A> to free up resources. </P>
+
+<P>If the buffer or a portion of the buffer is locked when DirectPlay Voice attempts to write to it, the method will return DVERR_INVALIDBUFFER. If you lock the buffer after the method has returned, you will receive a <A HREF="../../Messages/dvmsgid_sessionlost.htm">DVMSGID_SESSIONLOST</A> message. The <B>hResult</B> member of the associated structure will be set to DVERR_LOCKEDBUFFER. Subsequent method calls will return a <A HREF="../../return_values.htm#dverr_notconnected_dplay">DVERR_NOTCONNECTED</A> error code.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice.h.</P>
+
+</BODY>
+</HTML>

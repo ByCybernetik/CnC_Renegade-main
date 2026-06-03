@@ -1,0 +1,26 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Basic Message Handling</TITLE>
+<META NAME="MS-HAID" CONTENT="basic_message_handling_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="networking">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="basic_message_handling_dplay"></A>Basic Message Handling</H4>
+
+<P>A message, as the term is used in this document, is a block of data that needs to be sent to another computer. A network protocol creates a <I>packet</I> by adding some bits to the data block that hold information such as the target's network address. This packet is the basic unit of network data. When the target receives the packet, the target's network protocol removes the extra bits and passes the data block to the receiving application.</P>
+
+<P>Although similar in usage, the terms <I>message</I> and <I>packet</I> are not strictly interchangeable. This document uses the term <I>message</I> to refer to the unit of information that is passed to and received from the Microsoft&reg; DirectPlay&reg; API. <I>Packet</I> refers to the unit of information handled by the network. DirectPlay handles packets internally. With rare exceptions, DirectPlay applications need to deal only with messages.</P>
+
+<P>The primary reason for the distinction between <I>message</I> and <I>packet</I> is that networks generally limit the maximum size of the packets they handle. This size is referred to as a Maximum Transmission Unit (MTR). If a message is small, it is sent in a single packet and the two terms are effectively synonymous. However, large messages might need to be fragmented into two or more packets and then be reassembled by the receiver. The DirectPlay protocol automatically handles fragmentation and reassembly of messages as needed. As far as your application is concerned, you send a message, and the target receives it.</P>
+
+<devlang value="cpp">
+<P class=note><B>Note</B>&nbsp;&nbsp;DirectPlay delivers messages of any size. However, the more packets that are required for a single message, the greater the odds that one or more packets will be lost and have to be retransmitted. Messages that are large enough to require fragmentation and reassembly thus typically have more network latency than single-packet messages. If you need to keep network latency to a minimum, avoid sending large messages, especially on lossy networks. You can determine the maximum size that your connection can accommodate in a single packet by calling the <B>GetSPCaps</B> method exposed by the <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm"><B>IDirectPlay8Peer</B></A>, <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client.htm"><B>IDirectPlay8Client</B></A>, and <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server.htm"><B>IDirectPlay8Server</B></A> interfaces.</P>
+</devlang>
+
+ 
+</BODY>
+</HTML>

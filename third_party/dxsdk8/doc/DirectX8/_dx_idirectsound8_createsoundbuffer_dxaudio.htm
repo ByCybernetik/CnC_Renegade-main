@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectSound8::CreateSoundBuffer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectsound8_createsoundbuffer_dxaudio"></A><SUP></SUP>IDirectSound8::CreateSoundBuffer</H3>
+
+<P>The <B>CreateSoundBuffer </B>method creates a <B>DirectSoundBuffer</B> object to hold a sequence of audio samples.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT CreateSoundBuffer(
+  LPCDSBUFFERDESC</B><I> pcDSBufferDesc</I><B>,</B>
+<B>  LPDIRECTSOUNDBUFFER</B><I> * ppDSBuffer</I><B>,</B>
+<B>  LPUNKNOWN</B><I> pUnkOuter </I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pcDSBufferDesc</I></P>
+
+<P class=indent>Address of a <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A> structure that describes the sound buffer to create.</P>
+
+<P class=dt><I>ppDSBuffer</I></P>
+
+<P class=indent>Address of a variable that receives the <B>IDirectSoundBuffer</B> interface of the new buffer object. Use <B>QueryInterface</B> to obtain <A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A>. <B>IDirectSoundBuffer8</B> is not available for the <nobr><a ID="PopUp" HREF="#directxaudio:primary_buffer" CLASS="PopLink"><U>primary buffer</U></a></nobr>. See Remarks.</P>
+
+<P class=dt><I>pUnkOuter</I></P>
+
+<P class=indent>Address of the controlling object's <B>IUnknown</B> interface for COM aggregation. Must be NULL.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is DS_OK, or DS_NO_VIRTUALIZATION if a requested 3-D algorithm was not available and stereo panning was substituted. See the description of the <B>guid3DAlgorithm</B> member of <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A>.</P>
+
+<P>If the method fails, the return value may be one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_allocated_dxaudio">DSERR_ALLOCATED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_badformat_dxaudio">DSERR_BADFORMAT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_buffertoosmall_dxaudio">DSERR_BUFFERTOOSMALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_controlunavail_dxaudio">DSERR_CONTROLUNAVAIL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_ds8_required_dxaudio">DSERR_DS8_REQUIRED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidcall_dxaudio">DSERR_INVALIDCALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidparam_dxaudio">DSERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_noaggregation_dxaudio">DSERR_NOAGGREGATION</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_outofmemory_dxaudio">DSERR_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_uninitialized_dxaudio">DSERR_UNINITIALIZED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_unsupported_dxaudio">DSERR_UNSUPPORTED</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>DirectSound does not initialize the contents of the buffer, and the application cannot assume that it contains silence.</P>
+
+<P>If the application is multithreaded, the thread that creates the buffer must continue to exist for the lifetime of the buffer. Buffers created on WDM drivers stop playing when the thread is terminated.</P>
+
+<P>If an attempt is made to create a buffer with the DSBCAPS_LOCHARDWARE flag on a system where hardware acceleration is not available, the method fails with either DSERR_CONTROLUNAVAIL or DSERR_INVALIDCALL, depending on the operating system.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_creating_secondary_buffers_dxaudio.htm">Creating Secondary Buffers</A></LI>
+
+	<LI><A HREF="_dx_idirectsound8_dxaudio.htm"><B>IDirectSound8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsound8_duplicatesoundbuffer_dxaudio.htm"><B>IDirectSound8::DuplicateSoundBuffer</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Loading an Object from a Resource</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_loading_an_object_from_a_resource_dxaudio"></A><SUP></SUP>Loading an Object from a Resource</H1>
+
+<P>Objects stored as resources or at some other location in memory are loaded in much the same way as file objects. See <A HREF="_dx_loading_an_object_from_a_file_dxaudio.htm">Loading an Object from a File</A>.</P>
+
+<P>With memory objects, however, the <B>wszName</B>, <B>guidObject</B>, and <B>wszFileName</B> members of the <A HREF="_dx_dmus_objectdesc_dxaudio.htm"><B>DMUS_OBJECTDESC</B></A> structure are irrelevant. Instead, you must obtain a pointer to the block of memory occupied by the object, and its size, and put these in the <B>pbMemData</B> and <B>llMemLength</B> members respectively. You must also set the DMUS_OBJ_MEMORY flag in the <B>dwFlags</B> member.</P>
+
+<P>The memory cannot be released once <A HREF="_dx_idirectmusicloader8_getobject_dxaudio.htm"><B>IDirectMusicLoader8::GetObject</B></A> has been called, because the loader keeps an internal pointer to the memory to facilitate caching data. If you want to clear it out, call <A HREF="_dx_idirectmusicloader8_setobject_dxaudio.htm"><B>IDirectMusicLoader8::SetObject</B></A> with the same <B>DMUS_OBJECTDESC </B>descriptor, but with NULL in <B>pbMemData</B>. This is not an issue when loading from a resource, because resource memory is not freed.</P>
+
+<P>The following function, where <I>g_pLoader</I> is a valid <A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A> pointer, loads a MIDI file from a resource into a segment:</P>
+
+<PRE class=syntax><CODE>IDirectMusicSegment8* g_pSegment; 
+ 
+HRESULT LoadMidi(HMODULE hMod, WORD ResourceID)
+{
+  HRESULT      hr;
+  DMUS_OBJECTDESC  ObjDesc;
+ 
+  HRSRC hFound = FindResource(hMod, 
+    MAKEINTRESOURCE(ResourceID), RT_RCDATA);
+  HGLOBAL hRes = LoadResource(hMod, hFound);
+ 
+  ObjDesc.dwSize = sizeof(DMUS_OBJECTDESC);
+  ObjDesc.guidClass = CLSID_DirectMusicSegment;
+  ObjDesc.dwValidData = DMUS_OBJ_CLASS | DMUS_OBJ_MEMORY;
+  ObjDesc.pbMemData = (BYTE *) LockResource(hRes);
+  ObjDesc.llMemLength = SizeofResource(hMod, hFound);
+ 
+  hr = g_pLoader-&gt;GetObject(
+    &amp;ObjDesc, IID_IDirectMusicSegment8, 
+    (void**) &amp;g_pSegment );
+ 
+  return hr;
+}
+</CODE></PRE>
+
+<P>Objects referenced by other objects must be loaded first. For example, if you load a segment that contains a reference to a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr>, the style must already be loaded in order for the segment to play correctly. Alternatively, you can call <B>IDirectMusicLoader8::SetObject</B> on the style so that the segment can find it.</P>
+
+<PRE class=syntax></PRE>
+
+</BODY>
+</HTML>

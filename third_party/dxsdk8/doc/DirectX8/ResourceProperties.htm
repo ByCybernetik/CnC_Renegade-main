@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Resource Properties</TITLE>
+<META NAME="MS-HAID" CONTENT="resource_properties_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Devices">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="resource_properties_graphics"></A>Resource Properties</H3>
+
+<P>All resources share the following properties.</P>
+
+<UL>
+	<LI><I>Usage</I>. The way a resource is used&mdash;for example, as a texture or a render target.</LI>
+
+	<LI><I>Format</I>. The format of the data&mdash;for example, the pixel format of a 2-D surface.</LI>
+
+	<LI><I>Pool</I>. The type of memory where the resource is allocated.</LI>
+
+	<LI><I>Type</I>. The type of resource&mdash;for example, a vertex buffer or render target.</LI>
+</UL>
+
+<P>Resource uses are enforced. An application that will use a resource in a certain operation must specify that operation at resource creation time. The following usages are defined for resources.</P>
+
+<UL>
+	<LI>D3DUSAGE_DEPTHSTENCIL</LI>
+
+	<LI>D3DUSAGE_DONOTCLIP</LI>
+
+	<LI>D3DUSAGE_DYNAMIC</LI>
+
+	<LI>D3DUSAGE_RTPATCHES</LI>
+
+	<LI>D3DUSAGE_NPATCHES</LI>
+
+	<LI>D3DUSAGE_POINTS</LI>
+
+	<LI>D3DUSAGE_RENDERTARGET</LI>
+
+	<LI>D3DUSAGE_SOFTWAREPROCESSING</LI>
+
+	<LI>D3DUSAGE_WRITEONLY</LI>
+</UL>
+
+<P>The D3DUSAGE_RTPATCHES, D3DUSAGE_NPATCHES, and D3DUSAGE_POINTS flags indicate to the driver that the data in these buffers is likely to be used for triangular or grid patches, N patches, or point sprites, respectively. These flags are provided in case the hardware cannot perform these operations without host processing. Therefore, the driver will want to allocate these surfaces in system memory so that the CPU can access them. If the driver can perform these operations entirely in hardware, then it can allocate these surfaces in video or /AGP memory to avoid a host copy and improve performance at least twofold. Note that the information provided by these flags is not absolutely required. A driver can detect that such operations are being performed on the data, and it will move the buffer back to system memory for subsequent frames.</P>
+
+<P>For details on the usage flags and how they relate to specific resources, see the reference pages on the individual resource creation methods.</P>
+
+<devlang value="cpp">
+<P>For information on the surface format of resources, see the <A HREF="../../../../Reference/CPP/D3D/Enums/d3dformat.htm"><B>D3DFORMAT</B></A> enumerated type.</P>
+</devlang>
+
+ 
+
+<devlang value="cpp">
+
+<P>The class of memory that holds a resource's buffers is called a pool. Pool values are defined by the <A HREF="../../../../Reference/CPP/D3D/Enums/d3dpool.htm"><B>D3DPOOL</B></A> enumerated type. A pool cannot be mixed for different objects contained in a single resource&mdash;that is, mip levels in a mipmap&mdash;and once a pool is chosen for a resource, the pool cannot be changed. </P>
+
+<P>The resources types are set implicitly at run time when the application calls a resource creation method such as <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createcubetexture.htm"><B>IDirect3DDevice8::CreateCubeTexture</B></A>. Resource types are defined by the <A HREF="../../../../Reference/CPP/D3D/Enums/d3dresourcetype.htm"><B>D3DRESOURCETYPE</B></A> enumerated type. Applications can query these types at run time; however, it is expected that most scenarios will not require run-time type checking.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

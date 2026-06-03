@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMixerPinConfig::GetColorKey</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imixerpinconfiggetcolorkey"></A><SUP></SUP>IMixerPinConfig::GetColorKey</H3>
+
+<P>The <B>GetColorKey</B> method retrieves the color key being used by a video stream. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetColorKey(
+</B>  <B>COLORKEY</B> <B>*</B><I>pColorKey</I><B>,</B>
+  <B>DWORD</B> <B>*</B><I>pColor</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pColorKey</I></P>
+
+<P class=indent>[out] Pointer to a <A HREF="colorkeystructure.htm"><B>COLORKEY</B></A> structure that contains the key type and a palette index. </P>
+
+<P class=dt><I>pColor</I></P>
+
+<P class=indent>[out] Pointer to a value indicating the 8-bit palette index of the <A HREF="colorkeystructure.htm"><B>COLORKEY</B></A> returned if the current display mode is 8-bit palettized. Otherwise it is a value representing the color key in the pixel format of the current display mode. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following: </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG </TD>
+<TD width=50%>Invalid arguments, both parameters are NULL. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL </TD>
+<TD width=50%><B>GetColorKey</B> failed because the color key isn't known. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>NOERROR </TD>
+<TD width=50%>Success.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Getting the value on the primary stream will retrieve the destination color key being used by the overlay surface. Getting this value on the secondary pin returns the color key being used by that particular stream. </P>
+
+<P>Current DirectShow implementation of this interface can return NULL for either the <I>pColorKey</I> or the <I>pColor</I> parameters; however, the method will fail and return E_INVALIDARG if both parameters are NULL. </P>
+
+<P><B>Note</B> The <B>DWORD</B> value returned by the <I>pColor</I> parameter is the actual color being used. So, if the bit depth of the display is 8, 16, 24, 32 the last 8, 16, 24 or 32 bits of the <B>DWORD</B> specify the actual value of the color key.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imixerpinconfiginterface.htm"><B>IMixerPinConfig</B> Interface</A></LI>
+
+	<LI><A HREF="imixerpinconfigsetcolorkey.htm"><B>IMixerPinConfig::SetColorKey</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

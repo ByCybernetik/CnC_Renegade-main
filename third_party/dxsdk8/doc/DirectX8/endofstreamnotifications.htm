@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>End-of-Stream Notifications</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="endofstreamnotifications"></A><SUP></SUP>End-of-Stream Notifications</H3>
+
+<P>When a source filter is done sending data, it calls the <A HREF="ipinendofstream.htm"><B>IPin::EndOfStream</B></A> method on the downstream input pin. The downstream filter propagates the call to the next filter, and so on. When the <B>EndOfStream</B> call reaches the renderer, the renderer sends an <A HREF="ec_complete.htm">EC_COMPLETE</A> event to the Filter Graph Manager. A filter must serialize <B>EndOfStream</B> calls with other streaming calls, such as <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A>. In other words, the downstream filter must always receive the calls in the correct order.</P>
+
+<P>The Filter Graph Manager does not forward every EC_COMPLETE event to the application. Instead, it waits until all streams have signaled EC_COMPLETE. Then it sends one EC_COMPLETE event for the entire filter graph. In this way, the application only receives the event after every stream in the graph is complete. To determine how many streams are in the graph, the Filter Graph Manager counts the number of filters that support <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> or <A HREF="imediapositioninterface.htm"><B>IMediaPosition</B></A> and have a <I>rendered</I> input pin, which is defined as an input pin with no corresponding outputs. The Filter Graph Manager determines whether a pin is rendered in one of two ways: 
+
+<UL type=disc>
+	<LI>The pin's <A HREF="ipinqueryinternalconnections.htm"><B>IPin::QueryInternalConnections</B></A> method returns zero in the <I>nPin</I> parameter.&nbsp; </LI>
+
+	<LI>The filter exposes the <A HREF="iamfiltermiscflagsinterface.htm"><B>IAMFilterMiscFlags</B></A> interface and returns the AM_FILTER_MISC_FLAGS_IS_RENDERER flag. </LI>
+</UL>
+
+<P>In an <A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B></A> connection, the source filter does not send an end-of-stream notification. Instread, this is done by the downstream filter, which is typically a parser filter. The parser sends the <B>EndOfStream</B> call downstream. It does not send one upstream to the source filter.</P>
+
+</BODY>
+</HTML>

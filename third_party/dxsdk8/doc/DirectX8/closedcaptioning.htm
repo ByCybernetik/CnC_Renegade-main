@@ -1,0 +1,115 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Closed Captioning</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="closedcaptioning"></A><SUP></SUP>Closed Captioning</H3>
+
+<P>Closed-captioned pins come in several varieties:
+
+<UL type=disc>
+	<LI>Closed-captioning pin (PIN_CATEGORY_CC)</LI>
+
+	<LI>Hardware slicing closed-captioning pin (PINNAME_VIDEO_CC_CAPTURE)</LI>
+
+	<LI>VBI pin (PIN_CATEGORY_VBI)</LI>
+
+	<LI>VBI video port pin (PIN_CATEGORY_VIDEOPORT_VBI)</LI>
+</UL>
+
+<P>The pin type determines the connection requirements:</P>
+
+<P><B>Closed-Captioning Pin:</B> For preview, connect this pin to the <A HREF="ccdecoderfilter.htm">CC Decoder</A> filter. </P>
+
+<P>On Microsoft® Windows® 98, Windows 2000, and Windows Me, connect that filter the <A HREF="line21decoderfilter.htm">Line 21 Decoder</A>, and connect that filter to Pin 1 on the Overlay Mixer. (Pin 0 is reserved for the primary video stream.) If you call <A HREF="igraphbuilderconnect.htm"><B>IGraphBuilder::Connect</B></A>, the filter graph manager automatically adds the Line 21 Decoder. For file capture, connect to a mux filter, not the Overlay Mixer.</P>
+
+<P>On Windows XP Home Edition and Windows XP Professional: Connect the CC Decoder to the <A HREF="line21decoder2filter.htm">Line 21 Decoder 2</A>, and connect that filter to the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A>.</P>
+
+<P><B>Hardware slicing closed-captioning pin:</B> If the hardware device performs its own decoding (slicing) of the closed-captioning data, the capture filter will expose a pin with the category (PINNAME_VIDEO_CC_CAPTURE). The name given to this pin might vary depending on the hardware vendor. Connect this pin directly to the CC Decoder; no Tee is needed. The CC Decoder automatically detects when it is receiving pre-decoded data, and in this case it passes it through unchanged to the Line 21 Decoder.</P>
+
+<P><B>VBI Pin:</B> Connect this pin to the Tee/Sink-to-Sink Converter filter (also called the VBI Infinite Tee). This filter splits the VBI data into separate streams. Connect this filter to the CC Decoder filter. For preview, connect the CC Decoder to the Overlay Mixer or Video Mixing Renderer, as described previously. For file capture, connect it to a mux filter.</P>
+
+<P><B>VBI Video Port Pin:</B> On Microsoft® Windows® 98, Windows 2000, and Windows Me,&nbsp; connect this pin to the VBI Surface Allocator filter (CLSID_VBISurfaces). This filter handles the Microsoft® DirectDraw® surfaces for the VBI data. If a filter has both a VBI pin and a VBI video port pin, connect both of them. On Windows XP Home Edition and Windows XP Professional, connect this pin to the <A HREF="videoportmanager.htm">Video Port Manager</A>.</P>
+
+<P>For preview, connect the capture filter's preview pin to Pin 0 on the Overlay Mixer (or to the Video Mixing Renderer as described above). This applies to PIN_CATEGORY_PREVIEW pins as well as PIN_CATEGORY_VIDEOPORT pins. The Overlay Mixer or VMR will overlay the closed captions onto the primary video.</P>
+
+<P>The following diagram shows a preview graph with a VBI pin and a VBI video port pin.</P>
+
+<P><IMG SRC="vbi_graph.gif" ALT="Filter graph with closed captioning " BORDER=0></P>
+
+<P>The Tee/Sink-to-Sink Converter and the CC Decoder filters are actually WDM mini-drivers, wrapped by the KSProxy filter. Therefore, you cannot create these filters by calling <B>CoCreateInstance</B>. Instead, use the <A HREF="systemdeviceenumerator.htm">System Device Enumerator</A> to enumerate each filter's device category:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Filter</B></TD>
+<TD class=blue width=50%><B>Category</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Tee/Sink-to-Sink Converter</TD>
+<TD width=50%>AM_KSCATEGORY_SPLITTER (WDM streaming tee/splitter)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>CC Decoder</TD>
+<TD width=50%>AM_KSCATEGORY_VBICODEC (WDM streaming VBI codecs)</TD>
+</TR>
+</TABLE><BR>
+
+<P>Within the category, test each filter's friendly name until you find a matching string. Then call <B>IMoniker::BindToObject</B> to create an instance of the filter.</P>
+
+<P>The following example code creates a Tee/Sink-to-Sink Converter filter. For brevity, it omits error checking.</P>
+
+<PRE class=syntax><CODE>IBaseFilter *pFilter = NULL; // Pointer to receive the filter instance.
+
+// Create the system device enumerator.
+ICreateDevEnum *pDevEnum;
+CoCreateInstance(CLSID_SystemDeviceEnum, NULL, CLSCTX_INPROC,
+    IID_ICreateDevEnum, (void**)&amp;pDevEnum);
+
+// Create a class enumerator for the tee/splitter category.
+IEnumMoniker *pEnum;
+pDevEnum-&gt;CreateClassEnumerator(AM_KSCATEGORY_SPLITTER, &amp;pEnum, 0);
+
+// Enumerate devices within this category.
+IMoniker *pMoniker;
+ULONG cFetched;
+while(pEnum-&gt;Next(1, &amp;pMoniker, &amp;cFetched) == S_OK)
+{
+    IPropertyBag *pBag;
+    pMoniker-&gt;BindToStorage(0, 0, IID_IPropertyBag, (void **)&amp;pBag);
+
+    // Check the friendly name.
+    VARIANT var;
+    var.vt = VT_BSTR;
+    pBag-&gt;Read(L"FriendlyName", &amp;var, NULL);
+    if (lstrcmpiW(var.bstrVal, L"Tee/Sink-to-Sink Converter") == 0)
+    {
+        // This is the right filter.
+        pMoniker-&gt;BindToObject(0, 0, IID_IBaseFilter, (void**)&amp;pFilter);
+        SysFreeString(var.bstrVal);
+        pBag-&gt;Release();
+        pMoniker-&gt;Release();
+        break;
+    }
+    SysFreeString(var.bstrVal);
+    pBag-&gt;Release();
+    pMoniker-&gt;Release();
+}
+pEnum-&gt;Release();
+pDevEnum-&gt;Release();
+</CODE></PRE>
+
+</BODY>
+</HTML>

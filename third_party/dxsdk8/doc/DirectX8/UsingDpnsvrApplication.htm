@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using the DirectPlay DPNSVR Application</TITLE>
+<META NAME="MS-HAID" CONTENT="using_the_directplay_dpnsvr_application_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="DPNSVR">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="using_the_directplay_dpnsvr_application_dplay"></A>Using the DirectPlay DPNSVR Application</H2>
+
+<P>Microsoft&reg; Windows&reg; allows one process per IP or IPX port. Windows does not allow multiple processes to share a single port. To act as a communication host, each application must use a separate port. This restriction creates several issues, especially with such tasks as enumerating running games:</P>
+
+
+<UL>
+	<LI>Avoiding port conflicts. You must choose a port that does not conflict with other applications.</LI>
+
+	<LI>Managing multiple communications hosts on a single system. Each instance of a host must use a different port. Client applications must then determine which port a particular host is using.</LI>
+
+	<LI>Avoiding ports that are already in use. If your preferred port is in use, your application must be able to use another port.</LI>
+</UL>
+
+
+<P>The DPNSVR application addresses these issues by acting as a forwarding service for enumeration requests. When an application begins hosting, it notifies DPNSVR on which port it is running. DPNSVR monitors a well-known port and forwards any enumeration requests to all Microsoft&reg; DirectPlay&reg; hosts on the system. Responses to enumeration requests contain the port number to which the host is actually connected. </P>
+
+<P>The following diagram illustrates how DPNSVR&mdash;on a computer with two active host applications&mdash;handles an enumeration query from a remote client. </P>
+
+
+<img src="../../../Art/DPNSVR.gif" width="431" height="269" alt="" border="0">
+
+<P>DPNSVR offers developers the following advantages.</P>
+
+<UL>
+	<LI>You can write generic enumeration routines that enumerate all the games running on a particular system.</LI>
+
+	<LI>You can use DirectPlay to select the host's port. Client applications can use the services of DPNSVR to enumerate the running games on a well-known port, and the responses will contain the port number to which the host is actually connected.</LI>
+
+
+	<LI>You need not allow for the situation where your application does not get the port it requests.</LI>
+
+
+	<LI>You need not be concerned about conflicts with other applications on the system.</LI>
+	
+</UL>
+
+<P>While most applications will benefit from the services of DPNSVR, in some circumstances you may want to disable it. Two examples are:</P>
+
+<UL>
+	<LI>You know what port you want to use, and only one instance of your application will be running on the computer.</LI>
+
+	<LI>You want to restrict the ability of players to enumerate your session. If you disable DPNSVR, only those players who know which port your host is connected to will be able to enumerate your host.</LI>
+</UL>
+
+
+<H3><A NAME="how_to_use_dpnsvr_dplay"></A>How to Use DPNSVR</H3>
+
+<devlang value="cpp">
+<P>To determine if DPNSVR is supported by your service provider, call the <B>GetSPCaps</B> methods supported by the <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm"><B>IDirectPlay8Peer</B></A>, <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client.htm"><B>IDirectPlay8Client</B></A>, or <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server.htm"><B>IDirectPlay8Server</B></A> interfaces. If the service provider supports DPNSVR, the DPNSPCAPS_SUPPORTSDPNSRV flag will be set in the <B>dwFlags</B> member or the returned <A HREF="../../CPP_Ref/Structs/dpn_sp_caps.htm"><B>DPN_SP_CAPS</B></A> structure. Only IP and IPX service providers currently support DPNSVR.</P>
+</devlang>
+
+ 
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Applications can always enumerate your host if they know the port on which it is running, even if the DPNSESSION_NODPNSVR flag is set.</P>
+
+<devlang value="cpp">
+<P>Using DPNSVR requires no special effort, because it is selected by default. If you do not want enumeration requests forwarded to your host, you must explicitly disable DPNSVR by setting the DPNSESSION_NODPNSVR flag in the <B>dwFlags</B> member of the <A HREF="../../CPP_Ref/Structs/dpn_application_desc.htm"><B>DPN_APPLICATION_DESC</B></A> structure. Some additional characteristics of DPNSVR are:</P>
+</devlang>
+
+ 
+
+<ul>
+<li>DPNSVR does not have a window but it does appear in the user's task list.</li>
+
+<li>If no applications are using DPNSVR, it shuts down after ten minutes of inactivity. DPNSVR is automatically started up when an application begins hosting.</li>
+
+<li>You can shut down DPNSVR by running "DPNSVR /K" from the command line and it will shut down immediately. However, if you have any host applications open when you shut down DPNSVR, they will no longer be able to receive enumerations on the DPNSVR port. </li>
+</ul>
+
+
+
+
+</BODY>
+</HTML>
+

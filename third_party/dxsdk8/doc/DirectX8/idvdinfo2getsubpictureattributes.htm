@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdInfo2::GetSubpictureAttributes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdinfo2getsubpictureattributes"></A><SUP></SUP>IDvdInfo2::GetSubpictureAttributes</H3>
+
+<P>The <B>GetSubpictureAttributes</B> method retrieves the attributes of the specified subpicture stream in the specified title or menu. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetSubpictureAttributes(
+</B>  <B>ULONG</B> <I>ulStream</I><B>,</B>
+  <B>DVD_SubpictureAttributes</B> <B>*</B><I>pAttributes</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ulStream</I></P>
+
+<P class=indent>[in] Index number, from 0 through 31, of the subpicture stream to query. See Remarks. </P>
+
+<P class=dt><I>pAttributes</I></P>
+
+<P class=indent>[out] Pointer to a <A HREF="dvd_subpictureattributesstructure.htm"><B>DVD_SubpictureAttributes</B></A> structure that receives the subpicture attributes. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns one of the following <B>HRESULT</B> values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code </B></TD>
+<TD class=blue width=50%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>No subpicture streams were found.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_ATTRIBUTES_DO_NOT_EXIST</TD>
+<TD width=50%>The subpicture has no defined attributes.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The index numbers 0-31 are valid only for titles. Menus have only one subpicture stream, which must be specified using one of the constants in the table below:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DVD_STREAM_DATA_CURRENT (0x800)</TD>
+<TD width=50%>To query the currently selected subpicture stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DVD_STREAM_DATA_VMGM (0x400)</TD>
+<TD width=50%>To query the subpicture attributes for the Video Manager or "Top" Menu.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DVD_STREAM_DATA_VTSM (0x401)</TD>
+<TD width=50%>To query the subpicture attributes for the currently selected Video Title Set Menu.</TD>
+</TR>
+</TABLE><BR>
+
+<P>This method is demonstrated in the DVDSample application in <B>CDvdCore::GetSPAttributes()</B> and <B>CSPLangDlg::GetSPLang</B>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdinfo2interface.htm"><B>IDvdInfo2</B> Interface</A></LI>
+
+	<LI><A HREF="idvdinfo2issubpicturestreamenabled.htm"><B>IsSubpictureStreamEnabled</B></A> </LI>
+
+	<LI><A HREF="workingwithdvdmenusc.htm">Working With DVD Menus</A></LI>
+</UL>
+
+</BODY>
+</HTML>

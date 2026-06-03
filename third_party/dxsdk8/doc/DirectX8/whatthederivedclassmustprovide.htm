@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>What the Derived Class Must Provide</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="whatthederivedclassmustprovide"></A><SUP></SUP>What the Derived Class Must Provide</H3>
+
+<P>The derived filter class must provide a few member functions, typically to: 
+
+<UL type=disc>
+	<LI>Determine if the filter accepts the media type. </LI>
+
+	<LI>Specify the count and size of any required allocators (for copy transforms only). </LI>
+
+	<LI>Provide the transform functionality of the filter. </LI>
+</UL>
+
+<P>All derived filter classes must implement a static <A HREF="cfactorytemplatecreateinstance.htm"><B>CFactoryTemplate::CreateInstance</B></A> function. You can also choose to override the <A HREF="cbasefiltergetsetupdata.htm"><B>CBaseFilter::GetSetupData</B></A> member function to make your filter self-registering. Beyond this, your classes must override a few member functions in the transform base classes. For more information about instantiating the filter, see <A HREF="creatingatransformfilter.htm">Creating a Transform Filter</A>. </P>
+
+<P>If your derived filter class is based on the <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A> class, you must override the following member functions. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Member function</B></TD>
+<TD class=blue width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltertransform.htm"><B>Transform</B></A> </TD>
+<TD width=50%>Implement transform. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltercheckinputtype.htm"><B>CheckInputType</B></A> </TD>
+<TD width=50%>Verify support of media type. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterchecktransform.htm"><B>CheckTransform</B></A> </TD>
+<TD width=50%>Verify support for transforming this type (for debugging builds only). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterdecidebuffersize.htm"><B>DecideBufferSize</B></A> </TD>
+<TD width=50%>Set size and count when copying. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltergetmediatype.htm"><B>GetMediaType</B></A> </TD>
+<TD width=50%>Suggest media types for the output pin. </TD>
+</TR>
+</TABLE><BR>
+
+<P>If your derived filter class is based on the <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A> class, override the following member functions. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=80%><B>Member function</B></TD>
+<TD class=blue width=20%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=80%><A HREF="ctransinplacefiltertransform.htm"><B>CTransInPlaceFilter::Transform</B></A> </TD>
+<TD width=20%>Implement transform. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=80%><A HREF="ctransformfiltercheckinputtype.htm"><B>CTransformFilter::CheckInputType</B></A> </TD>
+<TD width=20%>Verify support of media type. </TD>
+</TR>
+</TABLE><BR>
+
+<P>Beyond providing your transform filter with a default implementation by providing the minimum overrides, you can override other member functions to provide more specialized behavior. Which member functions you override, of course, depends on what you want your filter to do. For example, you must override the <A HREF="ctransformfiltergetpin.htm"><B>CTransformFilter::GetPin</B></A> and <A HREF="ctransformfiltergetpincount.htm"><B>CTransformFilter::GetPinCount</B></A> member functions if you want to have more than one input pin and one output pin on the filter. </P>
+
+<P>Also, several base class member functions, such as <A HREF="cbasepinbreakconnect.htm"><B>CBasePin::BreakConnect</B></A> or <A HREF="cbasepincompleteconnect.htm"><B>CBasePin::CompleteConnect</B></A>, are called as notifications to your filter through the pins. Typically, most of these member functions exist only on the pins. In the classes based on <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A>, the pin functions are implemented to call similarly named functions in the filter class. This means that the member functions you most likely will want to override are all collected into one filter class, so you can leave the pin classes unchanged, making implementation smaller and easier. These member functions are as follows. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Member function</B></TD>
+<TD class=blue width=50%><B>Reason to override</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltergetpincount.htm"><B>GetPinCount</B></A> </TD>
+<TD width=50%>If adding more pins to the transform filter. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltergetpin.htm"><B>GetPin</B></A> </TD>
+<TD width=50%>If adding more pins to the transform filter. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltercheckconnect.htm"><B>CheckConnect</B></A> </TD>
+<TD width=50%>To obtain extra interfaces at connect time or for other reasons. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterbreakconnect.htm"><B>BreakConnect</B></A> </TD>
+<TD width=50%>To release extra interfaces when connection is broken or for other reasons. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltercompleteconnect.htm"><B>CompleteConnect</B></A> </TD>
+<TD width=50%>To perform some action at the end of connection (such as reconnecting the input pin). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltersetmediatype.htm"><B>SetMediaType</B></A> </TD>
+<TD width=50%>To be notified when the media type has been set. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterstartstreaming.htm"><B>StartStreaming</B></A> </TD>
+<TD width=50%>To be notified when entering the streaming state. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterstopstreaming.htm"><B>StopStreaming</B></A> </TD>
+<TD width=50%>To be notified when exiting the streaming state. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilteralterquality.htm"><B>AlterQuality</B></A> </TD>
+<TD width=50%>To do anything with quality-control messages other than passing them on. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

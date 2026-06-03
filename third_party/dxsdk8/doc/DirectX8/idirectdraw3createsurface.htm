@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectDraw3::CreateSurface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idirectdraw3createsurface"></A><SUP></SUP>IDirectDraw3::CreateSurface</H3>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;The <B>IDirectDraw3 </B>interface is deprecated.</P>
+
+<P>Creates a <B>DirectDrawSurface</B> object from a DirectDraw object. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>STDMETHOD CreateSurface(
+</B>    <B>LPDDSURFACEDESC</B> <I>lpDDSurfaceDesc</I><B>,</B>
+    <B>LPDIRECTDRAWSURFACE FAR</B> <I>*lplpDDSurface</I>,
+    <B>IUnknown</B> <B>FAR</B> <I>*pUnkOuter</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>lpDDSurfaceDesc </I></P>
+
+<P class=indent>[in] Pointer to the <B>DDSURFACEDESC</B> structure that describes the requested surface. You should set any unused members of <B>DDSURFACEDESC</B> to zero before calling this method. A <B>DDSCAPS</B> structure is a member of <B>DDSURFACEDESC</B>. </P>
+
+<P class=dt><I>lplpDDSurface </I></P>
+
+<P class=indent>[out] Address of a pointer to be initialized with a valid <B>DirectDrawSurface</B> pointer if the call succeeds. </P>
+
+<P class=dt><I>pUnkOuter </I></P>
+
+<P class=indent>[in] Pointer to an <B>IUnknown</B> interface on an outer object that will be aggregated with an inner object's <B>IUnknown</B> interface. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns DD_OK if successful, or one of the following error values otherwise.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_INCOMPATIBLEPRIMARY </TD>
+<TD width=50%>The primary surface creation request does not match the existing primary surface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_INVALIDCAPS </TD>
+<TD width=50%>One or more of the capability bits passed to the callback function are incorrect. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_INVALIDOBJECT </TD>
+<TD width=50%>DirectDraw received a pointer to an invalid DirectDraw object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_INVALIDPARAMS </TD>
+<TD width=50%>One or more of the parameters passed to the method are incorrect. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_INVALIDPIXELFORMAT </TD>
+<TD width=50%>The pixel format was invalid as specified. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_NOALPHAHW </TD>
+<TD width=50%>No alpha acceleration hardware is present or available, which caused the requested operation to fail. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_NOCOOPERATIVELEVELSET </TD>
+<TD width=50%>The <B>IDirectDraw2::SetCooperativeLevel</B> method was not called before the surface was created. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_NODIRECTDRAWHW </TD>
+<TD width=50%>Hardware-only DirectDraw object creation isn't possible; the driver doesn't support any hardware. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_NOEMULATION </TD>
+<TD width=50%>Software emulation isn't available. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_NOEXCLUSIVEMODE </TD>
+<TD width=50%>The operation requires the application to have exclusive mode, but the application doesn't have exclusive mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_NOFLIPHW </TD>
+<TD width=50%>Flipping visible surfaces isn't supported. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_NOMIPMAPHW </TD>
+<TD width=50%>The operation can't be carried out because no mipmap texture mapping hardware is present or available. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_NOOVERLAYHW </TD>
+<TD width=50%>The operation can't be carried out because no overlay hardware is present or available. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_NOZBUFFERHW </TD>
+<TD width=50%>The operation to create a z-buffer in display memory or to perform a <U>blit</U> using a z-buffer can't be carried out because there is no hardware support for z-buffers. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_OUTOFMEMORY </TD>
+<TD width=50%>DirectDraw doesn't have enough available memory to perform the operation. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_OUTOFVIDEOMEMORY </TD>
+<TD width=50%>DirectDraw doesn't have enough display memory to perform the operation. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_PRIMARYSURFACEALREADYEXISTS </TD>
+<TD width=50%>The application has already created a primary surface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDERR_UNSUPPORTEDMODE </TD>
+<TD width=50%>The operation isn't supported. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Passing in NULL for the <I>pUnkOuter</I> parameter will return the address of a DirectDraw surface in the <I>lplpDDSurface</I> parameter. However, if you pass in a pointer to an outer interface you want to aggregate with an inner interface, you will get back an <B>IUnknown</B> pointer for the <I>lplpDDSurface</I> parameter. </P>
+
+<P>DirectDrawEx now also provides the DDSCAPS_DATAEXCHANGE flag for the <B>dwcaps</B> member of the <B>DDSCAPS</B> structure, which is defined as a combination of DDSCAPS_SYSTEMMEMORY and DDSCAPS_VIDEOMEMORY in Ddrawex.h. When a surface is created using the DDSCAPS_DATAEXCHANGE flag, the surface will be automatically moved into video memory if there is enough video memory available; otherwise, a system memory surface will be created. Also, setting this flag in conjunction with the DDSCAPS_OWNDC flag enables applications to call the <B>IDirectDrawSurface::GetDC</B> method to lock the device context for as long they require, without holding a lock on the surface. </P>
+
+<P>This method calls the <B>IDirectDraw::CreateSurface</B> and <B>IDirectDraw2::CreateSurface</B> methods. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idirectdraw3interface.htm"><B>IDirectDraw3</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

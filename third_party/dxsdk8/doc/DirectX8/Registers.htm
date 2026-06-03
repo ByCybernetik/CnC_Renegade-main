@@ -1,0 +1,181 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<META NAME="MS-HAID" CONTENT="registers_graphics"></META><TITLE>Registers</title>
+<META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<script src="../../../../../scripts/linkcss.js"></script>
+ <script src="../../../../../scripts/langref.js"></script>
+</head>
+<body topmargin="0"><table class="buttonbarshade" cellspacing=0><tr><td>&nbsp;</td></tr></table>
+<table class="buttonbartable" cellspacing=0>
+<tr id="hdr"><td class="runninghead" nowrap>Microsoft Directx 8.1 (<b>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</b>)</td></tr>
+</table>
+
+<h2><A NAME="registers_graphics"></A>Registers</H2>
+
+<p>Registers hold data for use by the pixel shader. Registers are fully described in the following sections.</p>
+
+<UL>
+<li><a href="#register_types_graphics">Register Types</a>. Describes the four types of registers available and their purposes.</li>
+<li><a href="#read_port_count_graphics">Read Port Count</a>. Details the restrictions on using multiple registers in a single instruction.</li>
+<li><a href="#read_write_graphics">Read-only, Read/Write</a>. Describes which registers can be used for reading, writing, or both.</li>
+<li><a href="#range_graphics">Range</a>. Details the range of the component data.</li>
+</UL>
+
+
+<H3><A NAME="register_types_graphics"></A>Register Types</H3>
+
+<p>Registers transfer data to the shader ALU and store temporary results. 
+The table below identifies the four types of registers and the number available in each shader version.</p>
+
+<TABLE>
+<TR><TH rowspan=2>Register name</TH><TH rowspan=2>Type</TH><TH colspan=5>Versions</TH></TR>
+                                                <TR><TH>1.0</TH> <TH>1.1</TH> <TH>1.2</TH> <TH>1.3</TH> <TH>1.4</TH></TR>
+
+<TR><TD>c<sub>n</sub></TD> <TD>Constant register</TD>   <TD>8</TD> <TD>8</TD> <TD>8</TD> <TD>8</TD> <TD>8</TD></TR>
+<TR><TD>r<sub>n</sub></TD> <TD>Temporary register</TD>  <TD>2</TD> <TD>2</TD> <TD>2</TD> <TD>2</TD> <TD>6</TD></TR>
+<TR><TD>t<sub>n</sub></TD> <TD>Texture register</TD>    <TD>4</TD> <TD>4</TD> <TD>4</TD> <TD>4</TD> <TD>6</TD></TR>
+<TR><TD>v<sub>n</sub></TD> <TD>Color register</TD>      <TD>2</TD> <TD>2</TD> <TD>2</TD> <TD>2</TD> <TD>2 in <A HREF="../Instructions/Phase.htm">phase</A> 2</TD></TR>
+
+</TABLE><BR>
+
+
+<UL>
+<devlang value="cpp">
+<li><B>Constant registers</b> contain constant data organized in four fixed-point values. Data can be loaded into a constant register using  <A HREF="../../../CPP/D3D/Interfaces/IDirect3DDevice8/SetPixelShaderConstant.htm"><B>SetPixelShaderConstant</B></A> or it can be defined using the <A HREF="../Instructions/def.htm"><B>def</B></A> shader instruction. Constant registers are not usable by texture address instructions. The only exception is the texm3x3spec instruction, which uses a constant register to supply an eye-ray vector.</li>
+</devlang>
+
+ 
+</ul>
+
+<ul>
+<li><B>Temporary registers</b> are used to store intermediate results, as four fixed-point values. r0 additionally serves as the pixel shader output. The value in r0 at the end of the shader is the pixel color for the shader.</li>
+
+<devlang value="cpp">
+<p>Shader pre-processing will fail <A HREF="../../../CPP/D3D/Interfaces/IDirect3DDevice8/CreatePixelShader.htm">CreatePixelShader</a> on any shader that attempts to read from a temporary register that has not been written by a previous instruction. <A HREF="../../../CPP/D3DX/Functions/Shader/D3DXAssembleShader.htm">D3DXAssembleShader</a> will fail similarly, assuming validation is enabled (do not use <i>D3DXASM_SKIPVALIDATION</i>).</p>
+</devlang>
+
+
+
+ 
+</ul>
+
+<UL>
+<li><b>Texture registers</b> </li>
+
+<ul>
+<li>Pixel shader version 1.1 to 1.3</li>
+<p>For pixel shader version 1.1 to 1.3, texture registers contain texture data, organized in four fixed-point values. Texture data is loaded into a texture register when a texture is sampled. Texture sampling uses texture coordinates to look up, or <i>sample</i>, a color value at the specified (u,v,w,q) coordinates while taking into account the texture stage state attributes. The texture coordinate data is interpolated from the vertex texture coordinate data and is associated with a specific texture stage. There is a default one-to-one association between texture stage number and texture coordinate declaration order. By default, the first set of texture coordinates defined in the vertex format is associated with texture stage 0.</p>
+
+<p>For these pixel shader versions, texture registers behave just like temporary registers when used by arithmetic instructions. For pixel shader version 1.0, texture registers are read-only to arithmetic instructions.</p>
+
+
+<li>Pixel shader version 1.4</li>
+<p>For pixel shader version 1.4, texture registers (t#) contain read-only texture coordinate data. This means that the texture coordinate set and the texture stage number are independent from each other. The texture stage number (from which to sample a texture) is determined by the destination register number (r0 to r5). For the <A HREF="../Instructions/texld.htm"><B>texld</B></A> instruction, the texture coordinate set is determined by the source register (t0 to t5), so the texture coordinate set can be mapped to any texture stage.  In addition, the source register (specifying texture coordinates) for <A HREF="../Instructions/texld.htm"><B>texld</B></A> can also be a temporary register (r#), in which case the contents of the temporary register are used as texture coordinates.</p>
+
+<p>For this pixel shader version, texture registers contain texture coordinate data and are also available to texture addressing instructions as source parameters.</p>
+</ul>
+
+</ul> 
+
+
+<ul>
+<li><B>Color registers</b> contain per-pixel color values. The values are obtained by per-pixel iteration of the diffuse and specular color values in the vertex data. Color registers store data in four fixed-point values. For pixel shader version 1.4 shaders, color registers are available only during the second phase.</p>
+
+<p>If the shade mode is set to D3DSHADE_FLAT, the application iteration of both vertex colors (diffuse and specular) is disabled. Regardless of the shade mode, fog will still be iterated by the pipeline if pixel fog is enabled. Keep in mind that fog is applied later in the pipeline than the pixelshader.</li>
+
+<p>It is common to load the v0 register with the vertex diffuse color data. It is also common to load the v1 register with the vertex specular color data.</p>
+
+<P>Input color data values are clamped (saturated) to the range 0 through 1 because this is the valid input range for color registers in the pixel shader.</P>
+
+<p>Pixel shaders have read only access to color registers. The contents of these registers are iterated values, but iteration is performed at much lower precision than texture coordinates.</p>
+</ul>
+
+<H3><A NAME="read_port_count_graphics"></A>Read Port Limit</H3>
+
+<p>The read port limit specifies the number of different registers of each register type that can be used as a source register in a single instruction.</p>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Register name</TH> <TH ROWSPAN=2>Type</TH><TH COLSPAN=5>Versions</TH></TR>
+                                                 <TH>1.0</TH> <TH>1.1</TH> <TH>1.2</TH> <TH>1.3</TH> <TH>1.4</TH></TR>
+
+<TR><TD>c<sub>n</sub></TD> <TD>Constant register</TD>  <TD>2</TD> <TD>2</TD> <TD>2</TD> <TD>2</TD> <TD>2</TD></TR>
+<TR><TD>r<sub>n</sub></TD> <TD>Temporary register</TD> <TD>2</TD> <TD>2</TD> <TD>2</TD> <TD>2</TD> <TD>3</TD></TR>
+<TR><TD>t<sub>n</sub></TD> <TD>Texture register</TD>   <TD>1</TD> <TD>2</TD> <TD>3</TD> <TD>3</TD> <TD>1</TD></TR>
+<TR><TD>v<sub>n</sub></TD> <TD>Color register</TD>     <TD>1</TD> <TD>2</TD> <TD>2</TD> <TD>2</TD> <TD>2</TD></TR>
+
+</TABLE><BR>
+
+<p>For example, the color registers for almost all versions have a read port limit of two. This means that a single instruction can use a maximum of two different color registers (v0 and v1 for instance) as source registers. This example shows two color registers being used in the same instruction. As shown in the table, two color registers can be used in every version except 1.0.</p>
+
+<PRE>
+mad r0, v0, v1, v1  // This is valid for versions 1.1, 1.2, 1.3, 1.4.
+</pre>
+
+<p>Any valid destination register can be used in the same instruction because read port count restrictions do not affect destination registers.</p>
+
+<p>Destination registers are independent of the read port count restrictions.</p>
+
+<p>For co-issued instructions, the maximum number of different registers (of the same type) that can be used across two co-issued instructions is three. This is true for all shader versions.</p>
+
+
+<H3><A NAME="read_write_graphics"></A>Read-only, Read/Write</H3>
+
+<p>The register types are identified according to read-only (RO) capability or read/write (RW) capability in the following table. Read-only registers can  be used only as source registers in an instruction; they can never be used as a destination register.</p>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Register name</TH> <TH ROWSPAN=2>Type</TH><TH COLSPAN=5>Versions</TH></TR>
+<TR><TH>1.0</TH> <TH>1.1</TH> <TH>1.2</TH> <TH>1.3</TH> <TH>1.4</TH></TR>
+
+<TR><TD>c<sub>n</sub></TD> <TD>Constant register</TD>  <TD>RO</TD> <TD>RO</TD> <TD>RO</TD> <TD>RO</TD> <TD>RO</TD></TR>
+<TR><TD>r<sub>n</sub></TD> <TD>Temporary register</TD> <TD>RW</TD> <TD>RW</TD> <TD>RW</TD> <TD>RW</TD> <TD>RW</TD></TR>
+<TR><TD >t<sub>n</sub></TD> <TD>Texture register</TD>   <TD>See following note</TD> <TD>RW</TD> <TD>RW</TD> <TD>RW</TD> <TD>RO</TD></TR>
+<TR><TD>v<sub>n</sub></TD> <TD>Color register</TD>     <TD>RO</TD> <TD>RO</TD> <TD>RO</TD> <TD>RO</TD> <TD>RO</TD></TR>
+
+</TABLE><BR>
+
+<p>Registers that are RW capable can be used to store intermediate results. This includes the temporary registers and texture registers for some of the shader versions.</p>
+
+
+<p><b>Note</b>&nbsp;&nbsp;</p>
+<ul>
+<li>For pixel shader version 1.0, texture registers are RW for texture addressing instructions, but RO for arithmetic instructions.</li>
+<li>For pixel shader version 1.4, texture registers are RO for texture addressing instructions, and texture registers can be neither read from nor written to by arithmetic instructions. Also, because texture registers have become texture coordinate registers, having RO access is not a regression of previous functionality.</li>
+</ul>
+
+<H3><A NAME="range_graphics"></A>Range</H3>
+
+<devlang value="cpp">
+<p>The range is the maximum and minimum register data value. The ranges vary based on the type of register. The ranges for some of the registers can be queried from the <A HREF="../../../CPP/D3D/Structures/D3DCAPS8.htm">device caps</a> using <A HREF="../../../CPP/D3D/Interfaces/IDirect3DDevice8/GetDeviceCaps.htm">GetDeviceCaps</a>.</p>
+</devlang>
+
+ 
+
+<devlang value="cpp">
+<TABLE>
+<TR><TH>Register name</TH> <TH>Type</TH> <TH>Range</TH> <TH>Versions</TH></TR>
+
+<TR><TD>c<sub>n</sub></TD> <TD>Constant register</TD>  <TD>-1 to +1</TD> <TD>All versions</TD></TR>
+
+<TR><TD>r<sub>n</sub></TD> <TD>Temporary register</TD> 
+
+<TD>- <A HREF="../../../CPP/D3D/Structures/D3DCAPS8.htm">MaxPixelShaderValue</a> to + <A HREF="../../../CPP/D3D/Structures/D3DCAPS8.htm">MaxPixelShaderValue</a> </TD> <TD>All versions</TD></TR>
+
+
+<TR><TD ROWSPAN=2>t<sub>n</sub></TD> <TD ROWSPAN=2>Texture register</TD>   <TD>- <A HREF="../../../CPP/D3D/Structures/D3DCAPS8.htm">MaxPixelShaderValue</a> to + <A HREF="../../../CPP/D3D/Structures/D3DCAPS8.htm">MaxPixelShaderValue</a></TD>  <TD>1.0 to 1.3</TD></TR>
+<TR><TD>- <A HREF="../../../CPP/D3D/Structures/D3DCAPS8.htm">MaxTextureRepeat</a> to + <A HREF="../../../CPP/D3D/Structures/D3DCAPS8.htm">MaxTextureRepeat</a></TD> <TD>1.4</TD></TR>
+
+<TR><TD>v<sub>n</sub></TD> <TD>Color register</TD>     <TD> 0 to +1</TD> <TD>All versions</TD></TR>
+
+</TABLE><BR>
+</devlang>
+
+<p>Early pixel shader hardware represents data in registers using a fixed-point number.  This limits precision to a maximum of approximately eight bits for the fractional part of a number. Keep this in mind when designing a shader.</p>
+
+<devlang value="cpp">
+<p>For pixel shader version 1.0 to 1.3, <A HREF="../../../CPP/D3D/Structures/D3DCAPS8.htm">MaxTextureRepeat</a> must be a minimum of one.<br>
+For 1.4, <A HREF="../../../CPP/D3D/Structures/D3DCAPS8.htm">MaxTextureRepeat</a> must be a minimum of eight.</p>
+</devlang>
+
+</BODY>
+</HTML>

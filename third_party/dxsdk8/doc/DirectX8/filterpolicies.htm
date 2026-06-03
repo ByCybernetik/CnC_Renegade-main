@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Filter Policies</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="filterpolicies"></A><SUP></SUP>Filter Policies</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>A DirectShow filter can implement a policy. For example, it might do this if the policy needs to examine information in a stream. As described in the previous section, filter policies are dynamic. When the filter joins the filter graph, it adds the policy to the CA Manager. It removes the policy when it leaves the graph. Both steps happen during the filter’s <A HREF="ibasefilterjoinfiltergraph.htm"><B>IBaseFilter::JoinFilterGraph</B></A> method. </P>
+
+<P>When the filter is added to the graph, the <B>JoinFilterGraph</B> method receives an <A HREF="ifiltergraphinterface.htm"><B>IFilterGraph</B></A> pointer. Query the <B>IFilterGraph</B> pointer for the <B>IServiceProvider</B> interface. The CA Manager is registered as a service with the filter graph manager. Call the <B>IServiceProvider::QueryService</B> method to obtain the CA Manager’s <A HREF="icamanagerinterface.htm"><B>ICAManager</B></A> interface. Use this interface to add the policy to the policies collection. </P>
+
+<P>When the filter is removed from the graph, the <B>JoinFilterGraph</B> method receives a NULL pointer. The filter should remove its policy from the CA Manager. </P>
+
+<P class=indent><B><B>Note&nbsp;</B></B>&nbsp;&nbsp;A filter policy should not hold a reference count on the <B>ICAManager</B> pointer, because this leads to a circular reference count. Instead, store a non-referenced pointer and explicitly set it to NULL when the filter leaves the graph.</P>
+
+<P>The following code example shows how a filter might add a policy. Error handling is omitted for clarity:</P>
+
+<PRE class=syntax><CODE>STDMETHODIMP CMyFilter::JoinFilterGraph(IFilterGraph *pGraph, LPCWSTR pName)
+{
+    // Call the base class method.
+    hr = CBaseFilter::JoinFilterGraph(pGraph, pName);
+    if (pGraph == NULL) // Filter is leaving the graph.
+    {
+        return m_pPolicy-&gt;RemoveYourself();
+    }
+    else // Filter is joining the graph.
+    {
+        ICAManager *pCAManager;
+        IServiceProvider *pProvider = NULL;
+        // Get the CA Manager from the filter graph manager.
+        hr = pGraph-&gt;QueryInterface(IID_IServiceProvider, 
+                                    (void**)&amp;pProvider)
+        hr = pProvider-&gt;QueryService(SID_CAManager, IID_ICAManager,
+                                     (void**)&amp;pCAManager);
+        hr = m_pPolicy-&gt;AddYourself(pCAManager);
+        pCAManager-&gt;Release();
+        pProvider-&gt;Release();
+    }
+    return hr;
+}
+</CODE></PRE>
+
+<P>The previous example assumes that the filter has a member variable, m_pPolicy, which points to the policy object. It also assumes that the policy object implements two helper methods, <B>AddYourself</B> and <B>RemoveYourself</B>. The following code example shows a possible implementation of the <B>AddYourself</B> method:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyPolicy::AddYourself(ICAManager *pCAManager)
+{
+    if (pCAManager)
+    {
+        CComPtr&lt;ICAPolicies&gt; pPolicies;
+        CComQIPtr&lt;ICAPolicies&gt; pPolicy(GetControllingUnknown());
+        pCAManager-&gt;get_Policies(&amp;pPolicies);
+        pPolicies-&gt;Add(pPolicy);
+        m_pCAManager = pCAManager;  // Not a smart pointer; no AddRef.
+        m_fOkToRemove = FALSE;
+    }
+    return S_OK;
+}
+</CODE></PRE>
+
+<P>The policy passes a pointer to itself to the <A HREF="icapoliciesadd.htm"><B>ICAPolicies::Add</B></A> method. It also stores a non-referenced <B>ICAManager</B> pointer, and sets an internal flag that prevents the policy from being removed. The policy’s <B>RemoveYourself</B> method needs to reverse these steps:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyPolicy::RemoveYourself()
+{
+    if (m_pCAManager)
+    {
+        CComPtr&lt;ICAPolicies&gt; pPolicies;
+        CComQIPtr&lt;IUnknown&gt; pUnk(GetControllingUnknown());
+        CComVariant cv(pUnk);
+        m_fOkToRemove = TRUE;
+        m_pCAManager-&gt;get_Policies(&amp;pPolicies);
+        pPolicies-&gt;Remove(cv);
+        m_pCAManager = NULL;
+    }
+    return S_OK;
+}
+</CODE></PRE>
+
+<P>The policy’s <B>get_OkToRemove</B> method returns the value of the m_fOkToRemove flag:</P>
+
+<PRE class=syntax><CODE>STDMETHODIMP CMyPolicy::get_OkToRemove(BOOL *pfOkToRemove)
+{
+    if (pfOkToRemove == NULL)
+        return E_POINTER;
+    *pfOkToRemove = m_fOkToRemove;
+    return S_OK;
+}
+</CODE></PRE>
+
+<P>It is important to set the m_fOkToRemove flag to TRUE <I>before</I> removing the policy. The policies collection calls the <A HREF="icapolicyget_oktoremove.htm"><B>ICAPolicy::get_OkToRemove</B></A> method to confirm that it has permission to remove a policy. </P>
+
+<P class=blue><B>Kernel Filters</B></P>
+
+<P>If you are writing a ring-0 hardware driver for a tuner card and want to support conditional access, you must create a BDA conditional access driver and a BDA conditional access KSProxy plug-in. The BDA conditional access driver must support several property sets, including <B>KSEVENTSETID_BdaCAEvent,</B> <B>KSPROPSETID_BdaCA</B>, <B>KSPROPSETID_BdaDescriptor</B>, <B>KSPROPSETID_BdaPmtProcessor</B>, and <B>KSPROPSETID_BdaEsMap</B>. For more information about these property sets, see the BDA DDK Reference. For general information on creating a BDA driver, see the BDA Minidrivers section of the DDK. </P>
+
+</BODY>
+</HTML>

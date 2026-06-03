@@ -1,0 +1,244 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CMediaSample Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cmediasampleclass"></A><SUP></SUP>CMediaSample Class</H3>
+
+<P><IMG SRC="wutil03.gif" ALT="CMediaSample Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CMediaSample</B> class defines a media sample that supports the <A HREF="imediasample2interface.htm"><B>IMediaSample2</B></A> interface. The media sample contains a pointer to a memory buffer, and various properties stored as protected member variables.</P>
+
+<P>Media samples are created by allocators, which are derived from the <A HREF="cbaseallocatorclass.htm"><B>CBaseAllocator</B></A> class. The <B>CMediaSample</B> constructor receives a pointer to an allocated buffer, along with the size of the buffer. Other properties are typically set and retrieved through <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface methods.</P>
+
+<P>The life cycle of a media sample differs from that of most COM objects:
+
+<UL type=disc>
+	<LI>The allocator holds a list of free samples. When a filter needs a new sample, it calls the allocator's <A HREF="imemallocatorgetbuffer.htm"><B>IMemAllocator::GetBuffer</B></A> method. The allocator retrieves a sample from its free list, increments the sample's reference count, and returns a pointer to the sample.</LI>
+
+	<LI>After the filter is done with the sample, it calls the <B>IUnknown::Release</B> method on the sample. Unlike most objects, the sample does not delete itself when its reference count reaches zero. Instead, it calls the <A HREF="imemallocatorreleasebuffer.htm"><B>IMemAllocator::ReleaseBuffer</B></A> method on the allocator, and the allocator returns the sample to its free list.</LI>
+
+	<LI>The allocator does not destroy samples until the <A HREF="imemallocatordecommit.htm"><B>IMemAllocator::Decommit</B></A> method is called.</LI>
+</UL>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Amfilter.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_dwflags.htm"><B>m_dwFlags</B></A></TD>
+<TD width=50%>Sample property flags.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_dwtypespecificflags.htm"><B>m_dwTypeSpecificFlags</B></A></TD>
+<TD width=50%>Type-specific flags.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_pbuffer.htm"><B>m_pBuffer</B></A></TD>
+<TD width=50%>Pointer to the memory buffer that contains the media data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_lactual.htm"><B>m_lActual</B></A></TD>
+<TD width=50%>Length of the valid data in the buffer, in bytes.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_cbbuffer.htm"><B>m_cbBuffer</B></A></TD>
+<TD width=50%>Size of the buffer, in bytes.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_pallocator.htm"><B>m_pAllocator</B></A></TD>
+<TD width=50%>Pointer to the allocator that created this sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_pnext.htm"><B>m_pNext</B></A></TD>
+<TD width=50%>Pointer to the next sample in the allocator's list of samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_start.htm"><B>m_Start</B></A> </TD>
+<TD width=50%>Sample start time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_end.htm"><B>m_End</B></A> </TD>
+<TD width=50%>Sample end time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_mediastart.htm"><B>m_MediaStart</B></A></TD>
+<TD width=50%>Media start time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_mediaend.htm"><B>m_MediaEnd</B></A></TD>
+<TD width=50%>Media stop time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_pmediatype.htm"><B>m_pMediaType</B></A></TD>
+<TD width=50%>Pointer to the media type, if the type has changed from the previous sample in the data stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_dwstreamid.htm"><B>m_dwStreamId</B></A></TD>
+<TD width=50%>Stream identifier. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplem_cref.htm"><B>m_cRef</B></A></TD>
+<TD width=50%>Reference count.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplecmediasample.htm"><B>CMediaSample</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplecmediasample0.htm">~<B>CMediaSample</B></A></TD>
+<TD width=50%>Destructor method. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplesetpointer.htm"><B>SetPointer</B></A></TD>
+<TD width=50%>Sets the pointer to the memory buffer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IMediaSample Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplegetpointer.htm"><B>GetPointer</B></A></TD>
+<TD width=50%>Retrieves a read/write pointer to the buffer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplegetsize.htm"><B>GetSize</B></A></TD>
+<TD width=50%>Retrieves the size of the buffer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplegettime.htm"><B>GetTime</B></A></TD>
+<TD width=50%>Retrieves the stream times at which this sample should begin and finish.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplesettime.htm"><B>SetTime</B></A></TD>
+<TD width=50%>Sets the stream times at which this sample should start and finish.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasampleissyncpoint.htm"><B>IsSyncPoint</B></A></TD>
+<TD width=50%>Determines if the beginning of the sample is a synchronization point.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplesetsyncpoint.htm"><B>SetSyncPoint</B></A></TD>
+<TD width=50%>Specifies whether the beginning of this sample is a synchronization point.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasampleispreroll.htm"><B>IsPreroll</B></A></TD>
+<TD width=50%>Determines if this sample is a preroll sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplesetpreroll.htm"><B>SetPreroll</B></A></TD>
+<TD width=50%>Specifies whether this sample is a preroll sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplegetactualdatalength.htm"><B>GetActualDataLength</B></A></TD>
+<TD width=50%>Retrieves the length of the valid data in the buffer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplesetactualdatalength.htm"><B>SetActualDataLength</B></A></TD>
+<TD width=50%>Sets the length of the valid data in the buffer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplegetmediatype.htm"><B>GetMediaType</B></A></TD>
+<TD width=50%>Retrieves the media type, if the media type differs from the previous sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplesetmediatype.htm"><B>SetMediaType</B></A></TD>
+<TD width=50%>Sets the media type for the sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasampleisdiscontinuity.htm"><B>IsDiscontinuity</B></A></TD>
+<TD width=50%>Determines if this sample represents a break in the data stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplesetdiscontinuity.htm"><B>SetDiscontinuity</B></A></TD>
+<TD width=50%>Specifies whether this sample represents a break in the data stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplegetmediatime.htm"><B>GetMediaTime</B></A></TD>
+<TD width=50%>Retrieves the media times for this sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplesetmediatime.htm"><B>SetMediaTime</B></A></TD>
+<TD width=50%>Sets the media times for this sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IMediaSample2 Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplegetproperties.htm"><B>GetProperties</B></A></TD>
+<TD width=50%>Retrieves the properties of the sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cmediasamplesetproperties.htm"><B>SetProperties</B></A></TD>
+<TD width=50%>Sets the properties of the sample.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

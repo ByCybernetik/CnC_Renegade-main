@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IFullScreenVideo Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="ifullscreenvideointerface"></A><SUP></SUP>IFullScreenVideo Interface</H1>
+
+<P>The <B>IFullScreenVideo</B> interface is implemented on the <A HREF="fullscreenrendererfilter.htm">Full Screen Renderer</A> filter. The filter graph manager uses the Full Screen Renderer to render full-screen video on systems with older graphics cards that cannot quickly stretch a 320x240 video to 1024x768. To overcome this hardware limitation, the Full Screen Renderer simply switches the graphics display card into 320x240 mode. Newer video cards can stretch the display quickly enough to permit the <A HREF="videorendererfilter.htm">Video Renderer</A> filter to be used for both windowed and full-screen modes. The display goes into full-screen mode when an application calls <A HREF="ivideowindowput_fullscreenmode.htm"><B>IVideoWindow::put_FullScreenMode</B></A> and returns to normal window playback when the user presses the Escape key.</P>
+
+<P>When connected, the Full Screen Renderer loads the display modes that are available. This number of modes available can be obtained through <A HREF="ifullscreenvideocountmodes.htm"><B>IFullScreenVideo::CountModes</B></A>. Information on each individual mode is then available by calling <A HREF="ifullscreenvideogetmodeinfo.htm"><B>IFullScreenVideo::GetModeInfo</B></A> and <A HREF="ifullscreenvideoismodeavailable.htm"><B>IFullScreenVideo::IsModeAvailable</B></A>. An application can enable and disable any mode by calling the <A HREF="ifullscreenvideosetenabled.htm"><B>IFullScreenVideo::SetEnabled</B></A> method. The current value can be queried by calling <A HREF="ifullscreenvideoismodeenabled.htm"><B>IFullScreenVideo::IsModeEnabled</B></A>. An application can enable or disable any mode by calling the <B>IFullScreenVideo::SetEnabled</B> flag with OATRUE or OAFALSE (not C/C++ TRUE and FALSE values).</P>
+
+<P>The Full Screen Renderer can function only when it is the foreground active window. If the user tries to switch to another application while in full-screen mode, the video will be hidden. The Full Screen Renderer does this by minimizing the window it is actually drawing the video in (although the use of a window is transparent to the user). Maximizing the window restores the video. </P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IFullScreenVideo</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideogetcurrentmode.htm"><B>GetCurrentMode</B></A> </TD>
+<TD width=50%>Retrieves the video mode currently in effect. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideoismodeavailable.htm"><B>IsModeAvailable</B></A> </TD>
+<TD width=50%>Determines if a specified video mode is available. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideoismodeenabled.htm"><B>IsModeEnabled</B></A> </TD>
+<TD width=50%>Determines if a specified video mode is enabled. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideosetenabled.htm"><B>SetEnabled</B></A> </TD>
+<TD width=50%>Enables and disables video modes. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideogetclipfactor.htm"><B>GetClipFactor</B></A> </TD>
+<TD width=50%>Retrieves the current clip loss factor setting. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideosetclipfactor.htm"><B>SetClipFactor</B></A> </TD>
+<TD width=50%>Specifies the video mode based on the maximum image area that will be lost. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideosetmessagedrain.htm"><B>SetMessageDrain</B></A> </TD>
+<TD width=50%>Specifies a window that will receive window messages sent to the renderer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideogetmessagedrain.htm"><B>GetMessageDrain</B></A> </TD>
+<TD width=50%>Retrieves the window set to receive window messages sent to the renderer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideosetmonitor.htm"><B>SetMonitor</B></A> </TD>
+<TD width=50%>Sets the monitor in use (for use with multiple-monitor implementations). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideogetmonitor.htm"><B>GetMonitor</B></A> </TD>
+<TD width=50%>Retrieves the monitor in use. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideohideondeactivate.htm"><B>HideOnDeactivate</B></A> </TD>
+<TD width=50%>Hides the window when it is deactivated. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideoishideondeactivate.htm"><B>IsHideOnDeactivate</B></A> </TD>
+<TD width=50%>Retrieves the state of the <B>HideOnDeactivate</B> property. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideosetcaption.htm"><B>SetCaption</B></A> </TD>
+<TD width=50%>Sets the caption associated with the full-screen window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideogetcaption.htm"><B>GetCaption</B></A> </TD>
+<TD width=50%>Retrieves the caption associated with the full-screen window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ifullscreenvideosetdefault.htm"><B>SetDefault</B></A> </TD>
+<TD width=50%>Sets the default for all full-screen video renderer properties. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

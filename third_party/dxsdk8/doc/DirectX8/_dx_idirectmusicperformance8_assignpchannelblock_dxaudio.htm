@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::AssignPChannelBlock</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_assignpchannelblock_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::AssignPChannelBlock</H3>
+
+<P>The <B>AssignPChannelBlock </B>method assigns a block of 16 <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr> to the performance and maps them to a port and a channel group. This method is valid only for performances that do not use audiopaths; that is, performances initialized by using <A HREF="_dx_idirectmusicperformance8_init_dxaudio.htm"><B>IDirectMusicPerformance8::Init</B></A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT AssignPChannelBlock(
+  DWORD </B><I>dwBlockNum</I><B>,</B>
+<B>  IDirectMusicPort* </B><I>pPort</I><B>,</B>
+<B>  DWORD </B><I>dwGroup</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwBlockNum</I></P>
+
+<P class=indent>Block number, in which 0 represents channels 0 through 15, 1 represents channels 16 through 31, and so on.</P>
+
+<P class=dt><I>pPort</I></P>
+
+<P class=indent>Address of a variable that contains the port to which the channels are assigned.</P>
+
+<P class=dt><I>dwGroup</I></P>
+
+<P class=indent>Channel group on the port. Must be 1 or greater.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK or S_FALSE (see Remarks).</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_invalidarg_dxaudio">E_INVALIDARG</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method must be called when a port has been added to a performance, except when the default port has been added by passing NULL to <A HREF="_dx_idirectmusicperformance8_addport_dxaudio.htm"><B>IDirectMusicPerformance8::AddPort</B></A>.</P>
+
+<P>The method returns <A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_s_false_dxaudio">S_FALSE</A> if <I>dwGroup</I> is out of the range of the port. The channels have been assigned, but the port cannot play this group.</P>
+
+<P>The method returns E_INVALIDARG if the port has not been added to the performance through a call to the <A HREF="_dx_idirectmusicperformance8_addport_dxaudio.htm"><B>IDirectMusicPerformance8::AddPort</B></A> method.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_channels_dxaudio.htm">Channels</A> </LI>
+
+	<LI><A HREF="_dx_default_port_dxaudio.htm">Default Port</A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_assignpchannel_dxaudio.htm"><B>IDirectMusicPerformance8::AssignPChannel</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_pchannelinfo_dxaudio.htm"><B>IDirectMusicPerformance8::PChannelInfo</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

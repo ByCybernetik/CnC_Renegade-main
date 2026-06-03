@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaObject::Flush</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="imediaobjectflush"></A><SUP></SUP>IMediaObject::Flush</H3>
+
+<P>The <B>Flush</B> method flushes all internally buffered data.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>HRESULT Flush(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. Otherwise, returns an <B>HRESULT</B> value indicating the cause of the error.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The DMO performs the following actions when this method is called:
+
+<UL type=disc>
+	<LI>Releases any <A HREF="imediabufferinterface.htm"><B>IMediaBuffer</B></A> references it holds.</LI>
+
+	<LI>Discards any values that specify the time stamp or sample length for a media buffer.</LI>
+
+	<LI>Reinitializes any internal states that depend on the contents of a media sample.</LI>
+</UL>
+
+<P>Media types, maximum latency, and locked state do not change.</P>
+
+<P>When the method returns, every input stream accepts data. Output streams cannot produce any data until the application calls the <A HREF="imediaobjectprocessinput.htm"><B>IMediaObject::ProcessInput</B></A> method on at least one input stream.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imediaobjectinterface.htm"><B>IMediaObject</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

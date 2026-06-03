@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInputEffect::GetParameters</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinputeffect_getparameters_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="GetParameters (IDirectInputEffect) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinputeffect_getparameters_dinput"></A>IDirectInputEffect::GetParameters</H1>
+
+<P>Retrieves information about an effect.</P>
+
+<PRE class=syntax><B>HRESULT GetParameters(
+  LPDIEFFECT</B><I> peff</I><B>,  </B>
+<B>  DWORD</B><I> dwFlags     </I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>peff</I></DT>
+
+<DD>Address of a <A HREF="../../Structs/dieffect.htm"><B>DIEFFECT</B></A> structure that receives effect information. The <B>dwSize</B> member must be filled in by the application before calling this method.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>Flags that specify which parts of the effect information are to be retrieved. The value can be 0 or one or more of the following constants:
+
+<DL>
+<DT>DIEP_ALLPARAMS</DT>
+
+<DD>The union of all other DIEP_* flags, indicating that all members of the <A HREF="../../Structs/dieffect.htm"><B>DIEFFECT</B></A> structure are being requested.</DD>
+
+<DT>DIEP_ALLPARAMS_DX5</DT>
+
+<DD>The union of all other DIEP_* flags except the DIEP_STARTDELAY flag.</DD>
+
+<DT>DIEP_AXES</DT>
+
+<DD>The <B>cAxes</B> and <B>rgdwAxes</B> members should receive data. The <B>cAxes</B> member on entry contains the size (in <B>DWORD</B>s) of the buffer pointed to by the <B>rgdwAxes</B> member. If the buffer is too small, the method returns DIERR_MOREDATA and sets <B>cAxes</B> to the necessary size of the buffer.</DD>
+
+<DT>DIEP_DIRECTION</DT>
+
+<DD>The <B>cAxes</B> and <B>rglDirection</B> members should receive data. The <B>cAxes</B> member on entry contains the size (in <B>DWORD</B>s) of the buffer pointed to by the <B>rglDirection</B> member. If the buffer is too small, the <B>GetParameters</B> method returns DIERR_MOREDATA and sets <B>cAxes</B> to the necessary size of the buffer.
+
+<P>The <B>dwFlags</B> member must include at least one of the coordinate system flags (DIEFF_CARTESIAN, DIEFF_POLAR, or DIEFF_SPHERICAL). Microsoft® DirectInput® returns the direction of the effect in one of the coordinate systems you specified, converting between coordinate systems as necessary. On exit, exactly one of the coordinate system flags is set in the <B>dwFlags</B> member, indicating which coordinate system DirectInput used. In particular, passing all three coordinate system flags retrieves the coordinates in exactly the same format in which they were set.
+</DD>
+
+<DT>DIEP_DURATION</DT>
+
+<DD>The <B>dwDuration</B> member should receive data.</DD>
+
+<DT>DIEP_ENVELOPE</DT>
+
+<DD>The <B>lpEnvelope</B> member points to a <A HREF="../../Structs/dienvelope.htm"><B>DIENVELOPE</B></A> structure that should receive data. If the effect does not have an envelope associated with it, the <B>lpEnvelope</B> member is set to NULL.</DD>
+
+<DT>DIEP_GAIN</DT>
+
+<DD>The <B>dwGain</B> member should receive data.</DD>
+
+<DT>DIEP_SAMPLEPERIOD</DT>
+
+<DD>The <B>dwSamplePeriod</B> member should receive data.</DD>
+
+<DT>DIEP_STARTDELAY</DT>
+
+<DD>The <B>dwStartDelay</B> member should receive data.</DD>
+
+<DT>DIEP_TRIGGERBUTTON</DT>
+
+<DD>The <B>dwTriggerButton</B> member should receive data.</DD>
+
+<DT>DIEP_TRIGGERREPEATINTERVAL</DT>
+
+<DD>The <B>dwTriggerRepeatInterval </B>member should receive data.</DD>
+
+<DT>DIEP_TYPESPECIFICPARAMS</DT>
+
+<DD>The <B>lpvTypeSpecificParams</B> member points to a buffer whose size is specified by the <B>cbTypeSpecificParams</B> member. On return, the buffer is filled in with the type-specific data associated with the effect, and the <B>cbTypeSpecificParams</B> member contains the number of bytes copied. If the buffer supplied by the application is too small to contain all the type-specific data, the method returns DIERR_MOREDATA, and the <B>cbTypeSpecificParams</B> member contains the required size of the buffer in bytes.
+</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK.</P>
+
+<P>If the method fails, the return value can be one of the following error values:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_moredata_dinput">DIERR_MOREDATA</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notinitialized_dinput">DIERR_NOTINITIALIZED</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Common errors resulting in a DIERR_INVALIDPARAM error include not setting the <B>dwSize</B> member of the <A HREF="../../Structs/dieffect.htm"><B>DIEFFECT</B></A> structure, passing invalid flags, or not setting up the members in the <B>DIEFFECT</B> structure properly in preparation for receiving the effect information. For example, if information is to be retrieved in the <B>dwTriggerButton</B> member, the <B>dwFlags</B> member must be set to either DIEFF_OBJECTIDS or DIEFF_OBJECTOFFSETS so that DirectInput knows how to describe the button. </P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

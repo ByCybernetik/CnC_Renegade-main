@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Synth Filter Sample</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="synthfiltersample"></A><SUP></SUP>Synth Filter Sample</H1>
+
+<P class=blue><B>Description</B></P>
+
+<P>Source filter that generates audio waveforms.</P>
+
+<P>This filter illustrates dynamic graph building. It can switch between uncompressed PCM audio and compressed MS_ADPCM (Microsoft Adaptive Delta Pulse Code Modulation) format.</P>
+
+<P>This filter appears in GraphEdit as "Audio Synthesizer Filter."</P>
+
+<P>For more information about dynamic graph building, see <A HREF="dynamicgraphbuilding.htm">Dynamic Graph Building</A>.</P>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectShow\Filters\Synth</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>The Synth filter enables the user to set the waveform, frequency, number of channels, and other properties through the property page. To set either the upper or lower endpoint of the swept frequency range, hold down SHIFT while adjusting the frequency slider. The filter also supports a custom interface, ISynth2, for setting these properties.</P>
+
+<P>To demonstrate the dynamic graph building feature, do the following:
+
+<OL>
+	<LI>Build the filter and register it with the Regsvr32 utility.</LI>
+
+	<LI>Launch GraphEdit.</LI>
+
+	<LI>Insert the Audio Synthesizer filter. It appears in the DirectShow Filters category.</LI>
+
+	<LI>Render the filter's output pin. </LI>
+
+	<LI>Click the <B>Play</B> button.</LI>
+
+	<LI>Open the filter's property page.</LI>
+
+	<LI>In the Output Format area, select PCM or Microsoft ADPCM.</LI>
+</OL>
+
+<H3>Programming Notes</H3>
+
+<P>This sample contains the following files:
+
+<UL type=disc>
+	<LI><B>Dynsrc.h, Dynsrc.cpp:</B> Contains two base classes for source filters that support dynamic graph building, CDynamicSource and CDynamicSourceStream.</LI>
+
+	<LI><B>ISynth.h:</B> Declares the custom ISynth2 interface for setting properties on the filter.</LI>
+
+	<LI><B>Resource.h:</B> Contains resource constants.</LI>
+
+	<LI><B>Synth.def:</B> Exports the DLL functions needed by the COM library.</LI>
+
+	<LI><B>Synth.h, Synth.cpp:</B> Contains the CAudioSynth class, which generates the audio data, and the CSynthFilter class, which implements the filter.</LI>
+
+	<LI><B>Synth.rc:</B> Contains resources used by the filter.</LI>
+
+	<LI><B>Synthprp.h, Synthprp.cpp:</B> Implements the filter's property page.</LI>
+</UL>
+
+<P>The CDynamicSource class is adapted from the <A HREF="csourceclass.htm"><B>CSource</B></A> base class. It uses one or more output pins derived from the CDynamicSourceStream class. The CDynamicSourceStream class is adapted from the <A HREF="csourcestreamclass.htm"><B>CSourceStream</B></A> class, but derives from the <A HREF="cdynamicoutputpinclass.htm"><B>CDynamicOutputPin</B></A> class rather than the <A HREF="cbaseoutputpinclass.htm"><B>CBaseOutputPin</B></A> class.</P>
+
+<P>The CDynamicSource class has the following methods not found in <B>CSource</B>:
+
+<UL type=disc>
+	<LI>Stop: Signals the stop event (<A HREF="cdynamicoutputpinm_hstopevent.htm"><B>CDynamicOutputPin::m_hStopEvent</B></A>), and shuts down the worker thread for all unconnected pins. On a connected pin, the pin's Inactive method will shut down the worker thread.</LI>
+
+	<LI>Pause: Resets the stop event.</LI>
+
+	<LI>JoinFilterGraph: Calls the <A HREF="cdynamicoutputpinsetconfiginfo.htm"><B>CDynamicOutputPin::SetConfigInfo</B></A> method on each pin.</LI>
+</UL>
+
+<P>The CDynamicSourceStream class has the following methods not found in <B>CSourceStream</B>:
+
+<UL type=disc>
+	<LI>DestroySourceThread: Shuts down the worker thread.</LI>
+
+	<LI>FatalError: Signals an error to the filter graph manager.</LI>
+
+	<LI>OutputPinNeedsToBeReconnected: Signals that the output pin should be reconnected. When this method is called, the worker thread calls the <A HREF="cdynamicoutputpindynamicreconnect.htm"><B>CDynamicOutputPin::DynamicReconnect</B></A> method to reconnect the pin.</LI>
+</UL>
+
+</BODY>
+</HTML>

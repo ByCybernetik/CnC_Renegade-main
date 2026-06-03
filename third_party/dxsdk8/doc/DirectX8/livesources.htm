@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Live Sources</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="livesources"></A><SUP></SUP>Live Sources</H3>
+
+<P>A live source, also called a <I>push source</I>, receives media data in real time. Examples include video capture and network broadcasts. In general, a live source cannot control the rate at which data arrives. A live-source filter should implement the <A HREF="iampushsourceinterface.htm"><B>IAMPushSource</B></A> interface on its output pin. The Filter Graph Manager uses this interface to address two problems that can arise when a live source is rendered.</P>
+
+<P class=blue><B>Latency</B></P>
+
+<P>A filter's <nobr><a ID="PopUp" HREF="#directshow:latency" CLASS="PopLink"><U>latency</U></a></nobr> is the amount of time it takes the filter to process a sample. For live sources, the latency is determined by the size of the buffer used to hold samples. Suppose that the filter graph renders a video source with a latency of 33 milliseconds (ms), and an audio source with a latency of 500 ms. Each video frame arrives at the video renderer about 470 ms before the matching audio sample reaches the audio renderer. Unless the graph compensates for the difference, the audio and video will not be synchronized.</P>
+
+<P>The Filter Graph Manager does not synchronize live sources unless the application enables synchronization by calling the <A HREF="iamgraphstreamssyncusingstreamoffset.htm"><B>IAMGraphStreams::SyncUsingStreamOffset</B></A> method. If synchronization is enabled, the Filter Graph Manager queries each source filter for the <B>IAMPushSource</B> interface. For every filter that supports <B>IAMPushSource</B>, the graph calls <A HREF="iamlatencygetlatency.htm"><B>IAMLatency::GetLatency</B></A> to retrieve the filter's expected latency, and from these values determines the maximum expected latency. The graph then calls <A HREF="iampushsourcesetstreamoffset.htm"><B>IAMPushSource::SetStreamOffset</B></A> to give each source filter a stream offset, which that filter adds to the time stamps that it generates.</P>
+
+<P class=blue><B>Rate Matching</B></P>
+
+<P>If a renderer filter schedules samples using one reference clock, but the source filter produces them using a different clock, glitches can occur in playback. If the renderer runs faster than the source, there will be gaps in the data. If the renderer runs slower than the source, samples will "bunch up," and at some point data will need to be dropped. Typically a live source cannot control its production rate, so instead the renderer matches clock rates with the source. </P>
+
+<P>To perform rate matching, a renderer filter must set its clock according to another clock. The choice of clocks depends on how the source filter generates time stamps.
+
+<UL type=disc>
+	<LI>If the source filter generates time stamps from a reference clock, and the renderer can access the same clock, then the renderer sets its clock to the reference clock. In this case, the source filter must not be using the renderer's own clock as the reference clock. Otherwise, the renderer will be matching rates with itself, possibly causing its clock to drift.</LI>
+
+	<LI>If the source filter generates time stamps from a private clock&#0151;that is, a clock that the renderer cannot access&#0151;the renderer adjusts its clock rate based on the time stamps on incoming samples.</LI>
+
+	<LI>If the source filter is not generating time stamps at all, the renderer calculates the source filter's delivery rate based on the number of bytes delivered and the bytes per second declared in the format block.</LI>
+</UL>
+
+<P>The renderer calls <A HREF="iampushsourcegetpushsourceflags.htm"><B>IAMPushSource::GetPushSourceFlags</B></A> on the source filter to determine how the source filter sets its time stamps. Currently, only the audio renderer performs rate matching, because glitches in audio playback are more noticeable than glitches in video.</P>
+
+</BODY>
+</HTML>

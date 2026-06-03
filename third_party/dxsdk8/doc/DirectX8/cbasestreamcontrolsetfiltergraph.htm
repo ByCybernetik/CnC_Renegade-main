@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseStreamControl::SetFilterGraph</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasestreamcontrolsetfiltergraph"></A><SUP></SUP>CBaseStreamControl::SetFilterGraph</H3>
+
+<P>The <B>SetFilterGraph</B> method specifies the event sink for stream control events. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>void SetFilterGraph(
+</B>    <B>IMediaEventSink</B> <I>*pSink</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pSink </I></P>
+
+<P class=indent>Pointer to the Filter Graph Manager's <A HREF="imediaeventsinkinterface.htm"><B>IMediaEventSink</B></A> interface, or NULL when the filter leaves the filter graph. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>This method does not return a value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Call this method from inside the filter's <A HREF="ibasefilterjoinfiltergraph.htm"><B>IBaseFilter::JoinFilterGraph</B></A> method. The <B>CBaseStreamControl</B> class uses the <B>IMediaEventSink</B> interface to send <A HREF="ec_stream_control_started.htm">EC_STREAM_CONTROL_STARTED</A> and <A HREF="ec_stream_control_stopped.htm">EC_STREAM_CONTROL_STOPPED</A> events.</P>
+
+<P>If your filter derives from <B>CBaseFilter</B>, first call the <A HREF="cbasefilterjoinfiltergraph.htm"><B>CBaseFilter::JoinFilterGraph</B></A> method, which sets the <A HREF="cbasefilterm_psink.htm"><B>CBaseFilter::m_pSink</B></A> member variable. Then pass <B>m_pSink</B> to the <B>SetFilterGraph</B> method. Note that <B>m_pSink</B> is NULL when the filter leaves the graph, which is correct. </P>
+
+<P class=blue><B>Example Code</B></P>
+
+<PRE class=syntax><CODE>STDMETHODIMP CMyFilter::JoinFilterGraph(IFilterGraph * pGraph, LPCWSTR pName)
+{
+    HRESULT hr = CBaseFilter::JoinFilterGraph(pGraph, pName);
+    if (SUCCEEDED(hr)) 
+    {
+        m_pMyPin-&gt;SetFilterGraph(m_pSink);
+    }
+    return hr;
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasestreamcontrolclass.htm"><B>CBaseStreamControl</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

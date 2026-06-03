@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Override the Base Class Member Functions</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="overridethebaseclassmemberfunctions"></A><SUP></SUP>Override the Base Class Member Functions</H3>
+
+<P>When you determine which base class to use( see <A HREF="determinewhichbaseclassestouse.htm">Determine Which Base Classes to Use</A>), you write the header and define which member function to implement. You decide either to derive your filter class from the transform base classes (<A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A> or <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A>), or from the more generic <A HREF="cbasefilterclass.htm"><B>CBaseFilter</B></A> filter class. In this section, you learn how to override the following member functions: 
+
+<UL type=disc>
+	<LI><A HREF="#overridethetransformmemberfunction">Override the Transform Member Function</A> </LI>
+
+	<LI><A HREF="#overridethecheckinputtypememberfunction">Override the CheckInputType Member Function</A> </LI>
+
+	<LI><A HREF="#overridethechecktransformmemberfunction">Override the CheckTransform Member Function</A> </LI>
+
+	<LI><A HREF="#overridethedecidebuffersizememberfunction">Override the DecideBufferSize Member Function</A> </LI>
+
+	<LI><A HREF="#overridethegetmediatypememberfunction">Override the <B>GetMediaType</B> Member Function</A> </LI>
+
+	<LI><A HREF="#overridepinmemberfunctions">Override Pin Member Functions</A> </LI>
+
+	<LI><A HREF="#overridethecbaseoutputdecideallocatormemberfunction">Override the CBaseOutput::DecideAllocator Member Function</A> </LI>
+</UL>
+
+
+
+<H3><A NAME="overridethetransformmemberfunction"></A>Override the Transform Member Function</H3>
+
+<P>The <B>Transform</B> member function in your derived class is called each time the <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> method on the input pin of the filter is called to transfer another sample. Place the code that performs the actual purpose of the filter in this member function, or in the functions called from here. Copy transform filters will likely have a private <B>Copy</B> member function associated with the transform code, while transform-in-place functions will simply modify the code in one buffer. </P>
+
+
+
+<H3><A NAME="overridethecheckinputtypememberfunction"></A>Override the CheckInputType Member Function</H3>
+
+<P>During the pin connection, the <A HREF="ctransforminputpincheckmediatype.htm">CheckMediaType</A> member function of the input pin is called to determine whether the proposed media type is acceptable. The <A HREF="ctransforminputpincheckmediatype.htm"><B>CTransformInputPin::CheckMediaType</B></A> member function is implemented to call the <A HREF="ctransformfiltercheckinputtype.htm">CheckInputType</A> member function of the derived filter class with the media type. You must implement this to accommodate the media types your filter can handle. The following code sample outlines part of the CGargle::CheckInputType member function, which rejects any media type but MEDIATYPE_Audio: </P>
+
+<PRE class=syntax><CODE>HRESULT CGargle::CheckInputType(const CMediaType *pmt) {    
+    ...
+    // Reject non-Audio type
+    if (pmt-&gt;majortype != MEDIATYPE_Audio) {
+        return E_INVALIDARG;
+    }
+</CODE></PRE>
+
+
+
+<H3><A NAME="overridethechecktransformmemberfunction"></A>Override the CheckTransform Member Function</H3>
+
+<P>Copy transform filters can transform the media type from the input pin to output pin. Therefore, if the output pin is connected (so its media type is known), when the <A HREF="ctransforminputpincheckmediatype.htm"><B>CTransformInputPin::CheckMediaType</B></A> member function is called during connection, the <B>CheckTransform</B> member function of the derived class is called to verify that the transform from the input type to the output type is valid. It is also called when <A HREF="ctransformoutputpincheckmediatype.htm"><B>CTransformOutputPin::CheckMediaType</B></A> is called. </P>
+
+<P>In the <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A> class, this member function is implemented in the base class header file to simply return S_OK, because the functions from <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A> that call this member function are overridden in <B>CTransInPlaceFilter</B> to call <B>CheckInputType</B> instead. This assumes that the media type doesn't change in a transform-in-place filter, as it might in a copy transform filter. </P>
+
+
+
+<H3><A NAME="overridethedecidebuffersizememberfunction"></A>Override the DecideBufferSize Member Function</H3>
+
+<P>Copy transform filters might be required to set the properties of the allocator into which they are copying. This is likely if the <nobr><a ID="PopUp" HREF="#directshow:downstream" CLASS="PopLink"><U>downstream</U></a></nobr> filter has provided a newly created allocator (that is, one that hasn't passed an allocator from farther downstream), or if the output pin is forced to create its own allocator. In this case, the pure virtual <A HREF="cbaseoutputpindecidebuffersize.htm"><B>CBaseOutputPin::DecideBufferSize</B></A> member function is called from the <A HREF="cbaseoutputpindecideallocator.htm"><B>CBaseOutputPin::DecideAllocator</B></A> member function, and the derived class fills in the requirements for the buffer by calling the <A HREF="imemallocatorsetproperties.htm"><B>IMemAllocator::SetProperties</B></A> method on the allocator object to which it has a reference. </P>
+
+<P>The <A HREF="ctransinplacefilterdecidebuffersize.htm"><B>CTransInPlaceFilter::DecideBufferSize</B></A> method is never called, because the allocator of another filter is always in use. It is implemented in the base class header file to return E_UNEXPECTED. </P>
+
+
+
+<H3><A NAME="overridethegetmediatypememberfunction"></A>Override the GetMediaType Member Function</H3>
+
+<P>Pins provide enumerators to enable other objects to determine the pin's media type. A pin provides the media type enumerator (the <A HREF="ienummediatypesinterface.htm"><B>IEnumMediaTypes</B></A> interface), which the pin base classes implement to call the <B>GetMediaType</B> member function in the pin class. In the copy transform filter classes, each pin's <A HREF="ctransformoutputpingetmediatype.htm"><B>CTransformOutputPin::GetMediaType</B></A> member function simply calls the virtual <A HREF="ctransformfiltergetmediatype.htm"><B>CTransformFilter::GetMediaType</B></A> member function in the filter class. Your derived class must implement this member function to provide each supported media type in a list of media types. </P>
+
+<P>In the transform-in-place classes, the enumerators form a transparent channel between the filters upstream and downstream from the transform filter. If the transform filter's input pin must perform an enumeration, it obtains an enumerator from the downstream filter's input pin. If the output pin must perform an enumeration, it obtains an enumerator from the <nobr><a ID="PopUp" HREF="#directshow:upstream" CLASS="PopLink"><U>upstream</U></a></nobr> filter's output pin. One consequence of this is that transform-in-place filters can't connect to each other unless at least one of them is connected to something else, because neither of the transform-in-place filters can propose any media type for the connection. </P>
+
+
+
+<H3><A NAME="overridepinmemberfunctions"></A>Override Pin Member Functions</H3>
+
+<P>If you derived your filter class from the transform classes and want more than one input or output pin, you must override the pin class (for example, <A HREF="ctransforminputpinclass.htm"><B>CTransformInputPin</B></A> or <A HREF="ctransformoutputpinclass.htm"><B>CTransformOutputPin</B></A>). If you override the pin class, you must also override the <B>GetPin</B> member function of <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A> or <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A>, so that you can create pin objects from your derived classes. If you override one of the pin classes (for example, <B>CTransformInputPin</B>) and override <B>GetPin</B> to create the pin object, you must also override <B>GetPin</B> to create the other pin object of the same base class (for example, <B>CTransformOutputPin</B>). </P>
+
+<P>If you want more than one input or output pin, it is often simpler to derive your filter from <A HREF="cbasefilterclass.htm"><B>CBaseFilter</B></A> rather than from one of the transform classes. </P>
+
+
+
+<H3><A NAME="overridethecbaseoutputdecideallocatormemberfunction"></A>Override the CBaseOutput::DecideAllocator Member Function</H3>
+
+<P>The base classes implement <A HREF="cbaseoutputpindecideallocator.htm"><B>CBaseOutputPin::DecideAllocator</B></A> to let the output pin automatically use the downstream pin's allocator. One of the most common alterations in the derived class is to force the use of an object's own allocator (or one from an upstream filter). In the DirectShow model, for example, a source filter pushes media samples onto the next filter and requires its own allocator. For example, if you write a transform-in-place filter and insert it between a source filter and a decompressor filter, the transform filter must present the source filter's allocator to the decompressor. Therefore, you must override the <B>CBaseOutputPin::DecideAllocator</B> member function. </P>
+
+</BODY>
+</HTML>

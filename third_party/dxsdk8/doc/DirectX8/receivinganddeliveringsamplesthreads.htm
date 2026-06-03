@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Receiving and Delivering Samples</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="receivinganddeliveringsamplesthreads"></A><SUP></SUP>Receiving and Delivering Samples</H3>
+
+<P>The following pseudocode shows how to implement the <B>IMemInput::Receive</B> method:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyInputPin::Receive(IMediaSample *pSample)
+{
+    CAutoLock cObjectLock(&amp;m_csReceive);
+
+    // Perhaps the filter needs to wait on something.
+    WaitForSingleObject(m_hSomeEventThatReceiveNeedsToWaitOn, INFINITE);
+
+    // Before using resources, make sure it is safe to proceed. Do not
+    // continue if the base-class method returns anything besides S_OK.
+    hr = CBaseInputPin::Receive(pSample);
+    if (hr != S_OK) 
+    {
+        return hr;
+    }
+
+    /* It is safe to use resources allocated in Active and Pause. */
+
+    // Deliver sample(s), via your output pin(s).
+    for (each output pin)
+        pOutputPin-&gt;Deliver(pSamplen);
+
+    return hr;
+}
+</CODE></PRE>
+
+<P>The <B>Receive</B> method holds the streaming lock, not the filter lock. The filter might need to wait on some event before it can process the data, shown here by the call to <B>WaitForSingleObject</B>. Not every filter will need to do this. The <A HREF="cbaseinputpinreceive.htm"><B>CBaseInputPin::Receive</B></A> method verifies some general streaming conditions. It returns VFW_E_WRONG_STATE if the filter is stopped, S_FALSE if the filter is flushing, and so forth. Any return code other than S_OK indicates that the <B>Receive</B> method should return immediately and not process the sample. </P>
+
+<P>After the sample is processed, deliver it to the downstream filter by calling <A HREF="cbaseoutputpindeliver.htm"><B>CBaseOutputPin::Deliver</B></A>. This helper method calls <B>IMemInputPin::Receive</B> on the downstream input pin. A filter might deliver samples to several pins.</P>
+
+</BODY>
+</HTML>

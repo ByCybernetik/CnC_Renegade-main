@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 5: Managing Access to the Mouse</TITLE>
+<META NAME="MS-HAID" CONTENT="step_5_managing_access_to_the_mouse_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_5_managing_access_to_the_mouse_dinput"></A>Step 5: Managing Access to the Mouse</H3>
+
+<P>Microsoft® DirectInput® provides the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_acquire.htm"><B>IDirectInputDevice8::Acquire</B></A> and <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_unacquire.htm"><B>IDirectInputDevice8::Unacquire</B></A> methods to manage device access. Your application must call the <B>Acquire</B> method to gain access to the device before requesting mouse information with the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicestate.htm"><B>IDirectInputDevice8::GetDeviceState</B></A> and <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A> methods.</P>
+
+<P>Most of the time your application has the device in an acquired state. However, if you have only foreground access, the mouse is automatically unacquired whenever your application moves to the background. You are responsible for reacquiring it when you get the focus back again. This can be done in response to a WM_ACTIVATE message.</P>
+
+<P>Scrawl handles this message by setting a global variable, <I>g_bActive</I>, according to whether the application is gaining or losing the focus. It then calls a helper function, <B>SetAcquire</B>, which acquires the mouse if <I>g_bActive</I> is TRUE and unacquires it otherwise.</P>
+
+<PRE>case WM_ACTIVATE:
+    if (WA_INACTIVE == wParam)
+        g_bActive = FALSE;
+    else
+        g_bActive = TRUE;
+
+    // Set exclusive mode access to the mouse based on active state
+    SetAcquire();
+    return 0; 
+</PRE>
+
+<P>If you have exclusive access, your application might need to unacquire the mouse to enable the user to interact with Microsoft Windows®—for example, to access a menu or a dialog box. In Scrawl this can happen when the user opens the system menu with ALT+SPACEBAR.</P>
+
+<P>The Scrawl window procedure has a handler for WM_ENTERMENULOOP that responds by setting the global variable <I>g_bActive</I> to FALSE and calling the <B>SetAcquire</B> function. This handler enables Windows to have the mouse and display its own cursor.</P>
+
+<P>When the user is done using a menu, Windows sends the application a WM_EXITSIZEMOVE message. In this case, the Scrawl window process sets <I>g_bActive</I> appropriately and calls <B>SetAcquire</B>.</P>
+
+<P>Scrawl also unacquires the mouse in response to a right-button click, which displays a shortcut menu. Although the mouse would get unacquired later, in the WM_ENTERMENULOOP handler, it is unacquired here first so that the position of the Windows cursor can be set before the menu appears.</P>
+
+<P>Finally, Scrawl tries to reacquire the mouse if it receives a <A HREF="../../CPP_Ref/return_values.htm#dierr_inputlost_dinput">DIERR_INPUTLOST</A> error after an attempt to retrieve data. This is in case the device has been unacquired by some mechanism not covered elsewhere; for instance, if the user has pressed CTRL+ALT+DEL.</P>
+
+<P>In summary, your application needs to acquire the mouse before it can get data from it. This needs to be done only once, as long as nothing happens to force your application to surrender access to it. In exclusive mode, you are responsible for giving up control of the mouse when Windows needs it. You are also responsible for reacquiring the mouse whenever your program needs access to it after losing it to Windows or another application.</P>
+
+<P>Once your application can manage access to the mouse, go to <A HREF="Step6RetrievingDataFromMouse.htm">Step 6: Retrieving Buffered Data from the Mouse</A>.</P>
+
+</BODY>
+</HTML>

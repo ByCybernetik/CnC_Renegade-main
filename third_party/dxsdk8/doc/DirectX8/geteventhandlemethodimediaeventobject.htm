@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaEvent.GetEventHandle</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="geteventhandlemethodimediaeventobject"></A><SUP></SUP>IMediaEvent.GetEventHandle</H3>
+
+<P>The <B>GetEventHandle</B> method retrieves a handle to a manual-reset event that remains signaled while the queue contains event notifications.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><I>objMediaEvent</I><B>.GetEventHandle(</B>
+<B>    ByRef </B><I>hEvent <B>As </B></I><B>Long)</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>hEvent </I></P>
+
+<P class=indent>Variable that receives the event handle. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>This method does not return a value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The Filter Graph Manager keeps a manual-reset event that reflects the state of the event queue. If the queue contains event notifications, the manual-reset event is signaled. If the queue is empty, the <A HREF="geteventmethodimediaeventobject.htm"><B>IMediaEvent.GetEvent</B></A> method resets the event. An application can use this event to determine the state of the queue.</P>
+
+<P>To use this event in Visual Basic, your application must call into a Microsoft® Windows® function such as <B>WaitForSingleObject</B> or <B>WaitForMultipleObjects</B>. You must declare the function in a module, as shown in the example code. However, it might be easier in Visual Basic simply to create a timer and periodically call <B>GetEvent</B>.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>First declare the <B>WaitForSingleObject</B> method in a module, as follows:</P>
+
+<PRE class=syntax><CODE>Public Const WAIT_ABANDONED&amp; = &amp;H80&amp;
+Public Const WAIT_OBJECT_0&amp; = 0
+Public Const WAIT_OBJECT_1&amp; = 1
+Public Const WAIT_TIMEOUT&amp; = &amp;H102&amp;
+Public Const INFINITE = &amp;HFFFF
+Public Declare Function WaitForSingleObject Lib "kernel32" (ByVal _
+         hHandle As Long, ByVal dwMilliseconds As Long) As Long
+Declare Function CreateEvent _
+          Lib "kernel32" _
+          Alias "CreateEventA" _
+          (ByVal lpEventAttributes As Long, _
+          ByVal bManualReset As Long, _
+          ByVal bInitialState As Long, _
+          ByVal lpName As String) As Long
+</CODE></PRE>
+
+<P>Then call <B>GetEventHandle</B> to retrieve the event handle, and use the <B>WaitForSingleObject</B> method to wait for the event to be signaled:</P>
+
+<PRE class=syntax><CODE>Dim hEvent As Long, wait_result As Long
+Dim EvCode As Long, Param1 As Long, Param2 As Long
+
+mEvent.GetEventHandle hEvent
+
+wait_result = WaitForSingleObject(hEvent, 1000)
+If wait_result = WAIT_OBJECT_0 Then
+    On Error Resume Next
+    Do
+        mEvent.GetEvent EvCode, Param1, Param2, 0
+        If Err.Number = 0 Then
+            ' Handle event. (Not shown.)
+            mEvent.FreeEventParams EvCode, Param1, Param2
+    Loop While Err.Number = 0
+End If
+Err.Clear
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imediaeventobject.htm"><B>IMediaEvent</B> Object</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

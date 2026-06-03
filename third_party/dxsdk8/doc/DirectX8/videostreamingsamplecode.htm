@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Video Streaming Sample Code</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="videostreamingsamplecode"></A><SUP></SUP>Video Streaming Sample Code</H3>
+
+<P>This sample code reads a file and renders it to a primary DirectDraw surface. </P>
+
+<PRE class=syntax><CODE>#include &lt;stdio.h&gt;
+#include "ddraw.h"       // DirectDraw interfaces
+#include "mmstream.h"    // multimedia stream interfaces
+#include "amstream.h"    // DirectShow multimedia stream interfaces
+#include "ddstream.h"    // DirectDraw multimedia stream interfaces
+
+void RenderStreamToSurface(IDirectDrawSurface *pSurface, 
+    IMultiMediaStream *pMMStream)
+{    
+    IMediaStream *pPrimaryVidStream;    
+    IDirectDrawMediaStream *pDDStream;
+    IDirectDrawStreamSample *pSample;
+    RECT rect;
+    DDSURFACEDESC ddsd;
+
+    pMMStream-&gt;GetMediaStream(MSPID_PrimaryVideo, &amp;pPrimaryVidStream);
+    pPrimaryVidStream-&gt;QueryInterface(IID_IDirectDrawMediaStream, (void **)&amp;pDDStream);
+    ddsd.dwSize = sizeof(ddsd);
+    pDDStream-&gt;GetFormat(&amp;ddsd, NULL, NULL, NULL);
+    rect.top = rect.left = 0;
+    rect.bottom = ddsd.dwHeight;
+    rect.right = ddsd.dwWidth;
+    pDDStream-&gt;CreateSample(pSurface, &amp;rect, 0, &amp;pSample);
+
+    pMMStream-&gt;SetState(STREAMSTATE_RUN);
+    while (pSample-&gt;Update(0, NULL, NULL, NULL) == S_OK);
+    pMMStream-&gt;SetState(STREAMSTATE_STOP);
+
+    pSample-&gt;Release();    
+    pDDStream-&gt;Release();
+    pPrimaryVidStream-&gt;Release();
+}
+
+void RenderFileToMMStream(const char * szFileName, 
+    IMultiMediaStream **ppMMStream,
+    IDirectDraw *pDD)
+{    
+    IAMMultiMediaStream *pAMStream;
+    CoCreateInstance(CLSID_AMMultiMediaStream, NULL, CLSCTX_INPROC_SERVER,
+        IID_IAMMultiMediaStream, (void **)&amp;pAMStream);
+    WCHAR    wPath[MAX_PATH];        // wide (32-bit) string name
+    MultiByteToWideChar(CP_ACP, 0, szFileName, -1, wPath,
+        sizeof(wPath)/sizeof(wPath[0]));    
+
+    pAMStream-&gt;Initialize(STREAMTYPE_READ, AMMSF_NOGRAPHTHREAD, NULL);
+    pAMStream-&gt;AddMediaStream(pDD, &amp;MSPID_PrimaryVideo, 0, NULL);
+    pAMStream-&gt;AddMediaStream(NULL, &amp;MSPID_PrimaryAudio, AMMSF_ADDDEFAULTRENDERER, NULL);
+    pAMStream-&gt;OpenFile(wPath, 0);    
+    *ppMMStream = pAMStream;
+}
+
+int _CRTAPI1 main(int argc, char *argv[])    
+{    
+    if (argc &lt; 2) {
+    printf("Usage : showstrm movie.ext\n");
+    exit(0);}    
+
+    DDSURFACEDESC ddsd;
+    IDirectDraw *pDD;    
+    IDirectDrawSurface *pPrimarySurface;
+    IMultiMediaStream *pMMStream;
+
+    CoInitialize(NULL);
+    
+    DirectDrawCreate(NULL, &amp;pDD, NULL);
+    pDD-&gt;SetCooperativeLevel(GetDesktopWindow(), DDSCL_NORMAL);
+    ddsd.dwSize = sizeof(ddsd);
+    ddsd.dwFlags = DDSD_CAPS;
+    ddsd.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
+    pDD-&gt;CreateSurface(&amp;ddsd, &amp;pPrimarySurface, NULL);
+    RenderFileToMMStream(argv[1], &amp;pMMStream, pDD);
+    RenderStreamToSurface(pPrimarySurface, pMMStream);    
+    pMMStream-&gt;Release();
+    pPrimarySurface-&gt;Release();    
+    pDD-&gt;Release(); 
+    
+    CoUninitialize();
+    return 0;
+}</CODE></PRE>
+
+</BODY>
+</HTML>

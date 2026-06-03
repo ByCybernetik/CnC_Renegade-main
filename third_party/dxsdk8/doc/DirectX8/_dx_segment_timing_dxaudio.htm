@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Segment Timing</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_segment_timing_dxaudio"></A><SUP></SUP>Segment Timing</H3>
+
+<P>This section covers various aspects of timing in the playing of segments. </P>
+
+<P>To clarify the relationship between times within segments and times within the performance, the following terms are used throughout this section:</P>
+
+<P class=dt><B>Start point</B></P>
+
+<P class=indent>The first point in the segment that can be a segment start time. By default this value is 0, indicating the beginning of the segment. However, it can be changed by the application.</P>
+
+<P class=dt><B>Segment start time</B></P>
+
+<P class=indent>The point in a segment where it begins producing sounds. This time is usually the same as the start point, but can be later if the start point is deliberately aligned to a play time that is in the past. </P>
+
+<P class=dt><B>Play time</B></P>
+
+<P class=indent>The point in the performance where a new segment's start point is cued. In the DirectMusic API, this time is sometimes called start time.</P>
+
+<P class=dt><B>Start marker</B></P>
+
+<P class=indent>A marker indicating a valid start time in a segment. This can be an enter switch point in the marker track, or a variation switch point in a <nobr><a ID="PopUp" HREF="#directxaudio:pattern" CLASS="PopLink"><U>pattern</U></a></nobr>.</P>
+
+<P class=dt><B>Play marker</B></P>
+
+<P class=indent>A marker in the marker track of a control segment indicating where another segment's start point can be cued.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Start markers and play markers are placed in the segment by the author and cannot be changed by the application. They can, however, be retrieved by using the <A HREF="_dx_guid_valid_start_time_dxaudio.htm">GUID_Valid_Start_Time</A> and <A HREF="_dx_guid_play_marker_dxaudio.htm">GUID_Play_Marker</A> parameters.</P>
+
+<P>Segments normally play from the beginning. You can make a segment start from another point by using the <A HREF="_dx_idirectmusicsegment8_setstartpoint_dxaudio.htm"><B>IDirectMusicSegment8::SetStartPoint</B></A> method. The new start point remains valid until changed. </P>
+
+<P>If a repeat count is set by using <A HREF="_dx_idirectmusicsegment8_setrepeats_dxaudio.htm"><B>IDirectMusicSegment8::SetRepeats</B></A>, the entire segment repeats that number of times, unless a loop has been defined by a call to <A HREF="_dx_idirectmusicsegment8_setlooppoints_dxaudio.htm"><B>IDirectMusicSegment8::SetLoopPoints</B></A>, in which case only the part of the segment between the loop points repeats.</P>
+
+<P>The play time is determined by two parameters of the <A HREF="_dx_idirectmusicperformance8_playsegment_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegment</B></A> or <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A> methods: 
+
+<UL type=disc>
+	<LI>The <I>i64StartTime</I> parameter sets the earliest time at which the segment can start playing. If <I>i64StartTime</I> is 0, this time is as soon as possible. The actual time at which the segment will start depends on the type of segment. If it is a primary segment or a secondary control segment, the earliest play time is at queue (or flush) time. If it is a noncontrol secondary segment, the earliest play time is at latency time. For more information on queue time and latency time, see <A HREF="_dx_latency_and_bumper_time_dxaudio.htm">Latency and Bumper Time</A>.</LI>
+
+	<LI>The <I>dwFlags</I> parameter specifies how soon after the earliest possible play time the segment will actually start playing. Usually, you will want to wait for an appropriate point in the rhythm before introducing a new primary segment, transition, or motif. You control the delay by setting one or more flags from the <A HREF="_dx_dmus_segf_flags_dxaudio.htm"><B>DMUS_SEGF_FLAGS</B></A> enumeration.</LI>
+</UL>
+
+
+
+<H3><A NAME="_dx_aligning_a_segment_to_a_past_time_dxaudio"></A>Aligning a Segment to a Past Time</H3>
+
+<P>Rather than forcing the segment start time to the next grid, beat, or measure in the control segment, you might want the segment to start playing sooner, yet still match the rhythm of the current segment. You can make the segment do so by cuing its start point to a rhythmic boundary that has already passed. The rhythm in the cued segment is thus aligned with that in the current segment, and the new segment can start playing immediately.</P>
+
+<P>To cue the segment in the past, use the DMUS_SEGF_ALIGN flag. Add one of DMUS_SEGF_GRID, DMUS_SEGF_BEAT, DMUS_SEGF_SEGMENTEND, or DMUS_SEGF_MEASURE to cue the start point of the segment at the appropriate rhythmic boundary. Alternatively, you can use DMUS_SEGF_MARKER to align the start point to the most recently played play marker in the control segment.</P>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;Combining DMUS_SEGF_ALIGN with DMUS_SEGF_SEGMENTEND causes the beginning of the cued segment to be aligned with the beginning of the current segment.</P>
+
+<P>Of course, when the start point is in the past, the segment start time has to be adjusted to fall in the present or the future. The performance uses the following rules to determine the segment start time. In all cases, "next" means "next possible"&#0151;that is, within the part of the segment that does not fall in the past.
+
+<UL type=disc>
+	<LI>If a start marker appears in the cued segment before the next resolution boundary of the specified type, the segment start time falls at that point. </LI>
+
+	<LI>If there is no valid start marker, the segment start time is at the next start resolution boundary of the cued segment, as specified by one of the following flags:
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=51%><B>Flag</B></TD>
+<TD class=blue width=49%><B>Purpose</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DMUS_SEGF_VALID_START_BEAT</TD>
+<TD width=49%>Put the segment start time on the next beat. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DMUS_SEGF_VALID_START_GRID</TD>
+<TD width=49%>Put the segment start time on the next grid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DMUS_SEGF_VALID_START_MEASURE</TD>
+<TD width=49%>Put the segment start time on the next bar line.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DMUS_SEGF_VALID_START_TICK</TD>
+<TD width=49%>Put the segment start time at the earliest possible point.</TD>
+</TR>
+</TABLE><BR>
+</LI>
+
+	<LI>If there is no valid start marker and no start resolution flag is supplied, the segment start time is at the next play resolution boundary as specified by the DMUS_SEGF_GRID, DMUS_SEGF_BEAT, or DMUS_SEGF_MEASURE flag. If none of these flags is present, the segment start time is immediate.</LI>
+</UL>
+
+<P>Play markers and start markers allow greater flexibility in the cuing of segments, especially motifs. Suppose a motif is designed to sound best when it starts playing at the beginning of a measure in the primary segment. If the motif is cued with the DMUS_SEGF_MEASURE flag, there might be a significant delay before the next measure boundary is reached and the motif plays. But if the DMUS_SEGF_ALIGN flag is added, the motif can start playing sooner without violating the rhythm. Adding the DMUS_SEGF_MARKER flag ensures that the motif plays at an appropriate boundary within the control segment, rather than on just any measure, beat, or grid.</P>
+
+<P>For information on how tempo changes can affect segment start times, see <A HREF="_dx_clock_time_vs._music_time_dxaudio.htm">Clock Time vs. Music Time</A>.</P>
+
+<P>The following diagram shows how the timing is determined for a segment cued with the DMUS_SEGF_MEASURE, DMUS_SEGF_ALIGN, and DMUS_SEGF_VALID_START_BEAT flags. The solid vertical lines are measure boundaries, and the dotted lines are beat boundaries. The start point of the segment is aligned with the previous measure boundary in the current primary segment. The segment start time falls at the first beat in the cued segment after the unresolved play time.</P>
+
+<P><IMG SRC="dmalign.gif" ALT="Segment alignment" BORDER=0></P>
+
+
+
+<H3><A NAME="_dx_logical_time_vs._actual_time_dxaudio"></A>Logical Time vs. Actual Time</H3>
+
+<P>Some events have both a logical time and an actual time. The actual time is when the event will take place, and the logical time represents the musical position where it belongs. </P>
+
+<P>For example, a segment might contain a program change that belongs to the start of a beat. The logical time is the start of the beat. However, you want to make sure the program change takes place before the note on the beat is played, so you assign it a physical time that's a little earlier. </P>
+
+<P>If the segment loops to the logical time (the start of that same beat), the program change will still go out.</P>
+
+</BODY>
+</HTML>

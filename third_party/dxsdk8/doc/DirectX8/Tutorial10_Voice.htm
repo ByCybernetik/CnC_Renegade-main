@@ -1,0 +1,255 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Tutorial 8: Direct Play Voice</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_tutorial8_play"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0">
+
+<TABLE CLASS="buttonbarshade" CELLSPACING=0>
+<TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+
+<h2><A NAME="_dx_tutorial8_play"></A>Tutorial 8: Direct Play Voice</h2>
+<P>Microsoft&reg; DirectPlay&reg; Voice is a full-voice communications application programming interface (API) that uses DirectPlay for network session management and network transport.  This tutorial extends the preceding tutorials to describe how to add voice communications to a peer-to-peer network application. Much of this information also applies to client/server applications. For further discussion of DirectPlay Voice, see <a href="../Understand/Voice/UnderstandingDPVoice.htm">Understanding DirectPlay Voice</a>. The complete sample code for this tutorial is included with the Microsoft&reg; DirectX&reg; software development kit (SDK) and can be found at (SDK root)\Samples\Multimedia\DirectPlay\Tutorials\Tut08_Voice.</p>
+
+<ul>
+<li><a href="#Users_Guide">User's Guide</a></li>
+<li><a href="#Preparing_for_a_DirectPlay_Voice_Session">Preparing for a DirectPlay Voice Session</a></li>
+<li><a href="#Creating_a _Voice_Session_Host">Creating a Voice Session Host</a></li>
+<li><a href="#Starting_a_Voice_Session">Starting a Voice Session</a></li>
+<li><a href="#Testing_the_Voice_Setup">Testing the Voice Setup</a></li>
+<li><a href="#Creating_a_DirectPlay_Voice_Client_Object">Creating a DirectPlay Voice Client Object</a></li>
+<li><a href="#Connecting_to_a_DirectPlay_Voice_Client_Session">Connecting to a DirectPlay Voice Client Session</a></li>
+<li><a href="#Setting_the_Transmission_Targets">Setting the Transmission Targets List</a></li>
+<li><a href="#Terminating_a_Voice_Session">Terminating a Voice Session</a></li>
+</ul>
+<p>&nbsp;</p>
+
+<p>Refer to the preceding tutorials for a discussion of the initial steps in the process.</p>
+<ul>
+<li><a href="Tutorial1_EnumerateSP.htm">Tutorial 1: Selecting a Service Provider</a></li>
+<li><a href="Tutorial2_Host.htm">Tutorial 2: Hosting a Session</a></li>
+<li><a href="Tutorial3_EnumerateHosts.htm">Tutorial 3: Enumerating Hosted Sessions</a></li>
+<li><a href="Tutorial4_Connect.htm">Tutorial 4: Connecting to a Session</a></li>
+<li><a href="Tutorial5_Send.htm">Tutorial 5: Sending Messages to Other Peers</a></li>
+<li><a href="Tutorial6_HostMigration.htm">Tutorial 6: Handling Host Migration</a></li>
+<li><a href="Tutorial7_LobbyLaunched.htm">Tutorial 7: Creating a Lobbyable Application</a></li>
+</ul>
+
+<p><B>Note</B>&nbsp;&nbsp;The error handling code for the examples in this document has been deleted for clarity. See the tutorial sample for a complete version of the code.</p>
+	
+<h3><a name="Users_Guide">User's Guide</a></h3>
+<p>When you run this tutorial sample, a Microsoft&reg; MS-DOS&reg; command window opens and you have the choice to either Host or Connect.</p>  
+
+<p>If you choose Host, do the following:</p>
+<ol>
+<li>Enter a session name. A message prints on the screen telling you that you are "currently hosting."</li>
+<li>Choose to Send or Exit. If you choose Send, you will be prompted to enter a text string.
+If you choose Exit, the session ends.</li>
+</ol>
+
+<p> If you choose Connect, do the following:</p>
+<ol>
+<li>Enter an IP address. If a session is found at that address, you will be connected. If the address does not exist or if no session is found at the address, the application prints error messages.</li>  
+<li>Once connected, choose Send or Exit. If you choose Send, you are prompted to enter a text string. If you choose Exit, the session ends. </li>
+</ol> 
+<p>You can run this sample twice&mdash;once to host a session and once to connect.  When connecting, enter your computer's IP address.  Once you start a session and have at least two players connected (the host and a peer), the voice recording starts automatically.  Speak into a microphone and your voice will play out on the speakers.</p>
+		
+<h3><a name="Preparing_for_a_DirectPlay_Voice_Session">Preparing for a DirectPlay Voice Session</a></h3>
+
+<p>Before you can start up a DirectPlay Voice session, you must have a valid DirectPlay object connected to or hosting a session.  For full details on creating, connecting and hosting DirectPlay objects, see previous tutorials.</p> 
+
+
+<h3><a name="Creating_a _Voice_Session_Host">Creating a Voice Session Host</a></h3>
+
+<p>To enable voice communications, one peer in the session must become the voice session host.  To become the host, you must create a voice server object and obtain a pointer to its <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver.htm">IDirectPlayVoiceServer</a> interface. You use this interface to perform host-specific tasks during the voice session. You must then call <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_initialize.htm">IDirectPlayVoiceServer::Initialize</a> to initialize the object. As with most DirectPlay objects, the primary purpose of initialization is to provide DirectPlay with a pointer to your voice server callback message handler.<p>
+
+<p><b>Note</b>&nbsp;&nbsp;The voice server host can be a different peer than the session host.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to create and initialize a voice server object.</p>
+
+<pre>
+IDirectPlayVoiceServer*  g_pVoiceServer = NULL;
+.
+.
+.
+// Create the voice server object
+hr = CoCreateInstance(CLSID_DirectPlayVoiceServer, NULL, 
+                      CLSCTX_INPROC_SERVER,
+                      IID_IDirectPlayVoiceServer,
+                      (LPVOID*) &amp;g_pVoiceServer);		
+
+// Initialize the object
+hr = g_pVoiceServer->Initialize(g_pDP, 
+                                DirectVoiceServerMessageHandler, 
+                                NULL, 0, 0);
+</pre>
+
+<h3><a name="Starting_A_Voice_Session">Starting a Voice Session</a></h3>
+<p>Before any clients can connect to a voice session, the voice session host must start the session by calling <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_startsession.htm">IDirectPlayVoiceServer::StartSession</a>. Once the session has been started, voice clients can connect to the voice session.</p>
+
+<p>The <a href="../CPP_Ref/Structs/dvsessiondesc.htm">DVSESSIONDESC</a> structure that you pass to this method contains the information DirectPlay needs to start the session. In particular, you must specify which of several DirectPlay Voice topologies you want to use. This tutorial uses the peer-to-peer topology.  For further information on this subject, see <a href="../Understand/Voice/DPVoiceTopologies.htm">DirectPlay Voice Topologies</a>.</p> 
+
+<p>The following excerpt from the tutorial sample illustrates how to start a peer-to-peer session using the default CODEC.</p>
+
+<pre>		
+IDirectPlayVoiceServer* 	g_pVoiceServer = NULL;
+.
+.
+.  
+ZeroMemory(&amp;dvSessionDesc, sizeof(DVSESSIONDESC));
+dvSessionDesc.dwSize = sizeof(DVSESSIONDESC);
+dvSessionDesc.dwSessionType = DVSESSIONTYPE_PEER;
+dvSessionDesc.dwBufferQuality = DVBUFFERQUALITY_DEFAULT;
+dvSessionDesc.guidCT = DPVCTGUID_DEFAULT;
+dvSessionDesc.dwBufferAggressiveness = DVBUFFERAGGRESSIVENESS_DEFAULT;
+
+hr = g_pVoiceServer->StartSession(&amp;dvSessionDesc, 0 ); 
+</pre>
+
+<h3><a name="Testing_the_Voice_Setup">Testing the Voice Setup</a></h3>
+
+<p>Before connecting a voice client to a voice session, you must test the audio configuration. To do so, you must to create a DirectPlayVoiceTest object and call <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceTest/idirectplayvoicetest_checkaudiosetup.htm">IDirectPlayVoiceTest::CheckAudioSetup</a>. Call the method first with the DVFLAGS_QUERYONLY set to determine whether the test has already been run.</p>
+
+<p>If the test has not been run, the method returns DVERR_RUNSETUP. You should then call the function again without the DVFLAGS_QUERYONLY flag, and DirectPlay will launch the Sound Hardware Test Wizard. If the method returns a success code, you can continue. Otherwise, you must first handle the error condition. After testing is complete, release the DirectPlayVoiceTest object. Once the audio configuration has been tested, your client can connect to the voice session.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to test voice setup.</p>
+
+<pre>
+IDirectPlayVoiceTest*   pVoiceTest = NULL;	
+.
+.
+.	
+// Create the IDirectPlayVoiceTest Object
+hr = CoCreateInstance(CLSID_DirectPlayVoiceTest, NULL, 
+                                  CLSCTX_INPROC_SERVER,
+                                  IID_IDirectPlayVoiceTest, 
+                                 (LPVOID*) &amp;pVoiceTest );
+
+guidPlayback = DSDEVID_DefaultVoicePlayback;
+guidCapture = DSDEVID_DefaultVoiceCapture;
+hr = pVoiceTest->CheckAudioSetup(&amp;guidPlayback,
+                                 &amp;guidCapture, 
+                                 NULL, DVFLAGS_QUERYONLY);
+if( hr == DVERR_RUNSETUP)
+    {
+	// The test has not been run yet.
+     hr = pVoiceTest->CheckAudioSetup(&amp;guidPlayback,
+                                      &amp;guidCapture, 
+                                      hwnd, DVFLAGS_ALLOWBACK );
+    } 
+else if( FAILED( hr))
+    {
+	/* Handle Errors */
+    }  
+else
+    {
+	// The test has been passed, proceed.
+    }
+.
+.
+.			
+</pre>
+
+
+<h3><a name="Creating_A_DirectPlay_Voice_Client_Object">Creating a DirectPlay Voice Client Object</a></h3>
+
+<p>All clients that want to participate in the voice session must connect to the session, including the host.  The first step in connecting to a voice session is to create and initialize a voice client object (CLSID_DirectPlayVoiceClient).</p>
+
+<p>Once you have created the object, initialize it by calling <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_initialize.htm">IDirectPlayVoiceClient::Initialize</a>. Pass this method a pointer to your voice callback message handler. This message handler receives voice-related messages from DirectPlay Voice during the voice session. You must also pass the method a pointer to an <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm">IDirectPlay8Peer</a> interface. The DirectPlay object that exposes this interface must be either connected to or hosting a session before you call <b>IDirectPlayVoiceClient::Initialize</b>.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to create and initialize a voice client object.</p>
+
+<pre>		
+// Create the IDirectPlayVoiceClient object.
+IDirectPlayVoiceClient* 	g_pVoiceClient = NULL;
+.
+.
+.
+hr = CoCreateInstance(CLSID_DirectPlayVoiceClient, NULL, 
+                                  CLSCTX_INPROC_SERVER,
+                                  IID_IDirectPlayVoiceClient, 
+                                  (LPVOID*) &amp;g_pVoiceClient );
+// Initialize the object.
+hr = g_pVoiceClient->Initialize(g_pDP,
+                                DirectVoiceClientMessageHandler, 
+                                NULL, 0, 0 );	
+</pre>
+
+
+<h3><a name="Connecting_to_a_DirectPlay_Voice_Client_Session">Connecting to a DirectPlay Voice Client Session</a></h3>
+
+<p>Once the DirectPlayVoice client object is created and initialized, you can connect your client to the voice session by calling <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm">IDirectPlayVoiceClient::Connect</a>. You need to pass two structures to this method: <a href="../CPP_Ref/Structs/dvsounddeviceconfig.htm">DVSOUNDDEVICECONFIG</a>  and <a href="../CPP_Ref/Structs/dvclientconfig.htm">DVCLIENTCONFIG</a>.  The <B>DVSOUNDDEVICECONFIG</B> structure contains information about the sound device configuration. The <B>DVCLIENTCONFIG</B> structure is used to configure run-time parameters. Once you have initialized the structures, connect to the voice session by passing the structures to <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm">IDirectPlayVoiceClient::Connect</a>.</p> 
+
+<p>The following excerpt from the tutorial sample illustrates how to initialize a <B>DVSOUNDDEVICECONFIG</B> structure.  In this example, the default voice capture device and default voice playback device are used for audio capture and playback.  Additionally, this example enables automatic microphone selection.</p> 
+
+<pre>				
+ZeroMemory(&amp;dvSoundDeviceConfig, sizeof(DVSOUNDDEVICECONFIG));
+dvSoundDeviceConfig.dwSize = sizeof(DVSOUNDDEVICECONFIG);
+dvSoundDeviceConfig.dwFlags = DVSOUNDCONFIG_AUTOSELECT;
+dvSoundDeviceConfig.guidPlaybackDevice = DSDEVID_DefaultVoicePlayback;
+dvSoundDeviceConfig.lpdsPlaybackDevice = NULL;
+dvSoundDeviceConfig.guidCaptureDevice = DSDEVID_DefaultVoiceCapture;
+dvSoundDeviceConfig.lpdsCaptureDevice = NULL;
+dvSoundDeviceConfig.hwndAppWindow = GetConsoleHwnd();
+dvSoundDeviceConfig.lpdsMainBuffer = NULL;
+dvSoundDeviceConfig.dwMainBufferFlags = 0;
+dvSoundDeviceConfig.dwMainBufferPriority = 0;	
+</pre>
+
+<p>The following excerpt from the tutorial sample illustrates how to initialize  a <B>DVCLIENTCONFIG</B> structure.  In this example the system is  configured for automatic voice activation and automatic gain control.</p>
+
+<pre>
+dvClientConfig.dwSize = sizeof(DVCLIENTCONFIG);
+dvClientConfig.dwFlags = DVCLIENTCONFIG_AUTOVOICEACTIVATED | DVCLIENTCONFIG_AUTORECORDVOLUME;
+dvClientConfig.lRecordVolume = DVRECORDVOLUME_LAST;
+dvClientConfig.lPlaybackVolume = DVPLAYBACKVOLUME_DEFAULT;
+dvClientConfig.dwThreshold = DVTHRESHOLD_UNUSED;
+dvClientConfig.dwBufferQuality = DVBUFFERQUALITY_DEFAULT;
+dvClientConfig.dwBufferAggressiveness = DVBUFFERAGGRESSIVENESS_DEFAULT;
+dvClientConfig.dwNotifyPeriod = 0;
+</pre>
+
+<h3><a name="Setting_the_Transmission_Targets">Setting the Transmission Targets List</a></h3>
+<section id="Setting_Transmit_Targets" name="">
+<p>Before transmitting audio to other voice session clients you must first create a transmission targets list that specifies who should receive audio transmissions.  You can send audio to any combination of individual players and/or groups of players. Sending to a group allows you to reach multiple players with a single send. Each player or group is identified by a DVID value, which corresponds to equivalent DirectPlay 8 DPNID value. The transmission targets list may contain up to 64 players and/or groups. If no targets are specified, no audio data is transmitted.</p>
+
+
+<p>If voice activation is enabled, voice transmission begins when the voice activation module detects speech activity.  If voice activation is disabled voice transmission begins when valid set of targets is specified.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to set a client's transmission targets to all players in the voice session.</p>
+
+<pre>		
+DVID dvid = DVID_ALLPLAYERS;
+hr = g_pVoiceClient->SetTransmitTargets(&amp;dvid, 1, 0 );
+</pre>
+
+
+<h3><a name="Terminating_a_Voice_Session">Terminating a Voice Session</a></h3>
+
+<p>Once the session is over, clients, including the host, must shut down their voice client objects. To do so, the client must disconnect from the  DirectPlay Voice session by calling <a href="../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_disconnect.htm">IDirectPlayVoiceClient::Disconnect</a>.  They can then release the voice client object. 
+</p>
+
+<p>A voice session host terminates a voice session by calling <B>IDirectPlayVoiceServer::StopSession</B>. The session host must then release the DirectPlay Voice server object.</p>
+
+<p>The following excerpt from the tutorial sample illustrates how to terminate a voice session and shut down the voice server and client objects.</p>
+
+<pre>
+// Shut down the voice client object.
+hr = g_pVoiceClient->Disconnect( 0 );
+g_pVoiceClient->Release();
+
+// Terminate the voice session.			
+hr = g_pVoiceServer->StopSession( 0 );
+g_pVoiceServer->Release();	
+							
+</pre>
+
+</body>
+</html>

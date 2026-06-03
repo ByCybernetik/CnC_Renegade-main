@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Vertex Tweening</TITLE>
+<META NAME="MS-HAID" CONTENT="vertex_tweening_graphics"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="vertex tweening [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="vertex_tweening_graphics"></A>Vertex Tweening</H3>
+
+<P>Vertex tweening is used to blend two user-provided positions or normal streams. It can be used only with declarations. Tweening is enabled by setting D3DRS_VERTEXBLEND to D3DVBF_TWEENING. Vertex blending using weights and vertex blending tweening are mutually exclusive. </P>
+
+<devlang value="cpp">
+<P>The C++ <A HREF="../../Samples/CPP/dolphinvs.htm">DolphinVS Sample</A> uses vertex tweening to animate a dolphin so that it appears to move through the water. The images below show the dolphin at two different points. Notice that the dolphin's tail has gone from an up position to a down position and its nose points downward more in the right image.</P>
+</devlang>
+
+ 
+
+<P><IMG SRC="../../../../Art/dolphin1.gif" ALT="" BORDER=0>›</P>
+
+<P>Tweening is performed before lighting and clipping. The resulting vertex position (normal) is computed as follows:</P>
+
+<P>POSITION = POSITION1 * (1.0 - TWEENFACTOR) + POSITION2 * TWEENFACTOR, and likewise for normals.</P>
+
+<P>Additional information is contained in the following topic.</P>
+<UL>
+	<LI><A HREF="UsingVertexTweening.htm">Using Vertex Tweening</A></LI>
+</UL>
+
+
+<H4>Vertex Shader Tweening</H4>
+
+<devlang value="cpp">
+<P>The code for using vertex shader tweening is similar to the code for the fixed-function tweening shown in the <A HREF="UsingVertexTweening.htm">Using Vertex Tweening</A> topic. The only difference is the call to <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvertexshader.htm"><B>IDirect3DDevice8::CreateVertexShader</B></A> as shown below.</P>
+
+<PRE>m_d3dDevice-&gt;CreateVertexShader( decl, &amp;vsFunction, &amp;handle, 0 );
+</PRE>
+
+<P>The second parameter for <B>CreateVertexShader</B> takes a pointer to a vertex shader function token array. This function can be created by calling any of the following functions.</P>
+
+<UL>
+	<LI><A HREF="../../../Reference/CPP/D3DX/Functions/Shader/d3dxassembleshader.htm"><B>D3DXAssembleShader</B></A></LI>
+
+	<LI><A HREF="../../../Reference/CPP/D3DX/Functions/Shader/d3dxassembleshaderfromfile.htm"><B>D3DXAssembleShaderFromFile</B></A></LI>
+
+<P>The code example below assembles a vertex shader from the file AppTween.vsh.</P>
+
+<PRE>D3DXAssembleShaderFromFile( "AppTween.vsh", 0, NULL, &amp;vsFunction, NULL );
+</PRE>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

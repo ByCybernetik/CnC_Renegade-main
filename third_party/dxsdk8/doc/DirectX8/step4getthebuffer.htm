@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 4. Get the Buffer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="step4getthebuffer"></A><SUP></SUP>Step 4. Get the Buffer</H1>
+
+<P>In buffering mode, the Sample Grabber stores a copy of every sample that it receives. To retrieve the buffer, call the <A HREF="isamplegrabbergetcurrentbuffer.htm"><B>ISampleGrabber::GetCurrentBuffer</B></A> method. This method fills an array of bytes allocated by the caller. To determine the required buffer size, call the method with a NULL pointer for the array:</P>
+
+<PRE class=syntax><CODE>long cbBuffer = 0;
+hr = pGrabber-&gt;GetCurrentBuffer(&amp;cbBuffer, NULL);
+char *pBuffer = new char[cbBuffer];
+if (!pBuffer) 
+{
+    return E_OUTOFMEMORY;
+}
+hr = pGrabber-&gt;GetCurrentBuffer(&amp;cbBuffer, 
+    reinterpret_cast&lt;long*&gt;(pBuffer));
+</CODE></PRE>
+
+<P>Use the <A HREF="isamplegrabbergetconnectedmediatype.htm"><B>ISampleGrabber::GetConnectedMediaType</B></A> method to find the format of the buffer. For example, if the buffer is an uncompressed video frame, the format is defined by a <A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A> structure. (The Sample Grabber does not support <A HREF="videoinfoheader2structure.htm"><B>VIDEOINFOHEADER2</B></A>.)</P>
+
+<PRE class=syntax><CODE>AM_MEDIA_TYPE mt;
+hr = pGrabber-&gt;GetConnectedMediaType(mt);
+VIDEOINFOHEADER *pVih;
+if (mt.formattype == FORMAT_VideoInfo) 
+    pVih = reinterpret_cast&lt;VIDEOINFOHEADER*&gt;(mt.pbFormat);
+else 
+    return VFW_E_INVALIDMEDIATYPE; // Something went wrong
+// pVih-&gt;bmiHeader is the BITMAPINFOHEADER for the frame.
+
+// Free the format block when you are done:
+FreeMediaType(mt);
+</CODE></PRE>
+
+</BODY>
+</HTML>

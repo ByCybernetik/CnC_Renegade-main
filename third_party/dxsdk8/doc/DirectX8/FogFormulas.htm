@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Fog Formulas</TITLE>
+<META NAME="MS-HAID" CONTENT="fog_formulas_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Rendering">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="fog_formulas_graphics"></A>Fog Formulas</H1>
+
+<devlang value="cpp">
+<P>C++ applications can control how fog affects the color of objects in a scene by changing how Microsoft&reg; Direct3D&reg; computes fog effects over distance. The <A HREF="../../../../../Reference/CPP/D3D/Enums/d3dfogmode.htm"><B>D3DFOGMODE</B></A> enumerated type contains members that identify the three fog formulas. All formulas calculate a fog factor as a function of distance, given parameters that your application sets.</P>
+</devlang>
+
+ 
+
+<p><B>D3DFOG_LINEAR</b></p>
+
+<P><IMG SRC="../../../../../../Art/fogliner.gif" ALT="" BORDER=0></P>
+
+
+
+<p>where</p>
+<ul>
+<li><I>start</I> is the distance at which fog effects begin.</li>
+<li><I>end</I> is the distance at which fog effects no longer increase.</li>
+<li><I>d</I> represents depth, or the distance from the viewpoint. For range based fog, the value for <I>d</I> is the distance between the camera position and a vertex. For non-range based fog, the value for <I>d</I> is the absolute value of the Z coordinate in camera space.</li>
+</ul>
+
+<P>Linear and exponential formulas are supported for both pixel fog and vertex fog.</p>
+
+<p><B>D3DFOG_EXP</B></p>
+
+<IMG SRC="../../../../../../Art/fogexp.gif" ALT="" BORDER=0><BR>
+
+<p>where</p>
+<ul>
+<li><I>e</I> is the base of natural logarithms. (approximately 2.71828)</li>
+<li><I>density</I> is an arbitrary fog density that can range from 0.0 to 1.0.</li>
+<li><I>d</I> represents depth, or the distance from the viewpoint, as stated earlier.</li>
+</ul>
+
+<p><B>D3DFOG_EXP2</B></p>
+
+<P><IMG SRC="../../../../../../Art/fogexp2.gif" ALT="" BORDER=0></P>
+
+<p>where</p>
+<ul>
+<li><I>e</I> is the base of natural logarithms as stated above.</li>
+<li><I>density</I> is an arbitrary fog density that can range from 0.0 to 1.0 as stated above.</li>
+<li><I>d</I> represents depth, or the distance from the viewpoint, as stated above.</li>
+</ul>
+
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The system stores the fog factor in the alpha component of the specular color for a vertex. If your application performs its own transformation and lighting, you can insert fog factor values manually, to be applied by the system during rendering.</P>
+
+<P>The following illustration graphs these formulas, using common values as in the formula parameters.</P>
+
+<P><IMG SRC="../../../../../../Art/foggraph.gif" ALT="" BORDER=0></P>
+
+<p>D3DFOG_LINEAR is 1.0 at <i>start</i> and 0.0 at <I>end</i>. It is not measured relative to the near or far planes.</p>
+
+<P>When Direct3D calculates fog effects, it uses the fog factor from one of the preceding equations in a blending formula, shown here.</P>
+
+<P><IMG SRC="../../../../../../Art/fogcalc.gif" ALT="" BORDER=0></P>
+
+<P>This formula effectively scales the color of the current polygon <I>C<SUB>i</SUB></I> by the fog factor <I>f</I>, and adds the product to the fog color <I>C<SUB>f</SUB></I>, scaled by the bitwise inverse of the fog factor. The resulting color value is a blend of the fog color and the original color, as a factor of distance. The formula applies to all devices supported in Microsoft DirectX&reg; 7.0 and later. For the legacy ramp device, the fog factor scales the diffuse and specular color components, clamped to the range of 0.0 and 1.0, inclusive. The fog factor typically starts at 1.0 for the near plane and decreases to 0.0 at the far plane.</P>
+
+</BODY>
+</HTML>

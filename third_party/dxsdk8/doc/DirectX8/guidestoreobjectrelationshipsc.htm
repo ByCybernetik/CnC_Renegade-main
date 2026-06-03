@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Guide Store Object Relationships (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="guidestoreobjectrelationshipsc"></A><SUP></SUP>Guide Store Object Relationships (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>Many objects in the Guide Store repository have an implicit relationship with one another. For example, programs are related to schedule entries. Every schedule entry is associated with a program, and a program may be associated with one or more schedule entries. </P>
+
+<P>Relationships are defined by metaproperties. In the case of schedule entries and programs, the relationship is defined by the standard <A HREF="guidestoremetapropertytypeobjectcpp.htm">MetaPropertyType</A> object named "Program" in the standard <A HREF="guidestoremetapropertysetobjectcpp.htm">MetaPropertySet</A> object named "ScheduleEntry". In the shorthand used throughout the Guide Store, this MetaPropertyType object is called "ScheduleEntry.Program", and it can be obtained by using the <A HREF="imetapropertysetsget_lookup.htm"><B>IMetaPropertySets::get_Lookup</B></A> method.</P>
+
+<P>There are two kinds of relationships: direct and inverse. The kind of relationship is determined by the way the data is added to the repository. If object B is added to the collection of objects that are directly related to object A, then object A is inversely related to object B. Nothing in the metaproperty itself defines the direction of the relationship. </P>
+
+<P>In the case of programs and schedule entries, the Program object is directly related to the ScheduleEntry object, and the ScheduleEntry object is inversely related to the Program object. </P>
+
+<P>The following function retrieves a collection of Program objects related to the ScheduleEntry object represented by <I>pEntry</I>. The retrieved collection normally contains a single item, because only one program can be scheduled at a time. </P>
+
+<PRE class=syntax><CODE>// Assume that g_pGuideStore is the IGuideStore interface of an open
+// Guide Store database.
+ 
+IPrograms* ProgramsFromEntry(IScheduleEntry *pEntry)
+{
+ // Get the MetaPropertyType for the relationship.
+ 
+  IMetaPropertyType* pMPType;
+  IMetaPropertySets* pMPSets;
+  g_pGuideStore-&gt;get_MetaPropertySets(&amp;pMPSets);
+  CComBSTR DescTitle= "ScheduleEntry.Program";
+  pMPSets-&gt;get_Lookup (DescTitle, &amp;pMPType);
+ 
+  // Get the collection of all programs.
+ 
+  IPrograms* pAllPrograms;
+  g_pGuideStore-&gt;get_Programs(&amp;pAllPrograms);
+ 
+  // Get the IObjects interface.
+ 
+  IObjects* pAllProgramsObj;
+  pAllPrograms-&gt;QueryInterface(__uuidof(IObjects), (void **) &amp;pAllProgramsObj);
+ 
+  // Find programs related to a schedule entry.
+ 
+  IObjects *pObjRelated;
+  IPrograms* pProgRelated;
+ 
+  pAllProgramsObj-&gt;get_ItemsRelatedToBy(pEntry, pMPType, &amp;pObjRelated);
+  pObjRelated-&gt;QueryInterface(__uuidof(IPrograms), 
+          (void **) &amp;pProgRelated);
+  return pProgRelated;
+  
+}
+</CODE></PRE>
+
+<P>Similarly, the following function retrieves a collection of ScheduleEntry objects inversely related to the given Program object.</P>
+
+<PRE class=syntax><CODE>IScheduleEntries* EntriesFromProgram(IProgram *pProg)
+{
+ // Get the MetaPropertyType for the relationship.
+  
+  IMetaPropertyType* pMPType;
+  IMetaPropertySets* pMPSets;
+  g_pGuideStore-&gt;get_MetaPropertySets(&amp;pMPSets);
+  CComBSTR DescTitle= "ScheduleEntry.Program";
+  pMPSets-&gt;get_Lookup (DescTitle, &amp;pMPType);
+
+  // Get the collection of all schedule entries.
+  
+  IScheduleEntries* pAllScheduleEntries;
+  g_pGuideStore-&gt;get_ScheduleEntries(&amp;pAllScheduleEntries);
+  
+  // Get the IObjects interface.
+  
+  IObjects* pAllScheduleEntriesObj;
+  pAllScheduleEntries-&gt;QueryInterface(__uuidof(IObjects), 
+          (void **) &amp;pAllScheduleEntriesObj);
+    
+  // Find ScheduleEntries related to a Program.
+
+  IObjects *pObjRelated;
+  IScheduleEntries* pEntriesRelated;
+
+  pAllScheduleEntriesObj-&gt;get_ItemsInverseRelatedToBy(
+          pProg, pMPType, &amp;pObjRelated);
+  pObjRelated-&gt;QueryInterface(__uuidof(IScheduleEntries), 
+          (void **) &amp;pEntriesRelated);
+  return pEntriesRelated;
+  
+}
+</CODE></PRE>
+
+<P>These examples are solely for the purpose of illustration and are not very useful. For standard relationships, you can retrieve related objects more easily by using methods such as <A HREF="ischeduleentryget_program.htm"><B>IScheduleEntry::get_Program</B></A>. Relationships are of more interest for custom objects. For example, you might create a Person object type representing an artist, and define relationships between persons and programs by metaproperties such as "Role.Actor" and "Role.Director". Given a Person object that has been added to the database, you could establish a direct relationship between this artist and a Program object as follows:
+
+<OL>
+	<LI>Create a MetaPropertyType object that defines the relationship, and add this to the database. For example, this could be "Role.Actor". You can create this object, or obtain it if it already exists, by using <B>IMetaPropertySets::get_Lookup</B>, as in the previous example.</LI>
+
+	<LI>Obtain the <A HREF="iprogramsinterface.htm"><B>IPrograms</B></A> interface to the collection of all Program objects in the database by using <A HREF="iguidestoreget_programs.htm"><B>IGuideStore::get_Programs</B></A>. </LI>
+
+	<LI>Obtain the <A HREF="iobjectsinterface.htm"><B>IObjects</B></A> interface by using <B>IPrograms::QueryInterface</B>.</LI>
+
+	<LI>Using the <B>IObjects</B> interface obtained in the previous step, obtain a collection of all programs that have the specified relationship to the Person object, by passing the <B>IUnknown </B>interfaces of the MetaPropertyType and Person objects to <A HREF="iobjectsget_itemsrelatedtoby.htm"><B>IObjects::get_ItemsRelatedToBy</B></A>. This collection might be empty, but that doesn't matter.</LI>
+
+	<LI>Use <A HREF="iobjectsaddat.htm"><B>IObjects::AddAt</B></A> to add the Program object to the collection of related objects. This establishes the relationship between the program and the actor, and also establishes an inverse relationship between the actor and the program.
+<P class=atl><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;You cannot establish an inverse relationship in any other way. Attempting to add an item to a collection returned by <A HREF="iobjectsget_itemsinverserelatedtoby.htm"><B>IObjects::get_ItemsInverseRelatedToBy</B></A> results in an error.</p></LI>
+</OL>
+
+</BODY>
+</HTML>

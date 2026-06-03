@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Responding to Tune Requests</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="respondingtotunerequests"></A><SUP></SUP>Responding to Tune Requests</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>Whenever a new tune request becomes active, the Video Control notifies the CA Manager, which notifies all of the policies. At that point, any policy can impose a denial and block the request. The client application should provide the user with a list of tolls, so that the user can select which tolls he or she wants to pay. To unblock a request, the user must resolve every denial. This prevents one policy from overriding another; for example, paying a viewing fee does not override a parental rating.</P>
+
+<P>The CA Manager fires events whenever there is a change in the conditional access state; for example, whenever a policy denies a request or adds a toll. The application should listen for these events so that it can respond appropriately.</P>
+
+<P class=blue><B>Multiple Tolls</B></P>
+
+<P>There might be more than one way to resolve a particular denial. For example, a station might offer both a subscription rate and a one-time viewing fee. If so, the policy creates two separate tolls, and the user can resolve the denial by paying either toll. On the other hand, a policy is not required to provide any tolls. A denial with no tolls is called an <I>absolute</I> denial, and cannot be removed by the user.</P>
+
+<P class=blue><B>Transient Denials</B></P>
+
+<P>When a policy first receives a tune request, it might not have all the information that it needs to make a decision. For example, a parental policy needs the program’s content rating, which is embedded in a program stream. Until the program starts, the policy cannot determine whether to block the request. In that case, the policy can create a <I>transient</I> denial. </P>
+
+<P>The application should disregard a transient denial; that is, it should not block the user, although it might display information about the denial. Later, the policy will either remove the denial or change its state to <I>denied</I>. Both actions trigger events, so the application can respond appropriately. </P>
+
+<P class=blue><B>Paid Tolls</B></P>
+
+<P>The CA Manager stores a collection of paid tolls. These enable the user to review his or her payment history. There might also be situations when a user requests a refund for a paid toll. The toll (or the owning policy) decides whether to grant the refund, and implements the refund mechanism. The details will depend on the type of the policy, the payment method, and so forth.</P>
+
+</BODY>
+</HTML>

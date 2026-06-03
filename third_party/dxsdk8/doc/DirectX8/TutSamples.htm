@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Sample Function 1: DI_Init</TITLE>
+<META NAME="MS-HAID" CONTENT="sample_function_1_di_init_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="sample_function_1_di_init_dinput"></A>Sample Function 1: DI_Init</H3>
+
+<P>This application-defined sample function creates a Microsoft® DirectInput® object, initializes it, and retrieves the necessary interface pointers, assigning them to global variables. When initialization is complete, it acquires the device.</P>
+
+<P>If any part of the initialization fails, this function calls the <B>DI_Term</B> application-defined sample function to deallocate DirectInput objects and interface pointers in preparation for terminating the program. See <A HREF="#sample_function_2_di_term_dinput">Sample Function 2: DI_Term</A>.</P>
+
+<P>In addition to creating the DirectInput object, the <B>DI_Init</B> function performs the tasks discussed in the following tutorial steps.
+
+<UL>
+	<LI><A HREF="Step2CreatingKeyboardDevice.htm">Step 2: Creating the DirectInput Keyboard Device</A> </LI>
+
+	<LI><A HREF="Step3SettingKeyboardFormat.htm">Step 3: Setting the Keyboard Data Format</A> </LI>
+
+	<LI><A HREF="Step4SetKeyboardBehavior.htm">Step 4: Setting the Keyboard Behavior</A> </LI>
+
+	<LI><A HREF="Step5AccessTheKeyboard.htm">Step 5: Gaining Access to the Keyboard</A> </LI>
+</UL>
+
+<P>The following is the <B>DI_Init</B> function.</P>
+
+<PRE>/* The following variables are presumed to be initialized:
+HINSTANCE             g_hinst;    // application instance
+HWND                  g_hwndMain; // application window
+*/
+ 
+LPDIRECTINPUT8        g_lpDI; 
+LPDIRECTINPUTDEVICE8  g_lpDIDevice; 
+ 
+BOOL WINAPI DI_Init() 
+{ 
+    HRESULT hr; 
+ 
+    // Create the DirectInput object. 
+    hr = DirectInput8Create(g_hinst, DIRECTINPUT_VERSION, 
+                            IID_IDirectInput8, (void**)&amp;g_lpDI, NULL); 
+ 
+    if FAILED(hr) return FALSE; 
+ 
+    // Retrieve a pointer to an IDirectInputDevice8 interface 
+    hr = g_lpDI-&gt;CreateDevice(GUID_SysKeyboard, &amp;g_lpDIDevice, NULL); 
+ 
+    if FAILED(hr) 
+    { 
+        DI_Term(); 
+        return FALSE; 
+    } 
+ 
+    // Now that you have an IDirectInputDevice8 interface, get 
+    // it ready to use. 
+ 
+    // Set the data format using the predefined keyboard data 
+    // format provided by the DirectInput object for keyboards. 
+    
+    hr = g_lpDIDevice-&gt;SetDataFormat(&amp;c_dfDIKeyboard); 
+ 
+    if FAILED(hr) 
+    { 
+        DI_Term(); 
+        return FALSE; 
+    } 
+ 
+    // Set the cooperative level 
+    hr = g_lpDIDevice-&gt;SetCooperativeLevel(g_hwndMain, 
+                             DISCL_FOREGROUND | DISCL_NONEXCLUSIVE); 
+    if FAILED(hr) 
+    { 
+        DI_Term(); 
+        return FALSE; 
+    } 
+ 
+    // Get access to the input device. 
+    hr = g_lpDIDevice-&gt;Acquire(); 
+    if FAILED(hr) 
+    { 
+        DI_Term(); 
+        return FALSE; 
+    } 
+ 
+    return TRUE; 
+}</PRE>
+
+<H3><A NAME="sample_function_2_di_term_dinput"></A>Sample Function 2: DI_Term</H3>
+
+<P>This application-defined sample function deallocates existing Microsoft® DirectInput® interface pointers in preparation for program shutdown or in the event of a failure to properly initialize a device.</P>
+
+<PRE>/* The following variables are presumed initialized:
+LPDIRECTINPUT8        g_lpDI; 
+LPDIRECTINPUTDEVICE8  g_lpDIDevice; 
+*/
+ 
+void WINAPI DI_Term() 
+{ 
+    if (g_lpDI) 
+    { 
+        if (g_lpDIDevice) 
+        { 
+        // Always unacquire device before calling Release(). 
+            g_lpDIDevice-&gt;Unacquire(); 
+            g_lpDIDevice-&gt;Release();
+            g_lpDIDevice = NULL; 
+        } 
+        g_lpDI-&gt;Release();
+        g_lpDI = NULL; 
+    } 
+} 
+ </PRE>
+
+<P>For additional DirectInput tutorials, see <A HREF="../DirectinputCCTutorials.htm">DirectInput C/C++ Tutorials</A>.</P>
+
+</BODY>
+</HTML>

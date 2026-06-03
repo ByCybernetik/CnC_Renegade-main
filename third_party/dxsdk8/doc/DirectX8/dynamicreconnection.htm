@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Dynamic Reconnection</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dynamicreconnection"></A><SUP></SUP>Dynamic Reconnection</H1>
+
+<P>Dynamic reconnection is a change to the topology of the graph. In order not to lose data, an application or filter that initiates dynamic reconnection must be careful about the sequence of events. The section of the graph being reconfigured must not have any media data flowing through it. For example, suppose that an application dynamically replaces Filter 2 in the following filter graph.</P>
+
+<P><IMG SRC="dyngraph.gif" ALT="Dynamic graph-building diagram " BORDER=0></P>
+
+<P>To safely remove this filter and reconnect the graph, the application must perform the following steps:
+
+<OL>
+	<LI>Block the data flow on Pin A.</LI>
+
+	<LI>Push pending data through the filter graph, from Pin B to Pin D.</LI>
+
+	<LI>Reconfigure the graph by removing Filter 2 and inserting a new filter.</LI>
+
+	<LI>Unblock pin A so that data starts flowing again.</LI>
+</OL>
+
+<P>Three interfaces support these operations:
+
+<UL type=disc>
+	<LI><A HREF="ipinflowcontrolinterface.htm"><B>IPinFlowControl</B></A> on the upstream output pin (pin A).</LI>
+
+	<LI><A HREF="ipinconnectioninterface.htm"><B>IPinConnection</B></A> on the downstream input pin (pin D).</LI>
+
+	<LI><A HREF="igraphconfiginterface.htm"><B>IGraphConfig</B></A> on the filter graph manager.</LI>
+</UL>
+
+<P>The following sections describe the process in greater detail:
+
+<UL type=disc>
+	<LI><A HREF="#blockingthedataflow">Blocking the Data Flow</A></LI>
+
+	<LI><A HREF="#pushingdatathroughthegraph">Pushing Data Through the Graph</A></LI>
+
+	<LI><A HREF="#reconfiguringthegraph">Reconfiguring the Graph</A></LI>
+
+	<LI><A HREF="#examplecode">Example Code</A></LI>
+</UL>
+
+
+
+<H3><A NAME="blockingthedataflow"></A>Blocking the Data Flow</H3>
+
+<P>To block the data flow, call <A HREF="ipinflowcontrolblock.htm"><B>IPinFlowControl::Block</B></A> on the upstream output pin (pin A). You can call this method either asynchronously or synchronously.</P>
+
+<P><B>Asynchronously:</B> Call the <B>CreateEvent</B> function to create an event object and pass the event handle to the <B>Block</B> method. The method returns immediately, and the pin signals the event when the operation has completed. Call a wait function such as <B>WaitForSingleObject</B> to wait for the event, as shown in the following code:</P>
+
+<PRE class=syntax><CODE>HANDLE hEvent = CreateEvent(NULL, FALSE, FALSE, NULL);
+pFlowControl-&gt;Block(AM_PIN_FLOW_CONTROL_BLOCK, hEvent); 
+WaitForSingleObject(hEvent, dwMilliseconds);
+</CODE></PRE>
+
+<P><B>Synchronously:</B> Pass NULL instead of an event handle. The method does not return until the operation completes. This might not happen until the pin is ready to deliver a sample; and if the filter is paused, the method might block indefinitely. Therefore, do not call <B>Block</B> synchronously from your main application thread.</P>
+
+<P>After the graph is reconfigured, unblock the data flow by calling <B>IPinFlowControl::Block</B> with a value of zero for the first parameter.</P>
+
+<P>If an upstream filter initiates the reconnection, it might be able to control the data flow internally, rather than by calling <B>IPinFlowControl::Block</B>.</P>
+
+
+
+<H3><A NAME="pushingdatathroughthegraph"></A>Pushing Data Through the Graph</H3>
+
+<P>By default, the filter graph manager automatically pushes data through the graph when you call the <A HREF="igraphconfigreconnect.htm"><B>IGraphConfig::Reconnect</B></A> method, which is described in the next section. However, if you do not use this method&#0151;for example, if you use the <A HREF="igraphconfigreconfigure.htm"><B>IGraphConfig::Reconfigure</B></A> method&#0151;you must handle this operation yourself. In any case, it is useful to understand the process.</P>
+
+<P>To push the data through the graph, perform the following steps:
+
+<OL>
+	<LI>Call <A HREF="ipinconnectionnotifyendofstream.htm"><B>IPinConnection::NotifyEndOfStream</B></A> on the downstream input pin (pin D). This method requests notification from the pin when the next end-of-stream condition occurs. The pin will notify the caller by signaling an event.</LI>
+
+	<LI>Call <A HREF="ipinendofstream.htm"><B>IPin::EndOfStream</B></A> on the input pin immediately connected to the upstream output pin (pin B). As the remaining data travels downstream through any intermediate filters, those filters propagate the end-of-stream notification. In this example, the only intermediate filter is Filter 2.</LI>
+
+	<LI>Wait for the event. When the downstream input pin (pin D) receives the end-of-stream notification, it signals the event. At this point, there is no more pending data and it is safe for the caller to reconfigure the graph.</LI>
+</OL>
+
+
+
+<H3><A NAME="reconfiguringthegraph"></A>Reconfiguring the Graph</H3>
+
+<P>To reconfigure the graph, call the <A HREF="igraphconfigreconnect.htm"><B>IGraphConfig::Reconnect</B></A> method. This method performs the following actions:
+
+<UL type=disc>
+	<LI>Stops intermediate filters and removes them from the graph.</LI>
+
+	<LI>Adds new intermediate filters, connecting their input and output pins.</LI>
+
+	<LI>Starts the new filters.</LI>
+</UL>
+
+<P>If the <B>IGraphConfig::Reconnect</B> method is not suitable for some reason, you can reconfigure the graph in a callback method. Implement the <A HREF="igraphconfigcallbackinterface.htm"><B>IGraphConfigCallback</B></A> interface, and then call the <A HREF="igraphconfigreconfigure.htm"><B>IGraphConfig::Reconfigure</B></A> method, which calls your callback method. In that case, you are responsible for pushing the data through the filter graph. Call the <A HREF="igraphconfigpushthroughdata.htm"><B>IGraphConfig::PushThroughData</B></A> method.</P>
+
+
+
+<H3><A NAME="examplecode"></A>Example Code</H3>
+
+<P>The following example shows an outline of how an application might insert an effect filter, pointed to by the variable pFX, between a source filter and a renderer filter. Other scenarios are possible, and the <B>IGraphConfig::Reconnect</B> method takes several parameters that control its behavior. See the <A HREF="igraphconfiginterface.htm"><B>IGraphConfig</B></A> reference for more information.</P>
+
+<PRE class=syntax><CODE>// Assume the graph is running.
+    IGraphConfig *pConfig;
+    pGraph-&gt;QueryInterface(IID_IGraphConfig, (void **)&amp;pConfig);
+    // Block the data flow.
+    IPinFlowControl *pFlowControl;
+    pOutPin-&gt;QueryInterface(IID_IPinFlowControl, (void **)&amp;pFlowControl);
+    pFlowControl-&gt;Block(AM_PIN_FLOW_CONTROL_BLOCK, NULL); 
+    // Reconfigure the graph.
+    pGraph-&gt;AddFilter(pFX, L"Effect Filter");
+    pConfig-&gt;Reconnect(
+            pOutPin,    // Start from this output pin.
+            NULL,       // Search downstream for a suitable input pin.
+            NULL,       // First connection is unspecified.
+            pFX,        // Use this filter.
+            NULL, 
+            0);     
+    pFlowControl-&gt;Block(0, NULL);   // Unblock the data flow.
+</CODE></PRE>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>pOutPin is assumed to be a pointer to an output pin on the source filter. For information on retrieving pointers to pins on a filter, see <A HREF="enumeratingpins.htm">Enumerating Pins</A>.</P>
+
+<P>If dynamic reconnection is performed by a filter, rather than an application, there are potential threading issues. Specifically, if another process tries to stop the filter, it can deadlock while the graph waits for the filter to stop, and the filter waits for data to be pushed through the graph. To prevent this situation, some methods described previously take a handle to an event, which the filter should signal if it receives a call to its <A HREF="imediafilterstop.htm"><B>IMediaFilter::Stop</B></A> method. For more information, see <A HREF="igraphconfiginterface.htm"><B>IGraphConfig</B></A> and <A HREF="ipinconnectioninterface.htm"><B>IPinConnection</B></A>.</P>
+
+</BODY>
+</HTML>

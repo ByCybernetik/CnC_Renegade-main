@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaObject Methods</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="imediaobjectmethods"></A><SUP></SUP>IMediaObject Methods</H3>
+
+<P>In the <B>IMediaObjectImpl</B> class, most of the <B>IMediaObject</B> methods are wrappers that call an internal version of the same method. The derived class must implement the internal versions, which have the prefix <B>Internal-</B>. For a list of methods the derived class must implement, see <A HREF="usingthedmobaseclass.htm">Using the DMO Base Class</A>. </P>
+
+<P>The following remarks give details about some of the implementations.</P>
+
+<P class=dt><B>AllocateStreamingResources</B></P>
+
+<P class=indent>The template keeps a private flag that indicates whether this method has been called. If the method is called when the flag is already TRUE, it returns S_OK without calling the <B>InternalAllocateStreamingResources</B> method. The <B>FreeStreamingResources</B> method resets the flag to FALSE.</P>
+
+<P class=dt><B>DMOLock</B></P>
+
+<P class=indent>This method implements the <A HREF="imediaobjectlock.htm"><B>IMediaObject::Lock</B></A> method. It calls <A HREF="_derived_lock.htm"><B>_DERIVED_::Lock</B></A> if the parameter is TRUE or <A HREF="_derived_unlock.htm"><B>_DERIVED_::Unlock</B></A> if the parameter is FALSE. The derived class must implement these methods.</P>
+
+<P class=indent>To avoid name conflicts with ATL, the base class renames the <B>IMediaObject::Lock</B> method to <B>DMOLock</B>. When you build the derived class, define FIX_LOCK_NAME before you include the DMO header file. This directive causes the preprocessor to substitute DMOLock for Lock in the declaration of the <B>IMediaObject</B> interface. Applications can still invoke the method using the name Lock, because the vtable order does not change.</P>
+
+<P class=dt><B>Flush</B></P>
+
+<P class=indent>The template keeps a private flag that indicates the object's flushed state. The <B>Flush</B> method sets the flag to TRUE, and the <B>ProcessInput</B> method resets it to FALSE. If <B>Flush</B> is called when the flag is already TRUE, the method returns S_OK without calling the <B>InternalFlush</B> method.</P>
+
+<P class=dt><B>GetInputSizeInfo</B>, <B>GetOutputSizeInfo</B></P>
+
+<P class=indent>These methods return DMO_E_TYPE_NOT_SET unless all of the non-optional streams have media types. Therefore, in the derived class, the internal methods can assume that all of the non-optional streams have media types.</P>
+
+<P class=dt><B>GetInputStatus</B></P>
+
+<P class=indent>This method calls the <A HREF="_derived_internalacceptinginput.htm"><B>InternalAcceptingInput</B></A> method, which the derived class must implement. The <B>InternalAcceptingInput</B> method returns S_OK if the specified input stream can accept input. Otherwise, it returns S_FALSE. </P>
+
+<P class=indent>Unless all of the non-optional streams have media types, the <B>GetInputStatus</B> method returns DMO_E_TYPE_NOT_SET. Therefore, the implementation of <B>InternalAcceptingInput</B> does not have to check for this condition.</P>
+
+<P class=dt><B>ProcessInput</B></P>
+
+<P class=indent>Before this method calls <B>InternalProcessInput</B>, it calls <B>AllocateStreamingResources</B> and <A HREF="_derived_internalacceptinginput.htm"><B>InternalAcceptingInput</B></A>. Therefore, the implementation of <B>InternalProcessInput</B> can assume the following:
+
+<UL type=disc>
+	<LI>All resources have been allocated.</LI>
+
+	<LI>The input stream can accept data.</LI>
+</UL>
+
+<P class=dt><B>ProcessOutput</B></P>
+
+<P class=indent>Before this method calls <B>InternalProcessOutput</B>, it calls <B>AllocateStreamingResources</B>. Therefore, the implementation of <B>InternalProcessOutput</B> can assume that all resources have been allocated.</P>
+
+<P class=dt><B>SetInputType</B></P>
+
+<P class=indent>This method tests, sets, or clears the media type on an input stream. It calls the <A HREF="_derived_internalcheckinputtype.htm"><B>InternalCheckInputType</B></A> method, which the derived class must implement. The <B>InternalCheckInputType</B> method returns S_OK if the media type is acceptable, or an error code otherwise. The <B>SetInputType</B> method implements the rest of the functionality.</P>
+
+<P class=indent>This method does not allocate any resources. When the DMO switches to a streaming state, it calls the <B>AllocateStreamingResources</B> method. The derived class should use the <B>InternalAllocateStreamingResources</B> method to allocate any resources that it needs, such as memory buffers.</P>
+
+<P class=dt><B>SetOutputType</B></P>
+
+<P class=indent>This method tests, sets, or clears the media type on an output stream. It calls the <A HREF="_derived_internalcheckoutputtype.htm"><B>InternalCheckOutputType</B></A> method, which the derived class must implement. The <B>InternalCheckOutputType</B> method returns S_OK if the media type is acceptable, or an error code otherwise. The <B>SetOutputType</B> method implements the rest of the functionality.</P>
+
+<P class=indent>This method does not allocate any resources. When the DMO switches to a streaming state, it calls the <B>AllocateStreamingResources</B> method. The derived class should use the <B>InternalAllocateStreamingResources</B> method to allocate any resources that it needs, such as memory buffers.</P>
+
+</BODY>
+</HTML>

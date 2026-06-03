@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Loading Effects from a File</TITLE>
+<META NAME="MS-HAID" CONTENT="loading_effects_from_a_file_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="force feedback [DirectInput], loading effects">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="loading_effects_from_a_file_dinput"></A>Loading Effects from a File</H3>
+
+<devlang value="cpp">
+<P>Using the <A HREF="../../Tips/ProgrammingTipsTools.htm#force_editor_dinput">Force Editor</A> supplied with the Microsoft® DirectX® SDK, or another application that uses the same file format, you can design effects and save them in a file. You can then use these effects in any application by loading them at run time. </P>
+
+<P>To load effects, call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffectsinfile.htm"><B>IDirectInputDevice8::EnumEffectsInFile</B></A> method. By default, the enumeration is limited to the standard Microsoft DirectInput® effects, but you can enumerate other effects by setting the DIFEF_INCLUDENONSTANDARD flag. By setting the DIFEF_MODIFYIFNEEDED flag, you can also instruct DirectInput to modify the parameters of effects, if necessary, so that they work on the device. (For example, an effect authored for two axes can be made to work on a single-axis steering wheel.)</P>
+
+<P>In the following code example, the first three standard effects are loaded from a file and created as DirectInputEffect objects. </P>
+
+<PRE>// g_lpdid is a valid IDirectInputDevice8 pointer to a 
+// force feedback device. 
+
+// The array of effect pointers is declared globally. 
+LPDIRECTINPUTEFFECT pEff[3];
+.
+.
+.
+g_lpdid-&gt;EnumEffectsInFile("FEdit1.ffe", 
+                            EnumEffectsInFileProc,
+                            NULL, 
+                            DIFEF_MODIFYIFNEEDED);
+.
+.
+.
+</PRE>
+
+<P>The following callback function is called once for each effect in the file or until it returns DIENUM_STOP. Note that because the DIFEF_MODIFYIFNEEDED flag was passed, the effect parameters may have been modified in <I>lpdife-&gt;lpDiEffect</I>. The callback creates the effect with these modified parameters.</P>
+
+<PRE>BOOL CALLBACK EnumEffectsInFileProc(LPCDIFILEEFFECT lpdife, 
+        LPVOID pvRef)
+ 
+{
+    HRESULT     hr;
+    static int  i;
+ 
+ 
+    hr = g_lpdid-&gt;CreateEffect(lpdife-&gt;GuidEffect, 
+                               lpdife-&gt;lpDiEffect,
+                               &amp;pEff[i], 
+                               NULL);
+    if (FAILED(hr))
+    {
+        // Error handling
+    }
+    if (++i &gt; 2) return DIENUM_STOP;
+    else return DIENUM_CONTINUE;
+}
+</PRE>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

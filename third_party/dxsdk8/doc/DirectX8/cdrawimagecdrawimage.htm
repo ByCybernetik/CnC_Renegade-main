@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CDrawImage::CDrawImage</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cdrawimagecdrawimage"></A><SUP></SUP>CDrawImage::CDrawImage</H3>
+
+<P>Constructor method. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>CDrawImage(
+</B>    <B>CBaseWindow</B> <I>*pBaseWindow</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pBaseWindow </I></P>
+
+<P class=indent>Pointer to the window where drawing will occur. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>No return value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This class handles drawing of images through GDI. It works closely in conjunction with the <A HREF="cimageallocatorclass.htm"><B>CImageAllocator</B></A> and <A HREF="cbasewindowclass.htm"><B>CBaseWindow</B></A> classes. It must know about the <B>CImageAllocator</B> class, because the draw code provides a faster drawing implementation if the buffers it is handed are created through the Microsoft® Win32® <B>CreateDIBSection</B> function. The image allocator creates this type of sample. It is told whether the buffers are allocated by a <B>CImageAllocator</B> object (or derived class) through the <A HREF="cdrawimagenotifyallocator.htm"><B>CDrawImage::NotifyAllocator</B></A> member function. </P>
+
+<P>If the buffers used to draw are not allocated by a compatible allocator, it will draw using the Win32 <B>SetDIBitsToDevice</B> family of APIs. The <A HREF="cbasewindowclass.htm"><B>CBaseWindow</B></A> class retrieves the window handle where the images are to be drawn. The device contexts that the drawing code should use are passed in through the <A HREF="cdrawimagesetdrawcontext.htm"><B>CDrawImage::SetDrawContext</B></A> member function. </P>
+
+<P>The <A HREF="cimageallocatorclass.htm"><B>CImageAllocator</B></A>, <A HREF="cimagesampleclass.htm"><B>CImageSample</B></A>, and <A HREF="cdrawimageclass.htm"><B>CDrawImage</B></A> classes are all tightly associated. The buffers that the image allocator creates are made using the Win32 <B>CreateDIBSection</B> function. The allocator then creates its own samples (based on the <B>CImageSample</B> class). The image samples are initialized with the buffer pointer and its length. The sample is also passed in a structure (a <A HREF="dibdatastructure.htm"><B>DIBDATA</B></A> structure) that holds a number of pieces of information obtained from the <B>CreateDIBSection</B> function. </P>
+
+<P>These samples can then be passed to the draw object. The draw object knows the private format of the samples, and how to get the <A HREF="dibdatastructure.htm"><B>DIBDATA</B></A> structure back from them. After the draw object has obtained that information, it can pass a bitmap handle, stored in the <B>DIBDATA</B> structure, down into GDI when it draws the image that the sample contains. By using the bitmap handle from the sample in the drawing, rather than just the buffer pointer (which is the alternative if the sample is not a <A HREF="cimagesampleclass.htm"><B>CImageSample</B></A>), it gets a modest performance improvement. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cdrawimageclass.htm"><B>CDrawImage</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

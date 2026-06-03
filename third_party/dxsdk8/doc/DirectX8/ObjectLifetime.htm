@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Managing a COM Object's Lifetime</TITLE>
+<META NAME="MS-HAID" CONTENT="managing_a_com_object_s_lifetime_dxintro"></META>
+<META NAME="MS-HKWD" CONTENT="Programming with CPP">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<devlang value="cpp">
+<H3><A NAME="managing_a_com_object_s_lifetime_dxintro"></A>Managing a COM Object's Lifetime</H3>
+
+<P>When an object is created, the system allocates the necessary memory resources. When an object is no longer needed, it should be destroyed. The system can use that memory for other purposes. With C++ objects, you can control the object's lifetime directly with the <I>new</I> and <I>delete</I> operators. COM does not enable you to create or destroy objects directly. The reason for this practice is that the same object may be used by more than one application. If one of those applications were to destroy the object, the other applications would probably fail. Instead COM uses a system of <I>reference counting</I>, to control an object's lifetime.</P>
+
+<P>An object's reference count is the number of times one of its interfaces has been requested. Each time an interface is requested, the reference count is incremented. An application <I>releases </I>an interface when that interface is no longer needed, decrementing the reference count. As long as the reference count is greater than zero, the object remains in memory. When the reference count reaches zero, the object destroys itself. You don't need to know anything about the reference count of an object. As long as you obtain and release an object's interfaces properly, the object will have the appropriate lifetime.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Properly handling reference counting is a crucial part of COM programming. Failure to do so can easily create a memory leak. One of the most common mistakes that COM programmers make is failing to release an interface. When this happens, the reference count will never reach zero, and the object will remain in memory indefinitely. </P>
+
+<H4>Incrementing and Decrementing the Reference Count</H4>
+
+<P>Whenever you obtain a new interface pointer, the reference count must be incremented by a call to <A HREF="iunknown_addref.htm"><B>IUnknown::AddRef</B></A>. However, your application does not usually need to call this method. If you obtain an interface pointer by calling an object creation method, or by calling <A HREF="iunknown_queryinterface.htm"><B>IUnknown::QueryInterface</B></A>, the object will automatically increment the reference count. However, if you create an interface pointer in some other way, such as copying an existing pointer, you must explicitly call <B>IUnknown::AddRef</B>. Otherwise, when you release the original interface pointer, the object may be destroyed even though you may still need to use the copy of the pointer.</P>
+
+<P>You must release all interface pointers, regardless of whether you or the object incremented the reference count. When you no longer need an interface pointer, call <A HREF="iunknown_release.htm"><B>IUnknown::Release</B></A> to decrement the reference count. A common practice is to initialize all interface pointers to NULL, and set them back to NULL when they are released. That allows you to test all interface pointers in your cleanup code. Those that are non-NULL are still active and must be released before you terminate the application.</P>
+
+<P>The following code fragment extends the sample discussed in <A HREF="UsingComIfaces.htm#requesting_additional_interfaces_dxintro">Using COM Interfaces</A> to illustrate how to handle reference counting.</P>
+
+<PRE>IDirectSoundBuffer8* pDSBPrimary = NULL;
+IDirectSound3DListener8* pDSListener = NULL;
+IDirectSound3DListener8* pDSListener2 = NULL;
+...
+//Create the object and obtain an additional interface.
+//The object increments the reference count.
+if(FAILED(hr = g_pDS-&gt;CreateSoundBuffer( &amp;dsbd, &amp;pDSBPrimary, NULL )))
+  return hr;
+
+if(FAILED(hr=pDSBPrimary-&gt;QueryInterface(IID_IDirectSound3DListener8,
+                                           (LPVOID *)&amp;pDSListener)))
+  return hr;
+
+//Make a copy of the IDirectSound3DListener8 interface pointer.
+//Call AddRef to increment the reference count and to ensure that
+//the object is not destroyed prematurely
+pDSListener2 = pDSListener;
+pDSListener2-&gt;AddRef();
+...
+//Cleanup code. Check to see if the pointers are still active.
+//If they are, call Release to release the interface.
+if(pDSBPrimary != NULL)
+{
+  pDSBPrimary-&gt;Release();
+  pDSBPrimary = NULL;
+}
+if(pDSListener != NULL)
+{
+  pDSListener-&gt;Release();
+  pDSListener = NULL;
+}
+if(pDSListener2 != NULL)
+{
+  pDSListener2-&gt;Release();
+  pDSListener2 = NULL;
+}
+</PRE>
+</devlang>
+</BODY>
+</HTML>

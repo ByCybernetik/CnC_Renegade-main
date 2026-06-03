@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>LobbyClient</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_lobbyclient_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="samples (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="_dx_lobbyclient_dplay"></A>LobbyClient</H2>
+<P>LobbyClient is a simple lobby client application. It displays all registered Microsoft&reg; DirectPlay&reg; applications on the local system. It enables the user to launch one or more of these applications using a chosen service provider. A launched lobbied application can be told to either join or host a game.
+
+<h3>Path</h3>
+
+<P>Source: (SDK root)\Samples\Multimedia\DirectPlay\LobbyClient </P>
+<p>Executable: (SDK root)\Samples\Multimedia\DirectPlay\Bin</p>
+
+<h3>User's Guide</h3>
+<p>The LobbyClient sample displays a dialog box that allows you to choose launch parameters before starting the application by clicking <b>Launch App</b>.  The <b>Active Connections</b> list will display the handle to all current lobbied applications.  Clicking <b>Send Message</b> will send a lobby message to the lobbied application.  This done mainly for demonstration purposes.  A more complex lobby client might want to use this functionality in a more meaningful way by passing a message to which the lobbied application responds.</p>
+  
+
+<h3>Programming Notes</h3>
+
+<p>The <b>InitDirectPlay()</b> function does the following:
+<ol>
+         <li>Initialize COM with <b>CoInitialize()</b>.</li>
+         <li>Create an <b>IDirectPlay8Peer</b> object with <b>CoCreateInstance()</b>.</li>
+        <li>Call <b>IDirectPlay8Peer::Initialize</b> to tell the interface about our 
+           message handler.</li>
+         <li>Create an <b>IDirectPlay8LobbyClient</b> object with <b>CoCreateInstance()</b>.</li>
+         <li>Call <b>IDirectPlay8LobbyClient::Initialize</b> to tell the interface 
+           about our lobby message handler.</li>
+        </ol>
+
+ <p>The <b>OnInitDialog()</b> function does the following:
+ <ol>
+        <li>Enumerate the registered lobbied applications and display them
+           in the list box.  See <b>EnumRegisteredApplications()</b>.</li>
+         <li>Enumerate the DirectPlay service providers and display them
+           in the list box.  See <b>EnumServiceProviders()</b>.</li>
+         <li>Whenever a new service provider is selected (and upon initialization), 
+           enumerate the service provider's adapters.  See <b>EnumAdapters()</b>.</li>
+</ol>
+<P>When <b>Launch App</b> is clicked, the <b>LaunchApp()</b> function does the following:
+<ol>
+         <li>Fill out a <B>DPL_CONNECT_INFO</B> structure.  This is complex
+           because it contains the host and device addresses as well as
+           the DPN_APPLICATION_DESC. See <b>LaunchApp()</b> and 
+           <b>AllocAndInitConnectSettings()</b>.</li>
+        <li>Call <b>IDirectPlay8LobbyClient::ConnectApplication()</b> passing in
+           the DPL_CONNECT_INFO structure.</li>
+        <li>Free the <B>DPL_CONNECT_INFO</B> structure. This is complex because this 
+           structure has a number of DirectPlay addresses. See <b>FreeConnectSettings()</b>.</li>
+ </ol>       
+<P>The <b>DirectPlayLobbyMessageHandler()</b> function can handle the following messages:</p>
+<p>
+
+<table border="1" cellpadding="7">
+		<tr><td>DPL_MSGID_DISCONNECT</td>
+            <td>The lobbied application was disconnected. The <i>pDisconnectMsg</i>&ndash;&gt;<i>hDisconnectId</i> parameter will contain the handle of the 
+            lobbied application that was disconnected and the
+            <i>pDisconnectMsg</i>&ndash;&gt;<i>hrReason</i> parameter will contain the reason.  This
+            sample pops up a message box.</td></tr>
+			
+       <tr><td>DPL_MSGID_RECEIVE</td>
+            <td>The lobbied application sent the client data.  This sample 
+            does not respond to any message.</td></tr>
+			
+       <tr><td>DPL_MSGID_SESSION_STATUS</td>
+            <td>A lobbied application has changed its status.  The <i>pStatusMsg</i>&ndash;&gt;<i>hSender</i> parameter
+            will be one of several predefined status codes.  This
+            sample updates the UI, showing that the lobby status has been
+            updated.  However, more complex lobby clients many want to take action.</td></tr>
+			
+        <tr><td>DPL_MSGID_CONNECTION_SETTINGS</td>
+            <td>A lobbied application has changed its connection settings.  This
+            lobby client takes no action. However, more complex
+            clients might want to take action.</td></tr>
+</table>
+
+            
+<P>When <b>Send Message</b> is clicked, the <b>SendMsgToApp()</b> function calls <b>IDirectPlay8LobbyClient::Send()</b>.  The <i>hConnection</i> parameter is set to the handle of the receiving lobbied application and the <i>pBuffer</i> parameter is set to the message buffer.</p>
+
+        
+<p>When <b>Disconnect</b> is clicked, the <b>DisconnectFromApp()</b> function calls <b>IDirectPlay8LobbyClient::ReleaseApplication()</b>.  The <i>hApplication</i> parameter is set to the handle of the lobbied application from which to disconnect.</p>
+
+
+
+</BODY>
+</HTML>

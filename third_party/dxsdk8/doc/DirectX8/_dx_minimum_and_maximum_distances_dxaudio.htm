@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Minimum and Maximum Distances</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_minimum_and_maximum_distances_dxaudio"></A><SUP></SUP>Minimum and Maximum Distances</H3>
+
+<P>As a listener approaches a sound source, the sound gets louder; the volume doubles when the distance is halved. Past a certain point, however, it is not reasonable for the volume to continue to increase. This is the <I>minimum distance</I> for the sound source. </P>
+
+<P>The minimum distance is especially useful when an application must compensate for the difference in absolute volume levels of different sounds. Although a jet engine is much louder than a bee, for practical reasons these sounds must be recorded at similar absolute volumes. An application might use a minimum distance of 100 meters for the jet engine and 2 centimeters for the bee. With these settings, the jet engine would be at half volume when the listener was 200 meters away, but the bee would be at half volume when the listener was 4 centimeters away. </P>
+
+<P>The default minimum distance for a sound buffer, DS3D_DEFAULTMINDISTANCE, is defined as 1 unit, or 1 meter at the default distance factor. Unless you change this value, the sound is at full volume when it is 1 meter away from the listener, half as loud at 2 meters, a quarter as loud at 4 meters, and so on. For most sounds you will probably want to set a larger minimum distance so that the sound does not fade so rapidly as it moves away.</P>
+
+<P>The <I>maximum distance</I> for a sound source is the distance beyond which the sound does not get any quieter. The default maximum distance for a DirectSound 3-D buffer (DS3D_DEFAULTMAXDISTANCE) is 1 billion, meaning that in most cases the attenuation will continue to be calculated long after the sound has moved out of hearing range. To avoid unnecessary processing, applications should set a reasonable maximum distance and include the DSBCAPS_MUTE3DATMAXDISTANCE flag when creating the buffer. This flag is automatically set on standard 3-D buffers created as part of an audiopath; see <A HREF="_dx_standard_audiopaths_dxaudio.htm">Standard Audiopaths</A>.</P>
+
+<P>The maximum distance can also be used to prevent a sound from becoming inaudible. For example, if you have set the minimum distance for a sound at 100 meters, that sound might become effectively inaudible at 1,000 meters or less. By setting the maximum distance at 800 meters, you ensure that the sound always has at least one-eighth of its maximum volume regardless of the distance. In this case, of course, you would not set the DSBCAPS_MUTE3DATMAXDISTANCE flag.</P>
+
+<P>The following illustration shows how minimum and maximum distance affect the loudness of a jet and a bee at increasing distances.</P>
+
+<P><IMG SRC="minmax.gif" ALT="Minimum and maximum distance" BORDER=0></P>
+
+<P>An application sets and retrieves the minimum distance value by using the <A HREF="_dx_idirectsound3dbuffer8_setmindistance_dxaudio.htm"><B>IDirectSound3DBuffer8::SetMinDistance</B></A> and <A HREF="_dx_idirectsound3dbuffer8_getmindistance_dxaudio.htm"><B>IDirectSound3DBuffer8::GetMinDistance</B></A> methods. Similarly, it can set and retrieve the maximum distance value by using the <A HREF="_dx_idirectsound3dbuffer8_setmaxdistance_dxaudio.htm"><B>IDirectSound3DBuffer8::SetMaxDistance</B></A> and <A HREF="_dx_idirectsound3dbuffer8_getmaxdistance_dxaudio.htm"><B>IDirectSound3DBuffer8::GetMaxDistance</B></A> methods.</P>
+
+<P>By default, distance values are expressed in meters. See <A HREF="_dx_distance_factor_dxaudio.htm">Distance Factor</A>.</P>
+
+<P>To adjust the effect of distance on volume for all sound buffers, you can change the <A HREF="_dx_rolloff_factor_dxaudio.htm">Rolloff Factor</A>.</P>
+
+</BODY>
+</HTML>

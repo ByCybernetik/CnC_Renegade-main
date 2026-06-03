@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Indexed Vertex Blending</TITLE>
+<META NAME="MS-HAID" CONTENT="using_indexed_vertex_blending_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Indexed vertex blending">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="using_indexed_vertex_blending_graphics"></A>Using Indexed Vertex Blending</H4>
+
+<H4>Transform and Render States</H4>
+
+<devlang value="cpp">
+<P>Transform states 256-511 are reserved to store up to 256 matrices that can be indexed using 8-bit indices. Use the macro <A HREF="../../../Reference/CPP/D3D/Macros/d3dts_worldmatrix.htm"><B>D3DTS_WORLDMATRIX</B></A> to map indices 0-255 to the corresponding transform states. The following code example shows how to use the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settransform.htm"><B>IDirect3DDevice8::SetTransform</B></A> method to set the matrix at transform state number 256 to an identity matrix.</P>
+
+<PRE>D3DMATRIX matBlend1;
+
+D3DXMatrixIdentity( &amp;matBlend1 );
+d3dDevice-&gt;SetTransform( D3DTS_WORLDMATRIX(0), &amp;matBlend );
+</PRE>
+
+<P>To enable or disable indexed vertex blending, set the <A HREF="../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_indexedvertexblendenable_graphics"><B>D3DRS_INDEXEDVERTEXBLENDENABLE</B></A> render state to TRUE. When the render state is enabled ,you must pass matrix indices as packed <B>DWORD</B>s with every vertex. When this render state is disabled and vertex blending is enabled, it is equivalent to having the matrix indices 0, 1, 2, and 3 in every vertex. The code example below uses the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A> method to enable indexed vertex blending.</P>
+
+<PRE>d3dDevice-&gt;SetRenderState( D3DRS_INDEXEDVERTEXBLENDENABLE, TRUE );
+</PRE>
+
+<P>To enable or disable vertex blending, set the <A HREF="../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_vertexblend_graphics"><B>D3DRS_VERTEXBLEND</B></A> render state to a value other than D3DRS_DISABLE from the <B>D3DVERTEXBLENDFLAGS </B>enumerated type. If this render state is not set to D3DRS_DISABLE, then you must pass the required number of weights for each vertex. The following code example uses <B>SetRenderState</B> to enable vertex blending with three weights for each vertex.</P>
+
+<PRE>d3dDevice-&gt;SetRenderState( D3DRS_VERTEXBLEND, D3DVBF_3WEIGHTS );
+</PRE>
+</devlang>
+
+ 
+
+
+<H4>Determining Indexed Vertex Blending Support</H4>
+
+<devlang value="cpp">
+<P>To determine the maximum size for the indexed vertex blending matrix, check the <B>MaxVertexBlendMatrixIndex</B> member of the <A HREF="../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> structure. The code example below uses the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/getdevicecaps.htm"><B>IDirect3DDevice8::GetDeviceCaps</B></A> method to retrieve this size.</P>
+
+<PRE>D3DCAPS8 d3dCaps;
+
+d3dDevice-&gt;GetDeviceCaps( &amp;d3dCaps );
+IndexedMatrixMaxSize = d3dCaps.MaxVertexBlendMatrixIndex;
+</PRE>
+</devlang>
+
+ 
+
+<P>If the value set in <B>MaxVertexBlendMatrix</B> is 0, then the device does not support indexed matrices.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;When software vertex processing is used, 256 matrices can be used for indexed vertex blending, with or without normal blending.</P>
+
+<H4>Passing Matrix Indices to Direct3D</H4>
+
+<P>World matrix indices can be passed to Microsoft&reg; Direct3D&reg; by using legacy vertex shaders (FVF) or declarations.</P>
+
+<P>The code example below shows how to use legacy vertex shaders.</P>
+
+<devlang value="cpp">
+<PRE>struct VERTEX
+{
+    float x,y,z;
+    float weight;
+    DWORD matrixIndices;
+    float normal[3];
+};
+
+#define D3DFVF_CUSTOMVERTEX (D3DFVF_XYZB2 | D3DFVF_LASTBETA_UBYTE4 |
+                             D3DFVF_NORMAL);
+</PRE>
+
+<P>When a legacy vertex shader is used, matrix indices are passed together with vertex positions using <B>D3DFVF_XYZBn</B> flags. Matrix indices are passed as bytes inside a <B>DWORD</B> and must be present immediately after the last vertex weight. Vertex weights are also passed using <B>D3DFVF_XYZBn</B>. A packed <B>DWORD</B> contains index3, index2, index1, and index0, where index0 is located in the lowest byte of the <B>DWORD</B>. The number of used world-matrix indices is equal to the number passed to the number of matrices used for blending as defined by <A HREF="../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_vertexblend_graphics"><B>D3DRS_VERTEXBLEND</B></A>.</P>
+
+<P>When a declaration is used, <B>D3DVSDE_BLENDINDICES</B> defines the input vertex register to get matrix indices from. Matrix indices must be passed as <B>D3DVSDT_UBYTE4</B>.</P>
+
+<P>The code example below shows how to use declarations. Note that the order of the components is no longer important unless using a fixed-function vertex shader.</P>
+
+<PRE>struct VERTEX
+{
+    float x,y,z;
+    float weight;
+    DWORD matrixIndices;
+    float normal[3];
+}
+
+DWORD decl[] = 
+{
+    D3DVSD_STREAM(0),
+    D3DVSD_REG(D3DVSDE_POSITION, D3DVSDT_FLOAT3),
+    D3DVSD_REG(D3DVSDE_BLENDWEIGHT, D3DVSDT_FLOAT1),
+    D3DVSD_REG(D3DVSDE_BLENDINDICES, D3DVSDT_UBYTE),
+    D3DVSD_REG(D3DVSDE_NORMAL, D3DVSDT_FLOAT3),
+    D3DVSD_END()
+};
+</PRE>
+</devlang>
+
+ 
+
+
+</BODY>
+</HTML>

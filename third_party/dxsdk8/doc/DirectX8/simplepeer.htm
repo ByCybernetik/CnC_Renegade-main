@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>SimplePeer</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_simplepeer_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="samples (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="_dx_simplepeer_dplay"></A>SimplePeer</H2>
+
+<P>The SimplePeer sample illustrates how to implement a simple peer-to-peer application. After joining or creating a session, the game begins immediately. Other players can join the session at any time. </P>
+
+<h3>Path</h3>
+
+<P>Source: (SDK root)\Samples\Multimedia\DirectPlay\SimplePeer</P>
+<p>Executable: (SDK root)\Samples\Multimedia\DirectPlay\Bin</P>
+
+<h3>User's Guide</h3>
+
+<p>Enter the player's name and choose a connection type.  You can choose <b>Wait for Lobby Connection</b> or choose a service provider.  Use the <b>Multiplayer Games</b> dialog box to search for an active game to join or to start a new game. After you have joined or created a game, the game begins immediately.  Other players can join the game at any time.  If Host Migration is on, the host player can leave at any time because DirectPlay will automatically migrate the host session to another player. 
+</p>
+
+
+<h3>Programming Notes</h3>
+
+<p>
+The InitDirectPlay function does the following: 
+<ol>
+<li>Initializes COM with <b>CoInitialize</b>. </li>
+<li>Creates an <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm"><b>IDirectPlay8Peer</b></a> object with <b>CoCreateInstance</b>.</li>
+<li>Creates an <a href="../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication.htm"><b>IDirectPlay8LobbiedApplication</b></a> object with <b>CoCreateInstance</b>.</li>
+<li>Calls <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_initialize.htm">IDirectPlay8Peer::Initialize</a></b> and passes its message handler.</li>
+<li>Calls <b><a href="../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_initialize.htm">IDirectPlay8LobbiedApplication::Initialize</a></b> and passes its message handler.</li> 
+<li>Checks the return value of the <b>IDirectPlay8LobbiedApplication::Initialize</b> method. If it is successful, the application is launched by a lobby client.</li>
+</ol>
+</p>
+
+<p>If the application is lobby launched, the connection settings can be obtained from the lobby client by the <b>ConnectUsingLobbySetting</b> function of the <b>CNetConnectWizard</b>. The <b>CNetConnectWizard</b> class is a helper class. It uses dialog boxes to query the user for information. The <b>ConnectUsingLobbySettings</b> function does the following:</p> 
+<ol>
+<li>Calls <b><a href="../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_getconnectionsettings.htm">IDirectPlay8LobbiedApplication::GetConnectionSettings</a></b> to get the connection setting from the client.</li>
+<li>Checks the <b>dwFlags</b> member of the <a href="../CPP_Ref/Structs/dpl_connection_settings.htm">DPL_CONNECTION_SETTINGS</a> structure for the DPLCONNECTIONSETTINGS_HOST flag to see if it should host. </li> 
+<li>Calls <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_setpeerinfo.htm">IDirectPlay8Peer::SetPeerInfo</a></b>. </li>
+<li>Calls <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_host.htm">IDirectPlay8Peer::Host</a></b> if hosting, otherwise <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_connect.htm">IDirectPlay8Peer::Connect</a></b>. </li>
+<li>Release the objects in DPL_CONNECTION_SETTINGS.</ol> </p> 
+
+<P>If the connection setting from the lobby client is not provided, the application calls the <b>DoConnectWizard</b> function of the CNetConnectWizard. <b>DoConnectWizard</b> does the following:</p>
+
+<ol>
+<li>Calls <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_enumserviceproviders.htm">IDirectPlay8Peer::EnumServiceProviders</a></b>() to enumerate service providers.</li>  
+<li>Calls the ConnectionDlgOnOk function which displays a dialog box where the user can either choose a service provider or choose to use a lobby connection.  If <b>Wait for Lobby Connection</b> is chosen, the function calls <b><a href="../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_setappavailable.htm">IDirectPlay8LobbiedApplication::SetAppAvaiable</a></b> to tell the lobby client that our application is available for connection. If a service provider is selected, the function creates a DirectPlay host and device address objects by calling <b>CoCreateInstance</b>. Then it calls <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address_setsp.htm">IDirectPlay8Address::SetSP</a></b> to pass service provider's globally unique identifier (GUID) into the two DirectPlay address objects.</li>
+<li>Calls <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_enumhosts.htm">IDirectPlay8Peer::EnumHosts</a></b> to enumerate all the games in progress on that service provider.</li>
+<li>Processes the DPN_MSGID_ENUM_HOSTS_RESPONSE that arrive in the callback function.</li></ol> 
+
+<p>The wizard displays the list of the current sessions and allows users to either choose a game from the list or create a new one.  If <B>Join</B> is clicked, the SessionDlgJoinGame function calls <b>IDirectPlay8Peer::SetPeerInfo</b> to set the player name and <b>IDirectPlay8Peer::Connect</b> to connect to a game. If <B>Create</B> is clicked, the <b>SessionDlgCreateGame</b> function calls <b>IDirectPlay8Peer::SetPeerInfo</b> to set the player's name and <b>IDirectPlay8Peer::Host</b> to begin hosting a game. A <a href="../CPP_Ref/Structs/dpn_application_desc.htm">DPN_APPLICATION_DESC</a> structure filled with information such as the game name, max player, and the application GUID is passed in the call to <b>Connect</b>.</p>
+
+<p>Once connected, if <B>Wave to other players</B> is clicked, the <b>WaveToAllPlayers</b> function calls <b><a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_sendto.htm">IDirectPlay8Peer::SendTo</a></b> with the <i>dpnid</i> parameter set to DPNID_ALL_PLAYERS_GROUP and the <i>pBufferDesc</i> parameter pointing to a DWORD containing GAME_MSGID_WAVE.</p>    
+<P>When you click <B>Exit</B>, all the interfaces are cleaned up.</p> 
+
+</BODY>
+</HTML>

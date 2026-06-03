@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Choosing a Compression Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="choosingacompressionfilter"></A><SUP></SUP>Choosing a Compression Filter</H1>
+
+<P>Several types of software components can perform video or audio compression, such as:
+
+<UL type=disc>
+	<LI>Native DirectShow filters</LI>
+
+	<LI>Video Compression Manager (VCM) codecs</LI>
+
+	<LI>Audio Compression Manager (ACM) codecs</LI>
+
+	<LI>DirectX Media Objects (DMOs)</LI>
+</UL>
+
+<P>In DirectShow, VCM codecs are wrapped by the <A HREF="avicompressorfilter.htm">AVI Compressor Filter</A>, and ACM codecs are wrapped by the <A HREF="acmwrapperfilter.htm">ACM Wrapper Filter</A>. DMOs are wrapped by the <A HREF="dmowrapperfilter.htm">DMO Wrapper Filter</A>. The system device enumerator provides a consistent way to enumerate and create any of these compressor types, without worrying about the underlying model. </P>
+
+<P>For details about the system device enumerator, see <A HREF="usingthesystemdeviceenumerator.htm">Using the System Device Enumerator</A>. Briefly, all DirectShow filters are classified by category, and each category is identified by a GUID. For video compressors, the category GUID is CLSID_VideoCompressorCategory. For audio compressors, it is CLSID_AudioCompressorCategory. To enumerate a particular category, the system device enumerator creates an <I>enumerator object</I> that supports the <B>IEnumMoniker</B> interface. The application uses this interface to retrieve device monikers, where each device moniker represents an instance of a DirectShow filter. You can use the moniker to create the filter, or to get the device's friendly name without creating the filter.</P>
+
+<P>To enumerate the video or audio compressors available on the user's system, do the following:
+
+<OL>
+	<LI>Call <B>CoCreateInstance</B> to create the system device enumerator, which has a class ID of CLSID_SystemDeviceEnum.</LI>
+
+	<LI>Call <A HREF="icreatedevenumcreateclassenumerator.htm"><B>ICreateDevEnum::CreateClassEnumerator</B></A> with the filter category GUID. The method returns an <B>IEnumMoniker</B> interface pointer.</LI>
+
+	<LI>Use the <B>IEnumMoniker::Next</B> method to enumerate the device monikers. This method returns an <B>IMoniker</B> interface, which represents the moniker.</LI>
+</OL>
+
+<P>To get the friendly name from a moniker, do the following:
+
+<OL>
+	<LI>Call the <B>IMoniker::BindToStorage</B> method. This method returns an <B>IPropertyBag</B> interface pointer.</LI>
+
+	<LI>Use the <B>IPropertyBag::Read</B> method to read the <B>FriendlyName</B> property.</LI>
+</OL>
+
+<P>Typically, an application would display a list of compressors, so that the user could choose one. For example, the following code populates a list box with the names of the available video compressors. (Error checking is omitted for clarity.) </P>
+
+<PRE class=syntax><CODE>void OnInitDialog(HWND hDlg)
+{
+    HRESULT hr;
+    ICreateDevEnum *pSysDevEnum = NULL;
+    IEnumMoniker *pEnum = NULL;
+    IMoniker *pMoniker = NULL;
+
+    hr = CoCreateInstance(CLSID_SystemDeviceEnum, NULL, 
+        CLSCTX_INPROC_SERVER, IID_ICreateDevEnum, 
+        (void**)&amp;pSysDevEnum);
+    hr = pSysDevEnum-&gt;CreateClassEnumerator(
+             CLSID_VideoCompressorCategory, &amp;pEnum, 0);
+    
+    while (S_OK == pEnum-&gt;Next(1, &amp;pMoniker, NULL))
+    {
+        IPropertyBag *pPropBag = NULL;
+        pMoniker-&gt;BindToStorage(0, 0, IID_IPropertyBag, 
+                                (void **)&amp;pPropBag);
+        VARIANT var;
+        VariantInit(&amp;var);
+        hr = pPropBag-&gt;Read(L"FriendlyName", &amp;var, 0);
+        if (SUCCEEDED(hr))
+        {
+            LRESULT iSel = AddString(GetDlgItem(hDlg, 
+                        IDC_CODEC_LIST), var.bstrVal);
+        }   
+        VariantClear(&amp;var); 
+        pPropBag-&gt;Release();
+        pMoniker-&gt;Release();
+    }
+
+    SendDlgItemMessage(hDlg, IDC_CODEC_LIST, 
+                       LB_SETCURSEL, 0, 0);
+    pSysDevEnum-&gt;Release();
+    pEnum-&gt;Release();
+}
+</CODE></PRE>
+
+<P>To create a filter instance from the moniker, call the <B>IMoniker::BindToObject</B> method. The method returns an <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> pointer.</P>
+
+<PRE class=syntax><CODE>IBaseFilter *pFilter = NULL;
+hr = pMoniker-&gt;BindToObject(NULL, NULL, IID_IBaseFilter, 
+                                       (void**)&amp;pFilter);
+if (SUCCEEDED(hr))
+{
+    // Use the filter. 
+    // Remember to release the IBaseFilter interface.
+}
+</CODE></PRE>
+
+<P>For VCM codecs, each moniker represents one particular codec, even though all of the codecs are wrapped by the same AVI Compression filter. Calling <B>BindToObject</B> creates an instance of this filter, initialized for that codec. For this reason, you cannot call <B>CoCreateInstance</B> directly on the AVI Compression filter. You must go through the system device enumerator.</P>
+
+</BODY>
+</HTML>

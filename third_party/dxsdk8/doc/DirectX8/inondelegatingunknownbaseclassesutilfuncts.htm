@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>INonDelegatingUnknown</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="inondelegatingunknownbaseclassesutilfuncts"></A><SUP></SUP>INonDelegatingUnknown</H3>
+
+<P>The <B>INonDelegatingUnknown</B> interace is a version of <B>IUnknown</B> that is renamed to enable support for both nondelegating and delegating <B>IUnknown</B> interfaces in the same COM object. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>interface INonDelegatingUnknown
+{
+    virtual HRESULT NonDelegatingQueryInterface) (REFIID riid, LPVOID *ppv) PURE;
+    virtual ULONG NonDelegatingAddRef)(void) PURE;
+    virtual ULONG NonDelegatingRelease)(void) PURE;
+};
+</CODE></PRE>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>To use <B>INonDelegatingUnknown</B> for multiple inheritance, perform the following steps. 
+
+<OL>
+	<LI>Derive your class from an interface, for example, IMyInterface. </LI>
+
+	<LI>Include <A HREF="declare_iunknown.htm"><B>DECLARE_IUNKNOWN</B></A> in your class definition to declare implementations of <B>QueryInterface</B>, <B>AddRef</B>, and <B>Release</B> that call the outer unknown. </LI>
+
+	<LI>Override <B>NonDelegatingQueryInterface</B> to expose IMyInterface with code such as the following: 
+<PRE class=syntax><CODE>     if (riid == IID_IMyInterface) {
+         return GetInterface((IMyInterface *) this, ppv);
+     } else {
+         return CUnknown::NonDelegatingQueryInterface(riid, ppv);
+     }
+</CODE></PRE>
+</LI>
+
+	<LI>Declare and implement the member functions of IMyInterface. </LI>
+</OL>
+
+<P>To use <B>INonDelegatingUnknown</B> for nested interfaces, perform the following steps: 
+
+<OL>
+	<LI>Declare a class derived from <A HREF="cunknownclass.htm"><B>CUnknown</B></A>. </LI>
+
+	<LI>Include <A HREF="declare_iunknown.htm"><B>DECLARE_IUNKNOWN</B></A> in your class definition. </LI>
+
+	<LI>Override <B>NonDelegatingQueryInterface</B> to expose IMyInterface with the code such as the following: 
+<PRE class=syntax><CODE>     if (riid == IID_IMyInterface) {
+         return GetInterface((IMyInterface *) this, ppv);
+     } else {
+         return CUnknown::NonDelegatingQueryInterface(riid, ppv);
+     }
+</CODE></PRE>
+</LI>
+
+	<LI>Implement the member functions of IMyInterface. Use <A HREF="cunknowngetowner.htm"><B>CUnknown::GetOwner</B></A> to access the COM object class. </LI>
+
+	<LI>In your COM object class, make the nested class a friend of the COM object class, and declare an instance of the nested class as a member of the COM object class. </LI>
+</OL>
+
+<P>Because you must always pass the outer unknown and an <B>HRESULT</B> to the <A HREF="cunknownclass.htm"><B>CUnknown</B></A> constructor, you can't use a default constructor. You have to make the member variable a pointer to the class and make a new call in your constructor to actually create it. </P>
+
+<P>Override the <B>NonDelegatingQueryInterface</B> with code such as the following: </P>
+
+<PRE class=syntax><CODE>     if (riid == IID_IMyInterface) {
+         return m_pImplFilter-&gt;
+            NonDelegatingQueryInterface(IID_IMyInterface, ppv);
+     } else {
+         return CUnknown::NonDelegatingQueryInterface(riid, ppv);
+     }
+</CODE></PRE>
+
+<P>You can have mixed classes that support some interfaces through multiple inheritance and some interfaces through nested classes. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="comhelperfunctions.htm">COM Helper Functions</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

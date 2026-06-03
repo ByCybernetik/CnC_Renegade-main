@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Issuing Raw AV/C Commands</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="issuingrawavccommands"></A><SUP></SUP>Issuing Raw AV/C Commands </H3>
+
+<P>The <A HREF="iamextdeviceinterface.htm"><B>IAMExtDevice</B></A>, <A HREF="iamexttransportinterface.htm"><B>IAMExtTransport</B></A>, and <A HREF="iamtimecodereaderinterface.htm"><B>IAMTimecodeReader</B></A> interfaces work by translating the method calls into commands for the driver, and then interpreting the driver's response and returning it through an <B>HRESULT</B> or an output parameter. However, some device functions might not be accessible through these methods. Therefore, MSDV supports sending raw AV/C commands to the device, using the <A HREF="iamexttransportgettransportbasicparameters.htm"><B>IAMExtTransport::GetTransportBasicParameters</B></A> method. </P>
+
+<P>You should keep the following points in mind when using this feature:
+
+<UL type=disc>
+	<LI>All raw AV/C commands are synchronous. The thread issuing the command blocks until the command returns.</LI>
+
+	<LI>Only one command can be given at a time. While the command is being processed, the device will reject any additional commands.</LI>
+
+	<LI>The command is passed directly to the device, with no error checking or parameter validation. For this reason, you should issue raw AV/C commands only when the DirectShow interfaces do not implement the functionality you need.</LI>
+</UL>
+
+<P>To send an AV/C command, format the command as an array of bytes. Then call the <B>GetTransportBasicParameters </B>method, passing in the ED_RAW_EXT_DEV_CMD flag, the array size, and the array. </P>
+
+<P>The following example shows how an application might issue an AV/C command to search for an absolute track number (ATN): </P>
+
+<PRE class=syntax><CODE>LONG cbCmd = 8;
+BYTE AvcCmd[8] = { 0x00, 0x20, 0x52, 0x20, 0xFF, 0xFF, 0xFF, 0xFF };
+AvcCmd[4] = (BYTE) (ulTrackNumber &amp; 0x000000FF);
+AvcCmd[5] = (BYTE)((ulTrackNumber &amp; 0x0000FF00) &gt;&gt; 8);
+AvcCmd[6] = (BYTE)((ulTrackNumber &amp; 0x00FF0000) &gt;&gt; 16);
+hr = pTransport-&gt;GetTransportBasicParameters(
+    ED_RAW_EXT_DEV_CMD, 
+    &amp;cbCmd,
+    (LPOLESTR*) AvcCmd);
+</CODE></PRE>
+
+<P>The AvcCmd array is initialized with the AV/C command (0x52 = ATN, 0x20 = Search mode); except for the track number, which is specified in bytes 4, 5, and 6. (For more information, see <I>AV/C Digital Interface Command Set</I>.) The track number is obtained from the ulTrackNumber variable and packed into the array using bitwise-AND operations. You must cast the array address to an <B>LPOLESTR</B> pointer value, because the original purpose of this parameter was to return a string value. When the method returns, the array contains the response from the device.</P>
+
+</BODY>
+</HTML>

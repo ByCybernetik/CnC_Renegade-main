@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Selecting a Host for a Peer-to-Peer Session</TITLE>
+<META NAME="MS-HAID" CONTENT="selecting_a_host_for_a_peer_to_peer_session_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="peer-to-peer">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="selecting_a_host_for_a_peer_to_peer_session_dplay"></A>Selecting a Host for a Peer-to-Peer Session</H3>
+
+<devlang value="cpp">
+<P>Although most aspects of peer-to-peer games can be handled by the various users' communicating directly with each other, there are some tasks that must have a single owner. These tasks are handled by the game host. To join a session, you must know the address of the session's host. A common way to select a host is through a lobby server. In that case, when a user's application is connected to the session, the connection settings that you receive with the <A HREF="../../CPP_Ref/Messages/dpl_msgid_connect.htm"><B>DPL_MSGID_CONNECT</B></A> message include the host's address object. To find out who the session host is:</P>
+
+<UL>
+	<LI>Check the <B>dwFlags</B> member of the <A HREF="../../CPP_Ref/Structs/dpl_connection_settings.htm"><B>DPL_CONNECTION_SETTINGS</B></A><B> </B>structure that is returned. If that member is set to DPLCONNECTSETTINGS_HOST, your system is the host.</LI>
+
+	<LI>If the DPLCONNECTSETTINGS_HOST flag is not set, then you can get the address of the host from the <B>pdp8HostAddress</B> member.</LI>
+</UL>
+
+<P>You can also create a broadcast session, perhaps on a LAN subnet, by advertising yourself as a session host. To do so call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_setpeerinfo.htm"><B>IDirectPlay8Peer::SetPeerInfo</B></A><B> </B>to set the player's name and then call <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_host.htm"><B>IDirectPlay8Peer::Host</B></A> to advertise yourself as a potential host. You specify the configuration of the game by assigning values the <A HREF="../../CPP_Ref/Structs/dpn_application_desc.htm"><B>DPN_APPLICATION_DESC</B></A> structure that is passed through the <I>pdnAppDesc</I> parameter of <B>IDirectPlay8Peer::Host</B>.</P>
+
+<P>To allow your user to examine the available sessions and hosts, you can enumerate the available hosts by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_enumhosts.htm"><B>IDirectPlay8Peer::EnumHosts</B></A>. Once the user has selected a session, you can request a connection.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

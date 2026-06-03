@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPN_SP_CAPS</TITLE>
+<META NAME="MS-HAID" CONTENT="dpn_sp_caps_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectPlay)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpn_sp_caps_dplay"></A>DPN_SP_CAPS</H1>
+
+<P>Used to set and retrieve parameters for service providers.</P>
+
+<PRE class=syntax>typedef struct _DPN_SP_CAPS{
+    DWORD  dwSize;
+    DWORD  dwFlags;
+    DWORD  dwNumThreads;
+    DWORD  dwDefaultEnumCount;
+    DWORD  dwDefaultEnumRetryInterval;
+    DWORD  dwDefaultEnumTimeout;
+    DWORD  dwMaxEnumPayloadSize;
+    DWORD  dwBuffersPerThread;
+    DWORD  dwSystemBufferSize;
+
+} DPN_SP_CAPS, *PDPN_SP_CAPS;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>This value must be set to the size of the structure.</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>This can be a combination of the following flags.
+
+<DL>
+<DT>DPNSPCAPS_SUPPORTSDPNSRV</DT>
+
+<DD>DPNSVR.EXE will provide port sharing for the given SP. Currently this flag is available on IP and IPX only. See <A HREF="../../Using/DPNSVR/UsingDpnsvrApplication.htm">Using the DirectPlay DPNSVR Application</A> for a further discussion of DPNSVR.</DD>
+
+<DT>DPNSPCAPS_SUPPORTSBROADCAST</DT>
+
+<DD>On IP and IPX applications, the service provider has the ability to broadcast to find games if not enough addressing information is passed.</DD>
+
+<DT>DPNSPCAPS_SUPPORTSALLADAPTERS</DT>
+
+<DD>The service provider will use all devices on the system. There is no need to specify a device element.</DD>
+</DL>
+</DD>
+
+<DT><B>dwNumThreads</B></DT>
+
+<DD>Number of threads the service provider will use for servicing network requests. The default value for this is based on an algorithm that takes into account the number of processors on the system. Most applications will not need to modify this value.
+
+<P>After a service provider is active in your process, you may only increase this value. Decreasing the value will have no effect. The setting is process wide, which means it will affect your current DirectPlay object and any other DirectPlay objects in your process.
+
+
+<P>You may specify a lower value than the default if you call the <B>SetSPCaps</B> method before you call an <B>EnumHosts,</B> <B>Connect</B>, or <B>Host</B> method.
+</DD>
+
+<DT><B>dwDefaultEnumCount</B></DT>
+
+<DD>Default enumeration count.</DD>
+
+<DT><B>dwDefaultEnumRetryInterval</B></DT>
+
+<DD>Default retry interval, in milliseconds.</DD>
+
+<DT><B>dwDefaultEnumTimeout</B></DT>
+
+<DD>Default enumeration timeout value, in milliseconds.</DD>
+
+<DT><B>dwMaxEnumPayloadSize</B></DT>
+
+<DD>Maximum size of the payload information that can be sent in the <B>pvResponseData </B>member of the structures that accompany the <B>DPN_MSGID_ENUM_HOST_QUERY</B> and <B>DPN_MSGID_ENUM_HOST_RESPONSE</B> messages..</DD>
+
+<DT><B>dwBuffersPerThread</B></DT>
+
+<DD>The number of outstanding receive buffers allocated for each DirectPlay thread. If you increase the number of receive buffers, DirectPlay can pull more data out of the operating system buffers. However, you may also increase latency if data is arriving faster than your application can process it.</DD>
+
+<DT><B>dwSystemBufferSize</B></DT>
+
+<DD>The size of the operating system buffer. This buffer holds data from the communications device when your application cannot process data as fast as it arrives. The purpose of this buffer is to prevent data loss if you receive a sudden burst of data, or if the receive threads are momentarily stalled. Increasing <B>dwSystemBufferSize</B> may increase latency if your application cannot process the received data fast enough. You can eliminate the operating system buffer by setting <B>dwSystemBufferSize</B> to 0. However, if you do so, you run the risk of losing data if you cannot process the received data as fast as it arrives. </DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>For DirectX 8.1, the <B>dwBuffersPerThread </B>and <B>dwSystemBufferSize</B> members are used only by IP and IPX service providers. The default values for these members are set by the service provider. To determine the default value, call the appropriate <B>GetSPCaps</B> method. Most applications should use the default values for these two members. They are intended primarily for use by developers writing server applications for massively-multiplayer games. </P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

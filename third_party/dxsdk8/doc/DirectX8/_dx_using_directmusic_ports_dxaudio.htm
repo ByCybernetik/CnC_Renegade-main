@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using DirectMusic Ports</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_using_directmusic_ports_dxaudio"></A><SUP></SUP>Using DirectMusic Ports</H1>
+
+<P>This section covers access to DirectMusic ports by applications that do not use audiopaths. If your application initializes the performance by using <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A>, as is recommended, the audiopath manages ports and the mapping of <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr> to ports.</P>
+
+<P>A port is a device that sends or receives data. It can correspond to a hardware device, a software synthesizer, or a software filter. </P>
+
+<P>Each port in a DirectMusic application is represented by an <A HREF="_dx_idirectmusicport8_dxaudio.htm"><B>IDirectMusicPort8</B></A> interface. Methods of this interface are used to retrieve information about the device, manage the memory on the device, download and unload <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> instruments, read incoming data, and cue playback buffers.</P>
+
+<P>Every performance must have at least one port. If you want to use a port other than the default port, or to set special parameters for the default port, first set up a <A HREF="_dx_dmus_portparams8_dxaudio.htm"><B>DMUS_PORTPARAMS8</B></A> structure. You don't have to fill in all members, but you must let DirectMusic know which members have valid information by putting the appropriate flags in the <B>dwValidParams</B> member. Then pass the structure to the <A HREF="_dx_idirectmusic8_createport_dxaudio.htm"><B>IDirectMusic8::CreatePort</B></A> method. </P>
+
+<P>The following C++ code demonstrates how an object might be created for the default port, setting five channel groups on the port. Assume that <I>pDirectMusic</I> is a valid <A HREF="_dx_idirectmusic8_dxaudio.htm"><B>IDirectMusic8</B></A> interface pointer.</P>
+
+<PRE class=syntax><CODE><B>IDirectMusicPort8</B>*  pPort;
+DMUS_PORTPARAMS  dmos;
+ 
+ZeroMemory( &amp;dmos, sizeof(DMUS_PORTPARAMS) );
+dmos.dwSize = sizeof(DMUS_PORTPARAMS);
+dmos.dwValidParams = DMUS_PORTPARAMS_CHANNELGROUPS;
+dmos.dwChannelGroups = 5;
+HRESULT hr = pDirectMusic-&gt;CreatePort( GUID_NULL, &amp;dmos, 
+    &amp;pPort, NULL )
+</CODE></PRE>
+
+<P>Once you have a port, you must activate it by calling <A HREF="_dx_idirectmusic8_activate_dxaudio.htm"><B>IDirectMusic8::Activate</B></A> or <A HREF="_dx_idirectmusicport8_activate_dxaudio.htm"><B>IDirectMusicPort8::Activate</B></A> and attach it to the performance by using the <A HREF="_dx_idirectmusicperformance8_addport_dxaudio.htm"><B>IDirectMusicPerformance8::AddPort</B></A> method. </P>
+
+<P>When you add a port to a performance, assign a block of <nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>performance channels</U></a></nobr> to it by calling the <A HREF="_dx_idirectmusicperformance8_assignpchannelblock_dxaudio.htm"><B>IDirectMusicPerformance8::AssignPChannelBlock</B></A> method. The only time this isn't necessary is when you add the default port by passing NULL to <B>IDirectMusicPerformance8::AddPort</B>. In that case, PChannels 0 through 15 are assigned to the MIDI channels in the first group on the port. </P>
+
+<P>You can map PChannels differently, add more PChannels, or assign PChannels to a different port by using the <B>IDirectMusicPerformance8::AssignPChannelBlock</B> and <A HREF="_dx_idirectmusicperformance8_assignpchannel_dxaudio.htm"><B>IDirectMusicPerformance8::AssignPChannel</B></A> methods.</P>
+
+<P>More information about ports is contained in the following topics:
+
+<UL type=disc>
+	<LI><A HREF="_dx_default_port_dxaudio.htm">Default Port</A> </LI>
+
+	<LI><A HREF="_dx_property_sets_for_directmusic_ports_dxaudio.htm">Property Sets for DirectMusic Ports</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

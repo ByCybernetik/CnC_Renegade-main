@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Polling and Event Notification</TITLE>
+<META NAME="MS-HAID" CONTENT="polling_and_event_notification_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="using device data">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="polling_and_event_notification_dinput"></A>Polling and Event Notification</H3>
+
+<P>There are two ways to find out whether input data is available: polling and event notification.</P>
+
+<P>Polling a device means regularly getting the current state of the device objects or checking the contents of the event buffer. Polling is typically used by real-time games that are never idle, but instead are constantly updating and rendering the game world. </P>
+
+<H4>Polling</H4>
+
+<devlang value="cpp">
+<P>In a C++ application, polling would typically be done within the message loop.</P>
+
+<P>Some joysticks and other game devices, or particular objects on them, do not generate hardware interrupts and do not return any data or signal any events until you call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_poll.htm"><B>IDirectInputDevice8::Poll</B></A> method. (This behind-the-scenes polling is not to be confused with the kind of application polling just discussed. <B>Poll</B> does not retrieve any data, but merely makes data available.)</P>
+
+<P>To find out whether it is necessary to call <B>Poll</B> each time you want to retrieve data, first set the data format for the device, then call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getcapabilities.htm"><B>IDirectInputDevice8::GetCapabilities</B></A> method and check for the DIDC_POLLEDDATAFORMAT flag in the <A HREF="../../CPP_Ref/Structs/didevcaps.htm"><B>DIDEVCAPS</B></A> structure. </P>
+
+<P>Do not confuse the DIDC_POLLEDDATAFORMAT flag with the DIDC_POLLEDDEVICE flag. The latter is set if any object on the device requires polling, regardless of data format. You can then find out whether this is the case for a particular object by calling the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getobjectinfo.htm"><B>IDirectInputDevice8::GetObjectInfo</B></A> method and checking for the DIDOI_POLLED flag in the <A HREF="../../CPP_Ref/Structs/dideviceobjectinstance.htm"><B>DIDEVICEOBJECTINSTANCE</B></A> structure.</P>
+
+<P>The DIDC_POLLEDDEVICE flag describes the worst case for the device, not the actual situation. For example, a Human Interface Device (HID) mouse with software-controllable resolution might be marked as DIDC_POLLEDDEVICE because reading the resolution information requires polling. If you want to retrieve only the standard button and axis data, polling the device under these conditions is not necessary. However, there is no harm in calling the <B>IDirectInputDevice8::Poll</B> method for any input device. If the call is unnecessary, it has no effect and is very fast.</P>
+</devlang>
+
+ 
+
+<H4>Event Notification</H4>
+
+<devlang value="cpp">
+<P>Event notification is suitable for applications such as the <A HREF="../../CPP_Samps/ScrawlSample.htm">Scrawl Sample</A> that wait for input before doing anything.</P>
+
+<P>To use event notification, set up a thread-synchronization object with the Microsoft® Win32® <B>CreateEvent</B> function, and then associate this event with the device by passing its handle to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_seteventnotification.htm"><B>IDirectInputDevice8::SetEventNotification</B></A> method. The event is then signaled by Microsoft DirectInput® whenever the state of the device changes. Your application can receive notification of the event with a Win32 function such as <B>WaitForSingleObject</B>, and then respond by checking the input buffer to find out what the event was. For code examples, see the Scrawl sample and <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_seteventnotification.htm"><B>IDirectInputDevice8::SetEventNotification</B></A>.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

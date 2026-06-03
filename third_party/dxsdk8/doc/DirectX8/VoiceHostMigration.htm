@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Voice Host Migration</TITLE>
+<META NAME="MS-HAID" CONTENT="voice_host_migration_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectPlay Voice, voice host migration">
+<META NAME="MS-HKWD" CONTENT="voice host migration [DirectPlay Voice]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="voice_host_migration_dplay"></A>Voice Host Migration</H3>
+
+<P>In a peer-to-peer Microsoft&reg; DirectPlay&reg; network session, one client of the networking session acts as host. If that host exits the session or stops responding for any reason, another client in the session is elected as host.</P>
+
+
+<devlang value="cpp">
+<P>In a DirectPlay voice session, a similar process of host migration occurs in peer-to-peer voice sessions, except that the voice host migrates independently of the DirectPlay network session. The voice host migrates when the server calls <A HREF="../../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_stopsession.htm"><B>IDirectPlayVoiceServer::StopSession</B></A> or if the voice host stops responding.</p>
+
+<p>When the voice host migrates, the new host's voice client message handler receives a <a href="../../CPP_Ref/Messages/dvmsgid_localhostsetup.htm">DVMSGID_LOCALHOSTSETUP</a> message. The primary purpose of this message is to allow the new host to provide DirectPlay with a pointer to the callback message handler that will receive voice server messages. To specify your callback message handler, set the value of the <B>pMessageHandler </B> member of the <a href="../../CPP_Ref/Messages/dvmsgid_localhostsetup.htm">DVMSG_LOCALHOSTSETUP</a> structure to point to your voice server message handler before you return from the client message handler. The new host can also specify a voice server context value by setting the value of the <B>pvContext</B> member of the structure. </P>
+
+
+<p>Each client in the voice session receives a <a href="../../CPP_Ref/Messages/dvmsgid_hostmigrated.htm">DVMSGID_HOSTMIGRATED</a> message with the DVID of the new host. The client that is chosen as the new host also receives a valid <A HREF="../../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver.htm"><B>IDirectPlayVoiceServer</B></A> pointer, which the client can use to call the voice server methods. The new host does not receive <B>DVMSGID_HOSTMIGRATED</B> until after it has processed <B>DVMSGID_LOCALHOSTSETUP</B>.</p>
+
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

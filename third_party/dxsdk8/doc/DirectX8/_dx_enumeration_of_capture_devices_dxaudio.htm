@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Enumeration of Capture Devices</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_enumeration_of_capture_devices_dxaudio"></A><SUP></SUP>Enumeration of Capture Devices</H3>
+
+<P>For an application that is simply going to capture sounds through the user's preferred capture device, you don't need to enumerate the available devices. By passing NULL or a predefined GUID to <A HREF="_dx_directsoundcapturecreate8_dxaudio.htm"><B>DirectSoundCaptureCreate8</B></A> or <A HREF="_dx_directsoundfullduplexcreate8_dxaudio.htm"><B>DirectSoundFullDuplexCreate8</B></A>,you can create a default device. For more information, see <A HREF="_dx_creating_the_directsoundcapture_object_dxaudio.htm">Creating the DirectSoundCapture Object</A>.</P>
+
+<P>If you are looking for a particular kind of device or wish to offer the user a choice of devices, you must enumerate the devices available on the system. </P>
+
+<P>Enumeration serves three purposes:
+
+<UL type=disc>
+	<LI>Reports what hardware is available.</LI>
+
+	<LI>Supplies a GUID for each device.</LI>
+
+	<LI>Enables you to initialize each device as it is enumerated, so that you can check the capabilities of the device.</LI>
+</UL>
+
+<P>To enumerate devices, first set up a callback function that will be called each time DirectSound finds a device. You can do anything you want within this function, and you can give it any name, but you must declare it in the same form as the <A HREF="_dx_dsenumcallback_dxaudio.htm"><B>DSEnumCallback</B></A> prototype. The callback function must return TRUE if enumeration is to continue, or FALSE otherwise&#0151;for instance, after finding a device with the capabilities you need.</P>
+
+<P>For a sample callback function, see <A HREF="_dx_enumeration_of_sound_devices_dxaudio.htm">Enumeration of Sound Devices</A>. Note that a GUID for each device is obtained as one of the parameters to this function.</P>
+
+<P>The enumeration is set in motion by using the <A HREF="_dx_directsoundcaptureenumerate_dxaudio.htm"><B>DirectSoundCaptureEnumerate</B></A> function, as follows:</P>
+
+<PRE class=syntax><CODE>DWORD pv;  // Can be any 32-bit type.
+ 
+HRESULT hr = DirectSoundCaptureEnumerate(
+    (LPDSENUMCALLBACK)DSEnumProc,
+    (VOID*)&amp;pv);
+ </CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Vertex Legacy Type</TITLE>
+<META NAME="MS-HAID" CONTENT="vertex_legacy_type_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="vertex_legacy_type_graphics"></A>Vertex Legacy Type</H4>
+
+<P>This topic shows the steps necessary to initialize and use vertices that have a position, a normal, and texture coordinates.</P>
+
+<devlang value="cpp">
+<P>The first step is to define the custom vertex type and FVF as shown in the code example below.</P>
+
+<PRE>struct Vertex
+{
+    FLOAT x, y, z;
+    FLOAT nx, ny, nz;
+    FLOAT tu, tv;
+};
+
+const DWORD VertexFVF = ( D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_TEX1 );
+</PRE>
+
+<P>The next step is to create a vertex buffer with enough room for four vertices by using the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvertexbuffer.htm"><B>IDirect3DDevice8::CreateVertexBuffer</B></A> method as shown in the code example below.</P>
+
+<PRE>g_d3dDevice-&gt;CreateVertexBuffer(
+                 4*sizeof(Vertex), VertexFVF, 
+                 D3DUSAGE_WRITEONLY,
+                 D3DPOOL_DEFAULT, &amp;pBigSquareVB);
+</PRE>
+
+<P>The next step is to manipulate the values for each vertex as shown in the code example below.</P>
+
+<PRE>Vertex * v;
+pBigSquareVB-&gt;Lock( 0, 0, (BYTE**)&amp;v, 0 );
+
+v[0].x  = 0.0f;  v[0].y  = 10.0;  v[0].z  = 10.0f;
+v[0].nx = 0.0f;  v[0].ny = 1.0f;  v[0].nz = 0.0f;
+v[0].tu = 0.0f;  v[0].tv = 0.0f;
+
+v[1].x  = 0.0f;  v[1].y  = 0.0f;  v[1].z  = 10.0f;
+v[1].nx = 0.0f;  v[1].ny = 1.0f;  v[1].nz = 0.0f;
+v[1].tu = 0.0f;  v[1].tv = 0.0f;
+
+v[2].x  = 10.0f; v[2].y  = 10.0f; v[2].z  = 10.0f;
+v[2].nx = 0.0f;  v[2].ny = 1.0f;  v[2].nz = 0.0f;
+v[2].tu = 0.0f;  v[2].tv = 0.0f;
+
+v[3].x  = 0.0f; v[3].y  = 10.0f;  v[3].z = 10.0f;
+v[3].nx = 0.0f; v[3].ny = 1.0f;   v[3].nz = 0.0f;
+v[3].tu = 0.0f; v[3].tv = 0.0f;
+
+pBigSquareVB-&gt;Unlock();
+</PRE>
+
+<P>The vertex buffer has been initialized and is ready to render. The following code example shows how to use the legacy FVF to draw a square.</P>
+
+<PRE>g_d3dDevice-&gt;SetVertexShader( VertexFVF );
+g_d3dDevice-&gt;SetStreamSource( 0, pBigSquareVB, 4*sizeof(Vertex) );
+g_d3dDevice-&gt;DrawPrimitive( D3DPT_TRIANGLESTRIP, 0 ,2);
+</PRE>
+
+<P>Passing an FVF to the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setvertexshader.htm"><B>IDirect3DDevice8::SetVertexShader</B></A> method tells Direct3D that a legacy FVF is being used and that stream 0 is the only valid stream.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

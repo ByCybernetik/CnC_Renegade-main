@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>D3DXMatrixReflect</TITLE>
+<META NAME="MS-HAID" CONTENT="d3dxmatrixreflect_graphicsd3dx"></META>
+<META NAME="MS-HKWD" CONTENT="Functions (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3dxmatrixreflect_graphicsd3dx"></A>D3DXMatrixReflect</H1>
+
+<P>Builds a matrix that reflects the coordinate system about a plane.</P>
+
+<PRE class=syntax><B>D3DXMATRIX* D3DXMatrixReflect(
+</B>  <B>D3DXMATRIX* </B><I>pOut</I><B>,</B>
+<B>  CONST D3DXPLANE* </B><I>pPlane</I>
+<B>); </B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pOut</I></DT>
+
+<DD>[in, out] Pointer to the <A HREF="../../Structures/d3dxmatrix.htm"><B>D3DXMATRIX</B></A> structure that is the result of the operation.</DD>
+
+<DT><I>pPlane</I></DT>
+
+<DD>[in] Pointer to the source <A HREF="../../Structures/d3dxplane.htm"><B>D3DXPLANE</B></A> structure.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Pointer to a <B>D3DXMATRIX</B> structure that reflects the coordinate system about the source plane.</P>
+
+<H4>Remarks</H4>
+
+<P>This function normalizes the plane equation before it creates the reflected matrix.</P>
+
+<P>The return value for this function is the same value returned in the <I>pOut</I> parameter. In this way, the <B>D3DXMatrixReflect</B> function can be used as a parameter for another function.</P>
+
+<P>This function uses the following formula to compute the returned matrix.</P>
+
+<PRE>P = normalize(Plane);
+
+-2 * P.a * P.a + 1  -2 * P.b * P.a      -2 * P.c * P.a        0
+-2 * P.a * P.b      -2 * P.b * P.b + 1  -2 * P.c * P.b        0
+-2 * P.a * P.c      -2 * P.b * P.c      -2 * P.c * P.c + 1    0
+-2 * P.a * P.d      -2 * P.b * P.d      -2 * P.c * P.d        1</PRE>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3dx8math.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3dx8.lib.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IGraphBuilder::RenderFile</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="igraphbuilderrenderfile"></A><SUP></SUP>IGraphBuilder::RenderFile</H3>
+
+<P>The <B>RenderFile</B> method builds a filter graph that renders the specified file. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT RenderFile(
+</B>  <B>LPCWSTR</B> <I>lpwstrFile</I><B>,</B>
+  <B>LPCWSTR</B> <I>lpwstrPlayList</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>lpwstrFile</I></P>
+
+<P class=indent>[in] Specifies a wide-character string that contains one of the following:
+
+<UL type=disc>
+	<LI>The name of a media file</LI>
+
+	<LI>The name of a GraphEdit (.grf) file</LI>
+
+	<LI>The display name of a device moniker</LI>
+</UL>
+
+<P class=dt><I>lpwstrPlayList</I></P>
+
+<P class=indent>[in] Reserved. Must be NULL.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B>. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_AUDIO_NOT_RENDERED</TD>
+<TD width=50%>Partial success; the audio was not rendered.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_DUPLICATE_NAME</TD>
+<TD width=50%>Success; the Filter Graph Manager modified the filter name to avoid duplication.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_MEDIA_TYPE_IGNORED</TD>
+<TD width=50%>The method successfully loaded a graph from a .grf file, but one or more filters connected with a different media type than specified.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_PARTIAL_RENDER</TD>
+<TD width=50%>Some of the streams in this movie are in an unsupported format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_S_VIDEO_NOT_RENDERED</TD>
+<TD width=50%>Partial success; some of the streams in this movie are in an unsupported format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_ABORT</TD>
+<TD width=50%>Operation aborted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_FAIL</TD>
+<TD width=50%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>Argument is invalid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_CANNOT_CONNECT</TD>
+<TD width=50%>No combination of intermediate filters could be found to make the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_CANNOT_LOAD_SOURCE_FILTER</TD>
+<TD width=50%>The source filter for this file could not be loaded.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_CANNOT_RENDER</TD>
+<TD width=50%>No combination of filters could be found to render the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_INVALID_FILE_FORMAT</TD>
+<TD width=50%>The file format is invalid.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_FOUND</TD>
+<TD width=50%>An object or name was not found.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_UNKNOWN_FILE_TYPE</TD>
+<TD width=50%>The media type of this file is not recognized.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_UNSUPPORTED_STREAM</TD>
+<TD width=50%>Cannot play back the file: the format is not supported.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the <I>lpwstrFile</I> parameter specifies a media file, the method builds a filter graph for default playback. First it adds a source filter that can read the file, using the same process as the <A HREF="igraphbuilderaddsourcefilter.htm"><B>IGraphBuilder::AddSourceFilter</B></A> method. Then it renders the output pins on the source filter, adding intermediate filters if necessary. It tries filters in the same order as the <A HREF="igraphbuilderconnect.htm"><B>IGraphBuilder::Connect</B></A> method. </P>
+
+<P>During the connection process, the Filter Graph Manager ignores pins on intermediate filters if the pin name begins with a tilde (~). For more information, see <A HREF="pin_infostructure.htm"><B>PIN_INFO</B></A>.</P>
+
+<P>If the <I>lpwstrFile</I> parameter specifies a GraphEdit (.grf) file, the Filter Graph Manager loads the filter graph from the GraphEdit file.</P>
+
+<P>If the <I>lpwstrFile</I> parameter specifies the display name of a device moniker for a capture device, the Filter Graph Manager creates a simple preview graph. You can use the <A HREF="icreatedevenuminterface.htm"><B>ICreateDevEnum</B></A> interface to find the device moniker. Call the <B>IMoniker::GetDisplayName</B> method to retrieve the display name.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following example renders an AVI file for default playback:</P>
+
+<PRE class=syntax><CODE>hr = pGraph-&gt;RenderFile(L"C:\\Media\\Example.avi", 0);
+</CODE></PRE>
+
+<P>The following example downloads an AVI file over HTTP, using the <A HREF="filesourceurlfilter.htm">File Source (URL)</A> filter: </P>
+
+<PRE class=syntax><CODE>hr = pGraph-&gt;RenderFile(L"http://example.microsoft.com/Example.avi", 0);
+</CODE></PRE>
+
+<P>The following example creates a preview graph from a device moniker:</P>
+
+<PRE class=syntax><CODE>LPOLESTR strName = NULL;
+hr = pMoniker-&gt;GetDisplayName(NULL, NULL, &amp;strName);
+if (SUCCEEDED(hr))
+{
+    hr = g_pGraph-&gt;RenderFile(strName, NULL);
+    CoTaskMemFree(strName);
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="igraphbuilderinterface.htm"><B>IGraphBuilder</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Working with DirectX7 D3D Render Targets</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="workingwithdirectx7d3drendertargets"></A><SUP></SUP>Working with DirectX7 D3D Render Targets</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>Five new media subtypes have been defined for use with the VMR. When an upstream filter proposes a connection with one of these subtypes, it indicates to the VMR that the rendering is to be performed on a DirectX 7 D3D render target. If the VMR is in mixing mode, the surface will also be a D3D texture surface. If the VMR is not in mixing mode, the surface will be a regular D3D surface. The ARGB pixel formats are only supported when the VMR is in mixing mode. The new subtypes are:
+
+<UL type=disc>
+	<LI>MEDIASUBTYPE_RGB32_D3D_DX7_RT</LI>
+
+	<LI>MEDIASUBTYPE_RGB16_D3D_DX7_RT</LI>
+
+	<LI>MEDIASUBTYPE_ARGB32_D3D_DX7_RT</LI>
+
+	<LI>MEDIASUBTYPE_ARGB4444_D3D_DX7_RT</LI>
+
+	<LI>MEDIASUBTYPE_ARGB1555_D3D_DX7_RT</LI>
+</UL>
+
+<P>These new types are defined in uuids.h along with the other DirectShow media subtypes. MEDIASUBTYPE_RGB32_D3D_DX7_RT is an RGBx888 format and MEDIASUBTYPE_RGB16_D3D_DX7_RT is an RGB565 format. For more information on these pixel formats, see the DirectX D3D documentation. </P>
+
+<P class=blue><B>Requesting an Unlocked Surface</B></P>
+
+<P>Locking and unlocking DirectDraw surfaces are computationally expensive operations. When using the D3D render target media subtypes, the upstream filter needs the surfaces to be unlocked so that it can operate on them with the graphics hardware. To avoid an unnecessary locking-unlocking operation, the VMR supports a new flag on the <A HREF="imemallocatorgetbuffer.htm"><B>IMemAllocator::GetBuffer</B></A> method, AM_GBF_NODDRAWSURFACELOCK, that instructs the VMR not to lock the DirectDraw surface before passing a sample to the upstream filter. When this flag is used, calls to <A HREF="imediasamplegetpointer.htm"><B>IMediaSample::GetPointer</B></A> will fail because there is no locked pointer. To obtain access to the DirectDraw surface, the filter must call <B>QueryInterface</B> on the returned <B>IMediaSample</B> object and request the <B>IVMRSurface</B> interface. Obviously, the upstream filter must ensure that the surface is not locked when it releases the sample back to the free list. </P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPN_MSGID_RECEIVE</TITLE>
+<META NAME="MS-HAID" CONTENT="dpn_msgid_receive_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpn_msgid_receive_dplay"></A>DPN_MSGID_RECEIVE</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; generates the DPN_MSGID_RECEIVE message when a message has been processed by the receiver.</P>
+
+<H1><A NAME="dpnmsg_receive_dplay"></A>DPNMSG_RECEIVE</H1>
+
+<P>The <B>DPNMSG_RECEIVE</B> structure contains information for the DPN_MSGID_RECEIVE system message. </P>
+
+<PRE class=syntax>typedef struct {
+    DWORD      dwSize;
+    DPNID      dpnidSender;
+    PVOID      pvPlayerContext;
+    PBYTE      pReceiveData;
+    DWORD      dwReceiveDataSize;
+    DPNHANDLE  hBufferHandle; 
+} DPNMSG_RECEIVE, *PDPNMSG_RECEIVE;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of this structure.</DD>
+
+<DT><B>dpnidSender</B></DT>
+
+<DD>DPNID of the player that sent the message.</DD>
+
+<DT><B>pvPlayerContext</B></DT>
+
+<DD>Player context value of the player that sent the message.</DD>
+
+<DT><B>pReceiveData</B></DT>
+
+<DD>PBYTE pointer to the message data buffer. This buffer is normally only valid while the <B>DPN_MSGID_RECEIVE</B> message is being processed by the callback message handler.</DD>
+
+<DT><B>dwReceiveDataSize</B></DT>
+
+<DD>Size of the data, in bytes, of the <B>pReceiveData</B> member.</DD>
+
+<DT><B>hBufferHandle</B></DT>
+
+<DD>Buffer handle for the <B>pReceiveData</B> member. If you have returned DPNSUCCESS_PENDING , pass this value to <B>ReturnBuffer</B> to notify Microsoft&reg; DirectPlay&reg; to free the buffer.
+</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DPNSUCCESS_PENDING to transfer ownership of the data buffer to your application. Otherwise, return DPN_OK.</p>
+
+<h4>Remarks</h4>
+<p>Because you should not spend large amounts of time processing messages, you should copy the data, and process the message. Alternatively, you can return DPNSUCCESS_PENDING from the callback message handler. Doing so transfers ownership of the buffer to the application. If you return DPNSUCCESS_PENDING, you must call <A HREF="../Ifaces/IDirectPlay8Peer/idirectplay8peer_returnbuffer.htm"><B>IDirectPlay8Peer::ReturnBuffer</B></A>, <A HREF="../Ifaces/IDirectPlay8Client/idirectplay8client_returnbuffer.htm"><B>IDirectPlay8Client::ReturnBuffer</B></A>, or <A HREF="../Ifaces/IDirectPlay8Server/idirectplay8server_returnbuffer.htm"><B>IDirectPlay8Server::ReturnBuffer</B></A> when you are finished with the buffer. Pass the method the value you receive in the <B>hBufferHandle </B>member to identify the buffer. If you fail to call <B>ReturnBuffer</B>, you will create a memory leak.</p>
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

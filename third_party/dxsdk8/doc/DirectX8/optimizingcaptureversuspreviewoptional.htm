@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Implementing a Preview Pin (Optional)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="optimizingcaptureversuspreviewoptional"></A><SUP></SUP>Implementing a Preview Pin (Optional)</H3>
+
+<P>If your filter has a preview pin, the preview pin must send a copy of the data delivered by the capture pin. Only send data from the preview pin when doing so will not cause the capture pin to drop frames. The capture pin always has priority over the preview pin.</P>
+
+<P>The capture pin and the preview pin must send data with the same format. Therefore, they must connect using identical media types. If the capture pin connects first, the preview pin should offer the same media type, and reject any others types. If the preview pin connects first, and the capture pin connects with a different media type, the preview pin should reconnect using the new media type. If the filter downstream from the preview pin rejects the new type, the capture pin should also reject the type. Use the <A HREF="ipinqueryaccept.htm"><B>IPin::QueryAccept</B></A> method to query the filter downstream from the preview pin, and use the <A HREF="ifiltergraphreconnect.htm"><B>IFilterGraph::Reconnect</B></A> method to reconnect the pin. These rules also apply if the Filter Graph Manager reconnects the capture pin.</P>
+
+<P>The following example shows an outline of this process:</P>
+
+<PRE class=syntax><CODE>// Override CBasePin::CheckMediaType.
+CCapturePin::CheckMediaType(CMediaType *pmt)
+{
+    if (m_pMyPreviewPin-&gt;IsConnected()) 
+    {
+        // The preview pin is already connected, so query the pin it is
+        // connected to. If the other pin rejects it, so do we.
+          hr = m_pMyPreviewPin-&gt;GetConnected()-&gt;QueryAccept(pmt);
+          if (hr != S_OK) 
+          {
+            // The preview pin cannot reconnect with this media type.
+            return E_INVALIDARG;
+          }
+          // The preview pin will reconnect when SetMediaType is called.
+    }
+    // Decide whether the capture pin accepts the format. 
+    return (fAcceptThisType? S_OK : E_FAIL);
+}
+
+// Override CBasePin::SetMediaType.
+CCapturePin::SetMediaType(CMediaType *pmt);
+{
+    if (m_pMyPreviewPin-&gt;IsConnected()) 
+    {
+        // The preview pin is already connected, so it must reconnect.
+        if (m_pMyPreviewPin-&gt;GetConnected()-&gt;QueryAccept(pmt) == S_OK)
+        {
+            // The downstream pin will accept the new type, so it's safe
+            // to reconnect. 
+            m_pFilter-&gt;m_pGraph-&gt;Reconnect(m_pMyPreviewPin);
+        }
+        else
+        {
+            return VFW_E_INVALIDMEDIATYPE;
+        }
+    }
+    // Now do anything needed by the capture pin to set the type.
+    // Call the base-class method too...
+    return CBasePin::SetMediaType(pmt);
+}
+
+CPreviewPin::CheckMediaType(CMediaType *pmt)
+{
+    if (m_pMyCapturePin-&gt;IsConnected())
+    {
+       // The preview pin must connect with the same type.
+       CMediaType cmt = m_pMyCapturePin-&gt;m_mt;
+       return (*pmt == cmt ? S_OK : E_INVALIDARG);
+    }
+    // Decide whether the preview pin accepts the format. You can use your 
+    // knowledge of which types the capture pin will accept. Regardless,
+    // when the capture pin connects, the preview pin will reconnect.
+    return (fAcceptThisType? S_OK : E_FAIL);
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="howfiltersconnect.htm">How Filters Connect</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3DDevice8::SetCursorPosition</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3ddevice8_setcursorposition_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+
+<META NAME="MS-HKWD" CONTENT="SetCursorPosition (IDirect3DDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3ddevice8_setcursorposition_graphics"></A>IDirect3DDevice8::SetCursorPosition</H1>
+
+<P>Sets the cursor position and update options.</P>
+
+<PRE class=syntax><B>void</B> <B>SetCursorPosition(</B>
+<B>  UINT</B><I> XScreenSpace</I><B>,</B>
+<B>  UINT</B><I> YScreenSpace</I><B>,</B>
+<B>  DWORD</B> <I>Flags</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>XScreenSpace</I></DT>
+
+<DD>[in] The new X-position of the cursor in screen-space coordinates. See Remarks.</DD>
+
+<DT><I>YScreenSpace</I></DT>
+
+<DD>[in] The new Y-position of the cursor in screen-space coordinates. See Remarks.</DD>
+
+<DT><I>Flags</I></DT>
+
+<DD>[in] Specifies the update options for the cursor. Currently, only one flag is defined.
+
+<DL>
+<DT>D3DCURSOR_IMMEDIATE_UPDATE</DT>
+
+<DD>Update cursor at the refresh rate.</DD>
+</DL>
+
+
+<P>If this flag is specified, the system guarantees that the cursor will be updated at a minimum of half the display refresh rate, but never more frequently than the display refresh rate. Otherwise, the method delays cursor updates until the next <A HREF="present.htm"><B>IDirect3DDevice8::Present</B></A> call. Not setting this flag usually results in better performance than if the flag is set. However, applications should set this flag if the rate of calls to <B>Present</B> is low enough that users would notice a significant delay in cursor motion. This flag has no effect in a windowed-mode application. Some video cards implement hardware color cursors. This flag doesn't have an effect on these cards.</P>
+
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>None.</P>
+
+<H4>Remarks</H4>
+
+<P>When running in full-screen mode, screen-space coordinates are the back-buffer coordinates appropriately scaled to the current display mode. When running in windowed mode, screen-space coordinates are the desktop coordinates. The cursor image is drawn at the specified position minus the hotspot offset specified by the <A HREF="setcursorproperties.htm"><B>IDirect3DDevice8::SetCursorProperties</B></A> method.</P>
+
+<P>If the cursor has been hidden by <A HREF="showcursor.htm"><B>IDirect3DDevice8::ShowCursor</B></A>, then the cursor is not drawn.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="setcursorproperties.htm"><B>IDirect3DDevice8::SetCursorProperties</B></A>, <A HREF="showcursor.htm"><B>IDirect3DDevice8::ShowCursor</B></A></P>
+
+</BODY>
+</HTML>

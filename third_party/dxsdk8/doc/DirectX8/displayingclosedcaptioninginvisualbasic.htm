@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Displaying Closed Captioning in Visual Basic</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="displayingclosedcaptioninginvisualbasic"></A><SUP></SUP>Displaying Closed Captioning in Visual Basic</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>To enable closed captioning (CC), the application must activate the closed captioning feature. For analog television, the application must also activate the data services feature. You can find the features by enumerating them from the Video Control's available features collection. To activate a feature, add it to the active features collection. </P>
+
+<P>To activate the closed captioning feature, perform the following steps:
+
+<OL>
+	<LI>Create a new <A HREF="imsvidfeaturesobjectvb.htm"><B>MSVidFeatures</B></A> collection.</LI>
+
+	<LI>Enumerate the available features from the Video Control's <A HREF="vidctlfeaturesavailable.htm"><B>MSVidCtl.FeaturesAvailable</B></A> property.</LI>
+
+	<LI>Compare each feature's class identifier (CLSID) against the CLSID of the CC feature. For analog, also check for the CLSID of the data services feature. If the CLSID matches, add that feature to your collection object. Store a reference to the CC feature in a variable for later use.</LI>
+
+	<LI>Set the Video Control's <A HREF="vidctlfeaturesactive.htm"><B>MSVidCtl.FeaturesActive</B></A> property equal to your collection object.</LI>
+</OL>
+
+<P>Perform these steps before calling <A HREF="vidctlbuild.htm"><B>MSVidCtl.Build</B></A> or <A HREF="vidctlrun.htm"><B>MSVidCtl.Run</B></A>. Once the CC feature is in the active features collection, you can enable or disable closed captioning at any time by setting the CC feature's <A HREF="vidclosedcaptioningenable.htm"><B>MSVidClosedCaptioning.Enable</B></A> property. By default, the feature is disabled.</P>
+
+<P>The following code example enables closed captioning for analog television:</P>
+
+<PRE class=syntax><CODE>Const CLSID_CC As String = "{7F9CB14D-48E4-43B6-9346-1AEBC39C64D3}"
+Const CLSID_DATASVC As String = "{334125C0-77E5-11D3-B653-00C04F79498E}"
+Private mCCFeature as MSVidClosedCaptioning
+
+Dim colFeatures As New MSVidFeatures
+Dim objFeature As IMSVidFeature
+
+' Find the CC and Data Services features, and add them to the collection.
+For Each objFeature In VidControl.FeaturesAvailable
+    If objFeature.ClassID = CLSID_CC Then
+        colFeatures.Add objFeature
+        Set mCCFeature = objFeature
+    ElseIf objFeature.ClassID = CLSID_DATASVC Then
+        colFeatures.Add objFeature
+    End If
+Next
+' Use this collection for the active features.
+VidControl1.FeaturesActive = colFeatures
+mCCFeature.Enable = True
+</CODE></PRE>
+
+<P>In this example, the CLSID_CC and CLSID_DATASVC constants contain the CLSIDs of the features, in string format. The application compares these strings against the <A HREF="viddeviceclassid.htm"><B>IMSVidDevice.ClassID</B></A> property. For digital television, you could omit the <CODE>ElseIf</CODE> clause, unless you wanted the data services feature in order to receive IP data.</P>
+
+<P>Once the CC feature is active, you can display captions by setting the CC feature's <A HREF="vidclosedcaptioningenable.htm"><B>MSVidClosedCaptioning.Enable</B></A> property to True. You can hide the captions again by setting this property to False. </P>
+
+</BODY>
+</HTML>

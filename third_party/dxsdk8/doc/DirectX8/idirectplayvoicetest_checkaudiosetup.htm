@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlayVoiceTest::CheckAudioSetup</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplayvoicetest_checkaudiosetup_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+<META NAME="MS-HKWD" CONTENT="CheckAudioSetup (IDirectPlayVoiceTest) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplayvoicetest_checkaudiosetup_dplay"></A>IDirectPlayVoiceTest::CheckAudioSetup</H1>
+
+<P>Runs the Audio Setup Wizard on the specified devices. This wizard runs a series of tests on the devices to determine if they are capable of full duplex audio and to ensure that the microphone is plugged in and working correctly on the capture device.</P>
+
+<PRE class=syntax><B>HRESULT CheckAudioSetup(
+const GUID *</B> <I>pguidPlaybackDevice</I>,
+<B>const GUID *</B> <I>pguidCaptureDevice</I>,
+<B>HWND</B> <I>hwndParent</I>,
+<B>DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pguidPlaybackDevice</I></DT>
+
+<DD>[in] Pointer to the GUID that identifies the playback device to test. If NULL is passed for this parameter, Microsoft&reg; DirectPlay&reg; Voice tests the system default playback device defined by Microsoft&reg; DirectSound&reg; . You can also pass one of the DirectSound default GUIDs:
+
+<DL>
+<DT>DSDEVID_DefaultPlayback </DT>
+
+<DD>The system default playback device. </DD>
+
+<DT>DSDEVID_DefaultVoicePlayback </DT>
+
+<DD>The default voice playback device. </DD>
+</DL>
+</DD>
+
+<DT></DT>
+
+<DT><I>pguidCaptureDevice</I></DT>
+
+<DD>[in] Pointer to the GUID that identifies the capture device to test. If NULL is passed for this parameter, DirectPlay Voice tests the system default capture device defined by DirectSound. You can also pass one of the DirectSound default GUIDs:
+
+<DL>
+<DT>DSDEVID_DefaultCapture </DT>
+
+<DD>The default system capture device. You can also specify this device by passing a NULL pointer in the device GUID parameter. </DD>
+
+<DT>DSDEVID_DefaultVoiceCapture </DT>
+
+<DD>The default voice communications capture device. Typically, this is a secondary device such as a USB headset with microphone. </DD>
+</DL>
+</DD>
+
+<DT><I>hwndParent</I></DT>
+
+<DD>[in] The test wizard invoked by this method is modal. If the calling application has a window that should be the parent window of the wizard, it should pass a handle to that window in this parameter. If the calling application does not have a window, it can pass NULL. If the DVFLAGS_QUERYONLY flag is specified, this parameter is not used and the application can pass NULL.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Flags. The following flags can be set.
+
+<DL>
+<DT>DVFLAGS_QUERYONLY</DT>
+
+<DD>Audio setup is not run. Instead, the method checks the registry to see if the devices have been tested. If the devices have not been tested, the method returns DVERR_RUNSETUP. If the devices have been tested, the method returns DV_FULLDUPLEX if the devices support full duplex audio, or DV_HALFDUPLEX if the devices do not support full duplex audio.</DD>
+
+<DT>DVFLAGS_ALLOWBACK</DT>
+
+<DD>Passing this flag enables the <B>Back</B> button on the wizard's Welcome page. If the user clicks the <B>Back</B> button on the Welcome page, the wizard exits, and <B>CheckAudioSetup</B> returns DVERR_USERBACK.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns DV_OK, DV_FULLDUPLEX, DV_HALFDUPLEX if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidparam_dplay">DVERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_runsetup_dplay">DVERR_RUNSETUP</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invaliddevice_dplay">DVERR_INVALIDDEVICE</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>This method contains user interface (UI) elements and displays dialog boxes. If the DVFLAGS_QUERYONLY flag is specified, the tests are not actually run and no UI is raised. Instead, the registry is checked to determine the results of a previous test of these devices.</P>
+
+<P>If the user cancels the wizard, the <B>CheckAudioSetup</B> call returns DVERR_USERCANCEL. The calling application can then handle the situation appropriately. For example, in DirectPlay Voice part of the gaming options control panel application, if the user clicks <B>Cancel</B>, the dialog box displays a message indicating that voice cannot be used because the wizard has been canceled.</P>
+
+<P>This method might return DVERR_INVALIDDEVICE if the device specified does not exist. Also, if you specify the default device and this method still returns this error, then there are no sound devices on the system.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice.h.</P>
+
+</BODY>
+</HTML>

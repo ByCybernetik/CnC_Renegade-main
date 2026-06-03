@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Time Stamps</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="timestampsandmediatimes"></A><SUP></SUP>Time Stamps</H3>
+
+<P>The <I>time stamp</I> defines a media sample's start and finish times, measured in stream time. The time stamp is sometimes called the <I>presentation time</I>.</P>
+
+<P>When a renderer filter receives a sample, it schedules rendering based on the time stamp. If the sample arrives late, or has no time stamp, the filter renders the sample immediately. Otherwise, the filter waits until the sample's start time before it renders the sample. (It waits for the start time by calling the <A HREF="ireferenceclockadvisetime.htm"><B>IReferenceClock::AdviseTime</B></A> method.)</P>
+
+<P>Source filters and parser filters are responsible for setting the correct time stamps on the samples they process. Use the following guidelines.
+
+<UL type=disc>
+	<LI>File playback: The first sample is time stamped with a start time of zero. Subsequent time stamps are determined by the sample length and the playback rate, which itself is determined by the file format. The filter that parses the file is responsible for calculating the correct time stamps (for example, the <A HREF="avisplitterfilter.htm">AVI Splitter</A> or the <A HREF="asfreaderfilter.htm">ASF Reader</A>).</LI>
+
+	<LI>Video and audio capture: Every sample is time stamped with a start time equal to the stream time when it was captured. Video preview frames are an exception. Because of graph latency, a preview frame that is time stamped with the current stream time will always arrive late at the video renderer. This may cause the renderer to drop frames, in an attempt at quality control. Therefore, preview frames should not be time stamped. For information about quality control, see <A HREF="qualitycontrolmanagement.htm">Quality-Control Management</A>. </LI>
+
+	<LI>Mux filters: Depending on the output format, a mux filter may need to generate time stamps, or it may not. For example, the AVI file format uses a fixed frame rate with no time stamps, so the <A HREF="avimuxfilter.htm">AVI Mux</A> filter assumes that samples are arriving at approximately the right time. If the incoming time stamps show a gap larger than one frame, however, the AVI Mux writes an index entry with size zero, to indicate a dropped frame. On file playback, new time stamps are generated on the fly, as described previously.</LI>
+</UL>
+
+<P>To set the time stamp on a sample, call the <A HREF="imediasamplesettime.htm"><B>IMediaSample::SetTime</B></A> method.</P>
+
+<P>Optionally, the filter can also specify a <I>media time</I> for the sample. In a video stream, media time represents the frame number. In an audio stream, media time represents the sample number in the packet. For example, if each packet contains one second of 44.1 kilohertz (kHz) audio, the first packet has a media start time of zero and a media stop time of 44100. In a seekable stream, the media time is always relative to the start time of the stream. For example, suppose you seek to 2 seconds from the start of a 15-fps video stream. The first media sample after the seek has a time stamp of zero but a media time of 30.</P>
+
+<P>Renderer and mux filters can use the media time to determine whether frames or samples have been dropped, by checking for gaps. However, filters are not required to set the media time. To set the media time on a sample, call the <A HREF="imediasamplesetmediatime.htm"><B>IMediaSample::SetMediaTime</B></A> method.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,357 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBasePin Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbasepinclass"></A><SUP></SUP>CBasePin Class</H3>
+
+<P><IMG SRC="filter02.gif" ALT="CBasePin Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CBasePin</B> class is an abstract class that implements a generic pin.</P>
+
+<P>The following topics describe how to use this class:
+
+<UL type=disc>
+	<LI><A HREF="cbasepinconnectionprocess.htm">CBasePin Connection Process</A></LI>
+
+	<LI><A HREF="cbasepinnotificationoffilterstatechanges.htm">Notifying CBasePin of Filter State Changes</A></LI>
+
+	<LI><A HREF="derivingfromcbasepin.htm">Deriving from CBasePin</A></LI>
+</UL>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Amfilter.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_pname.htm"><B>m_pName</B></A></TD>
+<TD width=50%>Pin name.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_connected.htm"><B>m_Connected</B></A></TD>
+<TD width=50%>Pointer to the pin that is connected to this pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_dir.htm"><B>m_dir</B></A> </TD>
+<TD width=50%>Direction of the pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_plock.htm"><B>m_pLock</B></A> </TD>
+<TD width=50%>Pointer to a critical section object.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_bruntimeerror.htm"><B>m_bRunTimeError</B></A></TD>
+<TD width=50%>Flag that indicates whether a run-time error has occurred.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_bcanreconnectwhenactive.htm"><B>m_bCanReconnectWhenActive</B></A></TD>
+<TD width=50%>Flag that indicates whether the pin supports dynamic reconnection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_btrymytypesfirst.htm"><B>m_bTryMyTypesFirst</B></A></TD>
+<TD width=50%>Flag that indicates whether the pin tries its own preferred media types before those of the receiving pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_pfilter.htm"><B>m_pFilter</B></A> </TD>
+<TD width=50%>Pointer to the filter that created the pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_pqsink.htm"><B>m_pQSink</B></A> </TD>
+<TD width=50%>Pointer to the object that handles quality messages.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_typeversion.htm"><B>m_TypeVersion</B></A> </TD>
+<TD width=50%>Current version of the set of preferred media types.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_mt.htm"><B>m_mt</B></A></TD>
+<TD width=50%>Media type for the current pin connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_tstart.htm"><B>m_tStart</B></A> </TD>
+<TD width=50%>Segment start time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_tstop.htm"><B>m_tStop</B></A> </TD>
+<TD width=50%>Segment stop time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinm_drate.htm"><B>m_dRate</B></A></TD>
+<TD width=50%>Segment rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepindisplaypininfo.htm"><B>DisplayPinInfo</B></A></TD>
+<TD width=50%>Traces a pin connection during debugging.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepindisplaytypeinfo.htm"><B>DisplayTypeInfo</B></A></TD>
+<TD width=50%>Displays media type information during debugging.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinattemptconnection.htm"><B>AttemptConnection</B></A></TD>
+<TD width=50%>Connects to another pin using a specified media type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepintrymediatypes.htm"><B>TryMediaTypes</B></A></TD>
+<TD width=50%>Given a list of media types, tries to complete a connection using one of those types.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinagreemediatype.htm"><B>AgreeMediaType</B></A></TD>
+<TD width=50%>Searches for a media type to make a pin connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepindisconnectinternal.htm"><B>DisconnectInternal</B></A></TD>
+<TD width=50%>Breaks the current pin connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepincbasepin.htm"><B>CBasePin</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepincbasepin0.htm">~<B>CBasePin</B></A></TD>
+<TD width=50%>Destructor method. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinisconnected.htm"><B>IsConnected</B></A></TD>
+<TD width=50%>Determines whether the pin is connected to another pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepingetconnected.htm"><B>GetConnected</B></A></TD>
+<TD width=50%>Retrieves the pin that is connected to this pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinisstopped.htm"><B>IsStopped</B></A></TD>
+<TD width=50%>Determines whether the filter containing this pin is stopped.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepingetmediatypeversion.htm"><B>GetMediaTypeVersion</B></A></TD>
+<TD width=50%>Retrieves a version number for the set of preferred media types. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinincrementtypeversion.htm"><B>IncrementTypeVersion</B></A></TD>
+<TD width=50%>Increments the version number on the set of preferred media types.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinactive.htm"><B>Active</B></A></TD>
+<TD width=50%>Notifies the pin that the filter is now active. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepininactive.htm"><B>Inactive</B></A></TD>
+<TD width=50%>Notifies the pin that the filter is no longer active. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinrun.htm"><B>Run</B></A></TD>
+<TD width=50%>Notifies the pin that the filter is now running. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinsetmediatype.htm"><B>SetMediaType</B></A></TD>
+<TD width=50%>Sets the media type for the connection. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepincheckconnect.htm"><B>CheckConnect</B></A></TD>
+<TD width=50%>Determines whether a pin connection is suitable. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinbreakconnect.htm"><B>BreakConnect</B></A></TD>
+<TD width=50%>Releases the pin from a connection. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepincompleteconnect.htm"><B>CompleteConnect</B></A></TD>
+<TD width=50%>Completes a connection to another pin. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepingetmediatype.htm"><B>GetMediaType</B></A></TD>
+<TD width=50%>Retrieves a preferred media type, by index value. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepincurrentstoptime.htm"><B>CurrentStopTime</B></A></TD>
+<TD width=50%>Retrieves the segment stop time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepincurrentstarttime.htm"><B>CurrentStartTime</B></A></TD>
+<TD width=50%>Retrieves the segment start time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepincurrentrate.htm"><B>CurrentRate</B></A></TD>
+<TD width=50%>Retrieves the segment rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinname.htm"><B>Name</B></A></TD>
+<TD width=50%>Retrieves the pin identifier.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinsetreconnectwhenactive.htm"><B>SetReconnectWhenActive</B></A></TD>
+<TD width=50%>Specifies whether the pin supports dynamic reconnections.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepincanreconnectwhenactive.htm"><B>CanReconnectWhenActive</B></A></TD>
+<TD width=50%>Queries whether the pin supports dynamic reconnections.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Pure Virtual Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepincheckmediatype.htm"><B>CheckMediaType</B></A></TD>
+<TD width=50%>Determines if the pin accepts a specific media type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IPin Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinconnect.htm"><B>Connect</B></A></TD>
+<TD width=50%>Connects the pin to another pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinreceiveconnection.htm"><B>ReceiveConnection</B></A></TD>
+<TD width=50%>Accepts a connection from another pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepindisconnect.htm"><B>Disconnect</B></A></TD>
+<TD width=50%>Breaks the current pin connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinconnectedto.htm"><B>ConnectedTo</B></A></TD>
+<TD width=50%>Retrieves the pin connected to this pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinconnectionmediatype.htm"><B>ConnectionMediaType</B></A></TD>
+<TD width=50%>Retrieves the media type for the current pin connection, if any.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinquerypininfo.htm"><B>QueryPinInfo</B></A></TD>
+<TD width=50%>Retrieves information about the pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinquerydirection.htm"><B>QueryDirection</B></A></TD>
+<TD width=50%>Retrieves the direction of the pin (input or output).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinqueryid.htm"><B>QueryId</B></A></TD>
+<TD width=50%>Retrieves the pin identifier.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinqueryaccept.htm"><B>QueryAccept</B></A></TD>
+<TD width=50%>Determines whether the pin accepts a specified media type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinenummediatypes.htm"><B>EnumMediaTypes</B></A></TD>
+<TD width=50%>Enumerates the pin's preferred media types.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinqueryinternalconnections.htm"><B>QueryInternalConnections</B></A></TD>
+<TD width=50%>Retrieves the pins that are connected internally to this pin (within the filter).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinendofstream.htm"><B>EndOfStream</B></A></TD>
+<TD width=50%>Notifies the pin that no additional data is expected.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinnewsegment.htm"><B>NewSegment</B></A></TD>
+<TD width=50%>Notifies the pin that media samples received after this call are grouped as a segment.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IQualityControl Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinnotify.htm"><B>Notify</B></A></TD>
+<TD width=50%>Notifies the pin that a quality change is requested.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasepinsetsink.htm"><B>SetSink</B></A></TD>
+<TD width=50%>Sets an external quality manager.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

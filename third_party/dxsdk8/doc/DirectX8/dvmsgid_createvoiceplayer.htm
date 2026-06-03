@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVMSGID_CREATEVOICEPLAYER</TITLE>
+<META NAME="MS-HAID" CONTENT="dvmsgid_createvoiceplayer_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dvmsgid_createvoiceplayer_dplay"></A>DVMSGID_CREATEVOICEPLAYER</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; Voice generates the DVMSGID_CREATEVOICEPLAYER message when a new player joins the voice session.</P>
+
+<P>Upon connecting to a voice session, clients will receive one of these messages for each player in the voice session. These messages are sent only to clients in peer-to-peer voice sessions.</P>
+
+<P>The host receives these messages when players join the voice session.</P>
+
+<P>Players do not join the voice session until they have called <A HREF="../Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm"><B>IDirectPlayVoiceClient::Connect</B></A>. Therefore, it is possible for a player to be in the transport session but not part of the voice session.</P>
+
+<H1><A NAME="dvmsg_createvoiceplayer_dplay"></A>DVMSG_CREATEVOICEPLAYER</H1>
+
+<P>The <B>DVMSG_CREATEVOICEPLAYER</B> structure contains information for the DVMSGID_CREATEVOICEPLAYER system message. </P>
+
+<PRE class=syntax>typedef struct {
+    DWORD  dwSize;
+    DVID   dvidPlayer;
+    DWORD  dwFlags;
+    PVOID  pvPlayerContext;
+} DVMSG_CREATEVOICEPLAYER, *LPDVMSG_CREATEVOICEPLAYER, *PDVMSG_CREATEVOICEPLAYER;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of the this message structure.</DD>
+
+<DT><B>dvidPlayer</B></DT>
+
+<DD>DVID of the player who connected.</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>Flag specifying information about the player:
+
+<DL>
+<DT>DVPLAYERCAPS_HALFDUPLEX</DT>
+
+<DD>The specified player is running in half duplex mode. The player will only be able to receive voice, not transmit it.</DD>
+
+<DT>DVPLAYERCAPS_LOCAL</DT>
+
+<DD>The player is the local player.</DD>
+</DL>
+
+<DT><B>pvPlayerContext</B></DT>
+
+<DD>Player context value for the player in the voice session. This value is set through this parameter when this message is received.
+</DD>
+</DL>
+
+<h4>Return Values</h4>
+<p>Return DV_OK.</p>
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice.h.</P>
+
+</BODY>
+</HTML>

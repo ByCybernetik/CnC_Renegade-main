@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using the Capture Buffer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_using_the_capture_buffer_dxaudio"></A><SUP></SUP>Using the Capture Buffer</H3>
+
+<P>Capturing a sound consists of the following steps:
+
+<OL>
+	<LI>Start the buffer by calling the <A HREF="_dx_idirectsoundcapturebuffer8_start_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::Start</B></A> method. Audio data from the input device begins filling the buffer from the beginning. </LI>
+
+	<LI>Wait until the desired amount of data is available. For one method of determining when the capture cursor reaches a certain point, see <A HREF="_dx_capture_buffer_notification_dxaudio.htm">Capture Buffer Notification</A>. </LI>
+
+	<LI>When sufficient data is available, lock a portion of the capture buffer by calling the <A HREF="_dx_idirectsoundcapturebuffer8_lock_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::Lock</B></A> method. 
+<P class=tl>To make sure you are not attempting to lock a portion of memory that is about to be used for capture, you can first obtain the position of the read cursor by calling <A HREF="_dx_idirectsoundcapturebuffer8_getcurrentposition_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::GetCurrentPosition</B></A>. For an explanation of the read cursor, see <A HREF="_dx_capture_buffer_information_dxaudio.htm">Capture Buffer Information</A>.</P>
+<P class=tl>As parameters to the <B>Lock</B> method, you pass the size and offset of the block of memory you want to read. The method returns a pointer to the address where the memory block begins, and the size of the block. If the block wraps around from the end of the buffer to the beginning, two pointers are returned, one for each section of the block. The second pointer is NULL if the locked portion of the buffer does not wrap around.</P></LI>
+
+	<LI>Copy the data from the buffer, using the addresses and block sizes returned by the <B>Lock</B> method.</LI>
+
+	<LI>Unlock the buffer with the <A HREF="_dx_idirectsoundcapturebuffer8_unlock_dxaudio.htm"><B>IDirectSoundCaptureBuffer8::Unlock</B></A> method.</LI>
+
+	<LI>Repeat steps 2 to 5 until you are ready to stop capturing data. Then call the<A HREF="_dx_idirectsoundcapturebuffer8_stop_dxaudio.htm"> <B>IDirectSoundCaptureBuffer8::Stop</B></A> method.</LI>
+</OL>
+
+<P>Normally, the buffer stops capturing automatically when the capture cursor reaches the end of the buffer. However, if the DSCBSTART_LOOPING flag was set in the <I>dwFlags</I> parameter to the <B>IDirectSoundCaptureBuffer8::Start</B> method, the capture will continue until the application calls the <B>IDirectSoundCaptureBuffer8::Stop</B> method.</P>
+
+</BODY>
+</HTML>

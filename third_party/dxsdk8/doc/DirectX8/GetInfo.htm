@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3DDevice8::GetInfo</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3ddevice8_getinfo_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+<META NAME="MS-HKWD" CONTENT="GetInfo (IDirect3DDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3ddevice8_getinfo_graphics"></A>IDirect3DDevice8::GetInfo</H1>
+
+<P>Retrieves information about the rendering device. </P>
+
+<PRE class=syntax><B>HRESULT GetInfo(
+  DWORD</B> <I>DevInfoID</I><B>,</B>
+<B>  VOID*</B> <I>pDevInfoStruct</I><B>,</B>
+<B>  DWORD</B> <I>DevInfoStructSize</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>DevInfoID</I></DT>
+
+<DD>[in] Value used to identify what information will be returned in <I>pDevInfoStruct</I>. </DD>
+
+<DT><I>pDevInfoStruct</I></DT>
+
+<DD>[in, out] Pointer to a structure that receives the specified device information if the call succeeds. </DD>
+
+<DT><I>DevInfoStructSize</I></DT>
+
+<DD>[in] Size of the structure at <I>pDevInfoStruct</I>, in bytes.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is <A HREF="../../returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P>If this method fails, the return value is one of following.
+
+<TABLE>
+<TR>
+    <TD><A HREF="../../returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A></td>
+    <TD>One or more parameters are invalid.</TD>    
+</TR>
+<TR>
+    <TD><A HREF="../../returnvalues.htm#e_fail_graphics">E_FAIL</A></td>
+    <TD>All parameters are valid, but not supported.  The structure passed in the <i>pDevInfoStruct</i> parameter is not filled.</TD>    
+</TR>
+<TR>
+    <TD>S_FALSE</td>
+    <TD>All parameters are valid, but an unknown error occurred. The structure passed in the <i>pDevInfoStruct</i> parameter is not filled.</TD>    
+</TR>
+
+</table></P>
+
+<H4>Remarks</H4>
+
+<P>Information returned by this method can pertain to the underlying device driver. This method makes it possible for drivers to declare specific information types and corresponding structures that are not documented in this software development kit (SDK). </P>
+
+<P>This method executes synchronously and can negatively impact an application's performance when it executes slowly. Do not call this method during scene rendering (between calls to <A HREF="beginscene.htm"><B>IDirect3DDevice8::BeginScene</B></A> and <A HREF="endscene.htm"><B>IDirect3DDevice8::EndScene</B></A>). </P>
+
+<P>This method is intended to be used for performance tracking and debugging during product development.</P>
+
+<P>The following table shows a list of all the possible input values and the expected return value. ID is equivalent to the <i>DevInfoID</i> parameter, Struct is equivalent to the  <i>pDevInfoStruct</i> parameter, and Size is equivalent to the <i>DevInfoStructSize</i> parameter.<P>
+<TABLE>
+<TR><TH>ID</tH><TH>Struct</tH><TH>Size</tH><TH>Expected return value</th></TR>   
+<TR><TD>-</td><TD>NULL</td><TD>-</td><td>D3DERR_INVALIDCALL</td></TR>
+<TR><TD>-</td><TD>-</td><TD>0</td><td>D3DERR_INVALIDCALL</td></TR>
+<TR><TD>0</td><TD>Struct_7</td><TD>Size_7</td><td>E_FAIL</td></TR>
+<TR><TD>ID_1</td><TD>Struct_1</td><TD>Size_1</td><td>E_FAIL</td></TR>
+<TR><TD>ID_2</td><TD>Struct_2</td><TD>Size_2</td><td>E_FAIL</td></TR>
+<TR><TD>ID_3</td><TD>Struct_3</td><TD>Size_3</td><td>E_FAIL</td></TR>
+<TR><TD>ID_4</td><TD>Struct_4</td><TD>Size_4</td><td>S_FALSE</td></TR>
+<TR><TD>ID_5</td><TD>Struct_5</td><TD>Size_5</td><td></td></TR>
+<TR><TD>ID_6</td><TD>Struct_6</td><TD>Size_6</td><td></td></TR>
+<TR><TD>ID_7</td><TD>Struct_7</td><TD>Size_7</td><td>E_FAIL</td></TR>
+</table>
+<p>&nbsp;</p>
+The table below shows the possible values for <b>ID</b>.
+<TABLE>
+<TR><TD>ID_1</td><TD>D3DDEVINFOID_TEXTUREMANAGER</td></tr>
+<TR><TD>ID_2</td><TD>D3DDEVINFOID_D3DTEXTUREMANAGER</td></tr>
+<TR><TD>ID_3</td><TD>D3DDEVINFOID_TEXTURING</td></tr>
+<TR><TD>ID_4</td><TD>D3DDEVINFOID_VCACHE</td></tr>
+<TR><TD>ID_5</td><TD>D3DDEVINFOID_RESOURCEMANAGER</td></tr>
+<TR><TD>ID_6</td><TD>D3DDEVINFOID_D3DVERTEXSTATS</td></tr>
+<TR><TD>ID_7</td><TD>D3DDEVINFOID_UNKNOWN</td></tr>
+</table>
+<p>&nbsp;</p>
+The table below shows the possible values for <b>Struct</b>.
+<TABLE>
+<TR><TD>Struct_1</td><TD>D3DDEVINFO_TEXTUREMANAGER</td></tr>
+<TR><TD>Struct_2</td><TD>D3DDEVINFO_D3DTEXTUREMANAGER</td></tr>
+<TR><TD>Struct_3</td><TD>D3DDEVINFO_TEXTUREMANAGER</td></tr>
+<TR><TD>Struct_4</td><TD>D3DDEVINFO_VCACHE</td></tr>
+<TR><TD>Struct_5</td><TD>D3DDEVINFO_RESOURCEMANAGER</td></tr>
+<TR><TD>Struct_6</td><TD>D3DDEVINFO_D3DVERTEXSTATS</td></tr>
+<TR><TD>Struct_7</td><TD>D3DDEVINFO_UNKNOWN</td></tr>
+</table>
+<p>&nbsp;</p>
+The table below shows the possible values for <b>Size</b>.
+<TABLE>
+<TR><TD>Size_1</td><TD>sizeof(D3DDEVINFO_TEXTUREMANAGER)</td></tr>
+<TR><TD>Size_2</td><TD>sizeof(D3DDEVINFO_D3DTEXTUREMANAGER)</td></tr>
+<TR><TD>Size_3</td><TD>sizeof(D3DDEVINFO_TEXTUREMANAGER)</td></tr>
+<TR><TD>Size_4</td><TD>sizeof(D3DDEVINFO_VCACHE)</td></tr>
+<TR><TD>Size_5</td><TD>sizeof(D3DDEVINFO_RESOURCEMANAGER)</td></tr>
+<TR><TD>Size_6</td><TD>sizeof(D3DDEVINFO_D3DVERTEXSTATS)</td></tr>
+<TR><TD>Size_7</td><TD>sizeof(D3DDEVINFO_UNKNOWN)</td></tr>
+</table>
+
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+</BODY>
+</HTML>

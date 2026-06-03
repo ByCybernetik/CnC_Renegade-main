@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Matrix Stacks</TITLE>
+<META NAME="MS-HAID" CONTENT="matrix_stack_graphics"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="matrix stack [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="matrix_stack_graphics"></A>Matrix Stacks</H2>
+
+<P>The Direct3DX utility library provides the <A HREF="../../../Reference/CPP/D3DX/Interfaces/ID3DXMatrixStack/id3dxmatrixstack.htm"><B>ID3DXMatrixStack</B></A> interface. It supplies a mechanism to enable matrices to be pushed onto and popped off of a matrix stack. Implementing a matrix stack is an efficient way to track matrices while traversing a transform hierarchy. </P>
+
+<P>The Direct3DX utility library uses a matrix stack to store transformations as matrices. The various methods of the <B>ID3DXMatrixStack</B> interface deal with the current matrix, or the matrix located on top of the stack. You can clear the current matrix with the <A HREF="../../../Reference/CPP/D3DX/Interfaces/ID3DXMatrixStack/LoadIdentity.htm"><B>ID3DXMatrixStack::LoadIdentity</B></A> method. To explicitly specify a certain matrix to load as the current transformation matrix, use the <A HREF="../../../Reference/CPP/D3DX/Interfaces/ID3DXMatrixStack/LoadMatrix.htm"><B>ID3DXMatrixStack::LoadMatrix</B></A> method. Then you can call either the <A HREF="../../../Reference/CPP/D3DX/Interfaces/ID3DXMatrixStack/MultMatrix.htm"><B>ID3DXMatrixStack::MultMatrix</B></A> method or the <A HREF="../../../Reference/CPP/D3DX/Interfaces/ID3DXMatrixStack/MultMatrixLocal.htm"><B>ID3DXMatrixStack::MultMatrixLocal</B></A> method to multiply the current matrix by the specified matrix. </P>
+
+<P>The <A HREF="../../../Reference/CPP/D3DX/Interfaces/ID3DXMatrixStack/pop.htm"><B>ID3DXMatrixStack::Pop</B></A> method enables you to return to the previous transformation matrix and the <A HREF="../../../Reference/CPP/D3DX/Interfaces/ID3DXMatrixStack/Push.htm"><B>ID3DXMatrixStack::Push</B></A> method adds a transformation matrix to the stack.</P>
+
+<P>The individual matrices on the matrix stack are represented as 4&times;4 homogeneous matrices, defined by the Direct3DX utility library <A HREF="../../../Reference/CPP/D3DX/Structures/D3DXMatrix.htm"><B>D3DXMATRIX</B></A> structure.</P>
+
+<P>The Direct3DX utility library provides a matrix stack through a COM object. </P>
+
+<H3><A NAME="_dx_implementing_a_scene_hierarchy_graphics"></A>Implementing a Scene Hierarchy</H3>
+
+<P>A matrix stack simplifies the construction of hierarchical models, in which complicated objects are constructed from a series of simpler objects.</P>
+
+<P>A scene, or transform, hierarchy is usually represented by a tree data structure. Each node in the tree data structure contains a matrix. A particular matrix represents the change in coordinate systems from the node's parent to the node. For example, if you are modeling a human arm, you might implement the following hierarchy.</P>
+
+<P><IMG SRC="../../../../art/stack1.gif" ALT="" BORDER=0></P>
+
+<P>In this hierarchy, the Body matrix places the body in the world. The UpperArm matrix contains the rotation of the shoulder, the LowerArm matrix contains the rotation of the elbow, and the Hand matrix contains the rotation of the wrist. To determine where the hand is relative to the world, you simply multiply all the matrices from Body down through Hand together.</P>
+
+<P>The previous hierarchy is overly simplistic, because each node has only one child. If you begin to model the hand in more detail, you will probably add fingers and a thumb. Each digit can be added to the hierarchy as children of Hand.</P>
+
+<P><IMG SRC="../../../../art/stack2.gif" ALT="" BORDER=0></P>
+
+<P>If you traverse the complete graph of the arm in depth-first order—traversing as far down one path as possible before moving on to the next path—to draw the scene, you perform a sequence of segmented rendering. For example, to render the hand and fingers, you implement the following pattern.
+
+<OL>
+	<LI>Push the Hand matrix onto the matrix stack.</LI>
+
+	<LI>Draw the hand.</LI>
+
+	<LI>Push the Thumb  matrix onto the matrix stack.</LI>
+
+	<LI>Draw the thumb.</LI>
+
+	<LI>Pop the Thumb matrix off the stack.</LI>
+
+	<LI>Push the Finger 1 matrix onto the matrix stack.</LI>
+
+	<LI>Draw the first finger.</LI>
+
+	<LI>Pop the Finger 1 matrix off the stack.</LI>
+
+	<LI>Push the Finger 2 matrix onto the matrix stack. You continue in this manner until all the fingers and thumb are rendered.</LI>
+</OL>
+
+<P>After you have completed rendering the fingers, you would pop the Hand matrix off the stack.</P>
+
+<P>You can follow this basic process in code with the following examples. When you encounter a node during the depth-first search of the tree data structure, push the matrix onto the top of the matrix stack.</P>
+
+<PRE>MatrixStack-&gt;Push();
+MatrixStack-&gt;MultMatrix(pNode-&gt;matrix);
+</PRE>
+
+<P>When you are finished with a node, pop the matrix off the top of the matrix stack.</P>
+
+<PRE>MatrixStack-&gt;Pop();
+</PRE>
+
+<P>In this way, the matrix on the top of the stack always represents the world-transform of the current node. Therefore, before drawing each node, you should set the Microsoft® Direct3D® matrix.</P>
+
+<PRE>pD3DDevice-&gt;SetTransform(D3DTS_WORLDMATRIX(0), *MatrixStack-&gt;GetTop());
+</PRE>
+
+<P>For more information on the specific methods that you can perform on a Direct3DX matrix stack, see the <A HREF="../../../Reference/CPP/D3DX/Interfaces/ID3DXMatrixStack/id3dxmatrixstack.htm"><B>ID3DXMatrixStack</B></A> reference topic.</P>
+
+</BODY>
+</HTML>

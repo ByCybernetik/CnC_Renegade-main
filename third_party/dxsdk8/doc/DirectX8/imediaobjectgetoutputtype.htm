@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaObject::GetOutputType</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="imediaobjectgetoutputtype"></A><SUP></SUP>IMediaObject::GetOutputType</H3>
+
+<P>The <B>GetOutputType</B> method retrieves a preferred media type for a specified output stream.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetOutputType(
+</B>    <B>DWORD</B> <I>dwOutputStreamIndex</I><B>,</B>
+    <B>DWORD</B> <I>dwTypeIndex</I><B>,</B>
+   <B> DMO_MEDIA_TYPE*</B><I> pmt</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwOutputStreamIndex</I></P>
+
+<P class=indent>Zero-based index of an output stream on the DMO.</P>
+
+<P class=dt><I>dwTypeIndex</I></P>
+
+<P class=indent>Zero-based index on the set of acceptable media types.</P>
+
+<P class=dt><I>pmt</I></P>
+
+<P class=indent>[out] Pointer to a <A HREF="dmo_media_typestructure.htm"><B>DMO_MEDIA_TYPE</B></A> structure allocated by the caller, or NULL. If this parameter is non-NULL, the method fills the structure with the media type. You can use the value NULL to test whether the type index is in range, by checking the return code.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Return Code</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>DMO_E_INVALIDSTREAMINDEX</TD>
+<TD width=51%>Invalid stream index.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>DMO_E_NO_MORE_ITEMS</TD>
+<TD width=51%>Type index is out of range.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_OUTOFMEMORY</TD>
+<TD width=51%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>NULL pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Call this method to enumerate an output stream's preferred media types. The DMO assigns each media type an index value, in order of preference. The most preferred type has an index of zero. To enumerate all the types, make successive calls while incrementing the type index, until the method returns DMO_E_NO_MORE_ITEMS.</P>
+
+<P>The format block in the returned type might be NULL. If so, the format type is GUID_NULL. You should check the format type before dereferencing the format block.</P>
+
+<P>If the method succeeds, call <A HREF="mofreemediatype.htm"><B>MoFreeMediaType</B></A> to free the format block. (This method is also safe to call when the format block is NULL.)</P>
+
+<P>To set the media type, call the <A HREF="imediaobjectsetoutputtype.htm"><B>IMediaObject::SetOutputType</B></A> method. Setting the media type on one stream can change another stream's preferred types. In fact, a stream might not have a preferred type until the type is set on another stream. For example, a decoder might not have a preferred output type until the input type is set. However, the DMO is not required to update its preferred types dynamically in this fashion. Thus, the types returned by this method are not guaranteed to be valid; they might fail when used in the <B>SetOutputType</B> method. Conversely, the DMO is not guaranteed to enumerate every media type that it supports. To test whether a particular media type is acceptable, call <B>SetOutputType</B> with the DMO_SET_TYPEF_TEST_ONLY flag.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imediaobjectinterface.htm"><B>IMediaObject</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

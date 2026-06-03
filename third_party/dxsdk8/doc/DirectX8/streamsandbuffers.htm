@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Streams and Buffers</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="streamsandbuffers"></A><SUP></SUP>Streams and Buffers</H1>
+
+<P>Conceptually, a DMO is an object that takes <I>m</I> inputs and produces <I>n</I> outputs. The inputs and outputs are called <I>streams</I>. Every DMO has at least one stream. It's possible for a DMO to have no input streams or no output streams, but a typical DMO has both inputs and outputs.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Unlike pins in DirectShow, streams are not distinct COM objects. They are referenced on the DMO object itself, using a zero-based index.</P>
+
+<P>A DMO receives data through its input streams. It processes the data and produces output through its output streams. All data is typed using a <I>media type</I>. The media type defines how to interpret the contents of the data. For example, 320 x 240 24-bit RGB video is one type; 44.1-kilohertz (kHz) 16-bit stereo PCM audio is another type. Media types are described using the <A HREF="dmo_media_typestructure.htm"><B>DMO_MEDIA_TYPE</B></A> structure.</P>
+
+<P>Each stream on a DMO can accept a certain range of media types. Depending on the DMO, it might accept a wide range of types (video at any bit depth) or a narrow range (only 16-bit video). Also, a DMO might be limited to certain combinations of inputs and outputs. For example, if an input stream is set to 16-bit video, an output stream might require the same bit depth. The application can enumerate each stream's preferred types and then test specific combinations.</P>
+
+<P class=blue><B>Examples:</B>
+
+<UL type=disc>
+	<LI>A DMO that creates AVI data might have two input streams, one for video and one for audio. It would produce one output stream for the interleaved audio-video data.</LI>
+
+	<LI>A DMO that posterizes RGB images might have 24-bit RGB video input and 8-bit RGB video output.</LI>
+</UL>
+
+<P>The application delivers input data grouped in blocks of memory. Each block of memory is encapsulated by a COM object called a <I>buffer</I> that supports the <A HREF="imediabufferinterface.htm"><B>IMediaBuffer</B></A> interface. This interface contains methods for setting the length of the data in the buffer, retrieving a pointer to the data, and retrieving the allocated size of the buffer. The application is responsible for allocating all buffers used by the DMO, both input and output.</P>
+
+</BODY>
+</HTML>

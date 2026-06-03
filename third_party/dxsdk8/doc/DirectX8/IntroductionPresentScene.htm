@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Introduction to Presenting a Scene</TITLE>
+<META NAME="MS-HAID" CONTENT="introduction_to_presenting_a_scene_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Rendering">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="introduction_to_presenting_a_scene_graphics"></A>Introduction to Presenting a Scene</H4>
+
+<P>The presentation application programming interfaces (APIs) are a set of methods that control the state of the device that affects what the user sees on the monitor. These methods include setting display modes and once-per-frame methods that are used to present images to the user.</P> 
+
+<devlang value="cpp">
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/present.htm"><B>IDirect3DDevice8::Present</B></A></LI>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/reset.htm"><B>IDirect3DDevice8::Reset</B></A></LI>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/getgammaramp.htm"><B>IDirect3DDevice8::GetGammaRamp</B></A></LI>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setgammaramp.htm"><B>IDirect3DDevice8::SetGammaRamp</B></A></LI>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/getrasterstatus.htm"><B>IDirect3DDevice8::GetRasterStatus</B></A></LI>
+</UL>
+
+<P>Familiarity with the following terms is necessary to understand the presentation APIs.</P>
+
+<UL>
+	<LI><I>Front Buffer</I>. A rectangle of memory that is translated by the graphics adapter and displayed on the monitor or other output device.</LI>
+
+	<LI><I>Back Buffer</I>. A surface whose contents can be promoted to the front buffer.</LI>
+
+	<LI><I>Swap Chain</I>. A collection of back buffers that can be serially presented to the front buffer. Typically, a full-screen swap chain presents subsequent images with the flipping DDI, and a windowed swap chain presents images with the blitting DDI.</LI>
+</UL>
+
+<P>Because Microsoft&reg; Direct3D&reg; for Microsoft DirectX&reg; 8.x has one swap chain as a property of the device, there is always at least one swap chain per device. The <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/idirect3ddevice8.htm"><B>IDirect3DDevice8</B></A> interface has a set of methods that manipulate the implicit swap chain and are a copy of the swap chain's own interface. Applications can create additional swap chains; however, this is not necessary for the typical single window or full-screen application.</P>
+
+<P>The front buffer is not directly exposed in the Direct3D API for DirectX 8.x. As a result, applications cannot lock or render to the front buffer. For details, see <A HREF="accessingcolorfrontbuffer.htm">Accessing the Color Front Buffer</A>.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;DirectX 7.<I>x</I> provided a number of presentation APIs that were called together. A good example of this is the <B>IDirectDraw7::SetCooperativeLevel</B>, <B>IDirectDraw7::SetDisplayMode</B>, and <B>IDirectDraw7::CreateSurface</B> sequence. Additionally, the <B>IDirectDrawSurface7::Flip</B> and <B>IDirectDrawSurface7::Blt</B> methods signaled the transport of rendered frames to the monitor. DirectX 8.x collapses these groups of APIs into two main methods, <B>Reset</B> and <B>Present</B>. <B>Reset</B> subsumes <B>SetCooperativeLevel</B>, <B>SetDisplayMode</B>, <B>CreateSurface</B>, and some of the parameters to <B>Flip</B>. <B>Present</B> subsumes <B>Flip</B> and the presentation uses of <B>Blt</B>. </P>
+
+<P>A call to <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3D8/createdevice.htm"><B>IDirect3D8::CreateDevice</B></A> represents an implicit reset of the device. The DirectX 8.x API has no notion of a primary surface; you cannot create an object that represents the primary surface. It is considered to be an internal property of the device.</P>
+
+<P>Gamma ramps are associated with a swap chain and are manipulated with the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/getgammaramp.htm"><B>IDirect3DDevice8::GetGammaRamp</B></A> and <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setgammaramp.htm"><B>IDirect3DDevice8::SetGammaRamp</B></A> methods.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

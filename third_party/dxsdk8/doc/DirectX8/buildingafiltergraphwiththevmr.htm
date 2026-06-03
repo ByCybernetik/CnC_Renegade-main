@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Building a Filter Graph with the VMR</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="buildingafiltergraphwiththevmr"></A><SUP></SUP>Building a Filter Graph with the VMR</H1>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The main point to remember when you create filter graphs with the VMR is that you must configure the VMR before you connect it. The easiest approach is to create the VMR, add it to the filter graph, and configure it before you call <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A>. The <A HREF="filtergraphmanager.htm">Filter Graph Manager</A> always tries to connect a filter in the graph before it searches the registry for new filters (see <A HREF="intelligentconnect.htm">Intelligent Connect</A>).</P>
+
+<P>To build a graph that sends two independent video streams to the VMR, for example, two video files, follow these steps:
+
+<OL>
+	<LI>Create the filter by calling CoCreateInstance.</LI>
+
+	<LI>Add it to the graph by calling <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A>.</LI>
+
+	<LI>Query the VMR for its <A HREF="ivmrfilterconfiginterface.htm"><B>IVMRFilterConfig</B></A> interface and call <A HREF="ivmrfilterconfigsetnumberofstreams.htm"><B>IVMRFilterConfig::SetNumberOfStreams</B></A> to configure it for two streams. When the method returns, the VRM has two input pins. </LI>
+
+	<LI>Call <B>IGraphBuilder::RenderFile</B>, specifying the name of the first MPEG-2 file. This will cause all the necessary filters to be loaded and connected ultimately to the first pin on the VMR. </LI>
+
+	<LI>Call <B>RenderFile</B> again, this time with the name of the second file. This will cause a second set of filters to be loaded and connected to the second pin on the VMR. </LI>
+
+	<LI>Run the graph. The default Z-order is the pin order, so the second stream is shown on top of the first.</LI>
+</OL>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>If the output pin on the decoder and the input pin on the VMR cannot agree on a connection, then a new instance of the VMR with default settings will be created. This will result in a new window with "ActiveMovie" in the title bar. To prevent this from happening, the application should always verify that the correct instance of the VMR is being used by calling a method such as<B> <A HREF="ipinconnectedto.htm">IPin::ConnectedTo</A></B>. </P>
+
+</BODY>
+</HTML>

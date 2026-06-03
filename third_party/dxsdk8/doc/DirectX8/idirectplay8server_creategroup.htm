@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Server::CreateGroup</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8server_creategroup_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="CreateGroup (IDirectPlay8Server) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8server_creategroup_dplay"></A>IDirectPlay8Server::CreateGroup</H1>
+
+<P>Creates a group in the current session. When this method is called, the server's message handler receives a DPN_MSGID_CREATE_GROUP message.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Multicasting is not supported for this release.</P>
+
+<PRE class=syntax><B>HRESULT CreateGroup(
+const DPN_GROUP_INFO *const</B> <I>pdpnGroupInfo</I>,
+<B>VOID *const</B> <I>pvGroupContext</I>,
+<B>VOID *const</B> <I>pvAsyncContext</I>,
+<B>DPNHANDLE *const</B> <I>phAsyncHandle</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pdpnGroupInfo</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Structs/dpn_group_info.htm"><B>DPN_GROUP_INFO</B></A> structure that contains the group description.</DD>
+
+<DT><I>pvGroupContext</I></DT>
+
+<DD>[in] Pointer to the context value for the group. This value is preset when the local application's message handler processes the DPN_MSGID_CREATE_GROUP message. This parameter is optional and may be set to NULL.</DD>
+
+<DT><I>pvAsyncContext</I></DT>
+
+<DD>[in] Pointer to the user-supplied context, which is returned in the <B>pvUserContext</B> member of the <A HREF="../../Messages/dpn_msgid_async_op_complete.htm"><B>DPN_MSGID_ASYNC_OP_COMPLETE</B></A> system message.</DD>
+
+<DT><I>phAsyncHandle</I></DT>
+
+<DD>[out] A <B>DPNHANDLE</B>. A value will be returned. However, Microsoft&reg; DirectPlay&reg; 8.1 does not permit cancellation of this operation, so the value cannot be used.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Flag that controls how this method is processed. The following flag can be set for this method.
+
+<DL>
+<DT>DPNCREATEGROUP_SYNC</DT>
+
+<DD>Causes this method to process synchronously.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if this method is processed synchronously and is successful. By default, this method is run asynchronously and generally returns <A HREF="../../return_values.htm#dpnsuccess_pending_dplay">DPNSUCCESS_PENDING</A> or the following error value.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Microsoft&reg; DirectPlay&reg; does not maintain hierarchical groups because these can easily be implemented with flat groups and expeditious use of the group data.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

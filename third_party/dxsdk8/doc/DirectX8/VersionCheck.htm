@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Version Checking</TITLE>
+<META NAME="MS-HAID" CONTENT="version_checking_dxintro"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="version checking [C/C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<devlang value="cpp">
+<H2><A NAME="version_checking_dxintro"></A>Version Checking</H2>
+
+<P>Applications sometimes need to know which version of Microsoft&reg; DirectX&reg; is currently available on the system. For example, if an older version of DirectX is on the system, your application may need to scale itself to the capabilities of that version or install the most recent version.</P>
+
+<P>There is no direct way to obtain the DirectX version number. However, each version has a characteristic set of objects and interfaces. Because any version of DirectX supports all previous versions, this set of interfaces and objects will be supported by the version in which they are introduced and all subsequent versions. Thus, the preferred way to determine whether your desired version is available is to test for its characteristic objects or interfaces. As long as those are present, your application will work normally even though you might be using a more recent version of DirectX.</P>
+
+<P>For example, suppose you need version 6.1 support. The Microsoft DirectMusic&reg; object (CLSID_DirectMusic) was introduced in DirectX version 6.1. You can test for the presence of the DirectMusic object by attempting to create it with <B>CoCreateInstance</B>. If you are successful, you have version 6.1 or later, and you will be able to use all the DirectX 6.1 capabilities.</P>
+
+<P>Rather than provide a detailed list here of each version's characteristic interfaces and objects, you should refer to the DirectX Software Development kit's sample section. One of the samples is a function, <B>GetDXVersion</B>,<B> </B>that includes tests for all DirectX versions. <B>GetDXVersion </B>returns an integer that corresponds to the DirectX version that is present on the system. As long as this integer is greater than or equal to your desired version number, your application will run normally. You can find the sample code under your SDK root folder at \Samples\Multimedia\DXMisc\GetDXVer.</P>
+
+</devlang>
+
+<H3><A NAME="checking_the_operating_system_version_dxintro"></A>Checking the Operating System Version</H3>
+
+<P>In addition to determining the Microsoft&reg; DirectX&reg; version, applications may also need to know what operating system they are running on, and perhaps which Service Pack has been installed. The preferred way to check the operating system version is to use the Microsoft Windows&reg; function, <B>GetVersionEx.</B> This function returns an OSVERSIONINFO structure that contains a variety of information including:
+
+<UL>
+	<LI>Whether the system is Microsoft Windows&nbsp;NT&reg;-based or Windows 98/Me/ME</LI>
+
+	<LI>The major and minor version numbers</LI>
+
+	<LI>The service pack number, for Windows&nbsp;NT-based systems</LI>
+</UL>
+
+<P>The general procedure is to determine the earliest version of the operating system that your application is compliant with. If that version or later is installed, you can safely install and run your application.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The operating system information returned by <B>GetVersionEx</B> should not be used to test for the presence or version number of DirectX. In particular, the fact that a system is Windows&nbsp;NT-based does not necessarily mean that DirectX is absent. The Windows&nbsp;2000 operating system, for example, includes DirectX 7.0 or later. Use the procedures described in the previous section to determine whether DirectX is present and, if so, the version number.</P>
+
+<P>The following sample function illustrates how to use <B>GetVersionEx </B>to test the operating system version. If the installed version is identical to or more recent than the version specified in the parameter list, the function returns TRUE. You can then safely install and execute your application. Otherwise the function returns FALSE, indicating that your application will not run properly, if at all.</P>
+
+<PRE>#include &lt;windows.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;tchar.h&gt;
+
+BOOL bIsWindowsVersionOK(   DWORD dwWin9xMajor, DWORD dwWin9xMinor,
+                            DWORD dwWinNTMajor, DWORD dwWinNTMinor, WORD wWinNTSPMajor )
+{
+    OSVERSIONINFO           osvi;
+    
+    // Initialize the OSVERSIONINFO structure.
+    ZeroMemory( &amp;osvi, sizeof( osvi ) );
+    osvi.dwOSVersionInfoSize = sizeof( osvi );
+        
+    GetVersionEx( &amp;osvi );  // Assume this function succeeds.
+
+    // Split code paths for NT and Win9x    
+    if( osvi.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS )
+    {
+        // Check the major version.
+        if( osvi.dwMajorVersion &gt; dwWin9xMajor )
+            return TRUE;
+        else if( osvi.dwMajorVersion == dwWin9xMajor )
+        {
+            // Check the minor version.
+            if( osvi.dwMinorVersion &gt;= dwWin9xMinor )
+                return TRUE;
+        }
+    }
+    else if( osvi.dwPlatformId == VER_PLATFORM_WIN32_NT )
+    {
+        // Check the major version.
+        if( osvi.dwMajorVersion &gt; dwWinNTMajor )
+            return TRUE;
+        else if( osvi.dwMajorVersion == dwWinNTMajor )
+        {
+            // Check the minor version.
+            if( osvi.dwMinorVersion &gt; dwWinNTMinor )
+                return TRUE;
+            else if( osvi.dwMinorVersion == dwWinNTMinor )
+            {
+                // Check the service pack.
+                DWORD dwServicePack = 0;
+
+                if( osvi.szCSDVersion )
+                {
+                    _stscanf(   osvi.szCSDVersion,
+                                _T("Service Pack %d"),
+                                &amp;dwServicePack );
+                }
+                return ( dwServicePack &gt;= wWinNTSPMajor );
+            }
+        }
+    }
+    return FALSE;
+}
+</PRE>
+
+
+</BODY>
+</HTML>

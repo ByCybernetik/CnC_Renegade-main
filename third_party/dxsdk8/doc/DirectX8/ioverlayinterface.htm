@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IOverlay Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="ioverlayinterface"></A><SUP></SUP>IOverlay Interface</H1>
+
+<P>The <B>IOverlay</B> interface provides information so that a filter can write directly to video memory while placing the video in the correct window position. It is implemented on the input pin of the video renderer and communicates with an upstream filter (typically a video decompressor) by calling that filter's <A HREF="ioverlaynotifyinterface.htm"><B>IOverlayNotify</B></A> methods to notify it of changes to the video window. </P>
+
+<P>This interface has no relationship to the DirectDraw® overlay capability. The Microsoft video renderer draws data it receives through the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface, using DirectDraw overlays when available. This interface, used in place of <B>IMemInputPin</B>, is intended to provide notification support for any upstream filter that bypasses the renderer's drawing capabilities, but needs notifications of other display properties. </P>
+
+<P>See the <A HREF="ioverlaynotifyinterface.htm"><B>IOverlayNotify</B></A> reference page for more information on how the <B>IOverlay</B> and <B>IOverlayNotify</B> interfaces work together. </P>
+
+<P>See the <A HREF="ioverlaynotify2interface.htm"><B>IOverlayNotify2</B></A> interface for more information on asynchronous notifications of changes to the rendering window. </P>
+
+<P>This interface is implemented on the Microsoft® DirectShow® video renderer filter. It can also be implemented on replacement video renderer filters if desired. If doing so, implement this interface so that filters writing directly to the frame buffer or trying to position an overlay know where to display their video. To implement this interface, the renderer must be prepared to use methods on the <A HREF="ioverlaynotifyinterface.htm"><B>IOverlayNotify</B></A> interface or the <A HREF="ioverlaynotify2interface.htm"><B>IOverlayNotify2</B></A> interface of the filter doing the drawing, with notifications of video property changes. </P>
+
+<P>The window-based renderer in DirectShow supports both <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> and <A HREF="#ioverlayinterface"><B>IOverlay</B></A> interfaces. These two interfaces are mutually exclusive. A filter chooses to use the <B>IOverlay</B> <nobr><a ID="PopUp" HREF="#directshow:transport" CLASS="PopLink"><U>transport</U></a></nobr> by providing a media type during connection that has a subtype of MEDIASUBTYPE_Overlay. After connection, it will be able to get and use successfully the <B>IOverlay</B> interface. If it connects with any other video formats (such as MEDIASUBTYPE_RGB8), trying to call through <B>IOverlay</B> returns VFW_E_NOT_OVERLAY_CONNECTION. </P>
+
+<P>Use the methods on this function from an upstream filter that must control video overlay properties and intends to handle the displaying of the video data itself. This typically is used by hardware video decoders that have an alternate connection to the video hardware. </P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IOverlay</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaygetpalette.htm"><B>GetPalette</B></A> </TD>
+<TD width=50%>Retrieves the current palette. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaysetpalette.htm"><B>SetPalette</B></A> </TD>
+<TD width=50%>Sets the palette. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaygetdefaultcolorkey.htm"><B>GetDefaultColorKey</B></A> </TD>
+<TD width=50%>Retrieves the default color key. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaygetcolorkey.htm"><B>GetColorKey</B></A> </TD>
+<TD width=50%>Returns the identifier of the currently active color key. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaysetcolorkey.htm"><B>SetColorKey</B></A> </TD>
+<TD width=50%>Changes the color key. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaygetwindowhandle.htm"><B>GetWindowHandle</B></A> </TD>
+<TD width=50%>Returns the window handle. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaygetcliplist.htm"><B>GetClipList</B></A> </TD>
+<TD width=50%>Retrieves the clipping list. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlaygetvideoposition.htm"><B>GetVideoPosition</B></A> </TD>
+<TD width=50%>Retrieves the current video source and destination rectangles. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlayadvise.htm"><B>Advise</B></A> </TD>
+<TD width=50%>Sets up an advise link for the overlay events. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ioverlayunadvise.htm"><B>Unadvise</B></A> </TD>
+<TD width=50%>Terminates the advise link. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

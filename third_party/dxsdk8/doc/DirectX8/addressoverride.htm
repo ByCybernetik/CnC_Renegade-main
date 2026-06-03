@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>AddressOverride</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_addressoverride_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="samples (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="_dx_addressoverride_dplay"></A>AddressOverride</H2>
+
+<p>AddressOverride demonstrates how to programmatically provide an address to Microsoft&reg; DirectPlay&reg; in order to host or connect to another session on the network. The alternative is to have DirectPlay display a standard dialog box to ask the user the connection settings. Most games will typically set addresses directly, so that they can provide their own user interface.</p>
+
+<h3>Path</h3>
+<p>Source: (SDK root)\Samples\Multimedia\DirectPlay\AddressOverride </p>
+<p>Executable: (SDK root)\Samples\Multimedia\DirectPlay\Bin</p>
+
+
+<h3>User's Guide</h3>
+<p>The AddressOverride sample displays a dialog box that allows you to select address parameters. To use the dialog box:</p>
+
+<ol>
+<li>Enter the player's name and session.</li>
+<li>If you want to be a session host, select the <b>Host Session</b> check box.</li>
+<li>Choose a service provider from the <b>Service Provider</b> list.</li>
+<li>Choose an adapter from the <b>Adapter</b> list.</li>
+</ol>
+
+The remaining steps depend on which service provider you choose.
+
+<ul>
+<li>If you choose the TCP/IP service provider:</li>
+
+<ul>
+<li>To join a session, select a particular host by entering its IP address and port in the associated edit boxes. You can also have DirectPlay search the local network for available hosts by leaving the <b>IP address</b> and <b>Port</b> boxes blank.</li>
+<li>To host a session, you can specify a port. If you leave the <b>Port</b> box blank, DirectPlay will select a port for you.</li>
+</ul>
+
+<li>If you choose the model service provider, enter the phone number.</li>
+<li>If you choose the IPX service provider, enter the port.</li>
+<li>If you choose the serial service provider, the sample will launch the default DirectPlay dialog box that queries the user for serial settings.</li>
+</ul>
+
+<p>Once you have finished filling in the <b>Address Override</b> dialog box, click <b>OK</b> to start or join a game. This game is similar to SimplePeer. See the <a href="simplepeer.htm">SimplePeer</a> user's guide for more details.</p> 
+
+<h3>Programming Notes</h3>
+
+<p>The AddressOverride sample is very similar to the SimplePeer sample. See the Programming Notes section of the SimplePeer sample for details. AddressOverride differs by programmatically specifying an address, rather than having DirectPlay display the default address selection dialog box. </p>
+
+ 
+<p>The following list outlines how the AddressOverride sample works. Once the OK button is pressed, the sample:</p> 
+
+<ol>
+<li>Determines whether the user wants to host or join a session from the <b>Host Session</b> check box.</li>
+
+<li>Determines the service provider from the <B>Service Provider</B> list, and selects the appropriate globally unique identifier (GUID).</li>
+
+<li>Creates an <b>IDirectPlay8Address</b> object called <i>pDeviceAddress</i>.</li>
+<li>Calls that object's <b>IDirectPlay8Address::SetSP</b> method to specify the service provider.</li>
+<li>If the user is hosting a session, creates an <b>IDirectPlay8Address</b> object called <i>pHostAddress</i>. It then calls that object's <b>IDirectPlay8Address::SetSP</b> method to specify the service provider.</li>
+<li>If an adapter was specified, the sample calls the <i>pDeviceAddress</i> object's <b>IDirectPlay8Address::SetDevice()</b> to specify the adapter.</li>
+</ol>
+
+<p>The sample then calls <b>IDirectPlay8Address::AddComponent</b> to complete the initialization of the address objects. The details depend on which service provider was selected, and whether the user is joining or hosting a session.</p>
+ 
+<ul>
+<li>If the <I>TCP/IP</I> service provider was selected and:</li> 
+
+	<ul><li>The user is <I>hosting</I> a session, the user can specify the port.</li> 
+		<ul><li>If a port was specified, set the <i>pwszName</i> parameter to DPNA_KEY_PORT and call the <i>pDeviceAddress</i> object's <b>IDirectPlay8Address::AddComponent</b> to add the user's port to the address.</li></ul>
+	
+
+	<li>The user is <I>joining</I> a session, the user can specify the host IP address and the port.</li> 
+		<ul>
+		<li>If a host IP address was specified, set the <i>pwszName</i> parameter to DPNA_KEY_HOSTNAME and call the pHostAddress object's <b>IDirectPlay8Address::AddComponent</b> to add the host's IP address to the address object.</li>
+		<li>If a port was specified, set the <i>pwszName</i> parameter to DPNA_KEY_PORT and call the <i>pHostAddress</i> object's <b>IDirectPlay8Address::AddComponent</b> method to add the host's port to the address.</li>
+		</ul>
+</ul>
+</ul>
+<ul>
+<li>If the <I>IPX</I> service provider was selected and:</li>
+	<ul>
+	<li>The user is <I>hosting</I> a session, the user must specify a port.  Set the <i>pwszName</i> parameter to DPNA_KEY_PORT and call the <i>pDeviceAddress</i> object's <b>IDirectPlay8Address::AddComponent</b> method to add the users port to the address.</li>
+	<li>The user is <I>joining</I> a session, the user must specify a port.  Set the <i>pwszName</i> parameter to DPNA_KEY_PORT and call the <i>pHostAddress</i> object's <b>IDirectPlay8Address::AddComponent</b> method to add the users port to the address.</li>
+	</ul>
+</ul>
+
+<ul><li>If the <I>modem</I> service provider was selected and the user is <I>joining</I> a session, the user must specify a phone number.  Set the <i>pwszName</i> parameter to DPNA_KEY_PHONENUMBER and call the <i>pHostAddress</i> object's <b>IDirectPlay8Address::AddComponent</b> method to add the phone number to the address.</li>
+</ul>
+
+<p>Use the device and host address objects to connect to the session, much like the SimplePeer sample.</p>
+
+          
+
+</BODY>
+</HTML>

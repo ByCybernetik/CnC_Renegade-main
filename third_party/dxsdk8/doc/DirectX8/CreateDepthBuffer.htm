@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating a Depth Buffer</TITLE>
+<META NAME="MS-HAID" CONTENT="creating_a_depth_buffer_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Rendering">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="creating_a_depth_buffer_graphics"></A>Creating a Depth Buffer</H4>
+
+<devlang value="cpp">
+<P>A depth buffer is a property of the device. To create a depth buffer that is managed by Microsoft&reg; Direct3D&reg;, set the appropriate members of the <A HREF="../../../../../Reference/CPP/D3D/Structures/d3dpresent_parameters.htm"><B>D3DPRESENT_PARAMETERS</B></A> structure as shown in the following code example.</P>
+</devlang>
+
+ 
+
+<devlang value="cpp">
+<PRE>    D3DPRESENT_PARAMETERS d3dpp; 
+
+    ZeroMemory( &amp;d3dpp, sizeof(d3dpp) );
+    d3dpp.Windowed               = TRUE;
+    d3dpp.SwapEffect             = D3DSWAPEFFECT_COPY_VSYNC;
+    d3dpp.EnableAutoDepthStencil = TRUE;
+    d3dpp.AutoDepthStencilFormat = D3DFMT_D16;
+</PRE>
+
+<P>By setting the <B>EnableAutoDepthStencil</B> member to TRUE, you instruct Direct3D to manage depth buffers for the application. Note that <B>AutoDepthStencilFormat</B> must be set to a valid depth buffer format. The D3DFMT_D16 flag specifies a 16-bit depth buffer, if one is available. </P>
+
+<P>The following call to the <A HREF="../../../../../Reference/CPP/D3D/Interfaces/IDirect3D8/createdevice.htm"><B>IDirect3D8::CreateDevice</B></A> method creates a device that then creates a depth buffer.</P>
+
+<PRE>if( FAILED( g_pD3D-&gt;CreateDevice( D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, hWnd,
+                                  D3DCREATE_SOFTWARE_VERTEXPROCESSING,
+                                  &amp;d3dpp, &amp;d3dDevice ) ) )
+    return E_FAIL;
+</PRE>
+
+<P>The depth buffer is automatically set as the render target of the device. When the device is reset, the depth buffer is automatically destroyed and recreated in the new size. </P>
+
+<P>To create a new depth buffer surface, use the <A HREF="../../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createdepthstencilsurface.htm"><B>IDirect3DDevice8::CreateDepthStencilSurface</B></A> method.</P>
+
+<P>To set a new depth-buffer surface for the device, use the <A HREF="../../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrendertarget.htm"><B>IDirect3DDevice8::SetRenderTarget</B></A> method.</P>
+</devlang>
+
+ 
+
+
+
+<P>To use the depth buffer in your application, you need to enable the depth buffer. For details, see <A HREF="enabledepthbuffer.htm">Enabling Depth Buffering</A>.</P>
+
+</BODY>
+</HTML>

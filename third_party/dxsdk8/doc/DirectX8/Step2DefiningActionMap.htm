@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 2: Defining the Action Map</TITLE>
+<META NAME="MS-HAID" CONTENT="step_2_defining_the_action_map_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_2_defining_the_action_map_dinput"></A>Step 2: Defining the Action Map</H3>
+
+<P>Next, each game action should be assigned to at least one virtual control or device object. These controls are defined as action-mapping constants and are defined by genre and subgenre. In this case, the best choice is the <A HREF="../../CPP_Ref/ActionMapConsts/Flight/space_combat.htm">Space Combat</A> subgenre of the flight-games genre. This subgenre makes the following constants available.</P>
+
+<P><B>Priority 1 Controls</B></P>
+
+<P>DIAXIS_SPACESIM_LATERAL <BR>
+DIAXIS_SPACESIM_MOVE <BR>
+DIAXIS_SPACESIM_THROTTLE <BR>
+DIBUTTON_SPACESIM_FIRE <BR>
+DIBUTTON_SPACESIM_MENU <BR>
+DIBUTTON_SPACESIM_TARGET <BR>
+DIBUTTON_SPACESIM_WEAPONS</P>
+
+<P><B>Priority 2 Controls</B></P>
+
+<P>DIAXIS_SPACESIM_CLIMB<BR>
+DIAXIS_SPACESIM_ROTATE <BR>
+DIBUTTON_SPACESIM_BACKWARD_LINK <BR>
+DIBUTTON_SPACESIM_DEVICE DIBUTTON_SPACESIM_DISPLAY <BR>
+DIBUTTON_SPACESIM_FASTER_LINK <BR>
+DIBUTTON_SPACESIM_FIRESECONDARY <BR>
+DIBUTTON_SPACESIM_FORWARD_LINK <BR>
+DIBUTTON_SPACESIM_GEAR <BR>
+DIBUTTON_SPACESIM_GLANCE_DOWN_LINK <BR>
+DIBUTTON_SPACESIM_GLANCE_LEFT_LINK <BR>
+DIBUTTON_SPACESIM_GLANCE_RIGHT_LINK <BR>
+DIBUTTON_SPACESIM_GLANCE_UP_LINK <BR>
+DIBUTTON_SPACESIM_LEFT_LINK DIBUTTON_SPACESIM_LOWER <BR>
+DIBUTTON_SPACESIM_PAUSE DIBUTTON_SPACESIM_RAISE <BR>
+DIBUTTON_SPACESIM_RIGHT_LINK <BR>
+DIBUTTON_SPACESIM_SLOWER_LINK <BR>
+DIBUTTON_SPACESIM_TURN_LEFT_LINK <BR>
+DIBUTTON_SPACESIM_TURN_RIGHT_LINK<BR>
+DIBUTTON_SPACESIM_VIEW<BR>
+DIHATSWITCH_SPACESIM_GLANCE</P>
+
+<P>Priority 1 controls are those controls that, at the minimum, should be mapped to a device object if possible. Priority 2 controls are less critical to basic game operation and may be mapped as needed. </P>
+
+<P>Game actions are assigned to action-mapping constant controls in an array of <A HREF="../../CPP_Ref/Structs/diaction.htm">DIACTION</A> structures. Each <B>DIACTION</B> structure contains at least one game action, its associated action-mapping constant, any necessary flags, and either a friendly name or ID string for the action. The remaining <B>DIACTION</B> members are not used at this point. The following code sample shows definition of the array of <B>DIACTION</B> structures.</P>
+
+<PRE>#define NUMBER_OF_ACTIONS 18
+
+DIACTION g_rgGameAction[NUMBER_OF_ACTIONS] =
+{
+    // Device input pre-defined by DInput, according to genre
+    {INPUT_LEFTRIGHT_AXIS, DIAXIS_SPACESIM_LATERAL, 0, "Turn",},
+    {INPUT_UPDOWN_AXIS, DIAXIS_SPACESIM_MOVE, 0, "Move",},
+    {INPUT_FIREWEAPONS, DIBUTTON_SPACESIM_FIRE, 0, "Shoot",},
+    {INPUT_ENABLESHIELD, DIBUTTON_SPACESIM_GEAR, 0, "Shield",},
+    {INPUT_DISPLAYGAMEMENU, DIBUTTON_SPACESIM_DISPLAY, 0, "Display",},
+    {INPUT_QUITGAME, DIBUTTON_SPACESIM_MENU, 0, "Quit Game",},
+
+    // Keyboard input mappings
+    {INPUT_TURNLEFT, DIKEYBOARD_LEFT, 0, "Turn left", },
+    {INPUT_TURNRIGHT, DIKEYBOARD_RIGHT, 0, "Turn right", },
+    {INPUT_FORWARDTHRUST, DIKEYBOARD_UP, 0, "Forward thrust", },
+    {INPUT_REVERSETHRUST, DIKEYBOARD_DOWN, 0, "Reverse thrust", },
+    {INPUT_FIREWEAPONS, DIKEYBOARD_F, 0, "Fire weapons", },
+    {INPUT_ENABLESHIELD, DIKEYBOARD_S, 0, "Enable shields", },
+    {INPUT_DISPLAYGAMEMENU, DIKEYBOARD_D, DIA_APPFIXED, 
+                                      "Display game menu"), },
+    {INPUT_QUITGAME, DIKEYBOARD_ESCAPE, DIA_APPFIXED, "Quit game", },
+
+    // Mouse input mappings
+    {INPUT_LEFTRIGHT_AXIS, DIMOUSE_XAXIS, 0, "Turn", },
+    {INPUT_UPDOWN_AXIS, DIMOUSE_YAXIS, 0, "Move", },
+    {INPUT_FIREWEAPONS, DIMOUSE_BUTTON0, 0, "Fire weapons", },
+    {INPUT_ENABLESHIELD, DIMOUSE_BUTTON1, 0, "Enable shields", },
+};
+</PRE>
+
+<P>A <A HREF="../../CPP_Ref/Structs/diactionformat.htm">DIACTIONFORMAT</A> structure is then initialized to contain the <B>DIACTION</B> array <I>g_rgGameAction</I> defined above. The <B>DIACTIONFORMAT</B> structure also defines the genre, buffer size, axis scaling, and a friendly name for the action map. The <I>g_AppGuid</I> value is a GUID defined in the application to identify the action map. For more information on creating GUIDs, see Using GUIDS.</P>
+
+<PRE>DIACTIONFORMAT diaf;
+diaf.dwSize        = sizeof(DIACTIONFORMAT);
+diaf.dwActionSize  = sizeof(DIACTION);
+diaf.dwDataSize    = NUMBER_OF_ACTIONS * sizeof(DWORD);
+diaf.dwNumActions  = NUMBER_OF_ACTIONS;
+diaf.guidActionMap = g_AppGuid;
+diaf.dwGenre       = DIVIRTUAL_SPACESIM;
+diaf.rgoAction     = g_rgGameAction;
+diaf.dwBufferSize  = 16;
+diaf.lAxisMin      = -100;
+diaf.lAxisMax      = 100;
+diaf.tszActionMap  = "DI Test";
+</PRE>
+
+<P>This <B>DIACTIONFORMAT</B> structure is matched against enumerated devices to find the best match in <A HREF="Step3MappingToDevices.htm">Step 3: Mapping Actions to Devices</A>.</P>
+
+</BODY>
+</HTML>

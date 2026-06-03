@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>BDA Filter Interfaces</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="bdafilterinterfaces"></A><SUP></SUP>BDA Filter Interfaces</H1>
+
+<P>The following section contains reference pages for low-level interfaces that are used in communication between the Broadcast Driver Architecture (BDA) Device filters, and other filters in the graph, specifically the BDA Network Provider and BDA IP Sink filter. This documentation is relevant for those who are developing a custom Network Provider filter or a BDA device driver. Applications based on DirectX 8.1 will need to use the <A HREF="iscanningtunerinterface.htm"><B>IScanningTuner</B></A> interface on the Network Provider in order to submit tune requests. No other interfaces are intended for use by applications. Specifically, applications should never attempt to perform tuning by controlling the BDA device filters directly, but should always use the tuning abstraction layer provided by the Microsoft Unified Tuning Model.</P>
+
+<P><B>Network Provider Interfaces</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>Interface</TD>
+<TD width=50%>Description</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_networkproviderinterface.htm"><B>IBDA_NetworkProvider</B></A></TD>
+<TD width=50%>Provides methods that BDA device filters call to register themselves after they are added to the graph.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_ethernetfilterinterface.htm"><B>IBDA_EthernetFilter</B></A></TD>
+<TD width=50%>Provides methods that are called by the BDA IPSink filter in order to give the Network Provider a list of multicast Ethernet addresses being requested by an application.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_ipv4filterinterface.htm"><B>IBDA_IPV4Filter</B></A></TD>
+<TD width=50%>Provides methods that are called by the BDA IPSink filter in order to give the Network Provider a list of multicast IPv4 Ethernet addresses being requested by an application.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_ipv6filterinterface.htm"><B>IBDA_IPV6Filter</B></A></TD>
+<TD width=50%>Provides methods that are called by the BDA IPSink filter in order to give the Network Provider a list of multicast IPv6 Ethernet addresses being requested by an application.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iscanningtunerinterface.htm"><B>IScanningTuner</B></A></TD>
+<TD width=50%>Provides methods that permit direct control of a tuner that supports searching for valid programming.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="itunerinterface.htm"><B>ITuner</B></A></TD>
+<TD width=50%>Provides methods for passing tune requests down to the hardware device and receiving current tuning settings.</TD>
+</TR>
+</TABLE><BR>
+
+<P><B>BDA IP Sink Interfaces</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Interface</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_ipsinkcontrolinterface.htm"><B>IBDA_IPSinkControl</B></A></TD>
+<TD width=50%>Implemented on the BDA IP Sink filter, which manages the delivery of in-band IP data to the network stack.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_ipsinkinfointerface.htm"><B>IBDA_IPSinkInfo</B></A></TD>
+<TD width=50%>This interface supercedes <B>IBDA_IPSinkControl</B>.</TD>
+</TR>
+</TABLE><BR>
+
+<P><B>BDA Device Filter Interfaces</B></P>
+
+<P>The following interfaces are automatically exposed on BDA device filters through the KsProxy wrapper filter which translates Ring 0 property sets and method sets on device drivers into Ring 3 COM interfaces. In other words, these interfaces are how the device drivers communicate with the Network Provider in the filter graph. (For more information, see <A HREF="howhardwaredevicesparticipateinthefiltergraph.htm">How Hardware Devices Participate in the Filter Graph</A>.)</P>
+
+<P>Since these interfaces are simply translations of driver property and method sets, readers are referred to the Microsoft® Windows DDK for more information.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Interface</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_autodemodulateinterface.htm"><B>IBDA_AutoDemodulate</B></A></TD>
+<TD width=50%>If a BDA device filter, specifically a demodulator, exposes this interface, it indicates that the filter can automatically detect signal characteristics.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_devicecontrolinterface.htm"><B>IBDA_DeviceControl</B></A></TD>
+<TD width=50%>Implemented on all BDA device filters. The methods provided by this interface are called by a Network Provider to control a BDA device.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_digitaldemodulatorinterface.htm"><B>IBDA_DigitalDemodulator</B></A></TD>
+<TD width=50%>Exposed on BDA demodulators that are not capable of automatically detecting the characteristics of a signal.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_frequencyfilterinterface.htm"><B>IBDA_FrequencyFilter</B></A></TD>
+<TD width=50%>Implemented on a BDA tuner device, and is used by the Network Provider to tell the tuner how to set its frequencies.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_lnbinfointerface.htm"><B>IBDA_LNBInfo</B></A></TD>
+<TD width=50%>Implemented on a BDA device filter, specifically an LNB device. The methods are called by the Network Provider to instruct the device on how to acquire the satellite signal.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_nulltransforminterface.htm"><B>IBDA_NullTransform</B></A></TD>
+<TD width=50%>Implemented on all BDA device filters. The Network Provider filter calls these methods to instruct the filter to either pass data through without modifying it, or else to perform its particular transformation on the data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_pincontrolinterface.htm"><B>IBDA_PinControl</B></A></TD>
+<TD width=50%>Exposed on a BDA device filter's pins. A Network Provider calls these methods to determine the type and ID of each pin on the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_signalstatisticsinterface.htm"><B>IBDA_SignalStatistics</B></A></TD>
+<TD width=50%>Implemented on a BDA device filter and provides methods by which the filter can describe the condition of a signal that is being received.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_topologyinterface.htm"><B>IBDA_Topology</B></A></TD>
+<TD width=50%>Provides methods that are used by a Network Provider to discover the capabilities of a device filter, and to control it.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_voidtransforminterface.htm"><B>IBDA_VoidTransform</B></A></TD>
+<TD width=50%>Implemented on a BDA device filter. It is used by the Network Provider to inactivate a portion of a filter graph without stopping the graph.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

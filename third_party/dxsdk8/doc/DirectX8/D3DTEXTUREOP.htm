@@ -1,0 +1,244 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>D3DTEXTUREOP</TITLE>
+<META NAME="MS-HAID" CONTENT="d3dtextureop_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="D3DTEXTUREOP">
+<META NAME="MS-HKWD" CONTENT="D3DTOP_FORCE_DWORD">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="d3dtextureop_graphics"></A>D3DTEXTUREOP</H1>
+
+<P>Defines per-stage texture-blending operations. </P>
+
+<PRE class=syntax>typedef enum _D3DTEXTUREOP {
+    D3DTOP_DISABLE                   =  1,
+    D3DTOP_SELECTARG1                =  2,
+    D3DTOP_SELECTARG2                =  3,
+    D3DTOP_MODULATE                  =  4,
+    D3DTOP_MODULATE2X                =  5,
+    D3DTOP_MODULATE4X                =  6,
+    D3DTOP_ADD                       =  7,
+    D3DTOP_ADDSIGNED                 =  8,
+    D3DTOP_ADDSIGNED2X               =  9,
+    D3DTOP_SUBTRACT                  = 10,
+    D3DTOP_ADDSMOOTH                 = 11,
+    D3DTOP_BLENDDIFFUSEALPHA         = 12,
+    D3DTOP_BLENDTEXTUREALPHA         = 13,
+    D3DTOP_BLENDFACTORALPHA          = 14,
+    D3DTOP_BLENDTEXTUREALPHAPM       = 15,
+    D3DTOP_BLENDCURRENTALPHA         = 16,
+    D3DTOP_PREMODULATE               = 17,
+    D3DTOP_MODULATEALPHA_ADDCOLOR    = 18,
+    D3DTOP_MODULATECOLOR_ADDALPHA    = 19,
+    D3DTOP_MODULATEINVALPHA_ADDCOLOR = 20,
+    D3DTOP_MODULATEINVCOLOR_ADDALPHA = 21,
+    D3DTOP_BUMPENVMAP                = 22,
+    D3DTOP_BUMPENVMAPLUMINANCE       = 23,
+    D3DTOP_DOTPRODUCT3               = 24,
+    D3DTOP_MULTIPLYADD               = 25,
+    D3DTOP_LERP                      = 26,
+
+    D3DTOP_FORCE_DWORD               = 0x7fffffff,
+} D3DTEXTUREOP;
+</PRE>
+
+<H4>Constants</H4>
+
+<DL>
+<DT><B>Control members</B></DT>
+
+<DT>D3DTOP_DISABLE</DT>
+
+<DD>Disables output from this texture stage and all stages with a higher index. To disable texture mapping, set this as the color operation for the first texture stage (stage 0). Alpha operations cannot be disabled when color operations are enabled. Setting the alpha operation to D3DTOP_DISABLE when color blending is enabled causes undefined behavior.</DD>
+
+<DT>D3DTOP_SELECTARG1</DT>
+
+<DD>Use this texture stage's first color or alpha argument, unmodified, as the output. This operation affects the color argument when used with the D3DTSS_COLOROP texture-stage state, and the alpha argument when used with D3DTSS_ALPHAOP.
+
+<P><IMG SRC="../../../../../Art/topfrm1.gif" ALT="" BORDER=0>
+</DD>
+
+<DT>D3DTOP_SELECTARG2</DT>
+
+<DD>Use this texture stage's second color or alpha argument, unmodified, as the output. This operation affects the color argument when used with the D3DTSS_COLOROP texture stage state, and the alpha argument when used with D3DTSS_ALPHAOP.
+
+<P><IMG SRC="../../../../../Art/topfrm2.gif" ALT="" BORDER=0>
+</DD>
+
+<DT><B>Modulation members</B></DT>
+
+<DT>D3DTOP_MODULATE</DT>
+
+<DD>Multiply the components of the arguments.
+
+<P><IMG SRC="../../../../../Art/topfrm3.gif" ALT="" BORDER=0>
+</DD>
+
+<DT>D3DTOP_MODULATE2X</DT>
+
+<DD>Multiply the components of the arguments, and shift the products to the left 1 bit (effectively multiplying them by 2) for brightening.
+
+<P><IMG SRC="../../../../../Art/topfrm4.gif" ALT="" BORDER=0>
+</DD>
+
+<DT>D3DTOP_MODULATE4X</DT>
+
+<DD>Multiply the components of the arguments, and shift the products to the left 2 bits (effectively multiplying them by 4) for brightening.
+
+<P><IMG SRC="../../../../../Art/topfrm5.gif" ALT="" BORDER=0>
+</DD>
+
+<DT><B>Addition and subtraction members</B></DT>
+
+<DT>D3DTOP_ADD</DT>
+
+<DD>Add the components of the arguments.
+
+<P><IMG SRC="../../../../../Art/topfrm6.gif" ALT="" BORDER=0>
+</DD>
+
+<DT>D3DTOP_ADDSIGNED</DT>
+
+<DD>Add the components of the arguments with a –0.5 bias, making the effective range of values from –0.5 through 0.5.
+
+<P><IMG SRC="../../../../../Art/topfrm7.gif" ALT="" BORDER=0>
+</DD>
+
+<DT>D3DTOP_ADDSIGNED2X</DT>
+
+<DD>Add the components of the arguments with a –0.5 bias, and shift the products to the left 1 bit.
+
+<P><IMG SRC="../../../../../Art/topfrm8.gif" ALT="" BORDER=0>
+</DD>
+
+<DT>D3DTOP_SUBTRACT</DT>
+
+<DD>Subtract the components of the second argument from those of the first argument.
+
+<P><IMG SRC="../../../../../Art/topfrm9.gif" ALT="" BORDER=0>
+</DD>
+
+<DT>D3DTOP_ADDSMOOTH</DT>
+
+<DD>Add the first and second arguments; then subtract their product from the sum.
+
+<P><IMG SRC="../../../../../Art/topfrm10.gif" ALT="" BORDER=0>
+</DD>
+
+<DT><B>Linear alpha blending members</B></DT>
+
+<DT>D3DTOP_BLENDDIFFUSEALPHA,D3DTOP_BLENDTEXTUREALPHA, D3DTOP_BLENDFACTORALPHA, and D3DTOP_BLENDCURRENTALPHA </DT>
+
+<DD>Linearly blend this texture stage, using the interpolated alpha from each vertex (D3DTOP_BLENDDIFFUSEALPHA), alpha from this stage's texture (D3DTOP_BLENDTEXTUREALPHA), a scalar alpha (D3DTOP_BLENDFACTORALPHA) set with the <A HREF="d3drenderstatetype.htm#d3drs_texturefactor_graphics">D3DRS_TEXTUREFACTOR</A> render state, or the alpha taken from the previous texture stage (D3DTOP_BLENDCURRENTALPHA). 
+
+<P><IMG SRC="../../../../../Art/topfrm11.gif" ALT="" BORDER=0>
+</DD>
+
+<DT>D3DTOP_BLENDTEXTUREALPHAPM</DT>
+
+<DD>Linearly blend a texture stage that uses a premultiplied alpha.
+
+<P><IMG SRC="../../../../../Art/topfrm12.gif" ALT="" BORDER=0>
+</DD>
+
+<DT><B>Specular mapping members</B></DT>
+
+<DT>D3DTOP_PREMODULATE</DT>
+
+<DD>Modulate this texture stage with the next texture stage.</DD>
+
+<DT>D3DTOP_MODULATEALPHA_ADDCOLOR</DT>
+
+<DD>Modulate the color of the second argument, using the alpha of the first argument; then add the result to argument one. This operation is supported only for color operations (D3DTSS_COLOROP).
+
+<P><IMG SRC="../../../../../Art/topfrm13.gif" ALT="" BORDER=0>
+</DD>
+
+<DT>D3DTOP_MODULATECOLOR_ADDALPHA</DT>
+
+<DD>Modulate the arguments; then add the alpha of the first argument. This operation is supported only for color operations (D3DTSS_COLOROP).
+
+<P><IMG SRC="../../../../../Art/topfrm14.gif" ALT="" BORDER=0>
+</DD>
+
+<DT>D3DTOP_MODULATEINVALPHA_ADDCOLOR</DT>
+
+<DD>Similar to D3DTOP_MODULATEALPHA_ADDCOLOR, but use the inverse of the alpha of the first argument. This operation is supported only for color operations (D3DTSS_COLOROP).
+
+<P><IMG SRC="../../../../../Art/topfrm15.gif" ALT="" BORDER=0>
+</DD>
+
+<DT>D3DTOP_MODULATEINVCOLOR_ADDALPHA</DT>
+
+<DD>Similar to D3DTOP_MODULATECOLOR_ADDALPHA, but use the inverse of the color of the first argument. This operation is supported only for color operations (D3DTSS_COLOROP).
+
+<P><IMG SRC="../../../../../Art/topfrm16.gif" ALT="" BORDER=0>
+</DD>
+
+<DT><B>Bump-mapping members</B></DT>
+
+<DT>D3DTOP_BUMPENVMAP</DT>
+
+<DD>Perform per-pixel bump mapping, using the environment map in the next texture stage, without luminance. This operation is supported only for color operations (D3DTSS_COLOROP).</DD>
+
+<DT>D3DTOP_BUMPENVMAPLUMINANCE</DT>
+
+<DD>Perform per-pixel bump mapping, using the environment map in the next texture stage, with luminance. This operation is supported only for color operations (D3DTSS_COLOROP).</DD>
+
+<DT>D3DTOP_DOTPRODUCT3</DT>
+
+<DD>Modulate the components of each argument as signed components, add their products; then replicate the sum to all color channels, including alpha. This operation is supported for color and alpha operations.
+
+<P><IMG SRC="../../../../../Art/topfrm17.gif" ALT="" BORDER=0>
+
+
+<P>In DirectX 6.0 and 7.0 multitexture operations the above inputs are all shifted down by half (y = x - 0.5) before use to simulate signed data, and the scalar result is automatically clamped to positive values and replicated to all three output channels. Also, note that as a color operation this does not updated the alpha it just updates the rgb components.
+
+
+<P>However, in DirectX 8.1 shaders you can specify that the output be routed to the .rgb or the .a components or both (the default). You can also specify a separate scalar operation on the alpha channel.
+</DD>
+
+<DT><B>Triadic texture blending members</B></DT>
+
+<DT>D3DTOP_MULTIPLYADD</DT>
+
+<DD>Performs a multiply-accumulate operation. It takes the last two arguments, multiplies them together, and adds them to the remaining input/source argument, and places that into the result.
+
+<P>S<SUB>RGBA</SUB> = <I>Arg1</I> + <I>Arg2 *</I> <I>Arg3</I>
+</DD>
+
+<DT>D3DTOP_LERP</DT>
+
+<DD>Linearly interpolates between the 2nd and 3rd source arguments by a proportion specified in the 1st source argument.
+
+<P>S<SUB>RGBA</SUB> = (<I>Arg1</I>) * <I>Arg2</I> + (1-<I>Arg1</I>) * <I>Arg3.</I>
+</DD>
+
+<DT><B>Miscellaneous member</B></DT>
+
+<DT><A NAME="d3dtop_force_dword_d3d"></A>D3DTOP_FORCE_DWORD</DT>
+
+<DD>Forces this enumeration to compile to 32 bits in size. This value is not used.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>The members of this type are used when setting color or alpha operations by using the D3DTSS_COLOROP or D3DTSS_ALPHAOP values with the <A HREF="../Interfaces/IDirect3DDevice8/settexturestagestate.htm"><B>IDirect3DDevice8::SetTextureStageState</B></A> method.</P>
+
+<P>In the above formulas, S<SUB>RGBA</SUB> is the RGBA color produced by a texture operation, and <I>Arg1</I>, <I>Arg2</I>, and <I>Arg3</I> represent the complete RGBA color of the texture arguments. Individual components of an argument are shown with subscripts. For example, the alpha component for argument 1 would be shown as <I>Arg1</I><SUB>A</SUB>.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8types.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="d3dtexturestagestatetype.htm"><B>D3DTEXTURESTAGESTATETYPE</B></A></P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Data Flow in a DMO</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dataflow"></A><SUP></SUP>Data Flow in a DMO</H1>
+
+<P>This section describes how data moves between the application and the DMO.</P>
+
+<P>An application alternates between delivering input buffers and requesting output. It delivers input buffers by calling the <A HREF="imediaobjectprocessinput.htm"><B>IMediaObject::ProcessInput</B></A> method on the DMO. It requests output by calling the <A HREF="imediaobjectprocessoutput.htm"><B>IMediaObject::ProcessOutput</B></A> method. </P>
+
+<P>There are two ways to stop the flow of input data:
+
+<UL type=disc>
+	<LI><B>Discontinuity:</B> When the application reaches the end of the input data, or there is a break in the data, the application signals a <I>discontinuity</I>. A discontinuity informs the DMO that no further input is expected. At that point, the DMO might still have data to process, so the application should request output until the DMO signals there is none left.</LI>
+
+	<LI><B>Flushing:</B> The application can interrupt the data flow by <I>flushing</I> the DMO. If the DMO was buffering data internally, it releases that data.</LI>
+</UL>
+
+<P>Streaming begins when the application first calls <A HREF="imediaobjectprocessinput.htm"><B>IMediaObject::ProcessInput</B></A> on the DMO. A DMO will not begin streaming until the application sets media types for all the streams. (Optional streams are an exception; see <A HREF="discardableandoptionalstreams.htm">Discardable and Optional Streams</A>.) Streaming stops when the application flushes the DMO, or signals a discontinuity on every input stream and then processes all of the output. These actions return the DMO to a non-streaming state. The DMO retains all of its media type settings, but it releases all <A HREF="imediabufferinterface.htm"><B>IMediaBuffer</B></A> pointers. At that point, it cannot generate any more output until the application calls <B>ProcessInput</B> at least once.</P>
+
+<P>The following list is a general outline of the steps needed to process data in a DMO:
+
+<OL>
+	<LI>Query the DMO for the number of streams it supports and the preferred media types for each stream.</LI>
+
+	<LI>Set media types for all the streams.</LI>
+
+	<LI>Allocate input buffers and output buffers.</LI>
+
+	<LI>Fill the input buffers with data and call <B>ProcessInput</B>.</LI>
+
+	<LI>Call <B>ProcessOutput</B> and retrieve the output data. Repeat steps 4 and 5 until all of the input data is processed.</LI>
+
+	<LI>Signal a discontinuity and process any remaining output.</LI>
+</OL>
+
+<P>You can interrupt steps 4 through 6 by flushing the data.</P>
+
+<P>For details, see <A HREF="howtoprocessdata.htm">How to Process Data with a DMO</A>.</P>
+
+</BODY>
+</HTML>

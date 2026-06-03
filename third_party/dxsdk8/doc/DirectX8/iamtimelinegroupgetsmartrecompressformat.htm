@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMTimelineGroup::GetSmartRecompressFormat</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamtimelinegroupgetsmartrecompressformat"></A><SUP></SUP>IAMTimelineGroup::GetSmartRecompressFormat</H3>
+
+<P>The <B>GetSmartRecompressFormat</B> method retrieves the current compression format for <nobr><a ID="PopUp" HREF="#directshow:smart_recompression" CLASS="PopLink"><U>smart recompression</U></a></nobr>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetSmartRecompressFormat(
+</B>   <B>long</B> **<I>ppFormat</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppFormat</I></P>
+
+<P class=indent>Address of a variable that receives a pointer to an <A HREF="scompfmt0structure.htm"><B>SCompFmt0</B></A> structure, cast as a pointer to a long. If the method fails, the value is set to NULL.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an HRESULT value. Possible values include the following. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code </B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the application has not set a smart compression format (by calling <A HREF="iamtimelinegroupsetsmartrecompressformat.htm"><B>IAMTimelineGroup::SetSmartRecompressFormat</B></A>), the format returned by this method will be invalid. Call the <A HREF="iamtimelinegroupissmartrecompressformatset.htm"><B>IAMTimelineGroup::IsSmartRecompressFormatSet</B></A> method to determine whether a compression format was set.</P>
+
+<P>If the method succeeds, the caller must free the returned media type and delete the SCompFmt0 structure:</P>
+
+<PRE class=syntax><CODE>if (pFormat) {
+    FreeMediaType(pFormat-&gt;MediaType);
+    delete pFormat;
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="iamtimelinegroupinterface.htm"><B>IAMTimelineGroup</B> Interface</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

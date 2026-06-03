@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMVideoCompression::GetInfo</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamvideocompressiongetinfo"></A><SUP></SUP>IAMVideoCompression::GetInfo</H3>
+
+<P>The <B>GetInfo</B> method retrieves information about the filter's compression properties, including capabilities and default values. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetInfo(
+</B>  <B>WCHAR</B> <B>*</B><I>pszVersion</I><B>,</B>
+  <B>int</B> <B>*</B><I>pcbVersion</I><B>,</B>
+  <B>LPWSTR</B> <I>pszDescription</I><B>,</B>
+  <B>int</B> <B>*</B><I>pcbDescription</I><B>,</B>
+  <B>long</B> <B>*</B><I>pDefaultKeyFrameRate</I><B>,</B>
+  <B>long</B> <B>*</B><I>pDefaultPFramesPerKey</I><B>,</B>
+  <B>double</B> <B>*</B><I>pDefaultQuality</I><B>,</B>
+  <B>long</B> <B>*</B><I>pCapabilities</I>
+<B>) PURE;</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pszVersion</I></P>
+
+<P class=indent>[out] Pointer to a buffer that receives a version string, such as "Version 2.1.0." </P>
+
+<P class=dt><I>pcbVersion</I></P>
+
+<P class=indent>[in, out] Pointer to a variable that receives the size of the version string, in bytes. </P>
+
+<P class=dt><I>pszDescription</I></P>
+
+<P class=indent>[out] Pointer to a buffer that receives a description string, such as "My Video Compressor." </P>
+
+<P class=dt><I>pcbDescription</I></P>
+
+<P class=indent>[in, out] Pointer to a variable that receives the size of the description string. </P>
+
+<P class=dt><I>pDefaultKeyFrameRate</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the default key-frame rate. </P>
+
+<P class=dt><I>pDefaultPFramesPerKey</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the default rate of predicted (P) frames per key frame. </P>
+
+<P class=dt><I>pDefaultQuality</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the default quality. </P>
+
+<P class=dt><I>pCapabilities</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the compression capabilities, as a bitwise combination of zero or more <A HREF="compressioncapsenumeration.htm"><B>CompressionCaps</B></A> flags. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Any of the listed parameters can be NULL, in which case the method ignores that parameter. </P>
+
+<P>The application must allocate the buffers for the version and description strings. To determine the required size of the buffers, call this method with NULL for the <I>pszVersion</I> and <I>pszDescription</I> parameters. Use the values returned in <I>pcbVersion</I> and <I>pcbDescription</I> to allocate the buffers and then call the method again, as shown in the following code:</P>
+
+<PRE class=syntax><CODE>int cbVersion, cbDesc; // Size in bytes, not characters!
+hr = pCompress-&gt;GetInfo(0, &amp;cbVersion, 0, &amp;cbDesc, 0, 0, 0, 0);
+if (SUCCEEDED(hr))
+{
+    WCHAR *pszVersion = new WCHAR[cbVersion/2];  // Wide character = 2 bytes
+    WCHAR *pszDesc = new WCHAR[cbDesc/2];
+    hr = pCompress-&gt;GetInfo(pszVersion, 0, pszDesc, 0, 0, 0, 0, 0);
+}
+</CODE></PRE>
+
+<P>Note that the strings are wide-character strings, and the returned sizes are in bytes, not number of characters. One or both strings might be zero-length.</P>
+
+<P>The <I>pCapabilities</I> parameter receives a set of flags indicating which compression properties are supported, and thus which <B>IAMVideoCompression</B> methods are supported. For example, if the <B>CompressionCaps_CanKeyFrame</B> flag is returned, it the filter supports the <A HREF="iamvideocompressionget_keyframerate.htm"><B>IAMVideoCompression::get_KeyFrameRate</B></A> and <A HREF="iamvideocompressionput_keyframerate.htm"><B>IAMVideoCompression::put_KeyFrameRate</B></A> methods.</P>
+
+<P>The remaining parameters receive default values for the compression properties. For unsupported properties (as determined by the flags returned in <I>pCapabilities</I>), you should ignore the corresponding default value, as it may not be correct or meaningful.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamvideocompressioninterface.htm"><B>IAMVideoCompression</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

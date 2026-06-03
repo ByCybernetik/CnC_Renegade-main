@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IPropertySetter::CloneProps</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ipropertysettercloneprops"></A><SUP></SUP>IPropertySetter::CloneProps</H3>
+
+<P>The <B>CloneProps</B> method clones a set of properties from this property setter and adds them to a new property setter.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT CloneProps(
+</B>    <B>IPropertySetter</B> <I>**ppSetter</I>,
+    <B>REFERENCE_TIME</B> <I>rtStart</I>,
+    <B>REFERENCE_TIME</B> <I>rtStop</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppSetter</I></P>
+
+<P class=indent>[out] Address of a pointer to receive the <B>IPropertySetter</B> interface of the new property setter.</P>
+
+<P class=dt><I>rtStart</I></P>
+
+<P class=indent>[in] Start time of the range of values to clone, in 100-nanosecond units.</P>
+
+<P class=dt><I>rtStop</I></P>
+
+<P class=indent>[in] Reserved.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. Otherwise, returns an <B>HRESULT</B> value indicating the cause of the error. Possible error codes include the following:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>Invalid argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Only values that fall after the specified start time are cloned. The times on the cloned values are then adjusted relative to the start time. For example, if <I>rtStart</I> is 20000000 (2 seconds), then a value at time 30000000 (3 seconds) is cloned with time 10000000 (1 second). Finally, each cloned property is given an initial value equal to the value of the original property at the start time (correctly interpolated if necessary). In effect, the property data is split at the specified start time.</P>
+
+<P>If the method succeeds, the <B>IPropertySetter</B> interface that it returns has an outstanding reference count. Be sure to release the interface when you are finished using it.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="ipropertysetterinterface.htm"><B>IPropertySetter</B> Interface</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

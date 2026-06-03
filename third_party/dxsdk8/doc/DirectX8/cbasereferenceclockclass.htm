@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseReferenceClock Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbasereferenceclockclass"></A><SUP></SUP>CBaseReferenceClock Class</H3>
+
+<P><IMG SRC="rclock01.gif" ALT="CBaseReferenceClock Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CBaseReferenceClock</B> class implements a reference clock.</P>
+
+<P>This class implements a reference clock that supports the <A HREF="ireferenceclockinterface.htm"><B>IReferenceClock</B></A> interface. If a filter can provide a reference clock for the filter graph&#0151;for example, by accessing a hardware device&#0151;it can use this class to implement the clock.</P>
+
+<P>The <B>CBaseReferenceClock</B> object maintains two distinct time values:
+
+<UL type=disc>
+	<LI>Internally, the <A HREF="cbasereferenceclockgetprivatetime.htm"><B>CBaseReferenceClock::GetPrivateTime</B></A> method returns the actual time kept by the clock.</LI>
+
+	<LI>Externally, the <A HREF="cbasereferenceclockgettime.htm"><B>CBaseReferenceClock::GetTime</B></A> method returns the reference time for the filter graph. </LI>
+</UL>
+
+<P>It is valid for the internal clock to run backward over brief periods. For example, if the clock drifts forward, the filter can adjust it backwards. (See <A HREF="cbasereferenceclocksettimedelta.htm"><B>CBaseReferenceClock::SetTimeDelta</B></A>.) The <B>GetTime</B> method uses the time values reported by <B>GetPrivateTime</B>. However, the reference time is monotonically increasing; in other words, it never runs backward. Therefore, if the internal clock runs backward, <B>GetTime</B> continues to report the old time until the internal clock catches up.</P>
+
+<P>For example, the two methods might return the following sequences:</P>
+
+<PRE class=syntax><CODE>GetPrivateTime: 105, 106, 103, 104, 105, 106, 107, 108
+GetTime:        105, 106, 106, 106, 106, 106, 107, 108
+</CODE></PRE>
+
+<P>On the third clock tick, the internal clock jumps backward to 103. The <B>GetTime</B> method continues to report 106 until the internal clock catches up.</P>
+
+<P>By default, <B>GetPrivateTime</B> returns the system time, through a call to the <B>timeGetTime</B> function. A filter that is providing a reference clock from an external device can do one of the following:
+
+<UL type=disc>
+	<LI>Override <B>GetPrivateTime</B> to return the time from the device.</LI>
+
+	<LI>Monitor the discrepancy between the device time and the system time, and call <B>SetTimeDelta</B> to make corrections.</LI>
+</UL>
+
+<P>This class uses a <A HREF="camscheduleclass.htm"><B>CAMSchedule</B></A> object to handle scheduling of advise requests. For details, see the documentation for the <A HREF="camscheduleclass.htm"><B>CAMSchedule</B></A> class.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Refclock.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasereferenceclockm_pschedule.htm"><B>m_pSchedule</B></A></TD>
+<TD width=50%><A HREF="camscheduleclass.htm"><B>CAMSchedule</B></A> object that handles scheduling tasks for the clock.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasereferenceclockcbasereferenceclock0.htm"><B>~CBaseReferenceClock</B></A></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasereferenceclockcbasereferenceclock.htm"><B>CBaseReferenceClock</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasereferenceclockgetprivatetime.htm"><B>GetPrivateTime</B></A></TD>
+<TD width=50%>Retrieves the real time from the clock.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasereferenceclocksettimedelta.htm"><B>SetTimeDelta</B></A></TD>
+<TD width=50%>Adjusts the internal clock time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasereferenceclockgetschedule.htm"><B>GetSchedule</B></A></TD>
+<TD width=50%>Retrieves a pointer to the clock's scheduling object.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasereferenceclocktriggerthread.htm"><B>TriggerThread</B></A></TD>
+<TD width=50%>Wakes up the worker thread that handles scheduling.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IReferenceClock Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasereferenceclockgettime.htm"><B>GetTime</B></A></TD>
+<TD width=50%>Retrieves the current reference time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasereferenceclockadvisetime.htm"><B>AdviseTime</B></A></TD>
+<TD width=50%>Creates a one-shot advise request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasereferenceclockadviseperiodic.htm"><B>AdvisePeriodic</B></A></TD>
+<TD width=50%>Creates a periodic advise request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasereferenceclockunadvise.htm"><B>Unadvise</B></A></TD>
+<TD width=50%>Removes a pending advise request.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Helper Functions</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="converttomillisecondsfunction.htm"><B>ConvertToMilliseconds</B></A></TD>
+<TD width=50%>Converts a reference time to milliseconds.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

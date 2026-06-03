@@ -1,0 +1,144 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInputDevice8::EnumObjects</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinputdevice8_enumobjects_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="EnumObjects (IDirectInputDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinputdevice8_enumobjects_dinput"></A>IDirectInputDevice8::EnumObjects</H1>
+
+<P>Enumerates the input and output objects available on a device.</P>
+
+<PRE class=syntax><B>HRESULT EnumObjects(
+  LPDIENUMDEVICEOBJECTSCALLBACK</B><I> lpCallback</I><B>,</B>
+<B>  LPVOID</B><I> pvRef</I><B>,</B>
+<B>  DWORD</B><I> dwFlags</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>lpCallback</I></DT>
+
+<DD>Address of a callback function that receives DirectInputDevice objects. Microsoft® DirectInput® provides a prototype of this function as <A HREF="../../Callback/dienumdeviceobjectscallback.htm"><B>DIEnumDeviceObjectsCallback</B></A>. </DD>
+
+<DT><I>pvRef</I></DT>
+
+<DD>Reference data (context) for callback.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>Flags that specify the types of object to be enumerated. Each of the following values restricts the enumeration to objects of the described type:
+
+<DL>
+<DT>DIDFT_ABSAXIS</DT>
+
+<DD>An absolute axis.</DD>
+
+<DT>DIDFT_ALIAS</DT>
+
+<DD>Controls identified by a Human Interface Device usage alias. This flag applies only to HID-compliant USB devices.</DD>
+
+<DT>DIDFT_ALL</DT>
+
+<DD>All objects.</DD>
+
+<DT>DIDFT_AXIS</DT>
+
+<DD>An axis, either absolute or relative.</DD>
+
+<DT>DIDFT_BUTTON</DT>
+
+<DD>A push button or a toggle button.</DD>
+
+<DT>DIDFT_COLLECTION</DT>
+
+<DD>A Human Interface Device (HID) link collection. HID link collections do not generate data of their own.</DD>
+
+<DT>DIDFT_ENUMCOLLECTION(<I>n</I>)</DT>
+
+<DD>An object that belongs to HID link collection number <I>n</I>.</DD>
+
+<DT>DIDFT_FFACTUATOR</DT>
+
+<DD>An object that contains a force-feedback actuator. In other words, forces can be applied to this object.</DD>
+
+<DT>DIDFT_FFEFFECTTRIGGER</DT>
+
+<DD>An object that can be used to trigger force-feedback effects.</DD>
+
+<DT>DIDFT_NOCOLLECTION</DT>
+
+<DD>An object that does not belong to any HID link collection; in other words, an object for which the <B>wCollectionNumber</B> member of the <B>DIDEVICEOBJECTINSTANCE</B> structure is 0.</DD>
+
+<DT>DIDFT_NODATA</DT>
+
+<DD>An object that does not generate data.</DD>
+
+<DT>DIDFT_OUTPUT</DT>
+
+<DD>An object to which data can be sent by using the <A HREF="idirectinputdevice8_senddevicedata.htm"><B>IDirectInputDevice8::SendDeviceData</B></A> method.</DD>
+
+<DT>DIDFT_POV</DT>
+
+<DD>A point-of-view controller.</DD>
+
+<DT>DIDFT_PSHBUTTON</DT>
+
+<DD>A push button. A push button is reported as down when the user presses it and as up when the user releases it.</DD>
+
+<DT>DIDFT_RELAXIS</DT>
+
+<DD>A relative axis.</DD>
+
+<DT>DIDFT_TGLBUTTON</DT>
+
+<DD>A toggle button. A toggle button is reported as down when the user presses it and remains so until the user presses the button a second time.</DD>
+
+<DT>DIDFT_VENDORDEFINED</DT>
+
+<DD>An object of a type defined by the manufacturer.
+</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK.</P>
+
+<P>If the method fails, the return value can be one of the following error values:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notinitialized_dinput">DIERR_NOTINITIALIZED</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>The DIDFT_FFACTUATOR and DIDFT_FFEFFECTTRIGGER flags in the <I>dwFlags</I> parameter restrict enumeration to objects that meet all the criteria defined by the included flags. For all the other flags, an object is enumerated if it meets the criterion defined by any included flag in this category. For example, (DIDFT_FFACTUATOR | DIDFT_FFEFFECTTRIGGER) restricts enumeration to force-feedback trigger objects, and (DIDFT_FFEFFECTTRIGGER | DIDFT_TGLBUTTON | DIDFT_PSHBUTTON) restricts enumeration to buttons of any kind that can be used as effect triggers.</P>
+
+<P>Applications should not rely on this method to determine whether certain keyboard keys or indicator lights are present, as these objects might be enumerated even though they are not present. Although the basic set of available objects can be determined from the device subtype, there is no reliable way of determining whether extra objects such as the menu key are available.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

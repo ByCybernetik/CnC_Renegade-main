@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Why DMOs?</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="whydmos"></A><SUP></SUP>Why DMOs?</H1>
+
+<P>DMOs offer the following advantages:
+
+<UL type=disc>
+	<LI>They are generally smaller and simpler than DirectShow filters because they support less functionality.</LI>
+
+	<LI>They are more flexible than DirectShow filters because they do not require a filter graph. You can use them with DirectShow when you need the services that DirectShow provides, such as graph synchronization, intelligent connection, automatic handling of data flow, and thread management. If you do not need these services, you can access the DMO directly.</LI>
+
+	<LI>DMOs always perform synchronous data processing, which eliminates many of the threading issues that filter developers must consider.</LI>
+
+	<LI>Unlike ACM and VCM codecs, DMOs are based on the Component Object Model (COM), so they can be extended through <B>QueryInterface</B>.</LI>
+
+	<LI>DMOs support a more generalized streaming model than ACM or VCM codecs. Like DirectShow filters, DMOs can support multiple inputs and multiple outputs.</LI>
+</UL>
+
+<P>For these reasons, DMOs are now recommended as the solution for writing encoders, decoders, and audio effects.</P>
+
+<P class=blue><B>Limitations</B></P>
+
+<P>For use within DirectShow, DMOs currently have some limitations:
+
+<UL type=disc>
+	<LI>The <A HREF="dmowrapperfilter.htm">DMO Wrapper Filter</A> does not support DMOs with zero inputs, multiple inputs, or zero outputs. </LI>
+
+	<LI>The DMO Wrapper uses the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> <nobr><a ID="PopUp" HREF="#directshow:transport" CLASS="PopLink"><U>transport</U></a></nobr>. If you need some other transport mechanism within a DirectShow application, you must write a filter. (See <A HREF="transports.htm">Transports</A>.)</LI>
+
+	<LI>The DMO Wrapper does not support dynamic graph building. If your application performs dynamic graph building, you might need to write your own filter. For example, you might need to control how allocators are created. For more information, see <A HREF="dynamicgraphbuilding.htm">Dynamic Graph Building</A>.</LI>
+
+	<LI><A HREF="directshoweditingservices.htm">DirectShow Editing Services</A> currently does not support DMO-based effects.</LI>
+</UL>
+
+</BODY>
+</HTML>

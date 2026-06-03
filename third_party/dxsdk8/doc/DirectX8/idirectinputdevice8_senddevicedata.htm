@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInputDevice8::SendDeviceData</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinputdevice8_senddevicedata_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="SendDeviceData (IDirectInputDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinputdevice8_senddevicedata_dinput"></A>IDirectInputDevice8::SendDeviceData</H1>
+
+<P>Sends data to a device that accepts output. The device must be in an acquired state.</P>
+
+<PRE class=syntax><B>HRESULT SendDeviceData(
+  DWORD</B> <I>cbObjectData</I>, 
+  <B>LPCDIDEVICEOBJECTDATA</B> <I>rgdod</I>, 
+  <B>LPDWORD</B> <I>pdwInOut</I>, 
+  <B>DWORD</B> <I>fl</I>  
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>cbObjectData</I></DT>
+
+<DD>Size, in bytes, of a single <A HREF="../../Structs/dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structure.</DD>
+
+<DT><I>rgdod</I></DT>
+
+<DD>Array of <B>DIDEVICEOBJECTDATA</B> structures containing the data to send to the device. It must consist of *<I>pdwInOut</I> elements.
+
+<P>The <B>dwOfs</B> field of each <B>DIDEVICEOBJECTDATA</B> structure must contain the device object identifier (as obtained from the <B>dwType</B> field of the <A HREF="../../Structs/dideviceobjectinstance.htm"><B>DIDEVICEOBJECTINSTANCE</B></A> structure) for the device object to which the data is directed. The <B>dwTimeStamp</B> and <B>dwSequence</B> members must be 0.
+</DD>
+
+<DT><I>pdwInOut</I></DT>
+
+<DD>On entry, the variable pointed to by this parameter contains the number of elements in the array pointed to by <I>rgdod</I>. On exit, it contains the number of elements sent to the device.</DD>
+
+<DT><I>fl</I></DT>
+
+<DD>Flags controlling the manner in which data is sent. This can be 0 or the following value:
+
+<DL>
+<DT>DISDD_CONTINUE</DT>
+
+<DD>The device data sent is overlaid on the previously sent device data. See Remarks.
+</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK.</P>
+
+<P>If the method fails, the return value can be one of the following error values:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_inputlost_dinput">DIERR_INPUTLOST</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notacquired_dinput">DIERR_NOTACQUIRED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_reportfull_dinput">DIERR_REPORTFULL</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_unplugged_dinput">DIERR_UNPLUGGED</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>There is no guarantee that the individual data elements will be sent in a particular order. However, data sent by successive calls to <B>IDirectInputDevice8::SendDeviceData</B> is not interleaved. Furthermore, if multiple pieces of data are sent to the same object with a single call, it is unspecified which piece of data is sent.</P>
+
+<P>Consider, for example, a device that can be sent data in packets, each packet describing two pieces of information; call them A and B. Suppose the application attempts to send three data elements: B = 2, A = 1, and B = 0.</P>
+
+<P>The actual device is sent a single packet. The A field of the packet contains the value 1, and the B field of the packet is either 2 or 0.</P>
+
+<P>If the data must to be sent to the device exactly as specified, three calls to <B>IDirectInputDevice8::SendDeviceData</B> should be performed, each call sending one data element.</P>
+
+<P>In response to the first call, the device is sent a packet in which the A field is blank and the B field contains the value 2.</P>
+
+<P>In response to the second call, the device is sent a packet in which the A field contains the value 1, and the B field is blank.</P>
+
+<P>Finally, in response to the third call, the device is sent a packet in which the A field is blank and the B field contains the value 0.</P>
+
+<P>If the DISDD_CONTINUE flag is set, the device data sent is overlaid on the previously sent device data. Otherwise, the device data sent does not include the previously sent device data.</P>
+
+<P>For example, suppose a device supports two button outputs, Button0 and Button1. If an application first calls <B>IDirectInputDevice8::SendDeviceData</B> passing "Button0 pressed", a packet of the form "Button0 pressed, Button1 not pressed" is sent to the device. If the application then makes another call, passing "Button1 pressed" and the DISDD_CONTINUE flag, a packet of the form "Button0 pressed, Button1 pressed" is sent to the device. However, if the application had not passed the DISDD_CONTINUE flag, the packet sent to the device would have been "Button0 not pressed, Button1 pressed".</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

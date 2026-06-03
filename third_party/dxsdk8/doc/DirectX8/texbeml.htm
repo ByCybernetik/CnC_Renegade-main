@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>texbeml</TITLE>
+<META NAME="MS-HAID" CONTENT="texbeml_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="texbeml">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.0, 1.1, 1.2, 1.3</B>)</TD></TR>
+</TABLE>
+<H1><A NAME="texbeml_graphics"></A>texbeml</H1>
+
+<P>Apply a fake bump environment-map transform with luminance correction.
+This is accomplished by modifying the texture address data of the destination register, using address perturbation data (du,dv), a two-dimensional (2-D) bump environment matrix, and luminance.</p>
+
+<PRE class=syntax>
+texbeml dest, src
+</PRE>
+
+<H4>Registers</H4>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Argument</TH> <TH ROWSPAN=2>Description</TH> <TH COLSPAN=4>Registers</TH><TH ROWSPAN=2>Version</TH></TR>
+
+<TR><TH>v<sub>n</sub></TH> <TH>c<sub>n</sub></TH> <TH>t<sub>n</sub></TH> <TH>r<sub>n</sub></TH> </TR>
+
+<TR> <TD>dest</TD> <TD>Destination register</TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD> </TD> <TD>1.0, 1.1, 1.2, 1.3</TD></TR>
+<TR> <TD>src</TD> <TD>Source register</TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD> </TD> <TD>1.0, 1.1, 1.2, 1.3</TD></TR>
+</TABLE>
+
+<p>The red and green color data in the src register is interpreted as the perturbation data (du,dv).</p>
+
+<p>To learn more about registers, see <A HREF="../Registers/Registers.htm">Registers</A>.</p>
+
+<H4>Remarks</H4>
+
+<P>This instruction transforms the red and green components in the source register using the 2-D bump environment mapping matrix. The result is added to the texture coordinate set corresponding to the destination register number. A luminance correction is applied using the luminance value and the bias texture stage values. The result is used to sample the current texture stage.</P>
+
+<P>This can be used for a variety of techniques based on address perturbation such as  fake per-pixel environment mapping.</P>
+
+<P>This operation always interprets du and dv as signed quantities. For versions 1.0 and 1.1, the <A HREF="../Modifiers/signedscaling.htm">Signed Scaling</A> input modifier (<B>_bx2</B>) is not permitted on the input argument.</P>
+
+<devlang value="cpp">
+<p>This instruction produces defined results when input textures contain mixed format data. For more information about surface formats, see <A HREF="../../../CPP/D3D/Enums/d3dformat.htm">D3DFORMAT</A>.</p>
+</devlang>
+
+ 
+
+<pre>
+// When using this instruction, texture registers must follow the following sequence.
+// The texture assigned to stage tn contains the (du,dv) data.
+// The texture assigned to stage t(m) is sampled.
+tex     t(n)					
+texbeml t(m),  t(n)      where m > n
+
+
+// This example shows the calculations done within the instruction.
+// 1. New values for texture addresses (u<sup>'</sup>,v<sup>'</sup>) are calculated.
+// 2. Sample the texture using (u<sup>'</sup>,v<sup>'</sup>)
+// 3. Luminance correction is applied.
+
+u<sup>'</sup> = TextureCoordinates(stage m)<sub>u</sub> + D3DTSS_BUMPENVMAT00(stage m)*t(n)<sub>R</sub> +
+	  D3DTSS_BUMPENVMAT10(stage m)*t(n)<sub>G</sub>
+	  
+v<sup>'</sup> = TextureCoordinates(stage m)<sub>v</sub> + D3DTSS_BUMPENVMAT01(stage m)*t(n)<sub>R</sub> +
+	  D3DTSS_BUMPENVMAT11(stage m)*t(n)<sub>G</sub>
+
+t(m)<sub>RGBA</sub> = TextureSample(stage m) using (u<sup>'</sup>,v<sup>'</sup>) as coordinates.
+
+t(m)<sub>RGBA</sub> = t(m)<sub>RGBA</sub>*[t(n)<sub>B</sub>*(D3DTSS_BUMPENVLSCALE(stage m) + D3DTSS_BUMPENVLOFFSET(stage m))]
+</pre>
+
+<p><b>Note</b>&nbsp;&nbsp;When using <B>texbem</b> or <B>texbeml</b>, do not re-read the source register later in the shader because the data within the register might be corrupted. The shader validation allows this even though the result will be undefined.</p>
+
+<H4>Example</h4>
+
+<pre>
+// Here is an example shader with the texture maps identified and
+// the texture stages identified.
+ps.1.0
+tex t0              ; define t0 to get a 2-tuple DuDv
+texbeml t1, t0      ; compute (u<sup>'</sup>,v<sup>'</sup>)
+                    ; apply luminance correction                    
+                    ; sample t1 using (u<sup>'</sup>,v<sup>'</sup>)
+mov r0, t1          ; output result
+
+
+// This example requires the following textures in the following texture stages.
+//
+// Stage 0 is assigned a bump map with (du, dv) perturbation data.
+//
+// Stage 1 is assigned a texture map with color data.
+//
+// texbeml sets the matrix data on the texture stage that is sampled.
+// This is different from the functionality of the fixed function pipeline where 
+// the perturbation data and the matrices occupy the same texture stage.
+	  
+</pre>
+
+</BODY>
+</HTML>

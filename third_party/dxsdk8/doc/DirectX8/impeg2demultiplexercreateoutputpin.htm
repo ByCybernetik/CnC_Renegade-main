@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMpeg2Demultiplexer::CreateOutputPin</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="impeg2demultiplexercreateoutputpin"></A><SUP></SUP>IMpeg2Demultiplexer::CreateOutputPin</H3>
+
+<P>The <B>CreateOutputPin</B> method creates a new output pin on the Demux. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT CreateOutputPin(
+</B>  <B>AM_MEDIA_TYPE*</B> <I>pMediaType</I><B>,</B>
+  <B>LPWSTR</B> <I>pszPinName</I><B>,</B>
+  <B>IPin**</B> <I>ppIPin</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pMediaType</I></P>
+
+<P class=indent>[in] Pointer to an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure that specifies the media type information for the new pin.</P>
+
+<P class=dt><I>pszPinName</I></P>
+
+<P class=indent>[in] Pointer to a wide character string that specifies the application-defined friendly name for the new pin.</P>
+
+<P class=dt><I>ppIPin</I></P>
+
+<P class=indent>[out] Address of a variable that receives a pointer to the pin's <A HREF="ipininterface.htm"><B>IPin</B></A> interface.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. If the method fails, it returns an <B>HRESULT</B> error code. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Duplicate pin names are not allowed. The returned <A HREF="ipininterface.htm"><B>IPin</B></A> interface can be used to query the new pin for either an <A HREF="impeg2streamidmapinterface.htm"><B>IMPEG2StreamIdMap</B></A> interface (for program streams) or an <A HREF="impeg2pidmapinterface.htm"><B>IMPEG2PIDMap</B></A> interface (for transport streams). Based on which interface is queried for on the first output pin, the Demux will configure itself for either transport or program stream mode. Once the Demux is configured, a call to <B>QueryInterface</B> to retrieve the other interface will fail. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="impeg2demultiplexerinterface.htm"><B>IMpeg2Demultiplexer</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

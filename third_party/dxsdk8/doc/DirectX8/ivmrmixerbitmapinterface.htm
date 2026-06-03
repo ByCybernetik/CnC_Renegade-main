@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IVMRMixerBitmap Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="ivmrmixerbitmapinterface"></A><SUP></SUP>IVMRMixerBitmap Interface</H1>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The <B>IVMRMixerBitmap</B> interface is implemented by the VMR filter. Applications use this interface to pass to the VMR a Windows bitmap or DirectDraw surface that contains a static image that they want to blend with the currently playing video stream. You can pass images to the VMR as frequently as you like, but changing the image several times per second may impact the performance and smoothness of the video being rendered. The new image will be blended with the next and all subsequent video frames rendered by the VMR. Internally, the VMR uses its mixer component to perform the blending operation. Therefore the VMR must be configured correctly prior to commencing video playback. Even if only a single video stream is present, applications should call <A HREF="ivmrfilterconfigsetnumberofstreams.htm"><B>IVMRFilterConfig::SetNumberOfStreams</B></A> with a value of “1” to cause the VMR to load the mixer and compositor. The image can contain embedded per pixel alpha information; this allows the image to contain regions that are transparent. Transparent areas can also be identified by a color key value. Changes in the image are only shown on the screen while the filter graph is running.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IVMRMixerBitmap</B> interface exposes the following methods:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IVMRMixerBitmap Methods</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivmrmixerbitmapgetalphabitmapparameters.htm"><B>GetAlphaBitmapParameters</B></A></TD>
+<TD width=50%>Retrieves a copy of the current image and related blending parameters.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivmrmixerbitmapsetalphabitmap.htm"><B>SetAlphaBitmap</B></A></TD>
+<TD width=50%>Specifies a new bitmap image and the source location of the bitmap and how and where it should be rendered on the destination rectangle.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ivmrmixerbitmapupdatealphabitmapparameters.htm"><B>UpdateAlphaBitmapParameters</B></A></TD>
+<TD width=50%>Changes the bitmap location, size and blending value.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMDevMemoryAllocator::GetDevMemoryObject</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamdevmemoryallocatorgetdevmemoryobject"></A><SUP></SUP>IAMDevMemoryAllocator::GetDevMemoryObject</H3>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;The <B>IAMDevMemoryAllocator</B> interface is deprecated.</P>
+
+<P>Retrieves an <B>IUnknown</B> interface pointer to a device memory control object that can be aggregated with a custom allocator. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetDevMemoryObject(
+</B>    <B>IUnknown</B> <I>**ppUnkInner</I><B>,</B>
+    <B>IUnknown</B> <I>*pUnkOuter</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppUnkInner </I></P>
+
+<P class=indent>[out] Address of a pointer to the newly created control object's own <B>IUnknown</B>. This inner <B>IUnknown</B> interface should be released when the outer object is destroyed. The custom allocator should call the <B>QueryInterface</B> method on this pointer to obtain the <A HREF="iamdevmemorycontrolinterface.htm"><B>IAMDevMemoryControl</B></A> interface. </P>
+
+<P class=dt><I>pUnkOuter </I></P>
+
+<P class=indent>[in] Pointer to the custom allocator's own <B>IUnknown</B> interface. This interface aggregates the device memory control object inside the custom allocator. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The device memory control object is necessary to aggregate with the custom allocator, because renderers that require the use of on-board memory will query for <A HREF="iamdevmemorycontrolinterface.htm"><B>IAMDevMemoryControl</B></A> when they receive a new allocator, to verify that the memory is from the same device. This occurs because the hardware filter will receive an <A HREF="imemallocatorinterface.htm"><B>IMemAllocator</B></A> object, which might or might not use the on-board memory. To decide if it is a compatible allocator, the object would query for the <B>IAMDevMemoryControl</B> interface to access specific methods. The <B>IAMDevMemoryControl</B> creates an aggregated object that implements the methods of <B>IAMDevMemoryControl</B> (these are often hardware-specific). </P>
+
+<P>See COM documentation for rules on how the outer object implements aggregation.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamdevmemoryallocatorinterface.htm"><B>IAMDevMemoryAllocator</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

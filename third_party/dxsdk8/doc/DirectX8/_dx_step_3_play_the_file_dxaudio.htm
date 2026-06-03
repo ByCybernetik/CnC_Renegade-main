@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 3: Play the File</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_step_3_play_the_file_dxaudio"></A><SUP></SUP>Step 3: Play the File</H1>
+
+<P>The wave file loaded in the previous step is now available to the performance through its <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> interface. </P>
+
+<P>Before a segment can be played, its band must be downloaded to the synthesizer. As long as you don't unload the band, this step has to be taken only once for each segment that uses a unique band.</P>
+
+<P>The following code from the <B>WinMain</B> function in the sample downloads the band to the performance. Alternatively, it could be downloaded to an audiopath. As long as only a single synthesizer is in use, it doesn't matter which destination object you choose:</P>
+
+<PRE class=syntax><CODE>  g_pSegment-&gt;Download( g_pPerformance );
+</CODE></PRE>
+
+<P>To play the file, pass the segment interface to <A HREF="_dx_idirectmusicperformance8_playsegmentex_dxaudio.htm"><B>IDirectMusicPerformance8::PlaySegmentEx</B></A>. This method offers many options for playback, but to play a segment immediately on the default audiopath, all the parameters except the first can be NULL or 0:</P>
+
+<PRE class=syntax><CODE>  g_pPerformance-&gt;PlaySegmentEx(
+    g_pSegment,  // Segment to play.
+    NULL,    // Used for songs; not implemented.
+    NULL,    // For transitions. 
+    0,     // Flags.
+    0,     // Start time; 0 is immediate.
+    NULL,    // Pointer that receives segment state.
+    NULL,    // Object to stop.
+    NULL   // Audiopath, if not default.
+  );  
+  MessageBox( NULL, "Click OK to Exit.", "Play Audio", MB_OK );</CODE></PRE>
+
+<P>&nbsp;</P>
+
+<P>Next: <A HREF="_dx_step_4_close_down_dxaudio.htm">Step 4: Close Down</A></P>
+
+</BODY>
+</HTML>

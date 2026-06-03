@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Pausing</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="pausingthreads"></A><SUP></SUP>Pausing</H3>
+
+<P>All filter state changes must hold the filter lock. In the <B>Pause</B> method, create any resources the filter needs:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyFilter::Pause()
+{
+    CAutoLock lock_it(m_pLock);
+
+    /* Create filter resources. */
+
+    return CBaseFilter::Pause();
+}
+</CODE></PRE>
+
+<P>The <A HREF="cbasefilterpause.htm"><B>CBaseFilter::Pause</B></A> method sets the correct state on the filter (State_Paused) and calls the <A HREF="cbasepinactive.htm"><B>CBasePin::Active</B></A> method on every connected pin in the filter. The <B>Active</B> method informs the pin that the filter has become active. If the pin creates resources, override the <B>Active</B> method, as follows:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyInputPin::Active()
+{
+    // You do not need to hold the filter lock here. It is already held in Pause.
+
+    /* Create pin resources. */
+
+    return CBaseInputPin::Active()
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaObject::GetOutputSizeInfo</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="imediaobjectgetoutputsizeinfo"></A><SUP></SUP>IMediaObject::GetOutputSizeInfo</H3>
+
+<P>The <B>GetOutputSizeInfo</B> method retrieves the buffer requirements for a specified output stream.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetOutputSizeInfo(
+</B>    <B>DWORD</B> <I>dwOutputStreamIndex</I><B>,</B>
+    <B>DWORD</B> <I>*pcbSize</I><B>,</B>
+    <B>DWORD</B> *<I>pcbAlignment</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwOutputStreamIndex</I></P>
+
+<P class=indent>Zero-based index of an output stream on the DMO.</P>
+
+<P class=dt><I>pcbSize</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the minimum size of an output buffer for this stream, in bytes.</P>
+
+<P class=dt><I>pcbAlignment</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the required buffer alignment, in bytes. If the output stream has no alignment requirement, the value is 1.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return Code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMO_E_INVALIDSTREAMINDEX</TD>
+<TD width=50%>Invalid stream index.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMO_E_TYPE_NOT_SET</TD>
+<TD width=50%>Media type was not set.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The buffer requirements may depend on the media types set for each of the streams.</P>
+
+<P>Before calling this method, set the media type of each stream by calling the <A HREF="imediaobjectsetinputtype.htm"><B>IMediaObject::SetInputType</B></A> and <A HREF="imediaobjectsetoutputtype.htm"><B>IMediaObject::SetOutputType</B></A> methods. If the media types have not been set, this method might return an error. However, if a stream is optional, and the application will not use the stream, you do not have to set the media type for the stream. </P>
+
+<P>A buffer is <I>aligned</I> if the buffer's start address is a multiple of <I>*pcbAlignment</I>. Depending on the architecture of the microprocessor, it is faster to read and write to an aligned buffer than to an unaligned buffer. On some microprocessors, reading and writing to an unaligned buffer is not supported and can cause the program to crash. Zero is not a valid alignment.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imediaobjectinterface.htm"><B>IMediaObject</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

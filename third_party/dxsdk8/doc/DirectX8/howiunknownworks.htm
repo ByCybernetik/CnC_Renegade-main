@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>How IUnknown Works</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="howiunknownworks"></A><SUP></SUP>How IUnknown Works</H3>
+
+<P>The methods in <B>IUnknown</B> enable an application to query for interfaces on the component and manage the component's reference count. This section contains the following topics.
+
+<UL type=disc>
+	<LI><A HREF="#referencecount">Reference Count</A> </LI>
+
+	<LI><A HREF="#interfacequeries">Interface Queries</A> </LI>
+
+	<LI><A HREF="#aggregationanddelegation">Aggregation and Delegation</A> </LI>
+</UL>
+
+
+
+<H3><A NAME="referencecount"></A>Reference Count</H3>
+
+<P>The reference count is an internal variable, incremented in the <B>AddRef</B> method and decremented in the <B>Release</B> method. The base classes manage the reference count and synchronize access to the reference count among multiple threads. </P>
+
+
+
+<H3><A NAME="interfacequeries"></A>Interface Queries</H3>
+
+<P>Querying for an interface is also straightforward. The caller passes two parameters: an interface identifier (IID), and the address of a pointer. If the component supports the requested interface, it sets the pointer to the interface, increments its own reference count, and returns S_OK. Otherwise, it sets the pointer to NULL and returns E_NOINTERFACE. The following pseudocode shows the general outline of the <B>QueryInterface</B> method. Component aggregation, described in the next section, introduces some additional complexity.</P>
+
+<PRE class=syntax><CODE>if (IID == IID_IUnknown)
+    set pointer to (IUnknown *)this
+    AddRef
+    return S_OK
+
+else if (IID == IID_ISomeInterface)
+    set pointer to (ISomeInterface *)this
+    AddRef
+    return S_OK
+
+else if ... 
+
+else
+    set pointer to NULL
+    return E_NOINTERFACE
+</CODE></PRE>
+
+<P>The only difference between the <B>QueryInterface</B> method of one component and the <B>QueryInterface</B> method of another is the list of IIDs that each component tests. For every interface that the component supports, the component must test for the IID of that interface.</P>
+
+
+
+<H3><A NAME="aggregationanddelegation"></A>Aggregation and Delegation</H3>
+
+<P>Component aggregation must be transparent to the caller. Therefore, the aggregate must expose a single <B>IUnknown</B> interface, with the aggregated component deferring to the outer component's implementation. Otherwise, the caller would see two different <B>IUnknown</B> interfaces in the same aggregate. If the component is not aggregated, it uses its own implementation. </P>
+
+<P>To support this behavior, the component must add a level of indirection. A <I>delegating IUnknown</I> delegates the work to the appropriate place: to the outer component, if there is one, or to the component's internal version. A <I>nondelegating IUnknown</I> does the work, as described in the previous section.</P>
+
+<P>The delegating version is public and keeps the name <B>IUnknown</B>. The nondelegating version is renamed <A HREF="inondelegatingunknownbaseclassesutilfuncts.htm"><B>INonDelegatingUnknown</B></A>. This name is not part of the COM specification, because it is not a public interface. </P>
+
+<P>When the client creates an instance of the component, it calls the <B>IClassFactory::CreateInstance</B> method. One parameter is a pointer to the aggregating component's <B>IUnknown</B> interface, or NULL if the new instance is not aggregated. The component uses this parameter to store a member variable indicating which <B>IUnknown</B> interface to use, as shown in the following example:</P>
+
+<PRE class=syntax><CODE>CMyComponent::CMyComponent(IUnknown *pOuterUnkown)
+{
+    if (pOuterUnknown == NULL)
+        m_pUnknown = (IUnknown *)(INonDelegatingUnknown *)this;
+    else
+        m_pUnknown = pOuterUnknown;
+
+    [ ... more constructor code ... ]
+}
+</CODE></PRE>
+
+<P>Each method in the delegating <B>IUnknown</B> calls its nondelegating counterpart, as shown in the following example:</P>
+
+<PRE class=syntax><CODE>HRESULT QueryInterface(REFIID iid, void **ppv) 
+{
+    return m_pUnknown-&gt;QueryInterface(iid, ppv);
+}
+</CODE></PRE>
+
+<P>By the nature of delegation, the delegating methods look identical in every component. Only the nondelegating versions change.</P>
+
+</BODY>
+</HTML>

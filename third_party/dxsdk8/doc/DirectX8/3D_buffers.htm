@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating a 3-D Voice Session</TITLE>
+<META NAME="MS-HAID" CONTENT="creating_a_3d_voice_session_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="voice">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="creating_a_3d_voice_session_dplay"></A>Creating a 3-D Voice Session</H1>
+
+<p>You can add extra realism to a Microsoft&reg; DirectPlay&reg; Voice session by making the sound three-dimensional. Your players can then use audio cues to perceive the positions and movement of the other players. The basis for a 3-D voice session is the 3-D capabilities of Microsoft&reg; DirectSound&reg;. This document discusses how to manage your voice buffers to create a 3-D voice session. For complete details about how to use the DirectSound 3-D application programming interface (API), see <b>3-D Sound</b>.</p>
+
+
+<h2>Managing 3-D Voice Buffers</h2>
+<p>When you receive a voice transmission, it is streamed into a DirectSound buffer. By default, everything is streamed into the main buffer. To implement 3-D sound, you must have a separate buffer for each distinct source. You can then use the DirectSound 3-D API to manage the buffers to create 3-D sound.</p>
+
+<devlang value="cpp">
+<p>You can specify separate 3-D buffers for individual players and for groups of players. To specify a 3-D buffer for a particular player or group,  call <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_create3dsoundbuffer.htm">IDirectPlayVoiceClient::Create3DSoundBuffer</a> and pass the method either the player or group DVID. All transmissions from that player or group will then go into the specified 3-D buffer.</p>
+</devlang>
+
+ 
+
+
+<p>DirectPlay Voice 3-D buffers have the following characteristics.</p>
+
+<ul>
+<li>If you do not specify a 3-D buffer for a player or group, those transmissions will be streamed into the main buffer.</li>
+
+<li>If you specify a 3-D buffer for a player or group, those transmissions will <I>not</I> be streamed into the main buffer.</li>
+
+<devlang value="cpp">
+<li>You can retrieve the 3-D buffer for the main buffer by calling <B>IDirectPlayVoiceClient::Create3DSoundBuffer</B> with DVID_REMAINING as the DVID.</li>
+</devlang>
+
+ 
+
+
+<li>A player's transmission can be streamed into multiple buffers that can be managed separately. For instance, if a player has a 3-D buffer and is also a member of a group with a 3-D buffer, the player's transmissions will be streamed into both buffers. For example, you might have the group's transmissions coming from a radio on a table. If the player runs by shouting, you can hear the player through the radio, with a fixed position, as well as from a moving sound source as the player runs by.</li>
+
+<devlang value="cpp">
+<li>You can mute the main buffer by calling <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_setclientconfig.htm">IDirectPlayVoiceClient::SetClientConfig</a> and setting the DVCLIENTCONFIG_MUTEGLOBAL flag in the <a href="../../CPP_Ref/Structs/dvclientconfig.htm">DVCLIENTCONFIG</a> structure. If the main buffer is muted, your player will  hear only those voice streams that have a 3-D buffer. </li>
+</devlang>
+
+ 
+
+
+</ul>
+
+</BODY>
+</HTML>
+

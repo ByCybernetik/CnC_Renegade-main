@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Gargle DMO Sample</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="gargledmosample"></A><SUP></SUP>Gargle DMO Sample</H1>
+
+<P class=blue><B>Description</B></P>
+
+<P>This sample is a DirectX Media Object (DMO) that creates a gargle effect, similar to the <A HREF="garglefiltersample.htm">Gargle Filter Sample</A> for Microsoft® DirectShow®.</P>
+
+<P>This sample demonstrates how to implement the following interfaces:
+
+<UL type=disc>
+	<LI><A HREF="imediaobjectinterface.htm"><B>IMediaObject</B></A></LI>
+
+	<LI><A HREF="imediaobjectinplaceinterface.htm"><B>IMediaObjectInPlace</B></A></LI>
+
+	<LI><A HREF="imediaparaminfointerface.htm"><B>IMediaParamInfo</B></A></LI>
+
+	<LI><A HREF="imediaparamsinterface.htm"><B>IMediaParams</B></A></LI>
+</UL>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectShow\DMO\GargleDMO</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>To use this DMO, build and register GargleDMO.dll. The sample project builds several intermediate libraries. To build the DLL in Microsoft® Visual Studio®, select <B>Batch Build</B> from the <B>Build</B> menu.</P>
+
+<P>You can use the DMO in the <A HREF="dmodemo.htm">DMO Demo Sample</A> application, or with the DirectShow GraphEdit utility. GraphEdit automatically wraps the DMO in the <A HREF="dmowrapperfilter.htm">DMO Wrapper</A> filter.</P>
+
+<P>You can also use the DMO in Microsoft® DirectMusic® applications, including the Microsoft® DirectMusic® Producer application included with the SDK. In DirectMusic Producer, use the Audiopath Designer to insert the DMO into an audiopath. To control media parameters, use the Parameter Control track. Insert a curve in the track and assign it to control any of the properties on the DMO. For more information, see the <B>Audiopath Designer</B> and <B>Parameter Control Track</B> topics in the DirectMusic Producer application help.</P>
+
+<P>The Gargle DMO provides a property page for the user to set the shape of the modulating waveform (square or triangular) and the frequency. It also supports a custom interface, IGargleDMOSample, for setting these properties.</P>
+
+<P class=blue><B>Programming Notes</B></P>
+
+<P>The Gargle DMO sample is built with the Active Template Library (ATL). The source code is organized into three libraries:</P>
+
+<P class=blue><B>ControlBase Library</B>
+
+<UL type=disc>
+	<LI><B>Controlhelp.h, Controlhelp.cpp:</B> Helper classes for the user interface controls; used by the property page.</LI>
+</UL>
+
+<P class=blue><B>GargleDMO Library</B>
+
+<UL type=disc>
+	<LI><B>Gargle.h, Gargle.cpp:</B> Implements the Gargle DMO, including the <B>IMediaObjectInPlace</B> interface and the custom IGargleDMOSample interface.</LI>
+
+	<LI><B>GargleDMO.cpp:</B> Implements the DLL entry-point function, and the DLL functions needed by the COM library, such as <B>DllGetClassObject</B>.</LI>
+
+	<LI><B>GargleDMO.def:</B> Exports the DLL functions needed by the COM library.</LI>
+
+	<LI><B>GargleDMOProp.h, GargleDMOProp.cpp:</B> Implements the property page. The property pages uses ATL's <B>IPropertyPageImpl</B> class template.</LI>
+
+	<LI><B>IGargle.h:</B> Declares the IGargleDMOSample interface.</LI>
+
+	<LI><B>Resource.h:</B> Resource constants.</LI>
+
+	<LI><B>Stdafx.h, Stdafx.cpp:</B> Basic functions required by ATL.</LI>
+</UL>
+
+<P class=blue><B>MedParamBase Library</B>
+
+<UL type=disc>
+	<LI><B>Alist.h, Alist.cpp:</B> Simple linked-list class.</LI>
+
+	<LI><B>Param.h, Param.cpp:</B> Contains the CParamsManager class, which implements the <B>IMediaParams</B> and <B>IMediaParamInfo</B> interfaces for media parameters.</LI>
+</UL>
+
+<P>The Gargle DMO does not use the <A HREF="imediaobjectimplclasstemplate.htm"><B>IMediaObjectImpl</B> Class Template</A>. It uses an older set of DMO base classes, which the <B>IMediaObjectImpl</B> class is designed to replace.</P>
+
+<P>The <B>IMediaObjectImpl</B> class offers the following improvements:
+
+<UL type=disc>
+	<LI>Implements better parameter checking.</LI>
+
+	<LI>Enforces a stricter calling sequence.</LI>
+
+	<LI>Provides a simpler model for initializing streaming resources in the <A HREF="imediaobjectallocatestreamingresources.htm"><B>IMediaObject::AllocateStreamingResources</B></A> methods.</LI>
+</UL>
+
+</BODY>
+</HTML>

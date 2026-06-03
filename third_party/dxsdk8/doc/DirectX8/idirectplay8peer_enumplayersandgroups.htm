@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Peer::EnumPlayersAndGroups</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8peer_enumplayersandgroups_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="EnumPlayersAndGroups (IDirectPlay8Peer) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8peer_enumplayersandgroups_dplay"></A>IDirectPlay8Peer::EnumPlayersAndGroups</H1>
+
+<P>Retrieves a list of all the player and/or group identifiers for the session.</P>
+
+<PRE class=syntax><B>HRESULT EnumPlayersAndGroups(
+DPNID *const</B> <I>prgdpnid</I>,
+<B>DWORD *const</B> <I>pcdpnid</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>prgdpnid</I></DT>
+
+<DD>[out] Pointer to an array that will be filled with the session's group and/or player identifiers.</DD>
+
+<DT><I>pcdpnid</I></DT>
+
+<DD>[in] Pointer to a variable of type <B>DWORD</B> that specifies the number of identifiers that can be contained in the buffer pointed to by <I>prgdpnid</I>. If the buffer is too small, this method returns DPNERR_BUFFERTOOSMALL and this parameter contains the number of entries that are required.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Flag that describes enumeration behavior. You can set one or both of the following flags. 
+
+<DL>
+<DT>DPNENUM_PLAYERS</DT>
+
+<DD>Return a list of player identifiers.</DD>
+
+<DT>DPNENUM_GROUPS</DT>
+
+<DD>Return a list of group identifiers.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_buffertoosmall_dplay">DPNERR_BUFFERTOOSMALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Because group and player information changes frequently, the required buffer size returned may change between subsequent calls. Check and reallocate the buffer until the method succeeds.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

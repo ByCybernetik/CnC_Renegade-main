@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICaptureGraphBuilder::RenderStream</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icapturegraphbuilderrenderstream"></A><SUP></SUP>ICaptureGraphBuilder::RenderStream</H3>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;The <B>ICaptureGraphBuilder </B>interface is deprecated.</P>
+
+<P>Connects a source filter's pin, of an optionally specified category, to the rendering filter, and optionally through another filter. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT RenderStream(
+</B>    <B>const</B> <B>GUID</B> <I>*pCategory</I><B>,</B>
+    <B>IUnknown</B> <I>*pSource</I><B>,</B>
+    <B>IBaseFilter</B> <I>*pfCompressor</I><B>,</B>
+    <B>IBaseFilter</B> <I>*pfRenderer</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pCategory </I></P>
+
+<P class=indent>[in] Pointer to a GUID specifying which output pin of the source filter to connect. See <A HREF="pinpropertyset.htm">Pin Property Set</A> for a list of all pin categories. NULL indicates render the only output pin, regardless of category. </P>
+
+<P class=dt><I>pSource </I></P>
+
+<P class=indent>[in] Pointer to an <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> or an <A HREF="ipininterface.htm"><B>IPin</B></A> interface representing either the source filter or an output pin. Source filters are typically a file source filter, such as an AVI file source filter or a capture filter. </P>
+
+<P class=dt>pfCompressor </P>
+
+<P class=indent>[in] Pointer to an <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface representing the optional compression filter. </P>
+
+<P class=dt><I>pfRenderer </I></P>
+
+<P class=indent>[in] Pointer to an <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A> interface representing the renderer. You can use the <I>ppf</I> (multiplexer) parameter from <A HREF="icapturegraphbuildersetoutputfilename.htm"><B>ICaptureGraphBuilder::SetOutputFileName</B></A> to supply this value. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns VFW_S_NOPREVIEWPIN if the capture filter has a capture pin but no preview pin, and you call <B>RenderStream</B> with the <I>&amp;PIN_CATEGORY_PREVIEW</I> category on the capture pin. In this case, <B>RenderStream</B> will render the preview pin of the <A HREF="smartteefilter.htm">Smart Tee</A> filter. For more information, see Remarks. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If you specify a non-NULL <A HREF="pinpropertyset.htm">Pin Property Set</A> GUID for <I>pCategory</I> and a capture filter for <I>pSource</I>, this method instantiates and connects additional required upstream filters, such as TV tuners and crossbars. It then renders the capture pin of <I>pSource</I>. </P>
+
+<P>If <I>pSource</I> is a pin, then specify NULL for <I>pCategory</I> and this method renders the stream from that pin. </P>
+
+<P>If the source filter has only one output pin, specify NULL for <I>pCategory</I>. </P>
+
+<P><I>pSource</I>, <I>pfCompressor</I>, and <I>pfRenderer</I> filters given as parameters must be present in the graph before this method is called. </P>
+
+<P>If you are building a capture graph that is using WDM capture filters, this method will build all necessary upstream filters as well as the downstream filters. </P>
+
+<P>Some capture filters that work with new WDM VPE (Video Port Extension) video capture hardware have VIDEO PORT pins instead of PREVIEW pins meant for previewing. These VIDEO PORT pins do not connect directly to a video renderer, but instead to a special filter called the <A HREF="overlaymixerfilter.htm">Overlay Mixer</A>. Your application does not need to worry about this. All you have to do is call <B>RenderStream</B> with PIN_CATEGORY_PREVIEW and the capture graph builder will correctly render the VIDEO PORT pin through an overlay mixer if that is what is necessary. </P>
+
+<P>When you render a capture or preview pin of a video capture filter (using <B>RenderStream</B> with the PIN_CATEGORY_CAPTURE or PIN_CATEGORY_PREVIEW category) and the capture filter has a capture pin but no preview pin, the <A HREF="smartteefilter.htm">Smart Tee</A> filter will be used automatically to allow simultaneous capture and preview. For example, calling <B>RenderStream</B> with the PIN_CATEGORY_CAPTURE category will actually connect a Smart Tee filter to the capture pin of the filter, and then render the capture pin of the Smart Tee. If you then call <B>RenderStream</B> with the PIN_CATEGORY_PREVIEW category on the capture pin, it will actually render the preview pin of the Smart Tee. If calling <B>RenderStream</B> with PIN_CATEGORY_PREVIEW results in using the capture pin and a Smart Tee filter, <B>RenderStream</B> will return VFW_S_NOPREVIEWPIN to indicate this. Thus, if <A HREF="icapturegraphbuilderfindinterface.htm"><B>FindInterface</B></A> fails to find a preview interface, you may need to call <B>FindInterface</B> with the PIN_CATEGORY_PREVIEW category and with the PIN_CATEGORY_CAPTURE category, because the preview interface can be found by looking downstream of the capture pin of the capture filter. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="icapturegraphbuilderinterface.htm"><B>ICaptureGraphBuilder</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

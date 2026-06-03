@@ -1,0 +1,953 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Filter Graph Markup Language (XGR)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="filtergraphmarkuplanguagexgr"></A><SUP></SUP>Filter Graph Markup Language (XGR)</H1>
+
+<P>The XML interface for the DirectShow Graph Builder provides a new persistence format for DirectShow graphs. This format is intended for debugging purposes only to allow a human-readable form of graph persistence; it is not intended for use in applications.</P>
+
+<P>To save a graph in XGR format from GraphEdit, choose <B>Save As XML</B> from the <B>File</B> menu.</P>
+
+
+
+<H3><A NAME="geformatscontents"></A>Contents:</H3>
+
+<UL type=disc>
+	<LI><A HREF="#fgmlrulesandconventions">FGML Rules and Conventions</A> </LI>
+
+	<LI><A HREF="#namingconflicts">Naming Conflicts</A> </LI>
+
+	<LI><A HREF="#xmltagsforxgr">XML Tags for XGR</A> 
+<UL type=disc>
+	<LI><A HREF="#graphelement">GRAPH</A> </LI>
+
+	<LI><A HREF="#filterelement">FILTER</A> </LI>
+
+	<LI><A HREF="#paramelement2">PARAM</A> </LI>
+
+	<LI><A HREF="#connectelement">CONNECT</A> </LI>
+
+	<LI><A HREF="#renderelement">RENDER</A> </LI>
+
+	<LI><A HREF="#filesourceelement">FILESOURCE</A> </LI>
+
+	<LI><A HREF="#includeelement">INCLUDE</A> </LI>
+
+	<LI><A HREF="#videocompresselement">VIDEOCOMPRESS</A> </LI>
+
+	<LI><A HREF="#audiocompresselement">AUDIOCOMPRESS</A> </LI>
+
+	<LI><A HREF="#subgraphelement">SUBGRAPH</A> </LI>
+
+	<LI><A HREF="#fragmentelement">FRAGMENT</A> </LI>
+</UL>
+</LI>
+
+	<LI><A HREF="#fgmlschema">FGML Schema</A> </LI>
+</UL>
+
+
+
+<H3><A NAME="fgmlrulesandconventions"></A>FGML Rules and Conventions</H3>
+
+<P>The default file extension of an FGML file is .XGR. In this document, XGR and FGML are using as synonyms.</P>
+
+<P>FGML follows the XML 1.0 standard for file formatting, tokenization and parsing. </P>
+
+<P>In addition, the following rules are added to deal with issues specific to DirectShow filter graphs:</P>
+
+
+
+<P class=blue><B><A NAME="namingconflicts"></A>Naming Conflicts</B></P>
+
+<P>Each filter and pin definition in the XGR file should define a unique identifier. If this is not the case, then the XGR reader resolves conflicts automatically. As the XGR file is read, filters are instantiated and pins are named as specified in the document. If the case of a conflict, the second filter or pin attempting to use that name will be given a different name. This name will be based on the requested name with a suffix added for uniqueness. Note that the XGR reader will not inform the client code of any such renames which occur, so it will be the responsibility of the client to ensure that they refer to the objects using the correct name after the XGR file is loaded. </P>
+
+<P>In order to avoid naming conflicts, scoping operators have been added to the XGR specifications. These are defined using the &lt;SUBGRAPH&gt; tag. All filters defined within the subgraph can be referred to using the compound name of "subgraph_name.child_filter_name". While the current release of DirectShow does not support subgraphs natively, this may change in future releases. The same naming conventions will apply with native DirectShow subgraphs, with the '.' operator becoming a means of separating the containing subgraph filter from the child filter names.</P>
+
+
+
+<H3><A NAME="xmltagsforxgr"></A>XML Tags for XGR</H3>
+
+
+
+<P class=blue><B><A NAME="graphelement"></A>GRAPH Element</B></P>
+
+<P>The <B>GRAPH</B> element is a root element of the graph builder document. It has no defined parameters. GRAPH tags cannot be nested in an XGR file. </P>
+
+<P class=blue><B>Syntax:</B></P>
+
+<PRE class=syntax><CODE>&lt;GRAPH version="{number} &gt;
+...
+&lt;/GRAPH&gt;
+</CODE></PRE>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=33%>Attribute </TD>
+<TD width=33%>Required</TD>
+<TD width=34%>Description </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>version</TD>
+<TD width=33%>N</TD>
+<TD width=34%>Specifies the version of the XGR file specification to which this file conforms. This defaults to a value of "1", which is currently the only valid version.</TD>
+</TR>
+</TABLE><BR>
+
+<P>Related tags</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>Parent Elements </TD>
+<TD width=50%>Child Elements </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>None</TD>
+<TD width=50%>FILTER</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>&nbsp;</TD>
+<TD width=50%>CONNECT</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>&nbsp;</TD>
+<TD width=50%>SUBGRAPH</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example</B></P>
+
+<P>&lt;GRAPH&gt;</P>
+
+<P>&lt;FILTER id="videocompress" clsid="{…}" /&gt;</P>
+
+<P>&lt;/GRAPH&gt;</P>
+
+
+
+<P class=blue><B><A NAME="filterelement"></A>FILTER Element</B></P>
+
+<P class=blue><B>Description</B></P>
+
+<P>The FILTER element is used to define a filter in the graph. The graph builder will use the information defined in this element to select the appropriate filter and creates it. The element also defines the properties that are set on the filter. You must specify one of the 'category' or 'clsid' attributes, but not both of them, in order for the FILTER element to be valid. If both are specified, the 'clsid' will be used and the 'category' and 'instance' attributes will be ignored.</P>
+
+<P class=blue><B>Syntax:</B></P>
+
+<PRE class=syntax><CODE>&lt;FILTER
+id="filter_name"
+clsid="{GUID}"
+category="category_name"
+instance="instance name"
+/&gt;
+</CODE></PRE>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Attribute </B></TD>
+<TD class=blue width=33%><B>Required</B></TD>
+<TD class=blue width=34%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>id</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Specifies the name of the filter instance in the graph</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>clsid</TD>
+<TD width=33%>N</TD>
+<TD width=34%>Specifies the class id for the filter. Graph builder uses this to create an instance of the filter. If clsid is specified then the category and instance attributes cannot be used.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>category</TD>
+<TD width=33%>N</TD>
+<TD width=34%>Specifies the category of the filter for the graph builder. The graph builder uses this to find the filter. If no 'instance' is specified then the default filter from this category is instantiated. If clsid is specified this attribute is ignored.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>instance</TD>
+<TD width=33%>N</TD>
+<TD width=34%>When a category is specified, the 'Instance' attribute is used to specify which filter in that category is to be instantiated. If clsid is specified this attribute is ignored.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parent Elements </B></TD>
+<TD class=blue width=50%><B>Child Elements </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GRAPH</TD>
+<TD width=50%>PARAM</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example</B></P>
+
+<P>&lt;FILTER id="asfmux" clsid="{….}&nbsp; /&gt;</P>
+
+<P>&lt;FILTER id="capture" category="{Video Capture Sources}" instance="winnov" /&gt;</P>
+
+<P>&lt;FILTER id="videocompress" clsid="{…}"&gt;</P>
+
+<P>&lt;PARAM name="bitrate" value="24000" /&gt;</P>
+
+<P>&lt;/FILTER&gt;</P>
+
+
+
+<P class=blue><B><A NAME="paramelement2"></A>PARAM Element</B></P>
+
+<P class=blue><B>Description</B></P>
+
+<P>The PARAM element defines a generic way of setting the properties on the filter. It defines a name/value pair that is passed to the filter. The name/value pairs are defined as attributes to PARAM element.</P>
+
+<P class=blue><B>Syntax:</B></P>
+
+<PRE class=syntax><CODE>&lt;PARAM name="fps" value="15" /&gt;
+</CODE></PRE>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Attribute </B></TD>
+<TD class=blue width=33%><B>Required</B></TD>
+<TD class=blue width=34%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Name</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Specifies the name property</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Value</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Specifies the value of the property</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parent Elements </B></TD>
+<TD class=blue width=50%><B>Child Elements </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>FILTER</TD>
+<TD width=50%>None</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example</B></P>
+
+<P>&lt;FILTER id="videocompress" clsid="{…}"&gt;</P>
+
+<P>&lt;PARAM name="bitrate" value="24000" /&gt;</P>
+
+<P>&lt;PARAM name="fps" value="15" /&gt;</P>
+
+<P>&lt;/FILTER&gt;</P>
+
+
+
+<P class=blue><B><A NAME="connectelement"></A>CONNECT Element</B></P>
+
+<P class=blue><B>Description</B></P>
+
+<P>The CONNECT Element is used to define a connection between two filters. If the pin to be used is not specified, CONNECT will look for unconnected pins in the correct direction on the filter and choose one of them. The pin chosen in this case is not guaranteed to be the same on subsequent instantiations of the graph from XGR, so if you require a certain pin it must be fully specified. </P>
+
+<P class=blue><B>Syntax:</B></P>
+
+<PRE class=syntax><CODE>&lt;CONNECT 
+src="src_filter_name"
+srcpin="src_pin_name"
+dest="dest_filter_name"
+destpin="dest_pin_name"
+CONNECT/&gt;
+</CODE></PRE>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Attribute </B></TD>
+<TD class=blue width=33%><B>Required</B></TD>
+<TD class=blue width=34%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>src</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Fully qualified name of the filter to be used as the data source for the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>srcpin</TD>
+<TD width=33%>N</TD>
+<TD width=34%>Name of the specific pin from the data source to connect to.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>dest</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Fully qualified name of the filter to be used as the data sink for the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>destpin</TD>
+<TD width=33%>N</TD>
+<TD width=34%>Name of the specific pin from the data sink to connect to.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parent Elements </B></TD>
+<TD class=blue width=50%><B>Child Elements </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GRAPH</TD>
+<TD width=50%>None</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example</B></P>
+
+<P>&lt;CONNECT src="vidcap.video" srcpin='pin1' dest='renderer' destpin='pin3' /&gt;</P>
+
+
+
+<P class=blue><B><A NAME="renderelement"></A>RENDER Element</B></P>
+
+<P class=blue><B>Description</B></P>
+
+<P>The RENDER element informs the graph builder that the specified filter and pin should be rendered.</P>
+
+<P class=blue><B>Syntax:</B></P>
+
+<PRE class=syntax><CODE>&lt;RENDER id="filter_name" pin="pin_name /&gt;
+</CODE></PRE>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Attribute </B></TD>
+<TD class=blue width=33%><B>Required</B></TD>
+<TD class=blue width=34%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Id</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Name of the filter to use for rendering</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>pin</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Name of the pin to use.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parent Elements </B></TD>
+<TD class=blue width=50%><B>Child Elements </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GRAPH</TD>
+<TD width=50%>None</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example</B></P>
+
+<P>&lt;FILTER id="waveout" clsid="{….}&nbsp; /&gt;</P>
+
+<P>&lt;RENDER id="waveout"&gt;</P>
+
+
+
+<P class=blue><B><A NAME="filesourceelement"></A>FILESOURCE Element</B></P>
+
+<P class=blue><B>Description</B></P>
+
+<P>The FILESOURCE element specifies a URL from which a file is to be played. Based on the media type of this URL a source filter with the given id will be instantiated.</P>
+
+<P>ISSUE &#0150; Does this create a single filter or an input subgraph.</P>
+
+<P class=blue><B>Syntax:</B></P>
+
+<PRE class=syntax><CODE>&lt;FILESOURCE id="source_filter_name" url="file url" /&gt;
+</CODE></PRE>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Attribute </B></TD>
+<TD class=blue width=33%><B>Required</B></TD>
+<TD class=blue width=34%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>Id</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Name to be used for the instantiated source filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>url</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>URL which identifies the media file to be opened by the source filter.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parent Elements </B></TD>
+<TD class=blue width=50%><B>Child Elements </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GRAPH</TD>
+<TD width=50%>None</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example</B></P>
+
+<P>&lt;FILESOURCE id="ASF1" url="http://example.microsoft.com/" /&gt;</P>
+
+
+
+<P class=blue><B><A NAME="includeelement"></A>INCLUDE Element</B></P>
+
+<P class=blue><B>Description</B></P>
+
+<P>The INCLUDE element is used to include another XGR file or a FRAGMENT into the current XGR stream. This allows you to use code snippets from a common source to build a complicated graph from smaller pieces. Any file INCLUDED may not contain the GRAPH element since this breaks the rule against nesting GRAPH elements. If the "url" attribute is set than any "fragment" attributes are ignored, these attributes are mutually exclusive. If the specified url or fragment does not exist then the INCLUDE element is ignored.</P>
+
+<P class=blue><B>Syntax:</B></P>
+
+<PRE class=syntax><CODE>&lt; INCLUDE
+url="url_for_file"
+fragment="fragment_name"
+subgraph="subgraph_name"
+/&gt;
+</CODE></PRE>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Attribute </B></TD>
+<TD class=blue width=33%><B>Required</B></TD>
+<TD class=blue width=34%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>url</TD>
+<TD width=33%>N</TD>
+<TD width=34%>URL which points to the XGR file to be included into the graph. Must be specified if the fragment attribute is not set.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>fragment</TD>
+<TD width=33%>N</TD>
+<TD width=34%>Name of the XGR FRAGMENT element which is to be included. Must be specified if the url attribute is not set, ignored if url is set.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>subgraph</TD>
+<TD width=33%>N</TD>
+<TD width=34%>If a subgraph is specified, the file fragment is assumed to create a distinct subgraph in the graph. This is equivalent to wrapping the INCLUDE element in a SUBGRAPH element. If no subgraph attribute is used then the file is loaded into the default namespace.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parent Elements </B></TD>
+<TD class=blue width=50%><B>Child Elements </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GRAPH</TD>
+<TD width=50%>None</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example</B></P>
+
+<P>&lt;INCLUDE url="http://example.microsoft.com/" subgraph="capture"/&gt;</P>
+
+
+
+<P class=blue><B><A NAME="videocompresselement"></A>VIDEOCOMPRESS Element</B></P>
+
+<P class=blue><B>Description</B></P>
+
+<P>The VIDEOCOMPRESS element is used to instantiate a standard set of filters which take an input video stream in one format and convert it to the required output format. This is a shortcut method of instantiating the complete set of filters necessary to complete this task. If the pin to be used is not specified, the first available pin on the filter is used. The choice of which pin is used by default is not guaranteed to be the same on subsequent instantiations of the graph from XGR, so if you require a certain pin it must be fully specified.</P>
+
+<P class=blue><B>Syntax:</B></P>
+
+<PRE class=syntax><CODE>&lt; VIDEOCOMPRESS
+src="src_filter_name" 
+srcpin="src_filter_pin_name"
+dest="dest_filter"
+destpin="dest_filter_pin_name"
+width="{number}"
+size="{number}"
+codec="codec_name"
+datarate="{number}"
+keyframespacing="{number}"
+frametime="{number}"
+subgraph="subgraph_name"
+/&gt;
+</CODE></PRE>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Attribute </B></TD>
+<TD class=blue width=33%><B>Required</B></TD>
+<TD class=blue width=34%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>src</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Fully qualified name of the filter to be used as the data source for the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>srcpin</TD>
+<TD width=33%>N</TD>
+<TD width=34%>Name of the specific pin from the data source to connect to.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>dest</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Fully qualified name of the filter to be used as the data sink for the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>destpin</TD>
+<TD width=33%>N</TD>
+<TD width=34%>Name of the specific pin from the data sink to connect to.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>width</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Width, in pixels, of the output stream</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>height</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Height, in pixels, of the output stream</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>codec</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Codec to be used to do the video conversion</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>datarate</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>This is the datarate, in kb/sec, of the output stream</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>keyframespacing</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>This defines the keyframespacing</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>frametime</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>This defines the frametime</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>subgraph</TD>
+<TD width=33%>N</TD>
+<TD width=34%>If a subgraph is specified, the video compression filters are assumed to be in a distinct subgraph in the graph. This is equivalent to wrapping the VIDEOCOMPRESS element in a SUBGRAPH element. If no subgraph attribute is used then the file is loaded into the default namespace.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parent Elements </B></TD>
+<TD class=blue width=50%><B>Child Elements </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GRAPH</TD>
+<TD width=50%>None</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example</B></P>
+
+
+
+<P class=blue><B><A NAME="audiocompresselement"></A>AUDIOCOMPRESS Element</B></P>
+
+<P class=blue><B>Description</B></P>
+
+<P>The AUDIOCOMPRESS element is used to instantiate a standard set of filters which take an input audio stream in one format and convert it to the required output format. This is a shortcut method of instantiating the complete set of filters necessary to complete this task. If the pins to be used are not specified, the first available pin on the filter is used. The choice of which pin is used by default is not guaranteed to be the same on subsequent instantiations of the graph from XGR, so if you require a certain pin it must be fully specified.</P>
+
+<P class=blue><B>Syntax:</B></P>
+
+<PRE class=syntax><CODE>&lt; AUDIOCOMPRESS
+src="src_filter_name"
+srcpin="src_filter_pin_name"
+dest="dest_filter"
+destpin="dest_filter_pin_name"
+samplerate="{number}"
+sampledepth="{number}"
+channels="{number}"
+subgraph="subgraph_name"
+/&gt;
+</CODE></PRE>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Attribute </B></TD>
+<TD class=blue width=33%><B>Required</B></TD>
+<TD class=blue width=34%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>src</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Fully qualified name of the filter to be used as the data source for the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>srcpin</TD>
+<TD width=33%>N</TD>
+<TD width=34%>Name of the specific pin from the data source to connect to.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>dest</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Fully qualified name of the filter to be used as the data sink for the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>destpin</TD>
+<TD width=33%>N</TD>
+<TD width=34%>Name of the specific pin from the data sink to connect to.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>samplerate</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Sample rate, in k/s, of the output stream</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>sampledepth</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Sample size, in bits, of each audio sample</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>channels</TD>
+<TD width=33%>N</TD>
+<TD width=34%>Number of distinct audio channels in the output stream. If not specified, the default is "1".</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>subgraph</TD>
+<TD width=33%>N</TD>
+<TD width=34%>If a subgraph is specified, the video compression filters are assumed to be in a distinct subgraph in the graph. This is equivalent to wrapping the VIDEOCOMPRESS element in a SUBGRAPH element. If no subgraph attribute is used then the file is loaded into the default namespace.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parent Elements </B></TD>
+<TD class=blue width=50%><B>Child Elements </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GRAPH</TD>
+<TD width=50%>None</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example</B></P>
+
+
+
+<P class=blue><B><A NAME="subgraphelement"></A>SUBGRAPH Element</B></P>
+
+<P class=blue><B>Description</B></P>
+
+<P>The SUBGRAPH element is used create namespace and sectioning behaviors in the filter graph. All Filters defined within the SUBGRAPH element are now referred to with the subgraph name prefixed on to the name in the filter tag. For example, a filter named "Filter" in subgraph "SG1" is referred to by the name "SG1.Filter". </P>
+
+<P class=blue><B>Syntax:</B></P>
+
+<PRE class=syntax><CODE>&lt; SUBGRAPH name="subgraph_name"&gt; ... &lt;/SUBGRAPH&gt;
+</CODE></PRE>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Attribute </B></TD>
+<TD class=blue width=33%><B>Required</B></TD>
+<TD class=blue width=34%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>subgraph_name</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Name to be used for this subgraph.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parent Elements </B></TD>
+<TD class=blue width=50%><B>Child Elements </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GRAPH</TD>
+<TD width=50%>None</TD>
+</TR>
+</TABLE><BR>
+
+
+
+<P class=blue><B><A NAME="fragmentelement"></A>FRAGMENT Element</B></P>
+
+<P class=blue><B>Description</B></P>
+
+<P>The FRAGMENT element creates a reusable section of XGR code that can be included in numerous places in the graph. When the FRAGMENT element is encountered, all subsequent elements inside the tag are not added to the filter graph. When an INCLUDE tag that references this FRAGMENT is seen, the elements from the fragment are now inserted into the XGR stream as though they were located in the XGR file at the location of the INCLUDE element. You can INCLUDE a FRAGMENT any number of times in the XGR file. A FRAGMENT may contain any other element except GRAPH.</P>
+
+<P class=blue><B>Syntax:</B></P>
+
+<PRE class=syntax><CODE>&lt; FRAGMENT name="fragment_name"&gt;
+...
+&lt;/FRAGMENT&gt;
+</CODE></PRE>
+
+<TABLE border=0 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=33%><B>Attribute </B></TD>
+<TD class=blue width=33%><B>Required</B></TD>
+<TD class=blue width=34%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>fragment _name</TD>
+<TD width=33%>Y</TD>
+<TD width=34%>Name to be used for this fragment</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parent Elements </B></TD>
+<TD class=blue width=50%><B>Child Elements </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GRAPH</TD>
+<TD width=50%>None</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example</B></P>
+
+
+
+<H3><A NAME="fgmlschema"></A>FGML Schema</H3>
+
+<P>&lt;?xml version="1.0"?&gt;</P>
+
+<P>&lt;Schema xmlns="urn:schemas-microsoft-com:xml-data"</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; xmlns:dt="urn:schemas-microsoft-com:datatypes"&gt;</P>
+
+<P>&lt;!-- Define standard attribute types --&gt;</P>
+
+<P>&lt;AttributeType name="category" dt:type="string" /&gt;</P>
+
+<P>&lt;AttributeType name="clsid" dt:type="string" /&gt;</P>
+
+<P>&lt;AttributeType name="dest" dt:type="string" /&gt;</P>
+
+<P>&lt;AttributeType name="destpin" dt:type="string" /&gt;</P>
+
+<P>&lt;AttributeType name="id" dt:type="string" /&gt;</P>
+
+<P>&lt;AttributeType name="instance" dt:type="string" /&gt;</P>
+
+<P>&lt;AttributeType name="name" dt:type="string" /&gt;</P>
+
+<P>&lt;AttributeType name="pin" dt:type="string" /&gt;</P>
+
+<P>&lt;AttributeType name="src" dt:type="string" /&gt;</P>
+
+<P>&lt;AttributeType name="srcpin" dt:type="string" /&gt;</P>
+
+<P>&lt;AttributeType name="url" dt:type="string" /&gt;</P>
+
+<P>&lt;AttributeType name="value" dt:type="string" /&gt;</P>
+
+<P>&lt;!-- GRAPH element definition --&gt;</P>
+
+<P>&lt;ElementType name="GRAPH" content="eltOnly" model="closed" order="many"&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;!-- decide if a version attribute is required --&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;element type="FILTER" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;element type="CONNECT" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;element type="SUBGRAPH" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;element type="PARAM" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;element type="FILESOURCE" /&gt;</P>
+
+<P>&lt;/ElementType&gt;</P>
+
+<P>&lt;!-- FILTER element definition --&gt;</P>
+
+<P>&lt;ElementType name="FILTER" content="eltOnly" model="closed" order="many"&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="id" required="yes" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="clsid" required="no" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="category" required="no" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="instance" required="no" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;element type="PARAM" /&gt;</P>
+
+<P>&lt;/ElementType&gt;</P>
+
+<P>&lt;!-- PARAM element definition --&gt;</P>
+
+<P>&lt;ElementType name="PARAM" content="empty" model="closed" order="many"&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="name" required="yes" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="value" required="yes" /&gt;</P>
+
+<P>&lt;/ElementType&gt;</P>
+
+<P>&lt;!-- CONNECT element definition --&gt;</P>
+
+<P>&lt;ElementType name="CONNECT" content="empty" model="closed"&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="src" required="yes" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="srcpin" required="no" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="dest" required="yes" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="destpin" required="no" /&gt;</P>
+
+<P>&lt;/ElementType&gt;</P>
+
+<P>&lt;!-- RENDER element definition --&gt;</P>
+
+<P>&lt;ElementType name="RENDER" content="empty" model="closed"&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="id" required="yes" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="pin" required="yes" /&gt;</P>
+
+<P>&lt;/ElementType&gt;</P>
+
+<P>&lt;!-- FILESOURCE element definition --&gt;</P>
+
+<P>&lt;ElementType name="FILESOURCE" content="empty" model="closed"&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="id" required="yes" /&gt;</P>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp; &lt;attribute type="url" required="yes" /&gt;</P>
+
+<P>&lt;/ElementType&gt;</P>
+
+<P>&lt;!-- VIDEOCOMPRESS element definition --&gt;</P>
+
+<P>&lt;!-- AUDIOCOMPRESS element definition --&gt;</P>
+
+<P>&lt;!-- INCLUDE element definition --&gt;</P>
+
+<P>&lt;!-- FRAGMENT element definition --&gt;</P>
+
+<P>&lt;!-- SUBGRAPH element definition --&gt;</P>
+
+<P>&lt;/Schema&gt;</P>
+
+</BODY>
+</HTML>

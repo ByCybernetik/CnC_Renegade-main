@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectDrawMediaStream::GetFormat</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="idirectdrawmediastreamgetformat"></A><SUP></SUP>IDirectDrawMediaStream::GetFormat</H3>
+
+<P>Retrieves the current media stream's format and, optionally, its desired format. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetFormat(
+</B>    <B>DDSURFACEDESC</B> <I>*pDDSDCurrent</I><B>,</B>
+    <B>IDirectDrawPalette</B> <I>**ppDirectDrawPalette</I><B>,</B>
+    <B>DDSURFACEDESC</B> <I>*pDDSDDesired</I><B>,</B>
+    <B>DWORD</B> <I>*pdwFlags</I>
+    <B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pDDSDCurrent </I></P>
+
+<P class=indent>[out] Pointer to a DirectDraw surface description that will contain the current media stream's format. </P>
+
+<P class=dt><I>ppDirectDrawPalette </I></P>
+
+<P class=indent>[out] Address of a pointer to an <B>IDirectDrawPalette</B> interface if one exists. </P>
+
+<P class=dt><I>pDDSDDesired </I></P>
+
+<P class=indent>[out] Pointer to a DirectDraw surface description that will contain the current media stream's desired format. </P>
+
+<P class=dt><I>pdwFlags </I></P>
+
+<P class=indent>[out] Pointer to the flags set in a <B>DDSURFACEDESC</B> structure. Fields of interest include: </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Field</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDSD_CAPS </TD>
+<TD width=50%>Indicates that the surface capability member of the structure is valid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDSD_HEIGHT </TD>
+<TD width=50%>Indicates that the height member of the structure is valid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDSD_PIXELFORMAT </TD>
+<TD width=50%>Indicates that the pixel format member of the structure is valid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DDSD_WIDTH </TD>
+<TD width=50%>Indicates that the width member of the structure is valid. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the following values. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Return code</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>DDERR_INVALIDPARAMS </TD>
+<TD width=51%>One of the DirectDraw surface parameters is invalid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER </TD>
+<TD width=51%>One or more of the required parameters is invalid. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK </TD>
+<TD width=51%>Success. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>After you call this method, you can either conform to the current format or attempt to change the format by calling the <A HREF="idirectdrawmediastreamsetformat.htm"><B>IDirectDrawMediaStream::SetFormat</B></A> method. </P>
+
+<P>All of this method's parameters are optional; set any of them to NULL to indicate that you don't want to retrieve that information. </P>
+
+<P>To perform a progressive render, create a single sample and repeatedly use that sample for successive frames of video. Video decompressors use this technique to do partial updates to the previous frame. </P>
+
+<P>You must initialize the <B>dwSize</B> member of the <B>DDSURFACEDESC</B> structure before calling this method. </P>
+
+<P>The DDSD_CAPS flag will return one of the values listed in the <B>DDSCAPS</B> structure or DDSCAPS_DATAEXCHANGE, which is defined as DDSCAPS_SYSTEMMEMORY|DDSCAPS_VIDEOMEMORY in Ddrawex.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="idirectdrawmediastreaminterface.htm"><B>IDirectDrawMediaStream</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

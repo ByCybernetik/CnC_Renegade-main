@@ -1,0 +1,1 @@
+../../../WWMath/vehiclecurve.h

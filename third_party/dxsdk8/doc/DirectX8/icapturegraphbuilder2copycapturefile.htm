@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICaptureGraphBuilder2::CopyCaptureFile</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icapturegraphbuilder2copycapturefile"></A><SUP></SUP>ICaptureGraphBuilder2::CopyCaptureFile</H3>
+
+<P>The <B>CopyCaptureFile</B> method copies the valid media data from a capture file.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT CopyCaptureFile(
+</B>  <B>LPOLESTR</B> <I>lpwstrOld</I><B>,</B>
+  <B>LPOLESTR</B> <I>lpwstrNew</I><B>,</B>
+  <B>int</B> <I>fAllowEscAbort</I><B>,</B>
+  <B>IAMCopyCaptureFileProgress</B> <B>*</B><I>pCallback</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>lpwstrOld</I></P>
+
+<P class=indent>[in] Pointer to a wide-character string that contains the source file name.</P>
+
+<P class=dt><I>lpwstrNew</I></P>
+
+<P class=indent>[in] Pointer to a wide-character string that contains the destination file name. Valid data is copied to this file.</P>
+
+<P class=dt><I>fAllowEscAbort</I></P>
+
+<P class=indent>[in] Boolean value that specifies whether pressing the ESC key cancels the copy operation. If the value is TRUE and the user presses the ESC key, the operation halts. If the value is FALSE, the method ignores the ESC key.</P>
+
+<P class=dt><I>pCallback</I></P>
+
+<P class=indent>[in] Pointer to an <A HREF="iamcopycapturefileprogressinterface.htm"><B>IAMCopyCaptureFileProgress</B></A> interface to display progress information, or NULL. See Remarks for more information.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Return code</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_FALSE</TD>
+<TD width=51%>User canceled the operation before it completed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_FAIL</TD>
+<TD width=51%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_INVALIDARG</TD>
+<TD width=51%>Could not open the source file or destination file.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_OUTOFMEMORY</TD>
+<TD width=51%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Typically, you will first capture to a large preallocated file. This method copies just the valid data to a new file. As a result, the new file can be much smaller than the original file.</P>
+
+<P>The source and destination files must be AVI files. Other file types are not supported.</P>
+
+<P>To display the progress of the copy operation, implement the <A HREF="iamcopycapturefileprogressinterface.htm"><B>IAMCopyCaptureFileProgress</B></A> interface and pass a pointer to the interface in the <I>pCallback</I> parameter. If <I>pCallback</I> is non-NULL, this method periodically calls the <A HREF="iamcopycapturefileprogressprogress.htm"><B>IAMCopyCaptureFileProgress::Progress</B></A> method with an integer between 0 and 100 that specifies the percentage complete.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="icapturegraphbuilder2interface.htm"><B>ICaptureGraphBuilder2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

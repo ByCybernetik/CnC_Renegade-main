@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Untransformed and Unlit Vertices</TITLE>
+<META NAME="MS-HAID" CONTENT="untransformed_and_unlit_vertices_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="untransformed_and_unlit_vertices_graphics"></A>Untransformed and Unlit Vertices</H3>
+
+<devlang value="cpp">
+<P>The presence of the D3DFVF_XYZ, or any D3DFVF_XYZB<I>n</I> flag, and D3DFVF_NORMAL flags in the vertex description that you pass to rendering methods identifies the untransformed and unlit vertex type. By using untransformed and unlit vertices, your application effectively requests that Microsoft&reg; Direct3D&reg; perform all transformation and lighting operations using its internal algorithms. You can disable the Direct3D lighting engine for the primitives being rendered by setting the <A HREF="../../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_lighting_graphics">D3DRS_LIGHTING</A> render state to FALSE.</P>
+</devlang>
+
+<P>Many applications use this vertex type, as it frees them from implementing their own transformation and lighting engines. However, because the system is making calculations for you, it requires that you provide a certain amount of information with each vertex.</P>
+
+<UL>
+	<LI>You are required to specify vertices in untransformed <A HREF="../../../../../../Glossary/m.htm#model_coordinates_glos" CLASS="POPUP">model coordinates</A>. The system then applies world, view, and projection transformations to the model coordinates to position them in your scene and determine their final locations on the screen.</LI>
+
+	<LI>You can include a vertex normal for more realistic lighting effects. Vertices lit by the system that don't include a vertex normal will use a dot product of 0 in all lighting calculations. These vertices are assumed to receive no incident light. The system uses the vertex normal, along with the current material, in its lighting calculations. For details, see <A HREF="../../Coordinates/facevertexnormalvectors.htm">Face and Vertex Normal Vectors</A>, <A HREF="../../../LightsAndMaterials/lightsandmaterials.htm">Lights and Materials</A>.</LI>
+</UL>
+
+<devlang value="cpp">
+<P>Other than these requirements, you have the flexibility to use or disregard the other vertex components. For example, you can include a diffuse or specular color with your untransformed vertices. This was not possible before Microsoft DirectX&reg; 6.0. Including individual colors for each vertex makes it possible to achieve shading effects that are more subtle and flexible than lighting calculations that use only the material color. Keep in mind that you must enable per-vertex color through the <A HREF="../../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_colorvertex_graphics">D3DRS_COLORVERTEX</A> render state. Untransformed, unlit vertices can also include up to eight sets of texture coordinates. </P>
+</devlang>
+
+<P>When you define your own vertex format, remember which vertex components your application needs, and make sure they appear in the required order by declaring a properly ordered structure. The following code example declares a valid vertex format structure that includes a position, a vertex normal, a diffuse color, and two sets of texture coordinates.</P>
+
+<devlang value="cpp">
+<PRE>//
+// The vertex format description for this vertex would be:
+// (D3DFVF_XYZ | D3DFVF_NORMAL |  D3DFVF_DIFFUSE | D3DFVF_TEX2)
+//
+typedef struct _UNLITVERTEX
+{
+    float x, y, z;     // position
+    float nx, ny, nz;  // normal
+    DWORD Diffuse;     // diffuse color
+    float tu1, tv1;    // texture coordinates
+    float tu2, tv2;
+  tv2;
+} UNLITVERTEX, *LPUNLITVERTEX; 
+</PRE>
+</devlang>
+
+ 
+
+<P>The vertex description for the preceding structure is a combination of the D3DFVF_XYZ, D3DFVF_NORMAL, D3DFVF_DIFFUSE, and D3DFVF_TEX2 flexible vertex format flags. </P>
+
+<P>For more information, see <A HREF="vformats.htm">Vertex Formats</A>.</P>
+
+</BODY>
+</HTML>

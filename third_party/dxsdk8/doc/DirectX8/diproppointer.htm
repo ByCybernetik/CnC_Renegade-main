@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIPROPPOINTER</TITLE>
+<META NAME="MS-HAID" CONTENT="diproppointer_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="diproppointer_dinput"></A>DIPROPPOINTER</H1>
+
+<P>Used in setting and retrieving data values of type UINT_PTR. This is typically a value associated with an application-specific action associated with a device object in an action map, but can also be a function pointer. </P>
+
+<PRE class=syntax>typedef struct DIPROPPOINTER {
+    DIPROPHEADER diph;
+    UINT_PTR     uData;
+} DIPROPPOINTER, *LPDIPROPPOINTER;
+
+typedef const DIPROPPOINTER *LPCDIPROPPOINTER;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>diph</B></DT>
+
+<DD><A HREF="dipropheader.htm"><B>DIPROPHEADER</B></A> structure that must be initialized as follows: 
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=25%>Member </TH>
+<TH align=left width=75%>Value </TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%><B>dwSize</B> </TD>
+<TD width=75%><B>sizeof</B>(<B>DIPROPPOINTER</B>) </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%><B>dwHeaderSize</B> </TD>
+<TD width=75%><B>sizeof</B>(<B>DIPROPHEADER</B>) </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%><B>dwObj</B> </TD>
+<TD width=75%>If the <B>dwHow</B> member is DIPH_DEVICE, this member must be 0.
+<P>If the <B>dwHow</B> member is DIPH_BYID, this member must be the identifier for the object whose property setting is to be set or retrieved. </P>
+
+<P>If the <B>dwHow</B> member is DIPH_BYOFFSET, this member must be a data format offset for the object whose property setting is to be set or retrieved. For example, if the <I>c_dfDIMouse</I> data format is selected, it must be one of the DIMOFS_* values.</P>
+
+<P>If the <B>dwHow</B> member is DIPH_BYUSAGE, the device must be a Human Interface Device (<A HREF="../../../Glossary/h.htm#hid_glos">HID</A>). The device object will be identified by the HID usage page and usage values in packed form. </P>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=25%><B>dwHow</B> </TD>
+<TD width=75%>Specifies how the <B>dwObj</B> member should be interpreted. See the preceding description of the <B>dwObj</B> member for details. </TD>
+</TR>
+</TABLE>
+</DD>
+
+<DT><B>uData</B></DT>
+
+<DD>Application-defined value of type UINT_PTR, which represents the uAppData value (from an action map) that is associated with a device control.</DD>
+</DL>
+
+</BODY>
+</HTML>

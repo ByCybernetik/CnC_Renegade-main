@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Supplying a Full-Screen Renderer Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="supplyingafullscreenrendererfilter"></A><SUP></SUP>Supplying a Full-Screen Renderer Filter</H3>
+
+<P>If neither of the previous options were successful, then the PID finds the first available filter in the filter graph that supports an <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interface, and assumes that it is the current video renderer filter. </P>
+
+<P>If no filters that support <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> are available, the call to change to full-screen mode will return VFW_E_NO_FULLSCREEN. When asked to change into full-screen mode, the PID asks the current renderer if it can support full-screen mode efficiently. If so, no graph changes are made. If not, the PID stops the filter graph (if it is not already stopped), disconnects the current renderer, reconnects the DirectShow full-screen renderer in its place, and restores the original filter graph when it's done. When switching out of full-screen mode, the opposite occurs. That is, the full-screen renderer is disconnected and the original filter is reconnected. The state of the filter graph is likewise restored. The full-screen renderer is a specialized renderer that uses the display changing capabilities provided by Microsoft® DirectDraw®. For example, it might switch the full-screen display 320 × 240 when it might have been in, for example, 1024 × 768. By switching to lower resolution modes, it can cheaply implement full-screen rendering without having to stretch images. </P>
+
+<P>The full-screen renderer currently implements 320 × 200 × 8/16 bits per pixel, 320 × 240 × 8/16, 640 × 400 × 8/16, 640 × 400 × 8/16, 640 × 480 × 8/16, 800 × 600 × 8/16, 1024 × 768 × 8/16, 1152 × 864 × 8/16, and 1280 × 1024 × 8/16 display modes. The Mode X renderer supports the <A HREF="ifullscreenvideointerface.htm"><B>IFullScreenVideo</B></A> interface. When the Mode X renderer is connected, it loads the display modes DirectDraw has made available. The number of modes available can be obtained through <A HREF="ifullscreenvideocountmodes.htm"><B>IFullScreenVideo::CountModes</B></A>. Information on each mode is available by calling <A HREF="ifullscreenvideogetmodeinfo.htm"><B>IFullScreenVideo::GetModeInfo</B></A> and <A HREF="ifullscreenvideoismodeavailable.htm"><B>IFullScreenVideo::IsModeAvailable</B></A>. An application can enable and disable any modes by calling the SetEnabled flag with OATRUE or OAFALSE. The current value can be queried for with <A HREF="ifullscreenvideoismodeenabled.htm"><B>IFullScreenVideo::IsModeEnabled</B></A>. </P>
+
+<P>Another way to set the modes enabled is to use the clip loss factor. This defines the amount of video that can be lost when deciding which display mode to use. Assuming the decoder cannot compress the video, then playing, for example, an MPEG file that is 352 × 288 pixels into a 320 × 200 display will lose over 40 percent of the image. The clip loss factor specifies the upper range of clipping loss that is permissible. To allow typical MPEG video to be played in 320 × 200 it defaults to 50 percent. You can set the clip loss factor with <A HREF="ifullscreenvideosetclipfactor.htm"><B>IFullScreenVideo::SetClipFactor</B></A>. </P>
+
+</BODY>
+</HTML>

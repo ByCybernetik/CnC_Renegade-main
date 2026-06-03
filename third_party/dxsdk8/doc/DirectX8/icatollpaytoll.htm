@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICAToll::PayToll</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icatollpaytoll"></A><SUP></SUP>ICAToll::PayToll</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The <B>PayToll</B> method initiates payment of the toll.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>HRESULT PayToll();
+</CODE></B></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P>This method takes no parameters.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_FALSE</TD>
+<TD width=50%>Payment was not completed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method starts the process of paying the toll. Depending on the implementation, the toll might require further interaction with the user, or some other kind of verification. Examples might include accessing a credit card account, or requesting the user to enter a password. </P>
+
+<P>If payment is not completed, the method returns S_FALSE or an error code.</P>
+
+<P>Successful payment has the following effects:
+
+<UL type=disc>
+	<LI>The toll is removed from the owning object’s toll collection.</LI>
+
+	<LI>The toll is copied to the Conditional Access (CA) Manager’s paid toll collection. (If the toll is non-refundable, this step is optional but recommended.)</LI>
+
+	<LI>The toll’s <A HREF="icatollget_tolledobject.htm"><B>ICAToll::get_TolledObject</B></A> method returns NULL.</LI>
+</UL>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A> </LI>
+
+	<LI><A HREF="icatollinterface.htm"><B>ICAToll</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicSegment8::SetLoopPoints</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicsegment8_setlooppoints_dxaudio"></A><SUP></SUP>IDirectMusicSegment8::SetLoopPoints</H3>
+
+<P>The <B>SetLoopPoints </B>method sets the start and end points of the part of the segment that repeats. It repeats the number of times set by the <A HREF="_dx_idirectmusicsegment8_setrepeats_dxaudio.htm"><B>IDirectMusicSegment8::SetRepeats</B></A> method.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetLoopPoints(
+  MUSIC_TIME </B><I>mtStart</I><B>,</B>
+<B>  MUSIC_TIME </B><I>mtEnd</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>mtStart</I></P>
+
+<P class=indent>Point at which to begin the loop.</P>
+
+<P class=dt><I>mtEnd</I></P>
+
+<P class=indent>Point at which to end the loop. A value of 0 loops the entire segment.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return <A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_out_of_range_dxaudio">DMUS_E_OUT_OF_RANGE</A>.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When the segment is played, it plays from the segment start time until <I>mtEnd</I>, then loops to <I>mtStart</I>, plays the looped portion the number of times set by <B>IDirectMusicSegment8::SetRepeats</B>, and then plays to the end.</P>
+
+<P>The default values are set to loop the entire segment from beginning to end.</P>
+
+<P>The method fails if <I>mtStart</I> is greater than or equal to the length of the segment, or if <I>mtEnd</I> is greater than the length of the segment. If <I>mtEnd</I> is 0, <I>mtStart</I> must be 0, as well.</P>
+
+<P>This method does not affect any currently playing segment states created from this segment.</P>
+
+<P>The loop points of a cached segment persist even if the segment is released, and then reloaded. To ensure that a segment is not subsequently reloaded from the cache, call <A HREF="_dx_idirectmusicloader8_releaseobject_dxaudio.htm"><B>IDirectMusicLoader8::ReleaseObject</B></A> on it before releasing it. </P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicsegment8_getlooppoints_dxaudio.htm"><B>IDirectMusicSegment8::GetLoopPoints</B></A></LI>
+
+	<LI><A HREF="_dx_segment_timing_dxaudio.htm">Segment Timing</A></LI>
+</UL>
+
+</BODY>
+</HTML>

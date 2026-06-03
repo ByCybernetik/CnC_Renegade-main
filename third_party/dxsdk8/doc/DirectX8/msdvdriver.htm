@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MSDV Driver</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="msdvdriver"></A><SUP></SUP>MSDV Driver</H1>
+
+<P>MSDV is the Microsoft&reg; Windows&reg; Driver Model (WDM) driver for DV camcorders. It is exposed to applications as the <A HREF="wdmvideocapturefilter.htm">WDM Video Capture</A> filter. MSDV supports a subset of the interfaces described on the filter's reference page. If a DV camcorder is available on the user's system, it appears in both the "Video Capture Sources" category (CLSID_VideoInputDeviceCategory) and the "WDM Streaming Rendering Devices" category (AM_KSCATEGORY_RENDER). The friendly name is "Microsoft DV Camera and VCR." To add it to a filter graph, use the <A HREF="icreatedevenuminterface.htm"><B>ICreateDevEnum</B></A> interface. For more information, see <A HREF="enumeratingdevicesandfilters.htm">Enumerating Devices and Filters</A>.</P>
+
+<P>MSDV exposes the <A HREF="iamextdeviceinterface.htm"><B>IAMExtDevice</B></A>, <A HREF="iamexttransportinterface.htm"><B>IAMExtTransport</B></A>, and <A HREF="iamtimecodereaderinterface.htm"><B>IAMTimecodeReader</B></A> interfaces for controlling the camcorder. </P>
+
+<P>MSDV has two output pins. One output pin delivers interleaved audio-video data, and the other delivers video data without audio. MSDV also has an input pin, which transmits data from the computer to the camcorder. MSDV will not accept simultaneous input and output connections, because a camcorder cannot capture and transmit at the same time.</P>
+
+<P>MSDV provides full support for the SD-DV format. Currently, it supports the DVCPRO and DVCAM formats for capture, but not for transmitting back to the device.</P>
+
+<P>Some tips on using MSDV:
+
+<UL type=disc>
+	<LI>The <A HREF="igraphbuilderrender.htm"><B>IGraphBuilder::Render</B></A> method will not render an output pin on MSDV, because the Filter Graph Manager tries to connect the pin to MSDV's own input pin. Because MSDV rejects the connection, the method fails. Instead, use <A HREF="igraphbuilderconnect.htm"><B>IGraphBuilder::Connect</B></A> or <A HREF="icapturegraphbuilder2renderstream.htm"><B>ICaptureGraphBuilder2::RenderStream</B></A>.</LI>
+
+	<LI>When a filter graph contains MSDV, MSDV should supply the reference clock for the graph. As of DirectX 8.0, the Filter Graph Manager will automatically choose MSDV as the reference clock. With earlier versions, you should call the <A HREF="imediafiltersetsyncsource.htm"><B>IMediaFilter::SetSyncSource</B></A> method on the Filter Graph Manager. For more information about clocks, see <A HREF="timeandclocksindirectshow.htm">Time and Clocks in DirectShow</A>.</LI>
+
+	<LI>Depending on the device, some methods in <B>IAMExtDevice</B>, <B>IAMExtTransport</B>, and <B>IAMTimeCodeReader</B> might return WIN32 error codes instead of <B>HRESULT</B> values. Possible error codes include the following:</LI>
+</UL>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Error Code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ERROR_TIMEOUT </TD>
+<TD width=50%>An external device command has timed out.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ERROR_REQ_NOT_ACCEP</TD>
+<TD width=50%>The device did not accept this external device command.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ERROR_NOT_SUPPORTED </TD>
+<TD width=50%>The device does not support this external device command.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ERROR_REQUEST_ABORTED</TD>
+<TD width=50%>An external device command was aborted. Possbly the device was removed or a bus reset occurred.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="digitalvideoindirectshow.htm">Digital Video in DirectShow</A></LI>
+
+	<LI><A HREF="controllingadvcamcorder.htm">Controlling a DV Camcorder</A></LI>
+</UL>
+
+</BODY>
+</HTML>

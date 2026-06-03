@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicLoader8::SetSearchDirectory</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicloader8_setsearchdirectory_dxaudio"></A><SUP></SUP>IDirectMusicLoader8::SetSearchDirectory</H3>
+
+<P>The <B>SetSearchDirectory </B>method sets a search path for finding object files. The search path can be set for one object file type or for all files.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetSearchDirectory(
+  REFGUID </B><I>rguidClass</I><B>,</B>
+<B>  WCHAR* </B><I>pwszPath,</I>
+  <B>BOOL</B><I> fClear</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>rguidClass</I></P>
+
+<P class=indent>Reference to (C++) or address of (C) the identifier of the class of objects that the call pertains to. GUID_DirectMusicAllTypes specifies all objects. For a list of standard loadable classes, see <A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A>.</P>
+
+<P class=dt><I>pwszPath</I></P>
+
+<P class=indent>File path for directory. Must be a valid directory and must be less than MAX_PATH in length. The path, if not fully qualified, is relative to the current directory when <A HREF="_dx_idirectmusicloader8_scandirectory_dxaudio.htm"><B>IDirectMusicLoader8::ScanDirectory</B></A> is called. </P>
+
+<P class=dt><I>fClear</I></P>
+
+<P class=indent>If TRUE, clears all information about objects before setting the directory. This prevents accessing objects from the previous directory that might have the same name. However, objects are not removed from the cache.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK, or S_FALSE if the search directory is already set to <I>pwszPath</I>.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_loader_badpath_dxaudio">DMUS_E_LOADER_BADPATH</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_outofmemory_dxaudio">E_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>After a search path is set, the loader does not need a full path every time it is given an object to load by file name. This enables objects that refer to other objects to find them by file name without knowing the full path.</P>
+
+<P>When this method has been called, the loader expects the <B>wszFileName</B> member of the <A HREF="_dx_dmus_objectdesc_dxaudio.htm"><B>DMUS_OBJECTDESC</B></A> structure to contain only a file name or a path relative to the search directory, unless the DMUS_OBJ_FULLPATH flag is set in the <B>dwValidData</B> member.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicloader8_scandirectory_dxaudio.htm"><B>IDirectMusicLoader8::ScanDirectory</B></A> </LI>
+
+	<LI><A HREF="_dx_setting_the_loader_s_search_directory_dxaudio.htm">Setting the Loader's Search Directory</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

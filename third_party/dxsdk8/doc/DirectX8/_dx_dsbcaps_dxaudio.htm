@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DSBCAPS</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dsbcaps_dxaudio"></A><SUP></SUP>DSBCAPS</H1>
+
+<P>The <B>DSBCAPS</B> structure describes the capabilities of a DirectSound buffer object. Used by the <A HREF="_dx_idirectsoundbuffer8_getcaps_dxaudio.htm"><B>IDirectSoundBuffer8::GetCaps</B></A> method.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct { 
+  DWORD  dwSize; 
+  DWORD  dwFlags; 
+  DWORD  dwBufferBytes; 
+  DWORD  dwUnlockTransferRate; 
+  DWORD  dwPlayCpuOverhead; 
+} DSBCAPS, *LPDSBCAPS; 
+
+typedef const DSBCAPS *LPCDSBCAPS;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>dwSize</B></P>
+
+<P class=indent>Size of the structure, in bytes. This member must be initialized before the structure is used.</P>
+
+<P class=dt><B>dwFlags</B></P>
+
+<P class=indent>Flags that specify buffer-object capabilities. Use one or more of the values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=51%><B>Value</B></TD>
+<TD class=blue width=49%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_CTRL3D </TD>
+<TD width=49%>The buffer has 3-D control capability.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_CTRLFREQUENCY </TD>
+<TD width=49%>The buffer has frequency control capability.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_CTRLFX</TD>
+<TD width=49%>The buffer supports effects processing.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_CTRLPAN </TD>
+<TD width=49%>The buffer has pan control capability.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_CTRLVOLUME </TD>
+<TD width=49%>The buffer has volume control capability. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_CTRLPOSITIONNOTIFY</TD>
+<TD width=49%>The buffer has position notification capability. See the Remarks for <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_GETCURRENTPOSITION2 </TD>
+<TD width=49%>Indicates that <A HREF="_dx_idirectsoundbuffer8_getcurrentposition_dxaudio.htm"><B>IDirectSoundBuffer8::GetCurrentPosition</B></A> should use the new behavior of the play cursor. In DirectSound in DirectX 1, the play cursor was significantly ahead of the actual playing sound on emulated sound cards; it was directly behind the write cursor. Now, if the DSBCAPS_GETCURRENTPOSITION2 flag is specified, the application can get a more accurate play cursor. If this flag is not specified, the old behavior is preserved for compatibility. Note that this flag affects only emulated sound cards; if a DirectSound driver is present, the play cursor is accurate for DirectSound in all versions of DirectX. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_GLOBALFOCUS </TD>
+<TD width=49%>The buffer is a global sound buffer. With this flag set, an application using DirectSound can continue to play its buffers if the user switches focus to another application, even if the new application uses DirectSound. The one exception is if you switch focus to a DirectSound application that uses the DSSCL_WRITEPRIMARY flag for its cooperative level. In this case, the global sounds from other applications will not be audible. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_LOCDEFER </TD>
+<TD width=49%>The buffer can be assigned to a hardware or software resource at play time, or when <A HREF="_dx_idirectsoundbuffer8_acquireresources_dxaudio.htm"><B>IDirectSoundBuffer8::AcquireResources</B></A> is called. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_LOCHARDWARE </TD>
+<TD width=49%>The buffer uses hardware mixing. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_LOCSOFTWARE </TD>
+<TD width=49%>The buffer is in software memory and uses software mixing. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_MUTE3DATMAXDISTANCE </TD>
+<TD width=49%>The sound is reduced to silence at the maximum distance. The buffer will stop playing when the maximum distance is exceeded, so that processor time is not wasted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_PRIMARYBUFFER </TD>
+<TD width=49%>The buffer is a <nobr><a ID="PopUp" HREF="#directxaudio:primary_buffer" CLASS="PopLink"><U>primary buffer</U></a></nobr>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_STATIC </TD>
+<TD width=49%>The buffer is in on-board hardware memory. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=51%>DSBCAPS_STICKYFOCUS </TD>
+<TD width=49%>The buffer has sticky focus. If the user switches to another application not using DirectSound, the buffer is still audible. However, if the user switches to another DirectSound application, the buffer is muted.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>dwBufferBytes</B></P>
+
+<P class=indent>Size of this buffer, in bytes.</P>
+
+<P class=dt><B>dwUnlockTransferRate</B></P>
+
+<P class=indent>Specifies the rate, in kilobytes per second, at which data is transferred to the buffer memory when <A HREF="_dx_idirectsoundbuffer8_unlock_dxaudio.htm"><B>IDirectSoundBuffer8::Unlock</B></A> is called. High-performance applications can use this value to determine the time required for <B>IDirectSoundBuffer8::Unlock</B> to execute. For software buffers located in system memory, the rate will be very high because no processing is required. For hardware buffers, the rate might be slower because the buffer might have to be downloaded to the sound card, which might have a limited transfer rate.</P>
+
+<P class=dt><B>dwPlayCpuOverhead</B></P>
+
+<P class=indent>Specifies the processing overhead as a percentage of main processing cycles needed to mix this sound buffer. For hardware buffers, this member will be zero because the mixing is performed by the sound device. For software buffers, this member depends on the buffer format and the speed of the system processor.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <B>DSBCAPS</B> structure contains information similar to that found in the <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A> structure passed to the <A HREF="_dx_idirectsound8_createsoundbuffer_dxaudio.htm"><B>IDirectSound8::CreateSoundBuffer</B></A> method, with some additional information. Additional information includes the location of the buffer (hardware or software) and some cost measures (such as the time to download the buffer if located in hardware, and the processing overhead to play the buffer if it is mixed in software).</P>
+
+<P>The <B>dwFlags</B> member contains the same flags used by the <B>DSBUFFERDESC</B> structure. The only difference is that in the <B>DSBCAPS</B> structure, either the DSBCAPS_LOCHARDWARE or DSBCAPS_LOCSOFTWARE flag is specified, according to the location of the buffer. In the <B>DSBUFFERDESC</B> structure, these flags are optional and are used to force the buffer to be located in either hardware or software.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in Dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectsound8_createsoundbuffer_dxaudio.htm"><B>IDirectSound8::CreateSoundBuffer</B></A></LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_getcaps_dxaudio.htm"><B>IDirectSoundBuffer8::GetCaps</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

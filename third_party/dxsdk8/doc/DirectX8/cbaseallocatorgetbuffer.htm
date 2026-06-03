@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseAllocator::GetBuffer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaseallocatorgetbuffer"></A><SUP></SUP>CBaseAllocator::GetBuffer</H3>
+
+<P>The <B>GetBuffer</B> method retrieves a media sample that contains a buffer. This method implements the <A HREF="imemallocatorgetbuffer.htm"><B>IMemAllocator::GetBuffer</B></A> method.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetBuffer(
+</B>    <B>IMediaSample</B> <I>**ppBuffer</I><B>,</B>
+    <B>REFERENCE_TIME</B> <I>*pStartTime</I><B>,</B>
+    <B>REFERENCE_TIME</B> <I>*pEndTime</I>,
+    <B>DWORD</B> <I>dwFlags</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppBuffer </I></P>
+
+<P class=indent>Address of a variable that receives a pointer to the buffer's <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> interface. </P>
+
+<P class=dt><I>pStartTime </I></P>
+
+<P class=indent>Pointer to the start time of the sample. </P>
+
+<P class=dt><I>pEndTime </I></P>
+
+<P class=indent>Pointer to the end time of the sample. </P>
+
+<P class=dt><I>dwFlags </I></P>
+
+<P class=indent>Bitwise combination of zero or more flags. The base class supports the following flag:<BR>
+AM_GBF_NOWAIT: Do not wait for a buffer to become available.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the following <B>HRESULT</B> values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_COMMITTED</TD>
+<TD width=50%>Allocator was not committed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_TIMEOUT</TD>
+<TD width=50%>Timed out.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Unless the caller specifies the AM_GBF_NOWAIT flag in <I>dwFlags</I>, this method blocks until the next sample is available.</P>
+
+<P>The retrieved media sample has a valid pointer to the allocated buffer. The caller is responsible for setting any other properties on the sample, such as the time stamps, the media times, or the sync-point property. For more information, see <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A>.</P>
+
+<P>In the base class, the <I>pStartTime</I> and <I>pEndTime</I> parameters are ignored. Derived classes can use these values. For example, the allocator for the <A HREF="videorendererfilter.htm">Video Renderer</A> filter uses these values to synchronize switching between Microsoft® DirectDraw® surfaces.</P>
+
+<P>If the method needs to wait on a sample, it increments the count of waiting objects (<A HREF="cbaseallocatorm_lcount.htm"><B>CBaseAllocator::m_lCount</B></A>) and the calls <B>WaitForSingleObject</B> function on the semaphore (<A HREF="cbaseallocatorm_hsem.htm"><B>CBaseAllocator::m_hSem</B></A>). When a sample becomes available, it calls the <A HREF="cbaseallocatorreleasebuffer.htm"><B>CBaseAllocator::ReleaseBuffer</B></A> method on the allocator, which increases the semaphore count by <B>m_lCount</B> (thereby releasing the waiting threads) and sets <B>m_lCount</B> back to zero.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaseallocatorclass.htm"><B>CBaseAllocator</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

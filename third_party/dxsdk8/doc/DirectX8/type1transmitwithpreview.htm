@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Type-1 Transmit with Preview</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="type1transmitwithpreview"></A><SUP></SUP>Type-1 Transmit with Preview</H3>
+
+<P>To transmit a type-1 file from disk to the camcorder while previewing, use the filter graph shown in the following diagram.</P>
+
+<P><IMG SRC="dv1_transmit.gif" ALT="Type-1 Transmit with Preview " BORDER=0></P>
+
+<P>There is no danger of dropping frames when reading from a file, as there is with live capture, so this graph uses the <A HREF="infinitepinteefilter.htm">Infinite Pin Tee</A> filter instead of the Smart Tee filter. To build this graph, use the following code:</P>
+
+<PRE class=syntax><CODE>// Add the Infinite Pin Tee filter to the graph.
+IBaseFilter *pTee;
+hr = CoCreateInstance(CLSID_InfTee, 0, CLSCTX_INPROC_SERVER
+    IID_IBaseFilter, reinterpret_cast&lt;void**&gt;)(&amp;pTee));
+hr = pGraph-&gt;AddFilter(pTee, L"Tee");
+
+// Add the File Source filter to the graph.
+IBaseFilter *pFileSource;
+hr = pGraph-&gt;AddSourceFilter(L"C:\\Example1.avi", L"Source", 
+    &amp;pFileSource);
+
+hr = pBuilder-&gt;RenderStream(0, 0, pFileSource, 0, pTee);
+hr = pBuilder-&gt;RenderStream(0, &amp;MEDIATYPE_Interleaved, pTee, 0, pDV);
+hr = pBuilder-&gt;RenderStream(0, &amp;MEDIATYPE_Interleaved, pTee, 0, 0);
+</CODE></PRE>
+
+<P>Call the <A HREF="igraphbuilderaddsourcefilter.htm"><B>IGraphBuilder::AddSourceFilter</B></A> method to add the source filter. The first call to <B>RenderStream</B> connects the source filter to the Infinite Pin Tee. The second call routes the interleaved stream to the MSDV filter for transmit. By specifying MEDIATYPE_Interleaved, you ensure that the method fails if the source file is not a type-1 DV file. In that case, you can back out and attempt to build a type-2 transmit graph instead. The second call to <B>RenderStream</B> builds the preview section of the graph.</P>
+
+<P>Transmit can only function if the camcorder is in VTR mode. For information about controlling the external transport on the camcorder, see <A HREF="controllingadvcamcorder.htm">Controlling a DV Camcorder</A>.</P>
+
+</BODY>
+</HTML>

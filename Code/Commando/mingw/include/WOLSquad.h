@@ -1,0 +1,1 @@
+../../../WWOnline/WOLSquad.h

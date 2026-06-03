@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVD_MUA_MixingInfo Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dvd_mua_mixinginfostructure"></A><SUP></SUP>DVD_MUA_MixingInfo Structure</H1>
+
+<P>The <B>DVD_MUA_MixingInfo</B> structure describes the surround sound mixing information for the channels in one audio stream in a specified title. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct tagDVD_MUA_MixingInfo {   
+    BOOL    fMixTo0;
+    BOOL    fMixTo1;
+    BOOL    fMix0InPhase;
+    BOOL    fMix1InPhase;
+    DWORD   dwSpeakerPosition;
+} DVD_MUA_MixingInfo;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>fMixTo0 </B></P>
+
+<P class=indent>Variable of type BOOL; TRUE means the channel is mixed to channel 0. </P>
+
+<P class=dt><B>fMixTo1 </B></P>
+
+<P class=indent>Variable of type BOOL; TRUE means the channel is mixed to channel 1. </P>
+
+<P class=dt><B>fMix0InPhase </B></P>
+
+<P class=indent>Variable of type BOOL; TRUE means the channel is mixed in phase to channel 0. </P>
+
+<P class=dt><B>fMix1InPhase </B></P>
+
+<P class=indent>Variable of type BOOL; TRUE means the channel is mixed in phase to channel 1. </P>
+
+<P class=dt><B>dwSpeakerPosition </B></P>
+
+<P class=indent>Variable of type DWORD indicating the speaker for which this channel is intended. See Remarks. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Applications cannot use the information contained in this structure to change the mixing unless they have a way to communicate with a custom audio decoder that has been inserted manually into the filter graph. The default audio decoder handles Linear Pulse Code Modulated (LPCM) audio using the mixing information on the digital video disc (DVD), but applications have no way to instruct the decoder to modify the mixing values. This means that current DVD playback applications should have no need to access the multichannel-related data structures. </P>
+
+<P>The <A HREF="dvd_multichannelaudioattributesstructure.htm"><B>DVD_MultichannelAudioAttributes</B></A> structure contains information about one audio stream in a specified title. An array of up to eight <B>DVD_MUA_MixingInfo</B> structures will be populated in this structure, if the following conditions are true. 
+
+<UL type=disc>
+	<LI>DVD_AudioAttributes.AppMode = DVD_AudioMode_Surround </LI>
+
+	<LI>DVD_AudioAttributes.AudioFormat = DVD_AudioFormat_LPCM </LI>
+
+	<LI>DVD_AudioAttributes.fHasMultichannelInfo = 1 </LI>
+</UL>
+
+<P>Possible values for <B>dwSpeakerPosition</B> are defined in Ksmedia.h as follows:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Define</B></TD>
+<TD class=blue width=50%><B>Value</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_LEFT</TD>
+<TD width=50%>0x1</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_RIGHT</TD>
+<TD width=50%>0x2</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_CENTER</TD>
+<TD width=50%>0x4</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_SURROUND_LEFT</TD>
+<TD width=50%>0x8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_SURROUND_RIGHT</TD>
+<TD width=50%>0x10</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_SUBWOOFER</TD>
+<TD width=50%>0x20</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_LEFT_OF_CENTER</TD>
+<TD width=50%>0x40</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_RIGHT_OF_CENTER</TD>
+<TD width=50%>0x80</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_SURROUND_MONO</TD>
+<TD width=50%>0x100</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_SIDE_LEFT</TD>
+<TD width=50%>0x200</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_SIDE_RIGHT</TD>
+<TD width=50%>0x400</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSAUDIO_SPEAKER_TOP</TD>
+<TD width=50%>0x800</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+
+	<LI><A HREF="dvd_audioattributesstructure.htm"><B>DVD_AudioAttributes</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

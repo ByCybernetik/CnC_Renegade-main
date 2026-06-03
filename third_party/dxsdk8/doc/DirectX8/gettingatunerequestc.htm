@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Getting a Tune Request (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="gettingatunerequestc"></A><SUP></SUP>Getting a Tune Request (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>Typically, a client application displays schedule entry information and enables the user to select an entry for viewing or recording. The application then obtains a <A HREF="tunerequest.htm">TuneRequest</A> object from the <A HREF="guidestoreserviceobjectcpp.htm">Service</A> object associated with the <A HREF="guidestorescheduleentryobjectcpp.htm">ScheduleEntry</A> object.</P>
+
+<P>The following example function obtains a TuneRequest object from a supplied ScheduleEntry object. For simplicity, error-checking is omitted.</P>
+
+<PRE class=syntax><CODE>ITuneRequest* GetTuneRequest(IScheduleEntry* pSE)
+{
+  HRESULT hr;
+ 
+  // Get the Service.
+ 
+  IService* pSEService;
+  hr = pSE-&gt;get_Service(&amp;pSEService);
+ 
+// Get the IUnknown of the TuneRequest.
+ 
+  IUnknown* pUnkTune;
+  hr = pSEService-&gt;get_TuneRequest(&amp;pUnkTune);
+ 
+  return pUnkTune;
+}
+</CODE></PRE>
+
+<P>The <B>IUnknown</B> interface to the TuneRequest object can now be passed to the video control; for example, to the <A HREF="imsvidctlview.htm"><B>IMSVidCtl::View</B></A> method. For more information, see <A HREF="usingthevideocontrolinc.htm">Using the Video Control in C++</A>.</P>
+
+</BODY>
+</HTML>

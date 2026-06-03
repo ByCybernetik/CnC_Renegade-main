@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IStreamSample::GetSampleTimes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="istreamsamplegetsampletimes"></A><SUP></SUP>IStreamSample::GetSampleTimes</H3>
+
+<P>Retrieves the current sample's start and end times. If the sample is updating, this method returns the times after the update completes. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetSampleTimes(
+</B>  <B>STREAM_TIME</B> <I>*pStartTime</I><B>,</B>
+  <B>STREAM_TIME</B> <I>*pEndTime</I><B>,</B>
+  <B>STREAM_TIME</B> <I>*pCurrentTime</I>
+  <B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pStartTime </I></P>
+
+<P class=indent>[out] Pointer to a STREAM_TIME value that will contain the sample's start time. </P>
+
+<P class=dt><I>pEndTime </I></P>
+
+<P class=indent>[out] Pointer to a STREAM_TIME value that will contain the sample's end time. </P>
+
+<P class=dt><I>pCurrentTime </I></P>
+
+<P class=indent>[out] Pointer to a STREAM_TIMEvalue that will contain the media stream's current media time. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful or E_POINTER if one of the parameters is invalid.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>For streams that have a clock, the start and end times will be relative to the stream's current time. If the stream doesn't have a clock, the times are media-relative and the current time will be zero. </P>
+
+<P>The <I>pCurrentTime</I> parameter enables you to conveniently track the media stream's current time, so you don't have to call <A HREF="imultimediastreamgettime.htm"><B>IMultiMediaStream::GetTime</B></A>. Unlike <B>GetTime</B>, however, this method returns S_OK if the stream doesn't have a clock; <B>GetTime</B> returns S_FALSE. The value assigned to <I>pCurrentTime</I> is the same as the value produced by the following code fragment. </P>
+
+<PRE class=syntax><CODE>pSample-&gt;GetMediaStream(&amp;pMediaStream);
+pMediaStream-&gt;GetMultiMediaStream(&amp;pMultiMediaStream);
+pMediaStream-&gt;Release();
+pMultiMediaStream-&gt;GetTime(&amp;pCurrentTime);
+pMultiMediaStream-&gt;Release();
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="istreamsampleinterface.htm"><B>IStreamSample</B> Interface</A> </LI>
+
+	<LI><A HREF="multimediastreamingdatatypes.htm">Multimedia Streaming Data Types</A></LI>
+</UL>
+
+</BODY>
+</HTML>

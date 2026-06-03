@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Analog TV Tuning</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="analogtvtuning"></A><SUP></SUP>Analog TV Tuning</H3>
+
+<P>The basic order of operations when controlling the TV tuner is as follows: 
+
+<OL>
+	<LI>If necessary, establish a video path from the tuner through a crossbar to the video digitizer (capture filter) using the <A HREF="iamcrossbarinterface.htm"><B>IAMCrossbar</B></A> interface on the Analog Video Crossbar filter.</LI>
+
+	<LI>Call the <A HREF="iamtunerput_mode.htm"><B>IAMTuner::put_Mode</B></A> method to set the tuner card to the type of broadcast to be received (TV, AM radio, FM radio, and so on).</LI>
+
+	<LI>Set the country/region code with <A HREF="iamtunerput_countrycode.htm"><B>IAMTuner::put_CountryCode</B></A> to establish the correct TV channel-to-frequency mappings. See <A HREF="internationalanalogtvtuning.htm">International Analog TV Tuning</A> for more information on country/region codes.</LI>
+
+	<LI>For each input on the tuner, call <A HREF="iamtvtunerput_inputtype.htm"><B>IAMTVTuner::put_InputType</B></A> to set the input type to cable or antenna. Use <A HREF="iamtvtunerput_connectinput.htm"><B>IAMTVTuner::put_ConnectInput</B></A> to select one of the available tuner inputs.</LI>
+
+	<LI>Call <A HREF="iamtvtunerget_tvformat.htm"><B>IAMTVTuner::get_TVFormat</B></A> to retrieve the current video format, and then use this value to set the Capture Filter with a call to <A HREF="iamanalogvideodecoderput_tvformat.htm"><B>IAMAnalogVideoDecoder::put_TVFormat</B></A>.</LI>
+
+	<LI>Call <A HREF="iamtunerput_channel.htm"><B>IAMTuner::put_Channel</B></A> to begin viewing. </LI>
+</OL>
+
+</BODY>
+</HTML>

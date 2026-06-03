@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Address::AddComponent</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8address_addcomponent_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="AddComponent (IDirectPlay8Address) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8address_addcomponent_dplay"></A>IDirectPlay8Address::AddComponent</H1>
+
+<P>Adds a component to the address. If the component is part of the address, it is replaced by the new value in this call. </P>
+
+<P>Values are specified in native formats when making this call. Therefore, the <I>lpvData</I> parameter should be a recast pointer to a variable that holds the data in the native format. For example, if the component is a GUID, the <I>lpvData</I> parameter should be a recast pointer to a GUID. </P>
+
+<P>This method validates that the predefined component types are the right format. </P>
+
+<PRE class=syntax><B>HRESULT AddComponent(
+const WCHAR *const</B> <I>pwszName</I>,
+<B>const void *const</B> <I>lpvData</I>,
+<B>const DWORD</B> <I>dwDataSize</I>,
+<B>const DWORD</B> <I>dwDataType</I> 
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pwszName</I></DT>
+
+<DD>[in] NULL-terminated Unicode string that contains the key for the component. </DD>
+
+<DT><I>lpvData</I></DT>
+
+<DD>[in] Pointer to a buffer that contains the value associated with the specified key. Data should be specified in its native format.</DD>
+
+<DT><I>dwDataSize</I></DT>
+
+<DD>[in] Size, in bytes, of the data in the buffer located at <I>lpvData</I>. The size depends on the data type. If the size is not specified correctly, the method returns DPNERR_INVALIDPARAM.
+
+<DL>
+<DT><B>DWORD</B></DT>
+
+<DD>Size = sizeof( DWORD )</DD>
+
+<DT>GUID</DT>
+
+<DD>Size = sizeof( GUID )</DD>
+
+<DT>String</DT>
+
+<DD>Size = size of the string in bytes, including NULL terminator.</DD>
+</DL>
+</DD>
+
+<DT><I>dwDataType</I> </DT>
+
+<DD>[in] Data type of the value associated with this key. The data type can be one of the following: 
+
+<DL>
+<DT>DPNA_DATATYPE_STRING</DT>
+
+<DD>Data is a NULL-terminated string.</DD>
+
+<DT>DPNA_DATATYPE_DWORD</DT>
+
+<DD>Data is a <B>DWORD</B>.</DD>
+
+<DT>DPNA_DATATYPE_GUID</DT>
+
+<DD>Data is a GUID.</DD>
+
+<DT>DPNA_DATATYPE_BINARY</DT>
+
+<DD>Data is in raw binary format.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidpointer_dplay">DPNERR_INVALIDPOINTER</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_notallowed_dplay">DPNERR_NOTALLOWED</A></TD>
+</TR>
+</TABLE><BR>
+
+<h4>Remarks</h4>
+<p>See <a href="../../../Understand/Networking/DPAddressing.htm">DirectPlay Addressing</a> for a discussion of various address components and their keys.</p>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dpaddr.h.</P>
+
+</BODY>
+</HTML>

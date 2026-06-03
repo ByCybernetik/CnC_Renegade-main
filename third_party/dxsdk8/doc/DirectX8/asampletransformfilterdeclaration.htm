@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>A Sample Transform Filter Declaration</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="asampletransformfilterdeclaration"></A><SUP></SUP>A Sample Transform Filter Declaration</H3>
+
+<P>This sample illustrates a true minimalist filter, which does nothing except demonstrate the least you must implement for a filter. It uses the transform-in-place classes and derives its filter class from the <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A> class. Following is the class declaration for the derived filter class CnullNull: </P>
+
+<PRE class=syntax><CODE>// CNullNull
+//
+class CNullNull
+    : public CTransInPlaceFilter
+{
+
+public:
+
+    static CUnknown *CreateInstance(LPUNKNOWN punk, HRESULT *phr);
+
+    DECLARE_IUNKNOWN;
+
+    LPAMOVIESETUP_FILTER GetSetupData()
+    {
+        return &amp;sudNullNull;
+    }
+
+private:
+
+    // Constructor. Just calls the base class constructor.
+    CNullNull(TCHAR *tszName, LPUNKNOWN punk, HRESULT *phr)
+        : CTransInPlaceFilter (tszName, punk, CLSID_NullNull, phr)
+    { }
+
+    // Overrides the pure virtual Transform of CTransInPlaceFilter base class.
+    // The "real work" of a transform is done by altering *pSample. 
+    // The Null transform leaves it alone.
+    HRESULT Transform(IMediaSample *pSample){ return NOERROR; }
+
+    // This filter accepts any input type. 
+    // (It would return S_FALSE for any it did not accept.)
+    HRESULT CheckInputType(const CMediaType* mtIn) { return S_OK; }
+};
+</CODE></PRE>
+
+<P>This example illustrates the following basic member functions required in the base class. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Member function</B></TD>
+<TD class=blue width=50%><B>Behavior</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>CreateInstance </TD>
+<TD width=50%>Needed by every filter so that it can be instantiated as a COM object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GetSetupData </TD>
+<TD width=50%>Overrides <A HREF="cbasefiltergetsetupdata.htm"><B>CBaseFilter::GetSetupData</B></A> and is used to provide the class with information required to register this particular filter. In this case, it provides the address of a structure defined in the Nullnull.cpp file included in the SDK. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>CNullNull </TD>
+<TD width=50%>Class constructor, which typically just calls the base class constructor. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Transform </TD>
+<TD width=50%>Overrides <A HREF="ctransinplacefiltertransform.htm"><B>CTransInPlaceFilter::Transform</B></A> and does the main work of CNullNull, which in this case is nothing. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>CheckInputType </TD>
+<TD width=50%>Overrides <A HREF="ctransformfiltercheckinputtype.htm"><B>CTransformFilter::CheckInputType</B></A> to verify the media type during connection, and in this case accepts any media type offered, since it will simply pass it along to the next filter in line. </TD>
+</TR>
+</TABLE><BR>
+
+<P>Note that, strictly speaking, <B>GetSetupData</B> is required only if you want your filter to be self-registering. However, since the base classes implement this feature and it is easy to implement, it is a good idea to include this in your base class. </P>
+
+</BODY>
+</HTML>

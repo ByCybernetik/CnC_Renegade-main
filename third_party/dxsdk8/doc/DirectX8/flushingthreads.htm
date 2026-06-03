@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Flushing Data</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="flushingthreads"></A><SUP></SUP>Flushing Data</H3>
+
+<P>The following pseudocode shows how to implement the <A HREF="ipinbeginflush.htm"><B>IPin::BeginFlush</B></A> method:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyInputPin::BeginFlush()
+{
+    CAutoLock lock_it(m_pLock);
+   
+    // First, make sure the Receive method will fail from now on.
+    HRESULT hr = CBaseInputPin::BeginFlush();
+    
+    // Force downstream filters to release samples. If our Receive method
+    // is blocked in GetBuffer or Deliver, this will unblock it.
+    for (each output pin)
+    {
+        hr = pOutputPin-&gt;DeliverBeginFlush();
+    }
+
+    // Unblock our Receive method if it is waiting on an event.
+    SetEvent(m_hSomeEventThatReceiveNeedsToWaitOn);
+
+    // At this point, the Receive method can't be blocked. Make sure 
+    // it finishes, by taking the streaming lock. (Not necessary if this 
+    // is the last step.)
+    CAutoLock lock_2(&amp;m_csReceive);
+
+    /* Now it’s safe to do anything that would crash or hang 
+       if Receive were executing. */
+
+    return hr;
+}
+</CODE></PRE>
+
+<P>When flushing starts, the <B>BeginFlush</B> method takes the filter lock, which serializes the state change. It is not yet safe to take the streaming lock, because flushing happens on the application thread, and the streaming thread might be in the middle of a <B>Receive</B> call. The pin needs to guarantee that <B>Receive</B> is not blocked, and that any subsequent calls to <B>Receive</B> will fail. The <A HREF="cbaseinputpinbeginflush.htm"><B>CBaseInputPin::BeginFlush</B></A> method sets an internal flag, <A HREF="cbaseinputpinm_bflushing.htm"><B>CBaseInputPin::m_bFlushing</B></A>. When the flag is TRUE, the <B>Receive</B> method fails. </P>
+
+<P>By delivering the <B>BeginFlush</B> call downstream, the pin guarantees that all downstream filters release their samples and return from <B>Receive</B> calls. This in turn guarantees that the input pin is not blocked waiting for <B>GetBuffer</B> or <B>Receive</B>. If your pin’s <B>Receive</B> method ever waits on an event (for example, to get resources), the <B>BeginFlush</B> method should force the wait to terminate by setting the event. At this point, the <B>Receive</B> method is guaranteed to return, and the <B>m_bFlushing</B> flag prevents new <B>Receive</B> calls from doing any work.</P>
+
+<P>For some filters, that is all <B>BeginFlush</B> needs to do. The <B>EndFlush</B> method will signal to the filter that it can start receiving samples again. Other filters may need to use variables or resources in <B>BeginFlush</B> that are also used in <B>Receive</B>. In that case, the filter should hold the streaming lock first. Be sure not to do this before any of the previous steps, because you might cause a deadlock.</P>
+
+<P>The <B>EndFlush</B> method holds the filter lock and propagates the call downstream:</P>
+
+<PRE class=syntax><CODE>HRESULT CMyInputPin::EndFlush()
+{
+    CAutoLock lock_it(m_pLock);
+    for (each output pin)
+        hr = pOutputPin-&gt;DeliverEndFlush();
+    return CBaseInputPin::EndFlush();
+}
+</CODE></PRE>
+
+<P>The <A HREF="cbaseinputpinendflush.htm"><B>CBaseInputPin::EndFlush</B></A> method resets the <B>m_bFlushing</B> flag to FALSE, which allows the <B>Receive</B> method to start receiving samples again. This should be the last step in <B>EndFlush</B>, because the pin must not receive any samples until flushing is complete and all downstream filters are notified.</P>
+
+</BODY>
+</HTML>

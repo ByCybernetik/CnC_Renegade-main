@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::Run</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserendererrun"></A><SUP></SUP>CBaseRenderer::Run</H3>
+
+<P>The <B>Run</B> method runs the filter.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>HRESULT Run(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful, or an <B>HRESULT</B> value indicating the cause of the error. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method overrides the <A HREF="cbasefilterrun.htm"><B>CBaseFilter::Run</B></A> method. It performs the following actions:
+
+<UL type=disc>
+	<LI>Calls the <B>CBaseFilter::Run</B> method.</LI>
+
+	<LI>Commits the allocator. (See <A HREF="imemallocatorcommit.htm"><B>IMemAllocator::Commit</B></A>.) </LI>
+
+	<LI>If the previous state was stopped, the filter releases any sample it is holding. (The sample is no longer valid.)</LI>
+
+	<LI>Calls the <A HREF="cbaserendererstartstreaming.htm"><B>CBaseRenderer::StartStreaming</B></A> method and returns the result. If a sample is pending, the <B>StartStreaming</B> method schedules it for rendering.</LI>
+</UL>
+
+<P>If the filter is not connected, it posts an <A HREF="ec_complete.htm">EC_COMPLETE</A> event immediately.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

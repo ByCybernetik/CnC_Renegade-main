@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using CPOINTs</TITLE>
+<META NAME="MS-HAID" CONTENT="using_cpoints_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="using device data">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H4><A NAME="using_cpoints_dinput"></A>Using CPOINTs</H4>
+
+<devlang value="cpp">
+<P>The <A HREF="../../CPP_Ref/Structs/cpoint.htm"><B>CPOINT</B></A> structure is used to calibrate segments of the response curve of a device axis. Up to eight CPOINTs can be set through the <A HREF="../../CPP_Ref/Structs/dipropcpoints.htm"><B>DIPROPCPOINTS</B></A> structure. Each <B>CPOINT</B> structure contains a raw data value representing the position of the joystick along the axis, and a logical value. When your application receives the raw value, the logical value is used to calculate the returned value that is actually used. Raw values that fall between specific CPOINT raw data values are interpolated to logical values based on a line drawn between the CPOINTs to either side of the value.</P>
+
+<P>The following is an example of the effect of five CPOINTs applied to the response curve of a joystick's X axis. Before application of the <B>DIPROPCPOINTS</B> structure, the response graph for the example axis would appear as shown below, including saturation and dead zones.</P>
+
+<P><IMG SRC="../../../Art/dxlinegraph1.gif" ALT="" BORDER=0></P>
+
+<P>A <B>DIPROPCPOINTS</B> structure is initialized as follows, assuming the physical range to be -500 to 500.</P>
+
+<PRE>DIPROPCPOINTS dipcp;
+
+dipcp.diph.dwSize = sizeof(DIPROPCPOINTS); 
+dipcp.diph.dwHeaderSize = sizeof(DIPROPHEADER); 
+dipcp.diph.dwObj = GUID_XAxis; 
+dipcp.diph.dwHow = DIPH_BYID; 
+dipcp.dwCPointsNum = 5; 
+dipcp.cp[0].lP = -500;
+dipcp.cp[0].dwLog = 0;
+dipcp.cp[1].lP = -300;
+dipcp.cp[1].dwLog = 1000;
+dipcp.cp[2].lP = -100;
+dipcp.cp[2].dwLog = 5000;
+dipcp.cp[3].lP = 200;
+dipcp.cp[3].dwLog = 9000;
+dipcp.cp[4].lP = 500;
+dipcp.cp[4].dwLog = 10000;
+</PRE>
+
+<P>Note that you do not need to know the actual maximum returned value as the values in the dwLog member of the <B>CPOINT</B> structure are expressed as a percentage of the total, multiplied by 10000 (the number of discrete divisions in the total range). For instance, the example sets the curve so that 10% of the maximum value is returned at the -300 point in the joystick's range. 0.10 * 10000 = 1000, so that value is given to the <I>dwLog</I> member while -300 is assigned to the corresponding <I>lP</I> member.</P>
+
+<P>After applying this <B>DIPROPCPOINTS</B> structure through <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A>, the curve responds as seen below.</P>
+
+<P><IMG SRC="../../../Art/dxlinegraph2.gif" ALT="" BORDER=0></P>
+</devlang>
+
+
+ 
+
+</BODY>
+</HTML>

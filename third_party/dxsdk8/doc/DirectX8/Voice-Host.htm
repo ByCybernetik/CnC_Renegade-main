@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Handling Voice Host Messages</TITLE>
+<META NAME="MS-HAID" CONTENT="directplay_voice_host_messaging_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+<META NAME="MS-HKWD" CONTENT="DirectPlay, messages, peer, client">
+<META NAME="MS-HKWD" CONTENT="messages [DirectPlay]">
+</HEAD>
+
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAdd>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H2><A NAME="directplay_voice_host_messaging_dplay"></A>Handling Voice Host Messages</H2>
+
+<p>Every Microsoft&reg; DirectPlay&reg; Voice session must have a host that is responsible for starting, managing, and terminating the session. A voice host must create a voice server object (CLSID_DirectPlayVoiceServer) and manage the voice session through that object's <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver.htm">IDirectPlayVoiceServer</a> interface.  Like a voice client, a voice host must have a message handler and will receive messages during a session. A voice host message handler can receive any of the following three messages. </p>
+
+<ul>
+<li><a href="../../CPP_Ref/Messages/dvmsgid_createvoiceplayer.htm">DVMSGID_CREATEVOICEPLAYER</a></li>
+<li><a href="../../CPP_Ref/Messages/dvmsgid_deletevoiceplayer.htm">DVMSGID_DELETEVOICEPLAYER</a></li>
+<li><a href="../../CPP_Ref/Messages/dvmsgid_sessionlost.htm">DVMSGID_SESSIONLOST</a></li>
+</ul>
+
+<p>Unlike core DirectPlay messaging, none of these messages are unique to a voice session host. Depending on the type of session, these messages may also be received by voice client message handlers. This document gives a brief description of how a voice session host handles messaging. For specific details on how to handle these messages, see <a href="Voice-Client.htm">Handling Voice Client Messages</a>. For a discussion of general messaging issues, see <a href="../DXMessages/DXMessages.htm">Handling DirectPlay Messaging</a>.</p>
+
+<h3>Messaging During Normal Game Play</h3>
+<p>A client/server voice host will normally receive the following messages after the voice session starts.</p>
+
+<dl>
+<dt>DVMSGID_CREATEVOICEPLAYER</dt>
+<dd>You will receive a <B>DVMSGID_CREATEVOICEPLAYER</B> message every time a player joins your voice session.</dd>
+
+<dt>DVMSGID_DELETEVOICEPLAYER</dt>
+<dd>You will receive a <B>DVMSGID_DELETEVOICEPLAYER</B> message every time a player leaves your voice session.</dd>
+</dl>
+
+<h3>Session Termination Messages</h3>
+<p>A client/server voice host may receive one or more of the following messages when the voice session terminates.</p>
+
+<dl>
+<dt>DVMSGID_SESSIONLOST</dt>
+
+<dd>You will receive a <b>DVMSGID_SESSIONLOST</b> message if the underlying core session is disconnected. For example, the core session will be disconnected when the underlying DirectPlay peer or server transport object is closed, or when your host is disconnected from the network.</dd>
+
+
+<dt>DVMSGID_DELETEVOICEPLAYER</dt>
+
+<dd>You will receive one <B>DVMSGID_DELETEVOICEPLAYER</B> message for each client remaining in the session when the voice session is terminated.</dd>
+
+</dl>
+</BODY>
+</HTML>

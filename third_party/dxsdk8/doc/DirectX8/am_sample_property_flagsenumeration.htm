@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>AM_SAMPLE_PROPERTY_FLAGS Enumeration</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="am_sample_property_flagsenumeration"></A><SUP></SUP>AM_SAMPLE_PROPERTY_FLAGS Enumeration</H1>
+
+<P>Specifies values for the <B>dwSampleFlags</B> and <B>dwStreamId</B> members of the <A HREF="am_sample2_propertiesstructure.htm"><B>AM_SAMPLE2_PROPERTIES</B></A> structure. These values describe the properties of media samples. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>enum tagAM_SAMPLE_PROPERTY_FLAGS {
+    AM_SAMPLE_SPLICEPOINT        = 0x01,   
+    AM_SAMPLE_PREROLL            = 0x02,   
+    AM_SAMPLE_DATADISCONTINUITY  = 0x04,   
+    AM_SAMPLE_TYPECHANGED        = 0x08,   
+    AM_SAMPLE_TIMEVALID          = 0x10,   
+    AM_SAMPLE_TIMEDISCONTINUITY  = 0x40,   
+    AM_SAMPLE_FLUSH_ON_PAUSE     = 0x80,   
+    AM_SAMPLE_STOPVALID          = 0x100,  
+    AM_SAMPLE_ENDOFSTREAM        = 0x200,  
+    AM_STREAM_MEDIA              = 0,      
+    AM_STREAM_CONTROL            = 1       
+};
+</CODE></PRE>
+
+<P class=blue><B>Elements</B></P>
+
+<P class=dt>AM_SAMPLE_SPLICEPOINT </P>
+
+<P class=indent>Sample is a splice point (it can be decoded without reference to previous data). </P>
+
+<P class=dt>AM_SAMPLE_PREROLL </P>
+
+<P class=indent>Sample is a <nobr><a ID="PopUp" HREF="#directshow:preroll" CLASS="PopLink"><U>preroll</U></a></nobr> sample. </P>
+
+<P class=dt>AM_SAMPLE_DATADISCONTINUITY </P>
+
+<P class=indent>Initial data in this sample is a splice point. The data in the previous sample was not intended to be followed by data in this sample. For more information, see Remarks. </P>
+
+<P class=dt>AM_SAMPLE_TYPECHANGED </P>
+
+<P class=indent>Sample type changed. </P>
+
+<P class=dt>AM_SAMPLE_TIMEVALID </P>
+
+<P class=indent>Time is valid. </P>
+
+<P class=dt>AM_SAMPLE_TIMEDISCONTINUITY </P>
+
+<P class=indent>A time gap in the data starts after this sample. The <B>pbBuffer</B> member of the <A HREF="am_sample2_propertiesstructure.htm"><B>AM_SAMPLE2_PROPERTIES</B></A> structure can be NULL in this case. </P>
+
+<P class=dt>AM_SAMPLE_FLUSH_ON_PAUSE </P>
+
+<P class=indent>For live data only; indicates discard in the paused state. </P>
+
+<P class=dt>AM_SAMPLE_STOPVALID </P>
+
+<P class=indent>Stop time is valid. </P>
+
+<P class=dt>AM_SAMPLE_ENDOFSTREAM </P>
+
+<P class=indent>End of stream occurs after this sample. This is reserved for kernel streaming and Microsoft® DirectShow® currently doesn't use it. </P>
+
+<P class=dt>AM_STREAM_MEDIA </P>
+
+<P class=indent>Normal data stream identifier. </P>
+
+<P class=dt>AM_STREAM_CONTROL </P>
+
+<P class=indent>Control stream identifier. A value greater than 0x7FFFFFFF indicates an application-defined stream. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The AM_SAMPLE_DATADISCONTINUITY flag indicates that the data in the current media sample is not considered contiguous with the data in previous samples. A filter receiving a sample with the AM_SAMPLE_DATADISCONTINUITY flag set should not discard unprocessed data in its buffers. A filter waiting for incoming data before it can process buffered data should process the buffered data immediately; so, buffered data might be discarded if it is incomplete.</P>
+
+<P>For example, a video decompressor filter might receive a media sample with the AM_SAMPLE_DATADISCONTINUITY flag set when it has two complete compressed video frames and one incomplete compressed video frame in its buffers. In this case, the filter decompresses the two complete frames and discards the incomplete third frame before beginning to process data from the current media sample.</P>
+
+<P>The AM_SAMPLE_DATADISCONTINUITY flag is set on the first sample received following a flush or a stop. In addition, you should use the AM_SAMPLE_DATADISCONTINUITY flag when content is switched in the source, when a channel change occurs (when there might also be a format change), or when there is missing data because of stream interruptions.</P>
+
+<P>The AM_SAMPLE_DATADISCONTINUITY flag is equivalent to the <A HREF="imediasampleisdiscontinuity.htm"><B>IMediaSample::IsDiscontinuity</B></A> method returning S_OK.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowenumeratedtypes.htm">DirectShow Enumerated Types</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

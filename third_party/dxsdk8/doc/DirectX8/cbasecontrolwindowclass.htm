@@ -1,0 +1,320 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseControlWindow Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbasecontrolwindowclass"></A><SUP></SUP>CBaseControlWindow Class</H3>
+
+<P><IMG SRC="wctrl01.gif" ALT="CBaseControlWindow Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CBaseControlWindow</B> class implements the <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interface and controls external access to its associated filter. You must synchronize the <B>CBaseControlWindow</B> object with the filter by passing it a pointer to a critical section synchronization object. For more information about critical section synchronization objects, see the Platform SDK. The <B>CBaseControlWindow</B> class provides a number of methods that return property settings without dealing with this critical section. For example, calling <A HREF="cbasecontrolwindowget_autoshow.htm"><B>CBaseControlWindow::get_AutoShow</B></A> to retrieve the value of the <B>m_bAutoShow</B> data member locks the critical section. The filter might already have a locked internal critical section, however, which could violate the filter's lock hierarchy. Instead, calling the <A HREF="cbasecontrolwindowisautoshowenabled.htm"><B>CBaseControlWindow::IsAutoShowEnabled</B></A> member function returns the required value without affecting the critical section. </P>
+
+<P>All <B>CBaseControlWindow</B> implemented <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> methods require that the filter be connected correctly with its <nobr><a ID="PopUp" HREF="#directshow:upstream" CLASS="PopLink"><U>upstream</U></a></nobr> filter. For this reason, class objects require a synchronization pin, which you set by calling the <A HREF="cbasecontrolwindowsetcontrolwindowpin.htm"><B>CBaseControlWindow::SetControlWindowPin</B></A> method. Whenever you call an <B>IVideoWindow</B> method, the <B>CBaseControlWindow</B> object checks that the pin is still connected. </P>
+
+<P class=blue><B>Protected Data Members</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=49%>m_bAutoShow </TD>
+<TD width=51%>Result when the state changes. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>m_bCursorHidden </TD>
+<TD width=51%>Determination of whether the cursor is displayed or hidden. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>m_BorderColour </TD>
+<TD width=51%>Color of the current window border. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>m_hwndDrain </TD>
+<TD width=51%>Window handle to which messages received are posted. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>m_hwndOwner </TD>
+<TD width=51%>Owning window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>m_pFilter </TD>
+<TD width=51%>Pointer to the owning media filter. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>m_pInterfaceLock </TD>
+<TD width=51%>Externally defined critical section. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>m_pPin </TD>
+<TD width=51%>Control of the media types for connection. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Member Functions</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="#cbasecontrolwindowclass"><B>CBaseControlWindow</B></A> </TD>
+<TD width=50%>Constructs a <A HREF="#cbasecontrolwindowclass"><B>CBaseControlWindow</B></A> object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowdogetwindowstyle.htm">DoGetWindowStyle</A> </TD>
+<TD width=50%>Retrieves either the typical or extended window styles. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowdosetwindowstyle.htm">DoSetWindowStyle</A> </TD>
+<TD width=50%>Sets the typical or extended window styles. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowgetbordercolour.htm">GetBorderColour</A> </TD>
+<TD width=50%>Retrieves the current border color. This is a helper member function. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowgetownerwindow.htm">GetOwnerWindow</A> </TD>
+<TD width=50%>Retrieves the owning window. This is a helper member function. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowisautoshowenabled.htm">IsAutoShowEnabled</A> </TD>
+<TD width=50%>Retrieves information about whether the video window automatically appears when the rendering filter pauses or runs. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowiscursorhidden.htm">IsCursorHidden</A> </TD>
+<TD width=50%>Retrieves the current state of the <B>m_bCursorHidden</B> data member without locking the critical section. This is a helper member function. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowpossiblyeatmessage.htm">PossiblyEatMessage</A> </TD>
+<TD width=50%>Distributes messages to the parent window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowsetcontrolwindowpin.htm">SetControlWindowPin</A> </TD>
+<TD width=50%>Notifies the object of the pin to which it applies. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Implemented IVideoWindow Methods</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_autoshow.htm">get_AutoShow</A> </TD>
+<TD width=50%>Retrieves the current AutoShow flag setting. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_backgroundpalette.htm">get_BackgroundPalette</A> </TD>
+<TD width=50%>Retrieves the realized palette in the background flag. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_bordercolor.htm">get_BorderColor</A> </TD>
+<TD width=50%>Retrieves the current border color. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_caption.htm">get_Caption</A> </TD>
+<TD width=50%>Retrieves the current window caption. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_fullscreenmode.htm">get_<B>FullScreenMode</B></A> </TD>
+<TD width=50%>Retrieves the current full-screen mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_height.htm">get_Height</A> </TD>
+<TD width=50%>Retrieves the current window height. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_left.htm">get_Left</A> </TD>
+<TD width=50%>Retrieves the current left window coordinate. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowgetmaxidealimagesize.htm">GetMaxIdealImageSize</A> </TD>
+<TD width=50%>Retrieves the maximum size of the ideal image. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_messagedrain.htm">get_MessageDrain</A> </TD>
+<TD width=50%>Retrieves the current message drain. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowgetminidealimagesize.htm">GetMinIdealImageSize</A> </TD>
+<TD width=50%>Retrieves the minimum size of the ideal image. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_owner.htm">get_Owner</A> </TD>
+<TD width=50%>Retrieves the Microsoft® Win32® parent window handle. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowgetrestoreposition.htm">GetRestorePosition</A> </TD>
+<TD width=50%>Retrieves the position to which the window will be restored when maximized or minimized. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_top.htm">get_Top</A> </TD>
+<TD width=50%>Retrieves the y-coordinate for the top of the window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_visible.htm">get_Visible</A> </TD>
+<TD width=50%>Retrieves the current visibility setting of the window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_width.htm">get_Width</A> </TD>
+<TD width=50%>Retrieves the width of the window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowgetwindowposition.htm">GetWindowPosition</A> </TD>
+<TD width=50%>Retrieves the current window coordinates. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_windowstate.htm">get_WindowState</A> </TD>
+<TD width=50%>Retrieves the current state of the window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_windowstyle.htm">get_WindowStyle</A> </TD>
+<TD width=50%>Retrieves the standard window styles. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowget_windowstyleex.htm">get_WindowStyleEx</A> </TD>
+<TD width=50%>Retrieves the extended window styles. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowhidecursor.htm">HideCursor</A> </TD>
+<TD width=50%>Hides or displays the cursor. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowiscursorhidden.htm">IsCursorHidden</A> </TD>
+<TD width=50%>Retrieves the current state of the <B>m_bCursorHidden</B> data member. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindownotifyownermessage.htm">NotifyOwnerMessage</A> </TD>
+<TD width=50%>Passes on messages that are sent to owning windows. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_autoshow.htm">put_AutoShow</A> </TD>
+<TD width=50%>Sets the AutoShow property. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_backgroundpalette.htm">put_BackgroundPalette</A> </TD>
+<TD width=50%>Sets a flag to realize the palette in the background. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_bordercolor.htm">put_BorderColor</A> </TD>
+<TD width=50%>Sets the current border color. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_caption.htm">put_Caption</A> </TD>
+<TD width=50%>Sets the current window caption. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_fullscreenmode.htm">put_<B>FullScreenMode</B></A> </TD>
+<TD width=50%>Sets the full-screen mode. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_height.htm">put_Height</A> </TD>
+<TD width=50%>Sets the current window height. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_left.htm">put_Left</A> </TD>
+<TD width=50%>Sets the left coordinate for the window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_messagedrain.htm">put_MessageDrain</A> </TD>
+<TD width=50%>Sets the message drain window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_owner.htm">put_Owner</A> </TD>
+<TD width=50%>Sets the Microsoft Win32 parent window handle. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_top.htm">put_Top</A> </TD>
+<TD width=50%>Sets the position for the top of the window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_visible.htm">put_Visible</A> </TD>
+<TD width=50%>Hides or shows the window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_width.htm">put_Width</A> </TD>
+<TD width=50%>Sets the width of the window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_windowstate.htm">put_WindowState</A> </TD>
+<TD width=50%>Sets the state of the window. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_windowstyle.htm">put_WindowStyle</A> </TD>
+<TD width=50%>Sets the standard window styles. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowput_windowstyleex.htm">put_WindowStyleEx</A> </TD>
+<TD width=50%>Sets the extended window styles. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowsetwindowforeground.htm">SetWindowForeground</A> </TD>
+<TD width=50%>Sets the window in the foreground. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasecontrolwindowsetwindowposition.htm">SetWindowPosition</A> </TD>
+<TD width=50%>Sets the window position. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

@@ -1,0 +1,131 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <META NAME="MS-HAID" CONTENT="cull_sample_graphics"></META>
+    <TITLE>Cull Sample</TITLE>
+    <META NAME="MS-HKWD" CONTENT="Samples (Graphics)">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H2><A NAME="cull_sample_graphics"></A>Cull Sample</H2>
+
+<H4>Description</H4>
+
+<P>This sample illustrates how to cull objects whose object bounding box (OBB) does not intersect the viewing frustum.  By not passing these objects to Microsoft&reg; Direct3D&reg;, you save the time that would be spent by Direct3D transforming and lighting these objects, which will never be visible.  The time saved could be significant if there are many such objects or if the objects contain many vertices.</P>
+
+<P>More elaborate and efficient culling can be done by creating hierarchies of objects, with bounding boxes around groups of objects, so that not every object's OBB has to be compared to the view frustum.</P>
+
+<P>It is more efficient to do this OBB/frustum intersection calculation in your own code than to use Direct3D to transform the OBB and check the resulting clip flags.</P>
+
+<P>You can adapt the culling routines in this sample meet the needs of programs that you write.</P>
+
+<H4>Path</H4>
+
+<P>Source: (SDK root)\Samples\Multimedia\Direct3D\Cull</P>
+<P>Executable: (SDK root)\Samples\Multimedia\Direct3D\Bin</P>
+
+<H4>User's Guide</H4>
+
+<P>When you run this program, you'll see a scene with teapots rendered into two viewports.  The right viewport uses the view frustum that the code will cull against.  The left viewport has an independent camera, and shows the right viewport's frustum as a visible object, so you can see where culling should occur.  Fifty teapots are randomly placed in the scene and they are rendered along with their semitransparent OBBs.</P>
+   
+<P>The teapots are colored as follows to indicate their cull status.</P>
+
+<TABLE>
+<TR><TH>Color</TH><TH>Description</TH><TH>Cull status</TH></TR>
+<TR><TD>Dark green</TD><TD>The object was quickly determined to be inside the frustum.</TD><TD>CS_INSIDE</td></TR>
+<TR><TD>Light green</TD><TD>The object was determined after some work to be inside the frustum.</TD><TD>CS_INSIDE_SLOW</td></TR>
+<TR><TD>Dark red</TD><TD>The object was quickly determined to be outside the frustum.</TD><TD>CS_OUTSIDE</td></TR>
+<TR><TD>Light red</TD><TD>The object was determined after some work to be outside the frustum</TD><TD>CS_OUTSIDE_SLOW</td></TR>
+</TABLE>
+   
+<P>You should see only green teapots in the right window.  Note that most teapots are either dark green or dark red, indicating that the slower tests are not needed for the majority of cases.</P>
+
+<P>To move the camera for the right viewport, click on the right side of the window, then use the camera keys listed below to move around.</P>
+   
+<P>To move the camera for the left viewport, click on the left side of the  window, then use the camera keys listed below to move around.</P>
+
+<p>You can also rotate the teapots to set up particular relationships against the view frustum.  You cannot move the teapots, but you can get the same effect by moving the frustum instead.</P>
+
+<P>The following table lists the keys that are implemented. You can use menu commands for the same controls.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=19%>Key</TH>
+<TH align=left width=81%>Action</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>F1</TD>
+<TD width=81%>Shows help or available commands</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>F2</TD>
+<TD width=81%>Prompts the user to select a new rendering device or display mode</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>ALT+ENTER</TD>
+<TD width=81%>Toggles between full-screen and windowed modes</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>ESC</TD>
+<TD width=81%>Exits the application</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>W, S, ARROW KEYS</TD>
+<TD width=81%>Moves the camera</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>Q, E, A, Z</TD>
+<TD width=81%>Rotates the camera</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>Y, U, H, J</TD>
+<TD width=81%>Rotates the teapots</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>N</TD>
+<TD width=81%>Moves the left camera to match the right camera</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=19%>M</TD>
+<TD width=81%>Moves the right camera to its original position</TD>
+</TR>
+
+</TABLE><BR>
+
+<H4>Programming Notes</H4>
+
+<P>The OBB/viewport intersection algorithm used by this program is:
+
+<OL>
+<LI>If any OBB corner point is inside the frustum, return CS_INSIDE.</LI>
+<LI>Else if all OBB corner points are outside a single frustum plane, return CS_OUTSIDE.</LI>
+<LI>Else if any frustum edge penetrates a face of the OBB, return CS_INSIDE_SLOW.</LI>
+<LI>Else if any OBB edge penetrates a face of the frustum, return CS_INSIDE_SLOW.</LI>
+<LI>Else if any point in the frustum is outside any plane of the OBB, return CS_OUTSIDE_SLOW.</LI>
+<LI>Else return CS_INSIDE_SLOW.</LI>
+</OL></P>
+
+<P>The distinction between CS_INSIDE and CS_INSIDE_SLOW, and between CS_OUTSIDE and CS_OUTSIDE_SLOW, is provided here only for educational purposes.  In a shipping application, you probably would combine the cull states into just CS_INSIDE and CS_OUTSIDE, because usually you need to know only whether the OBB is inside or outside the frustum.</P>
+
+<P>The culling code shown here is written in a straightforward way for readability.  It is not optimized for performance. Additional optimizations can be made, especially if the bounding box is a regular box (for example, the front and back faces are parallel).  This algorithm could be generalized to work for arbitrary convex bounding hulls to allow tighter fitting against the underlying models.</P>
+
+<P>This sample uses common DirectX code that consists of programming elements such as helper functions. This code is shared with other samples in the DirectX SDK. You can find the common headers and source code in (SDK root)\Samples\Multimedia\Common.</P>
+
+</BODY>
+</HTML>

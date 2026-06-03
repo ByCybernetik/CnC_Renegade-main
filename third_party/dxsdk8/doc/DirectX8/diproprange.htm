@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIPROPRANGE</TITLE>
+<META NAME="MS-HAID" CONTENT="diproprange_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="diproprange_dinput"></A>DIPROPRANGE</H1>
+
+<P>Contains information about the range of an object within a device. This structure is used with the DIPROP_RANGE flag set in the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getproperty.htm"><B>IDirectInputDevice8::GetProperty</B></A> and <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A> methods.</P>
+
+<PRE class=syntax>typedef struct DIPROPRANGE { 
+    DIPROPHEADER diph; 
+    LONG         lMin; 
+    LONG         lMax; 
+} DIPROPRANGE, *LPDIPROPRANGE; 
+ 
+typedef const DIPROPRANGE *LPCDIPROPRANGE;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>diph</B></DT>
+
+<DD><A HREF="dipropheader.htm"><B>DIPROPHEADER</B></A> structure that must be initialized as follows: 
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=27%>Member</TH>
+<TH align=left width=73%>Value</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%><B>dwSize</B> </TD>
+<TD width=73%><B>sizeof</B>(<B>DIPROPRANGE</B>) </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%><B>dwHeaderSize</B> </TD>
+<TD width=73%><B>sizeof</B>(<A HREF="dipropheader.htm"><B>DIPROPHEADER</B></A>) </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%><B>dwObj</B> </TD>
+<TD width=73%>If the <B>dwHow</B> member is DIPH_DEVICE, this member must be 0.
+<P>If the <B>dwHow</B> member is DIPH_BYID, this member must be the identifier for the object whose property setting is to be set or retrieved. </P>
+
+<P>If the <B>dwHow</B> member is DIPH_BYOFFSET, this member must be a data format offset for the object whose property setting is to be set or retrieved. For example, if the <I>c_dfDIMouse</I> data format is selected, it must be one of the DIMOFS_* values.Identifier of the object whose property is being retrieved or set. </P>
+
+<P>If the <B>dwHow</B> member is DIPH_BYUSAGE, the device must be a Human Interface Device (<A HREF="../../../Glossary/h.htm#hid_glos">HID</A>). The device object will be identified by the HID usage page and usage values in packed form. </P>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=27%><B>dwHow</B> </TD>
+<TD width=73%>Specifies how the <B>dwObj</B> member should be interpreted. See the preceding description of the <B>dwObj</B> member for details.</TD>
+</TR>
+</TABLE><BR>
+
+</DD>
+
+<DT><B>lMin</B></DT>
+
+<DD>Lower limit of the range. If the range of the device is unrestricted, this value is DIPROPRANGE_NOMIN when the <B>IDirectInputDevice8::GetProperty</B> method returns.</DD>
+
+<DT><B>lMax</B></DT>
+
+<DD>Upper limit of the range. If the range of the device is unrestricted, this value is DIPROPRANGE_NOMAX when the <B>IDirectInputDevice8::GetProperty</B> method returns.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>The range values for devices whose ranges are unrestricted wraparound.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getproperty.htm"><B>IDirectInputDevice8::GetProperty</B></A>, <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A> </P>
+
+</BODY>
+</HTML>

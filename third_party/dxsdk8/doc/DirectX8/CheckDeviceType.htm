@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3D8::CheckDeviceType</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3d8_checkdevicetype_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="CheckDeviceType (IDirect3D8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3d8_checkdevicetype_graphics"></A>IDirect3D8::CheckDeviceType</H1>
+
+<P>Verifies whether or not a certain device type can be used on this adapter and expect hardware acceleration using the given formats.</P>
+
+<PRE class=syntax><B>HRESULT CheckDeviceType(
+  UINT</B><I> Adapter</I>,
+<B>  D3DDEVTYPE</B><I> CheckType</I>,
+<B>  D3DFORMAT</B> <I>DisplayFormat</I>,
+<B>  D3DFORMAT</B> <I>BackBufferFormat</I>,
+<B>  BOOL</B> <I>Windowed</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>Adapter</I></DT>
+
+<DD>[in] Ordinal number denoting the display adapter to enumerate. D3DADAPTER_DEFAULT is always the primary display adapter. This method returns D3DERR_INVALIDCALL when this value equals or exceeds the number of display adapters in the system. </DD>
+
+<DT><I>CheckType</I></DT>
+
+<DD>[in] Member of the <A HREF="../../Enums/d3ddevtype.htm"><B>D3DDEVTYPE</B></A> enumerated type, indicating the device type to check.</DD>
+
+<DT><I>DisplayFormat</I></DT>
+
+<DD>[in] Member of the <A HREF="../../Enums/d3dformat.htm"><B>D3DFORMAT</B></A> enumerated type, indicating the format of the adapter display mode for which the device type is to be checked. For example, some devices will operate only in 16-bits-per-pixel modes. </DD>
+
+<DT><I>BackBufferFormat</I></DT>
+
+<DD>[in] Member of the <B>D3DFORMAT</B> enumerated type, indicating the format of the back buffer to be tested </DD>
+
+<DT><I>Windowed</I></DT>
+
+<DD>[in] Value indicating whether the device type will be used in full-screen or windowed mode. If set to TRUE, the query is performed for windowed applications; otherwise, this value should be set FALSE.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the device can be used on this adapter, <A HREF="../../returnvalues.htm#d3d_ok_graphics">D3D_OK</A> is returned.</P>
+
+<P><A HREF="../../returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A> is returned if <I>Adapter</I> equals or exceeds the number of display adapters in the system. This method returns <A HREF="../../returnvalues.htm#d3derr_invaliddevice_graphics">D3DERR_INVALIDDEVICE</A> if <I>CheckType</I> specified a device that does not exist. <A HREF="../../returnvalues.htm#d3derr_notavailable_graphics">D3DERR_NOTAVAILABLE</A> is returned if either surface format is not supported, or if hardware acceleration is not available for the specified formats. </P>
+
+<H4>Remarks</H4>
+
+<P>The most important device type that may not be present is D3DDEVTYPE_HAL. D3DDEVTYPE_HAL requires hardware acceleration. Applications should use <B>CheckDeviceType</B> to determine if the needed hardware and drivers are present on the system.</P>
+
+<P>Applications should not specify a <I>DisplayFormat</I> that contains an alpha channel. This will result in a failed call. Note that an alpha channel may be present in the back buffer, but the two display formats must be identical in all other respects. For example, if <I>DisplayFormat</I> is D3DFMT_X1R5G5B5, valid values for <I>BackBufferFormat</I> include D3DFMT_X1R5G5B5 and D3DFMT_A1R5G5B5, but exclude D3DFMT_R5G6B5. </P>
+
+<P>The following code fragment shows how you could use <B>CheckDeviceType</B> to test whether or not a certain device type can be used on this adapter.</P>
+
+<PRE>if(SUCCEEDED(pD3Device-&gt;CheckDeviceType(D3DADAPTER_DEFAULT, 
+                                        D3DDEVTYPE_HAL, 
+                                        DisplayFormat, 
+                                        BackBufferFormat,                                         
+                                        bIsWindowed)))
+     return S_OK;
+
+// There is no HAL on this adapter using this render target format. 
+// Try again, using another format.
+</PRE>
+
+<P>The preceding code will return S_OK if the device can be used on the default adapter, with the specified surface format.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,201 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Responding to Events</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="respondingtoevents"></A><SUP></SUP>Responding to Events</H1>
+
+<P>This article describes how to respond to events that occur in a Microsoft® DirectShow® application. It presents a sample program that builds on the sample given in <A HREF="settingthevideowindow.htm">Setting the Video Window</A>. This article does not repeat all the code from that sample; rather, it describes what you need to add, which comes to about 25 lines of new code. </P>
+
+<P class=blue><B>How Event Notification Works</B></P>
+
+<P>At various times while a DirectShow application is running, the status of a filter might change. For example, it might go from paused to running, encounter an error in the stream, or request that the video window be repainted. To alert the filter graph manager of a change, the filter sends an <I>event notification</I>, which consists of an event code that indicates the type of event, and two parameters that supply additional information. The meaning of the parameters depends on the event code. For a complete list of event codes and their parameters, see <A HREF="eventnotificationcodes.htm">Event Notification Codes</A>. </P>
+
+<P>The filter graph manager handles some events without notifying the application, such as a request to repaint the video window. It places other events into a queue, from which the application retrieves and processes them in order. DirectShow event notification is similar in this respect to Microsoft® Windows® message queuing. In fact, you can have the filter graph manager send a Windows message to a designated window when a new event occurs. That way, the application can handle the events from within the window's message loop.</P>
+
+<P>An application might need to handle a number of event codes, depending on the purpose of the application. This article focuses on two, <A HREF="ec_complete.htm">EC_COMPLETE</A> and <A HREF="ec_userabort.htm">EC_USERABORT</A>.
+
+<UL type=disc>
+	<LI>Renderer filters signal EC_COMPLETE when they reach the end of a data stream. A filter graph might contain more than one stream; for example, a video stream and an audio stream. Each stream is associated with its own renderer and therefore generates a separate EC_COMPLETE event. Rather than forward all the EC_COMPLETE events to the application, the filter graph manager waits until it receives one EC_COMPLETE notification for every stream in the graph. At that point, it sends a single EC_COMPLETE event to the application. When the application receives the EC_COMPLETE event, all the streams have finished. </LI>
+
+	<LI>The EC_USERABORT event indicates that the user has interrupted playback. Video renderers send this event if the user closes the video window.</LI>
+</UL>
+
+<P class=blue><B>Using Event Notification</B></P>
+
+<P>The sample application handles events from within the main window message loop. It works by having the filter graph manager post a message when a new event occurs. The application responds by retrieving the event and taking the appropriate action. </P>
+
+<P>To handle events from the main window message loop, define the message that will be sent to the application window when a new event occurs. Applications can use message numbers in the range from WM_APP through 0xBFFF as private messages, as shown in the following example:</P>
+
+<PRE class=syntax><CODE>#define WM_GRAPHNOTIFY  WM_APP + 1
+</CODE></PRE>
+
+<P>Next, set the filter graph manager to deliver this message to the application's main window:</P>
+
+<PRE class=syntax><CODE>pEvent-&gt;SetNotifyWindow((OAHWND)g_hwnd, WM_GRAPHNOTIFY, 0);
+</CODE></PRE>
+
+<P>The <A HREF="imediaeventexsetnotifywindow.htm"><B>IMediaEventEx::SetNotifyWindow</B></A> method designates the specified window (g_hwnd) as the recipient of the message. Call this method after you create the filter graph and specify the owner window, but before running the graph. For details, see the sample code at the end of this article. The <A HREF="imediaeventexinterface.htm"><B>IMediaEventEx</B></A> interface is exposed by the filter graph manager. </P>
+
+<P>When the application receives the WM_GRAPHNOTIFY message, the message's <I>lParam</I> parameter is equal to the third parameter passed to <B>SetNotifyWindow</B>. This parameter enables you to send instance data with the message. The sample code does not use this data, so it passes a value of zero. The message's <I>wParam</I> parameter is always zero. </P>
+
+<P>In the window's <B>WindowProc</B> function, add a case statement for the WM_GRAPHNOTIFY message:</P>
+
+<PRE class=syntax><CODE>case WM_GRAPHNOTIFY:
+    HandleEvent();
+    break;
+</CODE></PRE>
+
+<P>WM_GRAPHNOTIFY is an ordinary Windows message, and is posted separately from the DirectShow event notification queue. The sequence of events is as follows:
+
+<OL>
+	<LI>A filter sends an event notification to the filter graph manager.</LI>
+
+	<LI>If the filter graph manager does not handle the event, it places the event in the event queue.</LI>
+
+	<LI>The filter graph manager posts a WM_GRAPHNOTIFY message to the application window. </LI>
+
+	<LI>The application responds to the message from within the window's message loop.</LI>
+
+	<LI>The application retrieves the event notification from the queue.</LI>
+</OL>
+
+<P>In the event handler function, call the <A HREF="imediaeventgetevent.htm"><B>IMediaEvent::GetEvent</B></A> method to retrieve events from the queue:</P>
+
+<PRE class=syntax><CODE>long evCode, param1, param2;
+HRESULT hr;
+if (pEvent == NULL)
+    return;
+while (hr = pEvent-&gt;GetEvent(&amp;evCode, &amp;param1, &amp;param2, 0), SUCCEEDED(hr))
+{
+    hr = pEvent-&gt;FreeEventParams(evCode, param1, param2);
+    if ((EC_COMPLETE == evCode) || (EC_USERABORT == evCode))
+    { 
+        CleanUp();
+        break;
+    } 
+}
+</CODE></PRE>
+
+<P>The <B>GetEvent</B> method retrieves the event code and the two event parameters. The last parameter to <B>GetEvent</B> specifies how long the method will wait for an event. Because the application calls this method in response to a WM_GRAPHNOTIFY message, the event is already queued, so use a time-out value of zero.</P>
+
+<P>Because event notification and the message loop are both asynchronous, the queue might hold more than one event by the time your application responds to the message. Also, the filter graph manager can clear events from the queue, if they become invalid. Therefore, call <B>GetEvent</B> until it returns a failure code, indicating that the queue is empty.</P>
+
+<P>If the sample program receives an EC_COMPLETE or EC_USERABORT event, it invokes the application-defined CleanUp function, which causes the application to quit gracefully. It ignores the two event parameters (param1 and param2). After you retrieve an event, call <A HREF="imediaeventfreeeventparams.htm"><B>IMediaEvent::FreeEventParams</B></A> to free resources associated with the event parameters. For example, the parameter may be a BSTR, whose memory was allocated by the filter graph manager.</P>
+
+<P>When an EC_COMPLETE event occurs, the filter graph does not automatically switch to a stopped state. The application must stop or pause the graph. When the graph stops, filters release any resources they hold. When it pauses, they continue to hold resources. Also, when a video renderer pauses, it displays a static image of the most recent frame. The sample program stops the graph.</P>
+
+<P class=blue><B>Clean Up</B></P>
+
+<P>Before the application releases the <B>IMediaEventEx</B> pointer, it cancels event notification by calling <B>SetNotifyWindow</B> with a NULL pointer:</P>
+
+<PRE class=syntax><CODE>// Disable event notification before releasing the graph.
+pEvent-&gt;SetNotifyWindow(NULL, 0, 0);
+pEvent-&gt;Release();
+pEvent = NULL;
+</CODE></PRE>
+
+<P>In the WM_GRAPHNOTIFY message handler, the application checks the <B>IMediaEventEx</B> pointer before calling <B>GetEvent</B>:</P>
+
+<PRE class=syntax><CODE>if (pEvent == NULL) return;
+</CODE></PRE>
+
+<P>These steps prevent a possible error, in which the application receives the event notification after it has released the pointer. </P>
+
+<P class=blue><B>Sample Code</B></P>
+
+<P>The following code does not include the functions <B>WinMain</B> or <B>WindowProc</B>. See the sample code in <A HREF="settingthevideowindow.htm">Setting the Video Window</A> for these functions.</P>
+
+<PRE class=syntax><CODE>#include &lt;windows.h&gt;
+#include &lt;dshow.h&gt;
+
+#define WM_GRAPHNOTIFY  WM_APP + 1
+#define CLASSNAME "EventNotify"
+
+IGraphBuilder   *pGraph = NULL;
+IMediaControl   *pMediaControl = NULL;
+IMediaEventEx   *pEvent = NULL;
+IVideoWindow    *pVidWin = NULL;
+HWND            g_hwnd;
+
+void PlayFile(void)
+{
+    // Create the filter graph manager and render the file.
+    CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC,
+                     IID_IGraphBuilder, (void **)&amp;pGraph);
+    pGraph-&gt;RenderFile(L"C:\\Media\\Boys.avi", NULL);
+
+    // Specify the owner window.
+    pGraph-&gt;QueryInterface(IID_IVideoWindow, (void **)&amp;pVidWin);
+    pVidWin-&gt;put_Owner((OAHWND)g_hwnd);
+    pVidWin-&gt;put_WindowStyle( WS_CHILD | WS_CLIPSIBLINGS);
+
+    // Set the owner window to receive event notices.
+    pGraph-&gt;QueryInterface(IID_IMediaEventEx, (void **)&amp;pEvent);
+    pEvent-&gt;SetNotifyWindow((OAHWND)g_hwnd, WM_GRAPHNOTIFY, 0);
+
+    // Run the graph.
+    pGraph-&gt;QueryInterface(IID_IMediaControl, (void **)&amp;pMediaControl);
+    pMediaControl-&gt;Run();
+}
+
+void CleanUp(void)
+{
+    pVidWin-&gt;put_Visible(OAFALSE);
+    pVidWin-&gt;put_Owner(NULL);
+
+    // Disable event notification before releasing the graph.
+    pEvent-&gt;SetNotifyWindow(NULL, 0, 0);
+    pEvent-&gt;Release();
+    pEvent = NULL;
+
+    // Stop the graph.
+    pMediaControl-&gt;Stop();
+
+    pMediaControl-&gt;Release();
+    pVidWin-&gt;Release();
+    pGraph-&gt;Release();
+    PostQuitMessage(0);
+}
+
+void HandleEvent() 
+{
+    long evCode, param1, param2;
+    HRESULT hr;
+
+    if (pEvent == NULL) // This avoids a possible race condition when
+                           shutting down the graph.
+        return;
+
+    while (hr = pEvent-&gt;GetEvent(&amp;evCode, &amp;param1, &amp;param2, 0), SUCCEEDED(hr))
+    { 
+        hr = pEvent-&gt;FreeEventParams(evCode, param1, param2);
+        if ((EC_COMPLETE == evCode) || (EC_USERABORT == evCode))
+        { 
+            CleanUp();
+            break;
+        } 
+    } 
+}
+
+/* WindowProc goes here. Add the following case statement:
+        case WM_GRAPHNOTIFY:
+            HandleEvent();
+            break;
+*/
+
+// WinMain goes here.
+</CODE></PRE>
+
+</BODY>
+</HTML>

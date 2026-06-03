@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMVideoAccelerator Operation in DirectX VA</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="5iamvideoacceleratoroperation"></A><SUP></SUP>IAMVideoAccelerator Operation in DirectX VA</H1>
+
+<P>The <A HREF="iamvideoacceleratorinterface.htm"><B>IAMVideoAccelerator</B></A> interface provides the mechanism for DirectX VA operation within Windows 2000 and Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional. This section describes how the DirectX VA data formats shall be sent through this interface. </P>
+
+<P>The following is intended as an expansion upon the overview description of the use of <A HREF="iamvideoacceleratorinterface.htm"><B>IAMVideoAccelerator</B></A> in the current Microsoft DirectShow® interface reference section.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>This interface is available in Microsoft Windows® 2000, Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional.</P>
+
+<P>The overlay mixer's input pin supports the <B>IAMVideoAccelerator</B> interface, and the decoder's output pin supports the <A HREF="iamvideoacceleratornotifyinterface.htm"><B>IAMVideoAcceleratorNotify</B></A> interface. The sequence of events for connecting the filter pins is as follows: 
+
+<OL>
+	<LI>The filter graph manager calls decoder's output pin's <A HREF="ipinconnect.htm"><B>IPin::Connect</B></A>. An <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> is an optional parameter. 
+<UL type=disc>
+	<LI>AM_MEDIA_TYPE is a data structure that describes a type of media. It contains a majortype GUID (which in our case should be MEDIATYPE_Video), a subtype GUID (which in our case should be a video accelerator GUID), and a variety of other things. One of those things is a format type GUID containing information about the media, including in our case the width and height of an uncompressed video picture, most likely in an <A HREF="mpeg1videoinfostructure.htm"><B>MPEG1VIDEOINFO</B></A>, <A HREF="videoinfoheaderstructure.htm"><B>VIDEOINFOHEADER</B></A>, <A HREF="mpeg2videoinfostructure.htm"><B>MPEG2VIDEOINFO</B></A>, or <A HREF="videoinfoheader2structure.htm"><B>VIDEOINFOHEADER2</B></A> structure.</LI>
+
+	<LI>The AM_MEDIA_TYPE structure, if present, tells the decoder to operate using the specified media type, which may be "fully specified" or "partially specified". If "fully specified," the decoder would normally simply attempt to operate with that media type. If "partially specified," it will attempt to find a "fully-specified" compatible mode of operation that it can use to connect in a manner consistent with the "partially-specified" media type.</LI>
+
+	<LI>The ordinary manner for attempting to find a "fully-specified" media type to use for a connection is to simply run through a list of every "fully-specified" media type that the output pin supports which is compatible with the "partially-specified" media type and attempt to connect with each of them until successful. The process would normally be similar if no AM_MEDIA_TYPE is contained in the <A HREF="ipinconnect.htm"><B>IPin::Connect</B></A> call, but with the output pin needing to check all of its media types.</LI>
+</UL>
+</LI>
+
+	<LI>If the decoder wants to check whether a specific AM_MEDIA_TYPE (including a video accelerator GUID) is supported by the downstream input pin, it can call that pin's <A HREF="ipinqueryaccept.htm"><B>IPin::QueryAccept</B></A> (with the video accelerator GUID as the subtype of the AM_MEDIA_TYPE) or it can simply attempt to connect to that pin as described in item 5 below.</LI>
+
+	<LI>If the decoder does not know which video accelerator GUIDs the downstream input pin supports and does not wish to propose just some particular candidate video accelerator GUID by calling the downstream input pin's <A HREF="ipinqueryaccept.htm"><B>IPin::QueryAccept</B></A>, the decoder can call <A HREF="iamvideoacceleratorgetvideoacceleratorguids.htm"><B>IAMVideoAccelerator::GetVideoAcceleratorGUIDs</B></A> to get a list of the video accelerator GUIDs the pin supports.</LI>
+
+	<LI>For some particular video accelerator GUID, the decoder can call the downstream input pin's IAMVideoAccelerator::GetUncompFormatsSupported to get a list of the s that can be used to render a specific video accelerator GUID. The list returned should be considered to be in decreasing preference order (i.e., with the most preferred format listed first).</LI>
+
+	<LI>The decoder calls the downstream input pin's <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A>, passing it an AM_MEDIA_TYPE with the proper video accelerator GUID as the subtype of the media type. This sets up the connection for operation, including the creation of the uncompressed output surfaces (which are allocated using the width and height found in AM_MEDIA_TYPE, and the number of surfaces to allocate found by a call described below, and whatever other information the video accelerator has available and wishes to use for that purpose - such as the video accelerator GUID itself). If the downstream input pin rejects the video accelerator GUID or some other aspect of the connection, this can cause the <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A> to fail. If <B>IPin::ReceiveConnection</B> fails, this is indicated in a returned <B>HRESULT</B>, and the decoder can try to make the call again, e.g., with a new video accelerator GUID in the AM_MEDIA_TYPE structure. 
+<P class=atl><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>This is another way (and the most definitive way) for the decoder to determine what is supported by the downstream input pin - simply calling <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A> and trying to connect, and then check whether the connection attempt was successful.</p></LI>
+
+	<LI>During the <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A>, the overlay mixer calls the decoder's <A HREF="iamvideoacceleratornotifygetuncompsurfacesinfo.htm"><B>IAMVideoAcceleratorNotify::GetUncompSurfacesInfo</B></A>, passing it the video accelerator GUID and an AMVAUncompBufferInfo structure, in order to figure out how many uncompressed surfaces to allocate. The decoder returns an AMVAUncompBufferInfo structure. 
+<UL type=disc>
+	<LI>The <B>AMVAUncompBufferInfo</B> data structure contains the minimum and maximum number of surfaces to be allocated of the particular type, and a <B>DDPIXELFORMAT</B> structure describing the pixel format of the surfaces to be allocated.</LI>
+
+	<LI>MINOR NOTE: Nothing is actually passed in to the decoder in the call to <A HREF="iamvideoacceleratornotifygetuncompsurfacesinfo.htm"><B>IAMVideoAcceleratorNotify::GetUncompSurfacesInfo</B></A> other than the video accelerator GUID.</LI>
+</UL>
+</LI>
+
+	<LI>The overlay mixer calls the decoder's <A HREF="iamvideoacceleratornotifysetuncompsurfacesinfo.htm"><B>IAMVideoAcceleratorNotify::SetUncompSurfacesInfo</B></A>, passing to the decoder the actual number of uncompressed surfaces that were allocated.</LI>
+
+	<LI>The overlay mixer calls the decoder's <A HREF="iamvideoacceleratornotifygetcreatevideoacceleratordata.htm"><B>IAMVideoAcceleratorNotify::GetCreateVideoAcceleratorData</B></A> to get any data needed to initialize the video accelerator.</LI>
+
+	<LI>The decoder calls <A HREF="iamvideoacceleratorgetcompbufferinfo.htm"><B>IAMVideoAccelerator::GetCompBufferInfo</B></A>, passing it a video accelerator GUID, an AMVAUncompDataInfo structure, and the number of compressed buffer types, to get in return a set of <A HREF="amvacompbufferinfostructure.htm"><B>AMVACompBufferInfo</B></A> data structures, one corresponding to each type of compressed data buffer used by the video accelerator GUID. 
+<UL type=disc>
+	<LI>The <B>AMVAUncompDataInfo</B> structure contains the width and height of the decoded uncompressed data (in pixels) and the <B>DDPIXELFORMAT</B> of the uncompressed picture.</LI>
+
+	<LI>The <A HREF="amvacompbufferinfostructure.htm"><B>AMVACompBufferInfo</B></A> data structures returned each contain: 
+<P class=tl>The number of compressed buffers needed of the specific type.</P>
+<P class=tl>The width and height of the surface to create (fields which may or may not have any actual meaning).</P>
+<P class=atl><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The DirectDraw surface allocation operation for the compressed buffers does not currently provide for the width or height of these surfaces to be greater than or equal to 215, although the surface allocation call may not overtly fail if this limit is violated. Therefore, the driver could structure its requests for compressed buffer memory to avoid such extreme sizes. For example, rather than requesting a buffer with width="1" and height="65536", the driver should request a buffer of width="1024" and height="64".</p>
+<P class=tl>The total number of bytes to be used by the surface.</P>
+<P class=tl>A structure of type DDSCAPS2 defining a DirectDrawSurface object, describing the capabilities to create surfaces to store compressed data.</P>
+<P class=tl>A <B>DDPIXELFORMAT</B>, describing the pixel format used to create surfaces to store compressed data (a field which may or may not have any actual meaning).</P></LI>
+</UL>
+</LI>
+</OL>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The overlay mixer's calls to some of the decoder's <A HREF="iamvideoacceleratornotifyinterface.htm"><B>IAMVideoAcceleratorNotify</B></A> interface methods may (and normally would) occur inside of the decoder's call to the overlay mixer's <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A>. Specifically, this applies to the following: 
+
+<UL type=disc>
+	<LI><A HREF="iamvideoacceleratornotifygetuncompsurfacesinfo.htm"><B>IAMVideoAcceleratorNotify::GetUncompSurfacesInfo</B></A>,</LI>
+
+	<LI><A HREF="iamvideoacceleratornotifysetuncompsurfacesinfo.htm"><B>IAMVideoAcceleratorNotify::SetUncompSurfacesInfo</B></A>, and</LI>
+
+	<LI><A HREF="iamvideoacceleratornotifygetcreatevideoacceleratordata.htm"><B>IAMVideoAcceleratorNotify::GetCreateVideoAcceleratorData</B></A>.</LI>
+</UL>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>To support dynamic format changes, the decoder may also call <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A> and other methods per above while the filters are connected and running. This capability is provided in order to support dynamic format changes (although not in the H.263 sense - as all data sets are started up again from scratch and any reference picture information is therefore lost).</P>
+
+<P>The following is a description of <B>IAMVideoAccelerator</B> use during operation after initialization: 
+
+<OL>
+	<LI>For each uncompressed surface, the decoder calls <A HREF="iamvideoacceleratorbeginframe.htm"><B>IAMVideoAccelerator::BeginFrame</B></A> to begin the processing to create the output picture. When it does this, the decoder sends an <A HREF="amvabeginframeinfostructure.htm"><B>AMVABeginFrameInfo</B></A> structure. 
+<UL type=disc>
+	<LI>The <A HREF="amvabeginframeinfostructure.htm"><B>AMVABeginFrameInfo</B></A> structure contains an index for a destination buffer, a pointer to some data to send downstream, and a pointer to a place where the accelerator can put some data for the decoder to read.</LI>
+
+	<LI>NOTE 1: The accelerator does not actually receive the destination buffer index, as it is translated by the overlay mixer before going downstream.</LI>
+
+	<LI>NOTE 2: <A HREF="iamvideoacceleratorbeginframe.htm"><B>IAMVideoAccelerator::BeginFrame</B></A> can be called more than once between calls to <A HREF="iamvideoacceleratorendframe.htm"><B>IAMVideoAccelerator::EndFrame</B></A>.</LI>
+
+	<LI>NOTE 3: There is no assumption within the interface operation that <A HREF="iamvideoacceleratorbeginframe.htm"><B>IAMVideoAccelerator::BeginFrame</B></A> and <A HREF="iamvideoacceleratorendframe.htm"><B>IAMVideoAccelerator::EndFrame</B></A> need to be called for the processing of every individual picture in the bitstream. 
+<P class=tl>What <A HREF="iamvideoacceleratorbeginframe.htm"><B>IAMVideoAccelerator::BeginFrame</B></A> does, as far as the interface is concerned, is create an association within the overlay mixer between an index and an uncompressed surface. It also provides a means to call a specific function in a device driver (with support of a means of passing arbitrary data back and forth between the decoder and the device driver). </P>
+<P class=tl>(However, in DirectX VA operation there is a requirement described below that <A HREF="iamvideoacceleratorbeginframe.htm"><B>IAMVideoAccelerator::BeginFrame</B></A> and <A HREF="iamvideoacceleratorendframe.htm"><B>IAMVideoAccelerator::EndFrame</B></A> do need to be called for the processing of every individual picture in the bitstream.)</P></LI>
+</UL>
+</LI>
+
+	<LI>For sending uncompressed data to the accelerator, the decoder calls: 
+<UL type=disc>
+	<LI><A HREF="iamvideoacceleratorgetbuffer.htm"><B>IAMVideoAccelerator::GetBuffer</B></A> to lock and obtain access to a specified buffer (if it has not previously called this to get that access). <B>IAMVideoAccelerator::GetBuffer</B> can also be used to get a copy of the contents of the last uncompressed output picture for which <B>IAMVideoAccelerator::BeginFrame</B> was called, providing <B>IAMVideoAccelerator::EndFrame</B> has not been called for that destination buffer index. If the DDI returns a render status of DDERR_WASSTILLDRAWING for the requested buffer, a sleep loop will be operated within <B>IAMVideoAccelerator::GetBuffer</B> until this condition is cleared. In order to call <B>IAMVideoAccelerator::GetBuffer</B>, the decoder will need some information from an <B>AMVACompBufferInfo</B> data structure which is obtained by calling <A HREF="iamvideoacceleratorgetcompbufferinfo.htm"><B>IAMVideoAccelerator::GetCompBufferInfo</B></A>.</LI>
+
+	<LI><A HREF="iamvideoacceleratorexecute.htm"><B>IAMVideoAccelerator::Execute</B></A> to indicate that the data in a set of compressed buffers as indicated in an array of <A HREF="amvabufferinfostructure.htm"><B>AMVABUFFERINFO</B></A> data structures should be processed. A function code dwFunction is passed to the driver in this call. A lpPrivateInputData pointer is also passed to some data to send downstream, and a lpPrivateOutputData pointer is passed to a place where the downstream process can put some data for the decoder to read.</LI>
+
+	<LI><A HREF="iamvideoacceleratorreleasebuffer.htm"><B>IAMVideoAccelerator::ReleaseBuffer</B></A> to indicate that the decoder has completed use of a specified buffer for the moment and no longer needs locked access to the buffer. (If the decoder wishes to continue to use the buffer, it can simply not call <B>IAMVideoAccelerator::ReleaseBuffer</B> for the moment, thus avoiding the need to call <B>IAMVideoAccelerator::GetBuffer</B> until it really intends to not use the buffer anymore.)</LI>
+
+	<LI><A HREF="iamvideoacceleratorqueryrenderstatus.htm"><B>IAMVideoAccelerator::QueryRenderStatus</B></A> to check on whether a buffer is safe for reading from or writing to.</LI>
+</UL>
+</LI>
+
+	<LI>To complete output processing for a destination buffer, the decoder calls <A HREF="iamvideoacceleratorendframe.htm"><B>IAMVideoAccelerator::EndFrame</B></A>. It can pass some arbitrary data downstream with this call, and that's essentially all that happens as a result of this call. It doesn't send a destination buffer index in this call, so it can't indicate to the accelerator precisely what destination buffer is completed unless this indication is contained in the arbitrary data that is passed.</LI>
+
+	<LI>To display a frame, the decoder calls <A HREF="iamvideoacceleratordisplayframe.htm"><B>IAMVideoAccelerator::DisplayFrame</B></A> with the index of the frame to display and a <A HREF="imediasampleinterface.htm"><B>IMediaSample</B></A> structure containing start and stop time stamps.</LI>
+
+	<LI>Finally, the decoder should, upon completion of all processing, indicate completion of all remaining begun output frames by calling <A HREF="iamvideoacceleratorendframe.htm"><B>IAMVideoAccelerator::EndFrame</B></A> and release all of its locked buffers by calling <A HREF="iamvideoacceleratorreleasebuffer.htm"><B>IAMVideoAccelerator::ReleaseBuffer</B></A> for each unreleased buffer. </LI>
+</OL>
+
+</BODY>
+</HTML>

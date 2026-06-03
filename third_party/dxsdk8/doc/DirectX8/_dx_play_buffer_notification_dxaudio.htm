@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Play Buffer Notification</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_play_buffer_notification_dxaudio"></A><SUP></SUP>Play Buffer Notification</H3>
+
+<P>When streaming audio, you may want your application to be notified when the play cursor reaches a certain point in the buffer, or when playback is stopped. With the <A HREF="_dx_idirectsoundnotify8_setnotificationpositions_dxaudio.htm"><B>IDirectSoundNotify8::SetNotificationPositions</B></A> method, you can set any number of points within the buffer where events are to be signaled. You cannot do this while the buffer is playing.</P>
+
+<P>First you have to obtain a pointer to the <A HREF="_dx_idirectsoundnotify8_dxaudio.htm"><B>IDirectSoundNotify8</B></A> interface. You can do this by using the buffer object's <B>QueryInterface</B> method, as in the following example, where <I>lpDsbSecondary</I> is an <A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> interface pointer:</P>
+
+<PRE class=syntax><CODE>LPDIRECTSOUNDNOTIFY8 lpDsNotify; 
+ 
+HRESULT hr = lpDsbSecondary-&gt;QueryInterface(IID_IDirectSoundNotify8, 
+                (LPVOID *)&amp;lpDsNotify); 
+if SUCCEEDED(hr) 
+{ 
+  // Go ahead and use lpDsNotify-&gt;SetNotificationPositions. 
+} 
+ </CODE></PRE>
+
+<P>The <B>IDirectSoundNotify8</B> interface is associated with the buffer object from which you obtained the pointer. The methods of the interface automatically apply to that buffer. </P>
+
+<P>Now create an event object with the Win32 <B>CreateEvent</B> function. Put the handle to this event in the <B>hEventNotify</B> member of a <A HREF="_dx_dsbpositionnotify_dxaudio.htm"><B>DSBPOSITIONNOTIFY</B></A> structure. In the <B>dwOffset</B> member of that structure, specify the offset within the buffer where you want the event to be signaled. Then pass the address of the structure&#0151;or of an array of structures, if you want to set more than one notification position&#0151;to the <B>IDirectSoundNotify8::SetNotificationPositions</B> method. </P>
+
+<P>The following example sets a single notification position. The event will be signaled when playback stops, either because it was not looping and the end of the buffer has been reached, or because the application called the <A HREF="_dx_idirectsoundbuffer8_stop_dxaudio.htm"><B>IDirectSoundBuffer8::Stop</B></A> method.</P>
+
+<PRE class=syntax><CODE>DSBPOSITIONNOTIFY PositionNotify;
+ 
+PositionNotify.Offset = DSBPN_OFFSETSTOP;
+PositionNotify.hEventNotify = hMyEvent;
+// hMyEvent is the handle returned by CreateEvent().
+ 
+lpDsNotify-&gt;SetNotificationPositions(1, &amp;PositionNotify);
+ </CODE></PRE>
+
+<P>If you are taking advantage of voice management, it's possible that a buffer could be terminated before a notification position is reached. See the Remarks for <A HREF="_dx_dsbpositionnotify_dxaudio.htm"><B>DSBPOSITIONNOTIFY</B></A>.</P>
+
+</BODY>
+</HTML>

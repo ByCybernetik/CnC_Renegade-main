@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CImageSample::CImageSample</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cimagesamplecimagesample"></A><SUP></SUP>CImageSample::CImageSample</H3>
+
+<P>Constructor method. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>CImageSample(</B>
+&nbsp;&nbsp;<B>CBaseAllocator</B> <I>*pAllocator</I><B>,</B>
+&nbsp;&nbsp;<B>TCHAR</B> <I>*pName</I><B>,</B>
+&nbsp;&nbsp;<B>HRESULT</B> <I>*phr</I><B>,</B>
+&nbsp;&nbsp;<B>LPBYTE</B> <I>pBuffer</I><B>,</B>
+&nbsp;&nbsp;<B>LONG</B> <I>length</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pAllocator </I></P>
+
+<P class=indent>Pointer to the base allocator to which the sample belongs. </P>
+
+<P class=dt><I>pName </I></P>
+
+<P class=indent>Pointer to the debug-only string description. </P>
+
+<P class=dt><I>phr </I></P>
+
+<P class=indent>Pointer to the COM return code. </P>
+
+<P class=dt><I>pBuffer </I></P>
+
+<P class=indent>Pointer to the image buffer. </P>
+
+<P class=dt><I>length </I></P>
+
+<P class=indent>Length of the image buffer. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>No return value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <A HREF="cimageallocatorclass.htm"><B>CImageAllocator</B></A>, <A HREF="cimagesampleclass.htm"><B>CImageSample</B></A>, and <A HREF="cdrawimageclass.htm"><B>CDrawImage</B></A> classes are all tightly associated. The buffers that the image allocator creates are made by using the Microsoft® Win32® <B>CreateDIBSection</B> function. The allocator then creates its own samples (based on the <B>CImageSample</B> class). The image samples are initialized with the buffer pointer and its length. The sample is also passed in a structure (a <A HREF="dibdatastructure.htm"><B>DIBDATA</B></A> structure) that holds a number of pieces of information obtained from the <B>CreateDIBSection</B> call. </P>
+
+<P>These samples can then be passed to the draw object. The draw object knows the private format of the samples and how to get back the <A HREF="dibdatastructure.htm"><B>DIBDATA</B></A> structure from them. Once it has obtained that information, it can pass a bitmap handle, which is stored in the <B>DIBDATA</B> structure, down into GDI when it draws the image that the sample contains. By using the bitmap handle from the sample in the drawing, rather than just the buffer pointer (which is the alternative if the sample is not a <A HREF="cimagesampleclass.htm"><B>CImageSample</B></A>), it achieves a modest performance improvement. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cimagesampleclass.htm"><B>CImageSample</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

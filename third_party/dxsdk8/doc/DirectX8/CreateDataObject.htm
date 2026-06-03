@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectXFileSaveObject::CreateDataObject</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectxfilesaveobject_createdataobject_graphicsxof"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="CreateDataObject (IDirectXFileSaveObject) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectxfilesaveobject_createdataobject_graphicsxof"></A>IDirectXFileSaveObject::CreateDataObject</H1>
+
+<P>Creates a data object. </P>
+
+<PRE class=syntax><B>HRESULT CreateDataObject(
+  REFGUID</B> <I>rguidTemplate</I><B>,</B>
+<B>  LPCSTR</B> <I>szName</I><B>,</B>
+<B>  const</B> <B>GUID*</B> <I>pguid</I><B>,</B>
+<B>  DWORD</B> <I>cbSize</I><B>,</B>
+<B>  LPVOID</B> <I>pvData</I><B>,</B>
+<B>  LPDIRECTXFILEDATA*</B> <I>ppDataObj</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>rguidTemplate</I></DT>
+
+<DD>[in] Globally unique identifier (GUID) representing the data object's template. </DD>
+
+<DT><I>szName</I></DT>
+
+<DD>[in] Pointer to the name of the data object. Specify NULL if the object does not have a name. </DD>
+
+<DT><I>pguid</I></DT>
+
+<DD>[in] Pointer to a GUID representing the data object. Specify NULL if the object does not have a GUID. </DD>
+
+<DT><I>cbSize</I></DT>
+
+<DD>[in] Size of the data object, in bytes.</DD>
+
+<DT><I>pvData</I></DT>
+
+<DD>[in] Pointer to a buffer containing all required member's data. </DD>
+
+<DT><I>ppDataObj</I></DT>
+
+<DD>[out, retval] Address of a pointer to an <A HREF="../IDirectXFileData/idirectxfiledata.htm"><B>IDirectXFileData</B></A> interface, representing the created file data object. 
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DXFILE_OK.</P>
+
+<P>If the method fails, the return value can be one of the following values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../returnvalues.htm#dxfileerr_badalloc_graphicsxof">DXFILEERR_BADALLOC</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../returnvalues.htm#dxfileerr_badvalue_graphicsxof">DXFILEERR_BADVALUE</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>If a data reference object will reference the data object, either the <I>szName</I> or <I>pguid</I> parameter must be non-NULL. </P>
+
+<P>Save any templates by using the <A HREF="savetemplates.htm"><B>IDirectXFileSaveObject::SaveTemplates</B></A> method before saving the data created by this method. Save the created data by using the <A HREF="savedata.htm"><B>IDirectXFileSaveObject::SaveData</B></A> method. </P>
+
+<P>If you need to save optional data, use the <A HREF="../IDirectXFileData/adddataobject.htm"><B>IDirectXFileData::AddDataObject</B></A> method after using this method and before using <B>SaveData</B>. If the object has child objects, add them before calling <B>SaveData</B>. </P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in Dxfile.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3dxof.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../IDirectXFileData/adddataobject.htm"><B>IDirectXFileData::AddDataObject</B></A>, <A HREF="savedata.htm"><B>IDirectXFileSaveObject::SaveData</B></A>, <A HREF="savetemplates.htm"><B>IDirectXFileSaveObject::SaveTemplates</B></A></P>
+
+</BODY>
+</HTML>

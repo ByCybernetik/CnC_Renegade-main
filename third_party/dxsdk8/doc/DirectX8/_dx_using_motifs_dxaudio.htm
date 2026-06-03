@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Motifs</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_using_motifs_dxaudio"></A><SUP></SUP>Using Motifs</H1>
+
+<P>A motif is a special kind of <nobr><a ID="PopUp" HREF="#directxaudio:pattern" CLASS="PopLink"><U>pattern</U></a></nobr> in a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> intended to be played over the basic style pattern, typically in response to an interactive event. Although a motif can be as complex as any other pattern, even containing variations and multiple instrument parts, usually it is a short, simple musical figure that sounds good against a variety of background patterns. It might also be a sound effect played by a custom <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> instrument or instruments.</P>
+
+<P>All the motifs authored into a style become available to you as soon as you have loaded that style. To get a particular motif ready for playback, call the <A HREF="_dx_idirectmusicstyle8_getmotif_dxaudio.htm"><B>IDirectMusicStyle8::GetMotif</B></A> method, passing in the following parameters:
+
+<UL type=disc>
+	<LI>The name of the motif. You might know this from the documentation for the style, or you can obtain it from an index value by using the <A HREF="_dx_idirectmusicstyle8_enummotif_dxaudio.htm"><B>IDirectMusicStyle8::EnumMotif</B></A> method.</LI>
+
+	<LI>A pointer to receive the <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> interface to the segment object to be created by the method. </LI>
+</UL>
+
+<P>The following example function obtains and plays the motif whose name is passed in as <I>pwszMotifName</I>:</P>
+
+<PRE class=syntax><CODE>void PlayMotif(IDirectMusicPerformance8* pPerf, 
+   IDirectMusicStyle8* pStyle, 
+   WCHAR* pwszMotifName)
+{
+  IDirectMusicSegment* pSeg;
+ 
+  // Get the motif segment from the style. Check for S_OK 
+  // specifically, because GetMotif() returns S_FALSE if it 
+  // does not find the motif.
+ 
+  if (S_OK == pStyle-&gt;GetMotif(pwszMotifName, &amp;pSeg))
+  {
+  // Play the segment.
+ 
+  pPerf-&gt;PlaySegment(pSeg, 
+         DMUS_SEGF_BEAT | DMUS_SEGF_SECONDARY,
+         0, 
+         NULL);
+  pSeg-&gt;Release();
+  }
+}
+</CODE></PRE>
+
+<P>Note that <I>pSeg</I> is played as a secondary segment, because a motif is normally played over a primary segment. You cannot play a motif as a primary segment, because it does not have a chord track or band track. If you do want to play a motif against silence, create a primary segment from a style that has only blank patterns, and keep that segment playing while you play the motif.</P>
+
+</BODY>
+</HTML>

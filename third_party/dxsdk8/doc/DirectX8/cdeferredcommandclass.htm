@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CDeferredCommand Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cdeferredcommandclass"></A><SUP></SUP>CDeferredCommand Class</H3>
+
+<P><IMG SRC="cutil13.gif" ALT="CDeferredCommand Class Hierarchy " BORDER=0></P>
+
+<P>Deferred commands are queued by calls to methods on the <A HREF="iqueuecommandinterface.htm"><B>IQueueCommand</B></A> interface and are exposed by the filter graph manager and by some filters. A successful call to one of these methods returns an <A HREF="ideferredcommandinterface.htm"><B>IDeferredCommand</B></A> interface representing the queued command. </P>
+
+<P>A <B>CDeferredCommand</B> object represents a single deferred command and exposes the <A HREF="ideferredcommandinterface.htm"><B>IDeferredCommand</B></A> interface as well as other methods that permit time checks and actual execution. A <B>CDeferredCommand</B> object contains a reference to the <A HREF="ccmdqueueclass.htm"><B>CCmdQueue</B></A> object on which it is queued. </P>
+
+<P>Reference counts control the lifetime of the <B>CDeferredCommand</B> class. When calling the <A HREF="cdeferredcommandinvoke.htm"><B>CDeferredCommand::Invoke</B></A> member function, the calling application gets an interface pointer that is reference-counted, and the <A HREF="ccmdqueueclass.htm"><B>CCmdQueue</B></A> object also holds a reference count on the deferred command. Calling the <A HREF="ideferredcommandcancel.htm"><B>IDeferredCommand::Cancel</B></A> member function takes the deferred command off the command queue and thus reduces the reference count by one. Once taken off the queue, the command cannot be put back on the queue. </P>
+
+<P class=blue><B>Protected Data Members</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>m_bStream </TD>
+<TD width=50%>Flag for <nobr><a ID="PopUp" HREF="#directshow:stream_time" CLASS="PopLink"><U>stream time</U></a></nobr> or presentation time. to be passed to the invoked method. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_Dispatch </TD>
+<TD width=50%>Accesses the <B>ITypeInfo</B> interface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_dispidMethod </TD>
+<TD width=50%>Method on the interface to run. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_DispParams </TD>
+<TD width=50%><A HREF="cdispparamsclass.htm"><B>CDispParams</B></A> object containing the <B>DISPPARAMS</B> parameter list </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_hrResult </TD>
+<TD width=50%>Stores the returned <B>HRESULT</B> value. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_iid </TD>
+<TD width=50%>Globally unique identifier (<B>GUID</B>) of the interface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_pQueue </TD>
+<TD width=50%>Pointer to the <A HREF="ccmdqueueclass.htm"><B>CCmdQueue</B></A> object that exposes the <A HREF="iqueuecommandinterface.htm"><B>IQueueCommand</B></A> interface. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_pUnk </TD>
+<TD width=50%><B>IUnknown</B> pointer to the interface on which the command will be run. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_pvarResult </TD>
+<TD width=50%>Resulting information, if any, from the invoked method. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_time </TD>
+<TD width=50%>Time at which the command will be run. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_wFlags </TD>
+<TD width=50%>Flags specifying the context of the invocation. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Member Functions</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="#cdeferredcommandclass"><B>CDeferredCommand</B></A> </TD>
+<TD width=50%>Constructs a <A HREF="#cdeferredcommandclass"><B>CDeferredCommand</B></A> object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandgetflags.htm">GetFlags</A> </TD>
+<TD width=50%>Retrieves the context flags associated with the deferred command. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandgetiid.htm">GetIID</A> </TD>
+<TD width=50%>Retrieves the interface identifier (IID) of the interface on which the method will be run. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandgetmethod.htm">GetMethod</A> </TD>
+<TD width=50%>Retrieves the dispatch identifier of the method to be run. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandgetparams.htm">GetParams</A> </TD>
+<TD width=50%>Retrieves the <B>DISPPARAMS</B> argument list to the method. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandgetresult.htm">GetResult</A> </TD>
+<TD width=50%>Retrieves the resulting argument list, if one exists. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandgettime.htm">GetTime</A> </TD>
+<TD width=50%>Retrieves the time when the method will be run. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandinvoke.htm">Invoke</A> </TD>
+<TD width=50%>Provides access to methods and properties exposed by an object. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandisstreamtime.htm">IsStreamTime</A> </TD>
+<TD width=50%>Specifies whether the command is to be run at stream time or presentation time. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Implemented IDeferredCommand Methods</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandcancel.htm">Cancel</A> </TD>
+<TD width=50%>Cancels a previously queued <A HREF="cdeferredcommandinvoke.htm"><B>CDeferredCommand::Invoke</B></A> request. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandconfidence.htm">Confidence</A> </TD>
+<TD width=50%>Not currently implemented. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandpostpone.htm">Postpone</A> </TD>
+<TD width=50%>Specifies a new presentation time for a previously queued command. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdeferredcommandgethresult.htm">GetHResult</A> </TD>
+<TD width=50%>Retrieves the <B>HRESULT</B> value of the invoked method. </TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

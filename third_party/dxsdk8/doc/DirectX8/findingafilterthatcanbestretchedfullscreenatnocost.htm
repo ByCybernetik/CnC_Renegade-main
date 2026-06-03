@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Finding a Filter That Can Be Stretched Full-Screen at No Cost</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="findingafilterthatcanbestretchedfullscreenatnocost"></A><SUP></SUP>Finding a Filter That Can Be Stretched Full-Screen at No Cost</H3>
+
+<P>If a full-screen rendering filter can't be found, then the PID tries to find a filter supporting the <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interface that can have its window stretched full-screen without penalty. The PID does this by scanning the list of filters in the filter graph that support <B>IVideoWindow</B>. For each filter found, the PID calls <A HREF="ivideowindowgetmaxidealimagesize.htm"><B>IVideoWindow::GetMaxIdealImageSize</B></A>. If a filter indicates that its window can be stretched full-screen at no cost, then that becomes the nominated filter. </P>
+
+<P>If that nominated filter is then requested to render full-screen, the PID resets a number of the filter's <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> properties and stretches the window to full-screen. This typically means setting a null owner, changing the window styles to not show the border or the caption, and updating the window position to match the current display size. When full-screen mode is switched off, the properties on the filter will be reset to the state prior to the full-screen mode. </P>
+
+<P>Most video renderers supporting <B>IVideoWindow</B> cannot return the maximum ideal image size until they have been activated (either paused or running), because that is when they allocate their resources. For this reason, when scanning the list of filters while the filter graph is in a stopped state, the PID pauses each filter before calling <A HREF="ivideowindowgetmaxidealimagesize.htm"><B>IVideoWindow::GetMaxIdealImageSize</B></A>. After calling this method, the filter is stopped again. </P>
+
+</BODY>
+</HTML>

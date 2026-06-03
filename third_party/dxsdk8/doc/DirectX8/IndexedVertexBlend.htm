@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Indexed Vertex Blending</TITLE>
+<META NAME="MS-HAID" CONTENT="indexed_vertex_blending_graphics"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="indexed vertex blending [Graphics]">
+<META NAME="MS-HKWD" CONTENT="vertex blending [Graphics]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="indexed_vertex_blending_graphics"></A>Indexed Vertex Blending</H3>
+
+<P>Indexed vertex blending extends the vertex blending support in Microsoft&reg; Direct3D&reg; to allow matrices to be used for blending. These matrices are referred to by using a matrix index. These indices are supplied on a per-vertex basis and refer to a palette of up to 256 matrices. Each index is 8 bits and each vertex can have up to four indices, which allows four matrices to be blended per vertex. The indices are packed into a <B>DWORD</B>. Because indices are specified on a per-vertex basis, up to 12 matrices can affect a single triangle, and any matrix in the palette can affect the vertices of one draw call. This approach has the following advantages.</P>
+
+<UL>
+	<LI>It enables more matrices to affect a single triangle.</LI>
+
+	<LI>It enables more blended triangles to be passed in the same draw call.</LI>
+
+	<LI>It makes vertex blending independent of triangle indices. This enables progressive meshes to work in conjunction with vertex blending.</LI>
+</UL>
+
+<P>One disadvantage of this approach is that it does not work with curved-surface primitives when tessellation occurs before vertex processing.</P>
+
+<P>The following illustration demonstrates how four matrices can affect a vertex. Each vertex has up to four indices, so four matrices can be blended per vertex. The illustration below uses the matrices indexed at 0, 2, 5, and 6.</P>
+
+<P><IMG SRC="../../../../Art/dword1.gif" ALT="" BORDER=0></P>
+
+<P>The illustration below demonstrates how up to 12 matrices can affect a triangle. Using indices specified on a per-vertex basis, up to 12 matrices can affect the triangle.</P>
+
+<P><IMG SRC="../../../../Art/dword2.gif" ALT="" BORDER=0></P>
+
+<P>The following formula determines the general case for how matrices effect a vertex.</P>
+
+<P><IMG SRC="../../../../Art/indexedvblend.gif" ALT="" BORDER=0></P>
+
+<P><I>V<SUB>model</SUB></I> is the input model space vertex position. <I>Index0..Index3 </I>are the per-vertex matrix indices packed into a <B>DWORD</B>. <I>M[] </I>is the array of world matrices that get indexed into. <I>b<SUB>0</SUB>..b<SUB>2</SUB> </I>are the blend weights. <I>V<SUB>world</SUB> </I>is the output world space vertex position.</P>
+
+
+
+
+<P>Additional information is contained in the following topic.</P> 
+
+<UL>
+	<LI><A HREF="UsingIndexedVertexBlending.htm">Using Indexed Vertex Blending</A></LI>
+</UL>
+
+</BODY>
+</HTML>

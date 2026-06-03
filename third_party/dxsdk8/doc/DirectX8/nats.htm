@@ -1,0 +1,187 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Network Address Translators, Firewalls, and Proxies</TITLE>
+<META NAME="MS-HAID" CONTENT="network_address_translators_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectPlay, networking">
+<META NAME="MS-HKWD" CONTENT="networking [DirectPlay]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="network_address_translators_dplay"></A>Network Address Translation, Firewalls, and Proxies</H2>
+
+<p>Network Address Translators (NATs), firewalls, and proxies pose similar challenges when designing a game that allows players on different computers to connect to each other. NATs are used to share a single Internet Protocol (IP) address between multiple machines.  This means that a machine's internal IP address will be different from its external IP address, and can result in complications when using Microsoft&reg; DirectPlay&reg;.  Firewalls and proxies are used to prevent unauthorized access to a network or machine and are usually designed to be transparent.  This section describes how to properly configure your game to work with NATs, firewalls, and proxies.</P>
+
+<h3><a name="Using_Nats">Using NATs</a></h3>
+<devlang value="cpp">
+<p>NATs work best with applications where the server is not behind a NAT and the clients do not communicate directly with each other.  If you want your application to run through any hardware or software NAT, you should follow these guidelines:</p>
+<ul>
+<li>Create client/server applications using the <a href="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client.htm"><b>IDirectPlay8Client</b></a> and <a href="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server.htm"><b>IDirectPlay8Server</b></a> interfaces.</li>
+
+<li>Do not put the game server behind a NAT.</li>
+
+<li>Either program your clients to enumerate the game's port directly without using <a href="../../Using/DPNSVR/UsingDpnsvrApplication.htm">DPNSVR</a>, or connect directly without enumeration.</li>
+</ul>
+<p>You can create an application that does not follow these guidelines, but it is not recommended.</p>
+
+<p>In order for clients to enumerate the game's port directly, the client needs to know the host server's port. The client can get this knowledge through a third party, such as a matchmaking system, or the game can be programmed to use a particular port. Of the two options, using the third party is more flexible and is the better solution. If the server is not using a particular port, it should call the <b>GetLocalHostAddresses</b> method to determine on what port it is hosting and communicate that information to the third-party matchmaking service.</p>
+</devlang>
+
+ 
+
+
+
+
+<devlang value="cpp">
+<p>A client enumerates the game's port directly by explicitly specifying the port number in the <a href="../../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address.htm"><b>IDirectPlay8Address</b></a> object passed as the <i>pdpaddrHost</i> parameter in the <a href="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_enumhosts.htm"><b>IDirectPlay8Client::EnumHosts</b></a> call as shown in the following example.  </p>
+
+<pre>
+// Add host port to the address.
+hr = g_pHostAddress->AddComponent( DPNA_KEY_PORT,             // pwszName
+                                   &dwPort, sizeof(dwPort),   // lpvData, dwDataSize
+                                   DPNA_DATATYPE_DWORD );     // dwDataType
+.
+.
+.
+
+// Enumerate host.
+hr = g_pDPClient->EnumHosts(&dpAppDesc,                       // pApplicationDesc
+                            g_pHostAddress,                   // pdpaddrHost
+                            g_pDeviceAddress,                 // pdpaddrDeviceInfo
+                            NULL, 0,                          // pvUserEnumData, size
+                            4,                                // dwEnumCount
+                            0,                                // dwRetryInterval
+                            0,                                // dwTimeOut
+                            NULL,                             // pvUserContext
+                            NULL,                             // pAsyncHandle
+                            DPNENUMHOSTS_SYNC );              // dwFlags
+</pre>
+</devlang>
+
+ 
+
+<devlang value="cpp">
+<p>If you do use enumeration instead of connecting directly, you should keep the enumeration active and pass the host and device addresses indicated in the <a href="../../CPP_Ref/Messages/dpn_msgid_enum_hosts_response.htm">DPN_MSGID_ENUM_HOSTS_RESPONSE</a> message without modification to the call to <b>Connect</b>.  To do this, complete the following tasks.</p>
+<ol>
+<li>Specify INFINITE for the <i>dwEnumCount</i> parameter in the call to the <b>IDirectPlay8Client::EnumHosts</b> method.</li>
+<li>Use <a href="../../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address_duplicate.htm">IDirectPlay8Address::Duplicate</a> and <a href="../../../Intro/ProgramCPP/COM/iunknown_addref.htm">IDirectPlay8Address::AddRef</a> when handling the <a href="../../CPP_Ref/Messages/dpn_msgid_enum_hosts_response.htm">DPN_MSGID_ENUM_HOSTS_RESPONSE</a> message to get private references to the address objects.</li>
+<li>Store the address object pointers in a global location using threadsafe code.</li>
+<li>Retrieve the address object pointers using threadsafe code when the user selects the session to join.</li>
+<li>Pass the address object pointers into the call to <b>Connect</b>.</li>
+<li>Release the references to the address objects when you are done.</li>
+</ol>
+<p>DirectPlay will cancel the enumeration when the <b>Connect</b> method completes successfully.  Do not call <b>CancelAsyncOperation</b> to end the enumeration unless the <b>Connect</b> method completes with a failure. For an example of how to store, retrieve, and release addresses using threadsafe code, see the code for the <a href="../../CPP_Samps/DPCSamples.htm">DirectPlay Samples</a>.</p>
+</devlang>
+
+ 
+
+<p>If you want to allow end users to run their own servers, advise them not to put their game servers behind a NAT, or to explicitly configure their NAT to forward the game host's specific ports to the host machine. End users can also use Microsoft&reg; Windows&reg; Millennium Edition (Windows&nbsp;Me) or Microsoft&reg; Windows&nbsp;XP Internet Connection Sharing (ICS) as their NAT to achieve this same result.</p>
+
+<p>If your game is not able to follow these rules, for example if it is a peer-to-peer game, that game will have problems with most NATs. There is no way to implement a true peer-to-peer networking session where arbitrary users are behind arbitrary NATs. The behavior in this case is much improved when the end users are using Windows&nbsp;Me or Windows&nbsp;XP ICS as their NAT.</p>
+
+<p>Some NATs perform special processing for particular applications or protocols. Windows ICS performs some special processing for DirectPlay. Different versions of Windows ICS perform different processing, depending on what version of DirectPlay was current at the time the Windows ICS was released.</p>
+
+
+<h3>Compatibility for Client/Server Games with NATs</h3>
+
+<p>The following sections discuss compatibility issues for client/server games depending on the NAT being used.</p>
+<h4>Windows&nbsp;98 Second Edition ICS, Windows&nbsp;2000 ICS, and third-party non-Universal Plug and Play NATs</h4>
+<p>Multiple clients behind Windows&nbsp;98 Second Edition ICS, Windows&nbsp;2000 ICS, or third-party NATs that are not Universal Plug and Play (UPnP)-compliant can join a client/server game hosted by a server that is not behind a NAT, as long as the clients behind the NAT use direct host enumeration as described earlier. Clients behind non-UPnP NATs are more likely to be able to join a DirectPlay client/server game if the server is not behind a NAT and the clients use direct host enumeration. </p>
+
+<p>DirectPlay might be able to support a server behind these NATs in some cases.  However, the application will not work automatically.  The end users will need to enable port forwarding.  If you selected a port on which to host, they must manually configure their NAT to redirect traffic received externally to the internal host on that port.  Be aware that you cannot have more than one server behind the NAT.  If you do not select a port, they can attempt to enable port forwarding for the DPNSVR port 6073 and the game port.  DirectPlay will usually select port 2302 for the game port, but if there are other DirectPlay applications running, it will select the next sequential port number available (for example, 2303).  
+The user should consult the documentation for the NAT that they are using for information on setting up port forwarding.  </p>
+<p class="note"><b>Note</b>&nbsp;&nbsp;Most NATs do not support enumeration through the DPNSVR port for client applications.  This is because the client sends initial outbound traffic to the DPNSVR port, but the reply comes from the game port.  Clients can attempt to enable port forwarding for the game port, but like servers, this design limits the user to only one client behind the NAT.</p>
+
+
+
+<h4>Windows&nbsp;Me ICS, Windows&nbsp;XP ICS, and UPnP-compliant NATs</h4>
+<p>Multiple clients behind a Windows&nbsp;Me ICS machine can join a client/server game hosted by a server <i>not</i> behind a NAT, even if the clients do not use direct host enumeration. However, the Windows&nbsp;Me ICS machine sometimes has problems joining games. The Windows&nbsp;Me ICS machine can usually join the game if it joins the session before any of the clients behind the ICS machine join the game. If the ICS machine does not join first, clients behind the ICS machine will be able to join but the client on the ICS machine might not be able to join. </p>
+
+<p>Servers can be located inside the Windows&nbsp;Me ICS machine and still be seen from outside the NAT. No extra configuration is required in ICS or in the application. </p>
+
+<p>Windows&nbsp;XP ICS and other UPnP-compliant NATs can also cooperate with DirectPlay and should not require extra configuration to support clients or servers behind the NAT.  If you are having trouble hosting on a Windows&nbsp;XP ICS machine, be sure that the "Allow other network users to control or disable the shared Internet connection" box is checked.</p>
+
+<devlang value="cpp">
+<p>No NAT can have multiple hosts using the same fixed port simultaneously.  If you are using Windows&nbsp;Me ICS, Windows&nbsp;XP ICS, or UPnP-compliant third-party NATs and you specify a port already in use, you will receive the DPNERR_INVALIDDEVICEADDRESS return code when the <b>Host</b> method is called.  You can allow DirectPlay to select a port and use DPNSVR enumeration or call the <b>GetLocalHostAddresses</b> method to reach the session.  Alternatively, you can allow your users to manually override the fixed port.</p>
+
+<p class="Note"><B>Note</b>&nbsp;&nbsp; When hosting behind these NATs, the <b>GetLocalHostAddresses</b> method returns the public address (the external interface on the NAT machine).  Machines outside or inside the NAT can use this address to join the session. It does not return the address of the local network interface card (NIC).</p>
+</devlang>
+
+ 
+
+<h3>Compatibility for Peer-to-Peer Games with NATs</h3>
+<p>The following sections discuss compatibility issues for peer-to-peer games depending on the NAT being used.</p>
+<h4>Windows&nbsp;98 Second Edition ICS, Windows&nbsp;2000 ICS, and third-party non-UPnP NATs</h4>
+<devlang value="cpp">
+<p><a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm"><b>IDirectPlay8Peer</b></a> will not function properly through Windows&nbsp;98 Second Edition ICS, Windows&nbsp;2000 ICS, and third-party NATs that are not UPnP-compliant. However, you might be able to get some scenarios working, with the following considerations:</p>
+ <ul><li>You might be able to join a peer-to-peer session from behind the NAT as long as you are the first player to connect to the session and the host does not migrate to you.</li>  <li>Explicitly configuring the NAT to forward ports may also allow hosting behind the NAT. If you selected a port on which to host, the end user must manually configure their NAT to redirect traffic received externally to the internal host on that port.  Be aware that you cannot have more than one server behind the NAT.  If you do not select a port, they can attempt to enable port forwarding for the DPNSVR port 6073 and the game port.  DirectPlay will usually select port 2302 for the game port, but if there are other DirectPlay applications running, it will select the next sequential port number available (for example, 2303). The user should consult their NAT's documentation for information on setting up port forwarding.</li></ul>
+<p class="note"><b>Note</b>&nbsp;&nbsp;Most NATs do not support enumeration through the DPNSVR port for peer applications.  This is because the peer sends initial outbound traffic to the DPNSVR port, but the reply comes from the game port.  Peers can attempt to enable port forwarding for the game port, but like hosts, this design limits the user to only one peer behind the NAT.</p>
+</devlang>
+
+ 
+
+
+<h4>Windows&nbsp;Me ICS, Windows&nbsp;XP ICS, and UPnP-compliant NATs</h4>
+<p>Windows&nbsp;Me ICS, Windows&nbsp;XP ICS, and UPnP-compliant NATs cooperate with DirectPlay to make it possible to run full-featured, peer-to-peer DirectPlay sessions through the NAT. Users can host or join DirectPlay sessions that are hosted inside or outside the NAT. No special configuration is required. Even host migration is fully functional.</p>
+
+<p>However, the restriction for Windows&nbsp;Me ICS mentioned previously in the client/server case holds true&mdash;the client on the Windows&nbsp;Me ICS machine must join the session before any client behind the NAT joins the session or else the ICS machine will not be able to join.</p>
+
+<devlang value="cpp">
+<p>As with client/server sessions, no NAT can have multiple hosts using the same fixed port simultaneously.  The call to <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_host.htm"><b>IDirectPlay8Peer::Host</b></a> will fail if the port is already in use on Windows&nbsp;Me ICS, Windows&nbsp;XP ICS, or UPnP-compliant NATs.  For more information, see the client/server section.</p>
+<p><b>Note</b>&nbsp;&nbsp;When hosting behind Windows&nbsp;Me ICS, Windows&nbsp;XP ICS, or UPnP-compliant NATs, the <b>GetLocalHostAddresses</b> method returns the public address (the external interface on the NAT machine).  Machines outside or inside the NAT can use this address to join the session.  It does not return the address of the local NIC.</p>
+</devlang>
+
+ 
+
+
+
+<h3>Using Firewalls and Proxies</h3>
+<p>Applications work best when the server is not behind a firewall or proxy and the clients do not communicate directly with each other. If you want your application to run through any hardware or software firewall, you should follow these guidelines.</p>
+<devlang value="cpp">
+<ul>
+<li>Create client/server applications using the <b>IDirectPlay8Client</b> and <b>IDirectPlay8Server</b> interfaces.</li>
+<li>Do not put servers behind a firewall or proxy.</li> 
+<li>Program your clients to either enumerate the game's port directly (not using DPNSVR) or to connect directly without enumeration.</li>
+<li>Program your clients to use the address objects returned in a DPN_MSGID_ENUM_HOSTS_RESPONSE message in the call to Connect without closing the DirectPlay interface. For information on how to specify a port and how to use the addresses indicated in DPN_MSGID_ENUM_HOSTS_RESPONSE, see the <a href="#Using_Nats">Using NATs</a> section.</li>
+</ul>
+</devlang>
+
+ 
+<p>You can create an application that does not follow these guidelines but it is not recommended.</p>
+
+<h3>Compatibility for Client/Server Games Using Firewalls and Proxies</h3>
+<p>The following sections discuss compatibility issues for client/server games, depending on the firewalls and proxies being used.</p>
+<h4>Windows XP Internet Connection Firewall</h4>
+<p>DirectPlay works with the Internet Connection Firewall (ICF) capabilities of Windows XP.  When your application begins hosting, enumerating, or connecting, the appropriate ports will automatically open and when your application shuts down, these ports will automatically close.  However, the user launching the application must be a member of the administrator group for the computer so that DirectPlay has the security permissions to open the ports.</p>
+
+<h4>Third-Party Firewalls</h4>
+<p>DirectPlay is unable to configure third-party firewalls automatically.  Clients behind a third-party firewall should work if the firewall allows outbound UDP traffic. </p>
+<p>To support servers behind a third-party firewall, end users will have to manually configure their firewall.  If you select a port for the local device address, end users must configure their firewall to open that port.  If you do not select a local port, end users need to attempt to open the DPNSVR port 6073 and the game port.  DirectPlay usually selects port 2302 for the game port but, if there are other DirectPlay applications running, it will select the next sequential port number available (for example, 2303).  Users should consult their firewall's documentation for information on opening ports.</p>
+
+
+<h4>Microsoft Internet Security and Acceleration Server and Third Party Proxies</h4>
+<p>DirectPlay works with the Microsoft Internet Security and Acceleration (ISA) Server and other proxies when running client applications.  Clients that have the ISA Firewall Client software installed should not cancel the enumeration before connecting and should pass the address objects from the DPN_MSGID_ENUM_RESPONSE as described in the <a href="#Using_Nats">Using NATs</a> section.  If the enumeration is cancelled, the ISA Server can close the virtual connection established by the enumeration and the call to <b>Connect</b> will fail.</p>
+
+<p>If you want to support a server application behind an ISA Server proxy, the end user must configure the ISA Server.  If you have selected a port for the local device address, end users must configure the ISA Server to redirect traffic received externally to the internal host on that port.  If you do not select a local port, end users can attempt to configure the ISA Server for the DPNSVR port 6073 as well as the game port. DirectPlay will usually select port 2302 for the game port, but if there are other DirectPlay applications running, it will select the next sequential port number available (for example, 2303).  
+The user should consult the product documentation for how to configure their proxy.  </p>
+<p class="note"><b>Note</b>&nbsp;&nbsp;Most proxies do not support enumeration through the DPNSVR port for client applications.  This is because the client sends initial outbound traffic to the DPNSVR port, but the reply comes from the game port.  Clients can attempt to enable port forwarding for the game port, but like servers, this design limits the user to only one client behind the proxy.</p>
+
+<h3>Compatibility for Peer-to-Peer Games Using Firewalls and Proxies</h3>
+<p>The following sections discuss compatibility issues for peer-to-peer games depending on the firewalls and proxies being used.</p>
+<h4>Windows XP Internet Connection Firewall</h4>
+<p>DirectPlay works with the Internet Connection Firewall (ICF) capabilities of Windows XP.  When your application begins hosting, enumerating, or connecting, the appropriate ports will automatically open and when your application shuts down, these ports will automatically close.  However, the user launching the application must be a member of the administrator group for their computer, so that DirectPlay has the security permissions to open the ports.</p>
+
+<h4>Third-Party Firewalls</h4>
+<p>DirectPlay is unable to configure third-party firewalls automatically. </p>
+<p>To support a host behind a third-party firewall, the end user will have to manually configure their firewall.  If you select a port for the local device address, end users must configure their firewall to open that port.  If you do not select a local port, end users can attempt to open the DPNSVR port 6073 and the game port.  DirectPlay usually selects port 2302 for the game port, but if there are other DirectPlay applications running, it will select the next sequential port number available (for example, 2303).  The user should consult their firewall's documentation for information on opening ports.</p>
+
+<h4>Microsoft Internet Security and Acceleration Server and Third Party Proxies</h4>
+<p>DirectPlay works with the Microsoft Internet Security and Acceleration (ISA) Server and other proxies when running peer applications.  Peers that have the ISA Firewall Client software installed should not cancel the enumeration before connecting and should pass the address objects from the DPN_MSGID_ENUM_RESPONSE as described in the <a href="#Using_Nats">Using NATs</a> section.  If the enumeration is cancelled, the ISA Server can close the virtual connection established by the enumeration and the call to <b>Connect</b> will fail.</p>
+
+<p>If you want to support a server application behind an ISA Server proxy, the end user must configure the ISA Server.  If you have selected a port for the local device address, end users must configure the ISA Server to redirect traffic received externally to the internal host on that port.  If you do not select a local port, end users can attempt to configure the ISA Server for the DPNSVR port 6073 as well as the game port. DirectPlay will usually select port 2302 for the game port, but if there are other DirectPlay applications running, it will select the next sequential port number available (for example, 2303).  
+The user should consult the product documentation for how to configure their proxy.  </p>
+<p class="note"><b>Note</b>&nbsp;&nbsp;Most proxies do not support enumeration through the DPNSVR port for client applications.  This is because the client sends initial outbound traffic to the DPNSVR port, but the reply comes from the game port.  Clients can attempt to enable port forwarding for the game port, but like servers, this design limits the user to only one client behind the proxy.</p>
+</BODY>
+</HTML>

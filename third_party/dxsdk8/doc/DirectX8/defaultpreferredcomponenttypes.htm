@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Default Preferred Component Types</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="defaultpreferredcomponenttypes"></A><SUP></SUP>Default Preferred Component Types</H3>
+
+<P>To determine which components are actually available, the application should always examine a tune request after it has submitted it. If the information is different from what was in the original tune request, the application can take some action, such as alerting the user that additional audio streams are available. But since most users will always want to hear audio in the same language, the Microsoft Unified Tuning Model enables an application to create a list of <B>Default Preferred ComponentTypes,</B> based on user preferences, and attach it to a Tuning Space. For example, a user may specify that a Spanish audio stream should be played whenever one is available.</P>
+
+<P>For every tune request that is submitted, the tuner will query for the originating tuning space, examine the list of default preferred component types, and attempt to acquire the preferred components first. </P>
+
+<P>If a user wishes to override the default preferred component types for a particular program, then the application’s response will depend on whether it is using the Video Control.</P>
+
+<P>If the Video Control is not being used, then the application can override the default preferences by setting a new DefaultPreferredComponentTypes object on the Network Provider directly through its <A HREF="itunerinterface.htm"><B>ITuner</B></A> interface before re-submitting the tune request. </P>
+
+<P>If the Video Control is being used, then the application must take these steps:
+
+<OL>
+	<LI>Call <A HREF="itunerequestget_components.htm"><B>ITuneRequest::get_Components</B></A>.</LI>
+
+	<LI>Use the returned <A HREF="icomponentsinterface.htm"><B>IComponents</B></A> interface to enumerate through the list. Examine the properties, such as <A HREF="icomponentget_desclangid.htm"><B>IComponent::get_DescLangID</B></A>, or <A HREF="icomponentget_type.htm"><B>IComponent::get_Type</B></A>, to determine whether the component should be active or inactive. Use the <A HREF="icomponentput_status.htm"><B>IComponent::put_Status</B></A> method to set the component’s status.</LI>
+
+	<LI>Resubmit the tune request.</LI>
+</OL>
+
+<P>Components and component types are not used for analog network types. </P>
+
+</BODY>
+</HTML>

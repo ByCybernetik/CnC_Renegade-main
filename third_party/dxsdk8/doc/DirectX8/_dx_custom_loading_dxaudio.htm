@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Custom Loading</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_custom_loading_dxaudio"></A><SUP></SUP>Custom Loading</H1>
+
+<P>Specialized applications might create their own object types that encapsulate data from a file or resource. It can be convenient to have the DirectMusic loader handle the loading of such objects. This is especially true if the custom object is referenced by other objects or contains references to other objects. </P>
+
+<P>To implement a loading mechanism that takes advantage of the DirectMusic loader, take the following steps:
+
+<UL type=disc>
+	<LI>Register the object class so that it can be found by <A HREF="_dx_idirectmusicloader8_getobject_dxaudio.htm"><B>IDirectMusicLoader8::GetObject</B></A>.</LI>
+
+	<LI>Implement the <A HREF="_dx_idirectmusicobject8_dxaudio.htm"><B>IDirectMusicObject8</B></A> interface on the object so that the loader can get the information that it needs to find and cache it.</LI>
+
+	<LI>Implement the <B>IPersistStream</B> interface on the object, with full functionality in the <B>IPersistStream::Load</B> method. This is where you parse the data that you obtain through calls on the <B>IStream</B> interface passed by the DirectMusic loader.</LI>
+
+	<LI>In the implementation of <B>Load</B>, ensure that references to other objects are dealt with by querying the <B>IStream</B> for the <A HREF="_dx_idirectmusicgetloader8_dxaudio.htm"><B>IDirectMusicGetLoader8</B></A> interface, then calling <A HREF="_dx_idirectmusicgetloader8_getloader_dxaudio.htm"><B>IDirectMusicGetLoader8::GetLoader</B></A> to obtain a pointer to the DirectMusic loader that created the stream. Once you have this pointer, you can call<B> IDirectMusicLoader8::GetObject</B> to load the new object.</LI>
+</UL>
+
+<P>It might happen that an application needs to manage file input itself—for example, because all objects are stored in a special compressed resource file. The application can create its own loader by creating an object that supports the <B>IDirectMusicLoader8</B> interface, with at least the <B>IDirectMusicLoader8::GetObject</B> method implemented. This implementation of the loader must also create its own stream object that has both the <B>IStream</B> and the <B>IDirectMusicGetLoader8</B> interfaces. </P>
+
+<P>To support container objects, the loader must also implement the <A HREF="_dx_idirectmusicloader8_setobject_dxaudio.htm"><B>IDirectMusicLoader8::SetObject</B></A> method. The implementation should retain all information in the given <B>DMUS_OBJECTDESC</B> structure, copying the stream pointer if necessary. It should then create the object and call <A HREF="_dx_idirectmusicobject8_parsedescriptor_dxaudio.htm"><B>IDirectMusicObject8::ParseDescriptor</B></A> to obtain the rest of the object's information.&nbsp; However, it should not actually load the object until <B>GetObject</B> is called. If only containers with embedded objects need to be handled, only the case where DMUS_OBJ_STREAM is set needs to be implemented.</P>
+
+<P>When caching objects, the loader should store at least the object's GUID, CLSID, and file name.</P>
+
+</BODY>
+</HTML>

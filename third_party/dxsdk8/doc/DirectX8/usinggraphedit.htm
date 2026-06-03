@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using GraphEdit</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="usinggraphedit"></A><SUP></SUP>Using GraphEdit</H1>
+
+<P>When you install the DirectX SDK, GraphEdit appears in the <B>Start</B> menu under <B>Microsoft DirectX 8 SDK</B>, in the submenu <B>DX Utilities</B>. The executable file is GraphEdt.exe. </P>
+
+<P>What follows are brief descriptions of some things you can do using GraphEdit. For more detailed information about these features&#0151;and others&#0151;consult the GraphEdit application help.</P>
+
+<P class=blue><B>Build a File Playback Graph</B></P>
+
+<P>GraphEdit can build a filter graph for file playback. This feature is equivalent to calling the <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A> method in an application. From the <B>File</B> menu, click <B>Render Media File</B>. GraphEdit displays an <B>Open File</B> dialog box. Select a multimedia file and click <B>Open</B>. GraphEdit builds a filter graph to play the file you've selected.</P>
+
+<P>You can also render a media file located at a URL. From the <B>File</B> menu, click <B>Render URL</B>. GraphEdit displays a dialog box in which to type the URL.</P>
+
+<P class=blue><B>Build a Custom Filter Graph</B></P>
+
+<P>GraphEdit can build a custom filter graph, using any of the filters registered on your system. From the <B>Graph</B> menu, click <B>Insert Filters</B>. A dialog box appears with a list of the filters on your system, organized by filter category. GraphEdit builds this list from information in the registry. The following illustration shows the dialog box.</P>
+
+<P><IMG SRC="gedit12.gif" ALT="Which filters do you want to insert? " BORDER=0></P>
+
+<P>To add a filter to the graph, select the name of the filter and click the <B>Insert Filters</B> button, or double-click the filter name. After you have added the filters, you can connect two filters by dragging the mouse from one filter's output pin to another filter's input pin. If the pins accept the connection, GraphEdit draws an arrow connecting them. </P>
+
+<P><IMG SRC="gedit_connect.gif" ALT="Connecting two filters " BORDER=0></P>
+
+<P class=blue><B>Run the Graph</B></P>
+
+<P>Once you have built a filter graph in Graph Edit, you can run the graph to see whether it works as you expect. The <B>Graph</B> menu contains the menu commands <B>Play</B>, <B>Pause</B>, and <B>Stop</B>. These commands invoke to the <A HREF="imediacontrolinterface.htm"><B>IMediaControl</B></A> methods <A HREF="imediacontrolrun.htm">Run</A>, <A HREF="imediacontrolpause.htm">Pause</A>, and <A HREF="imediacontrolstop.htm">Stop</A>, respectively. The GraphEdit toolbar has buttons for these commands, as well: </P>
+
+<P><IMG SRC="gedit_toolbar.gif" ALT="Pause, Play, and Stop buttons " BORDER=0></P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The GraphEdit <B>Stop</B> command first pauses the graph and seeks to time zero (assuming the graph is seekable). For file playback, this action resets the video window to the first frame. Then GraphEdit calls <B>IMediaControl::Stop</B>.</P>
+
+<P>If the graph is seekable, you can seek it by dragging the slider bar that appears below the toolbar. Dragging the slider bar invokes the <A HREF="imediaseekingsetpositions.htm"><B>IMediaSeeking::SetPositions</B></A> method.</P>
+
+<P class=blue><B>View Property Pages</B></P>
+
+<P>Some filters support custom property pages, which provide a user interface for setting properties on the filter. To view a filter's property page in GraphEdit, right-click the filter and select <B>Properties</B> from the pop-up window. GraphEdit displays a property page that contains the property sheets defined by the filter (if any). In addition, GraphEdit includes a property sheet for each pin on the filter. The pin property sheets are defined by GraphEdit, not by the filter. If the pin is connected, the pin property sheet displays the media type for the connection. Otherwise, it lists the pin's preferred media types.</P>
+
+</BODY>
+</HTML>

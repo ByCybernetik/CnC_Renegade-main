@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseControlVideo::SetTargetRect</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasecontrolvideosettargetrect"></A><SUP></SUP>CBaseControlVideo::SetTargetRect</H3>
+
+<P>The <B>SetTargetRect</B> method sets the current target rectangle (pure virtual). This is an internal member function that gets called when the destination rectangle changes. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT SetTargetRect(
+</B>    <B>RECT</B> *<I>pTargetRect</I>
+<B>) PURE;</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pTargetRect </I></P>
+
+<P class=indent>Pointer to the destination rectangle. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Derived classes should override this to know when the destination rectangle changes. It is called from the following member functions. 
+
+<UL type=disc>
+	<LI><A HREF="cbasecontrolvideosetdestinationposition.htm"><B>CBaseControlVideo::SetDestinationPosition</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoput_destinationleft.htm"><B>CBaseControlVideo::put_DestinationLeft</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoput_destinationwidth.htm"><B>CBaseControlVideo::put_DestinationWidth</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoput_destinationtop.htm"><B>CBaseControlVideo::put_DestinationTop</B></A> </LI>
+
+	<LI><A HREF="cbasecontrolvideoput_destinationheight.htm"><B>CBaseControlVideo::put_DestinationHeight</B></A> </LI>
+</UL>
+
+<P>The following example demonstrates an implementation of this function in a derived class. </P>
+
+<PRE class=syntax><CODE>HRESULT CVideoText::SetTargetRect(RECT *pTargetRect)
+{
+    m_pRenderer-&gt;m_DrawImage.SetTargetRect(pTargetRect);
+    return NOERROR;
+}
+</CODE></PRE>
+
+<P>In this example, CVideoText is a class derived from <A HREF="cbasecontrolvideoclass.htm"><B>CBaseControlVideo</B></A>, m_pRenderer holds an object of a class derived from <A HREF="cbasevideorendererclass.htm"><B>CBaseVideoRenderer</B></A>, and the m_DrawImage data member, defined in the derived class, holds a <A HREF="cdrawimageclass.htm"><B>CDrawImage</B></A> object. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasecontrolvideoclass.htm"><B>CBaseControlVideo</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

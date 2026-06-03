@@ -1,0 +1,30 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting Capture Properties</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="settinggraphproperties"></A><SUP></SUP>Setting Capture Properties</H3>
+
+<P>Various filters and pins in the graph might expose interfaces for setting and retrieving properties. Use the <A HREF="icapturegraphbuilder2findinterface.htm"><B>ICaptureGraphBuilder2::FindInterface</B></A> method to obtain pointers to these interfaces. For a list of interfaces that might be useful in your application, see <A HREF="videocaptureinterfaces.htm">Video Capture Interfaces</A>.</P>
+
+<P>The following code example retrieves the <A HREF="iamdroppedframesinterface.htm"><B>IAMDroppedFrames</B></A> interface from an interleaved audio/video capture pin:</P>
+
+<PRE class=syntax><CODE>IAMDroppedFrames *pDropped = NULL;
+pBuilder-&gt;FindInterface(&amp;PIN_CATEGORY_CAPTURE, &amp;MEDIATYPE_Interleaved, 
+    pSrc, IID_IAMDroppedFrames, (void **)&amp;pDropped);
+</CODE></PRE>
+
+<P>However, do <I>not</I> call the <B>FindInterface</B> method to obtain the <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interface, which contains methods for controlling the video playback window. Instead, query the filter graph for this interface. Otherwise, the filter graph will not respond correctly to events such as a change in the screen resolution. You can use <B>IVideoWindow</B> to make the preview window a child of your application window. For more information, see <A HREF="settingthevideowindow.htm">Setting the Video Window</A>.</P>
+
+</BODY>
+</HTML>

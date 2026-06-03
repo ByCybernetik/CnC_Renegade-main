@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IKsPropertySet::QuerySupport</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_ikspropertyset_querysupport_dxaudio"></A><SUP></SUP>IKsPropertySet::QuerySupport</H3>
+
+<P>The <B>QuerySupport </B>method ascertains whether a property in a property set is supported on the port or device. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT QuerySupport(
+  REFGUID </B><I>rguidPropSet</I><B>,</B>
+<B>  ULONG </B><I>ulId</I><B>,</B>
+<B>  PULONG </B><I>pulTypeSupport</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>rguidPropSet</I></P>
+
+<P class=indent>Reference to (C++) or address of (C) a GUID representing the property set to be queried.</P>
+
+<P class=dt><I>ulId</I></P>
+
+<P class=indent>Item within the property set to be accessed. Items are indexed from 0 and are always the same for a given property set.</P>
+
+<P class=dt><I>pulTypeSupport</I></P>
+
+<P class=indent>Address of a variable that receives information about support for the property. This variable can receive one or both of the following flags. See Remarks.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSPROPERTY_SUPPORT_GET</TD>
+<TD width=50%>The property item may be retrieved.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSPROPERTY_SUPPORT_SET</TD>
+<TD width=50%>The property item may be set.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Return values are determined by the designer of the property set. </P>
+
+<P>If the method succeeds, the return value may be S_OK. (See Remarks.)</P>
+
+<P>If it fails, the method may return one of the following error values:</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>E_NOTIMPL (See Remarks.)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>E_POINTER</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Whether it is valid to support some properties within the set but not others depends on the definition of the property set. Consult the hardware manufacturer's specification for the property set of interest. </P>
+
+<P>Some implementations may return S_OK when the property is not supported, and others may return E_NOTIMPL. To be sure that a property is supported, check both the return value of the method and the value returned in <I>pulTypeSupport</I>. If S_OK is returned but <I>pulTypeSupport</I> does not contain a valid flag, the property is not supported.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_ikspropertyset_dxaudio.htm"><B>IKsPropertySet</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

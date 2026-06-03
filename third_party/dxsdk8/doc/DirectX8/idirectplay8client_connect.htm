@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Client::Connect</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8client_connect_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="Connect (IDirectPlay8Client) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8client_connect_dplay"></A>IDirectPlay8Client::Connect</H1>
+
+<P>Establishes the connection to the server. After a connection is established, the communication channel on the interface is open and the application should expect messages to arrive immediately. No messages can be sent by means of the <A HREF="idirectplay8client_send.htm"><B>IDirectPlay8Client::Send</B></A> method until the connection has completed.</P>
+
+<P>Before this method is called, you can obtain an application description by calling <A HREF="idirectplay8client_enumhosts.htm"><B>IDirectPlay8Client::EnumHosts</B></A>. When you call <B>EnumHosts</B>, DPN_MSGID_ENUM_HOSTS_RESPONSE messages are sent to your message handler with the <b><a href="../IDirectPlay8Address/idirectplay8address.htm">IDirectPlay8Address</a></b> objects and the <A HREF="../../Structs/dpn_application_desc.htm"><B>DPN_APPLICATION_DESC</B></A> structure for each host found. This information can be passed without modification to the <b>Connect</b> method.</P>
+
+<PRE class=syntax><B>HRESULT Connect(
+const DPN_APPLICATION_DESC *const</B> <I>pdnAppDesc</I>,
+<B>IDirectPlay8Address *const</B> <I>pHostAddr</I>,
+<B>IDirectPlay8Address *const</B> <I>pDeviceInfo</I>,
+<B>const DPN_SECURITY_DESC *const</B> <I>pdnSecurity</I>,
+<B>const DPN_SECURITY_CREDENTIALS *const</B> <I>pdnCredentials</I>,
+<B>const void *const</B> <I>pvUserConnectData</I>,
+<B>const DWORD</B> <I>dwUserConnectDataSize</I>,
+<B>void *const</B> <I>pvAsyncContext</I>,
+<B>DPNHANDLE *const</B> <I>phAsyncHandle</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pdnAppDesc</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Structs/dpn_application_desc.htm"><B>DPN_APPLICATION_DESC</B></A> structure that describes the application. The only member of this structure that you must set is the <B>guidApplication</B> member. Only some of the members of this structure are used by this method. The only member that you must set is <B>guidApplication</B>. You can also set <B>guidInstance</B>,<B> pwszPassword</B>, <B>dwFlags</B>, and <B>dwSize</B>.</DD>
+
+<DT><I>pHostAddr</I></DT>
+
+<DD>[in] Pointer to an <B>IDirectPlay8Address</B> interface that specifies the addressing information to use to connect to the computer that is hosting. The user can be queried for any missing address information if you set the DPNENUMHOSTS_OKTOQUERYFORADDRESSING flag in the <i>dwFlags</i> parameter.</DD>
+
+<DT><I>pDeviceInfo</I></DT>
+
+<DD>[in] Pointer to an <b><a href="../IDirectPlay8Address/idirectplay8address.htm">IDirectPlay8Address</a></b> object that specifies what network adapter (for example, NIC, modem, and so on) to use to connect to the server.  Some service providers allow this parameter to be NULL or be an address object containing only the service provider component.  In this case, they will use the most appropriate device to reach the designated host.  If you set the DPNCONNECT_OKTOQUERYFORADDRESSING flag in <i>dwFlags</i>, the user can be queried for any missing address information.</DD>
+
+<DT><I>pdnSecurity</I></DT>
+
+<DD>[in] Reserved. Must be NULL.</DD>
+
+<DT><I>pdnCredentials</I></DT>
+
+<DD>[in] Reserved. Must be NULL.</DD>
+
+<DT><I>pvUserConnectData</I></DT>
+
+<DD>[in] Pointer to application-specific data provided to the host or server to further validate the connection. DirectPlay will make a copy of this data when the method is called and therefore you can modify or destroy this data once the connection is complete.  This data is sent to the <A HREF="../../Messages/dpn_msgid_indicate_connect.htm"><B>DPN_MSGID_INDICATE_CONNECT</B></A> message in the <B>pvUserConnectData</B> member. This parameter is optional and you can pass NULL to bypass the connection validation provided by the user code.</DD>
+
+<DT><I>dwUserConnectDataSize</I></DT>
+
+<DD>[in] Variable of type <B>DWORD </B>that specifies the size of the data contained in <I>pvUserConnectData</I>.</DD>
+
+<DT><I>pvAsyncContext</I></DT>
+
+<DD>[in] Pointer to the user-supplied context, which is returned in the <B>pvUserContext</B> member of the <A HREF="../../Messages/dpn_msgid_connect_complete.htm"><B>DPN_MSGID_CONNECT_COMPLETE</B></A> system message. This parameter is optional and can be set to NULL.</DD>
+
+<DT><I>phAsyncHandle</I></DT>
+
+<DD>[out] A <B>DPNHANDLE</B>.<B> </B>When the method returns, <I>phAsyncHandle</I> will point to a handle that you can pass to <B>IDirectPlay8Client::CancelAsyncOperation</B> to cancel the operation. This parameter must be set to NULL if you set the DPNCONNECT_SYNC flag in <I>dwFlags. </I></DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Flag that describes the connection mode. You can set the following flag.
+
+<DL>
+<DT>DPNCONNECT_OKTOQUERYFORADDRESSING</DT>
+
+<DD>Setting this flag will display a standard Microsoft&reg; DirectPlay&reg; dialog box, which queries the user for more information if not enough information is passed in this method.</DD>
+
+<DT>DPNCONNECT_SYNC</DT>
+
+<DD>Process the connection request synchronously. </DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if this method is processed synchronously and is successful. If the request is processed asynchronously, S_OK will be returned if the method is instantly processed. By default, this method is run asynchronously and generally returns <A HREF="../../return_values.htm#dpnsuccess_pending_dplay">DPNSUCCESS_PENDING</A> or one of the following error values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_hostrejectedconnection_dplay">DPNERR_HOSTREJECTEDCONNECTION</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidapplication_dplay">DPNERR_INVALIDAPPLICATION</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invaliddeviceaddress_dplay">DPNERR_INVALIDDEVICEADDRESS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidhostaddress_dplay">DPNERR_INVALIDHOSTADDRESS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidinstance_dplay">DPNERR_INVALIDINSTANCE</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidinterface_dplay">DPNERR_INVALIDINTERFACE</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidpassword_dplay">DPNERR_INVALIDPASSWORD</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_noconnection_dplay">DPNERR_NOCONNECTION</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_nothost_dplay">DPNERR_NOTHOST</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_sessionfull_dplay">DPNERR_SESSIONFULL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_alreadyconnected_dplay">DPNERR_ALREADYCONNECTED</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<p>It is not required to enumerate hosts before calling <b>Connect</b> if you know the appropriate host and device information.</p>
+<p>If you do call the <a href="idirectplay8client_enumhosts.htm"><b>IDirectPlay8Client::EnumHosts</b></a> method and you want to ensure better network address translation (NAT) and proxy support when using the TCP/IP service provider or prevent redialing with the modem service provider, keep the enumeration active when calling <b>Connect</b>.  To prevent the enumeration from completing, set the <i>dwEnumCount</i> parameter to INFINITE and do not use the <b><a href="idirectplay8client_cancelasyncoperation.htm">IDirectPlay8Client::CancelAsyncOperation</a></b> to terminate the enumeration before the connect operation has completed.  You should also pass the <b>pAddressSender</b> and <b>pAddressDevice</b> address objects in the DPNMSG_ENUM_HOSTS_RESPONSE message without modification into the <i>pHostAddr</i> and <i>pDeviceInfo</i> parameters of the <b>Connect</b> method.  To pass the address objects to <b>Connect</b> outside of the callback function, use <b><a href="../IDirectPlay8Address/idirectplay8address_duplicate.htm">IDirectPlay8Address::Duplicate</a></b> or <b>IDirectPlay8Address::AddRef</b> to prevent the object from being destroyed and store the pointers using thread-safe code.  DirectPlay will automatically cancel the enumeration when the connect completes with DPN_OK or when <b><a href="idirectplay8client_close.htm">IDirectPlay8Client::Close</a></b> is called.</p>
+
+<P>Although multiple enumerations can be run concurrently and can be run across the duration of a connection, only one connection is allowed per interface. To establish a connection to more than one application, you must create another interface. </P>
+
+<P>When this method is called, a <A HREF="../../Messages/dpn_msgid_indicate_connect.htm"><B>DPN_MSGID_INDICATE_CONNECT</B></A> message is posted to the server's message handler. On retrieval of this message, the host can pass back connection reply data to the <B>Connect</B> method. Connection reply data can send a message indicating that the host does not approve the connection. The calling application can then handle this reply appropriately.</P>
+
+<p>If <b>Connect</b> is called synchronously, the following outcomes are possible.</p>
+<ul>
+<li>Connection Successful.  The application will receive a <B>DPN_MSGID_CONNECT_COMPLETE</B> message containing the success code and the <b>Connect</b> method will return with DPN_OK.</li>
+<li>Connection fails because the server rejects the connection.  The application will receive a <b>DPN_MSGID_CONNECT_COMPLETE</b> message containing the DPNERR_HOSTREJECTEDCONNECTION failure code.  The <b>Connect</b> method will also return with the error code DPNERR_HOSTREJECTEDCONNECTION.  The <b>DPN_MSGID_CONNECT_COMPLETE</b> message provides an opportunity for the client application to inspect any data the server returns with the rejection.</li>
+<li>Connection fails for any other reason.  The application will not receive a <b>DPN_MSGID_CONNECT_COMPLETE</b> message, and the <b>Connect</b> method will return with the appropriate error code.</li>
+</ul>
+
+<p>If <b>Connect</b> is called asynchronously, the method returns immediately with DPNSUCCESS_PENDING.  A <b>DPN_MSGID_CONNECT_COMPLETE</b> message will follow after the connection is complete, containing the result of the connection.  The only time the method does not return DPNSUCCESS_PENDING is when validation of the supplied parameters fails, in which case the appropriate error code is returned. </p>
+
+<p>When the connection request completes, all outstanding enumerations are canceled with the return of DPNERR_USERCANCEL.</p>
+
+<P>The hResultCode on the completion will indicate S_OK if the Connect() attempt was successful, or an error otherwise. If the Host player returned anything other than S_OK from the <B>DPN_MSGID_INDICATE_CONNECT</B> message, the likely error code in the completion will be DPNERR_HOSTREJECTEDCONNECTION.</P>
+
+
+<P>To close the connection established with this method, call the <A HREF="idirectplay8client_close.htm"><B>IDirectPlay8Client::Close</B></A> method.</P>
+
+<P><B>Note</B>&nbsp;&nbsp;If you set the DPNCONNECT_OKTOQUERYFORADDRESSING flag in <I>dwFlags</I>, the service provider might attempt to display a dialog box to ask the user to complete the address information. You must have a visible window present when the service provider tries to display the dialog box, or your application will lock.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

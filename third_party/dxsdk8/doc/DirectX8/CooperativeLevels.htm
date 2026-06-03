@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Cooperative Levels</TITLE>
+<META NAME="MS-HAID" CONTENT="cooperative_levels_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="devices [DirectInput], cooperative levels">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="cooperative_levels_dinput"></A>Cooperative Levels</H3>
+
+<devlang value="cpp">
+<P>The cooperative level of a device determines how the input is shared with other applications and with the Microsoft® Windows® system. You set it by using the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setcooperativelevel.htm"><B>IDirectInputDevice8::SetCooperativeLevel</B></A> method, as in the following code example:</P>
+
+<PRE>/* hwnd is the top-level window handle. */
+lpdiDevice-&gt;SetCooperativeLevel(hwnd, 
+        DISCL_NONEXCLUSIVE | DISCL_FOREGROUND) 
+</PRE>
+
+<P>The parameters are the handle to the top-level window associated with the device (generally the application window) and one or more flags. </P>
+</devlang>
+
+ 
+
+<P>Although DirectInput provides a default setting, you should still explicitly set the cooperative level because this is the only way to give DirectInput the window handle. Without this handle, DirectInput cannot react to situations that involve window messages, such as joystick recalibration.</P>
+
+<P>The valid flag combinations are shown in the following table. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=50%>Flags</TH>
+<TH align=left width=50%>Notes</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DISCL_NONEXCLUSIVE<BR>
+DISCL_BACKGROUND</TD>
+<TD width=50%>The default setting</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DISCL_NONEXCLUSIVE<BR>
+DISCL_FOREGROUND</TD>
+<TD width=50%> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DISCL_EXCLUSIVE<BR>
+DISCL_FOREGROUND</TD>
+<TD width=50%> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DISCL_EXCLUSIVE<BR>
+DISCL_BACKGROUND</TD>
+<TD width=50%>Not valid for keyboard or mouse</TD>
+</TR>
+</TABLE><BR>
+
+<P>For the keyboard, you can also include DISCL_NOWINKEY in combination with DISCL_NONEXCLUSIVE. This flag disables the Windows logo key so that users cannot inadvertently break out of the application. In exclusive mode, the Windows logo key is always disabled. </P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Even if the cooperative level for the application is disabling the Windows logo key passively through an exclusive cooperative level or actively through use of the DISCL_NOWINKEY flag, that key will be active while the default action mapping UI is displayed.</P>
+
+<P>The cooperative level has two main components: whether the device is being used in the foreground or the background, and whether it is being used exclusively or nonexclusively. </P>
+
+<H4>Foreground vs. Background</H4>
+
+<P>A foreground cooperative level means that the input device is available only when the application is in the foreground or, in other words, has the input focus. If the application moves to the background, the device is automatically unacquired, or made unavailable.</P>
+
+<P>A background cooperative level really means foreground and background. A device with a background cooperative level can be acquired and used by an application at any time.</P>
+
+<P>You will usually want to have foreground access only, since most applications are not designed to respond to input that takes place when another program is in the foreground.</P>
+
+<P>While developing an application, it is useful to employ conditional compilation so that the background cooperative level is always set for debugging. This prevents your application from losing access to the device every time it moves to the background as you switch to the debugging environment.</P>
+
+<H4>Exclusive vs. Nonexclusive</H4>
+
+<P>In most cases, the fact that your application is using a device at the exclusive level does not mean that other applications cannot get data from the device. Also, an application that requests background exclusive mode may lose access if another application requests exclusive access.  The application can regain access to the device by manually unacquiring the device and reaquiring it.</P>
+
+<P>Consider the example of a music player that accepts input from a hand-held remote-control device, even when the application is running in the background. Now suppose you run a similar application that plays movies in response to signals from the same remote control. What happens when the user presses <B>Play</B>? Both programs start playing, which is probably not what the user wants. To prevent this from happening, each application should have the DISCL_EXCLUSIVE flag set so that only one of them can be running at a time.</P>
+
+<P>To use force-feedback effects, an application must have exclusive access to the device.</P>
+
+<devlang value="cpp">
+<P>Windows itself requires exclusive access to the system mouse. The reason is that system mouse events such as a click on an inactive window could force an application to unacquire the device, with potentially harmful results such as a loss of data from the input buffer. So when an application has exclusive access to the system mouse, created by passing GUID_SysMouse to <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_createdevice.htm"><B>IDirectInput8::CreateDevice</B></A>, Windows is not allowed any access and no mouse messages are generated. A further side effect is that the cursor disappears.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

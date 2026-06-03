@@ -1,0 +1,218 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Performance Optimizations</TITLE>
+<META NAME="MS-HAID" CONTENT="performance_optimizations_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="dynamic textures">
+<META NAME="MS-HKWD" CONTENT="Tips">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="performance_optimizations_graphics"></A>Performance Optimizations</H2>
+
+<P>Every developer who creates real-time applications that use three-dimensional (3-D) graphics is concerned about performance optimization. This section provides you with guidelines about getting the best performance from your code.</P>
+
+<H3><A NAME="general_performance_tips_graphics"></A>General Performance Tips</H3>
+
+<P>Follow these general guidelines to increase the performance of your application.</P>
+
+<UL>
+	<LI>Clear only when you must.</LI>
+
+	<li>Minimize state changes and group the remaining state changes. </li>
+
+	<LI>Use smaller textures, if you can do so.</LI>
+    
+    <li>Draw objects in your scene from front to back.</li>
+
+    <li>Use triangle strips instead of lists and fans.  For optimal vertex cache performance, arrange strips to reuse triangle vertices sooner, rather than later.</li>
+
+	<LI>Gracefully degrade special effects that require a disproportionate share of system resources.</LI>
+
+	<LI>Constantly test your application's performance.</LI>
+
+	<LI>Minimize vertex buffer switches.</LI>
+
+	<LI>Use static vertex buffers where possible.</LI>
+
+	<LI>Use one large static vertex buffer per FVF for static objects, rather than one per object.</LI>
+    
+	<LI>If your application needs random access into the vertex buffer, choose a vertex format size that is a multiple of 32 bits. Otherwise, select the smallest appropriate format.</LI>
+
+    <LI>Draw using indexed primitives. This may allow for more efficient vertex caching within hardware.</LI>
+    
+    <li>If the depth buffer format contains a stencil channel, always clear the depth and stencil channels at the same time.</li>
+
+	<LI>Do not copy to output registers unless necessary in shaders. For example:
+
+<PRE>
+mad oD0, r1, v0, c[3] 
+</PRE>
+
+<P>rather than:</P>
+
+<PRE>mad r1, v0, c0
+mov oD0, r1
+</PRE>
+</LI>
+</UL>
+
+<H3><A NAME="databases_and_culling_graphics"></A>Databases and Culling</H3>
+
+<P>Building a reliable database of the objects in your world is key to excellent performance in Microsoft&reg; Direct3D&reg;. It is more important than improvements to rasterization or hardware.</P>
+
+<P>You should maintain the lowest polygon count you can possibly manage. Design for a low-polygon count by building low-polygon models from the start. Add polygons if you can do so without sacrificing performance later in the development process. Remember, the fastest polygons are the ones you don't draw.</P>
+
+<H3><A NAME="batching_primitives_graphics"></A>Batching Primitives</H3>
+
+<P>To get the best rendering performance during execution, try to work with primitives in batches and keep the number of render-state changes as low as possible. For example, if you have an object with two textures, group the triangles that use the first texture and follow them with the necessary render state to change the texture. Then group all the triangles that use the second texture. The simplest hardware support for Direct3D is called with batches of render states and batches of primitives through the hardware abstraction layer (HAL). The more effectively the instructions are batched, the fewer HAL calls are performed during execution.</P>
+
+<H3><A NAME="lighting_tips_graphics"></A>Lighting Tips</H3>
+
+<P>Because lights add a per-vertex cost to each rendered frame, you can achieve significant performance improvements by being careful about how you use them in your application. Most of the following tips derive from the maxim, the fastest code is code that is never called.</P>
+
+<UL>
+	<LI>Use as few light sources as possible. If you only need to increase the overall lighting level, use the ambient light instead of adding a new light source. It's much cheaper.</LI>
+
+	<LI>Directional lights are cheaper than point lights or spotlights. For directional lights, the direction to the light is fixed and doesn't need to be calculated on a per-vertex basis.</LI>
+
+	<LI>Spotlights can be cheaper than point lights, because the area outside the cone of light is calculated quickly. Whether spotlights are cheaper depends on how much of your scene is lit by the spotlight.</LI>
+
+	<LI>Use the range parameter to limit your lights to only the parts of the scene you need to illuminate. All the light types exit fairly early when they are out of range.</LI>
+
+	<LI>Specular highlights almost double the cost of a light. Use them only when you must. Set the D3DRS_SPECULARENABLE render state to 0, the default value, whenever possible. When defining materials, you must set the specular power value to zero to turn off specular highlights for that material; simply setting the specular color to 0,0,0 is not enough.</LI>
+</UL>
+
+<H3><A NAME="texture_size_graphics"></A>Texture Size</H3>
+
+<P>Texture-mapping performance is heavily dependent on the speed of memory. There are a number of ways to maximize the cache performance of your application's textures.</P>
+
+<UL>
+	<LI>Keep the textures small. The smaller the textures are, the better chance they have of being maintained in the main CPU's secondary cache.</LI>
+
+	<LI>Do not change the textures on a per-primitive basis. Try to keep polygons grouped in order of the textures they use.</LI>
+
+	<LI>Use square textures whenever possible. Textures whose dimensions are 256&times;256 are the fastest. If your application uses four 128&times;128 textures, for example, try to ensure that they use the same palette and place them all into one 256&times;256 texture. This technique also reduces the amount of texture swapping. Of course, you should not use 256&times;256 textures unless your application requires that much texturing because, as mentioned, textures should be kept as small as possible.</LI>
+</UL>
+
+<H3><A NAME="dynamic_textures"></A>Using Dynamic Textures</H3>
+
+<devlang value="cpp">
+<P>Dynamic textures are a new Microsoft&reg; DirectX&reg; 8.1 feature. To find out if the driver supports dynamic textures, check the D3DCAPS2_DYNAMICTEXTURES flag of the <A HREF="../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><b>D3DCAPS8</b></A> structure.</P>
+</devlang>
+
+ 
+
+<P>Keep the following things in mind when working with dynamic textures.</P>
+
+<UL>
+    <LI>They cannot be managed. For example, their pool cannot be D3DPOOOL_MANAGED.</LI>
+    <LI>Dynamic textures can be locked, even if they are created in D3DPOOL_DEFAULT.</LI>
+    <LI>D3DLOCK_DISCARD is a valid lock flag for dynamic textures.</LI>    
+</UL>
+
+<P>It is a good idea to create only one dynamic texture per format and possibly per size. Dynamic mipmaps, cubes, and volumes are not recommended because of the additional overhead in locking every level. For mipmaps, LOCK_DISCARD is allowed only on the top level. All levels are discarded by locking just the top level. This behavior is the same for volumes and cubes. For cubes, the top level and face 0 are locked.</P>
+
+<P>The following pseudocode shows an example of using a dynamic texture.</P>
+
+<PRE>DrawProceduralTexture(pTex)
+{
+    // pTex should not be very small since overhead of calling driver every DISCARD
+    // will not justify the performance gain. Experimentation is encouraged.
+    pTex->Lock(DISCARD);
+    &lt;Overwrite *entire* texture&gt;
+    pTex->Unlock();
+    pDev->SetTexture();
+    pDev->DrawPrimitive();
+}
+</PRE>
+
+<H3><A NAME="using_dynamic_vertex_and_index_buffers_graphics"></A>Using Dynamic Vertex and Index Buffers</H3>
+
+<P>Dynamic vertex and index buffers have a difference in performance based the size and usage. The usage styles below help to determine whether to use D3DLOCK_DISCARD or D3DLOCK_NOOVERWRITE for the <I>Flags </I>parameter of the <B>Lock</B> method.</P>
+
+<P>Usage Style 1:</P>
+
+<PRE>for loop()
+{
+    pBuffer-&gt;Lock(...D3DLOCK_DISCARD...); //Ensures that hardware 
+                                          //doesn't stall by returning 
+                                          //a new pointer.
+    Fill data (optimally 1000s of vertices/indices, no fewer) in pBuffer.
+    pBuffer-&gt;Unlock()
+    Change state(s).
+    DrawPrimitive() or DrawIndexedPrimitive()
+}
+</PRE>
+
+<P>Usage Style 2:</P>
+
+<PRE>for loop()
+{
+    pVB-&gt;Lock(...D3DLOCK_DISCARD...); //Ensures that hardware doesn't 
+                                      //stall by returning a new 
+                                      //pointer.
+    Fill data (optimally 1000s of vertices/indices, no fewer) in pBuffer.
+    pBuffer-&gt;Unlock
+    for loop( 100s of times )
+    {
+        Change State
+        DrawPrimitive() or DrawIndexPrimitives() //Tens of primitives
+    }
+}
+</PRE>
+
+<P>Usage Style 3:</P>
+
+<PRE>for loop()
+{
+    If there is space in the buffer
+    {
+        // Append vertices/indices.
+        pBuffer-&gt;Lock(…D3DLOCK_NOOVERWRITE…);
+    }
+    Else
+    {
+        // Reset to beginning.
+        pBuffer-&gt;Lock(…D3DLOCK_DISCARD…);
+    }
+    Fill few 10s of vertices/indices in pBuffer
+    pBuffer-&gt;Unlock
+    Change State
+    DrawPrimitive() or DrawIndexedPrimitive() // A few primitives
+
+    }
+    </PRE>
+
+<P>Style 1 is faster than either style 2 or 3, but is generally not very practical. Style 2 is usually faster than style 3, provided that the application fills at least a couple thousand vertices/indices for every <B>Lock,</B> on average. If the application fills fewer than that on average, then style 3 is faster. There is no guaranteed answer as to which lock method is faster and the best way to find out is to experiment.</P>
+
+<H3><A NAME="using_meshes_graphics"></A>Using Meshes</H3>
+
+<P>You can optimize meshes by using Direct3D indexed triangles instead of indexed triangle strips. The hardware will discover that 95 percent of successive triangles actually form strips and adjust accordingly. Many drivers do this for legacy hardware also.</P>
+
+<P>Direct3DX mesh objects can have each triangle, or face, tagged with a <B>DWORD</B>, called <i>the attribute</i> of that face. The semantics of the <B>DWORD</B> are user-defined. They are simply used by Direct3DX to classify the mesh into subsets. The application sets per-face attributes using the <B>LockAttributeBuffer</B> call. The <B>Optimize</B> method has an option to group the mesh vertices and faces on attributes using the D3DXMESHOPT_ATTRSORT option. When this is done, the mesh object calculates an attribute table that can be obtained by the application by calling <B>GetAttributeTable</B>. This call returns 0 if the mesh is not sorted by attributes. There is no way for an application to set an attribute table because it is generated by the <B>Optimize method</B>. The attribute sort is data sensitive, so if the application knows that a mesh is attribute sorted, it still needs to call <B>Optimize</B> to generate the attribute table.</P>
+
+<P>The following topics describes the different attributes of a mesh.</P>
+
+<P><B>Attribute ID</B></P>
+
+<P>An attribute ID is a value that associates a group of faces with an attribute group. This ID describes which subset of faces <B>DrawSubset</B> should draw. Attribute IDs are specified for the faces in the attribute buffer. The actual values of the attribute IDs can be anything that fits in 32bits, but it is common to use 0 to <i>n</i> where <i>n</i> is the number of attributes.</P>
+
+<P><B>Attribute Buffer</B></P>
+
+<P>The attribute buffer is an array of <B>DWORD</B>s (one per face) that specifies which attribute group each face belongs in. This buffer is initialized to zero on creation of a mesh, but is either filled by the load routines or must be filled by the user if more than one attribute with ID 0 is desired. This buffer contains the information that is used to sort the mesh based on attributes in <B>Optimize</B>. If no attribute table is present, <B>DrawSubset</B> scans this buffer to select the faces of the given attribute to draw.</P>
+
+<P><B>Attribute Table</B></P>
+
+<P>The attribute table is a structure owned and maintained by the mesh. The only way for one to be generated is by calling <B>Optimize</B> with attribute sorting or stronger optimization enabled. The attribute table is used to quickly initiate a single draw primitive call to <B>DrawSubset</B>. The only other use is that progressing meshes also maintain this structure, so it is possible to see what faces and vertices are active at the current level of detail.</P>
+
+<H3><A NAME="z_buffer_performance_graphics"></A>Z-Buffer Performance</H3>
+
+<P>Applications can increase performance when using z-buffering and texturing by ensuring that scenes are rendered from front to back. Textured z-buffered primitives are pretested against the z-buffer on a scan line basis. If a scan line is hidden by a previously rendered polygon, the system rejects it quickly and efficiently. Z-buffering can improve performance, but the technique is most useful when a scene includes a great deal of <I>overdraw</I>. Overdraw is the average number of times that a screen pixel is written to. Overdraw is difficult to calculate exactly, but you can often make a close approximation. If the overdraw averages less than 2, you can achieve the best performance by turning z-buffering off and rendering the scene from back to front.</P>
+
+<P>On faster personal computers, software rendering to system memory is often faster than rendering to video memory although it has the disadvantage of not being able to use double buffering or hardware-accelerated clear operations. If your application can render to either system or video memory, and if you include a routine that tests which is faster, you can take advantage of the best approach on the current system. The Direct3D sample code in this software development kit (SDK) demonstrates this strategy. It is necessary to implement both methods because there is no other way to test the speed. Speeds can vary enormously from computer to computer, depending on the main-memory architecture and the type of graphics adapter being used. </P>
+
+</BODY>
+</HTML>

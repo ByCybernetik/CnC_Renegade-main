@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseWindow::GetClassWindowStyles</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasewindowgetclasswindowstyles"></A><SUP></SUP>CBaseWindow::GetClassWindowStyles</H3>
+
+<P>The <B>GetClassWindowStyles</B> method retrieves the window's class styles and window styles.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual LPTSTR GetClassWindowStyles(
+</B>    <B>DWORD</B> *<I>pClassStyles</I><B>,</B>
+    <B>DWORD</B> *<I>pWindowStyles</I><B>,</B>
+    <B>DWORD</B> *<I>pWindowStylesEx</I>
+<B>) PURE;</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pClassStyles</I></P>
+
+<P class=indent>Pointer to a variable that receives the class styles.</P>
+
+<P class=dt><I>pWindowStyles</I></P>
+
+<P class=indent>Pointer to a variable that receives the window styles.</P>
+
+<P class=dt><I>pWindowStylesEx</I></P>
+
+<P class=indent>Pointer to a variable that receives the extended window styles.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns a static text string that contains the class name.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <A HREF="cbasewindowpreparewindow.htm"><B>CBaseWindow::PrepareWindow</B></A> method calls this method to retrieve the window's class styles and window styles. </P>
+
+<P>This method is pure virtual; the derived class must implement it. The following example shows a possible implementation:</P>
+
+<PRE class=syntax><CODE>LPTSTR CMyWindowClass::GetClassWindowStyles(DWORD *pClassStyles,
+                                            DWORD *pWindowStyles,
+                                            DWORD *pWindowStylesEx)
+{
+    *pClassStyles = CS_HREDRAW | CS_VREDRAW;
+    *pWindowStyles = WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN;
+    *pWindowStylesEx = WS_EX_WINDOWEDGE;
+    return TEXT("MyWindowClass");
+}
+</CODE></PRE>
+
+<P>The object uses the class style for the <B>lpszClassName</B> member of a WNDCLASS structure, which it passes to the <B>RegisterClass</B> function. The object uses the window styles for the <I>dwExStyle</I> and <I>dwStyle</I> parameters of the <B>CreateWindowEx</B> function. For more information, see the Platform SDK.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasewindowclass.htm"><B>CBaseWindow</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

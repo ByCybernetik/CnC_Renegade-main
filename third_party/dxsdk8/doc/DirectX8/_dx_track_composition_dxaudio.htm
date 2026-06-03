@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Track Composition</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_track_composition_dxaudio"></A><SUP></SUP>Track Composition</H1>
+
+<P>Most tracks in a segment are fixed and generate the same data each time the segment is played. However, tracks can generate their data dynamically each time they start playing or each time they loop, provided they implement the <A HREF="_dx_idirectmusictrack8_compose_dxaudio.htm"><B>IDirectMusicTrack8::Compose</B></A> method and are configured to do so. </P>
+
+<P>One standard track, the signpost track, supports composition. The signpost track composes a new chord track from a <nobr><a ID="PopUp" HREF="#directxaudio:chordmap" CLASS="PopLink"><U>chordmap</U></a></nobr>. </P>
+
+<P>Normally the track configuration is set by the author, but the application can turn track composition behaviors on and off by passing one or more of the following flags to <A HREF="_dx_idirectmusicsegment8_settrackconfig_dxaudio.htm"><B>IDirectMusicSegment8::SetTrackConfig</B></A> or <A HREF="_dx_idirectmusicsegmentstate8_settrackconfig_dxaudio.htm"><B>IDirectMusicSegmentState8::SetTrackConfig</B></A>. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Effect</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_COMPOSING</TD>
+<TD width=50%>The track is composed by the <A HREF="_dx_idirectmusicsegment8_compose_dxaudio.htm"><B>IDirectMusicSegment8::Compose</B></A> method. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_LOOP_COMPOSE</TD>
+<TD width=50%>The track is automatically composed each time the segment loops.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DMUS_TRACKCONFIG_PLAY_COMPOSE </TD>
+<TD width=50%>The track is automatically composed each time the segment starts.</TD>
+</TR>
+</TABLE><BR>
+
+<P>Automatic composition can take place only when the segment contains a track in which to put the composed content. When the signpost track is composed, it requires a chord track for the new chords. You can ensure that the necessary tracks exist by calling <B>IDirectMusicSegment8::Compose</B> before playing the segment.</P>
+
+<P>If you choose to do all composition manually, the only configuration flag to set is DMUS_TRACKCONFIG_COMPOSING. Provided neither of the other two flags is set, the tracks will be composed only when you call <B>Compose</B>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Building a Filter Graph for ASF Output</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="buildingagraph"></A><SUP></SUP>Building a Filter Graph for ASF Output</H3>
+
+<P>You can build a filter graph using the ASF Writer in two ways. The first way is to manually add each filter to the graph and connect the pins. After adding the ASF Writer, configure it through the <B>IConfigAsfWriter</B> methods, if the default profile is not suitable, and connect the ASF Writer input pins to the corresponding output pins on the upstream filters.</P>
+
+<P>The second way is to call the <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A> method with the name of the file to convert to ASF. <B>RenderFile</B> automatically builds a complete graph for rendering the file. In your application code, you then manually remove the renderer filters and insert the ASF Writer. This involves five basic steps:
+
+<OL>
+	<LI>Add the ASF Writer to the graph.</LI>
+
+	<LI>Disconnect the renderer filters and store the output pins they were connected to.</LI>
+
+	<LI>Remove the renderer filters from the graph.</LI>
+
+	<LI>Configure the ASF Writer.</LI>
+
+	<LI>Connect the ASF Writer input pins to the output pins by using <B>IGraphBuilder::Connect</B>.</LI>
+</OL>
+
+<P>The following illustration shows typical ASF Writer filter graph configurations.</P>
+
+<P><IMG SRC="asf_writer_filter_graph.gif" ALT="ASF Writer filter graphs " BORDER=0></P>
+
+</BODY>
+</HTML>

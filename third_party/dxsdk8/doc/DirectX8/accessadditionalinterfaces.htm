@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Access Additional Interfaces</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="accessadditionalinterfaces"></A><SUP></SUP>Access Additional Interfaces</H3>
+
+<P>If your filter implements any interfaces that aren't implemented in the base classes, you must override the <B>NonDelegatingQueryInterface</B> function and return pointers to the implemented interfaces. 
+
+<OL>
+	<LI>In the public section of your filter class definition, declare <B>NonDelegatingQueryInterface</B>: 
+<PRE class=syntax><CODE>    STDMETHODIMP NonDelegatingQueryInterface(REFIID riid, void ** ppv);
+</CODE></PRE>
+</LI>
+
+	<LI>In the implementation section of your class, implement the <B>NonDelegatingQueryInterface</B> function. For example: 
+<PRE class=syntax><CODE>    // Reveal persistent stream and property pages.
+    STDMETHODIMP CMyFilter::NonDelegatingQueryInterface(REFIID riid, void **ppv)
+    {
+        if (riid == IID_IPersistStream) {
+          AddRef( );   // Add a reference count. Be sure to release when done.
+         *ppv = (void *) (IPersistStream *) this; 
+          return NOERROR;
+       }
+       else if (riid == IID_ISpecifyPropertyPages) {
+             return GetInterface((ISpecifyPropertyPages *) this, ppv);
+       }  
+       else {
+          return CTransInPlaceFilter::NonDelegatingQueryInterface(riid, ppv);
+       }
+    }
+</CODE></PRE>
+</LI>
+</OL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIEFFESCAPE</TITLE>
+<META NAME="MS-HAID" CONTENT="dieffescape_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dieffescape_dinput"></A>DIEFFESCAPE</H1>
+
+<P>Used by the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_escape.htm"><B>IDirectInputDevice8::Escape</B></A> and <A HREF="../Ifaces/IDirectInputEffect/idirectinputeffect_escape.htm"><B>IDirectInputEffect::Escape</B></A> methods to pass hardware-specific data directly to the device driver.</P>
+
+<PRE class=syntax>typedef struct DIEFFESCAPE {
+    DWORD  dwSize;
+    DWORD  dwCommand;
+    LPVOID lpvInBuffer;
+    DWORD  cbInBuffer;
+    LPVOID lpvOutBuffer;
+    DWORD  cbOutBuffer;
+} DIEFFESCAPE, *LPDIEFFESCAPE;
+</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of the structure in bytes. This member must be initialized before the structure is used.</DD>
+
+<DT><B>dwCommand</B></DT>
+
+<DD>Driver-specific command number. Consult the driver documentation for a list of valid commands.</DD>
+
+<DT><B>lpvInBuffer</B></DT>
+
+<DD>Buffer containing the data required to perform the operation.</DD>
+
+<DT><B>cbInBuffer</B></DT>
+
+<DD>Size, in bytes, of the <B>lpvInBuffer</B> buffer.</DD>
+
+<DT><B>lpvOutBuffer</B></DT>
+
+<DD>Buffer in which the operation's output data is returned.</DD>
+
+<DT><B>cbOutBuffer</B></DT>
+
+<DD>On entry, the size in bytes of the <B>lpvOutBuffer</B> buffer. On exit, the number of bytes actually produced by the command.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>Because each driver implements different escapes, it is the application's responsibility to ensure that it is talking to the correct driver by comparing the <B>guidFFDriver</B> member in the <A HREF="dideviceinstance.htm"><B>DIDEVICEINSTANCE</B></A> structure against the value the application is expecting.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

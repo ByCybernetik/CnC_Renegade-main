@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3DDevice8::CreateIndexBuffer</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3ddevice8_createindexbuffer_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+
+<META NAME="MS-HKWD" CONTENT="CreateIndexBuffer (IDirect3DDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3ddevice8_createindexbuffer_graphics"></A>IDirect3DDevice8::CreateIndexBuffer</H1>
+
+<P>Creates an index buffer.</P>
+
+<PRE class=syntax><B>HRESULT CreateIndexBuffer(
+  UINT</B><I> Length</I><B>,</B>
+<B>  DWORD</B> <I>Usage</I><B>,</B>
+<B>  D3DFORMAT</B><I> Format</I>,
+<B>  D3DPOOL</B> <I>Pool</I><B>,</B>
+<B>  IDirect3DIndexBuffer8**</B> <I>ppIndexBuffer</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>Length</I></DT>
+
+<DD>[in] Size of the index buffer, in bytes.</DD>
+
+<DT><I>Usage</I></DT>
+
+<DD>[in] A combination of one or more of the following flags, describing the usage controls for this resource. 
+
+<DL>
+<DT>D3DUSAGE_DONOTCLIP</DT>
+
+<DD>Set to indicate that the index buffer content will never require clipping.</DD>
+
+<DT>D3DUSAGE_DYNAMIC</DT>
+
+<DD>Set to indicate when the vertex or index buffer requires dynamic memory usage. This usage is useful for drivers because it enables them to decide where to place the buffer. In general, static vertex buffers will be placed in video memory and dynamic vertex buffers will be placed in AGP memory. Note that there is no separate static usage; if you do not specify D3DUSAGE_DYNAMIC the vertex buffer is made static. D3DUSAGE_DYNAMIC is strictly enforced through the D3DLOCK_DISCARD and D3DLOCK_NOOVERWRITE locking flags. As a result, D3DLOCK_DISCARD and D3DLOCK_NOOVERWRITE are only valid on vertex and index buffers created with D3DUSAGE_DYNAMIC; they are not valid flags on static vertex buffers.
+
+<P>Note that D3DUSAGE_DYNAMIC cannot be specified on managed vertex and index buffers. For more information, see <A HREF="../../../../../ProgrammersGuide/UsingDirect3D/AboutDevices/Resources/managingresources.htm">Managing Resources</A>.
+</DD>
+
+<DT>D3DUSAGE_RTPATCHES</DT>
+
+<DD>Set to indicate when the index buffer is to be used for drawing high-order primitives.</DD>
+
+<DT>D3DUSAGE_NPATCHES</DT>
+
+<DD>Set to indicate when the index buffer is to be used for drawing N patches.</DD>
+
+<DT>D3DUSAGE_POINTS</DT>
+
+<DD>Set to indicate when the index buffer is to be used for drawing point sprites or indexed point lists.</DD>
+
+<DT>D3DUSAGE_SOFTWAREPROCESSING</DT>
+
+<DD>Set to indicate that the buffer is to be used with software processing.</DD>
+
+<DT>D3DUSAGE_WRITEONLY</DT>
+
+<DD>Informs the system that the application writes only to the index buffer. Using this flag enables the driver to select the best memory location for efficient write operations and rendering. Attempts to read from an index buffer that is created with this capability can result in degraded performance. </DD>
+</DL>
+</DD>
+
+<DT><I>Format</I></DT>
+
+<DD>[in] Member of the <A HREF="../../Enums/d3dformat.htm"><B>D3DFORMAT</B></A> enumerated type, describing the format of the index buffer. The valid settings are the following:
+
+<DL>
+<DT>D3DFMT_INDEX16</DT>
+
+<DD>Indices are 16 bits each.</DD>
+
+<DT>D3DFMT_INDEX32</DT>
+
+<DD>Indices are 32 bits each.</DD>
+</DL>
+
+
+<P>See Remarks.
+</DD>
+
+<DT><I>Pool</I></DT>
+
+<DD>[in] Member of the <A HREF="../../Enums/d3dpool.htm"><B>D3DPOOL</B></A> enumerated type, describing a valid memory class into which to place the resource.</DD>
+
+<DT><I>ppIndexBuffer</I></DT>
+
+<DD>[out, retval] Address of a pointer to an <A HREF="../IDirect3DIndexBuffer8/idirect3dindexbuffer8.htm"><B>IDirect3DIndexBuffer8</B></A> interface, representing the created index buffer resource.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is <A HREF="../../returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P>If the method fails, the return value can be one of the following values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%> <A HREF="../../returnvalues.htm#d3derr_outofvideomemory_graphics">D3DERR_OUTOFVIDEOMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../../d3dx/returnvalues.htm#d3dxerr_invaliddata_graphicsd3dx">D3DXERR_INVALIDDATA</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../returnvalues.htm#e_outofmemory_graphics">E_OUTOFMEMORY</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Index buffers are memory resources used to hold indices, they are similar to both surfaces and vertex buffers. The use of index buffers enables Microsoft&reg; Direct3D&reg; to avoid unnecessary data copying and to place the buffer in the optimal memory type for the expected usage.</P>
+
+<P>To use index buffers, create an index buffer, lock it, fill it with indices, unlock it, pass it to <A HREF="setindices.htm"><B>IDirect3DDevice8::SetIndices</B></A>, set up the vertices, set up the vertex shader, and call <A HREF="drawindexedprimitive.htm"><B>IDirect3DDevice8::DrawIndexedPrimitive</B></A> for rendering.</P>
+
+<P>The <B>MaxVertexIndex</B> member of the <A HREF="../../structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> structure indicates the types of index buffers that are valid for rendering.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+<H4>See Also</H4>
+
+<P><A HREF="../IDirect3DIndexBuffer8/getdesc.htm"><B>IDirect3DIndexBuffer8::GetDesc</B></A></P>
+
+</BODY>
+</HTML>

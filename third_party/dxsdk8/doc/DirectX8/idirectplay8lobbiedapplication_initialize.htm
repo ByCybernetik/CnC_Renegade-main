@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8LobbiedApplication::Initialize</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8lobbiedapplication_initialize_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="Initialize (IDirectPlay8LobbiedApplication) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8lobbiedapplication_initialize_dplay"></A>IDirectPlay8LobbiedApplication::Initialize</H1>
+
+<P>Registers a message handler function that receives notifications about changes in the state of the lobby client and receives messages from the lobby client.</P>
+
+<PRE class=syntax><B>HRESULT Initialize(
+const PVOID</B> <I>pvUserContext</I>,
+<B>const PFNDPNMESSAGEHANDLER</B> <I>pfn</I>,
+<B>DPNHANDLE *const</B> <I>pdpnhConnection</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pvUserContext</I></DT>
+
+<DD>[in] Pointer to the user-provided context value in calls to the message handler. Providing a user-context value is useful to differentiate messages from multiple interfaces to a common message handler.</DD>
+
+<DT><I>pfn</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Callbacks/pfndpnmessagehandler.htm"><B>PFNDPNMESSAGEHANDLER</B></A> callback function that receives all messages from the <B>IDirectPlay8LobbyClient</B> interface and indications of session changes from the <B>IDirectPlay8LobbiedApplication</B> interface.</DD>
+
+<DT><I>pdpnhConnection</I></DT>
+
+<DD>[out] Value used to detect if your application was lobby launched. If your application was lobby launched, this parameter will be set to the connection handle for the lobby client. If your process was not lobby launched, this parameter is set to NULL.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] The following flag can be specified.
+
+<DL>
+<DT>DPLINITIALIZE_DISABLEPARAMVAL</DT>
+
+<DD>Disables parameter validation.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_alreadyinitialized_dplay">DPNERR_ALREADYINITIALIZED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidflags_dplay">DPNERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_notallowed_dplay">DPNERR_NOTALLOWED</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Call this method first after using <B>CoCreateInstance</B> to obtain the <B>IDirectPlay8LobbiedApplication</B> interface.</P>
+
+<P>This method automatically establishes a connection to the lobby client if you were lobby launched. If you call <B>Initialize</B> and you were lobby launched and the lobbied application interface is unable to contact the lobby client process, <B>Initialize</B> will time out after four seconds. In this case, <B>Initialize</B> will return DPNERR_TIMEDOUT but will still succeed.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Only one instance of <B>IDirectPlay8LobbyClient</B> and <B>IDirectPlay8LobbiedApplication</B> is allowed to be running for each process.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplobby8.h.</P>
+
+</BODY>
+</HTML>

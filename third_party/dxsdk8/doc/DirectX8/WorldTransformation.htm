@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>World Transformation</TITLE>
+<META NAME="MS-HAID" CONTENT="world_transformation_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Transforms">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="world_transformation_graphics"></A>World Transformation</H4>
+
+<P>The discussion of the world transformation introduces basic concepts and provides details on how to set up a world transformation matrix in a Microsoft&reg; Direct3D&reg; application. </P>
+
+<H4><A NAME="what_is_a_world_transformation_graphics"></A>What Is a World Transformation?</H4>
+
+<P>A world transformation changes coordinates from model space, where vertices are defined relative to a model's local origin, to <A HREF="../../../../Glossary/w.htm#world_space_glos" CLASS="POPUP">world space</A>, where vertices are defined relative to an origin common to all the objects in a scene. In essence, the world transformation places a model into the world; hence its name. The following diagram illustrates the relationship between the world coordinate system and a model's local coordinate system.</P>
+
+<P><IMG SRC="../../../../Art/worldcrd.gif" ALT="" BORDER=0></P>
+
+<P>The world transformation can include any combination of translations, rotations, and scalings. For a discussion of the mathematics of transformations, see <A HREF="matrices/transformations.htm">3-D Transformations</A>. </P>
+
+<H4><A NAME="setting_up_a_world_matrix_graphics"></A>Setting Up a World Matrix</H4>
+
+<P>As with any other transformation, you create the world transformation by concatenating a series of transformation matrices into a single matrix that contains the sum total of their effects. In the simplest case, when a model is at the world origin and its local coordinate axes are oriented the same as world space, the world matrix is the identity matrix. More commonly, the world matrix is a combination of a translation into world space and possibly one or more rotations to turn the model as needed.</P>
+
+<devlang value="cpp">
+<P>The following example, from a fictitious 3-D model class written in C++, uses the helper functions included in the Direct3DX utility library to create a world matrix that includes three rotations to orient a model and a translation to relocate it relative to its position in world space.</P>
+
+<PRE>/*
+ * For the purposes of this example, the following variables
+ * are assumed to be valid and initialized.
+ *
+ * The m_xPos, m_yPos, m_zPos variables contain the model's
+ * location in world coordinates.
+ *
+ * The m_fPitch, m_fYaw, and m_fRoll variables are floats that 
+ * contain the model's orientation in terms of pitch, yaw, and roll
+ * angles, in radians.
+ */
+ 
+void C3DModel::MakeWorldMatrix( D3DXMATRIX* pMatWorld )
+{
+    D3DXMATRIX MatTemp;  // Temp matrix for rotations.
+    D3DXMATRIX MatRot;   // Final rotation matrix, applied to 
+                         // pMatWorld.
+ 
+    // Using the left-to-right order of matrix concatenation,
+    // apply the translation to the object's world position
+    // before applying the rotations.
+    D3DXMatrixTranslation(pMatWorld, m_xPos, m_yPos, m_zPos);
+    D3DXMatrixIdentity(&amp;MatRot);
+
+    // Now, apply the orientation variables to the world matrix
+    if(m_fPitch || m_fYaw || m_fRoll) {
+        // Produce and combine the rotation matrices.
+        D3DXMatrixRotationX(&amp;MatTemp, m_fPitch);         // Pitch
+        D3DXMatrixMultiply(&amp;MatRot, &amp;MatRot, &amp;MatTemp);
+        D3DXMatrixRotationY(&amp;MatTemp, m_fYaw);           // Yaw
+        D3DXMatrixMultiply(&amp;MatRot, &amp;MatRot, &amp;MatTemp);
+        D3DXMatrixRotationZ(&amp;MatTemp, m_fRoll);          // Roll
+        D3DXMatrixMultiply(&amp;MatRot, &amp;MatRot, &amp;MatTemp);
+ 
+        // Apply the rotation matrices to complete the world matrix.
+        D3DXMatrixMultiply(pMatWorld, &amp;MatRot, pMatWorld);
+    }
+}
+</PRE>
+
+<P>After you prepare the world transformation matrix, call the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settransform.htm"><B>IDirect3DDevice8::SetTransform</B></A> method to set it, specifying the <A HREF="../../../Reference/CPP/D3D/Macros/d3dts_world.htm"><B>D3DTS_WORLD</B></A> macro for the first parameter. For more information, see <A HREF="../AboutDevices/UsingDevices/settingtransformations.htm">Setting Transformations</A>.</P>
+</devlang>
+
+ 
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Microsoft&reg; Direct3D&reg; uses the world and view matrices that you set to configure several internal data structures. Each time you set a new world or view matrix, the system recalculates the associated internal structures. Setting these matrices frequently&mdash;for example, thousands of times per frame&mdash;is computationally expensive. You can minimize the number of required calculations by concatenating your world and view matrices into a world-view matrix that you set as the world matrix, and then setting the view matrix to the identity. Keep cached copies of individual world and view matrices so that you can modify, concatenate, and reset the world matrix as needed. For clarity, in this documentation Direct3D samples rarely employ this optimization.</P>
+
+</BODY>
+</HTML>

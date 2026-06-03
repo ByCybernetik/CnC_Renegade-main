@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Processing Vertex Data</TITLE>
+<META NAME="MS-HAID" CONTENT="processing_vertex_data_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Devices">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="processing_vertex_data_graphics"></A>Processing Vertex Data</H4>
+
+<devlang value="cpp">
+<P>The <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/idirect3ddevice8.htm"><B>IDirect3DDevice8</B></A> interface supports vertex processing in both software and hardware. In general, the device capabilities for software and hardware vertex processing are not identical. Hardware capabilities are variable, depending on the display adapter and driver, while software capabilities are fixed.</P>
+
+<P>The following flags control vertex processing behavior for the hardware abstraction layer (HAL) and reference devices.</P>
+
+<UL>
+	<LI>D3DCREATE_SOFTWARE_VERTEXPROCESSING</LI>
+
+	<LI>D3DCREATE_HARDWARE_VERTEXPROCESSING</LI>
+
+	<LI>D3DCREATE_MIXED_VERTEXPROCESSING</LI>
+</UL>
+
+<P>Specify one of the vertex processing behavior flags when calling <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3D8/createdevice.htm"><B>IDirect3D8::CreateDevice</B></A>. The mixed-mode flag enables the device to perform both software and hardware vertex processing. Only one vertex processing flag may be set for a device at any one time. Note that the D3DCREATE_HARDWARE_VERTEXPROCESSING flag is required to be set when creating a pure device (D3DCREATE_PUREDEVICE).</P>
+
+<P>To avoid dual vertex processing capabilities on a single device, only the hardware vertex processing capabilities can be queried at run time. Software vertex processing capabilities are fixed and cannot be queried at run time.</P>
+
+<P>You can consult the <B>VertexProcessingCaps</B> member of the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> structure to determine the hardware vertex processing capabilities of the device. For software vertex processing the following capabilities are supported.</P>
+
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm#d3dvtxpcaps_Directionallights_Graphics">D3DVTXPCAPS_DIRECTIONALLIGHTS</A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm#d3dvtxpcaps_Localviewer_Graphics">D3DVTXPCAPS_LOCALVIEWER</A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm#d3dvtxpcaps_materialsource7_graphics">D3DVTXPCAPS_MATERIALSOURCE7</A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm#d3dvtxpcaps_PositionalLights_Graphics">D3DVTXPCAPS_POSITIONALLIGHTS</A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm#d3dvtxpcaps_Texgen_Graphics">D3DVTXPCAPS_TEXGEN</A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm#d3dvtxpcaps_Tweening_Graphics">D3DVTXPCAPS_TWEENING</A></LI>
+</UL>
+</devlang>
+
+ 
+
+
+<P>In addition, the following table lists the values that are set for members of the <B>D3DCAPS8</B> structure for a device in software vertex processing mode. </P>
+
+<TABLE>
+    <TR><TH>Member</TH><TH>Software Vertex Processing Capabilities</TH></TR>
+    <TR><TD><B>MaxActiveLights</B></TD><TD>Unlimited</TD></TR>
+    <TR><TD><B>MaxUserClipPlanes</B></TD><TD>6</TD></TR>
+    <TR><TD><B>MaxVertexBlendMatrices</B></TD><TD>4</TD></TR>
+    <TR><TD><B>MaxStreams</B></TD><TD>16</TD></TR>
+    <TR><TD><B>MaxVertexIndex</B></TD><TD>0xFFFFFFFF</TD></TR>
+</TABLE><BR>
+
+<P>Software vertex processing provides a guaranteed set of vertex processing capabilities, including an unbounded number of lights and full support for programmable vertex shaders. You can toggle between software and hardware vertex processing at any time when using the HAL Device, the only device type that supports both hardware and software vertex processing. The only requirement is that vertex buffers used for software vertex processing must be allocated in system memory.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The performance of hardware vertex processing is comparable to that of software vertex processing. For this reason, it's a good idea to provide, within a single device type, both hardware- and software-emulation functionality for vertex processing. This is not the case for rasterization, for which host processors are much slower than specialized graphics hardware. Thus both hardware- and software-emulated rasterization is not provided within a single device type. Software vertex processing is the only instance of functionality duplicated between the run time and the hardware (driver) within a single device. Thus all other device capabilities represent potentially variable functionality provided by the driver.</P>
+
+</BODY>
+</HTML>

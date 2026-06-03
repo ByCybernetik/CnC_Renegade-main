@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CFactoryTemplate Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cfactorytemplateclass"></A><SUP></SUP>CFactoryTemplate Class</H3>
+
+<P>Provides a template for creating class factories.</P>
+
+<P>In Microsoft® DirectShow®, class factories are specialized using the <B>CFactoryTemplate</B> class, also called the <I>factory template</I>. Each class factory holds a pointer to a factory template. The factory template contains information about a COM object, including the object's class identifier (CLSID) and a pointer to a function that creates the object.</P>
+
+<P>In your DLL, declare a global array of factory templates named <B>g_Templates</B>. Include one factory template for each object in the DLL. When the <B>DllGetClassObject</B> function makes a new class factory, it searches the array for a template with a matching CLSID. Assuming it finds one, it creates a class factory that holds a pointer to the matching template. When the client calls <B>IClassFactory::CreateInstance</B>, the class factory calls the instantiation function defined in the template.</P>
+
+<P>For more information, see <A HREF="howtocreateadll.htm">How to Create a DLL</A>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Combase.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=47%><B>Public Member Variables</B></TD>
+<TD class=blue width=53%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="cfactorytemplatem_name.htm"><B>m_Name</B></A></TD>
+<TD width=53%>Name of the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="cfactorytemplatem_clsid.htm"><B>m_ClsID</B></A></TD>
+<TD width=53%>Pointer to the CLSID of the object.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="cfactorytemplatem_lpfnnew.htm"><B>m_lpfnNew</B></A></TD>
+<TD width=53%>Pointer to a function that creates an instance of the object.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="cfactorytemplatem_lpfninit.htm"><B>m_lpfnInit</B></A></TD>
+<TD width=53%>Pointer to a function that gets called from the DLL entry point.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="cfactorytemplatem_pamoviesetup_filter.htm"><B>m_pAMovieSetup_Filter</B></A></TD>
+<TD width=53%>Pointer to an <A HREF="amoviesetup_filterstructure.htm"><B>AMOVIESETUP_FILTER</B></A> structure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=47%><B>Public Methods</B></TD>
+<TD class=blue width=53%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="cfactorytemplateisclassid.htm"><B>IsClassID</B></A></TD>
+<TD width=53%>Determines whether a CLSID matches this class template.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=47%><A HREF="cfactorytemplatecreateinstance.htm"><B>CreateInstance</B></A></TD>
+<TD width=53%>Calls the object-creation function for the class.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

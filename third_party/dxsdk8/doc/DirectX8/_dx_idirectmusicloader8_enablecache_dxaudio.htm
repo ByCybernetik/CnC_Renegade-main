@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicLoader8::EnableCache</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicloader8_enablecache_dxaudio"></A><SUP></SUP>IDirectMusicLoader8::EnableCache</H3>
+
+<P>The <B>EnableCache </B>method tells the loader to enable or disable automatic caching of all objects it loads. By default, caching is enabled for all classes.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT EnableCache(
+  REFGUID </B><I>rguidClass</I><B>,</B>
+<B>  BOOL </B><I>fEnable</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>rguidClass</I></P>
+
+<P class=indent>Reference to (C++) or address of (C) the identifier of the class of objects to cache, or GUID_DirectMusicAllTypes to cache all types. For a list of standard loadable classes, see <A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A>.</P>
+
+<P class=dt><I>fEnable</I></P>
+
+<P class=indent>TRUE to enable caching; FALSE to clear and disable.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>The method returns S_OK if the cache state is changed, or S_FALSE if the cache is already in the desired state.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>To clear the cache without disabling caching, call the <A HREF="_dx_idirectmusicloader8_clearcache_dxaudio.htm"><B>IDirectMusicLoader8::ClearCache</B></A> method.</P>
+
+<P>The following code example disables caching only for segment objects so that they do not stay in memory after the application releases them. Other objects that should be shared, such as <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>styles</U></a></nobr>, <nobr><a ID="PopUp" HREF="#directxaudio:chordmap" CLASS="PopLink"><U>chordmaps</U></a></nobr>, and <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> collections, continue to be cached. The first call to <B>EnableCache</B> would normally be unnecessary because caching is enabled for all objects by default.</P>
+
+<PRE class=syntax><CODE>void myPrepareLoader(IDirectMusicLoader8 *pILoader)
+{
+  pILoader-&gt;EnableCache(GUID_DirectMusicAllTypes, TRUE);
+  pILoader-&gt;EnableCache(CLSID_DirectMusicSegment, FALSE);
+}
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_cache_management_dxaudio.htm">Cache Management</A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicloader8_cacheobject_dxaudio.htm"><B>IDirectMusicLoader8::CacheObject</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicloader8_clearcache_dxaudio.htm"><B>IDirectMusicLoader8::ClearCache</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

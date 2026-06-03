@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating a COM Object</TITLE>
+<META NAME="MS-HAID" CONTENT="creating_a_com_object_dxintro"></META>
+<META NAME="MS-HKWD" CONTENT="Programming with CPP">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<devlang value="cpp">
+<H3><A NAME="creating_a_com_object_dxintro"></A>Creating a COM Object</H3>
+
+<P>There are several ways to create COM objects. The two most common ones used in Microsoft&reg; DirectX&reg; programming are:
+
+<UL>
+	<LI>Directly, by passing the object's CLSID to the <B>CoCreateInstance</B> function. The function will create an instance of the object, and it will return a pointer to an interface that you specify.</LI>
+
+	<LI>Indirectly, by calling a DirectX method or function that creates the object for you. The method creates the object and returns an interface on the object. When you create an object this way, you usually cannot specify which interface should be returned. </LI>
+</UL>
+
+<P>Before you create any objects, COM must be initialized by calling the <B>CoInitialize</B> function. If you are creating objects indirectly, the object creation method will handle this task. If you need to create an object with <B>CoCreateInstance</B>, you must call <B>CoInitialize</B> explicitly. When you are finished, COM must be uninitialized by calling <B>CoUninitialize. </B>If you make a call to <B>CoInitialize</B> you must match it with a call to <B>CoUninitialize</B>. Typically, applications that need to explicitly initialize COM do so in their startup routine, and they uninitialize COM in their cleanup routine.</P>
+
+<P>To create a new instance of a COM object with <B>CoCreateInstance</B>, you must have the object's CLSID. If this CLSID is publicly available, you will find it in the reference documentation or the appropriate header file. If the CLSID is not publicly available, you cannot create the object directly. </P>
+
+<P>The <B>CoCreateInstance</B> function has five parameters. For the COM objects you will be using with DirectX, you can normally set the parameters as follows
+
+<UL>
+	<LI><I>rclsid</I>. Set this parameter to the CLSID of the object you want to create.</LI>
+
+	<LI><I>pUnkOuter</I>. Set this parameter to NULL. It is used only if you are aggregating objects. See <A HREF="../../DX8FurtherInfo.htm">Further Information</A> for a discussion of aggregation.</LI>
+
+	<LI><I>dwClsContext</I>. Set this parameter to CLSCTX_INPROC_SERVER. This setting indicates that the object is implemented as a DLL and will run as part of your application's process.</LI>
+
+	<LI><I>riid</I>. Set this parameter to the IID of the interface that you would like to have returned. The function will create the object, and it will return the requested interface pointer in the <I>ppv</I> parameter.</LI>
+
+	<LI><I>ppv</I>. Set this parameter to the address of a pointer that will be set to the interface specified by <I>riid </I>when the function returns. This variable should be declared as a pointer to the requested interface, and the reference to the pointer in the parameter list should be cast as (LPVOID *).</LI>
+</UL>
+
+<P>For example, the following code fragment creates a new instance of the <B>DirectPlay8</B> object, and it returns a pointer to the <A HREF="../../../Play/CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer.htm"><B>IDirectPlay8Peer</B></A> interface in the <I>g_pDP</I> variable. If an error occurs, a message box is displayed, and the application terminates.</P>
+
+<PRE>IDirectPlay8Peer*  g_pDP = NULL;
+...
+CoInitialize( NULL );
+...
+hr = CoCreateInstance( CLSID_DirectPlay8, NULL, CLSCTX_INPROC_SERVER,
+                         IID_IDirectPlay8Peer, (LPVOID*) &amp;g_pDP );
+
+if( FAILED( hr ) ) 
+  {
+    MessageBox( NULL, TEXT("Failed Creating IDirectPlay8Peer. "),
+                  TEXT("DirectPlay Sample"), MB_OK | MB_ICONERROR );
+    return FALSE;
+  }
+</PRE>
+
+<P>Creating an object indirectly is usually much simpler. You pass the object creation method the address of an interface pointer. The method then creates the object and returns an interface pointer. When you create an object indirectly, you typically cannot choose which interface the method will return. However, you can often specify a variety of things about how the object should be created. For example, the following code fragment calls the <A HREF="../../../Graphics/Reference/CPP/D3D/Interfaces/IDirect3D8/CreateDevice.htm"><B>IDirect3D8::CreateDevice</B></A>method discussed earlier to create a device object to represent a display adapter. It returns a pointer to the object's <A HREF="../../../Graphics/Reference/CPP/D3D/Interfaces/IDirect3DDevice8/IDirect3DDevice8.htm"><B>IDirect3DDevice8</B></A>interface. The first four parameters provide a variety of information needed to create the object, and the fifth parameter receives the interface pointer. See the reference documentation for details.</P>
+
+<PRE>IDirect3DDevice8 *g_pd3dDevice = NULL;
+...
+if( FAILED( g_pD3D-&gt;CreateDevice(D3DADAPTER_DEFAULT,
+                                 3DDEVTYPE_HAL,
+                                 hWnd,
+                                 D3DCREATE_SOFTWARE_VERTEXPROCESSING,
+                                 &amp;d3dpp,
+                                 &amp;g_pd3dDevice )))
+  return E_FAIL;
+</PRE>
+</devlang>
+</BODY>
+</HTML>

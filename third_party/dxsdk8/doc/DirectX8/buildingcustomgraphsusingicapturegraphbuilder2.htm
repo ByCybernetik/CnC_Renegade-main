@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Building Custom Graphs Using ICaptureGraphBuilder2</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="buildingcustomgraphsusingicapturegraphbuilder2"></A><SUP></SUP>Building Custom Graphs Using ICaptureGraphBuilder2</H1>
+
+<P>Despite its name, the <A HREF="icapturegraphbuilder2interface.htm"><B>ICaptureGraphBuilder2</B></A> interface is useful for building many kinds of custom filter graphs. This article provides a brief overview of how to use this interface. </P>
+
+<P class=blue><B>Creating the Capture Graph Builder</B></P>
+
+<P>The <B>ICaptureGraphBuilder2</B> interface is exposed by the <A HREF="capturegraphbuilder.htm">Capture Graph Builder</A> object. Call <B>CoCreateInstance</B> to create both the Capture Graph Builder and the Filter Graph Manager. Then call the <A HREF="icapturegraphbuilder2setfiltergraph.htm"><B>ICaptureGraphBuilder2::SetFiltergraph</B></A> method to give the Capture Graph Builder a pointer to the Filter Graph Manager:</P>
+
+<PRE class=syntax><CODE>IGraphBuilder *pGraph = NULL;
+ICaptureGraphBuilder2 *pBuilder = NULL;
+
+// Create the Filter Graph Manager.
+CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC_SERVER, 
+    IID_IGraphBuilder, (void **)&amp;pGraph);
+
+// Create the Capture Graph Builder.
+CoCreateInstance(CLSID_CaptureGraphBuilder2, NULL, CLSCTX_INPROC_SERVER, 
+    IID_ICaptureGraphBuilder2, (void **)&amp;pBuilder);
+
+pBuilder-&gt;SetFiltergraph(pGraph);
+</CODE></PRE>
+
+<P class=blue><B>Using the RenderStream Method</B></P>
+
+<P>The <A HREF="icapturegraphbuilder2renderstream.htm"><B>ICaptureGraphBuilder2::RenderStream</B></A> method connects two or three filters together in a chain. Generally, the method works best when each filter has no more than one input pin or output pin of the same type. This discussion begins by ignoring the first two parameters to <B>RenderStream</B> and focusing on the last three parameters. Suppose that <I>A</I>, <I>B</I>, and <I>C</I> are filters, and each filter has one input pin and one output pin. The following call:</P>
+
+<P class=indent><CODE>RenderStream(NULL, NULL, A, B, C) </CODE></P>
+
+<P>connects A to B, and then B to C. The following call: </P>
+
+<P class=indent><CODE>RenderStream(NULL, NULL, A, NULL, C) </CODE></P>
+
+<P>connects A to C. If the last parameter is NULL, the method automatically locates a default renderer. It uses the <A HREF="videorendererfilter.htm">Video Renderer</A> for video and the <A HREF="defaultdirectsounddevicefilter.htm">DirectSound Renderer</A> for audio. Thus:</P>
+
+<P class=indent><CODE>RenderStream(NULL, NULL, A, NULL, NULL) </CODE></P>
+
+<P>is equivalent to</P>
+
+<P class=indent><CODE>RenderStream(NULL, NULL, A, NULL, R) </CODE></P>
+
+<P>where <I>R</I> is the appropriate renderer. To connect the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer</A> filter instead of the Video Renderer, however, you must specify it explicitly.</P>
+
+<P>You can create longer chains by calling the method twice:</P>
+
+<P class=indent><CODE>RenderStream(NULL, NULL, A, B, C)</CODE></P>
+
+<P class=indent><CODE>RenderStream(NULL, NULL, C, D, E)</CODE></P>
+
+<P>All connections are "intelligent," meaning that additional filters are added to the graph as needed. For details, see <A HREF="intelligentconnect.htm">Intelligent Connect</A>.</P>
+
+<P>The third parameter is an <B>IUnknown</B> pointer; this parameter can specify either a filter (<A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A>) or an output pin (<A HREF="ipininterface.htm"><B>IPin</B></A>). The fourth and fifth parameters specify <B>IBaseFilter</B> pointers. If you specify a filter in the third parameter, you may need to indicate which output pin the method should use for the connection. That is the purpose of the method's first two parameters, as follows: </P>
+
+<P>The first parameter, which applies only to capture filters, is a GUID that indicates a pin category. Two categories are valid for all capture filters:
+
+<UL type=disc>
+	<LI>PIN_CATEGORY_CAPTURE</LI>
+
+	<LI>PIN_CATEGORY_PREVIEW </LI>
+</UL>
+
+<P>If a capture filter does not supply separate pins for capture and preview, the <B>RenderStream</B> method inserts a <A HREF="smartteefilter.htm">Smart Tee</A> filter, which splits the stream into a capture stream and a preview stream. From the application's standpoint, you can simply treat all capture filters as having separate pins, and ignore the underlying topology of the graph. (For more details about the Smart Tee filter, see <A HREF="step4renderthestreams.htm">Step 4. Render the Streams</A> in <A HREF="buildingacapturegraph.htm">Building a Capture Graph</A>.) </P>
+
+<P>For file capture, connect the capture pin to a mux filter. For live preview, connect the preview pin to a renderer. If you switch the two categories, the graph might drop an excessive number of frames during the file capture; if the graph is connected properly, it drops preview frames as needed in order to maintain throughput on the capture stream. </P>
+
+<P>The following example shows how to connect both streams:</P>
+
+<PRE class=syntax><CODE>// Capture to file:
+pBuilder-&gt;RenderStream(&amp;PIN_CATEGORY_CAPTURE, NULL, pCapFilter, NULL, pMux);
+// Preview:
+pBuilder-&gt;RenderStream(&amp;PIN_CATEGORY_PREVIEW, NULL, pCapFilter, NULL, NULL);
+</CODE></PRE>
+
+<P>Some capture filters also support closed captions, indicated by PIN_CATEGORY_VBI. To capture the closed captions to a file, render this category to the mux filter. To view the closed captions in your preview window, connect to the renderer:</P>
+
+<PRE class=syntax><CODE>// Capture to file:
+pBuilder-&gt;RenderStream(&amp;PIN_CATEGORY_VBI, NULL, pCapFilter, NULL, pMux);
+// Preview on screen:
+pBuilder-&gt;RenderStream(&amp;PIN_CATEGORY_VBI, NULL, pCapFilter, NULL, NULL);
+</CODE></PRE>
+
+<P>The second parameter identifies the media type, typically one of the following:
+
+<UL type=disc>
+	<LI>MEDIATYPE_Audio</LI>
+
+	<LI>MEDIATYPE_Video</LI>
+
+	<LI>MEDIATYPE_Interleaved (DV)</LI>
+</UL>
+
+<P>You can use this parameter whenever the filter's output pins support the enumeration of preferred media types. For file sources, the Capture Graph Builder automatically adds a parser filter if needed, and then queries the media types on the parser. (See <A HREF="recompressinganavifile.htm">Recompressing an AVI File</A> for an example.) Also, if the last filter in the chain has several input pins, the method attempts to enumerate their media types. However, not all filters support this functionality.</P>
+
+<P class=blue><B>Using the FindInterface Method</B></P>
+
+<P>After you build a graph, you will typically need to locate various interfaces exposed by filters and pins in the graph. For example, a capture filter might expose the <A HREF="iamdroppedframesinterface.htm"><B>IAMDroppedFrames</B></A> interface, while the filter's output pins might expose the <A HREF="iamstreamconfiginterface.htm"><B>IAMStreamConfig</B></A> interface. </P>
+
+<P>The simplest way to find an interface is to use the <A HREF="icapturegraphbuilder2findinterface.htm"><B>ICaptureGraphBuilder2::FindInterface</B></A> method. This method walks the graph (filters and pins) until it locates the desired interface. You can specify the starting point for the search, and you can limit the search to filters upstream or downstream from the starting point.</P>
+
+<P class=blue><B>Using the FindPin method</B></P>
+
+<P>Less commonly, you may need to locate an individual pin on a filter, although in most cases the <B>RenderStream</B> and <B>FindInterface</B> methods will save you the trouble. If you do need to find a particular pin on a filter, the <A HREF="icapturegraphbuilder2findpin.htm"><B>ICaptureGraphBuilder2::FindPin</B></A> helper method is useful. Specify the category, the media type (video or audio), the direction, and whether the pin must be unconnected. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="howtowriteacaptureapplication.htm">How to Write a Capture Application</A></LI>
+
+	<LI><A HREF="buildingdvfiltergraphs.htm">Building DV Filter Graphs</A></LI>
+</UL>
+
+</BODY>
+</HTML>

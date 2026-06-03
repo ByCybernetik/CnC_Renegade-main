@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ASF Writer Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="asfwriterfilter"></A><SUP></SUP>ASF Writer Filter</H1>
+
+<P>The ASF Writer accepts a variable number of input streams and creates an Advanced Streaming Format (ASF) file. The filter handles all compression and multiplexing (although the compression mechanism can be bypassed). You can use the ASF Writer in various scenarios including digital video (DV) capture, audio recompression, and conversion of Audio-Video Interleaved (AVI) or MPEG multimedia files for network streaming. This filter provides the only way to create Microsoft® Windows Media™ Audio and Windows Media Video files in Microsoft DirectShow.</P>
+
+<P>For more information, see <A HREF="creatingasffilesindirectshow.htm">Creating ASF Files in DirectShow</A>.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>Filter interfaces</TD>
+<TD width=50%><A HREF="iamfiltermiscflagsinterface.htm"><B>IAMFilterMiscFlags</B></A>, <A HREF="iconfigasfwriterinterface.htm"><B>IConfigAsfWriter</B></A>, <A HREF="ifilesinkfilter2interface.htm"><B>IFileSinkFilter2</B></A>, <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A>, <B>IPersistStream</B>, <B>IServiceProvider</B>, <B>ISpecifyPropertyPages</B> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input pin media types</TD>
+<TD width=50%>Dependent on the ASF profile, typically uncompressed types like MEDIATYPE_Audio or MEDIATYPE_Video, although compressed types can be accepted if they match the ASF profile.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input pin interfaces</TD>
+<TD width=50%><A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A>, <A HREF="iamstreamconfiginterface.htm"><B>IAMStreamConfig</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output pin media types</TD>
+<TD width=50%>Not applicable.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output pin interfaces</TD>
+<TD width=50%>Not applicable.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Filter CLSID</TD>
+<TD width=50%>CLSID_WMAsfWriter</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Property page CLSID</TD>
+<TD width=50%>CLSID_AsfWriterProperties</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Executable</TD>
+<TD width=50%>Qasf.dll</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="merit.htm">Merit</A></TD>
+<TD width=50%>MERIT_DO_NOT_USE</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="directshowfiltercategories.htm">Filter Category</A></TD>
+<TD width=50%>Not specified</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The filter requires the Windows Media Format Software Development Kit (SDK) and its underlying dependencies. </P>
+
+<P>The number of input pins on the filter dependings on the profile or profile identifier of the ASF stream. </P>
+
+<P>The input pins support one method from the <B>IAMStreamConfig</B> interface: <A HREF="iamstreamconfiggetformat.htm"><B>IAMStreamConfig::GetFormat</B></A>. All other methods return E_NOTIMPL. Call the <B>GetFormat</B> method to query the pin's destination compression format, which is defined by the current ASF profile. Use the <A HREF="iconfigasfwriterinterface.htm"><B>IConfigAsfWriter</B></A> interface to set the profile. </P>
+
+<P>The filter's <B>IServiceProvider</B> interface enable applications to retrieve the <B>IWMWriterAdvanced2</B> interface, which is defined in the Windows Media Format SDK. The <B>IWMWriterAdvanced2</B> interface controls video deinterlacing, and is useful if the input is an interlaced source, such as DV video. Use the <B>GetInputSetting</B> and <B>SetInputSetting</B> methods to control deinterlacing. It is not recommended that clients use any of the other methods on this interface. The following example shows how to query for this interface:</P>
+
+<PRE class=syntax><CODE>IServiceProvider *pProvider = NULL;
+IWMWriterAdvanced2 *pWMWA2 = NULL;
+hr = pAsfWriter-&gt;QueryInterface(IID_IServiceProvider, (void**)&amp;pProvider)
+if (SUCCEEDED(hr))
+{
+    hr = pProvider-&gt;QueryService(IID_IWMWriterAdvanced2,
+        IID_IWMWriterAdvanced2, (void**)&amp;pWMWA2);
+    pProvider-&gt;Release();
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

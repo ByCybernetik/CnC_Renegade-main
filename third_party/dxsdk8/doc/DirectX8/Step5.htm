@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 5: Shutting Down</TITLE>
+<META NAME="MS-HAID" CONTENT="step_5_shutting_down_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Tutorials (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_5_shutting_down_graphics"></A>Step 5: Shutting Down</H3>
+
+<P>At some point during execution, your application must shut down. Shutting down a Microsoft&reg; DirectX&reg; application not only means that you destroy the application window, but you also deallocate any DirectX objects your application uses, and you invalidate the pointers to them. The CreateDevice sample project calls <B>Cleanup</B>, an application-defined function to handle this when it receives a WM_DESTROY message.</P>
+
+<PRE>VOID Cleanup()
+{
+    if( g_pd3dDevice != NULL)
+        g_pd3dDevice-&gt;Release();
+    if( g_pD3D != NULL)
+        g_pD3D-&gt;Release();
+}
+</PRE>
+
+<P>The preceding function deallocates the DirectX objects it uses by calling the <A HREF="../../../../../../Intro/ProgramCPP/COM/iunknown_release.htm"><B>IUnknown::Release</B></A> methods for each object. Because this tutorial follows COM rules, the reference count for most objects should become zero and should be automatically removed from memory.</P>
+
+<P>In addition to shutdown, there are times during normal execution&mdash;such as when the user changes the desktop resolution or color depth&mdash;when you might need to destroy and re-create the Microsoft Direct3D&reg; objects in use. Therefore it is a good idea to keep your application's cleanup code in one place, which can be called when the need arises.</P>
+
+<P>This tutorial has shown you how to create a device. <A HREF="../2/tutorial2.htm">Tutorial 2: Rendering Vertices</A> shows you how to use vertices to draw geometric shapes.</P>
+
+</BODY>
+</HTML>

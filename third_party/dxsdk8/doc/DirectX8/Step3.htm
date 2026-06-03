@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 3: Unloading a Mesh Object</TITLE>
+<META NAME="MS-HAID" CONTENT="step_3_unloading_a_mesh_object_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Tutorials (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_3_unloading_a_mesh_object_graphics"></A>Step 3: Unloading a Mesh Object</H3>
+
+<P>After any Microsoft&reg; DirectX&reg; program finishes, it needs to deallocate any DirectX objects that it used and invalidate the pointers to them. The mesh objects used in this sample also need to be deallocated. When it receives a WM_DESTROY message, the Meshes sample project calls <B>Cleanup</B>, an application-defined function, to handle this.</P>
+
+<P>The following code fragment deletes the material list.</P>
+
+<PRE>if( g_pMeshMaterials )
+    delete[] g_pMeshMaterials;
+</PRE>
+
+<P>The following code fragment deallocates each individual texture that was loaded and then deletes the texture list.</P>
+
+<PRE>if( g_pMeshTextures )
+{
+    for( DWORD i = 0; i &lt; g_dwNumMaterials; i++ )
+    {
+        if( g_pMeshTextures[i] )
+            g_pMeshTextures[i]-&gt;Release();
+    }
+delete[] g_pMeshTextures;
+</PRE>
+
+<P>The following code fragment deallocates the mesh object.</P>
+
+<PRE>Delete the mesh object
+if( g_pMesh )
+    g_pMesh-&gt;Release();
+</PRE>
+
+<P>This tutorial has shown you how to load and render meshes. This is the last tutorial in this section. To see how a typical Direct3D application is written, see <A HREF="../../../../Samples/cpp/samplescpp.htm">DirectX Graphics C/C++ Samples</A>.</P>
+
+<P></P>
+
+</BODY>
+</HTML>

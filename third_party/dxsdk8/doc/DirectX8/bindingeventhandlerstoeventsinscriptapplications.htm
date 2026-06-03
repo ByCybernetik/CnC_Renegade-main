@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Binding Event Handlers to Events in Script Applications</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="bindingeventhandlerstoeventsinscriptapplications"></A><SUP></SUP>Binding Event Handlers to Events in Script Applications</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>For script-based applications running in Microsoft Internet Explorer, the application must explicitly associate event handling methods with their respective events. The <A HREF="mseventbinderobjectvb.htm"><B>MSEventBinder</B></A> object is provided for this purpose. Its use is illustrated in the following code: </P>
+
+<PRE class=syntax><CODE>&lt;HEAD&gt;
+&lt;OBJECT id=Binder classid="clsid:577FAA18-4518-445E-8F70-1473F8CF4BA4"&gt;&lt;/OBJECT&gt;
+&lt;script language="vbscript"&gt;
+dim bind_1
+sub window_onload
+  bind_1 = Binder.Bind(VidCtl, "StateChange", "handleStateChange")
+end sub
+
+sub handleStateChange(laststate, curstate)
+  if curstate= 0 then
+    StateSpan.innerHTML = "Stop"
+  elseif curstate = 1 then
+    StateSpan.innerHTML = "Pause"
+  elseif curstate = 2 then
+    StateSpan.innerHTML = "Play"
+  end if
+end sub
+
+sub close()
+  Binder.Unbind(bind_1)
+end sub
+&lt;/script&gt;
+&lt;/HEAD&gt;
+&lt;BODY&gt;
+&lt;OBJECT ID="VidCtl" DATA="tv:"&gt;&lt;/OBJECT&gt;
+&lt;P&gt;Current State: &lt;SPAN style="color:red" id="StateSpan"&gt;Unknown&lt;/SPAN&gt;&lt;/P&gt;
+&lt;/BODY&gt;
+&lt;/HTML&gt;
+</CODE></PRE>
+
+</BODY>
+</HTML>

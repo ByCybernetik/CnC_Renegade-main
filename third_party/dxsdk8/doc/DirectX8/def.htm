@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>def</TITLE>
+<META NAME="MS-HAID" CONTENT="def_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="def">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</B>)</TD></TR>
+</TABLE>
+<H1><A NAME="def_graphics"></A>def</H1>
+
+<P>Provides a method to define constants to be used within the pixel shader.</P>
+
+<PRE class=syntax>def dest, fVal0, fVal1, fVal2, fVal3
+</PRE>
+
+<H4>Registers</H4>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Argument</TH> <TH ROWSPAN=2>Description</TH> <TH COLSPAN=4>Registers</TH><TH ROWSPAN=2>Version</TH></TR>
+
+<TR><TH>v<sub>n</sub></TH> <TH>c<sub>n</sub></TH> <TH>t<sub>n</sub></TH> <TH>r<sub>n</sub></TH> </TR>
+
+<TR> <TD>dest</TD> <TD>Destination register</TD>
+<TD> </TD> <TD>x</TD> <TD> </TD> <TD> </TD> <TD>1.0, 1.1, 1.2, 1.3, 1.4</TD></TR>
+
+<TR> <TD>fVal0, fVal1, fVal2, fVal3</TD> <TD>Source floating point value</TD> <TD>N/A</TD> <TD>N/A</TD> <TD>N/A</TD> <TD>N/A</TD> <TD>1.0, 1.1, 1.2, 1.3, 1.4</TD></TR>
+</TABLE>
+<p>N/A&nbsp;&nbsp;Not applicable. The float values do not use registers.</p>
+
+<p>Each of the float values in fVal0, fVal1, fVal2, fVal3 is between -1.0 and 1.0. This is <i>not</i> necessarily the number specified in <B>MAXPIXELSHADERVALUE</B>.</p>
+
+<p>To learn more about registers, see <A HREF="../Registers/Registers.htm">Registers</A>.</p>
+
+<H4>Remarks</H4>
+
+<P><B>def</B> instructions must be placed after the version instruction and before any arithmetic or texture address instructions.</P>
+
+<devlang value="cpp">
+<p>The <B>def</B> instruction is an alternative to setting pixel shader constants by calling <A HREF="../../../CPP/D3D/Interfaces/IDirect3DDevice8/SetPixelShaderConstant.htm"><B>SetPixelShaderConstant</B></A>. When SetPixelShader is called, the def instruction is effectively translated into a <I>SetPixelShaderConstant call</i>. Constant registers that are initialized by the <B>def</b> instruction during <A HREF="../../../CPP/D3D/Interfaces/IDirect3DDevice8/SetPixelShader.htm"><B>SetPixelShader</B></A> can be overwritten by calling SetPixelShaderConstant manually.</p>
+</devlang>
+
+ 
+
+<p>This instruction does not count against the instruction limit. It is stripped from the instruction stream prior to being sent to the driver.</p>
+
+<devlang="cpp">
+<p>For more information about <B>MAXPIXELSHADERVALUE</B>, see <A HREF="../../../CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A>.</p>
+</devlang>
+
+ 
+
+
+<H4>Example</h4>
+
+<PRE>
+// This example outputs a constant color.
+
+// The shader is shown below.
+ps.1.0                              // version instruction
+def c0, 1.0f, 0.0f, 0.0f, 1.0f      // set c0 register
+mov r0, c0                          // output constant color
+</PRE>
+
+</BODY>
+</HTML>

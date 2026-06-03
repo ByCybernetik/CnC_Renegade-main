@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=Windows-1252">
+    <META NAME="MS-HAID" CONTENT="texture_register_modifiers_graphics"></META>
+    <TITLE>Texture Register Modifiers</TITLE>
+    <META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft Directx 8.1 (<b>pixel shader version 1.4</b>)</TD></TR></TABLE>
+
+<H2><A NAME="texture_register_modifiers_graphics"></A>Texture Register Modifiers for texld and texcrd</H2>
+
+<P>Two pixel shader version 1.4 texture address instructions, <a href="../Instructions/texld.htm">texld</a> and <a href="../Instructions/texcrd.htm">texcrd</a>, have custom syntax. These instructions support their own set of source register modifiers, source register selectors, and destination-register write masks, as shown below.</P>
+
+<H3>Source Register Modifiers for texld and texcrd</H3>
+
+<P>These modifiers provide projective divide functionality by dividing the x and y values by either the z or w values.</P>
+
+<TABLE>
+
+<TR><TH>Source register modifiers</TH> <TH>Description</TH> <TH>Syntax</TH> <TH>Version</TH>   </TR>
+<TR> <TD>_dz</TD> <TD ROWSPAN=2>Divide x,y components by z</A></TD>    <TD>source register_dz</TD> <TD>1.4</TD> </TR>
+<TR>  <TD>_db</TD> <TD>source register_db</TD> <TD>1.4</TD>   </TR>
+
+<TR> <TD>_dw</TD> <TD ROWSPAN=2>Divide x,y components by w</A></TD>    <TD>source register_dw</TD> <TD>1.4</TD> </TR>
+<TR>  <TD>_da</TD>   <TD>source register_da</TD> <TD>1.4</TD> </TR>
+
+</TABLE><BR>
+
+<H4>Register</H4>
+
+<P>Source register. For more about register types, see <A HREF="../Registers/registers.htm">Registers</A>.</P>
+
+<H4>Remarks</H4>
+
+<P>The _dz or _db modifier does the following:</P>
+<PRE>
+x<SUP>'</SUP> = x/z ( x<SUP>'</SUP> = 1.0 if z == 0)
+y<SUP>'</SUP> = y/z ( y<SUP>'</SUP> = 1.0 if z == 0)
+z<SUP>'</SUP> is undefined
+w<SUP>'</SUP> is undefined
+</PRE>
+
+<P>The _dw or _da modifier does the following:</P>
+<PRE>
+x<SUP>'</SUP> = x/w ( x<SUP>'</SUP> = 1.0 if w == 0)
+y<SUP>'</SUP> = y/w ( y<SUP>'</SUP> = 1.0 if w == 0)
+z<SUP>'</SUP> is undefined
+w<SUP>'</SUP> is undefined
+</PRE>
+
+<P><B>Note</B>&nbsp;&nbsp;For pixel shader version 1.4, the D3DTTFF_PROJECTED flag under D3DTSS_TEXTURETRANSFORMFLAGS is ignored because a projective divide is accomplished by the source register modifiers listed previously.</P>
+
+<H3>Source Register Selectors for texld and texcrd</H3>
+
+<P><I>Selectors</I> replicate the contents of one channel into other channels.  Replicating the contents of a channel to one or more other channels is commonly referred to as "swizzling."</P>
+
+<TABLE>
+<TR><TH>Source register selectors</TH> <TH>Description</TH> <TH>Syntax</TH> <TH>Version</TH> </TR>
+<TR><TD>xyz</TD>      <TD ROWSPAN=2>Maps x,y,z data to channels x,y,z,z</TD>  <TD>source register.xyz</TD>  <TD>1.4</TD> </TR>
+<TR><TD>rgb</TD>      <TD>source register.rgb</TD>   <TD>1.4</TD> </TR>
+
+<TR><TD>xyw</TD>      <TD ROWSPAN=2>Maps x,y,w data to channels x,y,w,w</TD>  <TD>source register.xyw</TD>   <TD>1.4</TD> </TR>
+<TR><TD>rga</TD>      <TD>source register.rga</TD>   <TD>1.4</TD> </TR>
+</TABLE><BR>
+
+<H4>Register</H4>
+
+<P>Source register. For more about register types, see <A HREF="../Registers/registers.htm">Registers</A>.</P>
+
+<H4>Remarks</H4>
+<P>The <b>texld</b> and <b>texcrd</b> instructions never read more than the first three components. So, these selectors provide the option of taking the third component from either the third or the fourth component of the source register.</P>
+
+<H3>Destination Register Write Masks for texld and texcrd</H3>
+
+<P>Write masks control which channels (red, green, blue, alpha) are updated in the destination register.</P>
+
+<TABLE>
+<TR><TH>Destination register write masks</TH> <TH>Description</TH>                                               <TH>Syntax</TH>  <TH>Used by</TH>   <TH>Version</TH> </TH></TR>
+
+<TR><TD>xyzw</TD>       <TD ROWSPAN=3>Updates the x,y,z,w channels</TD>  <TD>destination register.xyzw</TD> <TD>texld only</TD> <TD>1.4</TD> </TR>
+<TR><TD>rgba</TD>       <TD>destination register.rgba</TD> <TD>texld only</TD> <TD>1.4</TD> </TR>
+<TR><TD>none</TD>       <TD>destination register</TD>   <TD>texld only</TD> <TD>1.4</TD> </TR>
+
+<TR><TD>xyz</TD>       <TD ROWSPAN=2>Updates the x,y,z channels</TD>  <TD>destination register.xyz</TD>  <TD>texcrd only</TD> <TD>1.4</TD> </TR>
+<TR><TD>rgb</TD>       <TD>destination register.rgb</TD>  <TD>texcrd only</TD> <TD>1.4</TD> </TR>
+
+<TR><TD>xy</TD>       <TD ROWSPAN=2>Updates the x,y channels</TD>  <TD>destination register.xy</TD>  <TD>texcrd only</TD> <TD>1.4</TD> </TR>
+<TR><TD>rg</TD>       <TD>destination register.rg</TD>  <TD>texcrd only</TD> <TD>1.4</TD> </TR>
+
+</TABLE>
+<H4>Register</H4>
+
+<P>Destination register. For more about register types, see <A HREF="../Registers/registers.htm">Registers</A>.</P>
+
+
+
+
+</BODY>
+</HTML>

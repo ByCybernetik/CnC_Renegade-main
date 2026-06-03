@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicComposer8::AutoTransition</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusiccomposer8_autotransition_dxaudio"></A><SUP></SUP>IDirectMusicComposer8::AutoTransition</H3>
+
+<P>The <B>AutoTransition </B>method composes a transition from inside a performance's primary segment (or from silence) to another segment, and then cues the transition and the second segment to play. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT AutoTransition(
+  IDirectMusicPerformance* </B><I>pPerformance</I><B>,</B>
+<B>  IDirectMusicSegment* </B><I>pToSeg</I><B>,</B>
+<B>  WORD </B><I>wCommand</I><B>,</B>
+<B>  DWORD </B><I>dwFlags</I><B>,</B>
+<B>  IDirectMusicChordMap* </B><I>pChordMap</I><B>,</B>
+<B>  IDirectMusicSegment** </B><I>ppTransSeg</I><B>,</B>
+<B>  IDirectMusicSegmentState** </B><I>ppToSegState</I><B>, </B>
+<B>  IDirectMusicSegmentState** </B><I>ppTransSegState</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pPerformance</I></P>
+
+<P class=indent>Performance in which to make the transition.</P>
+
+<P class=dt><I>pToSeg</I></P>
+
+<P class=indent>Segment to which the transition should smoothly flow. See Remarks.</P>
+
+<P class=dt><I>wCommand</I></P>
+
+<P class=indent>Embellishment to use when composing the transition. This can be one of the <A HREF="_dx_dmus_commandt_types_dxaudio.htm"><B>DMUS_COMMANDT_TYPES</B></A> enumeration, or another value defined by the content provider. If this value is DMUS_COMMANDT_ENDANDINTRO, the method composes a segment containing both an ending to the primary segment and an introduction to <I>pToSeg</I>.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>Composition options. See <A HREF="_dx_dmus_composef_flags_dxaudio.htm"><B>DMUS_COMPOSEF_FLAGS</B></A>.</P>
+
+<P class=dt><I>pChordMap</I></P>
+
+<P class=indent>Pointer to the <A HREF="_dx_idirectmusicchordmap8_dxaudio.htm"><B>IDirectMusicChordMap8</B></A> interface of the <nobr><a ID="PopUp" HREF="#directxaudio:chordmap" CLASS="PopLink"><U>chordmap</U></a></nobr> to be used when composing the transition.</P>
+
+<P class=dt><I>ppTransSeg</I></P>
+
+<P class=indent>Address of a variable that receives a pointer to the created segment. This value can be NULL, in which case the pointer is not returned.</P>
+
+<P class=dt><I>ppToSegState</I></P>
+
+<P class=indent>Address of a variable that receives a pointer to the segment state created by the performance (<I>pPerformance</I>) for the segment following the transition (<I>pToSeg</I>). See Remarks.</P>
+
+<P class=dt><I>ppTransSegState</I></P>
+
+<P class=indent>Address of a variable that receives a pointer to the segment state created by the performance (<I>pPerformance</I>) for the created segment (<I>ppTransSeg</I>). See Remarks.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_no_master_clock_dxaudio">DMUS_E_NO_MASTER_CLOCK</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_invalidarg_dxaudio">E_INVALIDARG</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The value in <I>pToSeg</I> can be NULL as long as <I>dwFlags</I> does not include DMUS_COMPOSEF_MODULATE. If <I>pToSeg</I> is NULL or does not contain a style track (as would be the case if it is based on a MIDI file), introductory embellishments are not valid. If the currently playing segment is NULL or does not contain a style track, then fill, break, end, and groove embellishments are not valid. If no style track is available either in the currently playing segment or in the one represented by <I>pToSeg</I>, all embellishments are invalid, and no transition occurs<I>.</I> In that case, both <I>ppTransSeg</I> and <I>ppTransSegState</I> return NULL, but the method succeeds and cues the segment represented by <I>pToSeg</I>, if that pointer is not NULL. </P>
+
+<P>The value in <I>pChordMap</I> can be NULL. If it is, an attempt is made to obtain a chordmap from a chordmap track, first from <I>pToSeg</I>, and then from the performance's primary segment. If neither of these segments contains a chordmap track, the chord occurring at the current time in the primary segment is used as the chord in the transition. </P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusiccomposer8_dxaudio.htm"><B>IDirectMusicComposer8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusiccomposer8_composetransition_dxaudio.htm"><B>IDirectMusicComposer8::ComposeTransition</B></A> </LI>
+
+	<LI><A HREF="_dx_using_transitions_dxaudio.htm">Using Transitions</A></LI>
+</UL>
+
+</BODY>
+</HTML>

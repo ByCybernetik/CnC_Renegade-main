@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating Groups, Compositions, and Tracks</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="creatinggroupscompositionsandtracks"></A><SUP></SUP>Creating Groups, Compositions, and Tracks</H3>
+
+<P>Groups, compositions, and tracks are the intermediate layers between the timeline and the source clips. They are distinguished by the type of object they can contain.
+
+<UL type=disc>
+	<LI>Tracks contain source objects.</LI>
+
+	<LI>Compositions contain tracks and other compositions, but not source objects.</LI>
+
+	<LI>Groups are top-level compositions. Groups contain compositions and tracks, but compositions cannot contain groups.</LI>
+
+	<LI>A <I>virtual track</I> is any object that can reside inside a composition or a group. This includes tracks and compositions.</LI>
+</UL>
+
+<P>These objects expose the following interfaces:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Interface</B></TD>
+<TD class=blue width=51%><B>Exposed By</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="iamtimelinetrackinterface.htm"><B>IAMTimelineTrack</B></A></TD>
+<TD width=51%>Tracks</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="iamtimelinevirtualtrackinterface.htm"><B>IAMTimelineVirtualTrack</B></A></TD>
+<TD width=51%>Tracks, Compositions</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="iamtimelinecompinterface.htm"><B>IAMTimelineComp</B></A></TD>
+<TD width=51%>Compositions, Groups</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="iamtimelinegroupinterface.htm"><B>IAMTimelineGroup</B></A></TD>
+<TD width=51%>Groups</TD>
+</TR>
+</TABLE><BR>
+
+<P>These interfaces contain the methods for adding objects to the timeline.
+
+<UL type=disc>
+	<LI><A HREF="iamtimelineaddgroup.htm"><B>IAMTimeline::AddGroup</B></A>: Inserts a group into the timeline.</LI>
+
+	<LI><A HREF="iamtimelinecompvtrackinsbefore.htm"><B>IAMTimelineComp::VTrackInsBefore</B></A>: Inserts a virtual track into a composition or group.</LI>
+
+	<LI><A HREF="iamtimelinetracksrcadd.htm"><B>IAMTimelineTrack::SrcAdd</B></A>: Inserts a source into a track.</LI>
+</UL>
+
+<P>For example, the following code inserts a new track into a group. As shown in the previous table, a group is considered a kind of composition, and a track is a kind of virtual track. Therefore, to insert the track into the group, you must query the group for its <B>IAMTimelineComp</B> interface and call the <B>IAMTimelineComp::VTrackInsBefore</B> method.</P>
+
+<PRE class=syntax><CODE>IAMTimelineGroup    *pGroup;
+// Create a new group (not shown). 
+
+IAMTimelineComp     *pComp = NULL;
+IAMTimelineObj      *pTrackObj = NULL;
+
+pTL-&gt;CreateEmptyNode(&amp;pTrackObj, TIMELINE_MAJOR_TYPE_TRACK);
+pGroup-&gt;QueryInterface(IID_IAMTimelineComp, (void **)&amp;pComp);
+pComp-&gt;VTrackInsBefore(pTrackObj, 0);
+</CODE></PRE>
+
+<P>The second parameter to <B>VTrackInsBefore</B> specifies the priority of the virtual track. Priority levels start at zero. If you specify the value &#0150;1, the virtual track is inserted at the end of the priority list. If you specify a value where there is already a virtual track, everything from that point on moves down the list by one priority level. Do not insert a virtual track at a priority greater than the number of virtual tracks, because it will cause undefined behavior. </P>
+
+<P>To delete an object permanently from the timeline, call <A HREF="iamtimelineobjremoveall.htm"><B>IAMTimelineObj::RemoveAll</B></A> on the object. This method removes the object and all its children. To remove an object for the purpose of reinserting it elsewhere in the timeline, call <A HREF="iamtimelineobjremove.htm"><B>IAMTimelineObj::Remove</B></A> instead. Unlike <B>RemoveAll</B>, this method does not delete the object's children. To remove everything from the timeline, call <A HREF="iamtimelineclearallgroups.htm"><B>IAMTimeline::ClearAllGroups</B></A>.</P>
+
+</BODY>
+</HTML>

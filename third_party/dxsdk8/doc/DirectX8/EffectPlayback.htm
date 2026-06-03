@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Effect Playback</TITLE>
+<META NAME="MS-HAID" CONTENT="effect_playback_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="force feedback [DirectInput], effect playback">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="effect_playback_dinput"></A>Effect Playback</H3>
+
+<devlang value="cpp">
+<P>There are two principal ways to start playback of an effect: manually by a call to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect_start.htm"><B>IDirectInputEffect::Start</B></A> method, or automatically in response to a button press. Playback also starts when you change an effect by calling the <A HREF="../../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect_setparameters.htm"><B>IDirectInputEffect::SetParameters</B></A> method with the DIEP_START flag.</P>
+
+<P>Passing INFINITE in the <I>dwIterations</I> parameter of the <B>IDirectInputEffect::Start</B> method has the effect of playing the effect repeatedly, with the <A HREF="../../../Glossary/e.htm#envelope_glos" CLASS="POPUP">envelope</A> being applied each time. If you want to repeat an effect without repeating the envelope—for example, to begin with a strong kick, then settle down to a steady throb—set <I>dwIterations</I> to 1, and set the <B>dwDuration</B> member of the <A HREF="../../CPP_Ref/Structs/dieffect.htm"><B>DIEFFECT</B></A> structure to INFINITE. (This is the structure passed to the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_createeffect.htm"><B>IDirectInputDevice8::CreateEffect</B></A> method.)</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Some devices do not support multiple iterations of an effect, and they accept only the value 1 in the <I>dwIterations</I> parameter to the <B>Start</B> method. Always check the return value from <B>Start</B> to be sure the effect played successfully.</P>
+
+<P>To associate an effect with a button press, set the <B>dwTriggerButton</B> member of the <B>DIEFFECT</B> structure. Also set the <B>dwTriggerRepeatInterval </B>member to the desired delay between playbacks when the button is held down. This is the interval, in microseconds, between the end of one playback and the start of the next. </P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;On some devices, multiple effects cannot be triggered by the same button. If you associate more than one effect with a button, the last effect downloaded is the one triggered. Also, trigger repeat interval might not be supported.</P>
+
+<P>To dissociate an effect from its trigger button, either call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect_unload.htm"><B>IDirectInputEffect::Unload</B></A> method or set the parameters for the effect with <B>dwTriggerButton</B> set to DIEB_NOTRIGGER.</P>
+
+<P>Triggered effects, like all others, are lost when the application loses access to the device. To make them active again, download them as soon as the application reacquires the device. See <A HREF="DownAndUnloadingEffects.htm"><B>Downloading and Unloading Effects</B></A>. This step is not necessary for effects not associated with a trigger, because they are automatically downloaded if necessary whenever the <B>Start</B> method is called.</P>
+
+<P>If an effect has a finite duration and is started by a call to the <B>Start</B> method, it stops playing when the time has elapsed. If its duration was set to INFINITE, playback ends only when the <A HREF="../../CPP_Ref/Ifaces/IDirectInputEffect/idirectinputeffect_stop.htm"><B>IDirectInputEffect::Stop</B></A> method is called. An effect associated with a trigger button starts when the button is pressed and stops when the button is released or the duration has elapsed, whichever comes sooner.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating Modem Address Objects</TITLE>
+<META NAME="MS-HKWD" CONTENT="networking">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="creating_modem_address_objects"></A>Creating Modem Address Objects</H2>
+<p>This topic discusses how to create typical address objects using the <b>IDirectPlay8Address</b> methods for modem service providers.</p>
+
+<p>The first step in creating an address object is to call <b>CoCreateInstance</b> to create an <a href="../../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address.htm"><b>IDirectPlay8Address</b></a> object.  The parameters include the class identifier of an address object (CLSID_DirectPlay8Address), the identifier of the interface (IID_IDirectPlay8Address), and the address of a pointer to an <b>IDirectPlay8Address</b> interface.  The following example illustrates how to create an address object.
+<pre>
+hr = CoCreateInstance( CLSID_DirectPlay8Address, NULL,	
+                       CLSCTX_INPROC_SERVER,
+                       IID_IDirectPlay8Address,
+                       (LPVOID*) &g_pDeviceAddress );
+</pre>
+<p>For more information on using <b>CoCreateInstance</b>, see <a href="../../../Intro/ProgramCPP/COM/CreatingCom.htm"><b>Creating a COM Object</b></a>.</p>
+
+<p>After creating the address object, you must set the service provider component, at a minimum.  To do that, call <a href="../../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address_setsp.htm"><b>IDirectPlay8Address::SetSP</b></a>.  The following example illustrates how to set the service provider to the Microsoft&reg; DirectPlay&reg; modem service provider.<p>
+
+hr = g_pDeviceAddress->SetSP(&CLSID_DP8SP_MODEM );
+</pre>
+
+<p>The <b>EnumHosts</b>, <b>Connect</b>, and <b>Host</b> methods each have an OKTOQUERYFORADDRESSING flag (DPNENUMHOSTS_OKTOQUERYFORADDRESSING, DPNCONNECT_OKTOQUERYFORADDRESSING, and  DPNHOST_OKTOQUERYFORADDRESSING) that allow DirectPlay to prompt the user for any missing information in the address beyond the service provider component. However, for most applications you will want to override these standard dialogs to improve the user experience.  The following sections describe the common and required components used for the modem service providers.</p>
+
+<h3>Device Addresses</h3>
+
+<p>If you are creating a device address for the local player and using the modem service provider, you may need to set the device.  For a list of other data values you may set, see <a href="DataValueSummary.htm"><b>Data Value Summary</b></a>. If you do not pass the respective OKTOQUERYFORADDRESSING flag to <b>EnumHosts</b>, <b>Connect</b>, or <b>Host</b>, the device must be specified for the device address.
+
+<p>Use the <b>EnumServiceProviders</b> method to obtain a list of available devices. The following example illustrates how to retrieve a list of available modem devices by calling the <b>EnumServiceProviders</b> method with the <i>pguidServiceProvider</i> parameter set to &CLSID_DP8SP_MODEM.</p>
+
+<pre>
+hr = g_pDP->EnumServiceProviders(&CLSID_DP8SP_MODEM,        //pguidServiceProvider
+                                 NULL, pSPInfoBuffer,       //pguidApplication, pSPInfoBuffer
+                                 &dwSize, &dwItems, 0 );    //pcbEnumData, pcReturned, dwFlags
+</pre>
+<P>The <i>pSPInfoBuffer</i> parameter is the address of the buffer where DirectPlay places the service provider device information if the call is successful.  Typically <b>EnumServiceProviders</b> is called twice, once to retrieve the buffer size required, and again to actually fill in the buffer.</p>
+
+<p>After enumerating the available devices, select a modem device by using the <b>IDirectPlay8Address::AddComponent</b> method as is shown below.</p>
+<pre>
+hr = g_pDeviceAddress->AddComponent( DPNA_KEY_DEVICE,        //pwszName
+                                    pGuid, sizeof(GUID),     //lpvData, dwDataSize
+                                    DPNA_DATATYPE_GUID);     //dwDataType
+</pre>
+<p>In this example, <i>pGuid</i> is the address of the globally unique identifier (GUID) that represents the selected modem device.  </p>
+
+<h3>Host Addresses</h3>
+
+<p>If you are creating a host address and using the modem service provider, you may need to set the phone number. For a list of other data values you may set, see <b>Data Value Summary</b>. If you do not pass the respective OKTOQUERYFORADDRESSING flag to <b>EnumHosts</b> or <b>Connect</b>, the phone number must be specified for the host address.</p>
+
+<p>The following example illustrates how to set the phone number for a host address using the <b>IDirectPlay8Address::AddComponent</b> method.</p>
+<pre>
+hr = pHostAddress->AddComponent( DPNA_KEY_PHONENUMBER,                 //pwszName
+                                 wstrPhone,                            //lpvData
+                                (wcslen(wstrPhone)+1)*sizeof(WCHAR),   //dwDataSize
+                                 DPNA_DATATYPE_STRING );               //dwDataType
+</pre>
+
+<p>In this example, <i>wstrPhone</i> contains the phone number of the host to which you will connect.</p>
+
+<p>After you have created the address objects, you connect to the session by passing the device address in the <i>pDeviceInfo</i> parameter and the host address in the <i>pHostAddr</i> parameter in the <b>Connect</b> method.<p>
+</BODY>
+</HTML>

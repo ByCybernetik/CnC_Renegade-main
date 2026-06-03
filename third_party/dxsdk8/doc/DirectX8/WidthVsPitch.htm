@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Width vs. Pitch</TITLE>
+<META NAME="MS-HAID" CONTENT="width_vs._pitch_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="width_vs._pitch_graphics"></A>Width vs. Pitch</H4>
+
+<P>Although the terms <A HREF="../../../../../Glossary/w.htm#width_glos" CLASS="POPUP"><I>width</I></A> and <A HREF="../../../../../Glossary/p.htm#pitch_glos" CLASS="POPUP"><I>pitch</I></A> are often used informally, they have very important, and distinctly different, meanings. As a result, you should understand the meanings for each, and how to interpret the values that Microsoft&reg; Direct3D&reg; uses to describe them.</P>
+
+<devlang value="cpp">
+<P>Direct3D uses the <A HREF="../../../../Reference/CPP/D3D/Structures/d3dsurface_desc.htm"><B>D3DSURFACE_DESC</B></A> structure to carry information describing a surface. Among other things, this structure is defined to contain information about a surface's dimensions, as well as how those dimensions are represented in memory. The structure uses the <B>Height</B> and <B>Width</B> members to describe the logical dimensions of the surface. Both members are measured in pixels. Therefore, the <B>Height</B> and <B>Width</B> values for a 640&times;480 surface are the same whether it is an 8-bit surface or a 24-bit RGB surface.</P>
+
+<P>When you lock a surface using the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DSurface8/lockrect.htm"><B>IDirect3DSurface8::LockRect</B></A> method, the method fills in a <A HREF="../../../../Reference/CPP/D3D/Structures/d3dlocked_rect.htm">D3DLOCKED_RECT</A> structure that contains the pitch of the surface and a pointer to the locked bits. The value in the <B>Pitch</B> member describes the surface's memory pitch, also called <A HREF="../../../../../Glossary/s.htm#stride_glos" CLASS="POPUP"><I>stride</I></A>. Pitch is the distance, in bytes, between two memory addresses that represent the beginning of one bitmap line and the beginning of the next bitmap line. Because pitch is measured in bytes rather than pixels, a 640&times;480&times;8 surface has a very different pitch value than a surface with the same dimensions but a different pixel format. Additionally, the pitch value sometimes reflects bytes that Direct3D has reserved as a cache, so it is not safe to assume that pitch is simply the width multiplied by the number of bytes per pixel. Rather, visualize the difference between width and pitch as shown in the following illustration.</P>
+</devlang>
+
+ 
+
+<P><IMG SRC="../../../../../Art/pitch.gif" ALT="" BORDER=0></P>
+
+<P>In this figure, the <A HREF="../../../../../Glossary/f.htm#front_buffer_glos" CLASS="POPUP">front buffer</A> and <A HREF="../../../../../Glossary/b.htm#back_buffer_glos" CLASS="POPUP">back buffer</A> are both 640&times;480&times;8, and the cache is 384&times;480&times;8. </P>
+
+ 
+
+<P>When accessing surfaces directly, take care to stay within the memory allocated for the dimensions of the surface and stay out of any memory reserved for cache. Additionally, when you lock only a portion of a surface, you must stay within the rectangle you specify when locking the surface. Failing to follow these guidelines will have unpredictable results. When rendering directly into surface memory, always use the pitch returned by the <B>LockRect</B> method. Do not assume a pitch based solely on the display mode. If your application works on some display adapters but looks garbled on others, this may be the cause of the problem.</P>
+
+<P>For more information, see <A HREF="AccessingSurfaceMemory.htm">Accessing Surface Memory Directly</A>.</P>
+
+</BODY>
+</HTML>

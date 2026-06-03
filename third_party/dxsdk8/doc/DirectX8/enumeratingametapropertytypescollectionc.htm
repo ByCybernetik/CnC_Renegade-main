@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Enumerating a MetaPropertyTypes Collection (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="enumeratingametapropertytypescollectionc"></A><SUP></SUP>Enumerating a MetaPropertyTypes Collection (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>The following code example illustrates the process of enumerating a DirectShow <A HREF="guidestoremetapropertytypesobjectcpp.htm">MetaPropertyTypes</A> collection. One sample-defined function, EnumMetaPropertyTypes, enumerates the MetaPropertyTypes collection and calls the second sample-defined function, ShowMetaPropertyType, for each enumerated <A HREF="guidestoremetapropertytypeobjectcpp.htm">MetaPropertyType</A> object. The ShowMetaPropertyType function displays some information about the MetaPropertyType object.</P>
+
+<PRE class=syntax><CODE>// Enumerate the entire collection of a MetaPropertyTypes object.
+HRESULT ::EnumMetaPropertyTypes(IMetaPropertyTypes* pPropTypes)
+{
+    HRESULT hr = 0;
+
+    // Retrieve the number of objects in the collection.
+    long lNumObjects = 0;
+
+    hr = pPropTypes-&gt;get_Count(&amp;lNumObjects);
+
+    // Show each object.
+    long i = 0;
+    IMetaPropertyType* pPropType = 0;
+
+    VARIANT index;
+    VariantInit(&amp;index);
+    index.vt = VT_I4;
+
+    // Enumerate the collection.
+    while (i &lt; lNumObjects)
+    {
+        index.lVal = i;
+        pPropTypes-&gt;get_Item(index, &amp;pPropType);
+        hr = ShowMetaPropertyType(pPropType);
+        i++;
+    }
+
+    VariantClear(&amp;index);
+    return hr;
+}
+
+// Displays a MetaPropertyType object.
+HRESULT ::ShowMetaPropertyType(IMetaPropertyType* pPropType)
+{
+    // Get the ID.
+    long id;
+    pPropType-&gt;get_ID(&amp;id);
+
+    // Get the name.
+    BSTR name = 0;
+    pPropType-&gt;get_Name(&amp;name);
+
+    // Convert from BSTR to char for display.
+    UINT length = SysStringLen(name);
+    char* DisplayName = new char[length + 1];
+    length = wcstombs(DisplayName, name, length);
+    DisplayName[length] = '\0';
+
+    cout &lt;&lt; "ID: " &lt;&lt; id &lt;&lt; "  " &lt;&lt; DisplayName &lt;&lt; endl;
+
+    SysFreeString(name);
+    delete DisplayName;
+    return S_OK;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

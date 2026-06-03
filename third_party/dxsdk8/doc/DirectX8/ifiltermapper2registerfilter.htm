@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IFilterMapper2::RegisterFilter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ifiltermapper2registerfilter"></A><SUP></SUP>IFilterMapper2::RegisterFilter</H3>
+
+<P>The <B>RegisterFilter</B> method adds filter information to the registry.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT RegisterFilter(
+</B>  <B>REFCLSID</B> <I>clsidFilter</I><B>,</B>
+  <B>LPCWSTR</B> <I>Name</I><B>,</B>
+  <B>IMoniker</B> <B>**</B><I>ppMoniker</I><B>,</B>
+  <B>const CLSID</B> <B>*</B><I>pclsidCategory</I><B>,</B>
+  <B>const OLECHAR</B> <B>*</B><I>szInstance</I><B>,</B>
+  <B>const REGFILTER2 *</B><I>prf2</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>clsidFilter</I></P>
+
+<P class=indent>[in] Class identifier (CLSID) of the filter.</P>
+
+<P class=dt><I>Name</I></P>
+
+<P class=indent>[in] Descriptive name for the filter.</P>
+
+<P class=dt><I>ppMoniker</I></P>
+
+<P class=indent>[in, out] Address of a pointer to a device moniker that determines where this filter's data will be written. Can be NULL.</P>
+
+<P class=dt><I>pclsidCategory</I></P>
+
+<P class=indent>[in] Pointer to the filter category of the filter. If NULL, the default category is CLSID_ActiveMovieFilters. (See <A HREF="directshowfiltercategories.htm">Filter Categories</A>.)</P>
+
+<P class=dt><I>szInstance</I></P>
+
+<P class=indent>[in] Instance data for constructing the device moniker's display name. Can be the friendly name, or the string representation of the filter CLSID. If NULL, defaults to the filter CLSID.</P>
+
+<P class=dt><I>prf2</I></P>
+
+<P class=indent>[in] Pointer to a <A HREF="regfilter2structure.htm"><B>REGFILTER2</B></A> structure containing filter information.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_BAD_KEY</TD>
+<TD width=51%>Could not get registry key.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method adds information about the filter to the registry, under the registry entry for the specified filter category. It does <I>not</I> register the in-process server that creates the filter (usually a DLL). To register the server, you can call the <A HREF="amoviedllregisterserver2.htm"><B>AMovieDllRegisterServer2</B></A> function.</P>
+
+<P>For the <I>ppMoniker</I> parameter, use one of the following:
+
+<UL type=disc>
+	<LI>The address of an <B>IMoniker</B> interface pointer for an existing device moniker</LI>
+
+	<LI>The address of a NULL <B>IMoniker</B> interface pointer</LI>
+
+	<LI>NULL</LI>
+</UL>
+
+<P>If you are registering a filter for a Windows Driver Model (WDM) or Plug and Play device, pass the address of the existing device moniker. The filter will be registered using this moniker. When the method returns, <I>*ppMoniker</I> is set to NULL.</P>
+
+<P>Otherwise, the method creates a new moniker. If <I>ppMoniker</I> is non-NULL, the method sets <I>*ppMoniker</I> to point to the new moniker. The application can use this moniker to write additional private values in the property bag. Be sure to release the interface.</P>
+
+<P>Set <I>ppMoniker</I> to NULL if you don't want to provide or receive the moniker.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ifiltermapper2interface.htm"><B>IFilterMapper2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

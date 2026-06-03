@@ -1,0 +1,271 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMO Sample</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dmosample"></A><SUP></SUP>DMO Sample</H1>
+
+<H3>Description</H3>
+
+<P>DMO Sample is a sample Microsoft® DirectX® Media Object (DMO). It takes MPEG-1 video packets as input and produces two output streams. The first output stream contains video frames in RGB 565 format. Each frame displays the time code taken from the MPEG-1 video, and is otherwise blank. The second output stream is an optional text stream with the time code. </P>
+
+<P>DMO Sample uses the <A HREF="imediaobjectimplclasstemplate.htm"><B>IMediaObjectImpl</B> Class Template</A> to implement the <A HREF="imediaobjectinterface.htm"><B>IMediaObject</B></A> interface. For information about using this template, see <A HREF="usingthedmobaseclass.htm">Using the DMO Base Class</A>. The Active Template Library (ATL) handles various COM details, including registration, aggregation, <B>IUnknown</B>, and the DLL entry points.</P>
+
+<P class=blue><B>Path</B></P>
+
+<P>Source: <I>(SDK root)</I>\Samples\Multimedia\DirectShow\DMO\DMOSample</P>
+
+<P class=blue><B>User's Guide</B></P>
+
+<P>The project workspace builds a DLL named Dmosample.dll. Use the Regsvr32 utility to register the DLL. To see the DMO in action, you can use the Microsoft® DirectShow® GraphEdit utility. You will need an MPEG-1 video file. Perform the following steps:
+
+<OL>
+	<LI>Run GraphEdit.</LI>
+
+	<LI>Render an MPEG-1 file:
+<UL type=disc>
+	<LI>From the <B>File</B> menu, click <B>Render Media File</B>.</LI>
+
+	<LI>Select an MPEG-1 video file and click <B>Open</B>.</LI>
+</UL>
+</LI>
+
+	<LI>Remove the <A HREF="mpeg1videodecoderfilter.htm">MPEG-1 Video Decoder</A> filter from the filter graph by selecting the filter and pressing DELETE.</LI>
+
+	<LI>Insert the DMO Sample in the graph:
+<UL type=disc>
+	<LI>From the <B>Graph</B> menu, click <B>Insert Filters</B>.</LI>
+
+	<LI>Expand the DirectShow Filters list.</LI>
+
+	<LI>Select DMO Sample and click Insert Filters.</LI>
+
+	<LI>Click <B>Close</B>.</LI>
+</UL>
+</LI>
+
+	<LI>Connect the <A HREF="mpeg1streamsplitterfilter.htm">MPEG-1 Stream Splitter</A> to the DMO Sample by dragging the mouse from the small box labeled <B>Video</B> on the MPEG-1 Stream Splitter to the box labeled <B>in0</B> on the DMO Sample. (See illustration.) </LI>
+
+	<LI>Connect the DMO Sample to the <A HREF="videorendererfilter.htm">Video Renderer</A>: 
+<UL type=disc>
+	<LI>Drag the mouse from the box labeled <B>out0</B> on the DMO Sample to the box labeled <B>Input</B> on the Video Renderer
+<P class=tl>. </P></LI>
+
+	<LI>GraphEdit might automatically insert a <A HREF="colorspaceconverterfilter.htm">Color Space Converter</A> filter to convert between RGB types.</LI>
+</UL>
+</LI>
+
+	<LI>Press the play button on the GraphEdit toolbar, or click <B>Play</B> from the <B>Graph</B> menu.</LI>
+</OL>
+
+<P>When the graph runs, a video window appears that displays the time codes.</P>
+
+<P><IMG SRC="dmosample.gif" ALT="Connecting the DMO Sample " BORDER=0></P>
+<P class=blue><B>Programming Notes</B></P>
+
+<P>The DMO Sample contains the following source and header files:
+
+<UL type=disc>
+	<LI><B>Dmosample.cpp:</B> Code for implementing basic COM functionality in ATL.</LI>
+
+	<LI><B>Resource.h:</B> Resource constants.</LI>
+
+	<LI><B>Sample.h, Sample.cpp:</B> The CSample class, which implements the DMO.</LI>
+
+	<LI><B>State.h, State.cpp:</B> The CStreamState class, a helper class that generates time stamps from the MPEG data.</LI>
+
+	<LI><B>Stdafx.h, Stdafx.cpp:</B> Basic functions required by ATL.</LI>
+
+	<LI><B>Util.h, Util.cpp:</B> Utility functions for drawing the output image.</LI>
+</UL>
+
+<P>The DMO Sample also uses the following resource files:
+
+<UL type=disc>
+	<LI><B>Dmosample.rc:</B> Defines a resource with version information, and links to the Sample.rgs file.</LI>
+
+	<LI><B>Sample.rgs:</B> Defines a text resource with registry information. ATL uses this resource to create registry entries when it registers the DLL.</LI>
+</UL>
+
+<P>The following remarks describe the implementation in greater detail.</P>
+
+<P class=blue><B>Dmosample.cpp</B></P>
+
+<P>The file contains the object map that ATL uses to create and register the DMO object. It also contains the exported DLL functions. These include the entry-point function (<B>DllMain</B>), and the functions that COM requires (<B>DllCanUnloadNow</B>, <B>DllGetClassObject</B>, <B>DllRegisterServer</B>, and <B>DllUnregisterServer</B>).</P>
+
+<P>The ATL COM AppWizard automatically generates most of the code contained in this file. Two things are added:
+
+<UL type=disc>
+	<LI>The <B>DllRegisterServer</B> function calls <A HREF="dmoregister.htm"><B>DMORegister</B></A> to add registry information about the DMO. The DMO is registered in the DMOCATEGORY_VIDEO_DECODER category.</LI>
+
+	<LI>The <B>DllUnregisterServer</B> function calls <A HREF="dmounregister.htm"><B>DMOUnregister</B></A>.</LI>
+</UL>
+
+<P class=blue><B>Resource.h</B></P>
+
+<P>The one constant declared in this header file, IDR_SAMPLE, is used by ATL's self-registration mechanism. The constant IDR_SAMPLE identifies a text resource, which is defined in the resource file Sample.rgs and imported by the resource file Dmosample.rc. The header file Sample.h contains the following line:</P>
+
+<PRE class=syntax><CODE>DECLARE_REGISTRY_RESOURCEID(IDR_SAMPLE)  
+</CODE></PRE>
+
+<P>This causes ATL to use the registration information declared in the IDR_SAMPLE resource.</P>
+
+<P class=blue><B>Sample.h</B></P>
+
+<P>The DEFINE_GUID macro declares the class identifier (CLSID) of the DMO.</P>
+
+<P>The CSample class derives from the following classes:
+
+<UL type=disc>
+	<LI><A HREF="imediaobjectimplclasstemplate.htm"><B>IMediaObjectImpl</B> Class Template</A>. The template parameters specify that the DMO has one input stream and two output streams.</LI>
+
+	<LI><B>CComObjectRootEx</B>. An ATL class that declares the threading model. The template parameter, <B>CComMultiThreadModel</B>, creates a thread-safe object and provides the <A HREF="_derived_lock.htm">Lock</A> and <A HREF="_derived_unlock.htm">Unlock</A> methods. </LI>
+
+	<LI><B>CComCoClass</B>. An ATL class that declares a standard COM object.</LI>
+</UL>
+
+<P>CSample aggregates the Free Threaded Marshaler, which is an object that performs custom marshaling. If the COM library marshals a CSample pointer across threads within the sample process, the exact same pointer is returned. If the COM library tries to marshal the object across processes or across machines, it fails. ATL adds all of the code need to aggregrate the Free Threaded Marshaler. This code appears in the <B>FinalConstruct</B> and <B>FinalRelease</B> methods. The COM_INTERFACE_ENTRY_AGGREGATE entry in the COM map delegates the <B>IMarshal</B> interface to the Free Threaded Marshaler.</P>
+
+<P>The CSample class declares the following member variables:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Variable</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_pUnkMarshaler</TD>
+<TD width=50%>Pointer to the Free Threaded Marshaler object.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_pBuffer</TD>
+<TD width=50%>Pointer to the input buffer. The DMO holds a reference count on the buffer until it processes all of the input.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_pbData</TD>
+<TD width=50%>Pointer to the next byte in the input buffer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_cbData</TD>
+<TD width=50%>Number of bytes remaining to process.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_rtFrame</TD>
+<TD width=50%>Time stamp from the most recent output frame.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_StreamState</TD>
+<TD width=50%>Instance of the CStreamState helper class, which parses MPEG data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>m_bPicture</TD>
+<TD width=50%>Boolean flag that indicates whether the DMO has picture information to output.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Sample.cpp</B></P>
+
+<P>This file implements the methods in the CSample class.</P>
+
+<P class=blue><B>InternalGetInputStreamInfo</B></P>
+
+<P>The DMO can process any number of bytes, aligned on any boundary, so this method returns zero flags.</P>
+
+<P class=blue><B>InternalGetOutputStreamInfo</B></P>
+
+<P>The first output stream produces whole fixed-sized samples, one at a time, which is typical for video decoders. The second output stream is optional. The returned flags indicate these attributes.</P>
+
+<P class=blue><B>InternalCheckInputType</B></P>
+
+<P>The input type must be MPEG-1 Video Payload, with a format type of FORMAT_MPEGVideo. After the input type is set, the method rejects format changes.</P>
+
+<P class=blue><B>InternalCheckOutputType</B></P>
+
+<P>This method validates output formats. There are two output streams:
+
+<UL type=disc>
+	<LI>Stream 0. The only media type supported by this stream is RGB-565. A real video decoder would typically support a range of formats. Also, the frame size of the output must match the frame size of the input&#0151;which is generally the case for real video decoders. This stream cannot be set unless the input type is set.</LI>
+
+	<LI>Stream 1. The media type must be MEDIATYPE_Text.</LI>
+</UL>
+
+<P>After the types are set, the method fails unless the new type matches the current type. If a DMO cannot handle format changes while streaming, it should include similar code. In fact, the sample DMO could easily accept format changes, because it generates output one frame at a time.</P>
+
+<P class=blue><B>InternalGetInputType</B></P>
+
+<P>This method returns no types. Therefore, any index value is out of range, and the return value is DMO_E_NO_MORE_ITEMS. For more information, see <A HREF="imediaobjectgetinputtype.htm"><B>IMediaObject::GetInputType</B></A>.</P>
+
+<P class=blue><B>InternalGetOutputType</B></P>
+
+<P>If the input type is not set, this method returns no types. Otherwise, it returns one type for each stream. For stream 0, it returns RGB-565 with a frame size equal to the input size. For stream 1, it returns MEDIATYPE_Text.</P>
+
+<P class=blue><B>InternalGetInputSizeInfo</B></P>
+
+<P>The minimum buffer size for the input stream is one byte, with no alignment requirements. The stream does not perform lookahead.</P>
+
+<P class=blue><B>InternalGetOutputSizeInfo</B></P>
+
+<P>For stream 0, the buffers must be large enough to hold an output sample. For stream 1, the buffers must be large enough to hold a text string with a time stamp.</P>
+
+<P class=blue><B>InternalFlush</B></P>
+
+<P>This method releases the input buffer by setting m_pBuffer (an ATL smart pointer) to NULL. It also calls the <B>InternalDiscontinuity</B> method, which resets the CStreamState object.</P>
+
+<P class=blue><B>InternalProcessInput</B></P>
+
+<P>This method processes as much input data as possible. It performs the following steps:
+
+<UL type=disc>
+	<LI>Calls the <A HREF="imediabuffergetbufferandlength.htm"><B>IMediaBuffer::GetBufferAndLength</B></A> method to retrieve a pointer to the input data and the size of the input.</LI>
+
+	<LI>Holds a reference count on the input buffer. The m_pBuffer variable is an ATL smart pointer, so assigning to the variable has the effect of calling the <B>IUnknown::AddRef</B> method.</LI>
+
+	<LI>Passes the time stamp to the CStreamState object. If the sample does not have a time stamp, the method uses the value INVALID_TIME.</LI>
+
+	<LI>Calls the Process helper method to process the data.</LI>
+</UL>
+
+<P class=blue><B>InternalProcessOutput</B></P>
+
+<P>If there is no data to output, this method returns S_FALSE. Otherwise, it generates output data. For stream 0, it performs the following steps:
+
+<UL type=disc>
+	<LI>Checks whether the output buffer is large enough to hold the output data. If not, the method returns an error.</LI>
+
+	<LI>Calls the OurFillRect method to draw the background, and the DrawOurText method to draw the text.</LI>
+
+	<LI>Sets the time stamp. If there is a valid time stamp for this frame, it is used. Otherwise, the previous time stamp is incremented by the average frame rate.</LI>
+
+	<LI>Calls the Process method again to process any data that might remain in the input buffer. If this results in more output data, the DMO_OUTPUT_DATA_BUFFERF_INCOMPLETE flag is set.</LI>
+</UL>
+
+<P>Stream 1 is optional, so the caller might not allocate a buffer for that stream. Assuming that stream 1 does have an output buffer, however, the DMO writes the time code as a text string. The time stamps and processing flags are taken from stream 0.</P>
+
+<P class=blue><B>InternalAcceptingInput</B></P>
+
+<P>If the DMO is still holding a reference count on the previous input buffer, it does not accept any more input.</P>
+
+<P class=blue><B>Process</B></P>
+
+<P>This private method steps through the input data one byte at a time, updating the CStreamState object. If the CStreamState object finds a picture boundary before the input data is exhausted, the Process method returns S_OK. Otherwise, it returns S_FALSE.</P>
+
+</BODY>
+</HTML>

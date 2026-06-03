@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Configuring the VMR for a Static Bitmap Display</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="configuringthevmrforastaticbitmapdisplay"></A><SUP></SUP>Configuring the VMR for a Static Bitmap Display</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>To blend a static bitmap image with the video stream, the application creates the VMR and adds it to the graph, and then calls <A HREF="ivmrfilterconfigsetnumberofstreams.htm"><B>IVMRFilterConfig::SetNumberOfStreams</B></A><B>s</B>. The value passed to this function identifies the number of input pins that the VMR should create. Applications can specify any value between 1 and MAX_MIXER_STREAMS, specifying a value of 1 is valid if the application only intends to display a single video stream at once. Even though the VMR has a single input pin by default, this method must be called in order to force the VMR to load its mixer component. </P>
+
+<P>The bitmap can be specified by either a handle to a GDI Device Context (hDC) or by a DirectDraw Surface interface. If the application wants the image to contain embedded alpha information (also known as per pixel alpha) it must place the image data in a DirectDraw Surface interface. This is because it is not currently possible to place per-pixel alpha information with a GDI Device Context. The DirectDraw surface must be either RGB32 or ARGB32, and should preferably be a system memory surface. It is not necessary for the surface dimensions to be a power of 2. </P>
+
+<P>The VMR allows applications to specify the location and an overall transparency value for the image. The code below shows how to pass image data down to the VMR for subsequent blending:</P>
+
+<PRE class=syntax><CODE>HRESULT
+BlendApplicationImage(
+  HWND hwndApp,
+  IVMRWindowlessControl* pWc,
+  HBITMAP hbm
+)
+{
+  LONG cx, cy;
+  HRESULT hr;
+  hr = pWc-&gt;GetNativeVideoSize(&amp;cx, &amp;cy, NULL, NULL);
+  if (FAILED(hr))
+      return hr;
+
+  BITMAP bm;
+  HBITMAP hbmOld;
+  HDC hdc = GetDC(hwndApp);
+  HDC hdcBmp = CreateCompatibleDC(hdc);
+  ReleaseDC(hwndApp, hdc);
+
+  GetObject(hbm, sizeof(bm), &amp;bm);
+  hbmOld = (HBITMAP)SelectObject(hdcBmp, hbm);
+
+  VMRALPHABITMAP bmpInfo;
+  ZeroMemory(&amp;bmpInfo, sizeof(bmpInfo) );
+  bmpInfo.dwFlags = VMRBITMAP_HDC;
+  bmpInfo.hdc = hdcBmp;
+
+  // Display all the bitmap in the top
+  // left hand corner of the video image.
+  SetRect(&amp;bmpInfo.rSrc, 0, 0, bm.bmWidth, bm.bmHeight);
+  bmpInfo.rDest.left = 0.f;
+  bmpInfo.rDest.top = 0.f;
+  bmpInfo.rDest.right = (float)bm.bmWidth / (float)cx;
+  bmpInfo.rDest.bottom = (float)bm.bmHeight / (float)cy;
+
+  // Transparency value 1.0 is opaque, 0.0 is transparent.
+  bmpInfo.fAlpha = 0.2f;
+
+  IVMRMixerBitmap* pBmp;
+  hr = pWc-&gt;QueryInterface(IID_IVMRMixerBitmap, (LPVOID *)&amp;pBmp);
+  if (SUCCEEDED(hr)) {
+    pBmp-&gt;SetAlphaBitmap(&amp;bmpInfo);
+    pBmp-&gt;Release();
+  }
+  DeleteObject(SelectObject(hdcBmp, hbmOld));
+  DeleteDC(hdcBmp);
+
+  return hr;
+}</CODE></PRE>
+
+<P>The concepts discussed in this topic are demonstrated in the <A HREF="vmrplayersample.htm">VMRPlayer Sample</A> sample application.</P>
+
+</BODY>
+</HTML>

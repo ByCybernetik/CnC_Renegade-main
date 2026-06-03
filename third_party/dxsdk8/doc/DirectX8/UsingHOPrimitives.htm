@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Higher-Order Primitives</TITLE>
+<META NAME="MS-HAID" CONTENT="using_higher_order_primitives_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Higher-order primitives">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="using_higher_order_primitives_graphics"></A>Using Higher-Order Primitives</H3>
+
+<P>This section shows you how to use higher-order primitives in your application.</P>
+
+<H4><A NAME="determining_higher_order_primitive_support_graphics"></A>Determining Higher-Order Primitive Support</H4>
+
+<devlang value="cpp">
+<P>The <B>DevCaps</B> member of <A HREF="../../../../Reference/CPP/D3D/Structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> can be queried to determine the level of support for operations involving higher-order primitives. The following table lists the device capabilities related to higher-order primitives in Microsoft&reg; DirectX&reg; 8.1.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=58%>Device capability</TH>
+<TH align=left width=42%>Description</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=58%>D3DDEVCAPS_NPATCHES</TD>
+<TD width=42%>Device supports N-patches.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=58%>D3DDEVCAPS_QUINTICRTPATCHES</TD>
+<TD width=42%>Device supports quintic Bézier curves and B-splines.</TD>
+</TR>
+
+
+<TR VALIGN="top">
+<TD width=58%>D3DDEVCAPS_RTPATCHES</TD>
+<TD width=42%>Device supports rectangular and triangular patches (RT-patches).</TD>
+</TR>
+
+
+<TR VALIGN="top">
+<TD width=58%>D3DDEVCAPS_RTPATCHHANDLEZERO</TD>
+<TD width=42%>RT patches might be drawn efficiently using handle zero.</TD>
+</TR>
+</TABLE><BR>
+</devlang>
+
+ 
+
+<H4><A NAME="drawing_patches_graphics"></A>Drawing Patches</H4>
+
+<devlang value="cpp">
+<P>DirectX 8.1 supports two types of higher order primitives, or patches. These are referred to as N-Patches and Rect/Tri patches. N-Patches can be rendered using any triangle rendering call by enabling D3DRS_PATCHSEGMENTS to a value greater than 1.0. Rect/Tri patches must be rendered using the following explicit entry points.</P>
+
+<P>You can use the following methods to draw patches in Microsoft&reg; Direct3D&reg; for DirectX.</P>
+
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawrectpatch.htm"><B>IDirect3DDevice8::DrawRectPatch</B></A>. To better understand how the patch data is referenced in the vertex buffer, see <A HREF="../../../../Reference/CPP/D3D/Structures/D3DRectPATCH_INFO.htm"><B>D3DRECTPATCH_INFO</B></A>.</LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawtripatch.htm"><B>IDirect3DDevice8::DrawTriPatch</B></A>. To better understand how the patch data is referenced in the vertex buffer, see <A HREF="../../../../Reference/CPP/D3D/Structures/D3DTRIPATCH_INFO.htm"><B>D3DTRIPATCH_INFO</B></A>. </LI>
+</UL>
+
+<P><B>DrawRectPatch</B> draws a rectangular high-order patch specified by the <I>pRectPatchInfo</I> parameter<I> </I>using the currently set streams. The <I>Handle</I> parameter is used to associate the patch with a handle, so that the next time the patch is drawn, there is no need to respecify <I>pRectPatchInfo</I>. This makes it possible to precompute and cache forward difference coefficients or other information, which in turn enables subsequent calls to <B>DrawRectPatch</B> using the same handle to execute efficiently.</P>
+
+<P>It is intended that for static patches, an application would set the vertex shader and appropriate streams, supply patch information in the <I>pRectPatchInfo</I> parameter, and specify a handle so that Direct3D can capture and cache information. The application can then call <B>DrawRectPatch</B> subsequently with <I>pRectPatchInfo</I> set to NULL to efficiently draw the patch. When drawing a cached patch, the currently set streams are ignored. However, it is possible to override the cached <I>pNumSegs</I> by specifying new values for <I>pNumSegs</I>. Also, it is required to set the same vertex shader when rendering a cached patch as was set when it was captured.</P>
+
+<P>For dynamic patches, the patch data changes for every rendering of the patch, so it is not efficient to cache information. The application can convey this to Direct3D by setting <I>Handle</I> to 0. In this case, Direct3D draws the patch using the currently set streams and the <I>pNumSegs</I> values and does not cache any information. It is not valid to simultaneously set <I>Handle</I> to 0 and <I>pPatch</I> to NULL.</P>
+
+<P>By respecifying <I>pRectPatchInfo</I> for the same handle, the application can overwrite the previously cached information.</P>
+
+<P>If <I>pNumSegs</I> is set to NULL, then the tessellator uses <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_patchsegments_graphics">D3DRS_PATCHSEGMENTS</A> to control the amount of tessellation. In this case, obviously, the same tessellation is used for all sides. There are no special methods for N-patches. Tessellation is simply controlled by D3DRS_PATCHSEGMENTS. It is necessary to supply normals.</P>
+
+<P><B>DrawTriPatch</B> is similar to <B>DrawRectPatch</B> except that it draws a triangular high-order patch.</A>
+</P>
+</devlang>
+
+ 
+
+<H2>Generating Normals and Texture Coordinates</H2>
+
+<P>If you are using a flexible vertex format (FVF) shader, automatic generation of normals and texture coordinates is not possible.</P>
+
+<devlang value="cpp">
+<P>For normals, you can either directly supply them to Direct3D or have Direct3D calculate them for you.  To have Direct3D generate normals for you, add <A HREF="../../../../Reference/CPP/D3D/ShaderMacros/d3dvsd_tessnormal.htm">D3DVSD_TESSNORMAL</A> and <A HREF="../../../../Reference/CPP/D3D/ShaderMacros/d3dvsd_stream_tess.htm">D3DVSD_STREAM_TESS</A> to your vertex declaration. D3DVSD_STREAM_TESS is a delimiter that begins the virtual stream section. One or more tokens (D3DVSD_TESSNORMAL or D3DVSD_TESSUV) can follow this delimiter. The code sample below shows the vertex declaration that you would use to have Direct3D generate normals.</P>
+
+<PRE>DWORD decl[] =
+{
+   /* Vertex Data */
+    D3DVSD_STREAM(0),
+    D3DVSD_REG( D3DVSDE_POSITION,  D3DVSDT_FLOAT3),
+
+    /* Data generation section implemented as a virtual stream */
+    D3DVSD_STREAM_TESS(),
+
+    /* Generate normal _using_ the position input and copy it to the normal register (output) */
+    D3DVSD_TESSNORMAL( D3DVSDE_POSITION, D3DVSDE_NORMAL ),
+
+    D3DVSD_END()
+};
+</PRE>
+</devlang>
+
+ 
+
+<devlang value="cpp">
+<P>To have texture coordinates automatically generated, add the <A HREF="../../../../Reference/CPP/D3D/ShaderMacros/d3dvsd_tessuv.htm">D3DVSD_TESSUV</A> to your declaration after the D3DVSD_STREAM_TESS delimiter.</P>
+
+<PRE>DWORD decl[] =
+{
+    /* Vertex Data */
+    D3DVSD_STREAM(0),
+    D3DVSD_REG( D3DVSDE_POSITION, D3DVSDT_FLOAT3),
+    
+    /* Data generation section implemented as a virtual stream */
+    D3DVSD_STREAM_TESS(),
+    
+    /* Generate texture coordinates */    
+    D3DVSD_TESSUV( D3DVSDE_TEXCOORD0 ),
+    
+    D3DVSD_END()
+};
+</PRE>
+</devlang>
+
+ 
+    
+<P>The coordinates generated for rectangular patches are spline based coordinates as illustrated by the images below.</P>
+<IMG SRC="../../../../../Art/TextureSpline.gif" alt="Spline based coordinates">
+
+<P>The coordinates generated for triangular patches are barycentric spline-based coordinates as illustrated by the images below.</P>
+<IMG SRC="../../../../../Art/TextureBarycentricSpline.gif" alt="Barycentric spline based coordinates">
+
+<P>If an application wants to change the range of the generated texture coordinates, this can be done using texture transforms.</P>
+
+
+</BODY>
+</HTML>

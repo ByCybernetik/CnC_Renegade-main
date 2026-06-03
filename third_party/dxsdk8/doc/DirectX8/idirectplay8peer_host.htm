@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Peer::Host</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8peer_host_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="Host (IDirectPlay8Peer) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8peer_host_dplay"></A>IDirectPlay8Peer::Host</H1>
+
+<P>Creates a new peer-to-peer session, hosted by the local computer.</P>
+
+<PRE class=syntax><B>HRESULT Host(
+const DPN_APPLICATION_DESC *const</B> <I>pdnAppDesc</I>,
+<B>IDirectPlay8Address **const</B> <I>prgpDeviceInfo</I>,
+<B>const DWORD</B> <I>cDeviceInfo</I>,
+<B>const DPN_SECURITY_DESC *const</B> <I>pdpSecurity</I>,
+<B>const DPN_SECURITY_CREDENTIALS *const</B> <I>pdpCredentials</I>,
+<B>VOID *const</B> <I>pvPlayerContext</I>,
+<B>const DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pdnAppDesc</I></DT>
+
+<DD>[in] Pointer to a <A HREF="../../Structs/dpn_application_desc.htm"><B>DPN_APPLICATION_DESC</B></A> structure that describes the application.</DD>
+
+<DT><I>prgpDeviceInfo</I></DT>
+
+<DD>[in] A pointer to an array of <B>IDirectPlay8Address</B> objects containing the device addresses that should be used to host the application. You must release these objects when you no longer need them.</DD>
+
+<DT><I>cDeviceInfo</I></DT>
+
+<DD>[in] Variable of type <B>DWORD</B> that specifies the number of device address objects in the array pointed to by <I>prgpDeviceInfo</I>.</DD>
+
+<DT><I>pdpSecurity</I></DT>
+
+<DD>[in] Reserved. Must be NULL.</DD>
+
+<DT><I>pdpCredentials</I></DT>
+
+<DD>[in] Reserved. Must be NULL.</DD>
+
+<DT><I>pvPlayerContext</I></DT>
+
+<DD>[in] Pointer to the context value of the local player. This value is preset when the local computer handles the <B>DPN_MSGID_CREATE_PLAYER</B> message. This parameter is optional and may be set to NULL.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] The following flag can be specified.
+
+<DL>
+<DT>DPNHOST_OKTOQUERYFORADDRESSING</DT>
+
+<DD>Setting this flag will display a standard Microsoft&reg; DirectPlay&reg; dialog box, which queries the user for more information if not enough information is passed in this method.</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or the following error value. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_datatoolarge_dplay">DPNERR_DATATOOLARGE</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invaliddeviceaddress_dplay">DPNERR_INVALIDDEVICEADDRESS</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>If you set the DPNHOST_OKTOQUERYFORADDRESSING flag in <I>dwFlags</I>, the service provider may attempt to display a dialog box to ask the user to complete the address information. You must have a visible window present when the service provider tries to display the dialog box, or your application will lock.</P>
+
+<P>The maximum size of the application data that you assign to the <B>pvApplicationReservedData</B> member of the <B>DPN_APPLICATION_DESC</B> structure is limited by the service provider's Maximum Transmission Unit. If your application data is too large, the method will fail and return DPNERR_DATATOOLARGE.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

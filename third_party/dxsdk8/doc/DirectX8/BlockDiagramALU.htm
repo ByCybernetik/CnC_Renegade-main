@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Pixel Shader ALU</TITLE>
+<META NAME="MS-HAID" CONTENT="Pixel Shader ALU"></META>
+<META NAME="MS-HKWD" CONTENT="Pixel shaders">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader versions 1.0, 1.1, 1.2, 1.3, 1.4</b>)</TD></TR>
+</TABLE>
+<H2><A NAME="Pixel_Shader_ALU_graphics"></A>Pixel Shader ALU</H2>
+
+<p>The diagram below shows the parallel pipeline structure of a pixel shader arithmetic logic unit (ALU). The left side is the vector pipeline, which operates on vector data. Vector data is also called <i>color data</i> and contains three channels (RGB) of data. The right side is the scalar pipeline, which operates on a single alpha data value. The pipeline is commonly referred to by the data type operated on, so the vector pipeline is commonly called the <i>color pipe</i> and the scalar pipeline is commonly called the <i>alpha pipe</i>.</p>
+
+<IMG SRC="../../../../../Art/BlockDiag_PixelShader_ALU.gif"  alt="Pixel shader arithmetic logic unit diagram">
+
+</p>The blocks are identified below.</p>
+
+<ul>
+<li><B>Input Registers</b> - <A HREF="../../../Shader/Pixel/Registers/Registers.htm">Pixel shader registers</A> provide the RGBA input data for a pixel shader.</li>
+
+<li><B>Component Copy</b> - <A HREF="../../../Shader/Pixel/Modifiers/Selectors.htm">Source register selectors</A> copy data from one channel into other channels. This is commonly called <i>swizzling</i>.</li>
+
+<ul><li><B>Modify Data</b> - <A HREF="../../../Shader/Pixel/Modifiers/SourceRegisterModifiers.htm">Source register modifiers</A> modify data read from source registers before an instruction is executed.</li>
+
+<li><B>Execute Instruction</b> - <A HREF="../../../Shader/Pixel/Instructions/Instructions.htm">Instructions</A> are used to perform arithmetic and texture address operations on the pixel data. The color and alpha pipes do not have to execute the same instruction or have the same source registers. For pixel shader version 1.4, destination registers may also be different across the two pipes.</li>
+
+<li><B>Modify Result</b> - <A HREF="../../../Shader/Pixel/Modifiers/InstructionModifiers.htm">Instruction  modifiers</A> modify the result of the instruction before it is written to an output register.</li>
+</ul>
+
+
+<li><B>Masking</b> - <A HREF="../../../Shader/Pixel/Modifiers/DestRegisterWriteMasks.htm">Destination register write masks</A> control which components of the destination register are written by the instruction.</li></ul>
+
+<li><B>Output Register</b> - At the end of the shader, <A HREF="../../../Shader/Pixel/Registers/Registers.htm"> pixel shader register</A> r0 contains the output color.</li>
+</ul>
+
+</BODY>
+</HTML>

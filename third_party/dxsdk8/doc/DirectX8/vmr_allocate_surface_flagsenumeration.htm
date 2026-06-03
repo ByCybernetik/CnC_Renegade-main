@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>VMRSurfaceAllocationFlags Enumeration</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="vmr_allocate_surface_flagsenumeration"></A><SUP></SUP>VMRSurfaceAllocationFlags Enumeration</H1>
+
+<P>The <B>VMRSurfaceAllocationFlags</B> enumeration is used with the <A HREF="ivmrsurfaceallocatorallocatesurface.htm"><B>IVMRSurfaceAllocator::AllocateSurface</B></A> method to specify surface creation parameters.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P>Requires Microsoft® Windows® XP.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef enum {
+  AMAP_PIXELFORMAT_VALID  = 0x01,
+  AMAP_3D_TARGET  = 0x02,
+  AMAP_ALLOW_SYSMEM  = 0x04,
+  AMAP_FORCE_SYSMEM  = 0x08,
+  AMAP_DIRECTED_FLIP  = 0x10,
+  AMAP_DXVA_TARGET = 0x20
+} VMRSurfaceAllocationFlags;
+</CODE></PRE>
+
+<P class=blue><B>Elements</B></P>
+
+<P class=dt>AMAP_PIXELFORMAT_VALID</P>
+
+<P class=indent>Indicates that the <B>lpPxFmt</B> field contains valid data that should be used to create the DirectDraw surface.</P>
+
+<P class=dt>AMAP_3D_TARGET</P>
+
+<P class=indent>Indicates that the DirectDraw surface created should also be a D3D render target that is created with the DDSCAPS_3DDEVICE flag set.</P>
+
+<P class=dt>AMAP_ALLOW_SYSMEM</P>
+
+<P class=indent>Indicates that if you can’t allocate the DirectDraw surface in video memory you will try to allocate a system memory DirectDraw surface. (Note you should never allocate an AGP memory surface.)</P>
+
+<P class=dt>AMAP_FORCE_SYSMEM</P>
+
+<P class=indent>Force the surface to be created in system memory. Specify this if you will use GDI to process the image before it is renderered. The surface must match the current monitor display format (pixel depth).</P>
+
+<P class=dt>AMAP_DIRECTED_FLIP</P>
+
+<P class=indent>Means that when Flip is called you should Flip to the specified DirectDraw Surface passed as a parameter to the <B>PresentImage</B> function in the <A HREF="ivmrimagepresenterinterface.htm"><B>IVMRImagePresenter</B></A> interface. Correct support for this flag is crucial in order to keep DXVA buffers seen by a video decoder in sync with the DXVA buffers seen by the graphics driver.</P>
+
+<P class=dt>AMAP_DXVA_TARGET</P>
+
+<P class=indent>Indicates that this surface will be used as a DXVA target.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>AMAP_3D_TARGET cannot be combined with AMAP_FORCE_SYSMEM or AMAP_ALLOW_SYSMEM because 3D surfaces cannot be created in system memory.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+
+	<LI><A HREF="ivmrsurfaceallocatorallocatesurface.htm"><B>IVMRSurfaceAllocator::AllocateSurface</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

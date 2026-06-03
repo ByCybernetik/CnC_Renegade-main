@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IBDA_DeviceControl Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="ibda_devicecontrolinterface"></A><SUP></SUP>IBDA_DeviceControl Interface</H1>
+
+<P>The <B>IBDA_DeviceControl</B> interface is implemented on all BDA device filters. The methods provided by this interface are called by a Network Provider to control a BDA device. Each instance of a device has one transaction list. A Network Provider first calls the <B>StartChanges</B> method. This deletes any previous uncommitted changes that were still pending. Then a Network Provider modifies whatever properties on the filter are required for the particular tuning operation. Then it calls the <B>CheckChanges</B> method to determine whether the modifications will be successful, without instructing the filter to actually make the changes. If this call succeeds, then a Network Provider calls <B>CommitChanges</B> to cause the filter to actually modify the specified properties. For more information, see “Changing BDA Filter Properties” in the Windows DDK.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IBDA_DeviceControl</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_devicecontrolcheckchanges.htm"><B>CheckChanges</B></A></TD>
+<TD width=50%>Queries the device filter as to whether the changes that are pending would succeed if they were committed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_devicecontrolcommitchanges.htm"><B>CommitChanges</B></A></TD>
+<TD width=50%>Instructs the device to perform the changes specified in the previous call to <B>StartChanges</B>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_devicecontrolgetchangestate.htm"><B>GetChangeState</B></A></TD>
+<TD width=50%>Returns a value indicating whether any uncommitted changes are currently pending in the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ibda_devicecontrolstartchanges.htm"><B>StartChanges</B></A></TD>
+<TD width=50%>Called by a Network Provider before it begins to modify a set of properties on a BDA device filter.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

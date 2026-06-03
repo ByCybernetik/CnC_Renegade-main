@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Compiling DirectX Samples and Other DirectX Applications</TITLE>
+<META NAME="MS-HAID" CONTENT="compiling_directx_samples_and_other_directx_applications_dxintro"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="compiling samples [C/C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<devlang value="cpp">
+<H2><A NAME="compiling_directx_samples_and_other_directx_applications_dxintro"></A>Compiling DirectX Samples and Other DirectX Applications</H2>
+
+<P>This section provides information about considerations specific to compiling Microsoft&reg; DirectX&reg; applications. DirectX 8.1 supports only Microsoft Visual C++ 5.0 SP3 and later.
+
+<UL>
+	<LI><A HREF="#preparing_for_compilation_dxintro">Preparing for Compilation</A></LI>
+
+	<LI><A HREF="#component_version_constants_dxintro">Component Version Constants</A></LI>	
+	
+	<LI><A HREF="#linking_with_guids_dxintro">Linking with GUIDs</A></LI>
+</UL>
+
+<H3><A NAME="preparing_for_compilation_dxintro"></A>Preparing for Compilation</H3>
+
+<P>The samples included in this SDK use Microsoft&reg; Visual C++&reg; project files (DSP files) that describe the appropriate source files, project resources, and linker settings for each sample. However, you might need to make additional preparations to ensure that the samples compile and link properly, or you might need to prepare settings for a new project. The information provided here applies to the Microsoft DirectX&reg; samples and the DirectX applications that you create.</P>
+
+<P>After opening a project file in Visual C++, verify some settings before compiling the application. The following descriptions are valid for Visual C++ 5 and 6. </P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;The following discussion uses the default installation paths, C:\Dxsdk\Include and C:\Dxsdk\Lib, to describe file locations. Your installation paths might differ.</P>
+
+<H4>Include search paths</H4>
+
+<P>Be sure that the search path for header files is correct and the directory for DirectX header files is the first path that the compiler searches. To check the include path, choose <B>Options</B> from the <B>Tools</B> menu and select the <B>Directories</B> tab. The following dialog box will appear.</P>
+
+<P><IMG SRC="../../../Art/msvcdlg2.jpg" ALT="" BORDER=0></P>
+
+<P>The topmost path indicates the folder that contains the latest DirectX header files. The default path is C:\Dxsdk\Include. If the path is not present, add it to the list and move it to the top of the search list by using the toolbar controls within the <B>Directories</B> tab.</P>
+
+<H4>Linker search paths</H4>
+
+<P>Check the search paths and search order that the linker uses to search for link libraries. The link search paths are also listed on the <B>Directories</B> tab. Choose <B>Options</B> from the <B>Tools</B> menu and select the <B>Directories</B> tab. When the dialog box appears, choose the <B>Library files</B> option in the <B>Show</B> <B>directories for</B> list box. The topmost path should be the folder that contains the latest DirectX link libraries. The default path is C:\Dxsdk\Lib. </P>
+
+<H4>Project link libraries</H4>
+
+<P>If you are using the provided sample project files, you do not need to verify these settings. They are specified with the project files. For new applications, on the <B>Project</B> menu, click <B>Settings</B>. The following dialog box appears.</P>
+
+<P><IMG SRC="../../../Art/msvcdlg1.jpg" ALT="" BORDER=0></P>
+
+<P>You should verify that the application is linked to the appropriate standard DirectX link libraries. </P>
+
+<H3><A NAME="component_version_constants_dxintro"></A>Component Version Constants</H3>
+
+<P>For backward compatibility with earlier versions of Microsoft&reg; DirectX&reg;, some DirectX components include variable API element definitions in their header files. Affected elements are typically capability structures or flag sets that are version-specific. Parts of some header files are surrounded by preprocessor conditionals that cause the preprocessor to filter out unneeded definitions. The value of the defined constant identifies a specific version of the component. If no value is defined, the headers set a value that identifies the DirectX version for which the header file was written. An example from the Microsoft Direct3D&reg; header file, D3D8.h, is shown here.</P>
+
+<PRE>#ifndef DIRECT3D_VERSION
+#define DIRECT3D_VERSION         0x0800
+#endif  //DIRECT3D_VERSION
+</PRE>
+
+<P>You can define other values for these constants to use newer versions of the header files with older versions of the components. For example, to use the latest headers to compile against the DirectX 7.0 version of D3D, define DIRECT3D_VERSION to be 0x0700.</P>
+
+<H3><A NAME="linking_with_guids_dxintro"></A>Linking with GUIDs</H3>
+
+<p>Direct3D uses globally unique identifiers, or GUIDs, to identify parts of the interface. When you use the QueryInterface method to determine whether an object supports an interface, you identify the interface you're interested in by using its GUID.</p>
+
+<p>To use GUIDs in a version 8.<i>x</i> application, include a link to the Dxguid.lib library and remove "#define INITGUID" from all your header files and source files. This is a change from previous versions, where GUIDS were linked by defining INITGUID prior to all other include and define statements. In the older versions, INITGUID needed to be defined in only one of your source modules.</p>
+
+<p>Note that you use GUIDs differently depending on whether your application is written in C or C++. In C, you pass a pointer to the GUID (&IID_IDirect3D, for example), but in C++, you pass a reference to it (simply IID_IDirect3D).</p>
+
+</devlang>
+</BODY>
+</HTML>

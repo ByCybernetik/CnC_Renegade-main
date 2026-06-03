@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CSource Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="csourceclass"></A><SUP></SUP>CSource Class</H3>
+
+<P><IMG SRC="source01.gif" ALT="CSource Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CSource</B> class is a base class for implementing source filters. A filter derived from <B>CSource</B> contains one or more output pins derived from the <A HREF="csourcestreamclass.htm"><B>CSourceStream</B></A> class. Each output pin creates a worker thread that pushes media samples downstream. </P>
+
+<P>To implement an output pin, do the following:
+
+<UL type=disc>
+	<LI>Derive a class from <B>CSourceStream</B>.</LI>
+
+	<LI>Override the <A HREF="csourcestreamgetmediatype.htm"><B>CSourceStream::GetMediaType</B></A> method and possibly the <A HREF="csourcestreamcheckmediatype.htm"><B>CSourceStream::CheckMediaType</B></A> method, which validate media types for the pin.</LI>
+
+	<LI>Implement the <A HREF="cbaseoutputpindecidebuffersize.htm"><B>CBaseOutputPin::DecideBufferSize</B></A> method, which returns the pin's buffer requirements.</LI>
+
+	<LI>Implement the <A HREF="csourcestreamfillbuffer.htm"><B>CSourceStream::FillBuffer</B></A> method, which fills a media sample buffer with data.</LI>
+</UL>
+
+<P>To implement the filter, do the following:
+
+<UL type=disc>
+	<LI>Derive a class from <B>CSource</B>.</LI>
+
+	<LI>In the constructor, create one or more output pins derived from <B>CSourceStream</B>. The pins automatically add themselves to the filter in their constructor methods, and remove themselves in their destructor methods.</LI>
+</UL>
+
+<P>To synchronize the filter state among multiple threads, call the <A HREF="csourcepstatelock.htm"><B>CSource::pStateLock</B></A> method. This method returns a pointer to the filter-state critical section. Use the <A HREF="cautolockclass.htm"><B>CAutoLock</B></A> class to hold the critical section. From a pin, you can access <B>pStateLock</B> from the pin's <A HREF="cbasepinm_pfilter.htm"><B>CBasePin::m_pFilter</B></A> member variable, as follows:</P>
+
+<PRE class=syntax><CODE>CAutoLock lock(m_pFilter-&gt;pStateLock());
+</CODE></PRE>
+
+<P class=indent><B>Note</B>&nbsp;&nbsp;The <B>CSource</B> class is designed to support the push model for data flow. This class is not recommended for creating file-reader filters. File readers should support the pull model, through the <A HREF="iasyncreaderinterface.htm"><B>IAsyncReader</B></A> interface. For more information, see <A HREF="dataflowforfilterdevelopers.htm">Data Flow for Filter Developers</A>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Source.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=44%><B>Protected Member Variables</B></TD>
+<TD class=blue width=56%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourcem_ipins.htm"><B>m_iPins</B></A></TD>
+<TD width=56%>Number of pins on the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourcem_pastreams.htm"><B>m_paStreams</B></A></TD>
+<TD width=56%>Array of pins.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourcem_cstatelock.htm"><B>m_cStateLock</B></A></TD>
+<TD width=56%>Critical section object that protects the filter state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=44%><B>Public Methods</B></TD>
+<TD class=blue width=56%><B> </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourcecsource.htm"><B>CSource</B></A></TD>
+<TD width=56%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourcecsource0.htm"><B>~CSource</B></A></TD>
+<TD width=56%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourcegetpincount.htm"><B>GetPinCount</B></A></TD>
+<TD width=56%>Retrieves the number of pins on the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourcegetpin.htm"><B>GetPin</B></A></TD>
+<TD width=56%>Retrieves a pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourcepstatelock.htm"><B>pStateLock</B></A></TD>
+<TD width=56%>Retrieves a pointer to the filter's critical section object.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourceaddpin.htm"><B>AddPin</B></A></TD>
+<TD width=56%>Adds a new output pin to the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourceremovepin.htm"><B>RemovePin</B></A></TD>
+<TD width=56%>Removes a specified pin from the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourcefindpinnumber.htm"><B>FindPinNumber</B></A></TD>
+<TD width=56%>Retrieves the number of a specified pin on the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=44%><B>IBaseFilter Methods</B></TD>
+<TD class=blue width=56%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=44%><A HREF="csourcefindpin.htm"><B>FindPin</B></A></TD>
+<TD width=56%>Retrieves the pin with the specified identifier.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

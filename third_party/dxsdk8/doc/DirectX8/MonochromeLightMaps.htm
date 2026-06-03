@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Monochrome Light Maps</TITLE>
+<META NAME="MS-HAID" CONTENT="monochrome_light_maps_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="monochrome_light_maps_graphics"></A>Monochrome Light Maps</H4>
+
+<P>Some older 3-D accelerator boards do not support texture blending using the alpha value of the destination pixel. See <A HREF="../alphaTextureBlending.htm">Alpha Texture Blending</A> for more information. These adapters also generally do not support multiple texture blending. If your application is running on an adapter such as this, it can use multipass texture blending to perform monochrome light mapping. </P>
+
+<P>To perform monochrome light mapping, an application stores the lighting information in the alpha data of its light map textures. The application uses the texture filtering capabilities of Microsoft&reg; Direct3D&reg; to perform a mapping from each pixel in the primitive's image to a corresponding texel in the light map. It sets the source blending factor to the alpha value of the corresponding texel.</P>
+
+<P>The following C++ code example illustrates how an application can use a texture as a monochrome light map.</P>
+
+<devlang value="cpp">
+<PRE>// This example assumes that d3dDevice is a valid pointer to an
+// IDirect3DDevice8 interface and that lptexLightMap is a valid
+// pointer to a texture that contains monochrome light map data.
+
+// Set the light map texture as the current texture.
+d3dDevice-&gt;SetTexture(0, lptexLightMap);
+
+// Set the color operation.
+d3dDevice-&gt;SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+
+// Set argument 1 to the color operation.
+d3dDevice-&gt;SetTextureStageState(0, D3DTSS_COLORARG1,
+       D3DTA_TEXTURE | D3DTA_ALPHAREPLICATE);
+</PRE>
+</devlang>
+
+ 
+
+<P>Because display adapters that do not support destination alpha blending usually do not support multiple texture blending, this example sets the light map as the first texture, which is available on all 3-D accelerator cards. The sample code sets the color operation for the texture's blending stage to blend the texture data with the primitive's existing color. It then selects the first texture and the primitive's existing color as the input data.</P>
+
+</BODY>
+</HTML>

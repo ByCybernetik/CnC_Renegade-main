@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<META NAME="MS-HAID" CONTENT="texld_graphics"></META><TITLE>texld</title>
+<script src="../../../../../scripts/linkcss.js"></script><script src="../../../../../scripts/langref.js"></script>
+<meta name="ms-hkwd" content="texld">
+</head>
+<body topmargin="0"><table class="buttonbarshade" cellspacing=0><tr><td>&nbsp;</td></tr></table>
+<table class="buttonbartable" cellspacing=0>
+<tr id="hdr"><td class="runninghead" nowrap>Microsoft Directx 8.1 (<B>pixel shader version 1.4</B>)</td></tr>
+</table>
+<h1><A NAME="texld_graphics"></A>texld</H1>
+
+<P>Loads the destination register with color data (RGBA) sampled using the contents of the source register as texture coordinates.  The sampled texture is the texture associated with the destination register number.</P>
+
+<PRE class=syntax>
+texld dest, src
+</PRE>
+
+<H4>Registers</H4>
+
+<TABLE>
+<TR><TH ROWSPAN=2>Argument</TH> <TH ROWSPAN=2>Description</TH> <TH COLSPAN=4>Registers</TH><TH ROWSPAN=2>Version</TH></TR>
+
+<TR><TH>v<sub>n</sub></TH> <TH>c<sub>n</sub></TH> <TH>t<sub>n</sub></TH> <TH>r<sub>n</sub></TH> </TR>
+
+<TR> <TD>dest</TD> <TD>Destination register</TD> <TD> </TD> <TD> </TD> <TD> </TD> <TD>x</TD> <TD>1.4</TD></TR>
+
+<TR> <TD ROWSPAN=2>src</TD> <TD ROWSPAN=2>Source register</TD> <TD>  </TD> <TD> </TD> <TD>x</TD> <TD> </TD> <TD>1.4 <A HREF="Phase.htm">phase</A> 1</TD></TR>
+<TR>  <TD>  </TD> <TD> </TD> <TD>x</TD> <TD>x </TD> <TD>1.4 <B>phase</b> 2</TD></TR>
+</TABLE>
+
+<p>When using r(n) as a source register, the first three components (XYZ) must have been initialized in the previous <B>phase</b> of the shader.</p>
+
+<p>To learn more about registers, see <A HREF="../Registers/Registers.htm">Registers</A>.</p>
+
+<H4>Remarks</H4>
+
+<p>This instruction samples the texture in the texture stage associated with the destination register number. The texture is sampled using texture coordinate data from the source register.</P>
+
+<devlang value="cpp">
+<p>The syntax for the texld and texcrd instructions expose support for a projective divide with a <A HREF="../Modifiers/TextureRegisterModifiers.htm">Texture Register Modifier</A>. For pixel shader version 1.4, the D3DTTFF_PROJECTED <A HREF="../../../CPP/D3D/Enums/D3DTextureTransformFlags.htm"><B>texture transform flags</B></A> is always ignored.</p>
+</devlang>
+
+ 
+
+<p>Rules for using <b>texld</b>:</p>
+<ol>
+<li>The same .xyz or .xyw modifier must be applied to every read of an 
+individual t(n) register within both texcrd or texld instructions.  
+If .xyw is being used on t(n) register read(s), this can be mixed 
+with other read(s) of the same t(n) register using .xyw_dw.</li>  
+<li>The _dz source modifier is only valid on texld with r(n) source 
+register (thus phase 2 only).</li>
+<li>The _dz source modifier may be used no more than two times per shader.</li>
+</ol>
+
+<H4>Examples</H4>
+
+<p>The texld instruction offers some control over which components of the source texture coordinate data are used. The complete set of allowed syntax for texld follows, and includes all valid source register modifiers, selectors, and write mask combinations.</p>
+
+<Pre>
+texld  r(m), t(n).xyz
+// Uses xyz from t(n) to sample 1-D, 2-D, or 3-D texture.
+
+texld  r(m), t(n)
+// Same as previous.
+
+texld  r(m), t(n).xyw
+// Uses xyw (skipping z) from t(n) to sample 1-D, 2-D or 3-D texture.
+ 
+texld  r(m), t(n)_dw.xyw  
+// Samples 1-D or 2-D texture at x/w, y/w from t(n). The result
+// is undefined for a cube-map lookup.
+
+texld  r(m), r(n).xyz
+// Samples 1-D, 2-D, or 3-D texture at xyz from r(m). 
+// This is possible in the second phase of the shader.
+
+texld  r(m), r(n)
+// Same as previous.
+
+texld  r(m), r(n)_dz.xyz
+// Samples 1-D or 2-D texture at x/z, y/z from r(m). 
+// Possible only in second phase.
+// The result is undefined for a cube-map lookup.
+
+texld  r(n), r(n)_dz
+// Same as previous.
+</PRE>
+
+ 
+</BODY>
+</HTML>

@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting Video Compression Properties</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="setcompressionproperties"></A><SUP></SUP>Setting Video Compression Properties</H1>
+
+<P>Video compression filters can support the <A HREF="iamvideocompressioninterface.htm"><B>IAMVideoCompression</B></A> interface on their output pins. Use this interface to set compression properties, such as the key frame rate, the number of predicted (P) frames per key frame, and the relative compression quality. </P>
+
+<P>First, call the <A HREF="ibasefilterenumpins.htm"><B>IBaseFilter::EnumPins</B></A> method to find the filter's output pin, and query the pin for the interface. Some filters may not support the interface at all. Others may expose the interface but not support every compression property. To determine which properties are supported, call <A HREF="iamvideocompressiongetinfo.htm"><B>IAMVideoCompression::GetInfo</B></A>. This method returns several pieces of information:
+
+<UL type=disc>
+	<LI>A set of capabilities flags</LI>
+
+	<LI>A descriptive string and version-number string</LI>
+
+	<LI>Default values for key frame rate, P frame rate, and quality (when supported)</LI>
+</UL>
+
+<P>The method has the following syntax:</P>
+
+<PRE class=syntax><CODE>hr = pCompress-&gt;GetInfo(pszVersion, &amp;cbVersion, pszDesc, &amp;cbDesc, 
+         &amp;lKeyFrame, &amp;lPFrame, &amp;dblQuality, &amp;lCap);
+</CODE></PRE>
+
+<P>The <I>pszVersion</I> and <I>pszDesc</I> parameters are wide-character buffers that receive the version string and description string. The <I>cbVersion</I> and <I>cbDesc</I> parameters receive the required buffer sizes in bytes (not characters). The <I>lKeyFrame</I>, <I>lPFrame</I>, and <I>dblQuality</I> parameters receive the default values for the key frame rate, P frame rate, and quality. Quality is expressed as a floating-point number from 0.0 to 1.0. The <I>lCap</I> parameter receives a bitwise <B>OR</B> of the capabilities flags, which are defined by the <A HREF="compressioncapsenumeration.htm"><B>CompressionCaps</B></A> enumerated type. </P>
+
+<P>Any of these parameters can be NULL, in which case the method ignores that parameter. For example, to allocate buffers for the version and description strings, first call the method with NULL in the first and third parameters. Use the returned values for <I>cbVersion</I> and <I>cbDesc</I> to allocate the buffers and then call the method again:</P>
+
+<PRE class=syntax><CODE>int cbVersion, cbDesc; // Size in bytes, not characters!
+hr = pCompress-&gt;GetInfo(0, &amp;cbVersion, 0, &amp;cbDesc, 0, 0, 0, 0);
+if (SUCCEEDED(hr))
+{
+    WCHAR *pszVersion = new WCHAR[cbVersion/2];  // Wide character = 2 bytes
+    WCHAR *pszDesc = new WCHAR[cbDesc/2];
+    hr = pCompress-&gt;GetInfo(pszVersion, 0, pszDesc, 0, 0, 0, 0, 0);
+}
+</CODE></PRE>
+
+<P>The value of <I>lCap</I> indicates which of the other <B>IAMVideoCompression</B> methods the filter supports. For example, if <I>lCap</I> contains the CompressionCaps_CanKeyFrame flag, you can call <A HREF="iamvideocompressionget_keyframerate.htm"><B>IAMVideoCompression::get_KeyFrameRate</B></A> to get the key frame rate and <A HREF="iamvideocompressionput_keyframerate.htm"><B>IAMVideoCompression::put_KeyFrameRate</B></A> to set the key frame rate. A negative value indicates that the filter will use the default value, as obtained from <A HREF="iamvideocompressiongetinfo.htm"><B>IAMVideoCompression::GetInfo</B></A>. For example:</P>
+
+<PRE class=syntax><CODE>if (lCap &amp; CompressionCaps_CanKeyFrame)
+{
+    hr = pCompress-&gt;get_KeyFrameRate(&amp;lKeyFrame);
+    if (FAILED(hr) || lKeyFrame &lt; 0)
+    {
+        lKeyFrame = lDefaultKeyFrame; // From GetInfo.
+    }
+}
+</CODE></PRE>
+
+<P>The following code example tries to find the <B>IAMVideoCompression</B> interface on the output pin. If it succeeds, it retrieves the default and actual values for the compression properties:</P>
+
+<PRE class=syntax><CODE>HRESULT hr = E_FAIL;
+IEnumPins *pEnum = NULL;
+IPin *pPin = NULL;
+IAMVideoCompression *pCompress = NULL;
+
+// Find the pin that supports IAMVideoCompression (if any).
+pFilter-&gt;EnumPins(&amp;pEnum);
+while (S_OK == pEnum-&gt;Next(1, &amp;pPin, NULL))
+{
+    hr = pPin-&gt;QueryInterface(IID_IAMVideoCompression, (void**)&amp;pCompress);
+    pPin-&gt;Release();
+    if (SUCCEEDED(hr)) // Found the interface.
+    {
+        break;
+    }
+}
+if (SUCCEEDED(hr)) 
+{
+    long lCap;                     // Capability flags
+    long lKeyFrame, lPFrame;       // Real values
+    double m_Quality;
+    long lKeyFrameDef, lPFrameDef; // Default values
+    double QualityDef;
+    
+    // Get default values and capabilities.
+    hr = pCompress-&gt;GetInfo(0, 0, 0, 0, &amp;KeyFrameDef, &amp;lPFrameDef,
+             &amp;QualityDef, &amp;lCap);
+    if (SUCCEEDED(hr))
+    {
+        // Get actual values where possible.
+        if (lCap &amp; CompressionCaps_CanKeyFrame)
+        {
+            hr = pCompress-&gt;get_KeyFrameRate(&amp;lKeyFrame);
+            if (FAILED(hr) || lKeyFrame &lt; 0)
+                lKeyFrame = lKeyFrameDef;
+        }
+        if (lCap &amp; CompressionCaps_CanBFrame)
+        {
+            hr = pCompress-&gt;get_PFramesPerKeyFrame(&amp;lPFrame);
+            if (FAILED(hr) || lPFrame &lt; 0)
+                lPFrame = lPFrameDef;
+        }
+        if (lCap &amp; CompressionCaps_CanQuality)
+        {
+            hr = pCompress-&gt;get_Quality(&amp;Quality);
+            if (FAILED(hr) || Quality &lt; 0)
+                Quality = QualityDef;
+        }
+    }
+}
+</CODE></PRE>
+
+<P class=indent><B><B>Note</B>&nbsp;&nbsp;&nbsp;</B>If you are using the <A HREF="icapturegraphbuilder2interface.htm"><B>ICaptureGraphBuilder2</B></A> interface to build your graph, you can obtain the <B>IAMVideoCompression</B> interface by calling <A HREF="icapturegraphbuilder2findinterface.htm"><B>ICaptureGraphBuilder2::FindInterface</B></A>, instead of using <B>IBaseFilter::EnumPins</B>. The <B>FindInterface</B> method is a helper method that searches filters and pins in the graph for a specified interface.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,256 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CDynamicOutputPin Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cdynamicoutputpinclass"></A><SUP></SUP>CDynamicOutputPin Class</H3>
+
+<P>The <B>CDynamicOutputPin</B> class implements an output pin that supports dynamic reconnections and format changes.</P>
+
+<P>This class derives from the <A HREF="cbaseoutputpinclass.htm"><B>CBaseOutputPin</B></A> class and implements the <A HREF="ipinflowcontrolinterface.htm"><B>IPinFlowControl</B></A> interface. It supports several operations that are important for dynamic graph building: 
+
+<UL type=disc>
+	<LI>Dynamic reconnection: The pin can disconnect and reconnect while the filter is still active (paused or running).</LI>
+
+	<LI>Dynamic format change: The pin can negotiate a new media type while the filter is still active, without reconnecting.</LI>
+
+	<LI>Flow control: The owning filter (or an application) can block data flow from the pin without stopping the filter.</LI>
+</UL>
+
+<P>For more information, see <A HREF="dynamicgraphbuilding.htm">Dynamic Graph Building</A>.</P>
+
+<P>The pin has three possible states: blocked, unblocked, and pending. In the <I>pending</I> state, the pin is waiting for some operation to complete on another thread, before the pin switches to the blocked state. While the pin is blocked, the filter cannot deliver data through the pin, or change the pin's connection.</P>
+
+<P>To coordinate among multiple threads, the owning filter must follow certain rules. (For more information about threads in the filter graph, see <A HREF="threadsandcriticalsections.htm">Threads and Critical Sections</A>.) First, the streaming thread must always call the <A HREF="cdynamicoutputpinstartusingoutputpin.htm"><B>CDynamicOutputPin::StartUsingOutputPin</B></A> method before it calls any of the following methods:
+
+<UL type=disc>
+	<LI><A HREF="cdynamicoutputpinchangeoutputformat.htm"><B>CDynamicOutputPin::ChangeOutputFormat</B></A></LI>
+
+	<LI><A HREF="cdynamicoutputpinchangemediatype.htm"><B>CDynamicOutputPin::ChangeMediaType</B></A></LI>
+
+	<LI><A HREF="cdynamicoutputpindynamicreconnect.htm"><B>CDynamicOutputPin::DynamicReconnect</B></A></LI>
+
+	<LI><A HREF="cbaseoutputpindeliver.htm"><B>CBaseOutputPin::Deliver</B></A></LI>
+
+	<LI><A HREF="cbaseoutputpindeliverendofstream.htm"><B>CBaseOutputPin::DeliverEndOfStream</B></A></LI>
+
+	<LI><A HREF="cbaseoutputpindelivernewsegment.htm"><B>CBaseOutputPin::DeliverNewSegment</B></A></LI>
+
+	<LI><A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A></LI>
+
+	<LI><A HREF="imeminputpinreceivemultiple.htm"><B>IMemInputPin::ReceiveMultiple</B></A></LI>
+
+	<LI><A HREF="ipinendofstream.htm"><B>IPin::EndOfStream</B></A></LI>
+
+	<LI><A HREF="ipinnewsegment.htm"><B>IPin::NewSegment</B></A></LI>
+</UL>
+
+<P>Afterward, it must call the <A HREF="cdynamicoutputpinstopusingoutputpin.htm"><B>CDynamicOutputPin::StopUsingOutputPin</B></A> method.</P>
+
+<P>Second, the application thread must not call any of the methods in the previous list. Third, the streaming thread must not call the class methods that block or unblock the pin. These methods are: <A HREF="cdynamicoutputpinblock.htm"><B>CDynamicOutputPin::Block</B></A>, <A HREF="cdynamicoutputpinsynchronousblockoutputpin.htm"><B>CDynamicOutputPin::SynchronousBlockOutputPin</B></A>, <A HREF="cdynamicoutputpinasynchronousblockoutputpin.htm"><B>CDynamicOutputPin::AsynchronousBlockOutputPin</B></A>, and <A HREF="cdynamicoutputpinunblockoutputpin.htm"><B>CDynamicOutputPin::UnblockOutputPin</B></A>. </P>
+
+<P>These rules ensure that the application thread cannot block the pin while the streaming thread is using it, and vice versa. After the streaming thread has called <B>StartUsingOutputPin</B>, the pin will not block until the streaming thread calls <B>StopUsingOutputPin</B>. Conversely, if the pin is blocked, <B>StartUsingOutputPin</B> waits until the pin is unblocked.</P>
+
+<P>To avoid forgetting to call <B>StopUsingOutputPin</B>, you can use the <A HREF="cautousingoutputpinclass.htm"><B>CAutoUsingOutputPin</B></A> class. It calls <B>StopUsingOutputPin</B> automatically when it goes out of scope.</P>
+
+<P>When the owning filter joins or leaveds the filter graph (in its <A HREF="ibasefilterjoinfiltergraph.htm"><B>IBaseFilter::JoinFilterGraph</B></A> method), it must call the pin's <A HREF="cdynamicoutputpinsetconfiginfo.htm"><B>CDynamicOutputPin::SetConfigInfo</B></A> method.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Amfilter.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+</TABLE><BR>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinm_blockstatelock.htm"><B>m_BlockStateLock</B></A></TD>
+<TD width=50%>Critical section that protects the blocking state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinm_hunblockoutputpinevent.htm"><B>m_hUnblockOutputPinEvent</B></A></TD>
+<TD width=50%>Event that is signaled when the pin is not blocked.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinm_hnotifycallerpinblockedevent.htm"><B>m_hNotifyCallerPinBlockedEvent</B></A></TD>
+<TD width=50%>Event that is signaled when the pin successfully blocks, or the user cancels a pending block.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinm_blockstate.htm"><B>m_BlockState</B></A></TD>
+<TD width=50%>Blocking state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinm_dwblockcallerthreadid.htm"><B>m_dwBlockCallerThreadID</B></A></TD>
+<TD width=50%>The identifier of the thread that last called the <A HREF="ipinflowcontrolblock.htm"><B>IPinFlowControl::Block</B></A> method on this pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinm_dwnumoutstandingoutputpinusers.htm"><B>m_dwNumOutstandingOutputPinUsers</B></A></TD>
+<TD width=50%>Number of streaming threads using this pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinm_hstopevent.htm"><B>m_hStopEvent</B></A></TD>
+<TD width=50%>Event that is signaled when the filter stops or the pin flushes data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinm_pgraphconfig.htm"><B>m_pGraphConfig</B></A></TD>
+<TD width=50%>Pointer to the <A HREF="igraphconfiginterface.htm"><B>IGraphConfig</B></A> interface for performing dynamic reconnections.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinm_bpinusesreadonlyallocator.htm"><B>m_bPinUsesReadOnlyAllocator</B></A></TD>
+<TD width=50%>Flag that specifies whether samples from the pin's allocator are read-only.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinsynchronousblockoutputpin.htm"><B>SynchronousBlockOutputPin</B></A></TD>
+<TD width=50%>Blocks the pin; does not return until the pin is blocked.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinasynchronousblockoutputpin.htm"><B>AsynchronousBlockOutputPin</B></A></TD>
+<TD width=50%>Blocks the pin; might return before the pin is blocked.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinunblockoutputpin.htm"><B>UnblockOutputPin</B></A></TD>
+<TD width=50%>Unblocks the pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinblockoutputpin.htm"><B>BlockOutputPin</B></A></TD>
+<TD width=50%>Blocks the pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinwaitevent.htm"><B>WaitEvent</B></A></TD>
+<TD width=50%>Waits until the specified event is signaled.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpincdynamicoutputpin.htm"><B>CDynamicOutputPin</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpincdynamicoutputpin0.htm"><B>~CDynamicOutputPin</B></A></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinsetconfiginfo.htm"><B>SetConfigInfo</B></A></TD>
+<TD width=50%>Specifies the <A HREF="igraphconfiginterface.htm"><B>IGraphConfig</B></A> pointer and the stop event.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpindeliverbeginflush.htm"><B>DeliverBeginFlush</B></A></TD>
+<TD width=50%>Requests the connected input pin to begin a flush operation.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpindeliverendflush.htm"><B>DeliverEndFlush</B></A></TD>
+<TD width=50%>Requests the connected input pin to end a flush operation.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpininactive.htm"><B>Inactive</B></A></TD>
+<TD width=50%>Notifies the pin that the filter has stopped.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinactive.htm"><B>Active</B></A></TD>
+<TD width=50%>Notifies the pin that the filter is now active.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpincompleteconnect.htm"><B>CompleteConnect</B></A></TD>
+<TD width=50%>Completes a connection to an input pin. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinstartusingoutputpin.htm"><B>StartUsingOutputPin</B></A></TD>
+<TD width=50%>Obtains access to the pin for a streaming operation. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinstopusingoutputpin.htm"><B>StopUsingOutputPin</B></A></TD>
+<TD width=50%>Releases access to the pin after a streaming operation. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinstreamingthreadusingoutputpin.htm"><B>StreamingThreadUsingOutputPin</B></A></TD>
+<TD width=50%>Determines whether any thread is performing a streaming operation on the pin. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinchangeoutputformat.htm"><B>ChangeOutputFormat</B></A></TD>
+<TD width=50%>Dynamically changes the media type for the connection, and delivers new segment information.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinchangemediatype.htm"><B>ChangeMediaType</B></A></TD>
+<TD width=50%>Dynamically changes the media type for the connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpindynamicreconnect.htm"><B>DynamicReconnect</B></A></TD>
+<TD width=50%>Performs a dynamic reconnection with a new media type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IPin Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpindisconnect.htm"><B>Disconnect</B></A></TD>
+<TD width=50%>Breaks the current pin connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IPinFlowControl Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cdynamicoutputpinblock.htm"><B>Block</B></A></TD>
+<TD width=50%>Blocks or unblocks the flow of data from the pin.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating Cubic Environment Map Surfaces</TITLE>
+<META NAME="MS-HAID" CONTENT="creating_cubic_environment_map_surfaces_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Environment maps">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="creating_cubic_environment_map_surfaces_graphics"></A>Creating Cubic Environment Map Surfaces</H4>
+
+<devlang value="cpp">
+<P>You create a cubic environment map texture by calling the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createcubetexture.htm"><B>IDirect3DDevice8::CreateCubeTexture</B></A> method. Cubic environment map textures must be square, with dimensions that are a power of two.</P>
+
+<P>The following code example shows how your C++ application might create a simple cubic environment map.</P>
+
+<PRE>/*
+ * For this example, m_d3dDevice is a valid
+ * pointer to an IDirect3DDevice8 interface.
+ */
+
+LPDIRECT3DCUBETEXTURE8 m_pCubeMap;
+
+m_d3dDevice-&gt;CreateCubeTexture( 256, 1, D3DUSAGE_RENDERTARGET, D3DFMT_R8G8B8,
+                                D3DPOOL_DEFAULT, &amp;m_pCubeMap );
+</PRE>
+</devlang>
+
+ 
+
+<H4><A NAME="Accessing_Cubic_Environment_Map_Faces"></A>Accessing Cubic Environment Map Faces</H4>
+
+<devlang value="cpp">
+<P>You can navigate between faces of a cubic environment map by using the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DCubeTexture8/getcubemapsurface.htm"><B>IDirect3DCubeTexture8::GetCubeMapSurface</B></A> method.</P>
+
+<P>The following code example uses <B>GetCubeMapSurface</B> to retrieve the cube-map surface used for the positive-y face (face 2).</P>
+
+<PRE>/*
+ * For this example, m_pCubeMap is a valid
+ * pointer to a IDirect3DCubeTexture8 interface.
+ */
+LPDIRECT3DSURFACE8 pFace2;
+
+m_pCubeMap-&gt;GetCubeMapSurface( D3DCUBEMAP_FACE_POSITIVE_Y, 0, &amp;pFace2);
+</PRE>
+
+<P>The first parameter that <B>GetCubeMapSurface</B> accepts is a <A HREF="../../../Reference/CPP/D3D/Enums/d3dcubemap_faces.htm"><B>D3DCUBEMAP_FACES</B></A> enumerated value that describes the attached surface that the method should retrieve. The second parameter tells Microsoft&reg; Direct3D&reg; which level of a mipmapped cube texture to retrieve. The third parameter accepted is the address of the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DSurface8/idirect3dsurface8.htm"><B>IDirect3DSurface8</B></A> interface, representing the returned cube texture surface. Because this cube-map is not mipmapped, 0 is used here.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;After calling this method, the internal reference count on the <B>IDirect3DSurface8</B> interface is increased. When you are done using this surface, be sure to call the <A HREF="../../../../intro/programcpp/com/iunknown_release.htm"><B>IUnknown::Release</B></A> method on this <B>IDirect3DSurface8</B> interface or you will have a memory leak.</P>
+</devlang>
+
+ 
+
+<H4>Rendering to Cubic Environment Maps</H4>
+
+<P>You can copy images to the individual faces of the cube map just like you would any other texture or surface object. The most important thing to do before rendering to a face is set the transformation matrices so that the camera is positioned properly and points in the proper direction for that face: forward (+z), backward (-z), left (-x), right (+x), up (+y), or down (-y).</P>
+
+<devlang value="cpp">
+<P>The following C++ code example prepares and sets a view matrix according to the face being rendered.</P>
+
+<PRE>/*
+ * For this example, pCubeMap is a valid pointer to a 
+ * IDirect3DCubeTexture8 interface and d3dDevice is a
+ * valid pointer to a IDirect3DDevice8 interface.
+ */
+void RenderFaces()
+{
+    // Save transformation matrices of the device.
+    D3DXMATRIX matProjSave, matViewSave;
+    d3dDevice-&gt;GetTransform( D3DTS_VIEW,       &amp;matViewSave );
+    d3dDevice-&gt;GetTransform( D3DTS_PROJECTION, &amp;matProjSave );
+
+    // Store the current back buffer and z-buffer.
+    LPDIRECT3DSURFACE8 pBackBuffer, pZBuffer;
+    d3dDevice-&gt;GetRenderTarget( &amp;pBackBuffer );
+    d3dDevice-&gt;GetDepthStencilSurface( &amp;pZBuffer );
+</PRE>
+
+<P>Remember, each face of a cubic environment map represents a 90-degree field of view. Unless your application requires a different field of view angle&mdash;for special effects, for example&mdash;take care to set the projection matrix accordingly. </P>
+
+<P>This code example creates and sets a projection matrix for the most common case.</P>
+
+<PRE>    // Use 90-degree field of view in the projection.
+    D3DMATRIX matProj;
+    D3DXMatrixPerspectiveFovLH( matProj, D3DX_PI/2, 1.0f, 0.5f, 1000.0f );
+    d3dDevice-&gt;SetTransform( D3DTS_PROJECTION, &amp;matProj );
+
+    // Loop through the six faces of the cube map.
+    for( DWORD i=0; i&lt;6; i++ )
+    {
+        // Standard view that will be overridden below.
+        D3DVECTOR vEnvEyePt = D3DVECTOR( 0.0f, 0.0f, 0.0f );
+        D3DVECTOR vLookatPt, vUpVec;
+
+        switch( i )
+        {
+            case D3DCUBEMAP_FACE_POSITIVE_X:
+                vLookatPt = D3DVECTOR( 1.0f, 0.0f, 0.0f );
+                vUpVec    = D3DVECTOR( 0.0f, 1.0f, 0.0f );
+                break;
+            case D3DCUBEMAP_FACE_NEGATIVE_X:
+                vLookatPt = D3DVECTOR(-1.0f, 0.0f, 0.0f );
+                vUpVec    = D3DVECTOR( 0.0f, 1.0f, 0.0f );
+                break;
+            case D3DCUBEMAP_FACE_POSITIVE_Y:
+                vLookatPt = D3DVECTOR( 0.0f, 1.0f, 0.0f );
+                vUpVec    = D3DVECTOR( 0.0f, 0.0f,-1.0f );
+                break;
+            case D3DCUBEMAP_FACE_NEGATIVE_Y:
+                vLookatPt = D3DVECTOR( 0.0f,-1.0f, 0.0f );
+                vUpVec    = D3DVECTOR( 0.0f, 0.0f, 1.0f );
+                break;
+            case D3DCUBEMAP_FACE_POSITIVE_Z:
+                vLookatPt = D3DVECTOR( 0.0f, 0.0f, 1.0f );
+                vUpVec    = D3DVECTOR( 0.0f, 1.0f, 0.0f );
+                break;
+            case D3DCUBEMAP_FACE_NEGATIVE_Z:
+                vLookatPt = D3DVECTOR( 0.0f, 0.0f,-1.0f );
+                vUpVec    = D3DVECTOR( 0.0f, 1.0f, 0.0f );
+                break;
+        }
+
+        D3DMATRIX matView;
+        D3DXMatrixLookAtLH( matView, vEnvEyePt, vLookatPt, vUpVec );
+        d3dDevice-&gt;SetTransform( D3DTS_VIEW, &amp;matView );
+</PRE>
+
+<P>Once the camera is in position and the projection matrix set, you can render the scene. Each object in the scene should be positioned as you would normally position them. The following code example, provided for completeness, outlines this task.</P>
+
+<PRE>        //Get pointer to surface in order to render to it.
+        LPDIRECT3DSURFACE8 pFace;
+        pCubeMap-&gt;GetCubeMapSurface( (D3DCUBEMAP_FACES)i, 0, &amp;pFace );
+        d3dDevice-&gt;SetRenderTarget ( pFace , pZBuffer );
+        pFace-&gt;Release();
+
+        d3dDevice-&gt;BeginScene();
+        // Render scene here.
+        d3dDevice-&gt;EndScene();
+    }
+
+    // Change the render target back to the main back buffer.
+    d3dDevice-&gt;SetRenderTarget( pBackBuffer, pZBuffer );
+    pBackBuffer-&gt;Release();
+    pZBuffer-&gt;Release();
+
+    // Restore the original transformation matrices.
+    d3dDevice-&gt;SetTransform( D3DTS_VIEW,       &amp;matViewSave );
+    d3dDevice-&gt;SetTransform( D3DTS_PROJECTION, &amp;matProjSave );
+}
+</PRE>
+
+<P>Note the call to the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrendertarget.htm"><B>IDirect3DDevice8::SetRenderTarget</B></A> method. When rendering to the cube map faces, you must assign the face as the current render-target surface. Applications that use depth buffers can explicitly create a depth-buffer for the render-target, or reassign an existing depth-buffer to the render-target surface. The code sample above uses the latter approach.</P>
+</devlang>
+
+ 
+
+
+</BODY>
+</HTML>

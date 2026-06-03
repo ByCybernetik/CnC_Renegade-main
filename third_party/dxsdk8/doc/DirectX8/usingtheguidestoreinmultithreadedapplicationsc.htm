@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using the Guide Store in Multithreaded Applications (C++)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="usingtheguidestoreinmultithreadedapplicationsc"></A><SUP></SUP>Using the Guide Store in Multithreaded Applications (C++)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>The Guide Store is an in-process COM server that must execute in a single-threaded apartment.</P>
+
+<P>A multithreaded application can use the Guide Store because the CLSIDs used in the Guide Store have all been registered as apartment-threaded. When the application calls <B>CoCreateInstanceEx</B> using the CLSID of the Guide Store, COM obtains the threading model from the CLSID in the registry. When it finds the threading model to be different from the threading model used when COM was initialized by <B>CoInitializeEx</B>, it silently installs the Guide Store in its own single-threaded apartment. COM then automatically serializes all calls to the Guide Store. Because marshaling occurs between the user application's multithreaded apartment and the Guide Store's single-threaded apartment, performance suffers drastically.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="connectingtotheguidestorec.htm">Connecting to the Guide Store (C++)</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

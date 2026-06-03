@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ISampleGrabber::GetCurrentBuffer</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="isamplegrabbergetcurrentbuffer"></A><SUP></SUP>ISampleGrabber::GetCurrentBuffer</H3>
+
+<P>The <B>GetCurrentBuffer</B> method retrieves a copy of the buffer associated with the most recent sample.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetCurrentBuffer(
+</B>  <B>long</B> <B>*</B><I>pBufferSize</I><B>,</B>
+  <B>long</B> <I>*pBuffer</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pBufferSize</I></P>
+
+<P class=indent>[in, out] Pointer to the size of the buffer. If <I>pBuffer</I> is NULL, this parameter receives the required size. If <I>pBuffer</I> is not NULL, this parameter specifies the buffer size.</P>
+
+<P class=dt><I>pBuffer</I></P>
+
+<P class=indent>[out] Pointer to a buffer to receive a copy of the sample, or NULL.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code </B></TD>
+<TD class=blue width=50%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>Samples are not being buffered.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_NOT_CONNECTED</TD>
+<TD width=50%>The filter is not connected.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_WRONG_STATE</TD>
+<TD width=50%>The filter did not buffer a sample yet. To buffer a sample, run or pause the graph.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>To activate buffering, call <A HREF="isamplegrabbersetbuffersamples.htm"><B>ISampleGrabber::SetBufferSamples</B></A> with a value of TRUE.</P>
+
+<P>The filter does not buffer <nobr><a ID="PopUp" HREF="#directshow:preroll" CLASS="PopLink"><U>preroll</U></a></nobr> samples, or samples in which the <B>dwStreamId</B> member of the <A HREF="am_sample2_propertiesstructure.htm"><B>AM_SAMPLE2_PROPERTIES</B></A> structure is anything other than AM_STREAM_MEDIA.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="isamplegrabberinterface.htm"><B>ISampleGrabber </B>Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

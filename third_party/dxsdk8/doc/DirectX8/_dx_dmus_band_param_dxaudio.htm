@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_BAND_PARAM</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_band_param_dxaudio"></A><SUP></SUP>DMUS_BAND_PARAM</H1>
+
+<P>The <B>DMUS_BAND_PARAM</B> structure is used as the <I>pParam</I> parameter in calls to the various get-parameter and set-parameter methods when the track is a band track and <I>rguidType</I> is <A HREF="_dx_guid_bandparam_dxaudio.htm">GUID_BandParam</A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_BAND_PARAM {
+  MUSIC_TIME mtTimePhysical;
+  IDirectMusicBand *pBand;
+} DMUS_BAND_PARAM;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>mtTimePhysical</B></P>
+
+<P class=indent>Actual time at which the band change will be made. See Remarks. </P>
+
+<P class=dt><B>pBand</B></P>
+
+<P class=indent>Address of the <A HREF="_dx_idirectmusicband8_dxaudio.htm"><B>IDirectMusicBand8</B></A> interface of the band. When this structure is retrieved by a <B>GetParam</B> call, a reference to the band object is added. The application is responsible for releasing this reference.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The value in <B>mtTimePhysical</B> is the actual time at which the band change will be made, whereas the value in the <I>mtTime</I> parameter of the set-parameter method is the point in the performance where the change belongs, for example, synchronized with a beat or measure. You can set <B>mtTimePhysical</B> to a time slightly before <I>mtTime</I> to ensure that notes are always played by the correct band, even when a band change is made at the start of a loop. </P>
+
+<P>If the track is a clock-time track, <I>mtTimePhysical</I> is interpreted in the track's internal time format. This is the number of milliseconds after the beginning of playback. Because this can be confusing, it is recommended that GUID_BandParam not be used with clock-time tracks.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicf.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_getparam_dxaudio.htm"><B>IDirectMusicPerformance8::GetParam</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_setparam_dxaudio.htm"><B>IDirectMusicPerformance8::SetParam</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicsegment8_getparam_dxaudio.htm"><B>IDirectMusicSegment8::GetParam</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicsegment8_setparam_dxaudio.htm"><B>IDirectMusicSegment8::SetParam</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusictrack8_getparamex_dxaudio.htm"><B>IDirectMusicTrack8::GetParamEx</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusictrack8_setparamex_dxaudio.htm"><B>IDirectMusicTrack8::SetParamEx</B></A> </LI>
+
+	<LI><A HREF="_dx_performance_parameters_dxaudio.htm">Performance Parameters</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

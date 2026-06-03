@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Input Registers</TITLE>
+<META NAME="MS-HAID" CONTENT="input_registers_graphicsd3dx"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex shaders">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>vertex shader versions 1.0, 1.1</B>)</TD></TR>
+</TABLE>
+<H1><A NAME="input_registers_graphicsd3dx"></A>Input Registers</H1>
+
+<P>The following table lists the minimum available input registers for use by a Microsoft&reg; DirectX&reg; 8.<i>x</i> vertex shader.</P>
+
+<TABLE>
+
+<TR> <TH>Name</TH>  <TH>Type</TH> <TH>I/O Permissions</TH> <TH>Count</TH> <TH>Number allowed per instruction</TH> <TH>Versions</TH></TR>
+
+<TR> <TD><B>a0</B></TD> <TD>address register</TD> <TD>write/use only</TD> <TD>1 scalar</TD> <TD>0 in version 1.0; 1 in version 1.1</TD> <TD>1.0 - 1.1</TD> </TR>
+<TR> <TD><B>c<I>n</I></B></TD>       <TD>constant register</TD> <TD>read-only</TD> <TD>96 vectors</TD> <TD>1</TD> <TD>1.0 - 1.1</TD> </TR>
+<TR> <TD><B>r<I>n</I></B></TD>       <TD>temporary register</TD> <TD>read/write</TD> <TD>12 vectors</TD>  <TD>3</TD> <TD>1.0 - 1.1</TD>  </TR>
+<TR> <TD><B>vn</B></TD>       <TD>vertex register</TD> <TD>read-only</TD> <TD>16 vectors</TD> <TD>1</TD> <TD>1.0 - 1.1</TD> </TR>
+</TABLE><BR>
+
+<H2>Address Register - a0</H2>
+<P>a0 registers are the address registers. They are not available in vertex shader version 1.0 of DirectX 8.0, and only a single register is available in version 1.1. The address register, designated as a0.x, can be used as a signed integer offset for relative addressing into the constant register file.</P>
+
+<PRE>c[a0.x + <I>n</I>]
+</PRE>
+
+<P>Reads from out of the legal range will return (0.0, 0.0, 0.0, 0.0). Address registers may be a destination only for the <A HREF="../../Pixel/Instructions/mov.htm"><B>mov</B></A> instruction. Address registers cannot be read by the vertex shader, just used in relative addressing of the constant register file. Addresses read from outside the range of constant registers supported will return unpredictable results.</P>
+
+<P>Version 1.0 vertex shaders that make any use of the address register will fail the Microsoft Direct3D&reg; application programming interface (API) call to create the vertex shader. Version 1.1 vertex shaders that attempt to use the address register before setting it will also fail.</P>
+
+<H2>Constant Registers - cn</H2>
+
+<P>cn registers are the constant registers. There are at least 96 four-component floating-point vectors comprising the constant register file. The constant registers are designated as either absolute or relative.</P>
+<PRE>
+    c[<I>n</I>]           ; absolute
+    c[a0.x + <I>n</I>]    ; relative - supported only in version 1.1
+</PRE>
+
+<P>The constant register can be read, therefore, by using an absolute address, or addressed relative to an address register. Reads from out-of-range registers return (0.0, 0.0, 0.0, 0.0).</P>
+
+<P>The constant register file is read-only from the perspective of the vertex shader. Any single instruction may access only one constant register. However, each source in that instruction may independently swizzle and negate that vector as it is read.</P>
+
+<devlang value="cpp">
+<P>The <B>MaxVertexShaderConst</B> member of <A HREF="../../../cpp/d3d/structures/d3dcaps8.htm"><B>D3DCAPS8</B></A> indicates the number of available constant registers. As shown in the table, vertex shaders support at least 96 constant registers.</P>
+
+<p>The constant register file has its data loaded by calling the  <A HREF="../../../CPP/D3D/Interfaces/IDirect3DDevice8/setvertexshaderConstant.htm"><B>IDirect3DDevice8::SetVertexShaderConstant</B></A>. Alternatively, when creating a vertex shader, a user can declare constants in a vertex declaration. These constants are loaded every time <A HREF="../../../CPP/D3D/Interfaces/IDirect3DDevice8/setvertexshader.htm"><B>IDirect3DDevice8::SetVertexShader</B></A> is called.</p>
+
+
+</devlang>
+
+ 
+
+<H3>Temporary Registers - rn</H3>
+
+<P>rn registers are the temporary registers. The temporary registers are grouped into a file of 12 4-D floating point vectors. Each temporary register has single-write and triple-read access. Therefore, an instruction can have as many as three temporary registers in its set of input source operands.</P>
+
+<P>No values in a temporary register that remain from preceding invocations of the vertex shader can be used. Vertex shaders that read a value from a temporary register before writing to it will fail the Direct3D API call to create the vertex shader.</P>
+
+<H3>Vertex Registers - vn</H3>
+
+<P>vn registers are the input vertex registers. Each vertex from one or more input vertex streams is loaded into the vertex input registers before the vertex shader is executed. The vertex input registers are a register file consisting of 16 four-component floating-point vectors, designated as v0 through v15. These registers are read-only.</P>
+
+<P>Any single instruction may access only one vertex input register. However, each source in the instruction may independently swizzle and negate that vector as it is read.</P>
+
+<P>A programmable vertex shader can use up to 16 registers for vertex data.</P>
+
+
+
+
+ 
+</BODY>
+</HTML>

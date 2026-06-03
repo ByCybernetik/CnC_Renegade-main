@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaEvent.GetEvent</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="geteventmethodimediaeventobject"></A><SUP></SUP>IMediaEvent.GetEvent</H3>
+
+<P>The <B>GetEvent</B> method retrieves the next event notification from the event queue.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><I>objMediaEvent</I><B>.GetEvent(</B>
+<I>    </I><B>ByRef </B><I>lEventCode <B>As </B></I><B>Long,</B><I> </I>
+<I>    </I><B>ByRef </B><I>lParam1 <B>As </B></I><B>Long</B><I>, </I>
+<I>    </I><B>ByRef </B><I>lParam2 <B>As </B></I><B>Long</B><I>, </I>
+<I>    msTimeout <B>As </B></I><B>Long<I>)</I></B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>lEventCode </I></P>
+
+<P class=indent>Variable that receives the event code. </P>
+
+<P class=dt><I>lParam1 </I></P>
+
+<P class=indent>Variable that receives the first event parameter. </P>
+
+<P class=dt><I>lParam2 </I></P>
+
+<P class=indent>Variable that receives the first event parameter.&nbsp; </P>
+
+<P class=dt><I>msTimeout </I></P>
+
+<P class=indent>Time-out interval, in milliseconds. Use -1 to block until there is an event.&nbsp; </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>This method does not return a value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If no event is on the queue, this method waits up to <I>msTimeout</I> milliseconds for one to arrive. If the time-out expires, the method raises run-time error 287. </P>
+
+<P>After calling this method, call the <A HREF="imediaeventfreeeventparamsvb.htm"><B>IMediaEvent.FreeEventParams</B></A> method, to release any resources allocated for the event parameters.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<PRE class=syntax><CODE>Dim EvCode As Long, Param1 As Long, Param2 As Long
+On Error Resume Next
+Do
+    mEvent.GetEvent EvCode, Param1, Param2, 100
+    If Err.Number = 0 Then
+        mEvent.FreeEventParams EvCode, Param1, Param2
+        ' Handle the event. (Not shown.)
+    End If
+Loop While Err.Number = 0
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imediaeventobject.htm"><B>IMediaEvent</B> Object</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

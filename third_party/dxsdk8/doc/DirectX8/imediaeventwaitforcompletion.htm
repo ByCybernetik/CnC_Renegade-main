@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaEvent::WaitForCompletion</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediaeventwaitforcompletion"></A><SUP></SUP>IMediaEvent::WaitForCompletion</H3>
+
+<P>The <B>WaitForCompletion</B> method waits for the filter graph to render all available data. The filter graph must be running or the method fails.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT WaitForCompletion(
+</B>  <B>long</B> <I>msTimeout</I><B>,</B>
+  <B>long</B> <B>*</B><I>pEvCode</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>msTimeout</I></P>
+
+<P class=indent>[in] Time-out interval, in milliseconds. Pass zero to return immediately. Pass the value INFINITE to block indefinitely. </P>
+
+<P class=dt><I>pEvCode</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives an event code. See Remarks for more information. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_ABORT</TD>
+<TD width=50%>Time-out expired.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_WRONG_STATE</TD>
+<TD width=50%>The filter graph is not running.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method blocks until the time-out expires, or one of the following events occurs:
+
+<UL type=disc>
+	<LI><A HREF="ec_complete.htm">EC_COMPLETE</A></LI>
+
+	<LI><A HREF="ec_errorabort.htm">EC_ERRORABORT</A></LI>
+
+	<LI><A HREF="ec_userabort.htm">EC_USERABORT</A></LI>
+</UL>
+
+<P>During the wait, the method discards all other event notifications.</P>
+
+<P>If the return value is S_OK, the <I>pEvCode</I> parameter receives the event code that ended the wait. When the method returns, the filter graph is still running. The application can pause or stop the graph, as appropriate.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediaeventinterface.htm"><B>IMediaEvent</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

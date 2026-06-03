@@ -1,0 +1,27 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Overview of Error Logging</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="overviewoferrorlogging"></A><SUP></SUP>Overview of Error Logging</H3>
+
+<P>To give applications maximum flexibility in handling errors, DES uses a callback mechanism. Your application implements a method for logging an error. At run time, if an error occurs, DES calls the method you have provided. The method takes parameters that describe the error. What the method does with this information is up to you. (It should return as quickly as possible, however, or it might interfere with the execution of the program.) </P>
+
+<P>The error logging callback method is contained in a COM interface, <A HREF="iamerrorloginterface.htm"><B>IAMErrorLog</B></A>. Your application must implement this interface. Like all COM interfaces, <B>IAMErrorLog</B> inherits the <B>IUnknown</B> interface, so your application must implement that as well.</P>
+
+<P>You have several choices for implementing these COM interfaces. You can use the Active Template Library (ATL), which provides stock implementations of the <B>IUnknown</B> methods. DirectShow also provides a C++ base class, <A HREF="cunknownclass.htm"><B>CUnknown</B></A>, that makes it easy to implement a COM interface. For information on using <B>CUnknown</B>, see <A HREF="howtoimplementiunknown.htm">How to Implement <B>IUnknown</B></A>.</P>
+
+<P>The sample code in this article defines a self-contained C++ class, which implements both <B>IUnknown</B> and <B>IAMErrorLog</B>. The result is not a true COM object, because it does not support <B>CoCreateInstance</B>. However, this approach is adequate for the purpose of the example.</P>
+
+</BODY>
+</HTML>

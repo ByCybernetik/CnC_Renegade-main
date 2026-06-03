@@ -1,0 +1,28 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 4: Configuring and Applying the Action Map</TITLE>
+<META NAME="MS-HAID" CONTENT="step_4_configuring_and_applying_the_action_map_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_4_configuring_and_applying_the_action_map_dinput"></A>Step 4: Configuring and Applying the Action Map</H3>
+
+<P>Once the mapping has been returned in the <B>DIACTIONFORMAT</B> structure, it can be manipulated before being applied by <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setactionmap.htm"><B>IDirectInputDevice8::SetActionMap</B></A>.</P>
+
+<P>The <B>dwHow</B> member of each <B>DIACTION</B> structure might be examined at this point to determine both whether the mapping was successful and what the criteria were in selecting the device object to which that action was mapped. For instance, you can determine if the mapping was specified by the hardware manufacturer or requested by the user.</P>
+
+<P>The actual mapping itself may be changed as well by editing the <B>dwSemantic</B> member of the appropriate <B>DIACTION</B> structure returned in the default mapping. You can choose to make those changes, but it is not recommended that you do so.</P>
+
+<P>Once the action map configuration is finalized, it must be applied to the device to bind the physical controls to the game actions. This is done by calling <B>SetActionMap</B> as follows:</P>
+
+<PRE>    hr = pdidDevice-&gt;SetActionMap( &amp;m_diaf, m_strUserName, 0L );
+</PRE>
+
+<P>Action maps, once created, can be displayed for and easily altered by the user. This is explained in <A HREF="Step5DisplayingActionMap.htm">Step 5: Displaying the Action Map</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicLoader8::GetObject</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicloader8_getobject_dxaudio"></A><SUP></SUP>IDirectMusicLoader8::GetObject</H3>
+
+<P>The <B>GetObject </B>method retrieves the specified object from a file or resource and returns the desired interface.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetObject(
+  LPDMUS_OBJECTDESC </B><I>pDesc,</I>
+  <B>REFIID </B><I>riid</I><B>,</B>
+<B>  LPVOID FAR * </B><I>ppv</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pDesc</I></P>
+
+<P class=indent>Address of a <A HREF="_dx_dmus_objectdesc_dxaudio.htm"><B>DMUS_OBJECTDESC</B></A> structure describing the object.</P>
+
+<P class=dt><I>riid</I></P>
+
+<P class=indent>Unique identifier of the interface. See <A HREF="directmusicinterfaceguids.htm">DirectMusic Interface GUIDs</A>.</P>
+
+<P class=dt><I>ppv</I></P>
+
+<P class=indent>Address of a variable that receives a pointer to the desired interface of the object.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK or <A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_s_partialload_dxaudio">DMUS_S_PARTIALLOAD</A>.</P>
+
+<P>DMUS_S_PARTIALLOAD is returned if any referenced object cannot be found, such as a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> referenced in a segment. The loader might fail to find the style if it is referenced by name but <A HREF="_dx_idirectmusicloader8_scandirectory_dxaudio.htm"><B>IDirectMusicLoader8::ScanDirectory</B></A> has not been called for styles. DMUS_S_PARTIALLOAD might also mean that the default instrument collection file, Gm.dls, is not available.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_loader_failedcreate_dxaudio">DMUS_E_LOADER_FAILEDCREATE</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_loader_failedopen_dxaudio">DMUS_E_LOADER_FAILEDOPEN</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_loader_formatnotsupported_dxaudio">DMUS_E_LOADER_FORMATNOTSUPPORTED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_loader_noclassid_dxaudio">DMUS_E_LOADER_NOCLASSID</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_fail_dxaudio">E_FAIL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_invalidarg_dxaudio">E_INVALIDARG</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_outofmemory_dxaudio">E_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_regdb_e_classnotreg_dxaudio">REGDB_E_CLASSNOTREG</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>For file objects, it is simpler to use the <A HREF="_dx_idirectmusicloader8_loadobjectfromfile_dxaudio.htm"><B>IDirectMusicLoader8::LoadObjectFromFile</B></A> method.</P>
+
+<P>DirectMusic does not support loading from URLs. If the <B>dwValidData</B> member of the<B> DMUS_OBJECTDESC</B> structure contains DMUS_OBJ_URL, the method returns DMUS_E_LOADER_FORMATNOTSUPPORTED.</P>
+
+<P>The method does not require that all valid members of the <B>DMUS_OBJECTDESC</B> structure match before retrieving an object. It searches in the following order:
+
+<OL>
+	<LI>DMUS_OBJ_OBJECT</LI>
+
+	<LI>DMUS_OBJ_MEMORY</LI>
+
+	<LI>DMUS_OBJ_FILENAME and DMUS_OBJ_FULLPATH</LI>
+
+	<LI>DMUS_OBJ_NAME and DMUS_OBJ_CATEGORY</LI>
+
+	<LI>DMUS_OBJ_NAME</LI>
+
+	<LI>DMUS_OBJ_FILENAME</LI>
+</OL>
+
+<P>In other words, the highest priority goes to a unique GUID, followed by a resource, followed by the full file path name, followed by an internal name plus category, followed by an internal name, followed by a local file name.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicloader8_dxaudio.htm"><B>IDirectMusicLoader8</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicloader8_loadobjectfromfile_dxaudio.htm"><B>IDirectMusicLoader8::LoadObjectFromFile</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicloader8_releaseobject_dxaudio.htm"><B>IDirectMusicLoader8::ReleaseObject</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicloader8_scandirectory_dxaudio.htm"><B>IDirectMusicLoader8::ScanDirectory</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

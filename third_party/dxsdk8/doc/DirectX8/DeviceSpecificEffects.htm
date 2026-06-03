@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Device-Specific Effects</TITLE>
+<META NAME="MS-HAID" CONTENT="device_specific_effects_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="force feedback">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="device_specific_effects_dinput"></A>Device-Specific Effects</H4>
+
+<P>Hardware drivers can support special effects that do not fit into the categories defined by Microsoft® DirectInput®. The type-specific parameters for these effects may be either hard-coded or modifiable by the application. </P>
+
+<devlang value="cpp">
+<P>If type-specific parameters are modifiable, the application developer must obtain a header file declaring the data structure required by the effect. </P>
+
+<P>The hardware vendor must provide a GUID identifying the device-specific effect and might provide a custom structure for the type-specific parameters of the effect. Your application then must initialize a <A HREF="../../CPP_Ref/Structs/dieffect.htm"><B>DIEFFECT</B></A> structure and a type-specific structure, as with any other effect. You then call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_createeffect.htm"><B>IDirectInputDevice8::CreateEffect</B></A> method, passing the device-specific GUID and a pointer to the <B>DIEFFECT</B> structure.</P>
+
+<P>When you obtain information about a device-specific effect in a <A HREF="../../CPP_Ref/Structs/dieffectinfo.htm"><B>DIEFFECTINFO</B></A> structure, the low byte of the <B>dwEffType</B> member (<B>DIEFT_GETTYPE</B>(<B>dwEfftype</B>)) indicates into which of the predefined DirectInput effect categories (constant force, ramp force, periodic, or condition) the effect falls. If it does not fall into any of the predefined categories, the value is DIEFT_HARDWARE. </P>
+
+<P>If a device-specific effect falls into one of the predefined categories, the <B>lpvTypeSpecificParams</B> member of the <B>DIEFFECT</B> structure must point to the corresponding <A HREF="../../CPP_Ref/Structs/diconstantforce.htm"><B>DICONSTANTFORCE</B></A>, <A HREF="../../CPP_Ref/Structs/dirampforce.htm"><B>DIRAMPFORCE</B></A>, <A HREF="../../CPP_Ref/Structs/diperiodic.htm"><B>DIPERIODIC</B></A>, or <A HREF="../../CPP_Ref/Structs/dicondition.htm"><B>DICONDITION</B></A> structure, and the <B>cbTypeSpecificParams</B> member must be equal to the size of that structure.</P>
+
+<P>If (<B>DIEFT_GETTYPE</B>(<B>dwEfftype</B>) == DIEFT_HARDWARE), the values of the <B>lpvTypeSpecificParams</B> and <B>cbTypeSpecificParams</B> members depend on whether the effect requires custom type-specific parameters. If it does, these values must refer to the appropriate structure defined in the manufacturer's header file and declared and initialized by your application. If the effect does not require custom parameters—that is, if the <B>dwStaticParams</B> member of the <B>DIEFFECTINFO</B> structure for the hardware effect does not have the DIEP_TYPESPECIFICPARAMS flag—<B>lpvTypeSpecificParams</B> must be NULL and <B>cbTypeSpecificParams</B> must be 0. </P>
+
+<P>DirectInput passes the GUID and the <B>DIEFFECT</B> structure to the device driver for verification. If the GUID is unknown, the device returns <A HREF="../../CPP_Ref/return_values.htm#dierr_devicenotreg_dinput">DIERR_DEVICENOTREG</A>. If the GUID is known but the type-specific data is incorrect for that effect, the device returns <A HREF="../../CPP_Ref/return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A>.</P>
+
+<P></P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

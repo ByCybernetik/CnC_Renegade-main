@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Changing the Tempo</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_changing_the_tempo_dxaudio"></A><SUP></SUP>Changing the Tempo</H3>
+
+<P>The tempo of a performance dictates the conversion between the two types of time used in DirectMusic, which in turn controls the resolution of events to musical boundaries. (See <A HREF="_dx_clock_time_vs._music_time_dxaudio.htm">Clock Time vs. Music Time</A>.) The tempo track of the control segment usually manages the tempo, but it is also possible for an application to set the tempo dynamically. </P>
+
+<P>There are two ways to change the tempo: by sending a message and by setting a track parameter on the control segment.</P>
+
+<P>The following code example sends a message to change the tempo:</P>
+
+<PRE class=syntax><CODE>// Assume that pIDMSegment is a valid IDirectMusicSegment8 and 
+// IDMPerformance is a valid IDirectMusicPerformance8. 
+ 
+// Disable tempo track in segment so that it does not reset the tempo.
+ 
+pIDMSegment-&gt;SetParam( GUID_DisableTempo, 0xFFFF,0,0, NULL );
+ 
+DMUS_TEMPO_PMSG* pTempo;
+ 
+if( SUCCEEDED(pIDMPerformance-&gt;AllocPMsg(
+    sizeof(DMUS_TEMPO_PMSG), (DMUS_PMSG**)&amp;pTempo)))
+{
+  // Cue the tempo event.
+  ZeroMemory(pTempo, sizeof(DMUS_TEMPO_PMSG));
+  pTempo-&gt;dwSize = sizeof(DMUS_TEMPO_PMSG);
+  pTempo-&gt;dblTempo = 100;
+  pTempo-&gt;dwFlags = DMUS_PMSGF_REFTIME;
+  pTempo-&gt;dwType = DMUS_PMSGT_TEMPO;
+  pIDMPerformance-&gt;SendPMsg((DMUS_PMSG*)pTempo);
+}
+</CODE></PRE>
+
+<P>The following example shows how to change the tempo parameter. For more information, see <A HREF="_dx_setting_and_retrieving_track_parameters_dxaudio.htm">Setting and Retrieving Track Parameters</A>.</P>
+
+<PRE class=syntax><CODE>DMUS_TEMPO_PARAM Tempo;
+Tempo.dblTempo = 100;
+pIDMSegment-&gt;SetParam(GUID_TempoParam, 0xFFFF, 0, 0, &amp;Tempo);
+</CODE></PRE>
+
+<P>You can also change the master tempo, which adjusts the tempo set by any control segment. See <A HREF="_dx_setting_and_retrieving_global_parameters_dxaudio.htm">Setting and Retrieving Global Parameters</A></P>
+
+</BODY>
+</HTML>

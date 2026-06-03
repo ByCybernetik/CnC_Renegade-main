@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CDynamicOutputPin::AsynchronousBlockOutputPin</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cdynamicoutputpinasynchronousblockoutputpin"></A><SUP></SUP>CDynamicOutputPin::AsynchronousBlockOutputPin</H3>
+
+<P>The <B>AsynchronousBlockOutputPin</B> method blocks the pin. The method might return before the pin is blocked.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT AsynchronousBlockOutputPin(
+</B>    <B>HANDLE</B> <I>hNotifyCallerPinBlockedEvent</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>hNotifyCallerPinBlockedEvent</I></P>
+
+<P class=indent>Handle to an event. The event is signaled when the output pin is blocked, or if the caller cancels the block operation.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those shown in the following table. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_PIN_ALREADY_BLOCKED</TD>
+<TD width=50%>Pin is already blocked on another thread.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_PIN_ALREADY_BLOCKED_ON_THIS_THREAD</TD>
+<TD width=50%>Pin is already blocked on the calling thread.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Do not call this method from the streaming thread.</P>
+
+<P>If no streaming thread is using the pin, this method immediately blocks the pin. Otherwise, it sets the pin status to "pending" and returns. When the streaming operation completes, the streaming thread calls the <A HREF="cdynamicoutputpinstopusingoutputpin.htm"><B>CDynamicOutputPin::StopUsingOutputPin</B></A> method, which blocks the pin and signals the <I>hNotifyCallerPinBlockedEvent</I> event. To cancel a pending block, call the <A HREF="cdynamicoutputpinunblockoutputpin.htm"><B>CDynamicOutputPin::UnblockOutputPin</B></A> method.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cdynamicoutputpinclass.htm"><B>CDynamicOutputPin</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

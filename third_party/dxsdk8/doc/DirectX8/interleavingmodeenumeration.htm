@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>InterleavingMode Enumeration</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="interleavingmodeenumeration"></A><SUP></SUP>InterleavingMode Enumeration</H1>
+
+<P>Specifies how video frames and audio samples will be written to disk. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef enum {
+    INTERLEAVE_NONE,
+    INTERLEAVE_CAPTURE,
+    INTERLEAVE_FULL
+    INTERLEAVE_NONE_BUFFERED
+} InterleavingMode;
+</CODE></PRE>
+
+<P class=blue><B>Elements</B></P>
+
+<P class=dt>INTERLEAVE_NONE </P>
+
+<P class=indent>Noninterleaved. Frames are written in the order they arrive. Files must be interleaved for playback at a later time. In this mode, the AVI Mux filter attempts to use unbuffered, overlapped write operations, to increase throughput. </P>
+
+<P class=dt>INTERLEAVE_CAPTURE </P>
+
+<P class=indent>Approximate <nobr><a ID="PopUp" HREF="#directshow:interleaving" CLASS="PopLink"><U>interleaving</U></a></nobr> with less overhead than INTERLEAVE_FULL. This mode is suitable for video capture. The AVI Mux attempts to use unbuffered, overlapped write operations. Unless the interleaving parameters are configured properly, however, frames may be dropped if one stream blocks while it waits for data from another stream. In particular, audio buffers should be less than .5 second, or else the video stream will block for excessive periods of time.</P>
+
+<P class=dt>INTERLEAVE_FULL </P>
+
+<P class=indent>Full, precise interleaving of audio samples and video frames. Streams will block indefinitely, waiting for equal amounts of data before interleaving. This mode is suitable for authoring and playback. </P>
+
+<P class=dt>INTERLEAVE_NONE_BUFFERED </P>
+
+<P class=indent>Noninterleaved. This mode is equivalent to INTERLEAVE_NONE but uses less file space and system overhead. This mode requires Microsoft&reg; Windows&reg; XP.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowenumeratedtypes.htm">DirectShow Enumerated Types</A></LI>
+</UL>
+
+</BODY>
+</HTML>

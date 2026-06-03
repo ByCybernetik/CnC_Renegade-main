@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DirectSound Buffer Configuration Form</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_directsound_buffer_configuration_form_dxaudio"></A><SUP></SUP>DirectSound Buffer Configuration Form</H1>
+
+<P>The following notation shows the organization of a chunk containing information about a DirectSound buffer configuration. </P>
+
+<PRE class=syntax><CODE>RIFF ( 'DSBC'  
+  [&lt;guid-ck&gt;]   // GUID identifier for this buffer configuration.
+  [&lt;vers-ck&gt;]   // Optional version information.
+  [&lt;UNFO-list&gt;] // Name, author, copyright information, comments.
+  &lt;dsbd-ck&gt;   // DirectSound buffer descriptor. 
+  [&lt;bsid-ck&gt;]   // Bus identifiers.
+  [&lt;ds3d-ck&gt;]   // 3-D parameters.
+  [&lt;fxls-list&gt;] // Effect descriptors.
+  )
+</CODE></PRE>
+
+<P class=blue><B>&lt;guid-ck&gt;, &lt;vers-ck&gt;, &lt;UNFO-list&gt;</B></P>
+
+<P>For information on these three chunks, see <A HREF="_dx_common_chunks_dxaudio.htm">Common Chunks</A>.</P>
+
+<P class=blue><B>&lt;dsbd-ck&gt;</B></P>
+
+<P>The DirectSound buffer descriptor is organized as follows:</P>
+
+<PRE class=syntax><CODE>&lt;dsbd-ck&gt; -&gt; 'dsbd' (
+  &lt;<A HREF="_dx_dsound_io_dsbufferdesc_dxaudio.htm">DSOUND_IO_DSBUFFERDESC</A>&gt;
+  )
+</CODE></PRE>
+
+<P class=blue><B>&lt;bsid-ck&gt;</B></P>
+
+<P>The bus identifiers are stored in the following chunk.</P>
+
+<PRE class=syntax><CODE>&lt;bsid-ck&gt; -&gt; 'bsid' ( &lt;<A HREF="_dx_dsound_io_dsbusid_dxaudio.htm">DSOUND_IO_DSBUSID</A>&gt; )</CODE></PRE>
+
+<P>The <B>DSOUND_IO_DSBUSID</B> structure is an array of bytes whose size is specified by the chunk size.</P>
+
+<P class=blue><B>&lt;ds3d-ck&gt;</B></P>
+
+<P>The 3-D parameters of the buffer are stored in the following chunk.</P>
+
+<PRE class=syntax><CODE>&lt;ds3d-ck&gt; -&gt; 'ds3d'( &lt;<A HREF="_dx_dsound_io_3d_dxaudio.htm">DSOUND_IO_3D</A>&gt; )
+</CODE></PRE>
+
+<P class=blue><B>&lt;fxls-list&gt;</B></P>
+
+<P>The next list contains information about <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMOs</U></a></nobr> associated with the buffer.</P>
+
+<PRE class=syntax><CODE>&lt;fxls-list&gt; -&gt; LIST ( 'fxls'
+  &lt;DSFX-form&gt;...  
+  )
+</CODE></PRE>
+
+<P>Each DMO is stored in an <A HREF="_dx_effects_form_dxaudio.htm">Effects Form</A>.</P>
+
+</BODY>
+</HTML>

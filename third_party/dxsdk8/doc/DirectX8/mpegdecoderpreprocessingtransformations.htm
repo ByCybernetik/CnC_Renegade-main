@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MPEG Decoder Preprocessing Transformations</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="mpegdecoderpreprocessingtransformations"></A><SUP></SUP>MPEG Decoder Preprocessing Transformations</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P class=blue><B>Letterbox and PanScan</B></P>
+
+<P>The 4x3 image can be formed by either padding the top and bottom of the image (referred to as a Letterbox image) or by extracting a 4x3 portion of the image (referred to as a PanScan image). The menus and subpicture streams are overlaid on top of the final video image. The 16x9 ratio images are stored in a 4x3 anamorphic format. Stretching the anamorphic 4x3 aspect ratio 720x480 source video to a 16x9 aspect ratio forms the original 16x9 aspect image.</P>
+
+<P>Below is a description of how to correctly display each of the modes and their highlights:
+
+<UL type=disc>
+	<LI><B>Widescreen:</B> The source video stretched into the largest 16x9 area of the output window. The highlights are relative to the inside of the 16x9 area. Black bars should be added to either the top and bottom or to the sides to maintain a 16x9 area.</LI>
+
+	<LI><B>Pan Scan:</B> From the 16x9 video, use the horizontal offset provided in the MPEG2 stream to extract a 4x3 subwindow. Place the 4x3 subwindow into the largest 4x3 area of the output client window. The highlight’s coordinates are relative to the 4x3 output window and have no relationship to the source 16x9 video. Black bars should be added to either the top and bottom or to the sides to maintain a 4x3 area.</LI>
+
+	<LI><B>Letterbox:</B> Compute the largest 4x3 area of the output window. Black bars should be added to either the top and bottom or to the sides to maintain a 4x3 area. The source anamorphic 4x3 video (representing a 16x9 image) is placed in the largest 16x9 subwindow inside of the 4x3 area. Black bars should be added to the top and bottom of the subwindow to maintain a 16x9 area. The highlight’s coordinates are relative to the 4x3 area and have no relationship to the source 16x9 video. It is possible for a disk to specify a highlight that lies outside of the 16x9 area (but still in the 4x3 window). For 4x3 video, the video is placed in the largest 4x3 output area of the output client window. Black bars should be added to either the top and bottom or to the sides to maintain a 4x3 area.</LI>
+</UL>
+
+<P class=blue><B>MPEG preprocessing with the MS Navigator and VMR</B></P>
+
+<P>Currently, the decoder is passed a FORMAT_MPEG2_VIDEO media type (whose format block points to a MPEG2VIDEOINFO structure). On the output pins, the decoder produces a FORMAT_VideoInfo2 media type, whose format block points to a VIDEOINFOHEADER2 structure. The VIDEOINFOHEADER2's dwReserved field has been renamed to dwControls flags. Its new definition (in dvdmedia.h) is:</P>
+
+<PRE class=syntax><CODE>typedef struct tagVIDEOINFOHEADER2 {
+  RECT     rcSource;
+  RECT     rcTarget;
+  DWORD    dwBitRate;
+  DWORD    dwBitErrorRate;
+  REFERENCE_TIME   AvgTimePerFrame;
+  DWORD   dwInterlaceFlags;   // Use AMINTERLACE_* defines.
+                             // Reject connection if undef'd bits are not 0.
+  DWORD   dwCopyProtectFlags; // Use AMCOPYPROTECT_* defines. 
+                             // Reject connection if undef'd bits are not 0.
+  DWORD   dwPictAspectRatioX; // X dimension of picture aspect ratio,
+                              // for example, 16 for 16x9 display.
+  DWORD   dwPictAspectRatioY; // Y dimension of picture aspect ratio,
+                              // for example  9 for 16x9 display.
+  union {
+      DWORD dwControlFlags;   // Use AMCONTROL_* defines,
+                              // use this from now on
+      DWORD dwReserved1;    // for backward compatibility 
+                            //(must be 0;connection 
+                            // rejected otherwise).
+    };
+  DWORD     dwReserved2;  // Must be 0; reject connection otherwise.
+  BITMAPINFOHEADER    bmiHeader;
+} VIDEOINFOHEADER2;
+</CODE></PRE>
+
+<P>The VIDEOINFOHEADER2.dwControlFlags will now contain the new bits.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%>AMCONTROL_USED</TD>
+<TD class=blue width=50%>0x00000001</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMCONTROL_PAD_TO_4x3</TD>
+<TD width=50%>0x00000002</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMCONTROL_PAD_TO_16x9</TD>
+<TD width=50%>0x00000004</TD>
+</TR>
+</TABLE><BR>
+
+<P>AMCONTROL_USED is used to test whether these new flags are supported. A source filter should set the AMCONTROL_USED flag and see if QueryAccept(MediaType) succeeds on the downstream pin. If it is rejected, then the AMCONTROL flags cannot be used and dwReserved1 must be set to 0.</P>
+
+<P>AMCONTROL_PAD_TO_4x3 indicates that the image should be padded and displayed in a 4x3 area.</P>
+
+<P>AMCONTROL_PAD_TO_16x9 indicates that the image should be padded and displayed in a 16x9 area.</P>
+
+<P>The decoder should either blindly copy or process the bits. If the decoder performs letterboxing itself, then it must alter the pixel aspect ratio, pad the image and remove the corresponding AMCONTROL_* bits.</P>
+
+<P>The MPEG2VIDEOINFO.dwFlags now contains three flags:
+
+<UL type=disc>
+	<LI><B><CODE>AMMPEG2_DoPanScan (0x00000001)</CODE></B>: If this flag is set, the MPEG-2 video decoder should crop the output image based on pan-scan vectors in picture_display_extension and change the picture aspect ratio to 4x3. The VMR should not receive a 16x9 sample with this flag. A simple implementation might alter the source rectangle to indicate a 540 wide source region with a left edge equal to the display offset in the picture_display_extension.</LI>
+
+	<LI><B><CODE>AMMPEG2_LetterboxAnalogOut (0x00000020)</CODE></B>: When a hardware decoder displays this stream to a video output (usually an SVIDEO connector on the card), it should apply the rules for displaying a 16x9 sample on a 4x3 display.
+<P class=tl>A software decoder (or a hardware decoder producing output sent to the VMR) has two options when processing images:</P>
+<OL>
+	<LI>1)Ignore this flag and pass the VideoInfoHeader2 contents to the VMR (the AMCONTROL_PAD_TO_4x3 flag will already be set by the MS navigator on the sample). The VMR will encounter a 16x9 video sample with the AMCONTROL_PAD_TO_4x3 flag set and a 4x3 subpicture stream. The application must set the output normalized destination rectangles of the two streams to be the same width.</LI>
+
+	<LI>2)Convert the anamorphic stream to a 4x3 image by padding the top and bottom of the image and setting the image aspect ratio to 4x3 (see Letterbox above) and removing the AMCONTROL_PAD_TO_4x3 bit from the VIDEOINFOHEADER2.</LI>
+</OL>
+
+<P class=tl>DirectXVA decoders that blend the video and subpicture streams will have to process this flag. If the hardware cannot scale the blended subpicture, then the decoder should produce a separate subpicture stream for the VMR to blend with the video.</P></LI>
+
+	<LI><B><CODE>AMMPEG2_WidescreenAnalogOut (0x00000200)</CODE></B>: When a hardware decoder displays this stream to a video output (usually an SVIDEO connector on the card), it should assume a 16x9 (anamorphic) display.
+<P class=tl>A software decoder (or a hardware decoder producing output sent to the VMR) has two options when processing an anamorphic image:</P>
+<OL>
+	<LI>Ignore this flag and copy the VideoInfoHeader2 contents to the VMR. The VMR will pad 4x3 images to 16x9 if they have the AMCONTROL_PAD_TO_16x9 set.</LI>
+
+	<LI>Pad the output image to a 16x9 image and remove the AMCONTROL_PAD_TO_16x9 bit.</LI>
+</OL>
+</LI>
+</UL>
+
+<P>Most decoders should use GetMediaType to detect a media change on the input pin and copy the VIDEOINFOHEADER2 contents (contained in the MPEG2INFOHEADER) to the output pin. They will probably only process the PanScan bit.</P>
+
+<P>The following example code shows how to copy the VIDEOINFOHEADER2 contents from an input pin to an output pin.</P>
+
+<PRE class=syntax><CODE>void CopyMPeg2ToVideoInfoHeader2( CMediaSample* pInSample, CMediaSample* pOutSample )
+{
+  AM_MEDIA_TYPE* pInType;
+  if( S_OK == pInSample-&gt;GetMediaType( &amp;pInType )) {
+    if( pInType-&gt;formattype == FORMAT_MPEG2_VIDEO ) {
+      MPEG2VIDEOINFO* pMPeg2Header = (MPEG2VIDEOINFO*)pInType-&gt;pbFormat;
+        CMediaType outType( *pInType );
+
+      outType.SetFormatType( &amp;FORMAT_VideoInfo2);
+      VIDEOINFOHEADER2* pInfoHeader = &amp;pMPeg2Header-&gt;hdr;
+      outType.SetFormat( (BYTE *)pInfoHeader, sizeof(*pInfoHeader) );
+
+      pOutSample-&gt;SetMediaType( &amp;outType );
+
+    } else {
+      ASSERT( !"Not a MPEG2 header" );
+    }
+    DeleteMediaType( pInType );
+  } else {
+    // No media change.
+  }
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

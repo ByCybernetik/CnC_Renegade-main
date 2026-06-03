@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMPEG2StreamIdMap::MapStreamId</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="impeg2streamidmapmapstreamid"></A><SUP></SUP>IMPEG2StreamIdMap::MapStreamId</H3>
+
+<P>The <B>MapStreamId</B> method maps the Stream ID of an elementary stream within an MPEG-2 program stream to a media content type and substream filtering information. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT MapStreamId(
+</B>  <B>ULONG</B> <I>ulStreamId</I><B>,</B>
+  <B>DWORD</B> <I>MediaSampleContent</I><B>,</B>
+  <B>ULONG</B> <I>ulSubstreamFilterValue</I><B>,</B>
+  <B>int</B> <I>iDataOffset</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ulStreamId</I></P>
+
+<P class=indent>[in] Variable of type <B>ULONG</B> that specifies the stream ID of the PES stream.</P>
+
+<P class=dt><I>MediaSampleContent</I></P>
+
+<P class=indent>[in] Variable of type <B>ULONG</B> that specifies the contents of the stream. Currently the only value supported is MPEG2_PROGRAM_ELEMENTARY_STREAM (defined as 0x00000001 in axextend.idl). </P>
+
+<P class=dt><I>ulSubstreamFilterValue</I></P>
+
+<P class=indent>[in] Variable of type <B>ULONG</B> that specifies which substream within this elementary stream to pass on to the downstream decoder. Only the low-order byte can contain a valid filter value. If <I>iDataOffset</I> = 0, this parameter is ignored.</P>
+
+<P class=dt><I>iDataOffset</I></P>
+
+<P class=indent>[in] Variable of type <B>int</B> that specifies the byte offset into the payload at which the substream begins.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. If the method fails, an error code is returned. If a Stream ID of MEDIA_PROGRAM_STREAM_MAP, MEDIA_PROGRAM_DIRECTORY_PES_PACKET or MEDIA_PROGRAM_PACK_HEADER is attempted, this method returns E_NOTIMPL.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The Stream ID mapped by this method is the stream ID in the PES header. Substream filtering is most commonly used to provide multiple channels on a single audio stream. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="impeg2streamidmapinterface.htm"><B>IMPEG2StreamIdMap</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

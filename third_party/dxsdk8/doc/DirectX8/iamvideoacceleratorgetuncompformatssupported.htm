@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMVideoAccelerator::GetUncompFormatsSupported</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamvideoacceleratorgetuncompformatssupported"></A><SUP></SUP>IAMVideoAccelerator::GetUncompFormatsSupported</H3>
+
+<P>The <B>GetUncompFormatsSupported</B> method retrieves a list of pixel formats that can be used to render a specified video accelerator format.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetUncompFormatsSupported(
+</B>  <B>const GUID</B> <B>*</B><I>pGuid</I><B>,</B>
+  <B>LPDWORD</B> <I>pdwNumFormatsSupported</I><B>,</B>
+  <B>LPDDPIXELFORMAT</B> <I>pFormatsSupported</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pGuid</I></P>
+
+<P class=indent>[in] Pointer to a video accelerator GUID. </P>
+
+<P class=dt><I>pdwNumFormatsSupported</I></P>
+
+<P class=indent>[in] [out] If <I>pFormatsSupported</I> is NULL, <I>pdwNumFormatsSupported</I> returns with the number of pixel formats to which the video accelerator format, defined by <I>pGuid</I>, can be converted. Otherwise, this parameter is the number of pixel formats to return in <I>pFormatsSupported</I>. When the method returns, this parameter is the actual number of pixel formats returned.</P>
+
+<P class=dt><I>pFormatsSupported</I></P>
+
+<P class=indent>[in] [out] Pointer to a <B>DDPIXELFORMAT</B> structure. If this parameter is not NULL, up to <I>*pdwNumFormatsSupported</I> pixel formats are copied into this array. The size of the buffer should be at least <CODE>*pdwNumFormatsSupported * sizeof(DDPIXELFORMAT)</CODE>.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns S_OK when successful. Otherwise an error code is returned. </P>
+
+<P>Note:The driver can return DDERR_MOREDATA if fewer than the total number of formats are requested.&nbsp; DDERR_MOREDATA is technically a failing HRESULT which will be caught by SUCCEEDED() or FAILED() macros but it isn't really a failure. The decoder must handle this result specially.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamvideoacceleratorinterface.htm"><B>IAMVideoAccelerator</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

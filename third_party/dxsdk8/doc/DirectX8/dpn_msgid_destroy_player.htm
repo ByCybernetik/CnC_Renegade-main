@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DPN_MSGID_DESTROY_PLAYER</TITLE>
+<META NAME="MS-HAID" CONTENT="dpn_msgid_destroy_player_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="messages">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dpn_msgid_destroy_player_dplay"></A>DPN_MSGID_DESTROY_PLAYER</H1>
+
+<P>Microsoft&reg; DirectPlay&reg; generates the DPN_MSGID_DESTROY_PLAYER message when a player leaves a peer-to-peer or client/server session.</P>
+
+<H1><A NAME="dpnmsg_destroy_player_dplay"></A>DPNMSG_DESTROY_PLAYER</H1>
+
+<P>The <B>DPNMSG_DESTROY_PLAYER</B> structure contains information for the DPN_MSGID_DESTROY_PLAYER system message. </P>
+
+<PRE class=syntax>typedef struct _DPNMSG_DESTROY_PLAYER{
+    DWORD  dwSize;
+    DPNID  dpnidPlayer;
+    PVOID  pvPlayerContext;
+    DWORD  dwReason;
+} DPNMSG_DESTROY_PLAYER, *PDPNMSG_DESTROY_PLAYER;</PRE>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of this structure.</DD>
+
+<DT><B>dpnidPlayer</B></DT>
+
+<DD>DPNID of the player deleted from the session.</DD>
+
+<DT><B>pvPlayerContext</B></DT>
+
+<DD>Player context value.</DD>
+
+<DT><B>dwReason</B></DT>
+
+<DD>One of the following flags indicating why the player was destroyed.
+
+<DL>
+<DT>DPNDESTROYPLAYERREASON_NORMAL</DT>
+
+<DD>The player is being deleted for normal reasons.</DD>
+
+<DT>DPNDESTROYPLAYERREASON_CONNECTIONLOST</DT>
+
+<DD>The player is being deleted because the connection was lost.</DD>
+
+<DT>DPNDESTROYPLAYERREASON_SESSIONTERMINATED</DT>
+
+<DD>The player is being deleted because the session was terminated.</DD>
+
+<DT>DPNDESTROYPLAYERREASON_HOSTDESTROYEDPLAYER</DT>
+
+<DD>The player is being deleted because the host called <A HREF="../Ifaces/IDirectPlay8Peer/idirectplay8peer_destroypeer.htm"><B>IDirectPlay8Peer::DestroyPeer</B></A>.</DD>
+</DL>
+
+
+<h4>Return Values</h4>
+<p>Return DPN_OK.</p>
+<H4>Remarks</H4>
+
+<P>In client/server mode, this message is received only by the server. In peer-to-peer mode, all players receive this message.</P>
+
+<P>When the server closes a session, it receives a <B>DPN_MSGID_DESTROY_PLAYER</B> message for all connected players. Because the server knows that it is disconnecting, this is normal behavior, and the <B>dwReason</B> member of the associated structure is set to DPNDESTROYPLAYERREASON_NORMAL. The DPNDESTROYPLAYERREASON_SESSIONTERMINATED value is only set for unexpected disconnections.</P>
+
+<P>You might receive <A HREF="dpn_msgid_create_player.htm"><B>DPN_MSGID_CREATE_PLAYER</B></A> and <B>DPN_MSGID_DESTROY_PLAYER</B> messages on different threads. However, you will not receive a <B>DPN_MSGID_DESTROY_PLAYER</B> message before your callback function has returned from receiving a <B>DPN_MSGID_CREATE_PLAYER</B> message.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

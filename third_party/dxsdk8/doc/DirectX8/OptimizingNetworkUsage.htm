@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Optimizing Network Usage</TITLE>
+<META NAME="MS-HAID" CONTENT="optimizing_network_usage_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectPlay, optimizing network usage">
+<META NAME="MS-HKWD" CONTENT="DirectPlay, network usage">
+<META NAME="MS-HKWD" CONTENT="network usage [DirectPlay]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="optimizing_network_usage_dplay"></A>Optimizing Network Usage</H3>
+
+<P>Providing the best gaming experience normally means sending updates and other information as rapidly as possible without flooding the target with more messages than it can handle. The Microsoft&reg; DirectPlay&reg; protocol combined with asynchronous messaging enables you to dynamically optimize your messaging strategy to provide your users with the best possible game experience.</P>
+
+<devlang value="cpp">
+<P>The bulk of your messaging will use the <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_sendto.htm"><B>IDirectPlay8Peer::SendTo</B></A>, <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Client/idirectplay8client_send.htm"><B>IDirectPlay8Client::Send</B></A>, or <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Server/idirectplay8server_sendto.htm"><B>IDirectPlay8Server::SendTo</B></A> methods. These methods normally work asynchronously for all message categories. They return immediately, and your message handler receives a <A HREF="../../CPP_Ref/Messages/dpn_msgid_send_complete.htm#dpnmsg_send_complete_dplay"><B>DPNMSG_SEND_COMPLETE</B></A> message when the message is actually sent. You can choose to send messages synchronously by setting the DPNSEND_SYNC flag. If you do so, the method will block until the message is actually sent.</P>
+</devlang>
+
+ 
+
+<P>The DirectPlay protocol's throttling mechanism guarantees that the client will not receive messages faster than they can be handled. However, the throttling protocol does not control how frequently you submit messages to the outgoing queue. You can easily end up with a large backlog of messages in your unsent message queues. You can avoid this situation by sending messages as infrequently as possible, but then you might unnecessarily degrade the user's experience. An optimal messaging strategy sends messages as fast as possible without exceeding the target's ability to handle them.</P>
+
+<P>The following are tips for optimizing your messaging strategy.</P>
+
+<UL>
+	<LI>Send most if not all of your messages asynchronously. If you send a message synchronously, the method will block until the throttling mechanism allows the message to be sent. </LI>
+
+	<LI>Monitor the pending message queues and the network statistics. If there are few or no messages in the queue, you can increase your transmission rate. If the queues are large or growing rapidly, decrease your transmission rate and perhaps cancel some messages. See the discussion of send timeouts in <A HREF="SendPrioritization.htm">Send Prioritization</A> for more information.</LI>
+
+	<LI>Analyze the pending message queues on a player-by-player basis. Some players might be able to receive messages at a much higher rate than others. The bulk statistics might be misleading. Consider using directed sends rather than group sends.</LI>
+
+	<LI>Choose the appropriate category for each message. Reserve the categories with the highest overhead for the most important messages.</LI>
+
+	<LI>Prioritize your messages, so that the most important are assured of being sent promptly and not delayed by relatively unimportant messages.</LI>
+
+	<LI>Do not let the pending message queues grow too large. In addition to delaying the transmission of your messages, a large number of pending messages might consume significant memory resources.</LI>
+
+	<LI>Use the timeout feature of the <B>Send</B> and <B>SendTo</B> methods to automatically clear outdated messages from the pending message queue.</LI>
+
+	<LI>Minimize the amount of data per message. It is usually better to send frequent small messages than a smaller number of large messages.</LI>
+
+	<LI>Do not loop tightly when checking the pending message queue. Doing so wastes CPU cycles. Instead, use a sleep period based on how long it typically takes the queue to get down to the level that it will be ready for another send.</LI>
+</UL>
+
+</BODY>
+</HTML>

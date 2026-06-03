@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Adding a Source</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="addingasource"></A><SUP></SUP>Adding a Source</H3>
+
+<P>Create a source object the same way you create other timeline objects. Before inserting it into the timeline, however, you must specify at least the following properties on the source.
+
+<UL type=disc>
+	<LI>The start and stop times, relative to the timeline. Call the <A HREF="iamtimelineobjsetstartstop.htm"><B>IAMTimelineObj::SetStartStop</B></A> method. </LI>
+
+	<LI>The media file to use as a source. Call the <A HREF="iamtimelinesrcsetmedianame.htm"><B>IAMTimelineSrc::SetMediaName</B></A> method with a wide-character string representing the name of the file.</LI>
+
+	<LI>The media start and stop times, which are relative to the original file. Call the <A HREF="iamtimelinesrcsetmediatimes.htm"><B>IAMTimelineSrc::SetMediaTimes</B></A> method. For more information about media times, see <A HREF="timeindirectshoweditingservices.htm">Time in DirectShow Editing Services</A>.</LI>
+</UL>
+
+<P>In the following example, the source clip starts four seconds into the file. The media duration is 10 seconds, twice the length of the timeline duration, meaning the source will play at twice normal speed. The constant UNITS is defined as 10000000 (10<SUP>7</SUP>) and equals one second.</P>
+
+<PRE class=syntax><CODE>pSourceObj-&gt;SetStartStop(0, 50000000)
+BSTR bstrFile = SysAllocStringLen(OLESTR("C:\\example.avi"), 15);
+pSource-&gt;SetMediaName(bstrFile); 
+SysFreeString(bstrFile);
+pSource-&gt;SetMediaTimes(40000000, 140000000);
+</CODE></PRE>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>Currently, DES cannot simultaneously render more than 75 sources that were compressed with Video Compression Manager (VCM) codecs. Also, if the project as a whole contains more than 75 such sources, you must use dynamic reconnection or DES cannot preview the project. For more information, see <A HREF="irenderenginesetdynamicreconnectlevel.htm"><B>IRenderEngine::SetDynamicReconnectLevel</B></A>. </P>
+
+<P>For more information about sources, see <A HREF="workingwithsources.htm">Working with Sources</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,191 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>KSPROPERTY</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_ksproperty_dxaudio"></A><SUP></SUP>KSPROPERTY</H1>
+
+<P>The <B>KSPROPERTY </B>structure is used by the <A HREF="_dx_ikscontrol_ksproperty_dxaudio.htm"><B>IKsControl::KsProperty</B></A> method to identify a property and operation.</P>
+
+<P><B>KSPROPERTY</B> is defined as a <B>KSIDENTIFIER</B> structure, which is declared as follows.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct {
+  union {
+    struct {
+    GUID   Set;
+    ULONG  Id;
+    ULONG  Flags;
+    };
+    LONGLONG  Alignment;
+  };
+} KSIDENTIFIER, *PKSIDENTIFIER;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>Set</B></P>
+
+<P class=indent>Identifier of the property set. The following property-set GUIDs are predefined by DirectMusic:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_DLS1</TD>
+<TD width=50%>Item 0 is a Boolean indicating whether or not this port supports downloading <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> level 1 samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_DLS2</TD>
+<TD width=50%>Item 0 is a Boolean indicating whether or not this port supports downloading DLS level 2 samples.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_Effects</TD>
+<TD width=50%>Item 0 contains DMUS_EFFECT_NONE or one or more effects flags (see the <B>dwEffectFlags</B> member of <A HREF="_dx_dmus_portcaps_dxaudio.htm"><B>DMUS_PORTCAPS</B></A>). This property is used to set or retrieve the current state of the effects.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_GM_Hardware</TD>
+<TD width=50%>Item 0 is a Boolean indicating whether or not this port supports GM in hardware.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_GS_Capable</TD>
+<TD width=50%>Item 0 is a Boolean indicating whether or not this port supports the minimum Requirements for Roland GS extensions.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_GS_Hardware</TD>
+<TD width=50%>Item 0 is a Boolean indicating whether or not this port supports Roland GS extensions in hardware.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_INSTRUMENT2</TD>
+<TD width=50%>Item 0 is a Boolean indicating whether or not this port supports downloading samples using the <A HREF="_dx_dmus_articulation2_dxaudio.htm"><B>DMUS_ARTICULATION2</B></A> structure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_LegacyCaps</TD>
+<TD width=50%>Item 0 is the <B>MIDIINCAPS</B> or <B>MIDIOUTCAPS</B> structure that describes the underlying Windows multimedia device implementing this port. A <B>MIDIINCAPS</B> structure is returned if <B>dwClass</B> is DMUS_PC_INPUTCLASS in this port's capabilities structure. Otherwise, a <B>MIDIOUTCAPS</B> structure is returned. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_MemorySize</TD>
+<TD width=50%>Item 0 is the number of bytes of sample RAM free on this device.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_SampleMemorySize</TD>
+<TD width=50%>Item 0 is the number of bytes of sample RAM, both free and used, available on this device.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_SamplePlaybackRate</TD>
+<TD width=50%>Item 0 is the synthesizer's sample rate. The DLS level 2 file format supports conditional chunks to determine whether a region or <nobr><a ID="PopUp" HREF="#directxaudio:articulation" CLASS="PopLink"><U>articulation</U></a></nobr> should be downloaded. This allows authors to create optional waves intended for different sample rates.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_SynthSink_DSOUND</TD>
+<TD width=50%>Item 0 is a Boolean indicating whether or not this port supports DirectSound.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_SynthSink_WAVE</TD>
+<TD width=50%>Item 0 is a Boolean indicating whether or not this port supports wave output using the <B>waveOut</B> functions.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_Volume</TD>
+<TD width=50%>Item 1 (DMUS_ITEM_Volume) is a <B>LONG</B> in the range from DMUS_VOLUME_MAX through DMUS_VOLUME_MIN. This is the signed value, in hundredths of a decibel, which is added to the gain of all voices after all DLS articulation has been performed. By default, when a port is added to the performance, this property is set to the master volume. For master volume, see <A HREF="_dx_setting_and_retrieving_global_parameters_dxaudio.htm">Setting and Retrieving Global Parameters</A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_WavesReverb</TD>
+<TD width=50%>Item 0 is a <A HREF="_dx_dmus_waves_reverb_params_dxaudio.htm"><B>DMUS_WAVES_REVERB_PARAMS</B></A> structure containing reverb parameters.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_WriteLatency</TD>
+<TD width=50%>Item 0 is the write latency of the user-mode synthesizer (the <B>dwType</B> member of the <A HREF="_dx_dmus_portcaps_dxaudio.htm"><B>DMUS_PORTCAPS</B></A> structure is DMUS_PORT_USER_MODE_SYNTH) that streams its output to DirectSound. The write latency is the delay between when the synthesizer creates a buffer of sound and when it is heard. By adjusting this value, an application can fine-tune the synthesizer for minimum latency without sound breakup. On some computers, in particular, ones without hardware support for DirectSound, the initial latency is much larger than on others, so the value should always be read first, and then adjusted with a relative value. The write latency can have different values for each port instance. The property must be set each time the port is activated. It is not recommended that applications set the write latency of a synthesizer in an audiopath.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_WritePeriod</TD>
+<TD width=50%>Item 0 is the write period, in milliseconds, of the user-mode synthesizer (the <B>dwType</B> member of the <A HREF="_dx_dmus_portcaps_dxaudio.htm"><B>DMUS_PORTCAPS</B></A> structure is DMUS_PORT_USER_MODE_SYNTH) that streams its output to DirectSound. The write period controls how frequently the synthesizer sink allows the synthesizer to mix. By reducing this value, the application can reduce the overall latency of the synthesizer. However, values under 10 milliseconds increase the CPU load. The write period has the same value for all port instances that use the standard DirectSound sink. The property must be set each time the port is activated. This property cannot be set on ports in audiopaths.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_XG_Capable</TD>
+<TD width=50%>Item 0 is a Boolean indicating whether or not this port supports the minimum Requirements for Yamaha XG extensions.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>GUID_DMUS_PROP_XG_Hardware</TD>
+<TD width=50%>Item 0 is a Boolean indicating whether or not this port supports Yamaha XG extensions in hardware.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>Id</B></P>
+
+<P class=indent>Item within the property set.</P>
+
+<P class=dt><B>Flags</B></P>
+
+<P class=indent>One of the following flags to specify the operation:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Flag</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSPROPERTY_TYPE_GET</TD>
+<TD width=50%>Retrieve the given property item's value.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSPROPERTY_TYPE_SET</TD>
+<TD width=50%>Set the given property item's value.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>KSPROPERTY_TYPE_BASICSUPPORT</TD>
+<TD width=50%>Ascertain the type of support available for the property set. The data returned by <B>IKsControl::KsProperty</B> in <I>*pvPropertyData</I> is a <B>DWORD</B> containing one or both of KSPROPERTY_TYPE_GET and KSPROPERTY_TYPE_SET, indicating which operations are possible.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><B>Alignment</B></P>
+
+<P class=indent>Not used in DirectMusic.</P>
+
+<P class=blue><B>Requirements </B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmksctrl.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_property_sets_for_directmusic_ports_dxaudio.htm">Property Sets for DirectMusic Ports</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

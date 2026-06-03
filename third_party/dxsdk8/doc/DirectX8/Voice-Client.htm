@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Handling Voice Client Messages</TITLE>
+<META NAME="MS-HAID" CONTENT="directplay_voice_client_messaging_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+<META NAME="MS-HKWD" CONTENT="DirectPlay, messages, peer, client">
+<META NAME="MS-HKWD" CONTENT="messages [DirectPlay]">
+</HEAD>
+
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAdd>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H2><A NAME="directplay_voice_client_messaging_dplay"></A>Handling Voice Client Messages</H2>
+
+<p>This document describes how to handle  messaging for a client of a Microsoft&reg; DirectPlay&reg; Voice session. For a discussion of host-related messaging, see <a href="Voice-Host.htm">Handling Voice Host Messages</a>. For a discussion of general messaging issues, see <a href="../DXMessages/DXMessages.htm">Handling DirectPlay Messaging</a>.</p>
+
+<ul>
+<li><a href="#general_considerations">General Voice Messaging Considerations</a></li>
+
+<li><a href="#start_up">Startup Messages</a></li>
+
+
+<li><a href="#normal_gameplay">Messaging During Normal Game Play</a></li>
+
+<li><a href="#termination">Session Termination Messages</a></li>
+</ul>
+
+<h3><a name="general_considerations">General Voice Messaging Considerations</a></h3>
+<p>Many of the messages used by DirectPlay Voice are similar to those used by the DirectPlay core application programming interface (API). However, be aware that similar core and voice messages sometimes differ in their usage.</p>
+
+
+<p>For example, when you connect to either a core or voice session, DirectPlay returns a completion message with the results of your connection attempt. With a core session, you may get a <a href="../../CPP_Ref/Messages/dpn_msgid_connect_complete.htm">DPN_MSGID_CONNECT_COMPLETE</a> completion message under some circumstances, even when you connect synchronously. With DirectPlay Voice however,  you will never get a completion message if you attempt to connect synchronously to a voice session. You get a <a href="../../CPP_Ref/Messages/dvmsgid_connectresult.htm">DVMSGID_CONNECTRESULT</a> completion message only if you connect to a voice session asynchronously.</p>
+
+
+<p>One notable difference between core and voice message handling is that your core message handler receives every core message. With DirectPlay Voice, you have the option of specifying a list of messages that you want to receive by calling <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_setnotifymask.htm">IDirectPlayVoiceClient::SetNotifyMask</a>. You will receive only those messages that are on the notification list that you pass to this method through the <I>pdwMessageMask</I> parameter. This list must contain at least one message. You cannot use <B>IDirectPlayVoiceClient::SetNotifyMask</B> to disable all DirectPlay Voice messages.</p>
+
+<h3><a name="start_up">Startup Messages</a></h3>
+
+<p>DirectPlay Voice is an optional addition to a regular DirectPlay session. It enables voice communication between the session members. Before you can become a client of a voice session, you must have created the appropriate DirectPlay object and be connected to a regular peer-to-peer or client/server session. See <a href="../../Understand/PeerToPeer/P2PSessions.htm">Peer-to-Peer Sessions</a> or  <a href="../../Understand/ClientServer/CSSessions.htm">Client/Server Sessions</a> for details.</p>
+
+<p>Every voice session must have a host. If you are in a peer-to-peer session, one of the members must be selected as the voice session host. The voice host need not be the same member as the one that is hosting the core session. If you are in a client/server session, the server must host the voice session as well as the core session. Once a session host has been determined, the host must start the voice session by creating a voice server object and calling <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_startsession.htm">IDirectPlayVoiceServer::StartSession</a>. Once the session has been started, clients can connect.</p>
+
+<p>This section outlines the messages that a voice client receives when joining a session.</p>
+
+
+<dl>
+<dt>DVMSGID_CONNECTRESULT</dt>
+<dd>Once the session is set up, clients must call <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_connect.htm">IDirectPlayVoiceClient::Connect</a> to connect to the voice session. If you call this method asynchronously and it returns DV_PENDING, you will receive a <a href="../../CPP_Ref/Messages/dvmsgid_connectresult.htm">DVMSGID_CONNECTRESULT</a> message with the result of the connection attempt. This message can arrive before or after <B>IDirectPlayVoiceClient::Connect</B> returns DV_PENDING. If you call the method synchronously, you will not receive a <B>DVMSGID_CONNECTRESULT</B> message. The result of a synchronous connection attempt is indicated by the method's return value.
+</dd>
+
+<dt>DVMSGID_CREATEVOICEPLAYER</dt>
+<dd>Voice clients  receive this message only if they are a member of a peer-to-peer voice session. After you are connected and have processed <B>DVMSGID_CONNECTRESULT</B>, you will receive a <a href="../../CPP_Ref/Messages/dvmsgid_createvoiceplayer.htm">DVMSGID_CREATEVOICEPLAYER</a> message for yourself and each member of the voice session. The structure that accompanies this message contains the DVID value that you will use to identify the player during the session. The <B>dwFlags</B> member of this structure contains two flags that describe the player. If the player is the local player, the DVPLAYERCAPS_LOCAL flag will be set. If the player is half-duplex, the DVPLAYERCAPS_HALFDUPLEX flag will be set.</p>
+
+<p>If you want to create a voice session player context value for the player, you must do so when you handle this message. For more information about player context values, see <a href="../ContextValues/PlayerContextValue.htm">Using Player Context Values</a>. You will receive no messages associated with a player until you have processed the corresponding <B>DVMSGID_CREATEVOICEPLAYER</B> message.</dd>
+</dl>
+
+<!-- ***************************************************************** -->
+<h3><a name="normal_gameplay">Messaging During Normal Game Play</a></h3>
+<P>Once you have successfully connected, there are a number of messages that you might receive during the course of a voice session. The list of possible messages depends on whether you are in a peer-to-peer or client/server voice session. As a general rule, voice clients in a client/server voice session do not receive any messages that are associated with a particular player.</p>
+
+<h4>Common Voice Messages</h4>
+<p>The following messages can be received by clients of both types of voice sessions.</p>
+
+<dl>
+<dt>DVMSGID_GAINFOCUS and DVMSGID_LOSTFOCUS</dt>
+
+<dd><p>These messages let you know whether you have capture focus and are capturing audio. When you gain capture focus and audio capture starts, you receive a <a href="../../CPP_Ref/Messages/dvmsgid_gainfocus.htm">DVMSGID_GAINFOCUS</a> message. When you lose capture focus and audio capture stops, you receive a <a href="../../CPP_Ref/Messages/dvmsgid_lostfocus.htm">DVMSGID_LOSTFOCUS</a> message. Both messages are simple notifications and do not have an associated structure. For more information about capture focus, see <a href="../../Understand/Voice/CaptureFocus.htm">Capture Focus</a> and <a href="../ImplementingCallbackFunction.htm">Implementing a Callback Function in DirectPlay and DirectPlay Voice</a>.</p>
+
+<p><B>Note</B>&nbsp;&nbsp;Gaining or losing capture focus does not necessarily indicate the beginning or end of transmission. The beginning or end of transmission is indicated by the <a href="../../CPP_Ref/Messages/dvmsgid_recordstart.htm">DVMSGID_RECORDSTART</a> and  <a href="../../CPP_Ref/Messages/dvmsgid_recordstop.htm">DVMSGID_RECORDSTOP</a> messages.</p></dd>
+
+<dt>DVMSGID_RECORDSTART and DVMSGID_RECORDSTOP</dt>
+<dd><p>These messages notify you when the local player is transmitting. You receive a <B>DVMSGID_RECORDSTART</B> message when transmission starts and a <B>DVMSGID_RECORDSTOP</B> when transmission stops. The structure that accompanies these messages contains the voice player context value for the local player. What causes transmission to start and stop depends on whether you are using push-to-talk or voice activation transmission control and whether your application has gained or lost audio capture focus.</p>
+
+
+<p>The simplest case is when audio capture focus does not change. In that case, voice activated transmission starts when the user's voice exceeds the activation threshold. It stops when the voice drops below the activation threshold. With push-to-talk transmission, the user starts and stops transmission manually, typically by pushing and releasing a button. </p>
+
+
+<p>Even if the player has exceeded the voice activation threshold or pushed <B>push-to-talk</B>, the application must have capture focus in order to transmit. If the player is talking but the application does not have audio capture focus, transmission begins only when the application gains audio capture focus. You will receive a <a href="../../CPP_Ref/Messages/dvmsgid_gainfocus.htm">DVMSGID_GAINFOCUS</a> message followed by a <B>DVMSGID_RECORDSTART</B> message at that time. If you lose audio capture focus while the player is still talking, transmission immediately stops and you receive a <a href="../../CPP_Ref/Messages/dvmsgid_lostfocus.htm">DVMSGID_LOSTFOCUS</a> message followed by a <B>DVMSGID_RECORDSTOP</B> message. If you get audio capture focus back and the player is still talking, transmission will start again.</p>
+
+<p>You normally receive a <B>DVMSGID_RECORDSTOP</B> message when transmission stops, regardless of the reason. However, if you disconnect from the voice session while you are transmitting, you are not guaranteed to receive a <B>DVMSGID_RECORDSTOP</B> message.</p>
+
+<p>For details about capture focus, see <a href="../../Understand/Voice/CaptureFocus.htm">Capture Focus</a>. For details about transmission control, see <a href="../../Understand/Voice/TransmissionControl.htm">Transmission Control</a>.</p>
+</dd>
+
+<dt>DVMSGID_INPUTLEVEL and DVMSGID_OUTPUTLEVEL</dt>
+<dd>The <a href="../../CPP_Ref/Messages/dvmsgid_inputlevel.htm">DVMSGID_INPUTLEVEL</a> message gives you the current audio input level from your player's microphone. The <a href="../../CPP_Ref/Messages/dvmsgid_outputlevel.htm">DVMSGID_OUTPUTLEVEL</a> message gives you the current audio output level from your player's speakers or headphones. These messages are sent at a regular time interval. They start after you have processed a <B>DVMSGID_RECORDSTART</B> message and stop after you process the corresponding <B>DVMSGID_RECORDSTOP</B> message. To specify the rate at which the messages are sent, set <B>dwNotifyPeriod</B> member of the <a href="../../CPP_Ref/Structs/dvclientconfig.htm">DVCLIENTCONFIG</a> structure to an appropriate time interval. To suppress these messages, set <B>dwNotifyPeriod</B> to 0.</dd>
+
+
+</dl>
+
+<h4>Peer-to-Peer Messages</h4>
+<p>The following messages can be received only by clients of peer-to-peer voice sessions.</p>
+
+<dl>
+<dt>DVMSGID_CREATEVOICEPLAYER and DVMSGID_DELETEVOICEPLAYER</dt>
+<dd>You receive a <B>DVMSGID_CREATEVOICEPLAYER</B> message each time a player is added to the voice session. You should handle this message in the same way as the player creation messages that you received when you connected to the session. When a player leaves the voice session, you receive a <a href="../../CPP_Ref/Messages/dvmsgid_deletevoiceplayer.htm">DVMSGID_DELETEVOICEPLAYER</a> message. You will receive a  <B>DVMSGID_DELETEVOICEPLAYER</B> message for every <B>DVMSGID_CREATEVOICEPLAYER</B> message. Once you have processed a <B>DVMSGID_DELETEVOICEPLAYER</B> message you will receive no further messages for that player.</dd>
+
+<dt>DVMSGID_SETTARGETS</dt>
+<dd>The <a href="../../CPP_Ref/Messages/dvmsgid_settargets.htm">DVMSGID_SETTARGETS</a> message is sent when the list of voice targets changes. It is generated any time a voice client calls <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_settransmittargets.htm">IDirectPlayVoiceClient::SetTransmitTargets</a> or a voice host calls <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver_settransmittargets.htm">IDirectPlayVoiceServer::SetTransmitTargets</a>.</dd>
+
+<dt>DVMSGID_PLAYERVOICESTART and DVMSGID_PLAYERVOICESTOP</dt>
+<dd>The <a href="../../CPP_Ref/Messages/dvmsgid_playervoicestart.htm">DVMSGID_PLAYERVOICESTART</a> message is sent when you start to receive a transmission from a player. If level notification is enabled, you will start receiving <a href="../../CPP_Ref/Messages/dvmsgid_playeroutputlevel.htm">DVMSGID_PLAYEROUTPUTLEVEL</a> messages. The <a href="../../CPP_Ref/Messages/dvmsgid_playervoicestop.htm">DVMSGID_PLAYERVOICESTOP</a> messages sent when that player's transmission stops. Once you have processed this messages, the <B>DVMSGID_PLAYEROUTPUTLEVEL</B> messages stop. If audio capture focus changes, these messages are handled in essentially the same way as for <B>DVMSGID_RECORDSTART</B> and <B>DVMSGID_RECORDSTOP</B>. You will not receive these messages for a player until you have processed the corresponding <B>DVMSGID_CREATEPLAYER</B> message.</dd>
+
+<dt>DVMSGID_PLAYEROUTPUTLEVEL</dt>
+<dd>The <a href="../../CPP_Ref/Messages/dvmsgid_playeroutputlevel.htm">DVMSGID_PLAYEROUTPUTLEVEL</a> gives you the current audio output level on your player's speakers or headphones for a particular player's transmission. These messages are sent at a regular time interval. They start after you have processed a <B>DVMSGID_PLAYERVOICESTART</B> message and stop after you process the corresponding <B>DVMSGID_PLAYERVOICESTOP</B> message. To specify the rate at which the messages are sent, set <B>dwNotifyPeriod</B> member of the <a href="../../CPP_Ref/Structs/dvclientconfig.htm">DVCLIENTCONFIG</a> structure to an appropriate time interval. To suppress these messages, set <B>dwNotifyPeriod</B> to 0.</dd>
+
+
+<dt>DVMSGID_LOCALHOSTSETUP</dt>
+<dd>When the voice host migrates, the <a href="../../CPP_Ref/Messages/dvmsgid_localhostsetup.htm">DVMSGID_LOCALHOSTSETUP</a> message is sent to the new voice host. This message allows the new voice host to set the callback function and context value that will be used when creating the new voice server object. Once your application returns from handling this message, you will receive a <a href="../../CPP_Ref/Messages/dvmsgid_hostmigrated.htm">DVMSGID_HOSTMIGRATED</a> message. </dd>
+
+<dt>DVMSGID_HOSTMIGRATED</dt>
+<dd>When the host migrates, a <B>DVMSGID_HOSTMIGRATED</B> message is sent to all remaining members of the voice session. The associated structure contains the DVID of the new voice host. When the host migrates, DirectPlay Voice automatically creates a new voice server object. If your application is the new voice host, the <B>DVMSGID_HOSTMIGRATED</B> message's structure will also contain a pointer to the voice server's <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceServer/idirectplayvoiceserver.htm">IDirectPlayVoiceServer</a> interface. If you want to use this interface, you must call the interface's <B>AddRef</B> method to increment the interface's reference count. If you have called <B>AddRef</B> on <B>IDirectPlayVoiceServer</B>, be sure to call <B>Release</B> when you are finished with the interface.</dd>
+</dl>
+
+<h3><a name="termination">Session Termination Messages</a></h3>
+<p></p>
+
+<dl>
+<dt>DVMSGID_DISCONNECTRESULT</dt>
+<dd><p>Disconnect from a voice session by calling <a href="../../CPP_Ref/Ifaces/IDirectPlayVoiceClient/idirectplayvoiceclient_disconnect.htm">IDirectPlayVoiceClient::Disconnect</a>. If you call this method asynchronously and it returns DV_PENDING, you will receive a <a href="../../CPP_Ref/Messages/dvmsgid_disconnectresult.htm">DVMSGID_DISCONNECTRESULT</a> to notify you of the outcome. This message can arrive before or after <B>IDirectPlayVoiceClient::Disconnect</B> returns. The DVMSGID_DISCONNECTRESULT message is not sent if you call <B>IDirectPlayVoiceClient::Disconnect</B> synchronously. The result of a synchronous disconnection attempt is indicated by the method's return value.</p>
+
+<p>For peer-to-peer voice sessions, the client will receive a <B>DVMSGID_DELETEVOICEPLAYER</B> for every remaining player in the session&mdash;before the client receives <B>DVMSGID_DISCONNECTRESULT</B>. </p>
+
+</dd>
+
+<dt>DVMSGID_SESSIONLOST</dt>
+
+<dd><p>If the session terminates unexpectedly because of an unrecoverable error, clients will receive a <a href="../../CPP_Ref/Messages/dvmsgid_sessionlost.htm">DVMSGID_SESSIONLOST</a> message. The reason for the failure is specified in the <B>hrResult</B> member of the associated structure.</p>
+
+<p>For peer-to-peer voice sessions, the client will receive a <B>DVMSGID_DELETEVOICEPLAYER</B> for every remaining player in the session&mdash;before the client receives <B>DVMSGID_SESSIONLOST</B>. </p>
+
+</dd>
+
+<dt>DVMSGID_DELETEVOICEPLAYER</dt>
+
+<dd>For peer-to-peer sessions, you will receive a <B>DVMSGID_DELETEVOICEPLAYER</B> for every player remaining in the voice session when you are disconnected, regardless of whether you call <B>IDirectPlayVoiceClient::Disconnect</B> or the session is lost. This ensures that each <B>DVMSGID_CREATEVOICEPLAYER</B> that you receive has a corresponding <B>DVMSGID_DELETEVOICEPLAYER</B> message. You will receive all <B>DVMSGID_DELETEVOICEPLAYER</B> messages before the disconnect is completed. </dd>
+</dl>
+
+</BODY>
+</HTML>

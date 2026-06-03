@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Guide Store</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="directshowguidestoreoverview"></A><SUP></SUP>Guide Store</H1>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP</I> <I>Professional only.</I></P>
+
+<P>The Guide Store is a persistent storage mechanism, or database, for <A HREF="electronicprogramguideinformation.htm">Electronic Program Guide</A> (EPG) information. </P>
+
+<P>The purpose of the Guide Store is to give client applications easy access to EPG information and associated tuning information. Typically, a client application uses the Guide Store in conjunction with the <A HREF="videocontrolprogrammingguide.htm">Video Control</A> to display a program schedule and enable the user to tune to a single program or set up a viewing schedule. The client application does not need to construct any tune requests; it only needs to create an instance of the Guide Store and the Video Control.</P>
+
+<P>The Guide Store repository typically contains EPG information from an in-band data stream that is part of a digital television broadcast signal. The repository is updated by the Guide Store Loader, which in this version of Microsoft® Windows® XP Home Edition and Windows XP Professional, must be implemented by third parties. Applications generally do not need to manipulate the contents of the repository, although they can do so in order to add application-specific information about programs or other objects.</P>
+
+<P>The general flow of information is shown in the following diagram.</P>
+
+<P><IMG SRC="gs_dataflow.gif" ALT="Diagram " BORDER=0></P>
+
+<P>This data flow diagram depicts the Guide Store repository as a central resource for client applications. When a filter graph is built, the Transport Information Filter automatically starts up the Guide Store Loader and passes EPG information to it. (In this version of Windows XP Home Edition and Windows XP Professional, third parties must implement their own loader using the <A HREF="transportinformationinterfaces.htm">Transport Information Interfaces</A>.) The loader formats and stores the information in the repository using an instance of the Guide Store. The client application creates its own separate instance of the Guide Store and uses it to retrieve the information.</P>
+
+<P>The Guide Store Loader is responsible for adding new data to the repository. It is the responsibility of the client application to remove data that is no longer of interest to it, such as schedule entries that fall in the past.</P>
+
+<P>The Guide Store repository is updated and read only by using interfaces of the Guide Store component. Even if the client application is a Guide Store loader, all its interactions with the repository must be made using the provided interfaces.</P>
+
+<P>The repository contains tune requests in the form of serialized COM objects. The method to retrieve the tune request for a service object re-creates the tune request object in memory for use by the client application.</P>
+
+<P>Further information about using the Guide Store is contained in the following topics:
+
+<UL type=disc>
+	<LI><A HREF="featuresoftheguidestore.htm">Features of the Guide Store</A> </LI>
+
+	<LI><A HREF="electronicprogramguideinformation.htm">Electronic Program Guide</A> </LI>
+
+	<LI><A HREF="guidestoredataarchitecture.htm">Guide Store Data Architecture</A> </LI>
+
+	<LI><A HREF="metaproperties.htm">Metaproperties</A> </LI>
+
+	<LI><A HREF="channelsandchannellineups.htm">Channels and Channel Lineups</A> </LI>
+
+	<LI><A HREF="guidestoreevents.htm">Guide Store Events</A> </LI>
+
+	<LI><A HREF="guidestoreloader.htm">Guide Store Loader</A> </LI>
+
+	<LI><A HREF="guidestorecprogrammingbasics.htm">Guide Store C++ Programming Basics</A> </LI>
+
+	<LI><A HREF="guidestorevisualbasicprogrammingbasics.htm">Guide Store Visual Basic Programming Basics</A></LI>
+
+	<LI><A HREF="guidestorereferencecpp.htm">Guide Store C++ Reference</A> </LI>
+
+	<LI><A HREF="guidestorereference.htm">Guide Store Visual Basic Reference</A></LI>
+</UL>
+
+</BODY>
+</HTML>

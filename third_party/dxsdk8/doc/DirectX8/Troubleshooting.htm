@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Troubleshooting</TITLE>
+<META NAME="MS-HAID" CONTENT="troubleshooting_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Tips">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="troubleshooting_graphics"></A>Troubleshooting</H2>
+
+<P>This topic lists common categories of problems that you might encounter when writing Microsoft&reg; Direct3D&reg; applications, and how to prevent them.</P>
+
+<H3><A NAME="device_creation_graphics"></A>Device Creation</H3>
+
+<P>If your application fails during device creation, check for the following common errors.</P>
+
+<UL>
+	<LI>Make sure you check the device capabilities, particularly the render depths.</LI>
+
+<devlang value="cpp">
+	<LI>Examine the error code. <A HREF="../../../Reference/CPP/D3D/returnvalues.htm#d3derr_outofvideomemory_graphics"><B>D3DERR_OUTOFVIDEOMEMORY</B></A> is always possible.</LI>
+</devlang>
+
+ 
+
+	<LI>Use the debug DirectX DLLs and review output messages under the debugger.</LI>
+</UL>
+
+<H3><A NAME="using_lit_vertices_graphics"></A>Using Lit Vertices</H3>
+
+<devlang value="cpp">
+<P>Applications that use lit vertices should disable the Microsoft&reg; Direct3D&reg; lighting engine by setting the D3DRS_LIGHTING render state to FALSE. By default, when lighting is enabled, the system sets the color for any vertex that doesn't contain a normal vector to 0 (black), even if the input vertex contained a nonzero color value. Because lit-vertices don't, by their nature, contain a vertex normal, any color information passed to Direct3D is lost during rendering if the lighting engine is enabled.</P>
+
+<P>Obviously, vertex color is important to any application that performs its own lighting. To prevent the system from imposing the default values, make sure you set D3DRS_LIGHTING to FALSE.</P>
+</devlang>
+
+ 
+
+<P>If your application runs but nothing is visible, check for the following common errors.</P>
+
+<UL>
+	<LI>Ensure that your triangles are not degenerate.</LI>
+
+	<LI>Ensure that your triangles are not being culled.</LI>
+
+	<LI>Make sure that your transformations are internally consistent.</LI>
+
+	<LI>Check the viewport settings to be sure they allow your triangles to be seen.</LI>
+</UL>
+
+<H3><A NAME="debugging_graphics"></A>Debugging</H3>
+
+<P>Debugging a Microsoft&reg; Direct3D&reg; application can be challenging. Try the following techniques, in addition to checking all the return values&mdash;a particularly important piece of advice in Direct3D programming, which is dependent on very different hardware implementations.</P>
+
+<UL>
+	<LI>Switch to debug DLLs.</LI>
+
+	<LI>Force a software-only device, turning off hardware acceleration even when it is available.</LI>
+
+	<LI>Force surfaces into system memory.</LI>
+
+	<LI>Create an option to run in a window, so that you can use an integrated debugger.</LI>
+</UL>
+
+<P>The second and third options in this list can help you avoid the Win16 lock which can otherwise cause your debugger to hang.</P>
+
+<P>Also, try adding the following entries to Win.ini.</P>
+
+<PRE>[Direct3D] 
+debug=3 
+[DirectDraw] 
+debug=3 
+</PRE>
+
+<H3><A NAME="borland_floating_point_initialization_graphics"></A>Borland Floating-Point Initialization</H3>
+
+<P>Compilers from Borland report floating-point exceptions in a manner that is incompatible with Microsoft&reg; Direct3D&reg;. To solve this problem, include a _matherr exception handler like the following:</P>
+
+<PRE>// Borland floating point initialization 
+#include &lt;math.h&gt;
+#include &lt;float.h&gt;
+ 
+void initfp(void)
+{
+    // Disable floating point exceptions. 
+    _control87(MCW_EM,MCW_EM);
+}
+ 
+int _matherr(struct _exception  *e)
+{
+    e;               // Dummy reference to catch the warning.
+    return 1;        // Error has been handled.
+}</PRE>
+
+<H3><A NAME="parameter_validation_graphics"></A>Parameter Validation </H3>
+
+<P>For performance reasons, the debug version of the Microsoft&reg; Direct3D&reg; Immediate Mode run time performs more parameter validation than the retail version, which sometimes performs no validation at all. This enables applications to perform robust debugging with the slower debug run-time component before using the faster retail version for performance tuning and final release. </P>
+
+<devlang value="cpp">
+<P>Although several Direct3D Immediate Mode methods impose limits on the values that they can accept, these limits are often only checked and enforced by the debug version of the Direct3D Immediate Mode run time. Applications must conform to these limits, or unpredictable and undesirable results can occur when running on the retail version of Direct3D. For example, the <A HREF="../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/drawprimitive.htm"><B>IDirect3DDevice8::DrawPrimitive</B></A> method accepts a parameter (<I>PrimitiveCount</I>) that indicates the number of primitives that the method will render. The method can only accept values between 0 and D3DMAXNUMPRIMITIVES. In the debug version of Direct3D, if you pass more than D3DMAXNUMPRIMITIVES primitives, the method fails gracefully, printing an error message to the error log, and returning an error value to your application. Conversely, if your application makes the same error when it is running with the retail version of the run time, behavior is undefined. For performance reasons, the method does not validate the parameters, resulting in unpredictable and completely situational behavior when they are not valid. In some cases the call might work, and in other cases it might cause a memory fault in Direct3D. If an invalid call consistently works with a particular hardware configuration and DirectX version, there is no guarantee that it will continue to function on other hardware or with later releases of DirectX. </P>
+</devlang>
+
+<P>If your application encounters unexplained failures when running with the retail Direct3D Immediate Mode run-time file, test against the debug version and look closely for cases where your application passes invalid parameters.</P>
+
+</BODY>
+</HTML>

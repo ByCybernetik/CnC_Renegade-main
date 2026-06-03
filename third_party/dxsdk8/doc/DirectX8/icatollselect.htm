@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICAToll::Select</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icatollselect"></A><SUP></SUP>ICAToll::Select</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The <B>Select</B> method selects or unselects a toll.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Select(</B>
+  <B>BOOL</B>  <I>fSelect</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>fSelect</I></P>
+
+<P class=indent>[in]&nbsp; Specifies whether to select or unselect the toll. To select the toll, set the value to TRUE. To unselect the toll, set the value to FALSE.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>In order to pay a toll, the user must select it. Only one toll in a collection can be selected at one time. A change in the selection state causes an <A HREF="_icatollseventsstatechanged.htm"><B>_ICATollsEvents::StateChanged</B></A> event.</P>
+
+<P><I>Exception:</I> The Conditional Access (CA) Manager maintains a collection of unpaid tolls. More than one toll in this collection can be selected, and selecting a toll does not fire an event.</P>
+
+<P><I>Implementation note:</I> For an unpaid toll, call the <A HREF="icatollget_tolledobject.htm"><B>ICAToll::get_TolledObject</B></A> method to retrieve the tolled object. Query the returned pointer for the <A HREF="icadenialinterface.htm"><B>ICADenial</B></A> or <A HREF="icaofferinterface.htm"><B>ICAOffer</B></A> interface, and call the <B>NotifyStateChanged</B> method on whichever interface is retrieved. (Both interfaces support the method.) The <B>NotifyStateChanged</B> method signals a <B>StateChanged</B> event and unselects the other tolls in the collection. For a paid toll, these steps are not required.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="icatollinterface.htm"><B>ICAToll</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

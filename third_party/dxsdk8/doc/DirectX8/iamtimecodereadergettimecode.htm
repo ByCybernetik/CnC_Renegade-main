@@ -1,0 +1,149 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMTimecodeReader::GetTimecode</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamtimecodereadergettimecode"></A><SUP></SUP>IAMTimecodeReader::GetTimecode</H3>
+
+<P>The <B>GetTimecode</B> method retrieves the most recent timecode, userbit, and flag values available in the stream. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetTimecode(
+</B>  <B>TIMECODE_SAMPLE</B> *<I>pTimecodeSample</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pTimecodeSample</I></P>
+
+<P class=indent>[out] Pointer to a <A HREF="timecode_samplestructure.htm"><B>TIMECODE_SAMPLE</B></A> structure. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an <B>HRESULT </B>value that depends on the implementation of the interface.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Use this method to monitor the timecode and to parse duplicates and discontinuities. </P>
+
+<P>The timecode contains undefined bits, called <I>userbits</I>. Applications can use these bits to store synchronization information or other custom information. </P>
+
+<P class=blue><B>DV and MPEG Camcorder Implementation</B></P>
+
+<P>The <A HREF="msdvdriver.htm">MSDV</A> driver supports reading SMPTE timecode or absolute track numbers (ATN). The <A HREF="mstapedriver.htm">MSTape</A> driver supports reading the relative time counter (RTC). To read time information on these devices, do the following:</P>
+
+<P>Set the <B>dwFlags</B> member of the <B>TIMECODE_SAMPLE</B> structure to one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Constant</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_TIMECODE_READ</TD>
+<TD width=50%>Timecode (DV)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_ATN_READ</TD>
+<TD width=50%>Absolute track number (DV)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ED_DEVCAP_RTC_READ</TD>
+<TD width=50%>Relative time counter (MPEG tape)</TD>
+</TR>
+</TABLE><BR>
+
+<P>The <B>timecode</B> member of the <A HREF="timecode_samplestructure.htm"><B>TIMECODE_SAMPLE</B></A> structure is a <A HREF="timecodestructure.htm"><B>TIMECODE</B></A> structure. Initialize that structure's <B>dwFrames</B> member to zero. </P>
+
+<P>All other structure members are ignored.</P>
+
+<P>When the method returns, the <B>dwFrames</B> member contains the time information, in the following format.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Time Information</B></TD>
+<TD class=blue width=50%><B>Format</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Timecode</TD>
+<TD width=50%>Hours, minutes, seconds, and frames, as a binary coded decimal (BCD) value: 0x<I>hhmmssff</I>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>ATN</TD>
+<TD width=50%>Track number.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>RTC</TD>
+<TD width=50%>Hours, minutes, seconds, and frames, as a BCD value: 0x<I>hhmmssff</I>. The most significant bit of the frames byte is a sign bit. If the frame count is not available, the remaining frame bits are set to 0x7F. </TD>
+</TR>
+</TABLE><BR>
+
+<P>Also, the <B>dwUser</B> member receives the <I>blank flag</I> bit from the device, which has one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x00</TD>
+<TD width=50%>Not a discontinuity.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x01</TD>
+<TD width=50%>Discontinuity.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following example shows how to retrieve the SMPTE timecode:</P>
+
+<PRE class=syntax><CODE>TIMECODE_SAMPLE TimecodeSample;
+TimecodeSample.timecode.dwFrames = 0;
+TimecodeSample.dwFlags = ED_DEVCAP_TIMECODE_READ;
+hr = pTimecodeReader-&gt;GetTimecode(&amp;TimecodeSample);
+
+// Unpack the BCD:
+int iHours, iMinutes, iSeconds, iFrames;
+iHours   = (TimecodeSample.timecode.dwFrames &amp; 0xFF000000) &gt;&gt; 24;
+iMinutes = (TimecodeSample.timecode.dwFrames &amp; 0x00F0000) &gt;&gt; 16;
+iSeconds = (TimecodeSample.timecode.dwFrames &amp; 0x0000FF00) &gt;&gt; 8;
+iFrames  =  TimecodeSample.timecode.dwFrames &amp; 0x000000FF;
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="controllingadvcamcorder.htm">Controlling a DV Camcorder</A> </LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A> </LI>
+
+	<LI><A HREF="iamtimecodereaderinterface.htm"><B>IAMTimecodeReader</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

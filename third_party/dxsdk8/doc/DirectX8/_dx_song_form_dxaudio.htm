@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Song Form</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_song_form_dxaudio"></A><SUP></SUP>Song Form</H1>
+
+<P><B>Not implemented in DirectX 8.1.</B></P>
+
+<P>The following notation shows the organization of the top-level chunk of a song file. This form can also be contained within a <A HREF="_dx_container_form_dxaudio.htm">Container Form</A>.</P>
+
+<PRE class=syntax><CODE>RIFF( 'DMSO'
+  &lt;sngh-ck&gt;   // Song header chunk.
+  [&lt;guid-ck&gt;]   // GUID for song.
+  [&lt;vers-ck&gt;]   // Optional version info.
+  [&lt;UNFO-list&gt;] // Name, author, copyright information, comments.
+  [&lt;DMCN-form&gt;] // Container of objects embedded in file.
+  &lt;segl-list&gt;   // Segments.
+  [&lt;tlgl-list&gt;] // Toolgraphs.
+  [&lt;DMAP-form&gt;] // Audiopath shared by all segments.
+  &lt;srsl-list&gt;   // Segment references.
+)
+</CODE></PRE>
+
+<P class=blue><B>&lt;sngh-ck&gt;</B></P>
+
+<P>This chunk contains the basic header information for a song. </P>
+
+<PRE class=syntax><CODE>&lt;sngh-ck&gt; -&gt; sngh ( &lt;<A HREF="_dx_dmus_io_song_header_dxaudio.htm">DMUS_IO_SONG_HEADER</A>&gt; )
+</CODE></PRE>
+
+<P class=blue><B>&lt;guid-ck&gt;, &lt;vers-ck&gt;, &lt;UNFO-list&gt;</B></P>
+
+<P>See <A HREF="_dx_common_chunks_dxaudio.htm">Common Chunks</A>. </P>
+
+<P class=blue><B>&lt;DMCN-form&gt;</B></P>
+
+<P>See <A HREF="_dx_container_form_dxaudio.htm">Container Form</A>.</P>
+
+<P class=blue><B>&lt;segl-list&gt;</B></P>
+
+<PRE class=syntax><CODE>&lt;segl-list&gt; -&gt; LIST( 'segl'
+  &lt;ssgl-list&gt;...
+  )
+</CODE></PRE>
+
+<P>The song segments list contains an array of segments, each of which is described in the following list:</P>
+
+<PRE class=syntax><CODE>&lt;ssgl-list&gt; -&gt; LIST( 'ssgl'  
+  [&lt;DMSG-form&gt;]
+  [&lt;DMRF-list&gt;] 
+  )
+</CODE></PRE>
+
+<P>This list consists of either a <A HREF="_dx_segment_form_dxaudio.htm">Segment Form</A> or a <A HREF="_dx_reference_list_dxaudio.htm">Reference List</A>.</P>
+
+<P class=blue><B>&lt;tlgl-list&gt;</B></P>
+
+<PRE class=syntax><CODE>&lt;tlgl-list&gt; -&gt; LIST( 'tlgl'
+  &lt;DMTG-form&gt;...  
+  )
+</CODE></PRE>
+
+<P>The toolgraph list consists of an array of toolgraph forms. See <A HREF="_dx_toolgraph_form_dxaudio.htm">Toolgraph Form</A>.</P>
+
+<P class=blue><B>&lt;DMAP-form&gt;</B></P>
+
+<P>This chunk describes audiopaths shared by all segments in the song. See <A HREF="_dx_audiopath_form_dxaudio.htm">Audiopath Form</A>.</P>
+
+<P class=blue><B>&lt;srsl-list&gt;</B></P>
+
+<P>The last chunk in the song form is an array of segment reference lists that are organized as follows:</P>
+
+<PRE class=syntax><CODE>&lt;srsl-list&gt; -&gt; LIST( 'srsl'
+  &lt;sgrl-list&gt;...
+  )
+
+&lt;sgrl-list&gt; -&gt; LIST( 'sgrl' 
+  &lt;sgrh-ck&gt;   // Segment reference header
+  &lt;segh-ck&gt;   // Segment header
+  [&lt;UNFO-list&gt;] // Name, author, copyright, comments
+  [&lt;strh-ck&gt;]   // Segment transition chunk
+  [&lt;trsl-list&gt;] // Track references
+  )
+</CODE></PRE>
+
+<P>This list starts with a segment reference header.</P>
+
+<PRE class=syntax><CODE>&lt;sgrh-ck&gt; -&gt; ( 'sgrh' &lt;<A HREF="_dx_dmus_io_segref_header_dxaudio.htm">DMUS_IO_SEGREF_HEADER</A>&gt; )
+</CODE></PRE>
+
+<P>Next is a segment header. For the syntax of the &lt;segh-ck&gt; chunk, see <A HREF="_dx_segment_form_dxaudio.htm">Segment Form</A>. </P>
+
+<P>For &lt;UNFO-list&gt;, see <A HREF="_dx_common_chunks_dxaudio.htm">Common Chunks</A>.</P>
+
+<P>The segment transition chunk specifies valid transitions from other segments to this segment. It is organized as follows:</P>
+
+<PRE class=syntax><CODE>&lt;strh-ck&gt; -&gt; ( strh
+  &lt;<A HREF="_dx_dmus_io_transition_def_dxaudio.htm">DMUS_IO_TRANSITION_DEF</A>&gt;  // Default transition
+  &lt;<A HREF="_dx_dmus_io_transition_def_dxaudio.htm">DMUS_IO_TRANSITION_DEF</A>&gt;... // Additional transitions
+  )
+</CODE></PRE>
+
+<P>The last part of the segment reference list chunk contains track references that are used to create a segment from tracks in multiple segments:</P>
+
+<PRE class=syntax><CODE>&lt;trsl-list&gt; -&gt; LIST( 'trsl'
+  &lt;tkrl-list&gt;...
+  )
+</CODE></PRE>
+
+<P>This list consists in turn of an array of track reference lists, each of which is organized as follows:</P>
+
+<PRE class=syntax><CODE>&lt;tkrl-list&gt; -&gt; ( 'tkrl'
+  &lt;tkrh-ck&gt;   // Track reference header chunk
+  &lt;trkh-ck&gt;   // Track header chunk
+  [&lt;trkx-ck&gt;]   // Track flags 
+  )
+</CODE></PRE>
+
+<P>This list consists of three chunks. The first consists of a header structure that identifies the segment containing the track:</P>
+
+<PRE class=syntax><CODE>tkrh-ck -&gt; tkrh( &lt;<A HREF="_dx_dmus_io_trackref_header_dxaudio.htm">DMUS_IO_TRACKREF_HEADER</A>&gt; )
+</CODE></PRE>
+
+<P>For the other two chunks of the track reference list, see <A HREF="_dx_track_form_dxaudio.htm">Track Form</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,188 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDvdInfo2::GetAllSPRMs</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="idvdinfo2getallsprms"></A><SUP></SUP>IDvdInfo2::GetAllSPRMs</H3>
+
+<P>The <B>GetAllSPRMs</B> method retrieves the current contents of all system parameter registers (SPRMs). </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetAllSPRMs(
+</B>  <B>SPRMARRAY</B> <B>*</B><I>pRegisterArray</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pRegisterArray</I></P>
+
+<P class=indent>[out] Pointer to a variable of type SPRMARRAY that receives the address of an array of SPRMs. See Remarks. </P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns one of the following <B>HRESULT</B> values.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description </B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>Invalid argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The 24 SPRMs are used to hold information on current language, subpicture, and other navigation data. The file Dvdif.idl contains the following typedefs. </P>
+
+<PRE class=syntax><CODE>typedef WORD DVD_REGISTER;
+typedef DVD_REGISTER    GPRMARRAY[16];
+typedef DVD_REGISTER    SPRMARRAY[24];
+</CODE></PRE>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>A player application doesn't need to access these registers for any standard navigation functionality. To use these registers effectively, you will probably need a more detailed knowledge of the DVD navigation commands than is provided in this documentation. The following table lists the contents of each register. Bits within the word are referred to as b0 (low order bit) through b15 (high order bit).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Register</B></TD>
+<TD class=blue width=50%><B>Contents</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0</TD>
+<TD width=50%>ISO-639 language code (two lowercase ASCII letters). Default value is undefined.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>1</TD>
+<TD width=50%>Low 4 bits (b0-b3) contain audio stream number (0 to 7) or 15 (none). Default value is 15.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>2</TD>
+<TD width=50%>Low 6 bits (b0-b5) contain subpicture stream number (0 to 31) or 62 (none) or 63 (dummy stream for forced subpicture). 7th bit (b6) contains subpicture display flag (0 = don’t display subpicture). Default value is 62.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>3</TD>
+<TD width=50%>Low 4 bits (b0-b3) contain angle number (1 to 9). Default value is 1.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>4</TD>
+<TD width=50%>Low 7 bits (b0-b6) contain title number (1 to 99). Default value is 1.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>5</TD>
+<TD width=50%>Low 7 bits (b0-b6) contain title number within current VTS (1 to 99). Default value is 1.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>6</TD>
+<TD width=50%>Low 15 bits (b0-b14) contain PGC number in current title (1 to 32767). Default value is undefined.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>7</TD>
+<TD width=50%>Low 10 bits (b0-b9) contain chapter number (1 to 99). Default value is 1. Value undefined unless title is one_sequential_PGC_title.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>8</TD>
+<TD width=50%>High 6 bits (b10-b15) contain button number (1 to 36). Default value is 1024 (button 1).</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>9</TD>
+<TD width=50%>Timer count, in seconds (0 to 65535). Default value is 0.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>10</TD>
+<TD width=50%>Low 15 bits (b0-b14) contain PGC number in current title (1 to 32767). Default value is undefined.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>11</TD>
+<TD width=50%>Six flags (b2: mix ch2 to ch1, b3: mix ch3 to ch1, b4: mix ch4 to ch1, b10 mix ch2 to ch0, b11: mix ch3 to ch0, b12: mix ch4 to ch0). Flag value of 0 means don’t mix. Default value for all flags is 0. Value undefined if not playing Karaoke stream. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>12</TD>
+<TD width=50%>ISO-3166 country/region code (two uppercase ASCII letters) or 65535 (not specified). Default value is undefined.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>13</TD>
+<TD width=50%>Low 4 bits (b0-b3) contain parental level (1 to 8) or 15 (none). Default value is undefined.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>14</TD>
+<TD width=50%>b8-b9 contain preferred display mode (0 = 4:3, 3 = 16:9). b10-b11 contain current video output mode (0 = normal [4:3 or 16:9], 1 = panscan, 2 = letterbox). Default value is undefined.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>15</TD>
+<TD width=50%>Nine flags (b2: SDDS karaoke, b3: DTS karaoke, b4: MPEG karaoke, b6: Dolby Digital karaoke, b7: PCM karaoke, b10: SDDS playback, b11: DTS playback, b12: MPEG playback, b14: Dolby Digital playback). Flag value of 0 means incapable, 1 means capable. Default value is undefined.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>16</TD>
+<TD width=50%>ISO-639 language code (two lowercase ASCII letters) or 65535 (not specified). Default value is 65535.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>17</TD>
+<TD width=50%>Language extension code (0 = not specified, 1 = normal audio, 2 = audio for visually impaired, 3 = director comments #1, 4 = director comments #2). Default value is 0.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>18</TD>
+<TD width=50%>ISO-639 language code (two lowercase ASCII letters) or 65535 (not specified). Default value is 65535.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>19</TD>
+<TD width=50%>Language extension code (0 = not specified, 1 = normal subtitles, 2 = large subtitles, 3 = subtitles for children, 5 = normal Closed Captions, 6 = large Closed Captions, 7 = Closed Captions for children, 9 = forced subtitles, 13 = director comments, 14 = large director comments, 15 = director comments for children). Default value is 0.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>20</TD>
+<TD width=50%>Low 8 bits (b0-b7) contain region code (1 to 8).</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="idvdinfo2interface.htm"><B>IDvdInfo2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

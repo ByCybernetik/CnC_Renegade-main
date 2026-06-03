@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Property Sets for DirectMusic Ports</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_property_sets_for_directmusic_ports_dxaudio"></A><SUP></SUP>Property Sets for DirectMusic Ports</H1>
+
+<P>Use the <A HREF="_dx_ikscontrol_ksproperty_dxaudio.htm"><B>IKsControl::KsProperty</B></A> method to find out whether a property is available and then to set and retrieve values for that property. You obtain the <A HREF="_dx_ikscontrol_dxaudio.htm"><B>IKsControl</B></A> interface for a port by calling the <B>IDirectMusicPort8::QueryInterface</B> method, passing IID_<B>IKsControl</B> as the interface identifier.</P>
+
+<P>A property set is represented by a GUID, and each item within the set is represented by a zero-based index. The meaning of the indexed items for a GUID never changes. For a list of the property sets supported by DirectMusic, see <A HREF="_dx_ksproperty_dxaudio.htm"><B>KSPROPERTY</B></A>.</P>
+
+<P>All property sets predefined by DirectMusic have only one item, usually at index 0. However, the full definition of kernel-streaming (KS) properties is supported, and vendors are free to create property sets with any number of items and instances, and data of any size.</P>
+
+<P>Routing of the property item request to the port varies depending on the port implementation. No properties are supported by ports that represent DirectMusic emulation over the Win32® handle-based multimedia calls (the <B>midiOut</B> and <B>midiIn</B> functions).</P>
+
+<P>The following code example uses the <B>IKsControl::KsProperty</B> method to determine if the port supports General MIDI in hardware:</P>
+
+<PRE class=syntax><CODE>BOOL IsGMSupported(IDirectMusicPort8 *pPort) 
+{ 
+  HRESULT   hr; 
+  IKsControl  *pControl; 
+  KSPROPERTY  ksp; 
+  DWORD   dwFlags; 
+  ULONG   cb; 
+  BOOL    fIsSupported;
+ 
+  // Query for an IKsControl interface.
+  hr = pPort-&gt;QueryInterface(IID_IKsControl, (void**)&amp;pControl); 
+  if (FAILED(hr)) 
+  { 
+    // Port does not support properties; assume no GM support.
+    return FALSE; 
+  }
+  // Ask about GM. 
+  ksp.Set = GUID_DMUS_PROP_GM_Hardware; 
+  ksp.Id  = 0; 
+  ksp.Flags = KSPROPERTY_TYPE_BASICSUPPORT;
+  hr = pControl-&gt;KsProperty(&amp;ksp, sizeof(ksp),
+    &amp;dwFlags, sizeof(dwFlags), &amp;cb);
+  fIsSupported = FALSE; 
+  if (SUCCEEDED(hr) || (cb &gt;= sizeof(dwFlags))
+  {
+    // Set is supported.
+    fIsSupported = (BOOL)(dwFlags &amp; KSPROPERTY_TYPE_GET);
+  }
+  pControl-&gt;Release();
+  return fIsSupported;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

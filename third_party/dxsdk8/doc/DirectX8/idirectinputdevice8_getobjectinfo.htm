@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInputDevice8::GetObjectInfo</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinputdevice8_getobjectinfo_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="GetObjectInfo (IDirectInputDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinputdevice8_getobjectinfo_dinput"></A>IDirectInputDevice8::GetObjectInfo</H1>
+
+<P>Retrieves information about a device object, such as a button or axis.</P>
+
+<PRE class=syntax><B>HRESULT GetObjectInfo(
+  LPDIDEVICEOBJECTINSTANCE</B><I> pdidoi</I><B>,  </B>
+<B>  DWORD</B><I> dwObj</I><B>,                      </B>
+<B>  DWORD</B><I> dwHow                       </I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pdidoi</I></DT>
+
+<DD>Address of a <A HREF="../../Structs/dideviceobjectinstance.htm"><B>DIDEVICEOBJECTINSTANCE</B></A> structure to be filled with information about the object. The structure's <B>dwSize</B> member must be initialized before this method is called.</DD>
+
+<DT><I>dwObj</I></DT>
+
+<DD>Value that identifies the object whose information is to be retrieved. The value set for this parameter depends on the value specified in the <I>dwHow</I> parameter.</DD>
+
+<DT><I>dwHow</I></DT>
+
+<DD>Value that specifies how the <I>dwObj</I> parameter should be interpreted. This value can be one of the following: 
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=34%>Value </TH>
+<TH align=left width=66%>Meaning </TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=34%>DIPH_BYOFFSET </TD>
+<TD width=66%>The <I>dwObj</I> parameter is the offset into the current data format of the object whose information is being accessed. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=34%>DIPH_BYID </TD>
+<TD width=66%>The <I>dwObj</I> parameter is the object type/instance identifier. This identifier is returned in the <B>dwType</B> member of the <A HREF="../../Structs/dideviceobjectinstance.htm"><B>DIDEVICEOBJECTINSTANCE</B></A> structure returned from a previous call to the <A HREF="idirectinputdevice8_enumobjects.htm"><B>IDirectInputDevice8::EnumObjects</B></A> method. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=34%>DIPH_BYUSAGE</TD>
+<TD width=66%>The <I>dwObj</I> parameter contains the HID Usage Page and Usage values of the object, combined by the <A HREF="../../Macros/dimakeusagedword.htm"><B>DIMAKEUSAGEDWORD</B></A> macro.</TD>
+</TR>
+</TABLE><BR>
+
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK.</P>
+
+<P>If the method fails, the return value can be one of the following error values:</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_notinitialized_dinput">DIERR_NOTINITIALIZED</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_objectnotfound_dinput">DIERR_OBJECTNOTFOUND</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#e_pointer_dinput">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>For compatibility with Microsoft® DirectX® 3, it is also valid to pass a <B>DIDEVICEOBJECTINSTANCE_DX3</B> structure with the <B>dwSize</B> member initialized to <B>sizeof(DIDEVICEOBJECTINSTANCE_DX3)</B>.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

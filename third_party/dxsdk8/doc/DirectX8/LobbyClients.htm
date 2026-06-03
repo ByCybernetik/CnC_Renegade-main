@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Lobby Clients</TITLE>
+<META NAME="MS-HAID" CONTENT="lobby_clients_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectPlay, lobby clients">
+<META NAME="MS-HKWD" CONTENT="lobbies [DirectPlay], lobby clients">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="lobby_clients_dplay"></A>Lobby Clients</H3>
+
+<P>A lobby client is an application that is implemented by the lobby server vendor and installed on each player's computer. It handles communication between the players and their game applications, and the lobby server. A common way to install a lobby client is to have the user download it from the lobby server's Web site as part of the sign-up procedure.</P>
+
+<P>The following is a typical scenario.</P>
+
+<OL>
+	<LI>A new player goes to the Web site and signs up.</LI>
+
+	<LI>As part of the sign-up procedure, the lobby client is downloaded to the client's computer.</LI>
+
+	<LI>The player determines which game to play and asks to join a session.</LI>
+
+	<LI>The Web site launches the lobby client on the player's computer. A typical launch mechanism is a URL that points to the lobby client's executable file.</LI>
+
+	<LI>The lobby client handles the mechanics of arranging the session, and then launches the user's game application.</LI>
+
+	<LI>If the game is a lobbyable application, the lobby client enables the game application to communicate with the lobby server. This connection enables the lobby server to keep track of events such as players entering and leaving the game and host migration.</LI>
+</OL>
+
+<P>Lobby clients do not necessarily have to be linked to a remote server. In another scenario the user launches the lobby client directly. The lobby client then lists the available games and sessions, perhaps among the people connected to the user's LAN subnet. Once the user chooses a game and session, the lobby client launches the game. </P>
+
+<P>This section discusses some of the general features of a lobby client. For more information on communicating between a lobby client and its associated lobby server, see <A HREF="../../Using/LobbyClient/CommunicateLobbiedApp.htm">Communicating with a Lobbied Application</A>.</P>
+
+<P>For more information on implementation details, see <A HREF="../../Using/LobbyClient/ImplementLobbyClient.htm">Implementing a Lobby Client</A> or the LobbyClient sample application included in the SDK.</P>
+
+<H3><A NAME="communicating_with_a_lobby_client_dplay"></A>Communicating with a Lobby Client</H3>
+
+<devlang value="cpp">
+<P>Much of the lobbied application's interaction with an associated lobby client is indirect. The application does something that affects the lobby client, Microsoft&reg; DirectPlay&reg; sends an appropriate message, and vice versa. For instance, if the application changes the connection settings, DirectPlay notifies the lobby client, and provides the new settings. However, there are two methods that provide information directly to the lobby client: <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_updatestatus.htm"><B>IDirectPlay8LobbiedApplication::UpdateStatus</B></A> and <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8LobbiedApplication/idirectplay8lobbiedapplication_send.htm"><B>IDirectPlay8LobbiedApplication::Send</B></A>.</P>
+</devlang>
+
+ 
+
+<P>You must notify the lobby client when any of the following changes in the game status take place.</P>
+
+<UL>
+	<LI>The session is connected.</LI>
+
+	<LI>The session could not connect.</LI>
+
+	<LI>The session has been disconnected.</LI>
+
+	<LI>The session has been terminated.</LI>
+
+	<LI>The session host has migrated.</LI>
+
+	<LI>This computer has become the session host.</LI>
+</UL>
+
+<devlang value="cpp">
+<P>To notify the lobby client of one of these status changes, call <B>IDirectPlayLobbiedApplication::UpdateStatus</B>, and set the <I>dwStatus</I> parameter to the appropriate value. The lobby client receives a DPL_MSGID_SESSION_STATUS message to notify it of the status change.</P>
+
+<P>The <B>IDirectPlay8LobbiedApplication::Send</B> method enables the application to send a message directly to the lobby client. DirectPlay passes the data to the lobby client without modification. It is the responsibility of the lobby client to process that data.</P>
+
+<P>The lobby client can also send data directly to the application. The data is passed to the lobby client's message handler with a DPL_MSGID_RECEIVE message. DirectPlay passes the data to the application without modification. The lobby client must process the data.</P>
+</devlang>
+
+ 
+
+
+</BODY>
+</HTML>

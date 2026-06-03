@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><HTML dir=ltr>
+
+<HEAD>
+    <TITLE>Diffuse Lighting</TITLE>
+    <META NAME="MS-HAID" CONTENT="diffuse_lighting_graphics"></META>
+    <META content="text/html; charset=Windows-1252" http-equiv=Content-Type>
+    <META NAME="MS-HKWD" CONTENT="Lights and materials">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+    <META content="Direct3D, Lights" name=MS-HKWD>
+    <META content="Diffuse Lighting [Graphics]" name=MS-HKWD>
+</HEAD>
+
+<BODY topMargin=0>
+<TABLE cellSpacing=0 class=buttonbarshade><TBODY><TR><TD>&nbsp;</TD></TR></TBODY></TABLE>
+<TABLE cellSpacing=0 class=buttonbartable><TBODY><TR id=hdr><TD class=runninghead noWrap>Microsoft DirectX 8.1 (C++)</TD></TR></TBODY></TABLE>
+
+<H2><A NAME="diffuse_lighting_graphics"></A>Diffuse Lighting</H2>
+
+<P>After adjusting the light intensity for any attenuation effects, Microsoft® Direct3D® computes how much of the remaining light reflects from a vertex, given the angle of the vertex normal and the direction of the incident light. Direct3D skips to this step for directional lights because they do not attenuate over distance.
+
+The system considers two reflection types, diffuse and specular, and uses a different formula to determine how much light is reflected for each. After calculating the amounts of light reflected, Direct3D applies these new values to the diffuse and specular reflectance properties of the current material. The resulting color values are the diffuse and specular components that the rasterizer uses to produce Gouraud shading and specular highlighting.</P>
+
+<P>Diffuse lighting is described by the following equation.</P>
+
+<PRE>
+Diffuse Lighting = sum[V<sub>d</sub>*L<sub>d</sub>*(N<sup>.</sup>L<sub>dir</sub>)*Atten*Spot] </PRE>
+
+<TABLE>
+The parameters are defined in the following table. 
+<TR VALIGN="top">
+<TH align=left width=18%>Parameter</TH><TH align=left width=20%>Default value</TH>
+<TH align=left width=30%>Type</TH><TH align=left width=32%>Description</TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=18%>sum</TD><TD width=20%>N/A</TD>
+<TD width=30%>N/A</TD><TD width=32%>Summation of each light's diffuse component.</TD></TR>
+
+<TD width=18%>V<sub>d</sub></TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD><TD width=32%>Vertex diffuse color.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=18%>L<sub>d</sub></TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD><TD width=32%>Light diffuse color.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=18%>N</TD><TD width=20%>N/A</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Vertex normal.</TD>
+</TR>
+<TR VALIGN="top">
+<TD width=18%>L<sub>dir</sub></TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD><TD width=32%>Direction vector from object vertex to the light.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=18%>Atten</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD><TD width=32%>Light attenuation.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=18%>Spot</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Characteristics of the spotlight cone.</TD>
+</TR>
+
+</TABLE><BR>
+
+<P>The value for V<sub>d</sub> is one of three values: one of the two possible vertex colors in a vertex declaration, or the material diffuse color. The value is:</P>
+<UL>
+  <LI>vertex color1, if DIFFUSEMATERIALSOURCE = D3DMCS_COLOR1, and the first vertex color is supplied in the vertex declaration.
+  <LI>vertex color2, if DIFFUSEMATERIALSOURCE = D3DMCS_COLOR2, and the second vertex color is supplied in the vertex declaration.
+  <LI>material diffuse color
+</UL>
+<P><b>Note:</b> If either DIFFUSEMATERIALSOURCE option is used, and the vertex color is not provided, the material diffuse color is used.</P>
+
+
+<P>To calculate the attenuation (Atten) or the spotlight characteristics (Spot), see <A HREF="AttenSpot.htm">Attenuation and Spotlight Terms</a></P>
+
+<P>Diffuse components are clamped to be from 0 to 255, after all lights are processed and interpolated separately. The resulting diffuse lighting value is a combination of the ambient, diffuse and emissive light values.</P>
+
+<devlang value="cpp">
+<H4>Example</H4>
+
+<P>In this example, the object is colored using the light diffuse color and a material diffuse color. The code is shown below.</P>
+
+<PRE>
+D3DMATERIAL8 mtrl;
+ZeroMemory( &mtrl, sizeof(D3DMATERIAL8) );
+
+D3DLIGHT8 light;
+ZeroMemory( &light, sizeof(D3DLIGHT8) );
+light.Type = D3DLIGHT_DIRECTIONAL;
+
+D3DXVECTOR3 vecDir;
+vecDir = D3DXVECTOR3(0.5f, 0.0f, -0.5f);
+D3DXVec3Normalize( (D3DXVECTOR3*)&light.Direction, &vecDir );
+
+// set directional light diffuse color
+light.Diffuse.r = 1.0f;
+light.Diffuse.g = 1.0f;
+light.Diffuse.b = 1.0f;
+light.Diffuse.a = 1.0f;
+m_pd3dDevice->SetLight( 0, &light );
+m_pd3dDevice->LightEnable( 0, TRUE );
+
+// if a material is used, SetRenderState must be used
+// vertex color = light diffuse color * material diffuse color
+mtrl.Diffuse.r = 0.75f;
+mtrl.Diffuse.g = 0.0f;
+mtrl.Diffuse.b = 0.0f;
+mtrl.Diffuse.a = 0.0f;
+m_pd3dDevice->SetMaterial( &mtrl );
+m_pd3dDevice->SetRenderState(D3DRS_DIFFUSEMATERIALSOURCE, D3DMCS_MATERIAL);
+</PRE>
+
+<P>According to the equation, the resulting color for the object vertices is a combination of the material color and the light color.</P>
+
+<P>These two images show the material color, which is gray, and the light color, which is bright red.</P><IMG SRC="../../../../../Art/amb1.jpg"> <IMG SRC="../../../../../Art/LightRed.jpg">
+
+<P>The resulting scene is shown below. The only object in the scene is a sphere. The diffuse lighting calculation takes the material and light diffuse color and modifies it by the angle between the light direction and the vertex normal using the dot product. As a result, the backside of the sphere gets darker as the surface of the sphere curves away from the light.</P><IMG SRC="../../../../../Art/LightD.jpg"> 
+
+<P>Combining the diffuse lighting with the ambient lighting from the previous example shades the entire surface of the object. The ambient light shades the entire surface and the diffuse light helps reveal the object's three-dimensional (3-D) shape.</P><IMG SRC="../../../../../Art/LightAD.jpg"> 
+
+<P>Diffuse lighting is more intensive to calculate than ambient lighting. Because it depends on the vertex normals and light direction, you can see the objects geometry in 3-D space, which produces a more realistic lighting than ambient lighting. You can use specular highlights to achieve a more realistic look.</P>
+</devlang>
+
+</BODY>
+</HTML>

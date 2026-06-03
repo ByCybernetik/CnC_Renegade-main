@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaEvent::GetEvent</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediaeventgetevent"></A><SUP></SUP>IMediaEvent::GetEvent</H3>
+
+<P>The <B>GetEvent</B> method retrieves the next event notification from the event queue.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetEvent(
+</B>  <B>long</B> <B>*</B><I>lEventCode</I><B>,</B>
+  <B>long</B> <B>*</B><I>lParam1</I><B>,</B>
+  <B>long</B> <B>*</B><I>lParam2</I><B>,</B>
+  <B>long</B> <I>msTimeout</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>IEventCode</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the event code. </P>
+
+<P class=dt><I>lParam1</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the first event parameter. </P>
+
+<P class=dt><I>lParam2</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives the second event parameter. </P>
+
+<P class=dt><I>msTimeout</I></P>
+
+<P class=indent>[in] Time-out interval, in milliseconds. Use INFINITE to block until there is an event. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_ABORT</TD>
+<TD width=50%>Timeout expired.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If no event is on the queue, this method waits up to <I>msTimeout</I> milliseconds for an event to arrive. Avoid using a time-out interval of INFINITE, because threads cannot process any messages while waiting in <B>GetEvent</B>. If you call <B>GetEvent</B> from the same thread that processes Windows messages, specify only small wait times, in order to remain responsive to user input. This is most important when streaming data from a source such as the Internet, because state transitions can take significantly more time to complete. </P>
+
+<P>After calling <B>GetEvent</B>, call the <A HREF="imediaeventfreeeventparams.htm"><B>IMediaEvent::FreeEventParams</B></A> method to release any resources allocated for the event parameters.</P>
+
+<P>For a list of notification codes and event parameter values, see <A HREF="eventnotificationcodes.htm">Event Notification Codes</A>. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediaeventinterface.htm"><B>IMediaEvent</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

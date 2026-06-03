@@ -1,0 +1,241 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CSourceSeeking Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="csourceseekingclass"></A><SUP></SUP>CSourceSeeking Class</H3>
+
+<P><IMG SRC="cutil15.gif" ALT="CSourceSeeking Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CSourceSeeking</B> class is an abstract class for implementing seeking in source filters with one output pin.</P>
+
+<P>This class supports the <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> interface. It provides default implementations for all of the <B>IMediaSeeking</B> methods. Protected member variables store the start time, stop time, and current rate. By default, the only time format supported by the class is TIME_FORMAT_MEDIA_TIME (100-nanosecond units).</P>
+
+<P>Whenever the start position, stop position, or playback rate changes, the <B>CSourceSeeking</B> object calls a corresponding pure virtual method:
+
+<UL type=disc>
+	<LI>Start position: <A HREF="csourceseekingchangestart.htm"><B>CSourceSeeking::ChangeStart</B></A></LI>
+
+	<LI>Stop position: <A HREF="csourceseekingchangestop.htm"><B>CSourceSeeking::ChangeStop</B></A></LI>
+
+	<LI>Playback rate: <A HREF="csourceseekingchangerate.htm"><B>CSourceSeeking::ChangeRate</B></A></LI>
+</UL>
+
+<P>The derived class must implement these methods. After any seek operation, a filter must do the following:
+
+<OL>
+	<LI>Call the <A HREF="ipinbeginflush.htm"><B>IPin::BeginFlush</B></A> method on the downstream input pin.</LI>
+
+	<LI>Halt the worker thread that is delivering data.</LI>
+
+	<LI>Call the <A HREF="ipinendflush.htm"><B>IPin::EndFlush</B></A> method on the input pin.</LI>
+
+	<LI>Restart the worker thread.</LI>
+
+	<LI>Call the <A HREF="ipinnewsegment.htm"><B>IPin::NewSegment</B></A> method on the input pin.</LI>
+
+	<LI>Set the discontinuity property on the first sample. Call the <A HREF="imediasamplesetdiscontinuity.htm"><B>IMediaSample::SetDiscontinuity</B></A> method.</LI>
+</OL>
+
+<P>The call to <B>BeginFlush</B> frees the worker thread, if the thread is blocked waiting to deliver a sample.</P>
+
+<P>In step 2, make sure that the thread has stopped sending data. Depending on the implementation, you might need to wait for the thread to exit, or for the thread to signal a response of some kind. If your filter uses the <A HREF="csourcestreamclass.htm"><B>CSourceStream</B></A> class, the <A HREF="csourcestreamstop.htm"><B>CSourceStream::Stop</B></A> method blocks until the worker thread replies.</P>
+
+<P>Ideally, the new segment (step 5) should be delivered from the worker thread. It can also be done by the <B>CSourceSeeking</B> object, as long as the filter serializes it with the samples.</P>
+
+<P>The following example shows a possible implementation. It assumes that the source filter's output pin is derived from <B>CSourceSeeking</B> and <B>CSourceStream</B>. This example defines a helper method, UpdateFromSeek, that performs steps 1&#0150;4. The <A HREF="csourcestreamonthreadstartplay.htm"><B>CSourceStream::OnThreadStartPlay</B></A> method is overridden to send the new segment, and to set a flag indicating the discontinuity. The worker thread picks up this flag and calls the <B>IMediaSample::SetDiscontinuity</B> method:</P>
+
+<PRE class=syntax><CODE>void CMyStream::UpdateFromSeek()
+{
+    if (ThreadExists()) 
+    {
+        DeliverBeginFlush();
+        Stop();
+        DeliverEndFlush();
+        Run();
+    }
+}
+
+HRESULT CMyStream::OnThreadStartPlay()
+{
+    m_bDiscontinuity = TRUE;
+    return DeliverNewSegment(m_rtStart, m_rtStop, m_dRateSeeking);
+}
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Ctlutil.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingm_rtduration.htm"><B>m_rtDuration</B></A></TD>
+<TD width=50%>Duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingm_rtstart.htm"><B>m_rtStart</B></A></TD>
+<TD width=50%>Start time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingm_rtstop.htm"><B>m_rtStop</B></A></TD>
+<TD width=50%>Stop time.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingm_drateseeking.htm"><B>m_dRateSeeking</B></A></TD>
+<TD width=50%>Playback rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingm_dwseekingcaps.htm"><B>m_dwSeekingCaps</B></A></TD>
+<TD width=50%>Seeking capabilities.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingm_plock.htm"><B>m_pLock</B></A></TD>
+<TD width=50%>Pointer to a critical section object for locking.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="#csourceseekingclass"><B>CSourceSeeking</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Pure Virtual Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingchangerate.htm"><B>ChangeRate</B></A></TD>
+<TD width=50%>Called when the playback rate changes.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingchangestart.htm"><B>ChangeStart</B></A></TD>
+<TD width=50%>Called when the start position changes.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingchangestop.htm"><B>ChangeStop</B></A></TD>
+<TD width=50%>Called when the stop position changes.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IMediaSeeking Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingisformatsupported.htm"><B>IsFormatSupported</B></A></TD>
+<TD width=50%>Determines whether a specified time format is supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingquerypreferredformat.htm"><B>QueryPreferredFormat</B></A></TD>
+<TD width=50%>Retrieves the object's preferred time format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingsettimeformat.htm"><B>SetTimeFormat</B></A></TD>
+<TD width=50%>Sets the time format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingisusingtimeformat.htm"><B>IsUsingTimeFormat</B></A></TD>
+<TD width=50%>Determines whether a specified time format is the format currently in use.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekinggettimeformat.htm"><B>GetTimeFormat</B></A></TD>
+<TD width=50%>Retrieves the current time format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekinggetduration.htm"><B>GetDuration</B></A></TD>
+<TD width=50%>Retrieves the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekinggetstopposition.htm"><B>GetStopPosition</B></A></TD>
+<TD width=50%>Retrieves the time at which the playback will stop, relative to the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekinggetcurrentposition.htm"><B>GetCurrentPosition</B></A></TD>
+<TD width=50%>Retrieves the current position, relative to the total duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekinggetcapabilities.htm"><B>GetCapabilities</B></A></TD>
+<TD width=50%>Retrieves all the seeking capabilities of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingcheckcapabilities.htm"><B>CheckCapabilities</B></A></TD>
+<TD width=50%>Queries whether the stream has specified seeking capabilities.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingconverttimeformat.htm"><B>ConvertTimeFormat</B></A></TD>
+<TD width=50%>Converts from one time format to another.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingsetpositions.htm"><B>SetPositions</B></A></TD>
+<TD width=50%>Sets the current position and the stop position.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekinggetpositions.htm"><B>GetPositions</B></A></TD>
+<TD width=50%>Retrieves the current position and the stop position.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekinggetavailable.htm"><B>GetAvailable</B></A></TD>
+<TD width=50%>Retrieves the range of times in which seeking is efficient.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekingsetrate.htm"><B>SetRate</B></A></TD>
+<TD width=50%>Sets the playback rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekinggetrate.htm"><B>GetRate</B></A></TD>
+<TD width=50%>Retrieves the playback rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="csourceseekinggetpreroll.htm"><B>GetPreroll</B></A></TD>
+<TD width=50%>Retrieves the preroll time.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

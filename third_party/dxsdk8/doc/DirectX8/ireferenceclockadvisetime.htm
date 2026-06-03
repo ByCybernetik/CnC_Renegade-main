@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IReferenceClock::AdviseTime</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ireferenceclockadvisetime"></A><SUP></SUP>IReferenceClock::AdviseTime</H3>
+
+<P>The <B>AdviseTime</B> method creates a one-shot advise request.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT AdviseTime(
+</B>  <B>REFERENCE_TIME</B> <I>rtBaseTime</I><B>,</B>
+  <B>REFERENCE_TIME</B> <I>rtStreamTime</I><B>,</B>
+  <B>HEVENT</B> <I>hEvent</I><B>,</B>
+  <B>DWORD_PTR</B> <B>*</B><I>pdwAdviseCookie</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>rtBaseTime</I></P>
+
+<P class=indent>[in] Base reference time, in 100-nanosecond units. See Remarks. </P>
+
+<P class=dt><I>rtStreamTime</I></P>
+
+<P class=indent>[in] Stream offset time, in 100-nanosecond units. See Remarks. </P>
+
+<P class=dt><I>hEvent</I></P>
+
+<P class=indent>[in] Handle to an event, created by the caller. </P>
+
+<P class=dt><I>pdwAdviseCookie</I></P>
+
+<P class=indent>[out] Pointer to a variable that receives an identifier for the advise request. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>Invalid time values.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Failure.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer argument.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method creates a one-shot advise request for the reference time <I>baseTime</I> + <I>streamTime</I>. The sum must be greater than zero and less than MAX_TIME, or the method returns E_INVALIDARG. At the requested time, the clock signals the event specified in the <I>hEvent</I> parameter.</P>
+
+<P>To cancel the notification before the time is reached, call the <A HREF="ireferenceclockunadvise.htm"><B>Unadvise</B></A> method and pass the <I>pdwAdviseToken</I> value returned from this call. After the notification has occurred, the clock automatically clears it, so it is not necessary to call <B>Unadvise</B>. However, it is not an error to do so.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A> </LI>
+
+	<LI><A HREF="ireferenceclockinterface.htm"><B>IReferenceClock</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

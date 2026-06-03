@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IGraphConfig::Reconnect</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="igraphconfigreconnect"></A><SUP></SUP>IGraphConfig::Reconnect</H3>
+
+<P>The <B>Reconnect</B> method performs a dynamic reconnection between two pins. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Reconnect(
+</B>  <B>IPin</B> <B>*</B><I>pOutputPin</I><B>,</B>
+  <B>IPin</B> <B>*</B><I>pInputPin</I><B>,</B>
+  <B>const AM_MEDIA_TYPE</B> <B>*</B><I>pmtFirstConnection</I><B>,</B>
+  <B>IBaseFilter</B> <B>*</B><I>pUsingFilter</I><B>,</B>
+  <B>HANDLE</B> <I>hAbortEvent</I><B>,</B>
+  <B>DWORD</B> <I>dwFlags</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pOutputPin</I></P>
+
+<P class=indent>[in] Pointer to an output pin. Can be NULL, in which case <I>pInputPin</I> must not be NULL.</P>
+
+<P class=dt><I>pInputPin</I></P>
+
+<P class=indent>[in] Pointer to an input pin. Can be NULL, in which case <I>pOutputPin</I> must not be NULL.</P>
+
+<P class=dt><I>pmtFirstConnection</I></P>
+
+<P class=indent>[in] Pointer to an <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A> structure that specifies the media type for the first pin connection made during the reconnection. If this parameter is NULL, the first connection can have any media type.</P>
+
+<P class=dt><I>pUsingFilter</I></P>
+
+<P class=indent>[in] Pointer to an optional filter to use in the reconnection. The filter must already be in the graph. Can be NULL.</P>
+
+<P class=dt><I>hAbortEvent</I></P>
+
+<P class=indent>[in] Handle to an event. If the caller is a filter calling on one of its data processing threads, this parameter should be a handle to an event that will be signaled when the filter is put into a stopped state. Otherwise, this parameter can be NULL. For more information, see Remarks.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>[in] Combination of flags from the <A HREF="am_graph_config_reconnect_flagsenumeration.htm"><B>AM_GRAPH_CONFIG_RECONNECT_FLAGS</B></A> enumeration, specifying how to perform the reconnection.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. Otherwise, returns an error code that may be one of the following values, or others not listed.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%>Invalid argument. (For example, both <I>pInputPin</I> and <I>pOutputPin</I> are NULL.)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_NOINTERFACE</TD>
+<TD width=50%>Input pin does not support <A HREF="ipinconnectioninterface.htm"><B>IPinConnection</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_CANNOT_CONNECT</TD>
+<TD width=50%>Unable to connect filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_STATE_CHANGED</TD>
+<TD width=50%>The state of the filter changed. Unable to complete the operation.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If you specify only one pin, the method will search for the other pin. By default, however, the search fails if it reaches a filter that was added to the graph by means of the <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A> method. To override this behavior, call <A HREF="igraphconfigsetfilterflags.htm"><B>IGraphConfig::SetFilterFlags</B></A> and set the AM_FILTER_FLAGS_REMOVABLE flag on the filter.</P>
+
+<P>The reconnection process involves several steps, most of them handled inside this method:
+
+<OL>
+	<LI>First, before calling the method, make sure to block the flow of data along the path that is being reconfigured. Applications should call the <A HREF="ipinflowcontrolblock.htm"><B>IPinFlowControl::Block</B></A> method to do this. If the caller is a filter, rather than an application, possibly the filter can control the data flow internally. </LI>
+
+	<LI>The specified output and input pins define the starting and ending points for the reconnection. The input pin must support the <A HREF="ipinconnectioninterface.htm"><B>IPinConnection</B></A> interface. If you leave one of these pins unspecified (by passing a NULL parameter), the method searches the filter graph to find a candidate pin for reconnection. (To find an input pin, it searches downstream from the output pin; to find an output pin, it searches upstream from the input pin.) </LI>
+
+	<LI>The method pushes any pending data through the filter graph (through an internal call to <A HREF="igraphconfigpushthroughdata.htm"><B>IGraphConfig::PushThroughData</B></A>).</LI>
+
+	<LI>If you have specified a filter to insert into the graph, the method connects the starting output pin to the filter's input pin, and connects the filter's output pin to the final input pin. If you do not specify a filter, the method simply connects the output pin to the input pin. In either case, the method inserts any transform filters required to complete the connections. (However, you can override this behavior by setting the appropriate flag; for more information see the description of the <I>dwFlags</I> parameter.)</LI>
+
+	<LI>Finally, the method places the new filters into a running state. It is up to the caller to restart the data flow. Applications can do this by calling <A HREF="ipinflowcontrolblock.htm"><B>IPinFlowControl::Block</B></A> with no flags.</LI>
+</OL>
+
+<P>If a filter calls this method on one of its own data processing threads, it creates the potential for a deadlock. The method obtains a lock on the filter graph, which can block the filter from stopping on receiving a call to <A HREF="imediafilterstop.htm"><B>IMediaFilter::Stop</B></A>. To prevent this situation, the method takes a handle to an event object provided by filter. The filter should signal the event if it receives a call to its <B>Stop</B> method. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="igraphconfiginterface.htm"><B>IGraphConfig</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

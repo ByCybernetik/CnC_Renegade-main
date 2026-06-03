@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Working with Instruments</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_working_with_instruments_dxaudio"></A><SUP></SUP>Working with Instruments</H1>
+
+<P>When a collection object is created and loaded from a collection file or resource, it is not bound to any specific port. You can download different instruments to different ports or download a single instrument to multiple ports.</P>
+
+<P>You can retrieve the patch number and name of all the available instruments by using the <A HREF="_dx_idirectmusiccollection8_enuminstrument_dxaudio.htm"><B>IDirectMusicCollection8::EnumInstrument</B></A> method.</P>
+
+<P>The following code example enumerates all instruments in a collection and displays their names and patch numbers:</P>
+
+<PRE class=syntax><CODE>void myListInstruments(
+    IDirectMusicCollection8 *pCollection)
+ 
+{
+  HRESULT hr = S_OK;
+  DWORD dwPatch;
+  WCHAR wszName[MAX_PATH];
+  DWORD dwIndex;
+  for (dwIndex = 0; hr == S_OK; dwIndex++)
+  {
+    hr = pCollection-&gt;EnumInstrument(
+      dwIndex, &amp;dwPatch, wszName, MAX_PATH);
+    if (hr == S_OK)
+    {
+     printf("Patch %lx is %S\n",dwPatch,wszName);
+    }
+  }
+}
+</CODE></PRE>
+
+<P>Obtain a pointer to a specific instrument by passing its patch number to the <A HREF="_dx_idirectmusiccollection8_getinstrument_dxaudio.htm"><B>IDirectMusicCollection8::GetInstrument</B></A> method.</P>
+
+<P>After obtaining an instrument, you can change its patch number by using the <A HREF="_dx_idirectmusicinstrument8_setpatch_dxaudio.htm"><B>IDirectMusicInstrument8::SetPatch</B></A> method. </P>
+
+<P>To download a single instrument to a port, pass an <A HREF="_dx_idirectmusicinstrument8_dxaudio.htm"><B>IDirectMusicInstrument8</B></A> interface pointer to the <A HREF="_dx_idirectmusicport8_downloadinstrument_dxaudio.htm"><B>IDirectMusicPort8::DownloadInstrument</B></A> or <A HREF="_dx_idirectmusicperformance8_downloadinstrument_dxaudio.htm"><B>IDirectMusicPerformance8::DownloadInstrument</B></A> method. This call makes the <nobr><a ID="PopUp" HREF="#directxaudio:downloadable_sounds__dls_" CLASS="PopLink"><U>DLS</U></a></nobr> data available on the port; it does not associate the instrument with any particular performance or audiopath.</P>
+
+<P>To save memory, only waves and <nobr><a ID="PopUp" HREF="#directxaudio:articulation" CLASS="PopLink"><U>articulation</U></a></nobr> required for given ranges of notes are downloaded. For example, for a bassoon you might specify that only data for the note range from low C through middle B is to be downloaded. Data for regions falling entirely outside that range is not downloaded.</P>
+
+<P>The following code example, given a collection, a patch number, a port, and a range of notes, retrieves the instrument from the collection and downloads it. It sets up an array of one <A HREF="_dx_dmus_noterange_dxaudio.htm"><B>DMUS_NOTERANGE</B></A> structure and passes this to the <B>IDirectMusicPort8::DownloadInstrument</B> method. Typically, only a single range of notes is specified, but it is possible to specify multiple ranges. If you pass NULL instead of an array, the data for all regions is downloaded.</P>
+
+<PRE class=syntax><CODE>HRESULT myDownload(
+  IDirectMusicCollection8 *pCollection,  // DLS collection
+  IDirectMusicPort8 *pPort,      // Destination port
+  IDirectMusicDownloadedInstrument8 **ppDLInstrument, 
+  DWORD dwPatch,          // Requested instrument
+  DWORD dwLowNote,        // Low note of range
+  DWORD dwHighNote)         // High note of range
+ 
+{
+  HRESULT hr;
+  IDirectMusicInstrument8* pInstrument;
+  hr = pCollection-&gt;GetInstrument(dwPatch, &amp;pInstrument);
+  if (SUCCEEDED(hr))
+  {
+    DMUS_NOTERANGE NoteRange[1];   // Optional note range
+    NoteRange[0].dwLowNote = dwLowNote;
+    NoteRange[0].dwHighNote = dwHighNote;
+    hr = pPort-&gt;DownloadInstrument(pInstrument, 
+      ppDLInstrument, 
+      NoteRange, // Array of ranges
+      1);    // Number of elements in the array
+    pInstrument-&gt;Release();
+  }
+  return hr;
+}
+</CODE></PRE>
+
+<P>The <B>DownloadInstrument</B> method returns a pointer to the <A HREF="_dx_idirectmusicdownloadedinstrument8_dxaudio.htm"><B>IDirectMusicDownloadedInstrument8</B></A> interface. This pointer has just one purpose: to identify the instrument in a subsequent call to the <A HREF="_dx_idirectmusicport8_unloadinstrument_dxaudio.htm"><B>IDirectMusicPort8::UnloadInstrument</B></A> method, which unloads the instance of the instrument on a particular port. </P>
+
+<P>The following function downloads an instrument and then unloads it, which is not useful except to illustrate how the <B>IDirectMusicDownloadedInstrument8</B> pointer can be used:</P>
+
+<PRE class=syntax><CODE>HRESULT myFickleDownload(
+    IDirectMusicInstrument8* pInstrument,
+    IDirectMusicPort8 *pPort,
+    DWORD dwPatch)
+ 
+{
+  HRESULT hr;
+  IDirectMusicDownloadedInstrument * pDLInstrument;
+  hr = pPort-&gt;DownloadInstrument(
+    pInstrument, &amp;pDLInstrument, 
+    NULL, 0);
+  if (SUCCEEDED(hr))
+  {
+    pPort-&gt;UnloadInstrument(pDLInstrument);
+    pDLInstrument-&gt;Release();
+  }
+  return hr;
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseRenderer::SendNotifyWindow</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbaserenderersendnotifywindow"></A><SUP></SUP>CBaseRenderer::SendNotifyWindow</H3>
+
+<P>The <B>SendNotifyWindow</B> method notifies the upstream filter of the video window handle. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>void SendNotifyWindow(
+</B>    <B>IPin</B> <I>*pPin</I><B>,</B>
+    <B>HWND</B> <I>hwnd</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pPin</I></P>
+
+<P class=indent>Pointer to the <A HREF="ipininterface.htm"><B>IPin</B></A> interface of the upstream filter's output pin.</P>
+
+<P class=dt><I>hwnd</I></P>
+
+<P class=indent>Handle to the video window, or NULL.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>No return value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the output pin of the upstream filter supports the <A HREF="imediaeventsinkinterface.htm"><B>IMediaEventSink</B></A> interface, this method sends it the <A HREF="ec_notify_window.htm">EC_NOTIFY_WINDOW</A> event code along with the window handle.</P>
+
+<P>Video renderers can override their <A HREF="cbaserenderercompleteconnect.htm"><B>CBaseRenderer::CompleteConnect</B></A> methods to call this method. It provides a mechanism for informing the upstream filter of the window handle. If you do this, override the <A HREF="cbaserendererbreakconnect.htm"><B>CBaseRenderer::BreakConnect</B></A> method as well, and call <B>SendNotifyWindow</B> with a NULL handle.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

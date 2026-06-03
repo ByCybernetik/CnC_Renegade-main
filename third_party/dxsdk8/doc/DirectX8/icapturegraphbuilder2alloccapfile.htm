@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICaptureGraphBuilder2::AllocCapFile</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icapturegraphbuilder2alloccapfile"></A><SUP></SUP>ICaptureGraphBuilder2::AllocCapFile</H3>
+
+<P>The <B>AllocCapFile</B> method preallocates a capture file to a specified size. For best results, always capture to a defragmented, preallocated capture file that is larger than the size of the capture data.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT AllocCapFile(
+</B>  <B>LPCOLESTR</B> <I>lpwstr</I><B>,</B>
+  <B>DWORDLONG</B> <I>dwlSize</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>lpwstr</I></P>
+
+<P class=indent>[in] Pointer to a wide-character string that contains the name of the file to create or resize.</P>
+
+<P class=dt><I>dwlSize</I></P>
+
+<P class=indent>[in] Size of the file to allocate, in bytes.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns S_OK if successful. Otherwise, returns an <B>HRESULT</B> value indicating the cause of the error.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method fails if the file is read-only.</P>
+
+<P>It is best to allocate as much space as possible&#0151;ideally, more than needed. However, this can result in a very large file that contains relatively little data. For example, a 1-gigabyte (GB) capture file might contain a few megabytes of captured video. Use the <A HREF="icapturegraphbuilder2copycapturefile.htm"><B>ICaptureGraphBuilder2::CopyCaptureFile</B></A> method to copy the data into a new file. That method copies only the data and ignores the empty portion of the original file.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The <B>AllocCapFile</B> method takes longer on Microsoft® Windows NT® 4.<I>x</I> or Microsoft® Windows® 2000 than it does on other Windows platforms, because the method must write over the entire preallocated file. However, it is still recommended that you use this method, because it results in better capture performance.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="icapturegraphbuilder2interface.htm"><B>ICaptureGraphBuilder2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

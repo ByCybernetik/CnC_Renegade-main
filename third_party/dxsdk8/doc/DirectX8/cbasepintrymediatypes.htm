@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBasePin::TryMediaTypes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasepintrymediatypes"></A><SUP></SUP>CBasePin::TryMediaTypes</H3>
+
+<P>Given a list of media types, the <B>TryMediaTypes</B> method tries to complete a connection using one of those types.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT TryMediaTypes</B>(
+    <B>IPin</B> *<I>pReceivePin</I><B>,</B>
+    <B>const CMediaType</B> <I>*pmt</I>,
+    <B>IEnumMediaTypes</B> <I>*pEnum</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pReceivePin </I></P>
+
+<P class=indent>Pointer to the receiving pin's <A HREF="ipininterface.htm"><B>IPin</B></A> interface. </P>
+
+<P class=dt><I>pmt </I></P>
+
+<P class=indent>Pointer to a <A HREF="cmediatypeclass.htm"><B>CMediaType</B></A> object that limits the possible media types, or NULL. </P>
+
+<P class=dt><I>pEnum </I></P>
+
+<P class=indent>Pointer to an <A HREF="ienummediatypesinterface.htm"><B>IEnumMediaTypes</B></A> interface, used to enumerate the list of media types.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_NO_ACCEPTABLE_TYPES</TD>
+<TD width=51%>Did not find an acceptable media type.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>For each media type returned by the <B>IEnumMediaTypes</B> interface, this method attempts a connection by calling the <A HREF="cbasepinattemptconnection.htm"><B>CBasePin::AttemptConnection</B></A> method.</P>
+
+<P>If the <I>pmt</I> parameter is non-NULL, the pin skips media types that do not match this type. The <I>pmt</I> parameter can specify a partial media type. A partial media type has a value of GUID_NULL for either the major type, the subtype, or the format. The GUID_NULL value matches any type, similar to a "wildcard" value. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasepinclass.htm"><B>CBasePin</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

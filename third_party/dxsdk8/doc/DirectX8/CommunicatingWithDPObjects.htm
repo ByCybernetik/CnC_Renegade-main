@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Communicating with DirectPlay Objects</TITLE>
+<META NAME="MS-HAID" CONTENT="communicating_with_directplay_objects_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="introduction to DirectPlay">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="communicating_with_directplay_objects_dplay"></A>Communicating with DirectPlay Objects</H2>
+
+<P>Microsoft&reg; DirectPlay&reg; essentially consists of a collection of COM objects. Each object exposes one or more interfaces that enable you to control various aspects of DirectPlay. For instance, the DirectPlay peer object (CLSID_DirectPlay8Peer) is used to manage peer-to-peer games.</P>
+
+<devlang value="cpp">
+<P>You communicate with a DirectPlay object by calling the methods exposed by its interfaces. For instance, to send some data to another user in a peer-to-peer game, you would send a message by calling the <A HREF="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_sendto.htm"><B>IDirectPlay8Peer::SendTo</B></A> method. DirectPlay then takes care of getting the message to its target.</P>
+</devlang>
+
+ 
+
+<devlang value="cpp">
+<P>DirectPlay communicates with your application through one or more <I>callback functions</I>. These functions are similar in principle to the familiar Window procedure. Your application implements the callback function and passes a pointer to the function to DirectPlay during initialization. When DirectPlay needs to communicate with your application, it calls the callback function and passes in two key items of information:</P>
+
+<UL>
+	<LI>A message ID that identifies the message type</LI>
+
+	<LI>A pointer to a block of data, typically a structure, that provides any needed details.</LI>
+</UL>
+
+<P>For instance, when the message sent in the above example arrives at its target, the target application's callback function will receive a message with a DPNMSGID_RECEIVE message id, indicating that a message has arrived from another user. The accompanying structure contains the data.</P>
+
+<P>Because much of DirectPlay messaging is multithreaded, it is critical that callback functions be properly implemented.</P>
+</devlang>
+
+ 
+</BODY>
+</HTML>
+
+
+
+

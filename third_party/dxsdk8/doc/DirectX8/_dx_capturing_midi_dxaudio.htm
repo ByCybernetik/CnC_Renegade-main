@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Capturing MIDI</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_capturing_midi_dxaudio"></A><SUP></SUP>Capturing MIDI</H1>
+
+<P>To capture MIDI messages from a device such as a keyboard, create a port for the capture device and use its <A HREF="_dx_idirectmusicport8_setreadnotificationhandle_dxaudio.htm"><B>IDirectMusicPort8::SetReadNotificationHandle</B></A> method to cause an event to be signaled whenever messages are available to be read. In response to the event, call the <A HREF="_dx_idirectmusicport8_read_dxaudio.htm"><B>IDirectMusicPort8::Read</B></A> method repeatedly to place pending events into a buffer, until S_FALSE is returned. Each time <B>Read</B> is called, as many events are put into the buffer as are available, or as fit into the buffer. If at least one event was put into the buffer, S_OK is returned.</P>
+
+<P>To retrieve events from the buffer, call the <A HREF="_dx_idirectmusicbuffer8_getnextevent_dxaudio.htm"><B>IDirectMusicBuffer8::GetNextEvent</B></A> method. Each call retrieves a single event, until no more are available, at which point S_FALSE is returned.</P>
+
+<P>The following code fragment illustrates this process. Assume that <I>hEvent</I> was created with <B>CreateEvent</B> and given to the capture port <I>pPort</I> by a call to <B>SetReadNotificationHandle</B>. Assume also that <I>pBuffer</I> was initialized by <B>IDirectMusic8::CreateMusicBuffer</B>.</P>
+
+<PRE class=syntax><CODE>REFERENCE_TIME rt;
+DWORD    dwGroup;
+DWORD    cb;
+BYTE    *pb;
+ 
+DWORD dw = WaitForMultipleObjects(1, hEvent, FALSE, INFINITE);
+for (;;)
+{
+  hr = pPort-&gt;Read(pBuffer);
+  if (hr == S_FALSE)
+  {
+    break;  // No more messages to read into the buffer.
+  }
+  pBuffer-&gt;ResetReadPtr();
+  for (;;)
+  {
+    hr = pBuffer-&gt;GetNextEvent(&amp;rt, &amp;dwGroup, &amp;cb, &amp;pb);
+    if (hr == S_OK)
+    {
+      // pb points to the data structure for the message, and
+      // you can do anything that you want with it.
+    }
+    else if (hr == S_FALSE)
+    {
+      break;  // No more messages in the buffer.
+    }
+  }  // Done with the buffer.
+}  // Done reading pending events.
+</CODE></PRE>
+
+<P>If you don't wish to intercept messages, but simply want to send them from one port to another, you can use the <A HREF="_dx_idirectmusicthru8_dxaudio.htm"><B>IDirectMusicThru8</B></A> interface. See <A HREF="_dx_idirectmusicthru8_thruchannel_dxaudio.htm"><B>IDirectMusicThru8::ThruChannel</B></A> for details.</P>
+
+</BODY>
+</HTML>

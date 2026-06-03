@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using the Default UI (Visual Basic)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="usingthedefaultui"></A><SUP></SUP>Using the Default UI (Visual Basic)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>Microsoft TV Technologies provides a default UI for conditional access. This UI is not recommended for production code, but is useful for rapid prototyping or for testing new policies and tolls. The UI consists of two objects:
+
+<UL type=disc>
+	<LI>A dialog box that is displayed if a policy denies a tune request.</LI>
+
+	<LI>A custom tree view control, <A HREF="caresdenialtreeobject.htm"><B>CAResDenialTree</B></A>, that shows the status of various conditional access objects.</LI>
+</UL>
+
+<P>The dialog box contains the <B>CAResDenialTree</B> control, but an application can also place this control in its own form.</P>
+
+<P>To display the dialog box automatically, set the <A HREF="camanagerusedefaultui.htm"><B>CAManager.UseDefaultUI</B></A> property to 1. The dialog box has controls for selecting and paying tolls. It also catches relevant events and updates itself.</P>
+
+<P>To use the <B>CAResDenialTree</B> control, add it to your project's Toolbox:
+
+<OL>
+	<LI>From the <B>Project</B> menu, choose <B>Components</B>.</LI>
+
+	<LI>In the <B>Components</B> dialog box, click the <B>Controls</B> tab.</LI>
+
+	<LI>Select Microsoft TV CA Type Library, then click <B>OK</B>. Visual Basic adds a button to the Toolbox. </LI>
+</OL>
+
+<P>Then draw the control onto your form. In your code, do the following:
+
+<OL>
+	<LI>Set the <A HREF="caresdenialtreedisplayfields.htm"><B>CAResDenialTree.DisplayFields</B></A> property. This property specifies which CA objects are displayed in the control. The standard setting includes everything except policies. For details, see <A HREF="cauidisplayfieldsconstants.htm"><B>CAUIDisplayFields</B> Constants</A>.</LI>
+
+	<LI>Set the <A HREF="caresdenialtreecamanager.htm"><B>CAResDenialTree.CAManager</B></A> property equal to the <B>CAManager</B> object. This step binds the control to the <B>CAManager</B>, so that it can receive events and update itself.</LI>
+</OL>
+
+<P>The following code illustrates these steps:</P>
+
+<PRE class=syntax><CODE>CAResDenialTree1.DisplayFields = 9  ' Show the request and the paid tolls.
+CAResDenialTree1.CAManager = mCAManager ' Bind the tree to the CAManager.
+</CODE></PRE>
+
+<P>The tree control enables the user to select tolls, but does not provide a way to pay them. Your application will need to catch <A HREF="tollstatechanged.htm"><B>TollStateChanged</B></A> events and call <A HREF="cadenialspayselectedtolls.htm"><B>CADenials.PaySelectedTolls</B></A>. For more information, see <A HREF="selectingandpayingtolls.htm">Selecting and Paying Tolls (Visual Basic)</A>.</P>
+
+</BODY>
+</HTML>

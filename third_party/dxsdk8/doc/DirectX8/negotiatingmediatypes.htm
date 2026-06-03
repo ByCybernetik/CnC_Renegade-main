@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Negotiating Media Types</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="negotiatingmediatypes"></A><SUP></SUP>Negotiating Media Types</H3>
+
+<P>When the Filter Graph Manager calls the <A HREF="ipinconnect.htm"><B>IPin::Connect</B></A> method, it has several options for specifying a media type:
+
+<UL type=disc>
+	<LI><B>Complete type:</B> If the media type is fully specified, the pins attempt to connect with that type. If they cannot, the connection attempt fails.</LI>
+
+	<LI><B>Partial media type:</B> A media type is <I>partial</I> if the major type, subtype, or format type is GUID_NULL. The value GUID_NULL acts as a "wildcard," indicating that any value is acceptable. The pins negotiate a type that is consistent with the partial type.</LI>
+
+	<LI><B>No media type:</B> If the Filter Graph Manager passes a NULL pointer, the pins can agree to any media type that is acceptable to both pins.</LI>
+</UL>
+
+<P>If the pins do connect, the connection always has a complete media type. The purpose of the media type given by the Filter Graph Manager is to limit the possible connection types.</P>
+
+<P>During the negotiation process, the output pin proposes a media type by calling the input pin's <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A> method. The input pin can accept or reject the proposed type. This process repeats until either the input pin accepts a type, or the output pin runs out of types and the connection fails.</P>
+
+<P>How an output pin selects media types to propose depends on the implementation. In the DirectShow base classes, the output pin calls <A HREF="ipinenummediatypes.htm"><B>IPin::EnumMediaTypes</B></A> on the input pin. This method returns an enumerator that enumerates the input pin's preferred media types. Failing that, the output pin enumerates its own preferred types.</P>
+
+</BODY>
+</HTML>

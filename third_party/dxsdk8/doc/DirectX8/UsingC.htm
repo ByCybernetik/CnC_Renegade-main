@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using C to Access COM Objects</TITLE>
+<META NAME="MS-HAID" CONTENT="using_c_to_access_com_objects_dxintro"></META>
+<META NAME="MS-HKWD" CONTENT="Programming with CPP">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<devlang value="cpp">
+<H3><A NAME="using_c_to_access_com_objects_dxintro"></A>Using C to Access COM Objects</H3>
+
+<P>Although C++ is the most commonly used language for COM programming, you can also access COM objects using C. Doing so is relatively straightforward, but requires a somewhat more complex syntax.
+
+<UL>
+	<LI>All methods have an additional parameter added to the beginning of the parameter list. This parameter must be set to the interface pointer.</LI>
+
+	<LI>You must explicitly reference the object's <I>vtable</I>.</LI>
+</UL>
+
+<P>Every COM object has a vtable that contains a list of pointers to methods that the object exposes. An interface pointer points to the appropriate location in the vtable, which in turn contains a pointer to the particular method you are calling. The vtable is not mentioned elsewhere in this documentation because with C++, the vtable is essentially invisible. However, if you wish to call COM methods with C, you must include an additional level of indirection that explicitly references the vtable.</P>
+
+<P>The following code fragment illustrates how to call the <A HREF="../../../Play/CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_initialize.htm"><B>IDirectPlay8Peer::Initialize</B></A> method with the C++ calling convention.</P>
+
+<PRE>g_pDP-&gt;Initialize( NULL, DirectPlayMessageHandler, 0 );
+</PRE>
+
+<P>To make the same method call from C, use the following syntax. The conventional name for the vtable pointer is lpVtbl.</P>
+
+<PRE>g_pDP-&gt;lpVtbl-&gt;Initialize(g_pDP,NULL, DirectPlayMessageHandler, 0);
+</PRE>
+
+<P>Some components have macros defined in their header files that resolve to the correct calling convention. See <A HREF="UsingMacros.htm">Using Macros to Call DirectX COM Methods</A> for details.</P>
+</devlang>
+
+</BODY>
+</HTML>

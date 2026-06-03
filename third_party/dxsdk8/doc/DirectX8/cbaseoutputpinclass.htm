@@ -1,0 +1,165 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseOutputPin Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbaseoutputpinclass"></A><SUP></SUP>CBaseOutputPin Class</H3>
+
+<P><IMG SRC="filter06.gif" ALT="CBaseOutputPin Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CBaseOutputPin</B> class is an abstract base class that implements an output pin. </P>
+
+<P>This class derives from <A HREF="cbasepinclass.htm"><B>CBasePin</B></A>. It differs from <B>CBasePin</B> in the following respects:
+
+<UL type=disc>
+	<LI>It connects only to input pins that support the <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A> interface.</LI>
+
+	<LI>It supports local memory transport through the <A HREF="imemallocatorinterface.htm"><B>IMemAllocator</B></A> interface.</LI>
+
+	<LI>It rejects end-of-stream, flush, and new-segment notifications. (These should not be sent to an output pin.)</LI>
+
+	<LI>It provides methods for delivering samples downstream.</LI>
+</UL>
+
+<P>When the pin connects, it requests a memory allocator from the input pin. Failing that, it creates a new allocator object. The output pin is responsible for setting the allocator properties. It does this through the pure virtual method <A HREF="cbaseoutputpindecidebuffersize.htm"><B>CBaseOutputPin::DecideBufferSize</B></A>. Override this method in your derived class. If the input pin has any buffer requirements, they are passed to the <B>DecideBufferSize</B> method.</P>
+
+<P>Call the <A HREF="cbaseoutputpingetdeliverybuffer.htm"><B>CBaseOutputPin::GetDeliveryBuffer</B></A> method to obtain an empty media sample. Call the <A HREF="cbaseoutputpindeliver.htm"><B>CBaseOutputPin::Deliver</B></A> method to deliver samples downstream.</P>
+
+<P>Your derived class must override the pure virtual <A HREF="cbasepincheckmediatype.htm"><B>CBasePin::CheckMediaType</B></A> method to validate the media type during pin connections.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Amfilter.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpinm_pallocator.htm"><B>m_pAllocator</B></A></TD>
+<TD width=50%>Pointer to the memory allocator.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpinm_pinputpin.htm"><B>m_pInputPin</B></A></TD>
+<TD width=50%>Pointer to the input pin connected to this pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><A HREF="#cbaseoutputpinclass"><B>CBaseOutputPin</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpindecideallocator.htm"><B>DecideAllocator</B></A></TD>
+<TD width=50%>Selects a memory allocator. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpingetdeliverybuffer.htm"><B>GetDeliveryBuffer</B></A></TD>
+<TD width=50%>Retrieves a media sample that contains an empty buffer. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpindeliver.htm"><B>Deliver</B></A></TD>
+<TD width=50%>Delivers a media sample to the connected input pin. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpininitallocator.htm"><B>InitAllocator</B></A></TD>
+<TD width=50%>Creates a memory allocator. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpincheckconnect.htm"><B>CheckConnect</B></A></TD>
+<TD width=50%>Determines whether a pin connection is suitable.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpinbreakconnect.htm"><B>BreakConnect</B></A></TD>
+<TD width=50%>Releases the pin from a connection.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpinactive.htm"><B>Active</B></A></TD>
+<TD width=50%>Notifies the pin that the filter is now active.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpininactive.htm"><B>Inactive</B></A></TD>
+<TD width=50%>Notifies the pin that the filter is no longer active.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpindeliverendofstream.htm"><B>DeliverEndOfStream</B></A></TD>
+<TD width=50%>Delivers an end-of-stream notification to the connected input pin. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpindeliverbeginflush.htm"><B>DeliverBeginFlush</B></A></TD>
+<TD width=50%>Requests the connected input pin to begin a flush operation. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpindeliverendflush.htm"><B>DeliverEndFlush</B></A></TD>
+<TD width=50%>Requests the connected input pin to end a flush operation. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpindelivernewsegment.htm"><B>DeliverNewSegment</B></A></TD>
+<TD width=50%>Delivers a new-segment notification to the connected input pin. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Pure Virtual Methods</B></TD>
+<TD width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpindecidebuffersize.htm"><B>DecideBufferSize</B></A></TD>
+<TD width=50%>Sets the buffer requirements.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IPin Methods</B></TD>
+<TD width=50%>&nbsp;</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpinbeginflush.htm"><B>BeginFlush</B></A></TD>
+<TD width=50%>Begins a flush operation.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpinendflush.htm"><B>EndFlush</B></A></TD>
+<TD width=50%>Ends a flush operation.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbaseoutputpinendofstream.htm"><B>EndOfStream</B></A></TD>
+<TD width=50%>Notifies the pin that no additional data is expected.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

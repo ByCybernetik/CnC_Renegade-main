@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>MultiTexture Shader</TITLE>
+<META NAME="MS-HAID" CONTENT="multitexture_shader_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="multitexture_shader_graphics"></A>MultiTexture Shader</H4>
+
+<P>This topic shows the steps necessary to initialize and use a simple vertex shader that uses a position and multiple texture coordinates for multiple textures.</P>
+
+<devlang value="cpp">
+<P>The first step is to declare the structures that holds the position and color as shown in the code example below.</P>
+
+<PRE>struct XYZBuffer
+{
+    float x, y, z;
+};
+
+struct Tex0Buffer
+{
+    float tu, tv;
+};
+
+struct Tex1Buffer
+{
+    float tu2, tv2;
+};
+</PRE>
+
+<P>The next step is to create a vertex shader declaration as shown in the code below.</P>
+
+<PRE>DWORD decl[] =
+{
+    D3DVSD_STREAM( 0 ),
+    D3DVSD_REG( D3DVSDE_POSITION, D3DVSDT_FLOAT3 ),
+    D3DVSD_STREAM( 1 ),
+    D3DVSD_REG( D3DVSDE_TEXCOORD0, D3DVSDT_FLOAT2 ),
+    D3DVSD_STREAM( 2 ),
+    D3DVSD_REG( D3DVSDE_TEXCOORD1, D3DVSDT_FLOAT2 ),
+    D3DVSD_END()
+};
+</PRE>
+
+<P>The next step is to call the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvertexshader.htm"><B>IDirect3DDevice8::CreateVertexShader</B></A> method to create the vertex shader.</P>
+
+<PRE>g_d3dDevice-&gt;CreateVertexShader( decl, NULL, &amp;vShader, 0);
+</PRE>
+
+<P>Passing NULL to the second parameter of <B>CreateVertexShader</B> tells Direct3D that this vertex shader will use a fixed function pipeline.</P>
+
+<P>After creating the vertex buffer and vertex shader, they are ready to use. The code example below shows how to set the vertex shader, set the stream source, and then draw a triangle list that uses the new vertex shader.</P>
+
+<PRE>g_d3dDevice-&gt;SetVertexShader( vShader );
+g_d3dDevice-&gt;SetStreamSource( 0, xyzbuf, sizeof(XYZBuffer) );
+g_d3dDevice-&gt;SetStreamSource( 1, tex0buf, sizeof(Tex0Buffer) );
+g_d3dDevice-&gt;SetStreamSource( 2, tex1buf, sizeof(Tex1Buffer) );
+g_d3dDevice-&gt;SetIndices( pIB, 0 );
+g_d3dDevice-&gt;DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, max - min + 1, 0, count / 3 );
+</PRE>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

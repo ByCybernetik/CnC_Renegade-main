@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IGraphConfig::PushThroughData</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="igraphconfigpushthroughdata"></A><SUP></SUP>IGraphConfig::PushThroughData</H3>
+
+<P>The <B>PushThroughData</B> method pushes data through the filter graph to the specified pin.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT PushThroughData(
+</B>  <B>IPin</B> <B>*</B><I>pOutputPin</I><B>,</B>
+  <B>IPinConnection</B> <B>*</B><I>pConnection</I><B>,</B>
+  <B>HANDLE</B> <I>hEventAbort</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pOutputPin</I></P>
+
+<P class=indent>[in] Pointer to an output pin in the filter graph.</P>
+
+<P class=dt><I>pConnection</I></P>
+
+<P class=indent>[in] Pointer to an input pin in the filter graph, or NULL.</P>
+
+<P class=dt><I>hEventAbort</I></P>
+
+<P class=indent>[in] Handle to an event. If the caller is a filter calling on one of its data processing threads, this parameter should be a handle to an event that will be signaled when the filter is put into a stopped state. Otherwise, this parameter can be NULL. For more information, see Remarks.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful. Otherwise, returns an error code that may be one of the following values, or others not listed.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_OUTOFMEMORY</TD>
+<TD width=51%>Failed to allocate necessary memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_NOT_FOUND</TD>
+<TD width=51%>Could not find a candidate input pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>VFW_E_STATE_CHANGED</TD>
+<TD width=51%>Filter state changed during the operation.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method pushes through any pending data, from a specified output pin down to a specified input pin. Optionally, you can leave the input pin unspecified and let the method search the filter graph for the best candidate. Do not call this method from the thread that is pushing data.</P>
+
+<P>If a filter calls this method on one of its own data processing threads, it creates the potential for a deadlock. The method obtains a lock on the filter graph, which can block the filter from stopping on receiving a call to <A HREF="imediafilterstop.htm"><B>IMediaFilter::Stop</B></A>. To prevent this situation, the method takes a handle to an event object provided by the filter. The filter should signal the event if it receives a call to its <B>Stop</B> method. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="igraphconfiginterface.htm"><B>IGraphConfig</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

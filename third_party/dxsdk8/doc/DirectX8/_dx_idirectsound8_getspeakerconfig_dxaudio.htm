@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectSound8::GetSpeakerConfig</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectsound8_getspeakerconfig_dxaudio"></A><SUP></SUP>IDirectSound8::GetSpeakerConfig</H3>
+
+<P>The <B>GetSpeakerConfig </B>method retrieves the speaker configuration.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetSpeakerConfig(
+  LPDWORD</B><I> pdwSpeakerConfig </I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pdwSpeakerConfig</I></P>
+
+<P class=indent>Address of the speaker configuration for this <B>DirectSound</B> object. The speaker configuration is specified with one of the values shown in the following table.</P>
+
+<P>&nbsp;</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_5POINT1 </TD>
+<TD width=50%>The audio is played through a speaker arrangement of five surround speakers with a subwoofer.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_DIRECTOUT</TD>
+<TD width=50%>The audio is passed through directly, without being configured for speakers.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_HEADPHONE </TD>
+<TD width=50%>The audio is played through headphones. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_MONO </TD>
+<TD width=50%>The audio is played through a single speaker. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_QUAD </TD>
+<TD width=50%>The audio is played through quadraphonic speakers. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_STEREO </TD>
+<TD width=50%>The audio is played through stereo speakers (default value). </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_SURROUND </TD>
+<TD width=50%>The audio is played through surround speakers. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_7POINT1</TD>
+<TD width=50%>The audio is played through a speaker arrangement of seven surround speakers with a subwoofer.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent>DSSPEAKER_STEREO can be combined with one of the values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_GEOMETRY_WIDE </TD>
+<TD width=50%>The speakers are directed over an arc of 20 degrees.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_GEOMETRY_NARROW </TD>
+<TD width=50%>The speakers are directed over an arc of 10 degrees.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_GEOMETRY_MIN</TD>
+<TD width=50%>The speakers are directed over an arc of 5 degrees.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSSPEAKER_GEOMETRY_MAX</TD>
+<TD width=50%>The speakers are directed over an arc of 180 degrees.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is DS_OK.</P>
+
+<P>If the method fails, the return value may be one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidparam_dxaudio">DSERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_uninitialized_dxaudio">DSERR_UNINITIALIZED</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The value returned at <I>pdwSpeakerConfig</I> can be a packed <B>DWORD</B> containing both configuration and geometry information. Use the <B>DSSPEAKER_CONFIG</B> and <B>DSSPEAKER_GEOMETRY</B> macros to unpack the <B>DWORD</B>, as in the following example:</P>
+
+<PRE class=syntax><CODE>if (DSSPEAKER_CONFIG(dwSpeakerConfig) == DSSPEAKER_STEREO)
+  {
+  if (DSSPEAKER_GEOMETRY(dwSpeakerConfig) ==
+        DSSPEAKER_GEOMETRY_WIDE)
+   {...}
+  }
+</CODE></PRE>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectsound8_dxaudio.htm"><B>IDirectSound8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsound8_setspeakerconfig_dxaudio.htm"><B>IDirectSound8::SetSpeakerConfig</B></A></LI>
+
+	<LI><A HREF="_dx_speaker_configuration_dxaudio.htm">Speaker Configuration</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

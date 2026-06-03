@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Wave Track List</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_wave_track_list_dxaudio"></A><SUP></SUP>Wave Track List</H3>
+
+<P>The following notation shows the organization of a chunk containing data for a wave track:</P>
+
+<PRE class=syntax><CODE>&lt;wavt-list&gt; -&gt; LIST ( 'wavt'
+  &lt;wath-ck&gt;  // Wave track header
+  &lt;wavp-list&gt;... // Wave parts 
+  }
+</CODE></PRE>
+
+<P class=blue><B>&lt;wath-ck&gt;</B></P>
+
+<P>This chunk contains header information for a wave. It is followed by an array of lists describing wave parts:</P>
+
+<PRE class=syntax><CODE>&lt;wath-ck&gt; -&gt; wath( &lt;<A HREF="_dx_dmus_io_wave_track_header_dxaudio.htm">DMUS_IO_WAVE_TRACK_HEADER</A>&gt; )
+</CODE></PRE>
+
+<P class=blue><B>&lt;wavp-list&gt;</B></P>
+
+<PRE class=syntax><CODE>&lt;wavp-list&gt; -&gt; LIST ( 'wavp'
+  &lt;waph-ck&gt;   // Wave part header
+  &lt;wavi-list&gt;   // Wave items
+  )
+</CODE></PRE>
+
+<P>The wave part list begins with a header.</P>
+
+<PRE class=syntax><CODE>&lt;waph-ck&gt; -&gt; 'waph' ( &lt;<A HREF="_dx_dmus_io_wave_part_header_dxaudio.htm">DMUS_IO_WAVE_PART_HEADER</A>&gt; )
+ </CODE></PRE>
+
+<P>The second part of the wave part list is an array of wave items:</P>
+
+<PRE class=syntax><CODE>&lt;wavi-list&gt; -&gt; LIST( 'wavi'
+  &lt;wave-list&gt;...  
+  )
+</CODE></PRE>
+
+<P>Each wave item is described in a list chunk as follows:</P>
+
+<PRE class=syntax><CODE>&lt;wave-list&gt; -&gt; LIST( 'wave'
+  &lt;waih-ck&gt;   // Wave item header.
+  &lt;DMRF-list&gt;   // Reference to wave object.
+  )
+</CODE></PRE>
+
+<P>The wave description begins with a header chunk:</P>
+
+<PRE class=syntax><CODE>&lt;waih-ck&gt; -&gt; ( &lt;<A HREF="_dx_dmus_io_wave_item_header_dxaudio.htm">DMUS_IO_WAVE_ITEM_HEADER</A>&gt; )
+</CODE></PRE>
+
+<P>For more information on &lt;DMRF-list&gt;, see <A HREF="_dx_reference_list_dxaudio.htm">Reference List</A>.</P>
+
+</BODY>
+</HTML>

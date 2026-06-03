@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 2: Creating the DirectInput Force-Feedback Device</TITLE>
+<META NAME="MS-HAID" CONTENT="step_2_creating_the_directinput_force_feedback_device_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_2_creating_the_directinput_force_feedback_device_dinput"></A>Step 2: Creating the DirectInput Force-Feedback Device</H3>
+
+<P>To have Microsoft® DirectInput® enumerate devices, create a callback function of the same type as <A HREF="../../CPP_Ref/Callback/dienumdevicescallback.htm"><B>DIEnumDevicesCallback</B></A>. In Step 1 you passed the address of this function to the <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A> method.</P>
+
+<P>DirectInput passes into the callback, as the first parameter, a pointer to a <A HREF="../../CPP_Ref/Structs/dideviceinstance.htm"><B>DIDEVICEINSTANCE</B></A> structure that tells you what you need to know about the device. The structure member of most interest in the example is <B>guidInstance</B>, the unique identifier for the particular piece of hardware on the user's system. You must pass this GUID to the <A HREF="../../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_createdevice.htm"><B>IDirectInput8::CreateDevice</B></A> method.</P>
+
+<P>The following code fragment is the first part of the callback, which extracts the GUID and creates the device object.</P>
+
+<PRE>BOOL CALLBACK DIEnumDevicesProc( LPCDIDEVICEINSTANCE lpddi, 
+                                 LPVOID pvRef )
+{
+    HRESULT hr;
+    GUID DeviceGuid = lpddi-&gt;guidInstance;
+ 
+    // Create game device.
+ 
+    hr = g_lpDI-&gt;CreateDevice(DeviceGuid, &amp;g_lpDIDevice, NULL); 
+ 
+    if (FAILED(hr))
+        // Continue enumerating until successful or finished
+        return DIENUM_CONTINUE;
+ </PRE>
+
+<P>The next steps of the callback function are similar to those for setting up any input device. Note that you need the exclusive cooperative level for any force-feedback device. </P>
+
+<PRE>    // Set cooperative level.
+    hr = g_lpDIDevice-&gt;SetCooperativeLevel(g_hwndMain,
+                                  DISCL_EXCLUSIVE | DISCL_FOREGROUND);
+    if (FAILED(hr))
+        return hr;
+ 
+    // set game data format
+    hr = g_lpDIDevice-&gt;SetDataFormat(&amp;c_dfDIJoystick);
+    if (FAILED(hr))
+        return hr;
+ </PRE>
+
+<P>Finally, you might want to turn off the device's autocenter feature. Autocenter is essentially a condition effect that uses the motors to simulate the springs in a standard joystick. It is a good idea to turn it off so that it does not interfere with other effects.</P>
+
+<PRE>    DIPROPDWORD DIPropAutoCenter;
+ 
+    DIPropAutoCenter.diph.dwSize       = sizeof(DIPropAutoCenter);
+    DIPropAutoCenter.diph.dwHeaderSize = sizeof(DIPROPHEADER);
+    DIPropAutoCenter.diph.dwObj        = 0;
+    DIPropAutoCenter.diph.dwHow        = DIPH_DEVICE;
+    DIPropAutoCenter.dwData            = DIPROPAUTOCENTER_OFF;
+ 
+    hr = g_lpDIDevice-&gt;SetProperty(DIPROP_AUTOCENTER, 
+                                   &amp;DIPropAutoCenter.diph);
+    if (FAILED(hr))
+    {
+        // Handle the failure as appropriate
+    }
+ 
+    return DIENUM_STOP;   // One is enough.
+}   // end DIEnumDevicesProc
+ </PRE>
+
+<P>Before using the device, you must acquire it. See <A HREF="../Tut3/Step5AccessToJoystick.htm">Step 5: Gaining Access to the Joystick</A> in <A HREF="../Tut3/Tutorial3UsingJoystick.htm">Tutorial 3: Using the Joystick</A> for an example of how to handle acquisition. Note that unlike other property changes, force-feedback effects can be downloaded to a device when it is in an acquired state.</P>
+
+<P>After you have created the DirectInput force-feedback device, go to <A HREF="Step3EnumeratingEffects.htm">Step 3: Enumerating Supported Effects</A>.</P>
+
+</BODY>
+</HTML>

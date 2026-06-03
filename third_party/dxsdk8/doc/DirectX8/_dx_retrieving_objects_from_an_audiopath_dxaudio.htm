@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Retrieving Objects from an Audiopath</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_retrieving_objects_from_an_audiopath_dxaudio"></A><SUP></SUP>Retrieving Objects from an Audiopath</H1>
+
+<P>It is often necessary to retrieve an interface to a particular object within the audiopath. Common reasons to do so include the following:
+
+<UL type=disc>
+	<LI>To manipulate the 3-D properties of sounds by obtaining an <A HREF="_dx_idirectsound3dbuffer8_dxaudio.htm"><B>IDirectSound3DBuffer8</B></A> interface.</LI>
+
+	<LI>To set global 3-D sound properties by obtaining an <A HREF="_dx_idirectsound3dlistener8_dxaudio.htm"><B>IDirectSound3DListener8</B></A> interface from the primary buffer.</LI>
+
+	<LI>To set effects on a secondary buffer by obtaining the <A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> interface.</LI>
+
+	<LI>To set effect parameters by obtaining an interface to a <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMO</U></a></nobr> such as <A HREF="_dx_idirectsoundfxi3dl2reverb8_dxaudio.htm"><B>IDirectSoundFXI3DL2Reverb8</B></A>.</LI>
+</UL>
+
+<P>Objects can be retrieved from an audiopath by calling <A HREF="_dx_idirectmusicsegmentstate8_getobjectinpath_dxaudio.htm"><B>IDirectMusicSegmentState8::GetObjectInPath</B></A> on the segment state that is playing on the audiopath. You can also call <A HREF="_dx_idirectmusicaudiopath8_getobjectinpath_dxaudio.htm"><B>IDirectMusicAudioPath8::GetObjectInPath</B></A> on the audiopath object itself. The following table gives information about the parameters to these two methods. </P>
+
+<TABLE border=0 cellpadding=5 cols=5 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=37%><B><I>dwStage</I></B></TD>
+<TD class=blue width=14%><B><I>guidObject</I></B></TD>
+<TD class=blue width=16%><B><I>dwPChannel<BR>
+</I>used?</B></TD>
+<TD class=blue width=14%><B><I>dwIndex<BR>
+</I>used?</B></TD>
+<TD class=blue width=19%><B><I>iidInterface<BR>
+</I>(typical)</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_AUDIOPATH (*) </TD>
+<TD width=14%>Ignored</TD>
+<TD width=16%>No</TD>
+<TD width=14%>No</TD>
+<TD width=19%>IID_IDirectMusicAudioPath8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_AUDIOPATH_GRAPH</TD>
+<TD width=14%>Ignored</TD>
+<TD width=16%>No</TD>
+<TD width=14%>No</TD>
+<TD width=19%>IID_IDirectMusicGraph8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_AUDIOPATH_TOOL </TD>
+<TD width=14%>Tool class ID or<BR>
+GUID_All_Objects to enumerate</TD>
+<TD width=16%>Yes</TD>
+<TD width=14%>Yes</TD>
+<TD width=19%>IID_IDirectMusicTool8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_BUFFER </TD>
+<TD width=14%>Ignored</TD>
+<TD width=16%>Yes</TD>
+<TD width=14%>No, identify by <I>dwBuffer</I></TD>
+<TD width=19%>IID_IDirectSoundBuffer8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_BUFFER_DMO </TD>
+<TD width=14%>DMO class ID, such as<BR>
+GUID_DSFX_STANDARD_GARGLE, or<BR>
+GUID_All_Objects to enumerate</TD>
+<TD width=16%>Yes</TD>
+<TD width=14%>Yes; index of DMO within buffer</TD>
+<TD width=19%>GUID for standard DMO interface,<BR>
+such as IID_IDirectSoundFXGargle(**)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_MIXIN_BUFFER </TD>
+<TD width=14%>Ignored</TD>
+<TD width=16%>No</TD>
+<TD width=14%>No, identify by <I>dwBuffer</I></TD>
+<TD width=19%>IID_IDirectSoundBuffer8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_MIXIN_BUFFER_DMO</TD>
+<TD width=14%>DMO class ID, such as<BR>
+GUID_DSFX_STANDARD_I3DL2REVERB, or<BR>
+GUID_All_Objects to enumerate</TD>
+<TD width=16%>No</TD>
+<TD width=14%>Yes; index of DMO within buffer</TD>
+<TD width=19%>GUID for standard DMO interface,<BR>
+such as IID_IDirectSoundFXI3DL2Reverb(**)</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_PERFORMANCE </TD>
+<TD width=14%>Ignored</TD>
+<TD width=16%>No</TD>
+<TD width=14%>No</TD>
+<TD width=19%>IID_IDirectMusicPerformance8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_PERFORMANCE_GRAPH</TD>
+<TD width=14%>Ignored</TD>
+<TD width=16%>No</TD>
+<TD width=14%>No</TD>
+<TD width=19%>IID_IDirectMusicGraph8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_PERFORMANCE_TOOL</TD>
+<TD width=14%>Tool class ID or<BR>
+GUID_All_Objects to enumerate</TD>
+<TD width=16%>Yes</TD>
+<TD width=14%>Yes</TD>
+<TD width=19%>IID_IDirectMusicTool8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_PORT </TD>
+<TD width=14%>Port class ID or<BR>
+GUID_All_Objects to enumerate</TD>
+<TD width=16%>Yes</TD>
+<TD width=14%>Yes</TD>
+<TD width=19%>IID_IDirectMusicPort</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_PRIMARY_BUFFER</TD>
+<TD width=14%>Ignored</TD>
+<TD width=16%>No</TD>
+<TD width=14%>No</TD>
+<TD width=19%>IID_IDirectSound3DListener8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_SEGMENT (*)</TD>
+<TD width=14%>Ignored</TD>
+<TD width=16%>No</TD>
+<TD width=14%>No</TD>
+<TD width=19%>IID_IDirectMusicSegment8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_SEGMENT_GRAPH (*)</TD>
+<TD width=14%>Ignored</TD>
+<TD width=16%>No</TD>
+<TD width=14%>No</TD>
+<TD width=19%>IID_IDirectMusicGraph8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_SEGMENT_TOOL (*)</TD>
+<TD width=14%>Tool class ID or<BR>
+GUID_All_Objects to enumerate</TD>
+<TD width=16%>Yes</TD>
+<TD width=14%>Yes</TD>
+<TD width=19%>IID_IDirectMusicTool8</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=37%>DMUS_PATH_SEGMENT_TRACK (*)</TD>
+<TD width=14%>Track class ID or<BR>
+GUID_All_Objects to enumerate</TD>
+<TD width=16%>No</TD>
+<TD width=14%>Yes</TD>
+<TD width=19%>IID_IDirectMusicTrack8</TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent><B><B>Notes&nbsp;&nbsp;&nbsp;</B></B>(*) Objects in this stage cannot be retrieved by <B>IDirectMusicAudioPath8::GetObjectInPath</B>.</P>
+
+<P class=indent>(**) The standard <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMOs</U></a></nobr> provided with DirectX also support the <B>IMediaObject</B>, <B>IMediaObjectInPlace</B>, and <B>IMediaParams</B> interfaces. For information on these interfaces, see the DirectShow documentation.</P>
+
+<P>For more information on the values for <I>dwIndex</I> when retrieving standard buffers, see <A HREF="_dx_standard_audiopaths_dxaudio.htm">Standard Audiopaths</A>.</P>
+
+<P>If you already have an interface to an effects buffer, it is also possible to retrieve a DMO interface by using <A HREF="_dx_idirectsoundbuffer8_getobjectinpath_dxaudio.htm"><B>IDirectSoundBuffer8::GetObjectInPath</B></A>.</P>
+
+<P>You can retrieve an <B>IDirectSoundBuffer8</B> interface for any buffer in the audiopath, but some methods are not valid. For more information, see <A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Overlay Mixer Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="overlaymixerfilter"></A><SUP></SUP>Overlay Mixer Filter</H1>
+
+<P class=indent><B><B>Note</B>&nbsp;&nbsp;&nbsp;</B>In Microsoft Windows XP Home Edition and Windows XP Professional, the default video renderer is the <A HREF="videomixingrendererfilter.htm">Video Mixing Renderer Filter</A> (VMR). On these operating systems, use of the Overlay Mixer is deprecated.</P>
+
+<P>The Overlay Mixer filter is a video renderer designed specifically for DVD playback and broadcast video streams with line-21 closed captioning. The Overlay Mixer supports Video Port Extensions (VPEs), which enables it to work with hardware MPEG-2 decoders that send data directly to the graphics card rather than over the PCI bus.</P>
+
+<P>The Overlay Mixer can be used in other scenarios where you have multiple input streams, but it does not perform any actual mixing or alpha blending of the overlaid graphics. It simply blits DVD subpictures and broadcast closed captioning graphics directly to the primary surface. For all other rendering scenarios, the <A HREF="videorendererfilter.htm">Video Renderer Filter</A> is preferred over the Overlay Mixer. Both renderers make use of Microsoft® DirectDraw® and overlay surfaces on the graphics card when these are available. The only difference is that the Overlay Mixer requires an overlay surface, whereas the Video Renderer can use other means of rendering video if an overlay surface is not available.</P>
+
+<P>The Overlay Mixer uses the Video Renderer for window management. The Video Renderer connects to the Overlay Mixer's output pin. </P>
+
+<P class=indent><B>Note&nbsp;&nbsp;&nbsp;</B>In the following table, the media subtypes accepted on input pin 0 are entirely hardware dependent. There is no way for the Overlay Mixer to know in advance whether a particular subtype is supported, without attempting to create a DirectDraw surface. Therefore, the only way for an upstream filter to determine whether a particular subtype is supported is to attempt a connection using that subtype.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%>Filter Interfaces</TD>
+<TD width=50%><A HREF="iamoverlayfxinterface.htm"><B>IAMOverlayFX</B></A>, <A HREF="iamvideodecimationpropertiesinterface.htm"><B>IAMVideoDecimationProperties</B></A>, <A HREF="ibasefilterinterface.htm"><B>IBaseFilter</B></A>, <A HREF="iddrawexclmodevideointerface.htm"><B>IDDrawExclModeVideo</B></A>, <A HREF="ikspropertysetinterface.htm"><B>IKsPropertySet</B></A>, <A HREF="imediapositioninterface.htm"><B>IMediaPosition</B></A>, <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A>, <A HREF="iqualpropinterface.htm"><B>IQualProp</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Media Types</TD>
+<TD width=50%>Major Type: MEDIATYPE_Video<BR>
+Subtypes: 
+<UL type=disc>
+	<LI>MEDIASUBTYPE_Overlay (pin 0 only)</LI>
+
+	<LI>DirectDraw YUV formats: MEDIASUBTYPE_YUV<I>xx</I> (pin 0 only)</LI>
+
+	<LI>DirectDraw Video Acceleration formats: MEDIASUBTYPE_DVA<I>xxx</I> (pin 0 only) </LI>
+
+	<LI>Microsoft® DirectDraw® RGB formats: MEDIASUBTYPE_RGB<I>xx</I> (all input pins)
+<P class=tl><B>Format Type:</B> Format_VIDEOINFO, Format_VIDEOINFO2 </P></LI>
+</UL>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Input Pin Interfaces</TD>
+<TD width=50%><A HREF="iamvideoacceleratorinterface.htm"><B>IAMVideoAccelerator</B></A>, <A HREF="ikspropertysetinterface.htm"><B>IKsPropertySet</B></A>, <A HREF="imeminputpininterface.htm"><B>IMemInputPin</B></A>, <A HREF="imixerpinconfiginterface.htm"><B>IMixerPinConfig</B></A>, <A HREF="imixerpinconfig2interface.htm"><B>IMixerPinConfig2</B></A>, <A HREF="ioverlayinterface.htm"><B>IOverlay</B></A> (pin 0 only), <A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="ipinconnectioninterface.htm"><B>IPinConnection</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A>, <A HREF="ivpnotifyinterface.htm"><B>IVPNotify</B></A>, <A HREF="ivpnotify2interface.htm"><B>IVPNotify2</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Media Types</TD>
+<TD width=50%>MEDIATYPE_Video, MEDIASUBTYPE_Overlay</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Output Pin Interfaces</TD>
+<TD width=50%><A HREF="ipininterface.htm"><B>IPin</B></A>, <A HREF="iqualitycontrolinterface.htm"><B>IQualityControl</B></A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Filter CLSID</TD>
+<TD width=50%>CLSID_OverlayMixer</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Property Page CLSID</TD>
+<TD width=50%>No property page.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>Executable</TD>
+<TD width=50%>qdvd.dll</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="merit.htm">Merit</A></TD>
+<TD width=50%>MERIT_DO_NOT_USE</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="directshowfiltercategories.htm">Filter Category</A></TD>
+<TD width=50%>CLSID_LegacyAmFilterCategory</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The Overlay Mixer uses destination color keying to mix video surfaces with overlays. It blits the color key and the subtitle or Line21 data to the primary surface, and sends the video to the overlay surface. The graphics card then composites the two surfaces into its frame buffer.</P>
+
+<P>This filter is added to the filter graph automatically when applications use the <A HREF="idvdgraphbuilderinterface.htm"><B>IDvdGraphBuilder</B></A> and <A HREF="icapturegraphbuilder2interface.htm"><B>ICaptureGraphBuilder2</B></A> interfaces to create the graph. The Filter Graph Manager will not automatically add the Overlay Mixer to the graph, because the filter's merit is MERIT_DO_NOT_USE. Game applications can use the Overlay Mixer in limited ways to add video to the game screen. </P>
+
+<P>The <A HREF="overlaymixer2filter.htm">Overlay Mixer 2</A> filter is identical to the Overlay Mixer, except for two distinctions: the Overlay Mixer supports the VIDEOINFO and VIDEOINFO2 format types, while the Overlay Mixer2 supports only the VIDEOINFO2 format type. Also, the Overlay Mixer 2 has a merit of MERIT_UNLIKELY, so the Filter Graph Manager might add it to the graph; for example, if the VIDEOINFO2 format type is required. This filter is primarily used in analog television graphs.</P>
+
+<P>Applications can control certain behavior on the Overlay Mixer through its <A HREF="imixerpinconfig2interface.htm"><B>IMixerPinConfig2</B></A> interface, but application developers should never be concerned with the details of the mixer's internal workings. The following information is provided for the benefit of filter developers, and game developers who want to use the Overlay Mixer's DirectDraw Exclusive Mode: 
+
+<UL type=disc>
+	<LI><A HREF="internaloperations.htm">Overlay Mixer Internal Operations</A></LI>
+
+	<LI><A HREF="upstreamconnectionwiththevideodecoder.htm">Upstream Connection with the Video Decoder</A></LI>
+
+	<LI><A HREF="downstreamcommunicationwiththevideorenderer.htm">Downstream Communication with the Video Renderer</A></LI>
+
+	<LI><A HREF="directdrawexclusivemode.htm">DirectDraw Exclusive Mode</A></LI>
+</UL>
+
+</BODY>
+</HTML>

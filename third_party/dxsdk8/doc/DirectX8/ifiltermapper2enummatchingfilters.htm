@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IFilterMapper2::EnumMatchingFilters</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ifiltermapper2enummatchingfilters"></A><SUP></SUP>IFilterMapper2::EnumMatchingFilters</H3>
+
+<P>The <B>EnumMatchingFilters</B> method enumerates registered filters that meet specified requirements. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT EnumMatchingFilters(
+</B>  <B>IEnumMoniker</B> <B>**</B><I>ppEnum</I><B>,</B>
+  <B>DWORD</B> <I>dwFlags</I><B>,</B>
+  <B>BOOL</B> <I>bExactMatch</I><B>,</B>
+  <B>DWORD</B> <I>dwMerit</I><B>,</B>
+  <B>BOOL</B> <I>bInputNeeded</I><B>,</B>
+  <B>DWORD</B> <I>cInputTypes</I><B>,</B>
+  <B>const GUID</B> <B>*</B><I>pInputTypes</I><B>,</B>
+  <B>const REGPINMEDIUM *</B><I>pMedIn</I>,
+  <B>const CLSID</B> <B>*</B><I>pPinCategoryIn</I><B>,</B>
+  <B>BOOL</B> <I>bRender</I><B>,</B>
+  <B>BOOL</B> <I>bOutputNeeded</I><B>,</B>
+  <B>DWORD</B> <I>cOutputTypes</I><B>,</B>
+  <B>const GUID</B> <B>*</B><I>pOutputTypes</I><B>,</B>
+  <B>const REGPINMEDIUM *</B><I>pMedOut</I><B>,</B>
+  <B>const CLSID</B> <B>*</B><I>pPinCategoryOut</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ppEnum</I></P>
+
+<P class=indent>[out] Address of a pointer that receives the <B>IEnumMoniker</B> interface. If the method succeeds, use this interface pointer to retrieve filter monikers from the enumeration. Be sure to release the interface when you are done.</P>
+
+<P class=dt><I>dwFlags</I></P>
+
+<P class=indent>[in] Reserved, must be zero.</P>
+
+<P class=dt><I>bExactMatch</I></P>
+
+<P class=indent>[in] Boolean value indicating whether an exact match is required. See Remarks for more information.</P>
+
+<P class=dt><I>dwMerit</I></P>
+
+<P class=indent>[in] Minimum merit value. The enumeration exludes filters with a lesser merit value. If <I>dwMerit</I> is higher than MERIT_DO_NOT_USE, the enumeration also excludes filters whose <I>category</I> has a merit less than or equal to MERIT_DO_NOT_USE. (See <A HREF="directshowfiltercategories.htm">Filter Categories</A>.) </P>
+
+<P class=dt><I>bInputNeeded</I></P>
+
+<P class=indent>[in] Boolean value indicating whether the filter must have an input pin. If the value is TRUE, the filter must have at least one input pin.</P>
+
+<P class=dt><I>cInputTypes</I></P>
+
+<P class=indent>[in] Number of input media types specified in <I>pInputTypes</I>.</P>
+
+<P class=dt><I>pInputTypes</I></P>
+
+<P class=indent>[in] Pointer to an array of GUID pairs that specify major types and subtypes, for the input pins to match. The size of the array is 2 * <I>cInputTypes</I>. The array can be NULL. Individual array members can be GUID_NULL, which matches any type. (See <A HREF="mediatypes.htm">Media Types</A>.)</P>
+
+<P class=dt><I>pMedIn</I></P>
+
+<P class=indent>[in] Pointer to a <A HREF="regpinmediumstructure.htm"><B>REGPINMEDIUM</B></A> structure specifying the medium for the input pins. Set to NULL if not needed.</P>
+
+<P class=dt><I>pPinCategoryIn</I></P>
+
+<P class=indent>[in] Pointer to a GUID that specifies the input pin category. (See <A HREF="pinpropertyset.htm">Pin Property Set</A>.) Set to NULL if not needed.</P>
+
+<P class=dt><I>bRender</I></P>
+
+<P class=indent>[in] Boolean value that specifies whether the filter must render its input. If TRUE, the specified filter must render input.</P>
+
+<P class=dt><I>bOutputNeeded</I></P>
+
+<P class=indent>[in] Boolean value specifying whether the filter must have an output pin. If TRUE, the filter must have at least one output pin.</P>
+
+<P class=dt><I>cOutputTypes</I></P>
+
+<P class=indent>[in] Number of input media types specified in <I>pOutputTypes</I>.</P>
+
+<P class=dt><I>pOutputTypes</I></P>
+
+<P class=indent>[in] Pointer to an array of GUID pairs that specify major types and subtypes, for the output pins to match. The size of the array is 2 * <I>cOutputTypes</I>. The array can be NULL. Individual array members can be GUID_NULL, which matches any type.</P>
+
+<P class=dt><I>pMedOut</I></P>
+
+<P class=indent>[in] Pointer to a <A HREF="regpinmediumstructure.htm"><B>REGPINMEDIUM</B></A> structure specifying the medium for the output pins. Set to NULL if not needed.</P>
+
+<P class=dt><I>pPinCategoryOut</I></P>
+
+<P class=indent>[in] Pointer to a GUID that specifies the output pin category. (See <A HREF="pinpropertyset.htm">Pin Property Set</A>.) Set to NULL if not needed. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_FAIL</TD>
+<TD width=51%>Failure</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_OUTOFMEMORY</TD>
+<TD width=51%>Insufficient memory</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_POINTER</TD>
+<TD width=51%>NULL pointer argument</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>To find filters whose input pins match a given set of media types, declare an array with major-type GUIDs and subtype GUIDs ordered in pairs. Pass the array address in the <I>pInputTypes</I> parameter, and set the <I>cInputTypes</I> parameter equal to the number of pairs (that is, half the array size):</P>
+
+<PRE class=syntax><CODE>GUID arrayInTypes[2];
+arrayInTypes[0] = MEDIATYPE_Video;
+arrayInTypes[1] = GUID_NULL;
+
+DWORD cInTypes = 1;
+</CODE></PRE>
+
+<P>For output pins, pass a similar array in the <I>pOutputTypes</I> parameter, and specify the number of GUID pairs in the <I>cOutputTypes</I> parameter.</P>
+
+<P>If the value of the <I>bExactMatch</I> parameter is TRUE, this method looks for filters that exactly match the values you specify for media type, pin category, and pin medium. If the value is FALSE, filters that register a value of NULL for any of these items are considered a match. (In effect, a NULL value in the registry acts as a wildcard.)</P>
+
+<P>If you specify NULL for media type, pin category, or pin medium, any filter is considered a match for that parameter.</P>
+
+<P>If a pin did not register any media types, this method will not consider it a match for the media type.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="ifiltermapper2interface.htm"><B>IFilterMapper2</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

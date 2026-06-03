@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>GetTitleParentalLevels Method</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="gettitleparentallevelsmethod"></A><SUP></SUP>GetTitleParentalLevels Method</H3>
+
+<P>The <B>GetTitleParentalLevels</B> method retrieves the parental management levels for the specified title.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>[ <I>iLevels</I> = ] <I>MSWebDVD</I><B>.GetTitleParentalLevels(</B><I>iTitle</I><B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>iTitle</I></P>
+
+<P class=indent>Specifies the title as an Integer.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>Returns an integer value whose individual bits indicate which parental management levels (PML) are set in the specified title.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>A title may have chapters or even short segments that have a PML different from the overall PML for the title. Use this method to determine all the PMLs that will be encountered when playing a specified title. The returned integer is a set of bit flags that are defined as shown in the table below. Perform a bitwise AND operation on <I>iLevels</I> and each possible value. If the operation returns <I>true</I>, it means that PML will be encountered at some point in this title.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x100</TD>
+<TD width=50%>DVD Parental Level 1</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x200</TD>
+<TD width=50%>DVD Parental Level 2</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x400</TD>
+<TD width=50%>DVD Parental Level 3</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x800</TD>
+<TD width=50%>DVD Parental Level 4</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x1000</TD>
+<TD width=50%>DVD Parental Level 5</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x2000</TD>
+<TD width=50%>DVD Parental Level 6</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x4000</TD>
+<TD width=50%>DVD Parental Level 7</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>0x8000</TD>
+<TD width=50%>DVD Parental Level 8</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following code snippet shows how to test for PMLs on Title 1. One use for this information is to compare the highest PML defined for the title to the PML assigned to the current user and determine whether to play the specified title or not. </P>
+
+<PRE class=syntax><CODE>iLevels = oDVD.GetTitleParentalLevels(1);
+if(iLevels &amp; 0x100)
+ // PML 1 is defined for this title
+if(iLvels &amp; 0x200)
+   // PML 2 is defined for this title
+if(iLevels &amp; 0x400)
+  // PML 3 is defined for this title
+...   //  and so on for all eight levels
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="enforcingparentalmanagementlevelsscript.htm">Enforcing Parental Management Levels</A></LI>
+
+	<LI><A HREF="selectparentallevelmethod.htm"><B>SelectParentalLevel</B></A></LI>
+
+	<LI><A HREF="getplayerparentalcountrymethod.htm"><B>GetPlayerParentalCountry</B></A></LI>
+
+	<LI><A HREF="getplayerparentallevelmethod.htm"><B>GetPlayerParentalLevel</B></A></LI>
+
+	<LI><A HREF="selectparentalcountrymethod.htm"><B>SelectParentalCountry</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Write a Transform Filter in C/C++</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="writeatransformfilterincc"></A><SUP></SUP>Write a Transform Filter in C/C++</H3>
+
+<P>A transform filter takes media input and alters it in some way. When you design a transform filter, your filter class derives from one of the transform base classes, <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A>, <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A>, or <A HREF="cvideotransformfilterclass.htm"><B>CVideoTransformFilter</B></A>, or from the more generic <A HREF="cbasefilterclass.htm"><B>CBaseFilter</B></A> class. Which base class you choose depends on whether your filter must copy media samples or can transform them in place. See <A HREF="determinewhichbaseclassestouse.htm">Determine Which Base Classes to Use</A> for more information. </P>
+
+<P>The Filter Graph Manager can use the functions of the base classes your filter derives from to fit your filter into the filter graph and automatically create the connections between your filters. The <A HREF="filtermapper.htm">Filter Mapper</A> uses your filter's registry information to configure the filter graph. </P>
+
+<P>For the simplest transform filter (for example, one that has only one input pin and one output pin), you can derive your filter class from <A HREF="ctransformfilterclass.htm"><B>CTransformFilter</B></A> and override only the <B>Transform</B> and <B>CheckInputType</B> functions. If you need custom features, you can override additional functions to create your own connections, pins, and other filter features and capabilities. See <A HREF="overridethebaseclassmemberfunctions.htm">Override the Base Class Member Functions</A> for more information. You can also derive your filter class from <A HREF="cbasefilterclass.htm"><B>CBaseFilter</B></A> and override its methods. </P>
+
+<P>This section discusses how to: 
+
+<UL type=disc>
+	<LI><A HREF="defineandinstantiateyourfilterclass.htm">Define and Instantiate Your Filter Class</A> </LI>
+
+	<LI><A HREF="overridecheckinputtype.htm">Override CheckInputType</A> (does not apply to filter classes derived from <A HREF="cbasefilterclass.htm"><B>CBaseFilter</B></A>) </LI>
+
+	<LI><A HREF="overridethetransformfunction.htm">Override the Transform Function</A> (does not apply to filter classes derived from <A HREF="cbasefilterclass.htm"><B>CBaseFilter</B></A>) </LI>
+
+	<LI><A HREF="accessadditionalinterfaces.htm">Access Additional Interfaces</A> </LI>
+
+	<LI><A HREF="createregistryinformation.htm">Create Registry Information</A> </LI>
+</UL>
+
+<P>Every transform filter must implement code to perform all the preceding steps except access additional interfaces. </P>
+
+<P>For information on registering a filter or making it self-registering, see <A HREF="howtoregisterdirectshowfilters.htm">How to Register DirectShow Filters</A>. </P>
+
+</BODY>
+</HTML>

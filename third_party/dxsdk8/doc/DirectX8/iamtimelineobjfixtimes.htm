@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMTimelineObj::FixTimes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamtimelineobjfixtimes"></A><SUP></SUP>IAMTimelineObj::FixTimes</H3>
+
+<P>The <B>FixTimes</B> method rounds the specified start and stop times to the nearest frame boundaries, as defined by the parent group's frame rate setting.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT FixTimes(
+    REFERENCE_TIME</B> <I>*pStart</I>,
+<B>    REFERENCE_TIME</B> <I>*pStop</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pStart</I></P>
+
+<P class=indent>Pointer to a variable that contains the start time, in 100-nanosecond units. If the call succeeds, this variable is set to the rounded time.</P>
+
+<P class=dt><I>pStop</I></P>
+
+<P class=indent>Pointer to a variable that contains the stop time, in 100-nanosecond units. If the call succeeds, this variable is set to the rounded time.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful, or E_NOTINTREE if the object is not part of a group.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>During rendering, DES rounds the object's start and stop times to the nearest frame boundary. However, DES does not overwrite the object's times. If you change the group frame rate, the rounded times are always calculated from the original times. For more information, see <A HREF="frameratesdes.htm">Frame Rates</A>.</P>
+
+<P>Use this method to determine accurate start and stop times in the rendered project. For example, you should seek to the rounded times, rather than the object's original start and stop times. Call <A HREF="iamtimelineobjgetstartstop.htm"><B>IAMTimelineObj::GetStartStop</B></A> to obtain the original times, and pass those values to <B>FixTimes</B>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="iamtimelineobjinterface.htm"><B>IAMTimelineObj</B> Interface</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

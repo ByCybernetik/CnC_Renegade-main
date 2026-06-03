@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseControlVideo::GetStaticImage</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasecontrolvideogetstaticimage"></A><SUP></SUP>CBaseControlVideo::GetStaticImage</H3>
+
+<P>Pure virtual method that derived classes override. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>virtual HRESULT GetStaticImage(
+</B>    <B>long</B> *<I>pBufferSize</I><B>,</B>
+    <B>long</B> *<I>pDIBImage</I>
+<B>) PURE;</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pBufferSize </I></P>
+
+<P class=indent>Pointer to the size of the output buffer. </P>
+
+<P class=dt><I>pDIBImage </I></P>
+
+<P class=indent>Pointer to the output buffer. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P class=indent>Returns an <B>HRESULT</B> value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Through the <A HREF="ibasicvideointerface.htm"><B>IBasicVideo</B></A> interface, an application can request that it be given a copy of the current image in a memory buffer (some renderers can return E_NOTIMPL to this if they do not support it). The derived class determines how to retrieve the image. When the application calls <B>CBaseControlVideo::GetStaticImage</B>, it calls this pure virtual method that the derived class should override to implement it. This is also called by the <A HREF="cbasecontrolvideogetcurrentimage.htm"><B>CBaseControlVideo::GetCurrentImage</B></A> member function. </P>
+
+<P>The class provides a helper member function, <A HREF="cbasecontrolvideocopyimage.htm"><B>CBaseControlVideo::CopyImage</B></A>, that can be given a sample that contains an image, and the member function will copy the relevant section of it (based on the current source rectangle) into the output buffer supplied by the application. </P>
+
+<P>The following example demonstrates an implementation of this member function in a derived class. In this example, m_pRenderer holds an object of a class derived from <A HREF="cbasevideorendererclass.htm"><B>CBaseVideoRenderer</B></A>. </P>
+
+<PRE class=syntax><CODE>// Return a copy of the current image in the video renderer
+HRESULT CVideoText::GetStaticImage(long *pBufferSize,long *pDIBImage)
+{
+    // Get any sample the renderer may be holding.
+
+    IMediaSample *pMediaSample = m_pRenderer-&gt;GetCurrentSample();
+    if (pMediaSample == NULL) {
+        return E_UNEXPECTED;
+    }
+
+    // Call the base class helper method to do the work.
+
+    HRESULT hr = CopyImage(pMediaSample,       // Buffer containing image
+                      &amp;m_pRenderer-&gt;m_mtIn,    // Type representing bitmap
+                      pBufferSize,             // Size of buffer for DIB
+                     (BYTE*) pDIBImage);       // Data buffer for output
+
+    pMediaSample-&gt;Release();
+    return hr;
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasecontrolvideoclass.htm"><B>CBaseControlVideo</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

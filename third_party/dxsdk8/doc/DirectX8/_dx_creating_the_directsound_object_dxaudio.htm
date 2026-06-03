@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating the DirectSound Object</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_creating_the_directsound_object_dxaudio"></A><SUP></SUP>Creating the DirectSound Object</H3>
+
+<P>The simplest way to create the DirectSound object is with the <A HREF="_dx_directsoundcreate8_dxaudio.htm"><B>DirectSoundCreate8</B></A> function. The first parameter of this function specifies the GUID of the device to be associated with the object. You can obtain this GUID by <A HREF="_dx_enumeration_of_sound_devices_dxaudio.htm">Enumeration of Sound Devices</A>, or you can pass one of the following GUIDs to specify a default device:</P>
+
+<P class=dt>DSDEVID_DefaultPlayback </P>
+
+<P class=indent>The default system audio device. You can also specify this device by passing a NULL pointer in the device GUID parameter. The default device is the one enumerated as "Primary DirectSound Driver".</P>
+
+<P class=dt>DSDEVID_DefaultVoicePlayback </P>
+
+<P class=indent>The default voice communications device. Typically this is a secondary device such as a USB headset with microphone. </P>
+
+<P>If no device driver is present, the call to <B>DirectSoundCreate8</B> fails.</P>
+
+<P>The function returns an error if there is no sound device or, under VXD drivers, if the sound device is under the control of an application using the standard Win32 waveform-audio functions. You should prepare your applications for this call to fail so that they can either continue without sound or prompt the user to close the application that is already using the sound device.</P>
+
+<P>The following code creates a DirectSound object for the default device and obtains the <A HREF="_dx_idirectsound8_dxaudio.htm"><B>IDirectSound8</B></A> interface:</P>
+
+<PRE class=syntax><CODE>LPDIRECTSOUND8 lpds; 
+HRESULT hr = DirectSoundCreate8(NULL, &amp;lpds, NULL));
+ </CODE></PRE>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B>DirectSoundCreate8</B> does not cause CoInitialize to be called. If your application uses effect <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMOs</U></a></nobr>, it must call CoInitialize regardless of how the DirectSound object is created.</P>
+
+<P>If your application will capture sounds as well as play them, you can conveniently create both the DirectSound and the DirectSoundCapture object, as well as playback and capture buffers, by using the <A HREF="_dx_directsoundfullduplexcreate8_dxaudio.htm"><B>DirectSoundFullDuplexCreate8</B></A> function.</P>
+
+<P>You can also create the DirectSound object by using standard COM functions, as follows:
+
+<OL>
+	<LI>Initialize COM at the start of your application by calling <B>CoInitializeEx</B>:
+<PRE class=syntax><CODE>if FAILED(CoInitializeEx(NULL, 0))
+  return FALSE;
+ </CODE></PRE>
+</LI>
+
+	<LI>Create the DirectSound object by using <B>CoCreateInstance</B> and the <A HREF="_dx_idirectsound8_initialize_dxaudio.htm"><B>IDirectSound8::Initialize</B></A> method, rather than the <A HREF="_dx_directsoundcreate8_dxaudio.htm"><B>DirectSoundCreate8</B></A> function:
+<PRE class=syntax><CODE>LPDIRECTSOUND8 lpds; 
+HRESULT hr = CoCreateInstance(&amp;CLSID_DirectSound8,
+          NULL, 
+          CLSCTX_INPROC_SERVER,
+          &amp;IID_IDirectSound8,
+          &amp;lpds);</CODE></PRE>
+
+<P class=tl><I>CLSID_DirectSound8 </I>is the class identifier of the DirectSound driver object class and <I>IID_<B>IDirectSound8</B></I> is the interface identifier. The <I>lpds</I> parameter receives the interface pointer.</P></LI>
+
+	<LI>Call the <A HREF="_dx_idirectsound8_initialize_dxaudio.htm"><B>IDirectSound8::Initialize</B></A> method to associate the object with a device. This method takes the same device GUID parameter that <A HREF="_dx_directsoundcreate8_dxaudio.htm"><B>DirectSoundCreate8</B></A> uses.
+<PRE class=syntax><CODE>if SUCCEEDED(hr)
+  hr = lpds-&gt;Initialize(NULL);
+ </CODE></PRE>
+</LI>
+
+	<LI>Before you close the application, close the COM library by calling the <B>CoUninitialize</B> function, as follows:
+<PRE class=syntax><CODE>CoUninitialize(); </CODE></PRE>
+</LI>
+</OL>
+
+<PRE class=syntax><CODE> </CODE></PRE>
+
+</BODY>
+</HTML>

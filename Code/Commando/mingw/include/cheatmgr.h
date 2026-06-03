@@ -1,0 +1,1 @@
+../../../Combat/cheatmgr.h

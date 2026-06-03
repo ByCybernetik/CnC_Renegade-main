@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Recording State Blocks</TITLE>
+<META NAME="MS-HAID" CONTENT="recording_state_blocks_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="State blocks">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="recording_state_blocks_graphics"></A>Recording State Blocks</H4>
+
+<devlang value="cpp">
+<P>The <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/idirect3ddevice8.htm"><B>IDirect3DDevice8</B></A> interface provides the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/beginstateblock.htm"><B>IDirect3DDevice8::BeginStateBlock</B></A> method to record device states in a state block as your application calls for them. The <B>BeginStateBlock</B> method causes the system to start recording device state changes in a state block, rather than applying them to the device. After you call <B>BeginStateBlock</B>, calls to any of the following methods are recorded in a device state block.</P>
+
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/lightenable.htm"><B>IDirect3DDevice8::LightEnable</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setclipplane.htm"><B>IDirect3DDevice8::SetClipPlane</B></A> </LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setlight.htm"><B>IDirect3DDevice8::SetLight</B></A> </LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setmaterial.htm"><B>IDirect3DDevice8::SetMaterial</B></A> </LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setrenderstate.htm"><B>IDirect3DDevice8::SetRenderState</B></A> </LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settexture.htm"><B>IDirect3DDevice8::SetTexture</B></A> </LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settexturestagestate.htm"><B>IDirect3DDevice8::SetTextureStageState</B></A> </LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settransform.htm"><B>IDirect3DDevice8::SetTransform</B></A> </LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setviewport.htm"><B>IDirect3DDevice8::SetViewport</B></A> </LI>
+</UL>
+
+<P>When you're done recording the state block, notify the system to stop recording by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/endstateblock.htm"><B>IDirect3DDevice8::EndStateBlock</B></A> method. The <B>EndStateBlock</B> method places the handle of the state block in the variable whose address you pass in the <I>pToken</I> parameter. Your application uses this handle to apply the state block to the device as needed, to capture new state data into the block, and to delete the state block when it is no longer required.</P>
+</devlang>
+
+ 
+
+
+<P class=note><B>Performance Note</B>&nbsp;&nbsp;For best results, group all state changes tightly between a <B>BeginStateBlock</B> and<B> EndStateBlock</B> pair.</P>
+
+<P>It is important to check the error code from the <B>EndStateBlock</B> method. If the method fails, it is likely because the display mode has changed. Design your application to recover from this type of failure by recreating its surfaces and recording the state block again.</P>
+
+</BODY>
+</HTML>

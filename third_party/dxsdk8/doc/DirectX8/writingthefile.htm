@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Writing the File</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="writingthefile"></A><SUP></SUP>Writing the File</H1>
+
+<P>To write the file, simply run the filter graph by calling the <A HREF="imediacontrolrun.htm"><B>IMediaControl::Run</B></A> method. Wait for playback to complete and explicitly stop the graph by calling <A HREF="imediacontrolstop.htm"><B>IMediaControl::Stop</B></A>; otherwise the file is not written correctly. </P>
+
+<P>To display the progress of the file-writing operation, query the Mux filter for the <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> interface. Call the <A HREF="imediaseekinggetduration.htm"><B>IMediaSeeking::GetDuration</B></A> method to retrieve the duration of the file. Periodically while the graph is running, call the <A HREF="imediaseekinggetcurrentposition.htm"><B>IMediaSeeking::GetCurrentPosition</B></A> method to retrieve the graph's current position in the stream. Current position divided by duration gives the percentage complete.</P>
+
+<P class=indent><B><B>Note</B></B>&nbsp;&nbsp;&nbsp;An application usually queries the Filter Graph Manager for <B>IMediaSeeking</B>, but file writing is an exception to this rule. The Filter Graph Manager calculates the current position from the starting position and how long the graph has been running, which is accurate for file playback but not for file writing. Therefore, to get an accurate result, you should retrieve the position from the MUX filter.</P>
+
+<P>The following code gets the duration of the file, starts a timer to update the application UI, and runs the filter graph. (Error checking is omitted for clarity.)</P>
+
+<PRE class=syntax><CODE>IMediaSeeking *pSeek = NULL;
+IMediaEventEx *pEvent = NULL;
+IMediaControl *pControl = NULL;
+REFERENCE_TIME rtTotal;
+
+// Query for interfaces. Remember to release them later!
+hr = pMux-&gt;QueryInterface(IID_IMediaSeeking, (void**)&amp;pSeek);
+hr = pGraph-&gt;QueryInterface(IID_IMediaEventEx, (void**)&amp;pEvent);
+hr = pGraph-&gt;QueryInterface(IID_IMediaControl, (void**)&amp;pControl);
+
+// Set the DirectShow event notification window.
+hr = pEvent-&gt;SetNotifyWindow((OAHWND)hwnd, WM_GRAPHNOTIFY, 0);
+
+// Set the range of the progress bar to the file length (in seconds).
+hr = GetDuration(&amp;rtTotal);
+SendDlgItemMessage(hwnd, IDC_PROGRESS1, PBM_SETRANGE, 0, 
+   MAKELPARAM(0, rtTotal / 10000000));
+// Start the timer.
+UINT_PTR res = SetTimer(hwnd, nIDEvent, 100, NULL);
+// Run the graph.
+pControl-&gt;Run();
+</CODE></PRE>
+
+<P>When the application receives a timer event, it can update the UI with the current position:</P>
+
+<PRE class=syntax><CODE>void OnTimer(HWND hDlg, IMediaSeeking *pSeek)
+{
+    REFERENCE_TIME rtNow;
+    HRESULT hr = pSeek-&gt;GetCurrentPosition(&amp;rtNow);
+    if (SUCCEEDED(hr))
+    {
+        SendDlgItemMessage(hDlg, IDC_PROGRESS1, PBM_SETPOS, rtNow/10000000, 0);
+    }
+}
+</CODE></PRE>
+
+<P>When the application receives a DirectShow completion event, it should stop the graph, as shown in the following code:</P>
+
+<PRE class=syntax><CODE>// Application window procedure
+LRESULT CALLBACK WndProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+    switch (msg)
+    {
+    /*  ...  */
+    case WM_GRAPHNOTIFY:
+        DoHandleEvent();
+        break;
+    /*  ...  */
+    }
+}
+
+void DoHandleEvent()
+{
+    long evCode, param1, param2;
+    bool bComplete = false;
+    if (!pEvent) return;
+
+    // Get all the events, and see we're done.
+    while (SUCCEEDED(pEvent-&gt;GetEvent(&amp;evCode, &amp;param1, &amp;param2, 0))
+    {
+        pEvent-&gt;FreeEventParams(evCode, param1, param2);
+        switch(evCode)
+        {
+            case EC_USERABORT:
+            case EC_ERRORABORT:
+            case EC_COMPLETE:
+                bComplete = true;
+                break;
+        }
+    }
+    if (bComplete)
+    {
+        pControl-&gt;Stop(); // Important! You must stop the graph!
+
+        // Turn off event notification.
+        pEvent-&gt;SetNotifyWindow(NULL, 0, 0);
+        pEvent-&gt;Release();
+        pEvent = NULL;
+        // Reset the progress bar to zero and get rid of the timer.
+        SendDlgItemMessage(IDC_PROGRESS1, PBM_SETPOS, 0, 0);
+        KillTimer(hwnd, nIDEvent);
+    }
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CRendererPosPassThru Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="crendererpospassthruclass"></A><SUP></SUP>CRendererPosPassThru Class</H3>
+
+<P><IMG SRC="cutil14.gif" ALT="CRendererPosPassThru Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CRendererPosPassThru</B> class handles seek commands for renderer filters.</P>
+
+<P>This class derives from the <A HREF="cpospassthruclass.htm"><B>CPosPassThru</B></A> class. It adds support for caching the time stamps from samples as they arrive. Use this class in the same way as the <B>CPosPassThru</B> class. (Refer to the <A HREF="cpospassthruclass.htm"><B>CPosPassThru</B></A> documentation for details.) In addition, however, the renderer filter must update the object's cached time stamps, as follows:
+
+<UL type=disc>
+	<LI>For each sample the filter receives, call the <A HREF="crendererpospassthruregistermediatime.htm"><B>CRendererPosPassThru::RegisterMediaTime</B></A> method.</LI>
+
+	<LI>When the filter is stopped or receives an <B>EndFlush</B> call, call the <A HREF="crendererpospassthruresetmediatime.htm"><B>CRendererPosPassThru::ResetMediaTime</B></A> method.</LI>
+
+	<LI>When the filter receives an end-of-stream notification, call the <A HREF="crendererpospassthrueos.htm"><B>CRendererPosPassThru::EOS</B></A> method.</LI>
+</UL>
+
+<P>For an example of how to use this class, refer to the <A HREF="cbaserendererclass.htm"><B>CBaseRenderer</B></A> source code.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Ctlutil.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="#crendererpospassthruclass"><B>CRendererPosPassThru</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="crendererpospassthrugetmediatime.htm"><B>GetMediaTime</B></A></TD>
+<TD width=50%>Retrieves the time stamps on the current sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="crendererpospassthruregistermediatime.htm"><B>RegisterMediaTime</B></A></TD>
+<TD width=50%>Caches the time stamps from the current sample.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="crendererpospassthruresetmediatime.htm"><B>ResetMediaTime</B></A></TD>
+<TD width=50%>Resets the cached time stamps to zero.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="crendererpospassthrueos.htm"><B>EOS</B></A></TD>
+<TD width=50%>Updates the cached time stamps after an end-of-stream notification.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

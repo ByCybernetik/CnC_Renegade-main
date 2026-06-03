@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Reference Clocks</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="referenceclocks"></A><SUP></SUP>Reference Clocks</H3>
+
+<P>One function of the Filter Graph Manager is to synchronize the filters in the graph. To accomplish this, the Filter Graph Manager and the filters all rely on a single clock, called the reference clock. Any object that exposes the <A HREF="ireferenceclockinterface.htm"><B>IReferenceClock</B></A> interface can act as a reference clock. For example, it might be a filter with access to a hardware timer. (The audio renderer is an example of a filter that provides a clock.) As a fallback, the Filter Graph Manager can use the system time.</P>
+
+<P>Reference clocks measure time in 100-nanosecond intervals. To retrieve a clock's current time, call the <A HREF="ireferenceclockgettime.htm"><B>IReferenceClock::GetTime</B></A> method. A clock's baseline&#0151;the time from which it starts counting&#0151;depends on the clock's implementation, so the particular time value it returns is not inherently meaningful. What matters is that it returns monotonically increasing values at a rate of one per 100 nanoseconds.</P>
+
+<P class=blue><B>Selecting a Reference Clock</B></P>
+
+<P>The Filter Graph Manager automatically selects a reference clock at run time. It uses the following logic to select a clock:
+
+<UL type=disc>
+	<LI>If the application has selected a clock, use that one. (See below.)</LI>
+
+	<LI>Otherwise, use any filter in the graph that supports <B>IReferenceClock</B>, starting from the renderers and working upstream. <I>Exception:</I> If the graph contains live sources, prefer to use a clock on a source filter.</LI>
+
+	<LI>If no filter provides a suitable clock, use the system time. </LI>
+</UL>
+
+<P>An application can override the Filter Graph Manager's default choice by calling the <A HREF="imediafiltersetsyncsource.htm"><B>IMediaFilter::SetSyncSource</B></A> method on the Filter Graph Manager. You should do this only if you have a particular reason to prefer another clock. You can instruct the Filter Graph Manager not to use a reference clock by calling <B>SetSyncSource</B> with the value NULL. For example, you might do this to process samples as quickly as possible. To restore the default reference clock, call the <A HREF="ifiltergraphsetdefaultsyncsource.htm"><B>IFilterGraph::SetDefaultSyncSource</B></A> method on the Filter Graph Manager.</P>
+
+<P>Whenever the reference clock changes, the Filter Graph Manager notifies each filter by calling its <B>IMediaFilter::SetSyncSource</B> method.&nbsp; </P>
+
+</BODY>
+</HTML>

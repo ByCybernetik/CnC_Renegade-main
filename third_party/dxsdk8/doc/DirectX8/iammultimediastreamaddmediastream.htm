@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMMultiMediaStream::AddMediaStream</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="iammultimediastreamaddmediastream"></A><SUP></SUP>IAMMultiMediaStream::AddMediaStream</H3>
+
+<P>The <B>AddMediaStream</B> method adds the specified media stream to the current filter graph. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT AddMediaStream(
+</B>    <B>IUnknown</B> <I>*pStreamObject</I><B>,</B>
+    <B>const</B> <B>MSPID</B> <I>*pPurposeID</I><B>,</B>
+    <B>DWORD</B> <I>dwFlags</I><B>,</B>
+    <B>IMediaStream</B> <I>**ppNewStream</I>
+    <B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pStreamObject </I></P>
+
+<P class=indent>[in] Pointer to an <B>IUnknown</B> interface that points to either the media stream or underlying stream object you want to add to the current filter graph. </P>
+
+<P class=dt><I>pPurposeID </I></P>
+
+<P class=indent>[in] Pointer to the purpose ID for the newly added media stream. </P>
+
+<P class=dt><I>dwFlags </I></P>
+
+<P class=indent>[in] Value that modifies the media stream's behavior; it is a combination of one or more of the following values. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMMSF_ADDDEFAULTRENDERER </TD>
+<TD width=50%>Add a default renderer. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMMSF_CREATEPEER </TD>
+<TD width=50%>Create a peer stream based on the same object as a <I>pStreamObject</I>. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMMSF_NOSTALL </TD>
+<TD width=50%>Run the stream even if <A HREF="istreamsampleupdate.htm"><B>Update</B></A> is not called. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>AMMSF_STOPIFNOSAMPLES </TD>
+<TD width=50%>Terminates the stream if no samples were created or if the last sample is deleted. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=dt><I>ppNewStream </I></P>
+
+<P class=indent>[out] Address of a pointer to an <A HREF="imediastreaminterface.htm"><B>IMediaStream</B></A> interface that will point to the newly added media stream. This parameter is optional. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value, which can include the following values. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER </TD>
+<TD width=50%>Null pointer argument. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>MS_E_PURPOSEID </TD>
+<TD width=50%>Stream being added has a different purpose ID from the one specified or a stream with the specified purpose ID already exists. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK </TD>
+<TD width=50%>Success. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If <I>dwFlags</I> specifies AMMSF_ADDDEFAULTRENDERER then the default renderer for the given purpose ID is created, if possible. Currently the only default renderer supported is for audio using DirectSound. In this case the <I>pStreamObject</I> parameter must be NULL and any calls to the <A HREF="imultimediastreamgetmediastream.htm"><B>IMultiMediaStream::GetMediaStream</B></A> or <A HREF="imultimediastreamenummediastreams.htm"><B>IMultiMediaStream::EnumMediaStreams</B></A> methods will not recognize the stream. </P>
+
+<P>If <I>dwFlags</I> specifies AMMSF_CREATEPEER then a media stream is created using <I>pStreamObject</I> and added to the current multimedia stream. The <I>pStreamObject</I> parameter varies depending on the stream type. In general, <I>pStreamObject</I> can point to an <A HREF="imediastreaminterface.htm"><B>IMediaStream</B></A> object, in which case a stream with the sample purpose ID and format is created. For <B>IDirectDraw</B> streams, it can also be a pointer to an <B>IDirectDraw</B> object. </P>
+
+<P>If <I>dwFlags</I> specifies AMMSF_STOPIFNOSAMPLES then the stream is terminated. </P>
+
+<P>If no flags are set, then <I>pStreamObject</I> can be one of the following. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>An <A HREF="iammediastreaminterface.htm"><B>IAMMediaStream</B></A> object </TD>
+<TD width=50%>This stream is then added to the streams in the multimedia stream. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>NULL </TD>
+<TD width=50%>In this case, a default <A HREF="imediastreaminterface.htm"><B>IMediaStream</B></A> object is added to the stream with a default underlying object if required. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>A pointer to an underlying object </TD>
+<TD width=50%>This is used to construct default streams. For video streams, this can be an <B>IDirectDraw</B> pointer. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="iammultimediastreaminterface.htm"><B>IAMMultiMediaStream</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlayVoiceClient::SetTransmitTargets</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplayvoiceclient_settransmittargets_dplay"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="SetTransmitTargets (IDirectPlayVoiceClient) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplayvoiceclient_settransmittargets_dplay"></A>IDirectPlayVoiceClient::SetTransmitTargets</H1>
+
+<P>Specifies which players and/or groups receive audio transmissions from the local client.</P>
+
+<PRE class=syntax><B>HRESULT SetTransmitTargets(
+PDVID</B> <I>pdvIDTargets</I>,
+<B>DWORD</B> <I>dwNumTargets</I>,
+<B>DWORD</B> <I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>pdvIDTargets</I></DT>
+
+<DD>[in] Pointer to an array of DVIDs that specify your targets. To target all players in the session, use a single element array, with the value of that element set to DVID_ALLPLAYERS. To target no players, set this parameter to NULL. 
+
+<DT><I>dwNumTargets</I></DT>
+
+<DD>[in] Number of DVIDs in the array.  This value cannot exceed 64. If <I>pdvIDTargets</I> is NULL, this must be 0.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Reserved. Must be 0. </DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns DV_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidflags_dplay">DVERR_INVALIDFLAGS</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidparam_dplay">DVERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidpointer_dplay">DVERR_INVALIDPOINTER</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_invalidtarget_dplay">DVERR_INVALIDTARGET</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dverr_notinitialized_dplay">DVERR_NOTINITIALIZED</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>For Microsoft&reg; DirectX&reg; 8.1, the number of individual targets that you can transmit to is limited to 64. If you exceed this value, the method will fail, and return DVERR_NOTALLOWED. However, you can transmit to more than 64 players. To do so, form the players into groups, and then use the group as your target.</P>
+
+<P>The <I>pdvIDTargets</I> parameter specifies an array of player and/or group DVIDs. There must be no duplicate targets in this parameter, and all entries must be valid DVIDs. If a target contains a player as its individual DVID and through a group that the target belongs to, Microsoft&reg; DirectPlay&reg; Voice ensures duplicate speech packets are not sent to the player.</P>
+
+<P>If the session was created with the DVSESSION_SERVERCONTROLTARGET flag, only the server can set the targets for this local client. A call to this method returns DVERR_NOTALLOWED.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice.h.</P>
+
+</BODY>
+</HTML>

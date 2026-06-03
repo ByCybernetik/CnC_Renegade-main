@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>NABTS/FEC VBI Codec Filter</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="nabtsfecvbicodecfilter"></A><SUP></SUP>NABTS/FEC VBI Codec Filter</H1>
+
+<P>The NABTS/FEC VBI codec is a kernel-mode stream class filter used in analog television filter graphs. It processes captured VBI lines and distributes decoded and/or forward-error-corrected SLIP packets containing NABTS data downstream to the <A HREF="bdaslipdeframer.htm">BDA SLIP Deframer</A>, the <A HREF="bdaipsink.htm">BDA IP Sink</A> and ultimately to Winsock. There are no application-callable interfaces on this filter. </P>
+
+<P>The NABTS/FEC VBI codec has two input pins, VBI and HWNABTS. The VBI pin is used if the capture filter is delivering raw VBI data, and the HWNABTS pin is used if the capture filter is delivering decoded VBI data; in this case, the NABTS/FEC VBI codec simply passes the data through to the BDA SLIP Deframer. </P>
+
+<P>The NABTS/FEC VBI codec appears in GraphEdit under the "WDM Streaming VBI Codecs" category. Because this is a kernel-mode filter, applications cannot co-create it directly, but must use the <A HREF="systemdeviceenumerator.htm">System Device Enumerator</A> to instantiate it, as described in <A HREF="enumeratingdevicesandfilters.htm">Enumerating Devices and Filters</A>. This filter must be added to the graph manually using the <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A> method; the Capture Graph Builder cannot be used to add this filter to the graph.</P>
+
+</BODY>
+</HTML>

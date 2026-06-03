@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating Blending Stages</TITLE>
+<META NAME="MS-HAID" CONTENT="creating_blending_stages_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="creating_blending_stages_graphics"></A>Creating Blending Stages</H4>
+
+<devlang value="cpp">
+<P>A blending stage is a set of texture operations and their arguments that define how textures are blended. When making a blending stage, C++ applications invoke the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settexturestagestate.htm"><B>IDirect3DDevice8::SetTextureStageState</B></A> method. The first call specifies the operation that is performed. Two additional invocations define the arguments to which the operation is applied. The following code example illustrates the creation of a blending stage.</P>
+
+<PRE>// This example assumes that lpD3DDev is a valid pointer to an
+// IDirect3DDevice8 interface.
+ 
+// Set the operation for the first texture.
+d3dDevice-&gt;SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_ADD);
+ 
+// Set argument 1 to the texture color.
+d3dDevice-&gt;SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+ 
+// Set argument 2 to the iterated diffuse color.
+d3dDevice-&gt;SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+</PRE>
+
+<P>Texel data in textures contain color and alpha values. Applications can define separate operations for both color and alpha values in a single blending stage. Each operation, color and alpha, has its own arguments. For details, see <A HREF="../../../../Reference/CPP/D3D/Enums/d3dtexturestagestatetype.htm"><B>D3DTEXTURESTAGESTATETYPE</B></A>.</P>
+
+<P>Although not part of the Microsoft&reg; Direct3D&reg; API, you can insert the following macros into your application to abbreviate the code required for creating texture blending stages.</P>
+
+<PRE>#define SetTextureColorStage( dev, i, arg1, op, arg2 )     \
+   dev-&gt;SetTextureStageState( i, D3DTSS_COLOROP, op);      \
+   dev-&gt;SetTextureStageState( i, D3DTSS_COLORARG1, arg1 ); \
+   dev-&gt;SetTextureStageState( i, D3DTSS_COLORARG2, arg2 );
+
+#define SetTextureAlphaStage( dev, i, arg1, op, arg2 )     \
+   dev-&gt;SetTextureStageState( i, D3DTSS_ALPHAOP, op);      \
+   dev-&gt;SetTextureStageState( i, D3DTSS_ALPHARG1, arg1 );  \
+   dev-&gt;SetTextureStageState( i  D3DTSS_ALPHARG2, arg2 );
+</PRE>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

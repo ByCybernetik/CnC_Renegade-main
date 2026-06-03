@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Obtaining the 3-D Buffer Object</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_obtaining_the_3_d_buffer_object_dxaudio"></A><SUP></SUP>Obtaining the 3-D Buffer Object</H3>
+
+<P>The <A HREF="_dx_idirectsound3dbuffer8_dxaudio.htm"><B>IDirectSound3DBuffer8</B></A> interface is obtained from a secondary DirectSound buffer that has been created with the DSBCAPS_CTRL3D flag in the <B>dwFlags</B> member of the <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A> structure. </P>
+
+<P>If your application is using the DirectMusic performance and audiopaths, you can create an audiopath containing a 3-D buffer by passing <A HREF="_dx_dmus_apath_dynamic_3d_dxaudio.htm">DMUS_APATH_DYNAMIC_3D</A> as the <I>dwType</I> parameter to <A HREF="_dx_idirectmusicperformance8_createstandardaudiopath_dxaudio.htm"><B>IDirectMusicPerformance8::CreateStandardAudioPath</B></A>. </P>
+
+<P>You can also create a suitable audiopath from a configuration object. An audiopath configuration can specify 3-D parameters for a buffer. When the audiopath is created, the 3-D properties of the buffer are initialized with these parameters.</P>
+
+<P>To obtain an interface to a 3-D buffer in an audiopath, call <A HREF="_dx_idirectmusicaudiopath8_getobjectinpath_dxaudio.htm"><B>IDirectMusicAudioPath8::GetObjectInPath</B></A> or <A HREF="_dx_idirectmusicsegmentstate8_getobjectinpath_dxaudio.htm"><B>IDirectMusicSegmentState8::GetObjectInPath</B></A>, with <I>dwStage</I> set to DMUS_PATH_BUFFER. </P>
+
+<P>The following sample code creates a standard audiopath and retrieves an <B>IDirectSound3DBuffer8</B> interface:</P>
+
+<PRE class=syntax><CODE>HRESULT      hr;
+IDirectMusicAudioPath8*  g_p3DAudioPath;
+IDirectSound3DBuffer8* g_pDS3DBuffer; 
+
+if (FAILED(hr = pPerformance-&gt;CreateStandardAudioPath(
+    DMUS_APATH_DYNAMIC_3D, 64, TRUE, &amp;g_p3DAudioPath)))
+  return hr;
+ 
+if (FAILED(hr = g_p3DAudioPath-&gt;GetObjectInPath( 
+    DMUS_PCHANNEL_ALL, DMUS_PATH_BUFFER, 0,
+    GUID_NULL, 0, IID_IDirectSound3DBuffer8, 
+    (LPVOID*) &amp;g_pDS3DBuffer)))
+  return hr;
+ </CODE></PRE>
+
+<P>If your application is creating and managing its own DirectSound secondary buffers without using the DirectMusic performance, you can retrieve the <B>IDirectSound3DBuffer8</B> interface by calling the <B>IDirectSoundBuffer8::QueryInterface</B> method on the buffer, as in the following sample code:</P>
+
+<PRE class=syntax><CODE>// Assume that lpDsbSecondary is a valid IDirectSoundBuffer8
+// that has been created with DSBCAPS_CTRL3D.
+ 
+LPDIRECTSOUND3DBUFFER8 lpDs3dBuffer;
+ 
+HRESULT hr = lpDsbSecondary-&gt;QueryInterface(IID_IDirectSound3DBuffer8, 
+                (LPVOID *)&amp;lpDs3dBuffer); 
+</CODE></PRE>
+
+</BODY>
+</HTML>

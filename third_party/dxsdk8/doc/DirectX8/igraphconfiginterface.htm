@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IGraphConfig Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="igraphconfiginterface"></A><SUP></SUP>IGraphConfig Interface</H1>
+
+<P>The Filter Graph Manager exposes <B>IGraphConfig</B> to support dynamic graph building. This interface enables applications and filters to reconfigure the filter graph while the graph is in a running state, and without losing data from the stream.</P>
+
+<P>The most straightforward way to rebuild the graph dynamically is to call the <A HREF="igraphconfigreconnect.htm"><B>IGraphConfig::Reconnect</B></A> method. This method handles most of the details of dynamically rebuilding the graph. If a situation ever arises where you want to implement your own technique, <B>IGraphConfig</B> also provides the <A HREF="igraphconfigreconfigure.htm"><B>IGraphConfig::Reconfigure</B></A> method. This method obtains a lock on the filter graph and then calls a callback function in your application, which reconfigures the graph. With this method, most of the work is shifted to your application. For more information, see <A HREF="dynamicgraphbuilding.htm">Dynamic Graph Building</A>.</P>
+
+<P>To optimize the process of adding and removing filters, the filter graph maintains a cache of filters. During a call to the <B>Reconnect</B> method, you can specify that any filters removed from the graph get added to the cache. You can also add a filter to the cache directly, if you know it is likely to be needed, by calling <A HREF="igraphconfigaddfiltertocache.htm"><B>IGraphConfig::AddFilterToCache</B></A>. The <A HREF="igraphbuilderrender.htm"><B>IGraphBuilder::Render</B></A>, <A HREF="igraphbuilderrenderfile.htm"><B>IGraphBuilder::RenderFile</B></A>, and <A HREF="igraphbuilderconnect.htm"><B>IGraphBuilder::Connect</B></A> methods automatically try to use filters in the cache before using other filters. Also, in the <B>Reconnect</B> method you can specify that only cached filters will be used for the reconnection. Note that filters held in the cache are not actually part of the graph. They are disconnected from any pins and are kept in a stopped state.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IGraphConfig</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="igraphconfigreconnect.htm"><B>Reconnect</B></A></TD>
+<TD width=50%>Performs a dynamic reconnection between two pins.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="igraphconfigreconfigure.htm"><B>Reconfigure</B></A></TD>
+<TD width=50%>Locks the filter graph and calls a callback function in the application or filter to perform a dynamic reconfiguration.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="igraphconfigaddfiltertocache.htm"><B>AddFilterToCache</B></A></TD>
+<TD width=50%>Adds a filter to the filter cache.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="igraphconfigremovefilterfromcache.htm"><B>RemoveFilterFromCache</B></A></TD>
+<TD width=50%>Removes a filter from the filter cache.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="igraphconfigenumcachefilter.htm"><B>EnumCacheFilter</B></A></TD>
+<TD width=50%>Enumerates the filters in the filter cache.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="igraphconfiggetstarttime.htm"><B>GetStartTime</B></A></TD>
+<TD width=50%>Retrieves the reference time used when the filter graph was last put into a running state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="igraphconfigpushthroughdata.htm"><B>PushThroughData</B></A></TD>
+<TD width=50%>Pushes data through the filter graph to the specified pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="igraphconfigsetfilterflags.htm"><B>SetFilterFlags</B></A></TD>
+<TD width=50%>Sets a filter's configuration information.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="igraphconfiggetfilterflags.htm"><B>GetFilterFlags</B></A></TD>
+<TD width=50%>Retrieves a filter's configuration information.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="igraphconfigremovefilterex.htm"><B>RemoveFilterEx</B></A></TD>
+<TD width=50%>Removes a filter from the filter graph.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>DDS File Format</TITLE>
+<META NAME="MS-HAID" CONTENT="dds_file_format_graphics"></META>
+    <META NAME="MS-HKWD" CONTENT="DDS file format">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H1><A NAME="dds_file_format_graphics"></A>DDS File Format</H1>
+
+<devlang value="cpp">
+<P>The Microsoft&reg; DirectDraw&reg; Surface (DDS) file format is used to store textures and cubic environment maps, both with and without mipmap levels.  This format can store uncompressed and compressed pixel formats, and is the preferred file format for storing DXTn compressed data.  This file format is supported by the Microsoft  DirectX&reg; Texture tool (<A HREF="../../Samples/CPP/DxTexTool.htm">DXTex Tool</A>), as well as some third party tools, and by the Microsoft Direct3DX library.</P>
+</devlang>
+
+ 
+
+
+<P>This format was introduced with DirectX 7.0.  In DirectX 8.0, support for volume textures was added.</P>
+
+<H2>File Layout</H2>
+<P>The basic structure of a DDS file is a header, and one or more surfaces written to a binary file.  The header consists of a four-character code and a DDSURFACEDESC2 structure.  This header contains all the information needed to determine the contents of the entire file. The image below shows the layout of a DDS file.</P>
+
+<IMG SRC="../../../../Art/DDSFileLayout.gif" ALT="DDS File Layout">
+
+
+<H2>Surface Format Header</H2>
+
+<P>The DDSURFACEDESC2 structure describes the file contents using the standard flags and values defined in the DirectDraw documentation, but files should use a restricted set of values to ensure full compatibility.  A robust reader should verify key values and a robust writer should ensure all required flags are set for the different fields and options to ensure easy loading by the application or other tool. Also, a robust reader should not use a field unless the corresponding flag is set, and a robust writer should set all undefined fields to 0.</P>
+
+<P>The table below shows the members of the DDSURFACEDESC2 structure.</P>
+
+<TABLE>
+<TR><TH>Member</TH><TH>Description</TH></TR>
+<TR><TD>DWORD dwSize</TD><TD>Size of structure. This member must be set to 124.</TD></TR>
+<TR><TD>DWORD dwFlags</TD><TD>Flags to indicate valid fields.  Always include DDSD_CAPS, DDSD_PIXELFORMAT, DDSD_WIDTH, DDSD_HEIGHT and either DDSD_PITCH or DDSD_LINEARSIZE.</TD></TR>
+<TR><TD>DWORD dwHeight</TD><TD>Height of the main image in pixels</TD></TR>
+<TR><TD>DWORD dwWidth</TD><TD>Width of the main image in pixels</TD></TR>
+<TR><TD>DWORD dwPitchOrLinearSize</TD><TD>For uncompressed formats, this is the number of bytes per scan line (DWORD aligned) for the main image.  <i>dwFlags</i> should include DDSD_PITCH in this case.
+For compressed formats, this is the total number of bytes for the main image.  <i>dwFlags</i> should be include DDSD_LINEARSIZE in this case.</TD></TR>
+<TR><TD>DWORD dwDepth</TD><TD>For volume textures, this is the depth of the volume.  <i>dwFlags</i> should include DDSD_DEPTH in this case.</TD></TR>
+<TR><TD>DWORD dwMipMapCount</TD><TD>For items with mipmap levels, this is the total number of levels in the mipmap chain of the main image.  <i>dwFlags</i> should include DDSD_MIPMAPCOUNT in this case</TD></TR>
+<TR><TD>DWORD dwReserved1[11]</TD><TD></TD></TR>
+<TR><TD>DDPIXELFORMAT ddpfPixelFormat</TD><TD>A 32-byte value that specifies the pixel format structure.</TD></TR>
+<TR><TD>DDCAPS2 ddsCaps</TD><TD>A 16-byte value that specifies the capabilities structure.</TD></TR>
+<TR><TD>DWORD dwReserved2</TD><TD></TD></TR>
+</TABLE>
+
+<P>Note that the field names used in this description do not correspond exactly with the DDSURFACEDESC2 fields due to the restrictions placed on the DDS file format, but a standard DDSURFACEDESC2 structure can and should be used. Use the magic DDS value and the header <i>dwSize</i> value to validate the file.</P>
+
+<P>The pixel format of the image is given in the <i>ddpfPixelFormat</i> field of the header, and can describe all the formats supported by Microsoft Direct3D&reg;.  DDS files are usually restricted to either RGB or FOURCC formats, and the use of other formats is not generally supported.  Restrict usage to RGB formats A8R8G8B8, A1R5G5B5, A4R4G4B4, R8G8B8, R5G6B5; and FOURCC formats DXT1, DXT2, DXT3, DXT4, and DXT5 to ensure the best support.  A well-written reader should handle more formats, if possible.</P>
+
+<P>The following table shows the layout of the DDPIXELFORMAT structure.</P>
+
+<TABLE>
+<TR><TH>Member</TH><TH>Description</TH></TR>
+<TR><TD>DWORD dwSize</TD><TD>Size of structure. This member must be set to 32.</TD></TR>
+<TR><TD>DWORD dwFlags</TD><TD>Flags to indicate valid fields.  Uncompressed formats will usually use DDPF_RGB to indicate an RGB format, while compressed formats will use DDPF_FOURCC with a four-character code.</TD></TR>
+<TR><TD>DWORD dwFourCC</TD><TD>This is the four-character code for compressed formats.  <i>dwFlags</i> should include DDPF_FOURCC in this case.  For DXTn compression, this is set to "DXT1", "DXT2", "DXT3", "DXT4", or "DXT5".</TD></TR>
+<TR><TD>DWORD dwRGBBitCount</TD><TD>For RGB formats, this is the total number of bits in the format.  <i>dwFlags</i> should include DDPF_RGB in this case.  This value is usually 16, 24, or 32. For A8R8G8B8, this value would be 32.</TD></TR>
+<TR><TD>DWORD dwRBitMask<BR>
+DWORD dwGBitMask<BR>
+DWORD dwBBitMask</TD><TD>For RGB formats, this contains the masks for the red, green, and blue channels.  For A8R8G8B8, these values would be 0x00ff0000, 0x0000ff00, and 0x000000ff respectively.</TD></TR>
+<TR><TD>DWORD dwRGBAlphaBitMask</TD><TD>For RGB formats, this contains the mask for the alpha channel, if any.  dwFlags should include DDPF_ALPHAPIXELS in this case.  For A8R8G8B8, this value would be 0xff000000.</TD></TR>
+</TABLE>
+
+<P>The final details of the format are inferred from the capabilities bits set in the <i>ddsCaps</i> field of the header. The layout of the <i>ddsCaps</i> structure is shown in the table below.</P>
+
+<TABLE>
+<TR><TH>Member</TH><TH>Description</TH></TR>
+<TR><TD>DWORD dwCaps1</TD><TD>DDS files should always include DDSCAPS_TEXTURE.  If the file contains mipmaps, DDSCAPS_MIPMAP
+should be set.  For any DDS file with more than one main surface, such as a mipmaps, cubic environment map, or volume texture, DDSCAPS_COMPLEX should also be set.</TD></TR>
+<TR><TD>DWORD dwCaps2</TD><TD>For cubic environment maps, DDSCAPS2_CUBEMAP
+should be included as well as one or more faces of the map (DDSCAPS2_CUBEMAP_POSITIVEX, DDSCAPS2_CUBEMAP_NEGATIVEX, DDSCAPS2_CUBEMAP_POSITIVEY, DDSCAPS2_CUBEMAP_NEGATIVEY, DDSCAPS2_CUBEMAP_POSITIVEZ, DDSCAPS2_CUBEMAP_NEGATIVEZ).
+For volume textures, DDSCAPS2_VOLUME should be included.</TD></TR>
+<TR><TD>DWORD Reserved[2]</TD><TD></TD></TR>
+</TABLE>	
+
+<P>Note that as of DirectX 8.0, cubic environment maps are always written with all faces defined.</P>
+
+The following topics show the layout.
+
+<UL>
+    <LI><A HREF="DDSTextures.htm">DDS File Layout for Textures</A><P></P></LI>
+    <LI><A HREF="DDSCubicEnvironmentMaps.htm">DDS File Layout for Cubic Environment Maps</A><P></P></LI>
+    <LI><A HREF="DDSVolumeTextures.htm">DDS File Layout for Volume Textures</A><P></P></LI>
+    <LI><A HREF="DDSBitFlagValues.htm">DDS Bit Flag Values</A><P></P></LI>
+</UL>
+
+</BODY>
+</HTML>

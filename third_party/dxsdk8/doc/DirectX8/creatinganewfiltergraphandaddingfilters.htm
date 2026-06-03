@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating a New Filter Graph and Adding Filters</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="creatinganewfiltergraphandaddingfilters"></A><SUP></SUP>Creating a New Filter Graph and Adding Filters</H3>
+
+<P>The following code fragment demonstrates how to create the new (empty) filter graph object. </P>
+
+<PRE class=syntax><CODE>    Dim g_objMC as FilgraphManager  
+    Set g_objMC = New FilgraphManager  ' create the new filter graph 
+</CODE></PRE>
+
+<P>When you choose to create an empty filter graph and add individual filters, you must know the filter type. In general, there are three categories of filters: source filters, transform filters, and renderer filters. The procedure for adding source filters uses a different method than the procedure for adding transform and renderer filters. </P>
+
+<P>Add source filters to the filter graph by calling the <A HREF="addsourcefiltermethodimediacontrolobject.htm"><B>FilgraphManager.AddSourceFilter</B></A> method and supplying the name of a file of the specified source type or stored filter graph. </P>
+
+<PRE class=syntax><CODE>Dim objFilter As Object  ' temporary object for valid syntax; not used 
+ 
+    CommonDialog1.ShowOpen  ' get the name of the source or filter graph file 
+    g_objMC.AddSourceFilter CommonDialog1.filename, objFilter 
+</CODE></PRE>
+
+<P>Add transform and renderer filters to the filter graph by calling the <A HREF="filtermethodiregfilterinfoobject.htm"><B>IRegFilterInfo.Filter</B></A> method. The <A HREF="iregfilterinfoobject.htm"><B>IRegFilterInfo</B></A> object can be obtained from the <A HREF="regfiltercollectionpropertyimediacontrolobject.htm"><B>FilgraphManager.RegFilterCollection</B></A> property, which represents the collection of filter objects registered with the system and available for use. </P>
+
+<P>After creating the filter graph and obtaining the <A HREF="imediacontrolobject.htm"><B>FilgraphManager</B></A> object, use the following procedure to add filters. 
+
+<OL>
+	<LI>Obtain the list of registered filters by getting the <A HREF="regfiltercollectionpropertyimediacontrolobject.htm"><B>FilgraphManager.RegFilterCollection</B></A> property. </LI>
+
+	<LI>Search through the collection for the desired filter. Each element in the collection is an <A HREF="iregfilterinfoobject.htm"><B>IRegFilterInfo</B></A> object. </LI>
+
+	<LI>Add the filter to the filter graph by calling the <A HREF="filtermethodiregfilterinfoobject.htm"><B>IRegFilterInfo.Filter</B></A> method. </LI>
+</OL>
+
+<P>The following code illustrates steps 1 and 2: </P>
+
+<PRE class=syntax><CODE> ' code fragment that populates the registered filter list box 
+' global variable g_objRegFilters is set to FilgraphManager.RegFilterCollection
+' Set g_objRegFilters = g_objMC.RegFilterCollection 
+Dim filter As IRegFilterInfo 
+    listRegFilters.Clear 
+    If Not g_objRegFilters Is Nothing Then 
+        For Each filter In g_objRegFilters  ' for each filter in collection 
+            listRegFilters.AddItem filter.Name ' add name to the list box 
+        Next filter 
+    End If 
+</CODE></PRE>
+
+<P>The following code illustrates step 3: </P>
+
+<PRE class=syntax><CODE>Dim filter As IRegFilterInfo 
+' find the selected filter and add it to the graph 
+' g_objRegFilters is the FilgraphManager object's RegFilterCollection property 
+For Each filter In g_objRegFilters 
+    If filter.Name = listRegFilters.Text Then  ' the selected filter? 
+        Dim f As IFilterInfo  ' yes 
+        filter.filter f  ' add to the filter graph, return IFilterInfo f 
+        If f.IsFileSource Then 
+            CommonDialog1.ShowOpen 
+            f.filename = CommonDialog1.filename 
+        End If 
+        Exit For 
+    End If 
+Next filter 
+</CODE></PRE>
+
+</BODY>
+</HTML>

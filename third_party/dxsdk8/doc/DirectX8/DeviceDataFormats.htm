@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Device Data Formats</TITLE>
+<META NAME="MS-HAID" CONTENT="device_data_formats_dinput"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="devices [DirectInput], data formats">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="device_data_formats_dinput"></A>Device Data Formats</H3>
+
+<P>If you are not using Action Mapping, setting the data format for a device is an essential step before you can acquire and begin using the device. This is true even if you do not intend to retrieve immediate (state) data from the device. Microsoft® DirectInput® uses the data format in many methods to identify particular device objects.</P>
+
+<devlang value="cpp">
+<P>The <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setdataformat.htm"><B>IDirectInputDevice8::SetDataFormat</B></A> method tells DirectInput what device objects will be used and how the data will be arranged.</P>
+
+<P>The examples in the reference for the <A HREF="../../CPP_Ref/Structs/didataformat.htm"><B>DIDATAFORMAT</B></A> and <A HREF="../../CPP_Ref/Structs/diobjectdataformat.htm"><B>DIOBJECTDATAFORMAT</B></A> structures show how to set up custom data formats for nonstandard devices. Fortunately, this step is not necessary for the joystick, keyboard, and mouse. DirectInput provides five global variables, <I>c_dfDIJoystick</I>, <I>c_dfDIJoystick2</I>, <I>c_dfDIKeyboard</I>, <I>c_dfDIMouse</I>, and <I>c_dfDIMouse2</I>, which can be passed in to <B>SetDataFormat</B> to create a standard data format for these devices.</P>
+
+<P>In the following code example, <I>lpdiMouse</I> is an initialized pointer to a DirectInputDevice object:</P>
+
+<PRE>lpdiMouse-&gt;SetDataFormat(&amp;c_dfDIMouse); 
+</PRE>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;You cannot change the <B>dwFlags</B> member in the predefined <B>DIDATAFORMAT</B> global variables (for example, to change the property of an axis), because they are <B>const</B> variables. To change properties, use the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_setproperty.htm"><B>IDirectInputDevice8::SetProperty</B></A> method after setting the data format, but before acquiring the device.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

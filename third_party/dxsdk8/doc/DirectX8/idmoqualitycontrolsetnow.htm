@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDMOQualityControl::SetNow</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="idmoqualitycontrolsetnow"></A><SUP></SUP>IDMOQualityControl::SetNow</H3>
+
+<P>The <B>SetNow</B> method specifies the earliest time stamp that the DMO will deliver. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetNow(
+</B>    <B>REFERENCE_TIME</B> <I>rtNow</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>rtNow</I></P>
+
+<P class=indent>[in] Reference time specifying the earliest time stamp to deliver. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Return Code</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>E_FAIL</TD>
+<TD width=51%>Failure</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If quality control is enabled, the DMO discards any samples whose time stamp is less than <I>rtNow</I>. Samples whose time stamp is <I>rtNow</I> or later are processed as efficiently as possible. Depending on the implementation, the DMO might drop some samples to keep pace.</P>
+
+<P>If quality control is disabled, this method has no immediate effect. However, the DMO stores the specified reference time. It uses this value if quality control is enabled at a later time. To enable quality control, call the <A HREF="#idmoqualitycontrolsetnow"><B>IDMOQualityControl::SetNow</B></A> method.</P>
+
+<P>If incoming samples are not time-stamped, the DMO never performs quality control. The application sets the time stamp in the <A HREF="imediaobjectprocessinput.htm"><B>IMediaObject::ProcessInput</B></A> method.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="idmoqualitycontrolinterface.htm"><B>IDMOQualityControl</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

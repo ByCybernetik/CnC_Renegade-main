@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMStreamControl::StopAt</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="iamstreamcontrolstopat"></A><SUP></SUP>IAMStreamControl::StopAt</H3>
+
+<P>The <B>StopAt</B> method informs the pin when to stop delivering data. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT StopAt(
+</B>  <B>const REFERENCE_TIME</B> <B>*</B><I>ptStop</I><B>,</B>
+  <B>BOOL</B> <I>bSendExtra</I><B>,</B>
+  <B>DWORD</B> <I>dwCookie</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>ptStop</I></P>
+
+<P class=indent>[in] Pointer to a <A HREF="reference_time.htm"><B>REFERENCE_TIME</B></A> value that specifies when the pin should stop delivering data. If the value is 0x7FFFFFFFFFFFFFFF, the method cancels any previous stop request. If <I>psStop</I> is NULL, the pin stops immediately. </P>
+
+<P class=dt><I>bSendExtra</I></P>
+
+<P class=indent>[in] Specifies a Boolean value that indicates whether to send an extra sample after the scheduled stop time. If TRUE, the pin sends one extra sample.</P>
+
+<P class=dt><I>dwCookie</I></P>
+
+<P class=indent>[in] Specifies a value to send along with the start notification. See Remarks.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK. Otherwise, returns an <B>HRESULT</B> value indicating the cause of the failure.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the <I>dwCookie</I> parameter is non-zero, the pin will send an <A HREF="ec_stream_control_stopped.htm">EC_STREAM_CONTROL_STOPPED</A> event when it stops delivering data. The first event parameter is a pointer to the pin's <A HREF="ipininterface.htm"><B>IPin</B></A> interface, and the second is the value of <I>dwCookie</I>. If <I>ptStop</I> is NULL or 0x7FFFFFFFFFFFFFFF, no event is sent, and the value of <I>dwCookie</I> is ignored.</P>
+
+<P>In video capture, you would typically call this method on the capture filter's output pin and the multiplexer's input pin. The application should wait for the stop event from the multiplexer. This ensures that the capture filter sends the right number of frames, while guaranteeing that all frames reach the multiplexer. Also, set the <I>bSendExtra</I> parameter to TRUE for the capture pin, but FALSE for the multiplexer pin. This causes the capture filter to send one additional frame. The multiplexer relies on the time stamps from the capture pin, so if the extra frame is not sent, the multiplexer will wait indefinitely for the stop time. When the multiplexer receives the extra frame, it will discard it. </P>
+
+<P>This method handles the following boundary conditions:
+
+<UL type=disc>
+	<LI>If the stop time falls between the start and stop times of a sample, the pin delivers that sample.</LI>
+
+	<LI>If the start time equals the stop time, the pin delivers one sample.</LI>
+</UL>
+
+<P>The number 0x7FFFFFFFFFFFFFFF is the largest possible <B>REFERENCE_TIME</B> value. In the base class library, it is defined as the constant MAX_TIME. </P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="iamstreamcontrolinterface.htm"><B>IAMStreamControl</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

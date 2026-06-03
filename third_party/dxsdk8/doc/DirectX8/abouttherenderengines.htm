@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>About the Render Engines</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="abouttherenderengines"></A><SUP></SUP>About the Render Engines</H3>
+
+<P>This article describes how Microsoft DirectShow Editing Services (DES) renders a video editing project.</P>
+
+<P>In DES, a project is represented as a <nobr><a ID="PopUp" HREF="#directshow:timeline" CLASS="PopLink"><U>timeline</U></a></nobr>. The timeline is useful because it simplifies the most common tasks in video editing, such as rearranging source clips and adding video effects. The DirectShow stream architecture, on the other hand, requires a filter graph. Thus, to render your project, you must translate a timeline into a filter graph. The component that does this is called a <I>render engine</I>. DirectShow provides two render engines:
+
+<UL type=disc>
+	<LI><I>Basic</I> render engine: Builds a filter graph that delivers uncompressed output. </LI>
+
+	<LI><I>Smart</I> render engine: Builds a filter graph that delivers compressed output.</LI>
+</UL>
+
+<P>The smart render engine uses <nobr><a ID="PopUp" HREF="#directshow:smart_recompression" CLASS="PopLink"><U>smart recompression</U></a></nobr> to improve performance. With smart recompression, source files are recompressed only when the original file format differs from the final output format. If the formats match, the source is never decompressed. Smart recompression is supported only for video compression, not for audio compression.</P>
+
+<P>For preview, use the basic render engine. The smart render engine can also preview, but less efficiently because it has to decompress the compressed stream. For writing files, use the smart render engine if you want smart recompression. Otherwise, use the basic render engine. Smart recompression can greatly reduce the time it takes to write the file. </P>
+
+<P class=indent><B><B>Important</B></B>&nbsp;&nbsp;&nbsp;If your source files include ASF files, and your target file is an AVI file, do not use the smart render engine. The file might not play back correctly. Use the basic render engine, or consider writing an ASF file instead.</P>
+
+<P class=indent><B><B>Important</B></B>&nbsp;&nbsp;&nbsp;Both render engines create an invisible window that processes messages. The thread that creates the render engine must have a message loop, to dispatch messages. Also, that thread must not exit until the Render Engine and the Filter Graph Manager are released. Otherwise, the application might deadlock.</P>
+
+<P class=blue><B>Constructing the Filter Graph</B></P>
+
+<P>The filter graph is built in two stages. In the first stage, the render engine constructs a "front end," which is a partial filter graph. The following diagram illustrates a typical front end:</P>
+
+<P><IMG SRC="rendeng1.gif" ALT="Filter graph front end " BORDER=0></P>
+
+<P>The subsystems contain various specialized filters, which the render engine assembles automatically. The front end contains one output pin for each <nobr><a ID="PopUp" HREF="#directshow:group" CLASS="PopLink"><U>group</U></a></nobr> in the timeline. The output pins deliver uncompressed data if you use the basic render engine, or compressed data if you use the smart render engine.</P>
+
+<P>In the second step, the output pins are connected to rendering filters. For preview, the rendering filters are video and audio renderers. For file writing, the rendering filters are multiplexer (mux) filters and file-writer filters.</P>
+
+<P><IMG SRC="rendeng2.gif" ALT="Completing the filter graph " BORDER=0></P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="previewingaproject.htm">Previewing a Project</A></LI>
+
+	<LI><A HREF="writingaprojecttoafile.htm">Writing a Project to a File</A></LI>
+</UL>
+
+</BODY>
+</HTML>

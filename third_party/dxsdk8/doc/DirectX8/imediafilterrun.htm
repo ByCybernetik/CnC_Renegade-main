@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaFilter::Run</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediafilterrun"></A><SUP></SUP>IMediaFilter::Run</H3>
+
+<P>The <B>Run</B> method runs the filter.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Run(
+</B>  <B>REFERENCE_TIME</B> <I>tStart</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>tStart</I></P>
+
+<P class=indent>Reference time corresponding to <nobr><a ID="PopUp" HREF="#directshow:stream_time" CLASS="PopLink"><U>stream time</U></a></nobr> 0. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include those shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>Value</B></TD>
+<TD class=blue width=51%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_FALSE</TD>
+<TD width=51%>Transition is not complete.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%>S_OK</TD>
+<TD width=51%>Success. Transition is complete.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>When a filter is running, it can receive, process, and deliver samples. Source filters generate new samples, and renderer filters render them.</P>
+
+<P>The state transition might be asynchronous. If the method returns before the transition completes, the return value is S_FALSE.</P>
+
+<P>Stream time is calculated as the current reference time minus <I>tStart</I>. To calculate when a media sample should be rendered, the renderer compares the time stamp with the current stream time. Thus, a media sample with a time stamp of zero should be rendered at time <I>tStart</I>. For more information, see <A HREF="timeandclocksindirectshow.htm">Time and Clocks in DirectShow</A>.</P>
+
+<P>When an application calls the <A HREF="imediacontrolrun.htm"><B>IMediaControl::Run</B></A> method, the Filter Graph Manager calls <B>IMediaFilter::Run</B> on each filter. It sets the value of <I>tStart</I> slightly in the future, to account for graph latency.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+
+	<LI><A HREF="imediafilterinterface.htm"><B>IMediaFilter</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

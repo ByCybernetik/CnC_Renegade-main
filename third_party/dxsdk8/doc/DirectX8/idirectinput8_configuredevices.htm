@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInput8::ConfigureDevices</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinput8_configuredevices_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="ConfigureDevices (IDirectInput8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinput8_configuredevices_dinput"></A>IDirectInput8::ConfigureDevices</H1>
+
+<P>Displays property pages for connected input devices and enables the user to map actions to device controls.</P>
+
+<PRE class=syntax><B>HRESULT IDirectInput8::ConfigureDevices(
+   LPDICONFIGUREDEVICESCALLBACK </B><I>lpdiCallback</I><B>,</B>
+<B>   LPDICONFIGUREDEVICESPARAMS   </B><I>lpdiCDParams</I><B>,</B>
+<B>   DWORD  </B><I>dwFlags</I><B>,</B>
+<B>   LPVOID </B><I>pvRefData</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>lpdiCallback</I></DT>
+
+<DD>Address of a callback function to be called each time the contents of the surface change. See <A HREF="../../Callback/diconfiguredevicescallback.htm"><B>DIConfigureDevicesCallback</B></A>. Pass NULL if the application does not handle the display of the property sheet. In this case, Microsoft® DirectInput® displays the property sheet and returns control to the application when the user closes the property sheet. If you supply a callback pointer, you must also supply a valid surface pointer in the <B>lpUnkDDSTarget</B> member of the <A HREF="../../Structs/diconfiguredevicesparams.htm"><B>DICONFIGUREDEVICESPARAMS</B></A> structure.</DD>
+
+<DT><I>lpdiCDParams</I></DT>
+
+<DD>Address of a <B>DICONFIGUREDEVICESPARAMS </B>structure that contains information about users and genres for the game, as well as information about how the user interface is displayed.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD><B>DWORD</B> value that specifies the mode in which the control panel should be invoked. <I>DwFlags </I>must be one of the following values.
+
+<DL>
+<DT>DICD_DEFAULT</DT>
+
+<DD>Open the property sheet in view-only mode. </DD>
+
+<DT>DICD_EDIT</DT>
+
+<DD>Open the property sheet in edit mode. This mode enables the user to change action-to-control mappings. After the call returns, the application should assume current devices are no longer valid, release all device interfaces, and reinitialize them by calling <A HREF="idirectinput8_enumdevicesbysemantics.htm"><B>IDirectInput8::EnumDevicesBySemantics</B></A>.
+</DD>
+</DL>
+</DD>
+
+<DT><I>pvRefData</I></DT>
+
+<DD>Application-defined value to pass to the callback function.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK.</P>
+
+<P>If the method fails, the return value can be one of the following.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_invalidparam_dinput">DIERR_INVALIDPARAM</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dierr_outofmemory_dinput">DIERR_OUTOFMEMORY</A> </TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Hardware vendors provide bitmaps and other display information for their device. </P>
+
+<P>Before calling the method, an application can modify the text labels associated with each action by changing the value in the <B>lptszActionName</B> member of the <A HREF="../../Structs/diaction.htm"><B>DIACTION</B></A> structure.</P>
+
+<P>Configuration is stored for each user of each device for each game. The information can be retrieved by the <A HREF="../IDirectInputDevice8/idirectinputdevice8_buildactionmap.htm"><B>IDirectInputDevice8::BuildActionMap</B></A> method. </P>
+
+<P>By default, acceleration is supported for these pixel formats:
+
+<DL>
+<DT>A1R5G5B5</DT>
+
+<DD>16-bit pixel format with 5 bits reserved for each color and 1 bit reserved for alpha (transparent texel). </DD>
+
+<DT>A8R8G8B8</DT>
+
+<DD>32-bit ARGB pixel format with alpha. </DD>
+
+<DT>R9G8B8</DT>
+
+<DD>24-bit RGB pixel format.</DD>
+
+<DT>X1R5G5B5</DT>
+
+<DD>16-bit pixel format with 5 bits reserved for each color.</DD>
+
+<DT>X8R8G8B8</DT>
+
+<DD>32-bit RGB pixel format with 8 bits reserved for each color.
+</DD>
+</DL>
+
+<P>Other formats will result in color conversion and dramatically slow the frame rate.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Even if the cooperative level for the application is disabling the Microsoft Windows® logo key passively through an exclusive cooperative level or actively through use of the DISCL_NOWINKEY flag, that key will be active while the default action mapping UI is displayed.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

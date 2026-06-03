@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIPROPHEADER</TITLE>
+<META NAME="MS-HAID" CONTENT="dipropheader_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dipropheader_dinput"></A>DIPROPHEADER</H1>
+
+<P>Serves as a header for all property structures.</P>
+
+<PRE class=syntax>typedef struct DIPROPHEADER { 
+    DWORD    dwSize; 
+    DWORD    dwHeaderSize; 
+    DWORD    dwObj; 
+    DWORD    dwHow; 
+} DIPROPHEADER, *LPDIPROPHEADER; 
+ 
+typedef const DIPROPHEADER *LPCDIPROPHEADER;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of the enclosing structure. This member must be initialized before the structure is used.</DD>
+
+<DT><B>dwHeaderSize</B></DT>
+
+<DD>Size of the <B>DIPROPHEADER</B> structure.</DD>
+
+<DT><B>dwObj</B></DT>
+
+<DD>Object for which the property is to be accessed. The value set for this member depends on the value specified in the <B>dwHow</B> member.</DD>
+
+<DT><B>dwHow</B></DT>
+
+<DD>Value that specifies how the <B>dwObj</B> member should be interpreted. This value can be one of the following: 
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=33%>Value </TH>
+<TH align=left width=67%>Meaning </TH>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>DIPH_DEVICE </TD>
+<TD width=67%>The <B>dwObj</B> member must be 0. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>DIPH_BYOFFSET </TD>
+<TD width=67%>The <B>dwObj</B> member is the offset into the current data format of the object whose property is being accessed. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>DIPH_BYUSAGE</TD>
+<TD width=67%>The <B>dwObj</B> member is the <A HREF="../../../Glossary/h.htm#hid_glos">HID</A> usage page and usage values in packed form. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=33%>DIPH_BYID </TD>
+<TD width=67%>The <B>dwObj</B> member is the object type/instance identifier. This identifier is returned in the <B>dwType</B> member of the <A HREF="dideviceobjectinstance.htm"><B>DIDEVICEOBJECTINSTANCE</B></A> structure returned from a previous call to the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_enumobjects.htm"><B>IDirectInputDevice8::EnumObjects</B></A> member. </TD>
+</TR>
+</TABLE><BR>
+
+</DD>
+</DL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

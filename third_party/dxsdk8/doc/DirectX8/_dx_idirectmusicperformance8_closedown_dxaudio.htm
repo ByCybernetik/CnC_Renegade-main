@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicPerformance8::CloseDown</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicperformance8_closedown_dxaudio"></A><SUP></SUP>IDirectMusicPerformance8::CloseDown</H3>
+
+<P>The <B>CloseDown </B>method closes down the performance object. An application that created the performance object and called <A HREF="_dx_idirectmusicperformance8_init_dxaudio.htm"><B>IDirectMusicPerformance8::Init</B></A> or <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A> on it must call <B>CloseDown</B> before the performance is released.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>HRESULT CloseDown();
+</CODE></B></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P>None.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>The method returns S_OK.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Failure to call <B>CloseDown</B> can cause memory leaks or program failures.</P>
+
+<P><B>CloseDown</B> handles the release of the <A HREF="_dx_idirectmusic8_dxaudio.htm"><B>IDirectMusic8</B></A> interface if this reference was created by <A HREF="_dx_idirectmusicperformance8_init_dxaudio.htm"><B>IDirectMusicPerformance8::Init</B></A> or <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A>. If the application explicitly created the DirectMusic object, the application is responsible for releasing the reference.</P>
+
+<P>If the DirectSound object was created in the call to <B>Init</B> or <B>InitAudio</B> but no reference was returned to the application, <B>CloseDown</B> also releases DirectSound and all DirectSound buffers. If your application has obtained any interfaces to DirectSound buffers, it should release them before calling <B>Closedown</B>. </P>
+
+<P>If the application created DirectSound explicitly, or obtained a reference form <B>Init</B> or <B>InitAudio</B>, it is responsible for releasing DirectSound.</P>
+
+<P>The method releases any downloaded instruments that have not been unloaded.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicperformance8_dxaudio.htm"><B>IDirectMusicPerformance8</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

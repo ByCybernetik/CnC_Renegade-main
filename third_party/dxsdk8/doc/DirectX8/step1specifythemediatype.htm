@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 1. Specify the Media Type</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="step1specifythemediatype"></A><SUP></SUP>Step 1. Specify the Media Type</H1>
+
+<P>You must configure the Sample Grabber for the desired media type before you connect it to any other filters. First call <B>CoCreateInstance</B> to create the Sample Grabber, and <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A> to add it to the filter graph. Then query the Sample Grabber for the <A HREF="isamplegrabberinterface.htm"><B>ISampleGrabber</B></A> interface and call the <A HREF="isamplegrabbersetmediatype.htm"><B>ISampleGrabber::SetMediaType</B></A> method. This method specifies the media type that the Sample Grabber will use to connect. You can specify just the major type; or the major type plus the subtype; or the major type, subtype, and format type. (For more information, see <A HREF="am_media_typestructure.htm"><B>AM_MEDIA_TYPE</B></A>.)</P>
+
+<P>For example, if you want to grab an uncompressed video frame that is compatible with the current display mode, set the major type to MEDIATYPE_Video and set the subtype based on the current bit depth of the display:</P>
+
+<PRE class=syntax><CODE>// Create the Sample Grabber.
+IBaseFilter *pF = NULL;
+ISampleGrabber *pGrabber = NULL;
+hr = CoCreateInstance(CLSID_SampleGrabber, NULL, CLSCTX_INPROC_SERVER,
+    IID_IBaseFilter, reinterpret_cast&lt;void**&gt;(&amp;pF));
+hr = pF-&gt;QueryInterface(IID_ISampleGrabber,
+    reinterpret_cast&lt;void**&gt;(&amp;pGrabber));
+hr = pGraph-&gt;AddFilter(pF, L"SampleGrabber");
+// Find the current bit depth.
+HDC hdc = GetDC(NULL);
+int iBitDepth = GetDeviceCaps(hdc, BITSPIXEL);
+ReleaseDC(NULL, hdc);
+// Set the media type.
+AM_MEDIA_TYPE mt;
+ZeroMemory(&amp;mt, sizeof(AM_MEDIA_TYPE));
+mt.majortype = MEDIATYPE_Video;
+switch (iBitDepth)
+{
+case 8:
+    mt.subtype = MEDIASUBTYPE_RGB8;
+    break;
+case 16:
+    mt.subtype = MEDIASUBTYPE_RGB555;
+    break;
+case 24:
+    mt.subtype = MEDIASUBTYPE_RGB24;
+    break;
+case 32:
+    mt.subtype = MEDIASUBTYPE_RGB32;
+    break;
+default:
+    return E_FAIL;
+}
+hr = pGrabber-&gt;SetMediaType(&amp;mt);
+</CODE></PRE>
+
+</BODY>
+</HTML>

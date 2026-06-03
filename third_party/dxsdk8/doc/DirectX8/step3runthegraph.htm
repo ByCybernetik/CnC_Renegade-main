@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 3. Run the Graph</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="step3runthegraph"></A><SUP></SUP>Step 3. Run the Graph</H1>
+
+<P>The Sample Grabber functions in one of two modes:
+
+<UL type=disc>
+	<LI>Buffering mode makes a copy of each sample before delivering the sample downstream.</LI>
+
+	<LI>Callback mode invokes an application-defined callback function on each sample. </LI>
+</UL>
+
+<P>This article describes only buffering mode. Before using callback mode, be aware that the callback function must be quite limited. Otherwise, it can drastically reduce performance or even cause deadlocks. For more information, see <A HREF="isamplegrabbersetcallback.htm"><B>ISampleGrabber::SetCallback</B></A>. </P>
+
+<P>To activate buffering mode, call the <A HREF="isamplegrabbersetbuffersamples.htm"><B>ISampleGrabber::SetBufferSamples</B></A> method with the value TRUE. You can also use the <A HREF="isamplegrabbersetoneshot.htm"><B>ISampleGrabber::SetOneShot</B></A> method, which causes the Sample Grabber to stop the graph after it receives one sample. This is useful if you want to grab a single frame from the stream. To do so, seek the graph to the desired time, run the graph, and wait for the <A HREF="ec_complete.htm">EC_COMPLETE</A> event. Note that the level of frame accuracy depends on the source. For example, seeking an MPEG file is often not frame accurate.</P>
+
+<PRE class=syntax><CODE>// Set one-shot mode and buffering.
+hr = pGrabber-&gt;SetOneShot(TRUE);
+hr = pGrabber-&gt;SetBufferSamples(TRUE);
+
+IMediaFilter *pMediaFilter = NULL;
+IMediaControl *pControl = NULL;
+IMediaEventEx *pEvent = NULL;
+/* Query the Filter Graph Manager for these interfaces. (Not shown.) */
+
+pMediaFilter-&gt;SetSyncSource(NULL); // Turn off the reference clock.
+pControl-&gt;Run(); // Run the graph.
+pEvent-&gt;WaitForCompletion(INFINITE, &amp;evCode); // Wait till it's done.
+</CODE></PRE>
+
+</BODY>
+</HTML>

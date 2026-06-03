@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Selecting and Paying Tolls (Visual Basic)</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="selectingandpayingtolls"></A><SUP></SUP>Selecting and Paying Tolls (Visual Basic)</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>When a policy creates a denial and its associated tolls, the application must display them and enable the user to select tolls for payment. When you design the application's UI, consider the following points:
+
+<UL type=disc>
+	<LI>To unblock the request, the user must resolve every denial.</LI>
+
+	<LI>For each denial, it is sufficient to pay one toll to resolve the denial.</LI>
+
+	<LI>If a toll has secondary denials, the user must resolve all of them before paying the toll.</LI>
+
+	<LI>The denial/toll tree is arbitrarily deep.</LI>
+</UL>
+
+<P>When a policy adds a toll to a denial, the <B>CAManager</B> fires a <A HREF="denialtolladded.htm"><B>DenialTollAdded</B></A> event. If a policy adds a secondary denial to a toll, the <B>CAManager</B> fires a <A HREF="tolldenialadded.htm"><B>TollDenialAdded</B></A> event. It also fires events when a policy removes a toll or a denial. The application can use these events to keep its UI updated. </P>
+
+<P>The user might need to resolve several denials, so toll payment happens in two stages:
+
+<OL>
+	<LI>Select which tolls to pay by calling the <A HREF="icatollselectvb.htm"><B>ICAToll.Select</B></A> method. This method sets the toll's <A HREF="icatollstatevb.htm"><B>ICAToll.State</B></A> property to <B>Selected</B>, unselects any other tolls in the same collection, and triggers a <A HREF="tollstatechanged.htm"><B>TollStateChanged</B></A> event. </LI>
+
+	<LI>Retrieve the <A HREF="icarequestdenialsvb.htm"><B>ICARequest.Denials</B></A> collection and call the <A HREF="cadenialspayselectedtolls.htm"><B>CADenials.PaySelectedTolls</B></A> method. This method traverses the denial/toll tree, depth first, and calls the <A HREF="icatollpaytollvb.htm"><B>ICAToll.PayToll</B></A> method on every toll that is both selected <I>and</I> not blocked by a denial. Each toll implements its own <B>PayToll</B> method, possibly with its own UI, such as a dialog box.</LI>
+</OL>
+
+<P>In a typical application, the user will initiate these actions. For example, the application might call <B>Select</B> when the user clicks on a toll, and call <B>PaySelectedTolls</B> when the user clicks a "Pay Tolls" button. Use the <A HREF="cadenialscountselected.htm"><B>CADenials.CountSelected</B></A> property to determine whether the user has selected enough tolls to unblock the request. </P>
+
+<P>The following example shows an outline of what to do. The details will depend on your application's UI.</P>
+
+<PRE class=syntax><CODE>' Respond to the toll-added event.
+Private Sub mCAManager_DenialTollAdded( _
+    ByVal pDenial As MSTvCALib.ICADenial, _
+    ByVal pToll As MSTvCALib.ICAToll, _
+    ByVal cTolls As Long _
+)
+    ' Private method to display the toll.
+    UpdateUISomehow(pToll.Description(MSTvCALib.Short))
+End Sub
+
+' The user selected a toll.
+Private Sub UserSelectedSomeToll(iToll As ICAToll)
+    iToll.Select (True)
+    Dim cSelected As Long
+    cSelected = mCAManager.ActiveRequest.Denials.CountSelected
+    PayTollsButton.Enabled = cSelected &gt; 0
+End Sub
+
+' The user wants to pay the selected tolls.
+Private Sub PayTollsButton_Click()
+    Dim CADenials As CADenials
+    Set CADenials = mCAManager.ActiveRequest.Denials
+    CADenials.PaySelectedTolls
+End Sub
+</CODE></PRE>
+
+<P class=blue><B>Refunding Paid Tolls</B></P>
+
+<P>The <B>CAManager</B> keeps a collection of paid tolls. Whenever the user pays a toll, the owning policy copies that toll into the collection. The toll's <A HREF="icatollrefundablevb.htm"><B>ICAToll.Refundable</B></A> property indicates whether the user can obtain a refund for the toll. The value depends on the implementation of the toll and the owning policy. If the toll is refundable, you can refund it by calling the <A HREF="icatollrefundtollvb.htm"><B>ICAToll.RefundToll</B></A> method. </P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Music Values and MIDI Notes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_music_values_and_midi_notes_dxaudio"></A><SUP></SUP>Music Values and MIDI Notes</H1>
+
+<P>Notes in a <nobr><a ID="PopUp" HREF="#directxaudio:pattern" CLASS="PopLink"><U>pattern</U></a></nobr> within a DirectMusic <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr> are not fixed notes. Rather, they are <I>music values</I> that become actual notes only when they are transposed to the current chord according to the current <I>play mode</I> and <I>subchord level</I>. </P>
+
+<P>A music value is a representation of the note's intended role. For example, a music value can specify that a note is intended to be played as the second position in the chord, up one in the scale. When that music value is applied to a particular chord, it is converted to the appropriate MIDI note—the one in the second position in the chord, up one in the scale. </P>
+
+<P>The play mode determines how to interpret the note against the chord. For example, if the mode is DMUS_PLAYMODE_NORMALCHORD, the note is interpreted against the intervals of the chord and scale, based on the root of the chord. If the mode is DMUS_PLAYMODE_FIXEDTOKEY, the note is interpreted as a linear value. </P>
+
+<P>To allow for complex harmonies with multiple parallel chord progressions, DirectMusic chords can comprise multiple subchords. The subchord level is a value in the range from 0 through 31 that determines which subchords of a chord can be used in establishing the music value. Each subchord is valid for one or more levels, as defined by the author of the music. DirectMusic Producer supports up to four subchords per chord.</P>
+
+<P>When a segment is played, each note is encapsulated in a message structure that specifies the original music value and the final MIDI note along with the play mode and subchord level that were used in transposition. Most applications don't deal directly with note messages, but tools can intercept them and alter the notes. For example, a tool could intercept a note that was transposed in a certain play mode, change the play mode, and calculate a new MIDI value before passing on the message.</P>
+
+<P>More information on music values, play modes, chords, and subchords is contained in the following reference topics:
+
+<UL type=disc>
+	<LI><A HREF="_dx_dmus_note_pmsg_dxaudio.htm"><B>DMUS_NOTE_PMSG</B></A></LI>
+
+	<LI><A HREF="_dx_dmus_playmode_flags_dxaudio.htm"><B>DMUS_PLAYMODE_FLAGS</B></A></LI>
+
+	<LI><A HREF="_dx_dmus_chord_param_dxaudio.htm"><B>DMUS_CHORD_PARAM</B></A></LI>
+
+	<LI><A HREF="_dx_dmus_chord_key_dxaudio.htm"><B>DMUS_CHORD_KEY</B></A></LI>
+
+	<LI><A HREF="_dx_dmus_subchord_dxaudio.htm"><B>DMUS_SUBCHORD</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_miditomusic_dxaudio.htm"><B>IDirectMusicPerformance8::MIDIToMusic</B></A></LI>
+
+	<LI><A HREF="_dx_idirectmusicperformance8_musictomidi_dxaudio.htm"><B>IDirectMusicPerformance8::MusicToMIDI</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

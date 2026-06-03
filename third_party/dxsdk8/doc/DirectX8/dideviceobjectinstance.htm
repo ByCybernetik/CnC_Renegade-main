@@ -1,0 +1,203 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DIDEVICEOBJECTINSTANCE</TITLE>
+<META NAME="MS-HAID" CONTENT="dideviceobjectinstance_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dideviceobjectinstance_dinput"></A>DIDEVICEOBJECTINSTANCE</H1>
+
+<P>Describes a device object instance. This structure is used with the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_enumobjects.htm"><B>IDirectInputDevice8::EnumObjects</B></A> method to provide the <A HREF="../Callback/dienumdeviceobjectscallback.htm"><B>DIEnumDeviceObjectsCallback</B></A> callback function with information about a particular object associated with a device, such as an axis or button. It is also used with the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_getobjectinfo.htm"><B>IDirectInputDevice8::GetObjectInfo</B></A> method to retrieve information about a device object.</P>
+
+<PRE class=syntax>typedef struct DIDEVICEOBJECTINSTANCE { 
+    DWORD dwSize; 
+    GUID  guidType; 
+    DWORD dwOfs; 
+    DWORD dwType; 
+    DWORD dwFlags; 
+    TCHAR tszName[MAX_PATH]; 
+    DWORD dwFFMaxForce; 
+    DWORD dwFFForceResolution; 
+    WORD  wCollectionNumber;
+    WORD  wDesignatorIndex;
+    WORD  wUsagePage;
+    WORD  wUsage;
+    DWORD dwDimension;
+    WORD  wExponent;
+    WORD  wReportId;
+} DIDEVICEOBJECTINSTANCE, *LPDIDEVICEOBJECTINSTANCE; 
+ 
+typedef const DIDEVICEOBJECTINSTANCE *LPCDIDEVICEOBJECTINSTANCE;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Size of the structure, in bytes. During enumeration, the application can inspect this value to determine how many members of the structure are valid. When the structure is passed to the <B>IDirectInputDevice8::GetObjectInfo</B> method, this member must be initialized to <B>sizeof(DIDEVICEOBJECTINSTANCE)</B>.</DD>
+
+<DT><B>guidType</B></DT>
+
+<DD>Unique identifier that indicates the object type. This member is optional. If present, it can be one of the following values: 
+
+<DL>
+<DT>GUID_XAxis</DT>
+
+<DD>The horizontal axis. For example, it can represent the left-right motion of a mouse.</DD>
+
+<DT>GUID_YAxis</DT>
+
+<DD>The vertical axis. For example, it can represent the forward-backward motion of a mouse.</DD>
+
+<DT>GUID_ZAxis</DT>
+
+<DD>The z-axis. For example, it can represent the rotation of a mouse wheel or the movement of a joystick throttle control.</DD>
+
+<DT>GUID_RxAxis</DT>
+
+<DD>Rotation around the x-axis.</DD>
+
+<DT>GUID_RyAxis</DT>
+
+<DD>Rotation around the y-axis.</DD>
+
+<DT>GUID_RzAxis</DT>
+
+<DD>Rotation around the z-axis (often a rudder control).</DD>
+
+<DT>GUID_Slider</DT>
+
+<DD>A slider axis.</DD>
+
+<DT>GUID_Button</DT>
+
+<DD>A mouse button.</DD>
+
+<DT>GUID_Key</DT>
+
+<DD>A keyboard key.</DD>
+
+<DT>GUID_POV</DT>
+
+<DD>A point-of-view indicator.</DD>
+
+<DT>GUID_Unknown</DT>
+
+<DD>Unknown.</DD>
+</DL>
+
+
+<P>Other object types might be defined later.
+</DD>
+
+<DT><B>dwOfs</B></DT>
+
+<DD>Offset within the data format at which data is reported for this object. This value can be used to identify the object in method calls and structures that accept the DIPH_BYOFFSET flag. See Remarks.</DD>
+
+<DT><B>dwType</B></DT>
+
+<DD>Device type that describes the object. It is a combination of DIDFT_* flags that describe the object type (axis, button, and so on) and contains the object instance number in the middle 16 bits. Use the <A HREF="../Macros/didft_getinstance.htm"><B>DIDFT_GETINSTANCE</B></A> macro to extract the object instance number. For the DIDFT_* flags, see <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_enumobjects.htm"><B>IDirectInputDevice8::EnumObjects</B></A>.</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>Flags describing other attributes of the data format. This value can be one of the following:
+
+<DL>
+<DT>DIDOI_ASPECTACCEL</DT>
+
+<DD>The object reports acceleration information.</DD>
+
+<DT>DIDOI_ASPECTFORCE</DT>
+
+<DD>The object reports force information.</DD>
+
+<DT>DIDOI_ASPECTMASK</DT>
+
+<DD>The bits that are used to report aspect information. An object can represent at most one aspect.</DD>
+
+<DT>DIDOI_ASPECTPOSITION</DT>
+
+<DD>The object reports position information.</DD>
+
+<DT>DIDOI_ASPECTVELOCITY</DT>
+
+<DD>The object reports velocity information.</DD>
+
+<DT>DIDOI_FFACTUATOR</DT>
+
+<DD>The object can have force-feedback effects applied to it.</DD>
+
+<DT>DIDOI_FFEFFECTTRIGGER</DT>
+
+<DD>The object can trigger playback of force-feedback effects.</DD>
+
+<DT>DIDOI_GUIDISUSAGE</DT>
+
+<DD>The <B>pguid</B> member of the <A HREF="diobjectdataformat.htm"><B>DIOBJECTDATAFORMAT</B></A> structure contains the desired usage page and usage in a packed <B>DWORD</B>. See <A HREF="../Macros/dimakeusagedword.htm"><B>DIMAKEUSAGEDWORD</B></A>. </DD>
+
+<DT>DIDOI_POLLED</DT>
+
+<DD>The object does not return data until the <A HREF="../Ifaces/IDirectInputDevice8/idirectinputdevice8_poll.htm"><B>IDirectInputDevice8::Poll</B></A> method is called.</DD>
+</DL>
+</DD>
+
+<DT><B>tszName[MAX_PATH]</B></DT>
+
+<DD>Name of the object; for example, "X-Axis" or "Right Shift."</DD>
+
+<DT><B>dwFFMaxForce</B></DT>
+
+<DD>The magnitude of the maximum force that can be created by the actuator associated with this object. Force is expressed in newtons and measured in relation to where the hand would be during normal operation of the device.</DD>
+
+<DT><B>dwFFForceResolution</B></DT>
+
+<DD>The force resolution of the actuator associated with this object. The returned value represents the number of gradations, or subdivisions, of the maximum force that can be expressed by the force-feedback system from 0 (no force) to maximum force.</DD>
+
+<DT><B>wCollectionNumber</B></DT>
+
+<DD>The Human Interface Device (<A HREF="../../../Glossary/h.htm#hid_glos">HID</A>) link collection to which the object belongs. </DD>
+
+<DT><B>wDesignatorIndex</B></DT>
+
+<DD>An index that refers to a designator in the HID physical descriptor. This number can be passed to functions in the HID parsing library (Hidpi.h) to obtain additional information about the device object.</DD>
+
+<DT><B>wUsagePage</B></DT>
+
+<DD>The Human Interface Device (HID) usage page associated with the object, if known. HIDs always report a usage page. Non-HID devices can optionally report a usage page; if they do not, the value of this member is 0.</DD>
+
+<DT><B>wUsage</B></DT>
+
+<DD>The HID usage associated with the object, if known. HIDs always report a usage. Non-HIDs can optionally report a usage; if they do not, the value of this member is 0.</DD>
+
+<DT><B>dwDimension</B></DT>
+
+<DD>A Human Interface Device (HID)code for the dimensional units in which the object's value is reported, if known, or 0 if not known. </DD>
+
+<DT><B>wExponent</B></DT>
+
+<DD>The exponent to associate with the dimension, if known. Dimensional units are always integral, so an exponent might be needed to convert them to nonintegral types.</DD>
+
+<DT><B>wReportId</B></DT>
+
+<DD>Reserved.
+</DD>
+</DL>
+
+<H4>Remarks</H4>
+<P class="note"><b>Warning</b>&nbsp;&nbsp;The value in <B>dwOfs</B> is the offset within the raw data returned by the device, regardless of whether or not the data format has been set for the device. </P>
+
+<P>Applications can use the <B>wUsagePage</B> and <B>wUsage</B> members to obtain additional information about how the object was designed to be used. For example, if <B>wUsagePage</B> has the value 0x02 (vehicle controls) and <B>wUsage</B> has the value 0xB9 (elevator trim), the object was designed to be the elevator trim control on a flight stick. A flight simulator application can use this information to provide more reasonable defaults for objects on the device. HID usage codes are determined by the USB standards committee.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

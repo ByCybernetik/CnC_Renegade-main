@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVSESSIONDESC</TITLE>
+<META NAME="MS-HAID" CONTENT="dvsessiondesc_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="structures (DirectPlay)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="dvsessiondesc_dplay"></A>DVSESSIONDESC</H1>
+
+<P>Describes the desired or current session settings for the Microsoft&reg; DirectPlay&reg; Voice server. This structure is used by the voice session host to configure the session, and by the session host and clients to retrieve information about the current session. The <B>dwFlags</B>, <B>dwSessionType</B>, and <B>guidCT</B> members can only be set when the host starts the voice session. The host can change the buffer settings at any time.</P>
+
+<PRE class=syntax>typedef struct {
+    DWORD  dwSize;
+    DWORD  dwFlags;
+    DWORD  dwSessionType;
+    GUID   guidCT;
+    DWORD  dwBufferQuality;
+    DWORD  dwBufferAggressiveness;
+} DVSESSIONDESC, *LPDVSESSIONDESC, *PDVSESSIONDESC;</PRE>
+
+<H4>Members</H4>
+
+<DL>
+<DT><B>dwSize</B></DT>
+
+<DD>Must be set the to size of this structure, in bytes, before using this structure.</DD>
+
+<DT><B>dwFlags</B></DT>
+
+<DD>Combination of the following flags.
+
+<DL>
+<DT>DVSESSION_NOHOSTMIGRATION</DT>
+
+<DD>The voice host will not migrate regardless of the transport settings. If this flag is not specified, the voice host will migrate if the transport supports it.</DD>
+
+<DT>DVSESSION_SERVERCONTROLTARGET</DT>
+
+<DD>The clients are unable to control the target of their speech. Only the server player can control the target of their speech. If the server does not specify this flag, only the clients can control the target of their speech. This flag can be specified only in multicast and mixing sessions.</DD>
+</DL>
+</DD>
+
+<DT><B>dwSessionType</B></DT>
+
+<DD>The type of DirectPlay Voice session to run. The DVSESSIONTYPE_PEER flag is not available in client/server sessions; all other flags are valid for all session types. This member can be one of the following values.
+
+<DL>
+<DT>DVSESSIONTYPE_PEER</DT>
+
+<DD>Voice messages will be sent directly between players.</DD>
+
+<DT>DVSESSIONTYPE_MIXING</DT>
+
+<DD>Voice session will use a mixing server. In this mode of operation, all voice messages are sent to the server, which mixes them and then forwards a single, premixed stream to each client. This reduces the bandwidth and CPU usage on clients significantly at the cost of increased bandwidth and CPU usage on the server.</DD>
+
+<DT>DVSESSIONTYPE_FOWARDING</DT>
+
+<DD>Voice messages will be routed through the session host. This will save bandwidth on the clients at the expense of bandwidth usage on the server. This option is only useful if the session host has a high-speed connection.</DD>
+</DL>
+</DD>
+
+<DT><B>guidCT</B></DT>
+
+<DD>GUID specifying the compression type of the session.</DD>
+
+<DT><B>dwBufferQuality</B></DT>
+
+<DD>The buffer quality setting. This member is unused for all session types except mixing sessions. For all sessions except mixing sessions, set this member to DVBUFFERQUALITY_DEFAULT.
+
+<P>Allowable values are between DVBUFFERQUALITY_MIN and DVBUFFERQUALITY_MAX. Additionally, this member can be set to the following value.
+
+
+<DL>
+<DT>DVBUFFERQUALITY_DEFAULT </DT>
+
+<DD>Specifying this value tells DirectPlay Voice to use the system default for this value, which is adjustable through a registry entry that can also be set through Sounds and Multimedia in Control Panel.</DD>
+</DL>
+</DD>
+
+<DT><B>dwBufferAggressiveness</B></DT>
+
+<DD>Buffer aggressiveness setting. This member is unused for all session types except mixing sessions. For all sessions except mixing sessions, set this member to DVBUFFERAGGRESSIVENESS_DEFAULT.
+
+<P>Allowable values are between DVBUFFERAGGRESSIVENESS _MIN and DVBUFFERAGGRESSIVENESS _MAX. Additionally, this member can be set to the following value.
+
+
+<DL>
+<DT>DVBUFFERAGGRESSIVENESS_DEFAULT </DT>
+
+<DD>Specifying this value tells DirectPlay Voice to use the system default for this value, which is adjustable through a registry entry that can also be set through Control Panel.
+</DD>
+</DL>
+</DD>
+</DL>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dvoice8.h.</P>
+
+</BODY>
+</HTML>

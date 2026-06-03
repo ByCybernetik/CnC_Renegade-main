@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 4: Close Down</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_step_4_close_down_dxaudio"></A><SUP></SUP>Step 4: Close Down</H1>
+
+<P>To exit an audio application cleanly, you must perform four main steps:
+
+<UL type=disc>
+	<LI>Stop any playing segments by calling <A HREF="_dx_idirectmusicperformance8_stop_dxaudio.htm"><B>IDirectMusicPerformance8::Stop</B></A>.</LI>
+
+	<LI>Close down the performance. The <A HREF="_dx_idirectmusicperformance8_closedown_dxaudio.htm"><B>IDirectMusicPerformance8::CloseDown</B></A> method performs miscellaneous cleanup tasks and releases internal references to objects.</LI>
+
+	<LI>Release all interfaces.</LI>
+
+	<LI>Close COM.</LI>
+</UL>
+
+<P>The following sample code from the <B>WinMain</B> function in the tutorial sample is called when the dialog box is closed.</P>
+
+<PRE class=syntax><CODE>  g_pPerformance-&gt;Stop(
+    NULL, // Stop all segments.
+    NULL, // Stop all segment states.
+    0,  // Do it immediately.
+    0   // Flags.
+  );
+ 
+  g_pPerformance-&gt;CloseDown();
+ 
+  g_pLoader-&gt;Release(); 
+  g_pPerformance-&gt;Release();
+  g_pSegment-&gt;Release();
+ 
+  CoUninitialize();
+    
+  return 0;  // Return value for WinMain.
+}      // End of WinMain.
+</CODE></PRE>
+
+</BODY>
+</HTML>

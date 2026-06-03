@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating Serial Address Objects</TITLE>
+<META NAME="MS-HKWD" CONTENT="networking">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="creating_serial_address_objects"></A>Creating Serial Address Objects</H2>
+<p>This topic discusses how to create typical address objects using the <b>IDirectPlay8Address</b> methods for serial service providers.</p>
+
+
+<p>The first step in creating an address object is to call <b>CoCreateInstance</b> to create an <a href="../../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address.htm"><b>IDirectPlay8Address</b></a> object.  The parameters include the class identifier of an address object (CLSID_DirectPlay8Address), the identifier of the interface (IID_IDirectPlay8Address), and the address of a pointer to an <b>IDirectPlay8Address</b> interface.  The following example illustrates how to create an address object.
+<pre>
+hr = CoCreateInstance( CLSID_DirectPlay8Address, NULL,	
+                       CLSCTX_INPROC_SERVER,
+                       IID_IDirectPlay8Address,
+                       (LPVOID*) &g_pDeviceAddress );
+</pre>
+<p>For more information on using <b>CoCreateInstance</b>, see <a href="../../../Intro/ProgramCPP/COM/CreatingCom.htm"><b>Creating a COM Object</b></a>.</p>
+
+<p>After creating the address object, you must set the service provider component, at a minimum.  To do that, call <a href="../../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address_setsp.htm"><b>IDirectPlay8Address::SetSP</b></a>.  The following example illustrates how to set the service provider to the Microsoft&reg; DirectPlay&reg; serial service provider.<p>
+
+<pre>
+hr = g_pDeviceAddress->SetSP(&CLSID_DP8SP_SERIAL );
+</pre>
+
+<p>The <b>EnumHosts</b>, <b>Connect</b>, and <b>Host</b> methods each have an OKTOQUERYFORADDRESSING flag (DPNENUMHOSTS_OKTOQUERYFORADDRESSING, DPNCONNECT_OKTOQUERYFORADDRESSING, and  DPNHOST_OKTOQUERYFORADDRESSING) that allow DirectPlay to prompt the user for any missing information in the address beyond the service provider component.  However, for most applications you will want to override these standard dialogs to improve the user experience. The following sections describe the common and required components used for the serial service providers.</p>
+
+<h3>Device Addresses</h3>
+
+<p>If you are creating a device address for the local player and using the serial service provider, you need to set the following components.
+<ul>
+<li>baud</li>
+<li>stop bits</li>
+<li>parity</li>
+<li>flow control</li>
+<li>device (depends on your setup)</li>
+</ul>
+<p>For a list of other data values you may set, see <a href="DataValueSummary.htm"><b>Data Value Summary</b></a>.</p>
+
+<h4>Baud</h4>
+<p>The following example illustrates how to set the baud rate using the <a href="../../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address_addcomponent.htm"><b>IDirectPlay8Address::AddComponent</b></a> method.</p>
+
+<pre>
+hr = g_pHostAddress->AddComponent( DPNA_KEY_BAUD,                   //pwszName
+                                 &dwBaudRate, sizeof(dwBaudRate),   //lpvData, dwDataSize
+                                 DPNA_DATATYPE_DWORD );             //dwDataType
+</pre>
+
+<p>In this example, the <i>dwBaudRate</i> variable can contain any of the DPNA_BAUD_RATE constants defined in dpaddr.h.</p>
+
+<h4>Stop bits</h4>
+<p>The following example illustrates how to set the stop bits using the <b>IDirectPlay8Address::AddComponent</b> method.</p>
+
+<pre>
+hr = g_pHostAddress->AddComponent( DPNA_KEY_STOPBITS,                  //pwszName
+                                 DPNA_STOP_BITS_ONE,                   //lpvData
+                                 2*(wcslen(DPNA_STOP_BITS_ONE) + 1),   //dwDataSize, in bytes
+                                 DPNA_DATATYPE_STRING );               //dwDataType
+</pre>
+
+<p>In this example, the stop bits setting is 1, as indicated by the use of the DPNA_STOP_BITS_ONE constant defined in dpaddr.h.</p>
+
+<h4>Parity</h4>
+<P>The following example illustrates how to set the parity using the <b>IDirectPlay8Address::AddComponent</b> method.</p>
+<pre>
+hr = g_pHostAddress->AddComponent(DPNA_KEY_PARITY,                   //pwszName
+                                 DPNA_PARITY_NONE,                   //lpvData
+                                 2*(wcslen(DPNA_PARITY_NONE) + 1),   //dwDataSize, in bytes
+                                 DPNA_DATATYPE_STRING );             //dwDataType
+</pre>
+
+<p>In this example, the parity setting is none, as indicated by the use of the DPNA_PARITY_NONE constant defined in dpaddr.h.</p>
+
+<h4>Flow Control</h4>
+<P>The following example illustrates how to set the flow control using the <b>IDirectPlay8Address::AddComponent</b> method.</p>
+
+<pre>
+hr = g_pHostAddress->AddComponent(DPNA_KEY_FLOWCONTROL,                    //pwszName
+                                 DPNA_FLOW_CONTROL_RTSDTR,                 //lpvData
+                                 2*(wcslen(DPNA_FLOW_CONTROL_RTSDTR) + 1), //dwDataSize, in bytes
+                                 DPNA_DATATYPE_STRING );                   //dwDataType
+</pre>
+
+<p>In this example, the flow control is set to RTS/DTR, as indicated by the use of the DPNA_FLOW_CONTROL_RTSDTR constant defined in dpaddr.h.</p>
+
+<h4>Device</h4>
+You may need to set the device if you do not pass the respective OKTOQUERYFORADDRESSING flag to <b>EnumHosts</b>, <b>Connect</b>, or <b>Host</b>. </p>
+
+<p>Use the <b>EnumServiceProviders</b> method to obtain a list of available devices. The following example illustrates how to retrieve a list of available serial devices by calling the <b>EnumServiceProviders</b> method with the <i>pguidServiceProvider</i> parameter set to &CLSID_DP8SP_SERIAL. </p>
+
+<pre>
+hr = g_pDP->EnumServiceProviders(&CLSID_DP8SP_SERIAL,       //pguidServiceProvider
+                                 NULL, pSPInfoBuffer,       //pguidApplication, pSPInfoBuffer
+                                 &dwSize, &dwItems, 0 );    //pcbEnumData, pcReturned, dwFlags
+</pre>		
+						 
+<p>The <i>pSPInfoBuffer</i> parameter is the address of the buffer where DirectPlay places the service provider device information if the call is successful.  Typically <b>EnumServiceProviders</b> is called twice, once to retrieve the buffer size required, and again to actually fill in the buffer.</p>
+
+<p>After enumerating the available devices, select a serial device by using the <b>IDirectPlay8Address::AddComponent</b> method as is shown below.</p>
+
+<pre>
+hr = g_pDeviceAddress->AddComponent( DPNA_KEY_DEVICE,        //pwszName
+                                    pGuid, sizeof(GUID),     //lpvData, dwDataSize
+                                    DPNA_DATATYPE_GUID);     //dwDataType
+</pre>
+									
+<p>In this example, <i>pGuid</i> is the address of the globally unique identifier (GUID) that represents the selected serial device. </p>
+
+<h3>Host Addresses</h3>
+<p>Serial host addresses do not need to contain any additional information beyond the serial provider component.</p>
+
+
+</BODY>
+</HTML>

@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Handling DVD Event Notifications</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="handlingdvdeventnotificationsc"></A><SUP></SUP>Handling DVD Event Notifications</H3>
+
+<P>The DVD Navigator sends notifications to an application-specified window when certain events take place, such as when the DVD domain changes, when a new parental management level is encountered, and when the DVD Navigator is about to enter an angle block. The event parameters can contain additional information related to the event. Error messages and warnings are also sent in this way. The application specifies the window that will handle the event notifications by using the <A HREF="imediaeventexinterface.htm"><B>IMediaEventEx</B></A> pointer to call <A HREF="imediaeventexsetnotifywindow.htm">SetNotifyWindow</A>, as follows: </P>
+
+<PRE class=syntax><CODE>    hr = m_pIME-&gt;SetNotifyWindow(reinterpret_cast&lt;OAHWND&gt;(m_hWnd), WM_DVD_EVENT, 0);
+</CODE></PRE>
+
+<P>In the preceding example, m_hWnd is the HWND of the window to receive the messages and WM_DVD_EVENT is the application-defined message (greater than WM_USER) that will signal that a DVD event has taken place. The event itself is retrieved by the application through a call to <A HREF="imediaeventgetevent.htm"><B>IMediaEvent::GetEvent</B></A>. Because more than one event might be in the event queue at any given time, the application must call <B>GetEvent</B> within a loop that repeats until all queued events have been retrieved, as shown in the following code example. </P>
+
+<PRE class=syntax><CODE>while (SUCCEEDED(m_pIME-&gt;GetEvent(&amp;lEvent, &amp;lParam1, &amp;lParam2, lTimeOut)))
+    {
+        HRESULT hr;
+        switch(lEvent)
+        {
+
+        case EC_DVD_CURRENT_HMSF_TIME:
+        {
+            DVD_HMSF_TIMECODE * pTC = reinterpret_cast&lt;DVD_HMSF_TIMECODE *&gt;(&amp;lParam1);
+            m_CurTime = *pTC;
+            ...
+        }
+        break;
+        ...
+    }
+</CODE></PRE>
+
+<P>DVD events might contain additional information in the <I>lParam1</I> or <I>lParam2</I> parameters, as illustrated above where the current time is contained in <I>lParam1</I>. The preceding code example is from the DVD sample application in Dvdcore.cpp. For a complete list of all DVD events and their parameters, see <A HREF="dvdeventnotificationcodes.htm">DVD Event Notification Codes</A>.</P>
+
+</BODY>
+</HTML>

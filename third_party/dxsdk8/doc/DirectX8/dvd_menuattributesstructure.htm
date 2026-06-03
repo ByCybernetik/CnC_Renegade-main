@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DVD_MenuAttributes Structure</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="dvd_menuattributesstructure"></A><SUP></SUP>DVD_MenuAttributes Structure</H1>
+
+<P>The <B>DVD_MenuAttributes</B> structure contains information about a DVD menu. The <A HREF="idvdinfo2gettitleattributes.htm"><B>IDvdInfo2::GetTitleAttributes</B></A> method fills in a DVD_MenuAttributes structure for a specified stream. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct tagDVD_MenuAttributes {
+    BOOL                        fCompatibleRegion[8];
+    DVD_VideoAttributes         VideoAttributes;
+    BOOL                        fAudioPresent;
+    DVD_AudioAttributes         AudioAttributes;
+    BOOL                        fSubpicturePresent;
+    DVD_SubpictureAttributes    SubpictureAttributes;
+} DVD_MenuAttributes;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>fCompatibleRegion </B></P>
+
+<P class=indent>An array of TRUE/FALSE values indicating with which DVD regions the disc's authored region is compatible. The eight array indexes (numbered 0-7) correspond to the eight DVD regions (numbered 1-8). This array is only filled in when the menu being queried is the Video Manager Menu (the main menu for the entire disc).</P>
+
+<P class=indent><B>Important:</B>  A value of 0 (FALSE) indicates that the region is compatible (permitted). A value of 1 (TRUE) indicates that the region is not compatible. This member should have been named <I>fIncompatibleRegion</I>.</P>
+
+<P class=dt><B>VideoAttributes </B></P>
+
+<P class=indent>A <A HREF="dvd_videoattributesstructure.htm"><B>DVD_VideoAttributes</B></A> structure containing the video attributes of the menu. This applies to both a VMGM and VTSM. </P>
+
+<P class=dt><B>fAudioPresent </B></P>
+
+<P class=indent>A variable of type BOOL indicating whether the menu has an audio stream. </P>
+
+<P class=dt><B>AudioAttributes </B></P>
+
+<P class=indent>A <A HREF="dvd_audioattributesstructure.htm"><B>DVD_AudioAttributes</B></A> structure containing information about the menu's audio stream. This structure will only be filled in if <I>fAudioPresent</I> is true.</P>
+
+<P class=dt><B>fSubpicturePresent </B></P>
+
+<P class=indent>A variable of type BOOL indicating whether the menu has a subpicture stream. </P>
+
+<P class=dt><B>SubpictureAttributes </B></P>
+
+<P class=indent>A <A HREF="dvd_subpictureattributesstructure.htm"><B>DVD_SubpictureAttributes</B></A> structure containing information about the menu's subpicture stream. This structure will only be filled in if <I>fSubpicturePresent</I> is true.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="directshowstructures.htm">DirectShow Structures</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

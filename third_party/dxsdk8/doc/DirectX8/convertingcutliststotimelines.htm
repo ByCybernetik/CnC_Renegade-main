@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Converting Cutlists to Timelines</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="convertingcutliststotimelines"></A><SUP></SUP>Converting Cutlists to Timelines</H3>
+
+<P>This article describes how to convert an existing cutlist application to Microsoft® DirectShow® Editing Services (DES).</P>
+
+<P>Cutlists were a feature in earlier versions of DirectShow that provided limited support for non-linear editing. As of Microsoft® DirectX® 8.0, cutlists are no longer supported. A feature-for-feature conversion to DES should be straightforward to implement. At the very least, you will see the following benefits:
+
+<UL type=disc>
+	<LI>Support for heterogeneous sources.</LI>
+
+	<LI>Support for compressed sources.</LI>
+
+	<LI>Automatic conversion of frame rates.</LI>
+
+	<LI>Support for stretching video to fill the frame, or to create a letterbox.</LI>
+
+	<LI>Support for slow- and fast-motion audio and video.</LI>
+
+	<LI>Better support for audio gaps (silence).</LI>
+</UL>
+
+<P>Moving beyond cutlists, you can add features such as project persistence, compositing of multiple tracks, effects, transitions, and poster frames.</P>
+
+<P>A typical cutlist application performs the following steps:
+
+<OL>
+	<LI>Create separate cutlists for the video and audio streams (<B>IStandardCutList</B>). </LI>
+
+	<LI>For each source file, create a video file clip, audio file clip, or both (<B>IFileClip</B>). </LI>
+
+	<LI>From each file clip, create one or more cuts (<B>IAMCutListElement</B>). Add them to the cutlists.</LI>
+
+	<LI>Create a cutlist graph builder (<B>ICutListGraphBuilder</B>).</LI>
+
+	<LI>Add each cutlist to the cutlist graph builder.</LI>
+
+	<LI>Optionally, set the output file name.</LI>
+
+	<LI>Render and play the graph.</LI>
+</OL>
+
+<P>The equivalent steps in DES are:
+
+<OL>
+	<LI>Create a timeline (<A HREF="iamtimelineinterface.htm"><B>IAMTimeline</B></A>).</LI>
+
+	<LI>For each video and audio stream in the final production, create one group (<A HREF="iamtimelinegroupinterface.htm"><B>IAMTimelineGroup</B></A>).</LI>
+
+	<LI>Add one or more tracks (<A HREF="iamtimelinetrackinterface.htm"><B>IAMTimelineTrack</B></A>) to each group.</LI>
+
+	<LI>Create source objects (<A HREF="iamtimelinesrcinterface.htm"><B>IAMTimelineSrc</B></A>) and add them to the tracks.</LI>
+
+	<LI>Create a render engine (<A HREF="irenderengineinterface.htm"><B>IRenderEngine</B></A>).</LI>
+
+	<LI>Add the timeline to the render engine.</LI>
+
+	<LI>Render and play the graph.</LI>
+</OL>
+
+<P>To highlight some of the differences:</P>
+
+<P><B>File clips:</B> In DES, there is no object equivalent to the file clip. A source object is roughly equivalent to a cut. As with cuts, more than one source object can refer to the same source file.</P>
+
+<P><B>Media type:</B> With cutlists, there are two distinct file-clip objects for audio and video. Each has its own CLSID. In DES, the group's media type determines the source object's media type.</P>
+
+<P><B>File output:</B> There is no direct equivalent in DES to the <B>ICutListGraphBuilder::SetOutputFileName</B> method. File output is somewhat more complicated in DES. However, you gain a great deal of control over the format and compression type. For more information, see <A HREF="writingaprojecttoafile.htm">Writing a Project to a File</A>.</P>
+
+<P><B>Modifying projects:</B> With cutlists, you can add new cuts, but you cannot modify or remove cuts. With DES, you can add, remove, rearrange, or modify source objects. For more information, see <A HREF="managingvideoeditingprojects.htm">Managing Video Editing Projects</A>.</P>
+
+</BODY>
+</HTML>

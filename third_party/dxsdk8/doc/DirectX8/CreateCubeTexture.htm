@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirect3DDevice8::CreateCubeTexture</TITLE>
+<META NAME="MS-HAID" CONTENT="idirect3ddevice8_createcubetexture_graphics"></META>
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>
+
+
+
+<META NAME="MS-HKWD" CONTENT="CreateCubeTexture (IDirect3DDevice8) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirect3ddevice8_createcubetexture_graphics"></A>IDirect3DDevice8::CreateCubeTexture</H1>
+
+<P>Creates a cube texture resource.</P>
+
+<PRE class=syntax><B>HRESULT CreateCubeTexture(
+  UINT</B><I> EdgeLength</I><B>,</B>
+<B>  UINT</B><I> Levels</I><B>,</B>
+<B>  DWORD</B> <I>Usage</I>,
+<B>  D3DFORMAT</B> <I>Format</I><B>,</B>
+<B>  D3DPOOL</B> <I>Pool</I><B>,</B>
+<B>  IDirect3DCubeTexture8**</B><I> ppCubeTexture</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>EdgeLength</I></DT>
+
+<DD>[in] Size of the edges of all the top-level faces of the cube texture. The pixel dimensions of subsequent levels of each face will be the truncated value of half of the previous level's pixel dimension (independently). Each dimension clamps at a size of 1 pixel. Thus, if the division by 2 results in 0 (zero), 1 will be taken instead.</DD>
+
+<DT><I>Levels</I></DT>
+
+<DD>[in] The number of levels in each face of the cube texture. If this is zero, Microsoft&reg; Direct3D&reg; will generate all cube texture sublevels down to 1&times;1 pixels for each face for hardware that supports mipmapped cube textures. Otherwise, it will create one level. Call <A HREF="../IDirect3DBaseTexture8/getlevelcount.htm"><B>IDirect3DBaseTexture8::GetLevelCount</B></A> to see the number of levels generated.</DD>
+
+<DT><I>Usage</I></DT>
+
+<DD>[in] A combination of one or more of the following flags, describing the usage for this resource. 
+
+<DL>
+<DT>D3DUSAGE_DEPTHSTENCIL</DT>
+
+<DD>Set to indicate that the surface is to be used as a depth-stencil surface. The resource can be passed to the <I>pNewDepthStencil</I> parameter of the <A HREF="setrendertarget.htm"><B>IDirect3DDevice8::SetRenderTarget</B></A> method. See Remarks.</DD>
+
+<DT>D3DUSAGE_RENDERTARGET</DT>
+
+<DD>Set to indicate that the surface is to be used as a render target. The resource can be passed to the <I>pRenderTarget</I> parameter of the <B>SetRenderTarget</B> method. See Remarks.</DD>
+
+<DT>D3DUSAGE_DYNAMIC</DT>
+
+<DD>Set to indicate that the usage for the surface is dynamic. See <A HREF="../../../../../ProgrammersGuide/Appendix/Tips/PerformanceOptimizations.htm#dynamic_textures"><b>Using Dynamic Textures</b></A> for more information.</DD> 
+</DL>
+
+
+<P>If either D3DUSAGE_RENDERTARGET or D3DUSAGE_DEPTHSTENCIL is specified, the application should check that the device supports these operations by calling <A HREF="../IDirect3D8/checkdeviceformat.htm"><B>IDirect3D8::CheckDeviceFormat</B></A>.
+</DD>
+
+<DT><I>Format</I></DT>
+
+<DD>[in] Member of the <A HREF="../../Enums/d3dformat.htm"><B>D3DFORMAT</B></A> enumerated type, describing the format of all levels in all faces of the cube texture.</DD>
+
+<DT><I>Pool</I></DT>
+
+<DD>[in] Member of the <A HREF="../../Enums/d3dpool.htm"><B>D3DPOOL</B></A> enumerated type, describing the memory class into which the cube texture should be placed.</DD>
+
+<DT><I>ppCubeTexture</I></DT>
+
+<DD>[out, retval] Address of a pointer to an <A HREF="../IDirect3DCubeTexture8/idirect3dcubetexture8.htm"><B>IDirect3DCubeTexture8</B></A> interface, representing the created cube texture resource.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is <A HREF="../../returnvalues.htm#d3d_ok_graphics">D3D_OK</A>.</P>
+
+<P>If the method fails, the return value can be one of the following values.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../returnvalues.htm#d3derr_invalidcall_graphics">D3DERR_INVALIDCALL</A> </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%> <A HREF="../../returnvalues.htm#d3derr_outofvideomemory_graphics">D3DERR_OUTOFVIDEOMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../returnvalues.htm#e_outofmemory_graphics">E_OUTOFMEMORY</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>Cube textures differ from other surfaces in that they are collections of surfaces. In order to call <B>SetRenderTarget</B> with a cube texture, you must select an individual face using <A HREF="../IDirect3DCubeTexture8/getcubemapsurface.htm"><B>IDirect3DCubeTexture8::GetCubeMapSurface</B></A> and pass the resulting surface to <B>SetRenderTarget</B>.</P>
+
+<P>A texture (mipmap) is a collection of successively downsampled (mipmapped) surfaces. On the other hand, a cube texture (created by <B>CreateCubeTexture</B>) is a collection of six textures (mipmaps), one for each face. All faces must be present in the cube texture. Also, a cube map surface must be the same pixel size in all three dimensions (x, y, and z).</P>
+
+<P>In Microsoft&reg; DirectX&reg; 8.x, resource usage is enforced. An application that wants to use a resource in a certain operation must specify that operation at resource creation time.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3d8.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3d8.lib.</P>
+
+</BODY>
+</HTML>

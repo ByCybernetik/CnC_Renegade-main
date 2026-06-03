@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectMusicSegment8::Compose</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectmusicsegment8_compose_dxaudio"></A><SUP></SUP>IDirectMusicSegment8::Compose</H3>
+
+<P>The <B>Compose </B>method composes all tracks flagged as DMUS_TRACKCONFIG_COMPOSING and places the composed tracks in this segment or in a clone of this segment.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Compose(
+  MUSIC_TIME </B><I>mtTime</I><B>,</B>
+<B>  IDirectMusicSegment* </B><I>pFromSegment</I><B>,</B>
+<B>  IDirectMusicSegment* </B><I>pToSegment</I><B>,</B>
+<B>  IDirectMusicSegment** </B><I>ppComposedSegment</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>mtTime</I></P>
+
+<P class=indent>Value of type MUSIC_TIME that specifies the current time in <I>pFromSegment</I> at which to compose a transition. Set to 0 if <I>pFromSegment</I> is NULL.</P>
+
+<P class=dt><I>pFromSegment</I></P>
+
+<P class=indent>Pointer to an <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> interface that specifies the segment leading to a transition. This value is NULL if the calling segment is not a transition.</P>
+
+<P class=dt><I>pToSegment</I></P>
+
+<P class=indent>Pointer to the <B>IDirectMusicSegment8</B> interface that specifies the segment following a transition. This value is NULL if the calling segment is not a transition or if the transition is an ending.</P>
+
+<P class=dt><I>ppComposedSegment</I></P>
+
+<P class=indent>Address of a variable that receives the <B>IDirectMusicSegment8</B> interface pointer of the composed segment, or NULL if the calling segment is to be recomposed.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is S_OK.</P>
+
+<P>If it fails, the method can return one of the error values shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_dmus_e_not_found_dxaudio">DMUS_E_NOT_FOUND</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_fail_dxaudio">E_FAIL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_outofmemory_dxaudio">E_OUTOFMEMORY</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directmusic_return_values_by_name_dxaudio.htm#_dx_e_pointer_dxaudio">E_POINTER</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the pointer parameters are all NULL, the segment calls <B>IDirectMusicTrack8::Compose</B> on all its tracks. Any composing tracks search for other tracks necessary for composition; if a needed track is not found, DMUS_E_NOT_FOUND is returned.</P>
+
+<P>If <I>ppComposedSegment</I> is not NULL, the method creates a clone of the original segment that contains the recomposed tracks. If either <I>pFromSegment</I> or <I>pToSegment</I> is not NULL, the calling segment is assumed to be a transition and might include tracks that contain only headers referring to one of the bracketing segments. </P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusici.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusicsegment8_settrackconfig_dxaudio.htm"><B>IDirectMusicSegment8::SetTrackConfig</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectmusictrack8_compose_dxaudio.htm"><B>IDirectMusicTrack8::Compose</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

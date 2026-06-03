@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CSourceStream::ThreadProc</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="csourcestreamthreadproc"></A><SUP></SUP>CSourceStream::ThreadProc</H3>
+
+<P>The <B>ThreadProc</B> method is the thread procedure for the worker thread. This method implements the pure virtual <A HREF="camthreadthreadproc.htm"><B>CAMThread::ThreadProc</B></A> method.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><B><CODE>virtual DWORD ThreadProc(void);
+</CODE></B></PRE>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns 0 if the thread completed successfully or 1 otherwise. If the return value is 1, the thread's resources might still be allocated.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method waits indefinitely for thread requests, by calling the <A HREF="camthreadgetrequest.htm"><B>CAMThread::GetRequest</B></A> method. If it receives a <A HREF="csourcestreamrun.htm"><B>CSourceStream::Run</B></A> or <A HREF="csourcestreampause.htm"><B>CSourceStream::Pause</B></A> request, it calls the <A HREF="csourcestreamdobufferprocessingloop.htm"><B>CSourceStream::DoBufferProcessingLoop</B></A> method. The <B>DoBufferProcessingLoop</B> method pushes data until it receives a <A HREF="csourcestreamstop.htm"><B>CSourceStream::Stop</B></A> request. The thread procedure exits when it receives a <A HREF="csourcestreamexit.htm"><B>CSourceStream::Exit</B></A> request.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="csourcestreamclass.htm"><B>CSourceStream</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

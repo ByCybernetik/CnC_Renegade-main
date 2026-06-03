@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Blocking the Active Request</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="blockingtheactiverequest"></A><SUP></SUP>Blocking the Active Request</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>When a new request becomes active, the CA Manager notifies each policy by calling its <A HREF="icapolicycheckrequest.htm"><B>ICAPolicy::CheckRequest</B></A> method. At that point, the policy decides whether to block the request. Depending on the policy, it might check the channel number, look for rating values in data streams, look for data encryption, or anything else. Useful methods on the CA request object include <A HREF="icarequestget_requesteditem.htm"><B>ICARequest::get_RequestedItem</B></A>, which returns the original tune request; and <A HREF="icarequestget_scheduleentry.htm"><B>ICARequest::get_ScheduleEntry</B></A>, which returns the schedule entry from the Guide Store.</P>
+
+<P>The policy must also check whether the user already purchased the request <I>through this policy</I>. If so, the policy should not block the request. For example, the user might tune away from a program that he or she has purchased, and then tune back to it. The user might purchase a show in advance, through an offer. In the extreme case, the user’s system might crash in the middle of a program and need to be restarted.</P>
+
+<P>To determine if a service was purchased, a policy must provide some kind of internal, persistent storage. The storage mechanism is private to the policy (and the tolls that it creates). It could be a private interface to a smart card, a database, or even a text file that supports multiple access. There can be multiple instances of the Video Control, and thus multiple instances of the same policy. All the instances must share the same storage, and access it in a thread-safe way. </P>
+
+<P>If the policy determines that it should deny the request, it should add a denial to the request’s denial collection. To do this, perform the following steps:
+
+<OL start=3>
+	<LI>Retrieve the denial collection. Call the <A HREF="icarequestget_denials.htm"><B>ICARequest::get_Denials</B></A> method. </LI>
+
+	<LI>Create a new denial and add it to the collection. Call the <A HREF="icadenialsget_addnew.htm"><B>ICADenials::get_AddNew</B></A> method; parameters include a short description and the initial state (either denied or transient). The method returns a pointer to the <A HREF="icadenialinterface.htm"><B>ICADenial</B></A> interface.</LI>
+
+	<LI>Use the <A HREF="icadenialput_description.htm"><B>ICADenial::put_Description</B></A> method to add descriptions in other formats: long description, HTML, and XML. </LI>
+</OL>
+
+<P>Also at this time, add any tolls that apply to this denial, as follows:
+
+<OL>
+	<LI>Retrieve the tolls collection from the denial. Call the <A HREF="icadenialget_tolls.htm"><B>ICADenial::get_Tolls</B></A> method.</LI>
+
+	<LI>Create a new toll, using private methods in the policy object. </LI>
+
+	<LI>Initialize the toll. At the least, you must specify the CA Manager, the tolled object (in this case, the denial), and the owning policy. For more information, see <A HREF="writingtolls.htm">Writing Tolls</A>. </LI>
+
+	<LI>Add the toll to the collection. Call the <A HREF="icatollsadd.htm"><B>ICATolls::Add</B></A> method.</LI>
+</OL>
+
+<P>Many of the details depend on the implementation of the policy, but the following example shows an outline of what to do: </P>
+
+<PRE class=syntax><CODE>STDMETHODIMP CPolicy::CheckRequest(ICARequest *pReq)
+{
+    HRESULT hr = S_OK;
+    if(NULL == pReq)
+        return S_OK;
+    // Determine somehow whether to deny this request.
+    BOOL fShouldBeDenied = MyPrivateFunction(pReq);
+    if(fShouldBeDenied)
+    {
+        CComPtr&lt;ICADenials&gt; pDenials;
+        CComPtr&lt;ICADenial&gt; pDenial;
+        CComBSTR bstrDesc(OLESTR("Example Denial"));
+
+        // Add a new denial to the denials collection.
+        hr = preq-&gt;get_Denials(&amp;pDenials);
+        hr = pDenials-&gt;get_AddNew(this, bstrDesc, pReq, Denied, &amp;pDenial);
+        // Add descriptions in other formats (not shown).
+
+        // Create a new toll and add it to the tolls collection.
+        CComPtr&lt;ICATollsPtr&gt; pTolls;
+        hr = pDenial-&gt;get_Tolls(&amp;pTolls);
+        CMyTollObject *pTollObject = new CMyTollObject();
+        if (pToll)
+        {
+            CComQIPtr&lt;ICAToll&gt; pToll(pTollObject);
+            // Initialize pointers on the toll (not shown).
+            hr = pTolls-&gt;Add(pToll);
+        }
+    }
+    return hr;
+}
+</CODE></PRE>
+
+<P>If any non-transient denials block the request when the <B>CheckRequest</B> method returns, the Video Control will not run the filter graph.</P>
+
+</BODY>
+</HTML>

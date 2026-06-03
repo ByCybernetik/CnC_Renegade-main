@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectInputEffect::Initialize</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectinputeffect_initialize_dinput"></META>
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+
+
+<META NAME="MS-HKWD" CONTENT="Initialize (IDirectInputEffect) [C++]">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectinputeffect_initialize_dinput"></A>IDirectInputEffect::Initialize</H1>
+
+<P>Initializes a DirectInputEffect object.</P>
+
+<PRE class=syntax><B>HRESULT Initialize(
+  HINSTANCE</B><I> hinst</I><B>,  </B>
+<B>  DWORD</B><I> dwVersion</I><B>,  </B>
+<B>  REFGUID</B><I> rguid</I>     
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>hinst</I></DT>
+
+<DD>Instance handle to the application or DLL that is creating the DirectInputEffect object. Microsoft® DirectInput® uses this value to determine whether the application or DLL has been certified and to establish any special behaviors that might be necessary for backward compatibility. It is an error for a DLL to pass the handle to the parent application. </DD>
+
+<DT><I>dwVersion</I></DT>
+
+<DD>Version number of DirectInput for which the application is designed. This value is normally DIRECTINPUT_VERSION. Passing the version number of a previous version causes DirectInput to emulate that version.</DD>
+
+<DT><I>rguid</I></DT>
+
+<DD>Reference to (C++) or address of (C) the GUID identifying the effect with which the interface is associated. The <A HREF="../IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> method can be used to determine which effect GUIDs are supported by the device.
+</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>If the method succeeds, the return value is DI_OK.</P>
+
+<P>If the method fails, the return value can be <A HREF="../../return_values.htm#dierr_devicenotreg_dinput">DIERR_DEVICENOTREG</A>.</P>
+
+<H4>Remarks</H4>
+
+<P>If this method fails, the underlying object should be considered to be an indeterminate state and needs to be reinitialized before it can be subsequently used.</P>
+
+<P>The <A HREF="../IDirectInputDevice8/idirectinputdevice8_createeffect.htm"><B>IDirectInputDevice8::CreateEffect</B></A> method automatically initializes the effect after creating it. Applications normally do not need to call the <B>Initialize</B> method.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Requires Windows® 2000.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Requires Windows 98 or later. Available as a redistributable for Windows 98.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dinput.h.</P>
+
+</BODY>
+</HTML>

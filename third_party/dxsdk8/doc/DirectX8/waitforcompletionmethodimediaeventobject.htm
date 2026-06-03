@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaEvent.WaitForCompletion</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="waitforcompletionmethodimediaeventobject"></A><SUP></SUP>IMediaEvent.WaitForCompletion</H3>
+
+<P>The <B>WaitForCompletion</B> method waits for the filter graph to render all available data. </P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><I>objMediaEvent</I><B>.WaitForCompletion(</B>
+    <I>msTimeout <B>As </B></I><B>Long,</B>
+<I>    </I><B>ByRef </B><I>EvCode <B>As </B></I><B>Long)</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>msTimeout </I></P>
+
+<P class=indent>Time-out interval, in milliseconds, or -1 to block indefinitely.&nbsp; </P>
+
+<P class=dt><I>EvCode </I></P>
+
+<P class=indent>Variable that receives an event code, or zero if the time-out expires.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P class=dt>This method does not return a value. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method blocks until the time-out expires, or one of the following events occurs: 
+
+<UL type=disc>
+	<LI><A HREF="ec_complete.htm">EC_COMPLETE</A></LI>
+
+	<LI><A HREF="ec_errorabort.htm">EC_ERRORABORT</A></LI>
+
+	<LI><A HREF="ec_userabort.htm">EC_USERABORT</A></LI>
+</UL>
+
+<P>During the wait, the method discards all other event notifications.</P>
+
+<P>The filter graph must be running or the method fails. If the time-out expires, the method raises run-time error 287, and sets <I>EvCode </I>to zero.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following example uses a time-out of zero: </P>
+
+<PRE class=syntax><CODE>On Error Resume Next
+Dim EvCode As Long
+iEvent.WaitForCompletion 0, EvCode  'Return immediately
+If EventCode &lt;&gt; 0 Then
+    ' Playback has stopped.
+End If
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imediaeventobject.htm"><B>IMediaEvent</B> Object</A> 
+<UL type=disc></UL>
+</LI>
+</UL>
+
+</BODY>
+</HTML>

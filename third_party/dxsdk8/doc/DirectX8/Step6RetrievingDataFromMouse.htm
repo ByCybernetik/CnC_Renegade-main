@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 6: Retrieving Buffered Data from the Mouse</TITLE>
+<META NAME="MS-HAID" CONTENT="step_6_retrieving_buffered_data_from_the_mouse_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="tutorials (DirectInput)">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="step_6_retrieving_buffered_data_from_the_mouse_dinput"></A>Step 6: Retrieving Buffered Data from the Mouse</H3>
+
+<P>Once the mouse is acquired, your application can begin to retrieve data from it.</P>
+
+<P>In the Scrawl sample, retrieval is triggered by a signaled event. In the <B>WinMain</B> function, the application sleeps until <B>MsgWaitForMultipleObjects </B>indicates that there is either a signal or a message. If there is a signal associated with the mouse, the <B>OnMouseInput</B> function is called. This function is a good illustration of how buffered input is handled, as shown in the following process.</P>
+
+<P>First, the function makes sure that the old cursor position is cleaned up. Note that Scrawl is maintaining its own cursor and is wholly responsible for drawing and erasing it.</P>
+
+<PRE>VOID OnMouseInput(HWND hWnd)
+{
+    /* Invalidate the old cursor so that it will be erased */
+    InvalidateCursorRect(hWnd);
+ </PRE>
+
+<P>Next, the function enters a loop to read and respond to the entire contents of the buffer. Because it retrieves just one item at a time, it needs only a single <A HREF="../../CPP_Ref/Structs/dideviceobjectdata.htm"><B>DIDEVICEOBJECTDATA</B></A> structure to hold the data. </P>
+
+<PRE>    while (!bDone) {
+        DIDEVICEOBJECTDATA od;
+        DWORD dwElements = 1;   // number of items to be retrieved
+ </PRE>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Another way to go about handling input would be to read the entire buffer at once and then loop through the retrieved items, responding to each one in turn. In that case, <I>dwElements</I> would be the size of the buffer, and <I>od</I> would be an array with the same number of elements.</P>
+
+<P>The application calls the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_getdevicedata.htm"><B>IDirectInputDevice8::GetDeviceData</B></A> method in order to fetch the data. The second parameter tells Microsoft® DirectInput® where to put the data, and the third tells it how many items are wanted. The final parameter would be DIGDD_PEEK if the data was to be left in the buffer, but in this case the data is not needed again, and so it is removed.</P>
+
+<PRE>        hr = g_pMouse-&gt;GetDeviceData(sizeof(DIDEVICEOBJECTDATA), 
+                                     &amp;od, &amp;dwElements, 0);
+ </PRE>
+
+<P>Next, the application checks to see if access to the device has been lost and, if so, attempts to reacquire the mouse at the first opportunity. This step was discussed in <A HREF="Step5AccessToMouse.htm">Step 5: Managing Access to the Mouse</A>. </P>
+
+<PRE>        if (hr == DIERR_INPUTLOST) 
+        {
+            SetAcquire();
+            break;
+        }
+ </PRE>
+
+<P>Next, the application makes sure the call to the <B>GetDeviceData</B> method succeeded and that there was actually data to be retrieved. Note that after the call to <B>GetDeviceData</B> the <I>dwElements</I> variable shows how many items were actually retrieved.</P>
+
+<PRE>        /* Unable to read data or no data available */
+        if (FAILED(hr) || dwElements == 0) 
+        {
+            break;
+        }
+ </PRE>
+
+<P>If execution has proceeded to this point, the call succeeded and there is an item of data in the buffer. Now the application looks at the <B>dwOfs</B> member of the <B>DIDEVICEOBJECTDATA</B> structure to determine which object on the device reported a change of state, and it calls helper functions to respond appropriately. The value of the <B>dwData</B> member, which contains information about what occurred with the device object, is passed to these functions. </P>
+
+<PRE>        /* Look at the element to see what occurred */
+ 
+        switch (od.dwOfs) 
+        {
+            // Mouse horizontal motion
+            case DIMOFS_X: 
+                UpdateCursorPosition(od.dwData, 0); 
+                break;
+ 
+            // Mouse vertical motion
+            case DIMOFS_Y: 
+                UpdateCursorPosition(0, od.dwData); 
+                break; 
+ 
+            // DIMOFS_BUTTON0: Right button pressed or released 
+            case DIMOFS_BUTTON0:
+            // DIMOFS_BUTTON1: Left button pressed or released 
+            case DIMOFS_BUTTON1:
+                // Is the right button or a swapped left button down?
+                if((g_bSwapMouseButtons &amp;&amp; 
+                               DIMOFS_BUTTON1 == od.dwOfs) ||
+                   (!g_bSwapMouseButtons &amp;&amp; 
+                               DIMOFS_BUTTON0 == od.dwOfs))
+                {
+                    if (od.dwData &amp; 0x80)  // Left button pressed, so
+                                           // go into button-down mode
+                    {
+                        bDone = TRUE;
+                        OnLeftButtonDown(hWnd);
+                    }
+                // Is the left button or a swapped right button down?
+                if((g_bSwapMouseButtons &amp;&amp; 
+                               DIMOFS_BUTTON0 == od.dwOfs) ||
+                   (!g_bSwapMouseButtons &amp;&amp; 
+                               DIMOFS_BUTTON1 == od.dwOfs))
+                {
+                    if(!(od.dwData &amp; 0x80))  // button release, so
+                                             // check shortcut menu
+                    {  
+                        bDone = TRUE;
+                        OnRightButtonUp(hWnd); 
+                    }
+                }
+                break;        
+        }
+ </PRE>
+
+<P>Finally, in the event that the cursor has been moved by one of the helper functions, the <B>OnMouseInput</B> sample function invalidates the screen rectangle occupied by the cursor.</P>
+
+<PRE>    // Invalidate the new cursor so that it will be drawn 
+    InvalidateCursorRect(hWnd);
+}
+ </PRE>
+
+<P>Scrawl also collects mouse data in the <B>OnLeftButtonDown</B> function. This is where the application keeps track of mouse movements while the primary button is being held down—that is, while the user is drawing. This function does not rely on event notification, but repeatedly polls the DirectInput buffer until the button is released.</P>
+
+<P>Note that in the <B>OnLeftButtonDown</B> function no drawing is done until all pending data has been read. This is because each horizontal or vertical movement of the mouse is reported as a separate event. (Both events are, however, placed in the buffer at the same time.) If a line were immediately drawn in response to each separate axis movement, a diagonal mouse movement would produce two lines at right angles.</P>
+
+<P>Another way you can be sure that the movement in both axes is taken into account before responding in your application is to check the sequence numbers of the x-axis item and the y-axis item. If the numbers are the same, the two events took place simultaneously. For more information, see <A HREF="../../Using/DeviceData/TimeStampsSequenceNumbers.htm">Time Stamps and Sequence Numbers</A>.</P>
+
+<P>For additional DirectInput tutorials, see <A HREF="../DirectinputCCTutorials.htm">DirectInput C/C++ Tutorials</A>.</P>
+
+</BODY>
+</HTML>

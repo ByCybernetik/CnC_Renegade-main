@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IAMStreamControl Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="iamstreamcontrolinterface"></A><SUP></SUP>IAMStreamControl Interface</H1>
+
+<P>The <B>IAMStreamControl</B> interface provides methods for controlling individual streams on a filter. Pins on some filters expose this interface. For example, the <A HREF="avimuxfilter.htm">AVI Mux Filter</A> supports this interface on its input pins, and the <A HREF="audiocapturefilter.htm">Audio Capture Filter</A> and <A HREF="wdmvideocapturefilter.htm">WDM Video Capture Filter</A> support it on their output pins.</P>
+
+<P>This interface enables an application to turn streams on and off at specified times. For example, an application might turn off an audio stream to mute the audio during video preview. Capture applications can use this interface to specify exact start and stop times for capture, and to control capture and preview streams independently of each other.</P>
+
+<P>To use this interface, call the <A HREF="iamstreamcontrolstartat.htm"><B>IAMStreamControl::StartAt</B></A> method to specify when the pin will start delivering data, and the <A HREF="iamstreamcontrolstopat.htm"><B>IAMStreamControl::StopAt</B></A> method to specify when it will stop delivering data. Then call <A HREF="imediacontrolrun.htm"><B>IMediaControl::Run</B></A> on the Filter Graph Manager to run the filter graph. All times are relative to when the graph starts running.</P>
+
+<P>When you use this interface, be aware of the following limitations:
+
+<UL type=disc>
+	<LI>There must be a reference clock in the filter graph.</LI>
+
+	<LI>Preview pins on capture cards with hardware overlay do not support this interface.</LI>
+
+	<LI>If you are capturing audio and video to an interleaved AVI file, the AVI Mux filter requires both streams. If you stop one of the streams, the filter cannot interleave the data. For more information, see <A HREF="iconfiginterleavinginterface.htm"><B>IConfigInterleaving</B> Interface</A>.</LI>
+</UL>
+
+<P>Depending on the application, you might find the <A HREF="icapturegraphbuilder2controlstream.htm"><B>ICaptureGraphBuilder2::ControlStream</B></A> method more convenient, because it supports stream control at the graph level, so that you do not have to enumerate individual filters and pins.</P>
+
+<P><B>Filter developers:</B> The <A HREF="cbasestreamcontrolclass.htm"><B>CBaseStreamControl</B></A> base class implements this interface.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IAMStreamControl</B> interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamstreamcontrolstartat.htm"><B>StartAt</B></A></TD>
+<TD width=50%>Informs the pin when to start sending streaming data. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamstreamcontrolstopat.htm"><B>StopAt</B></A></TD>
+<TD width=50%>Informs the pin when to suspend processing and supplying data. </TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="iamstreamcontrolgetinfo.htm"><B>GetInfo</B></A></TD>
+<TD width=50%>Retrieves information about the current streaming settings. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasestreamcontrolclass.htm"><B>CBaseStreamControl</B> Class</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

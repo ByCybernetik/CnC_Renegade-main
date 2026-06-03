@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR">
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>IDirectPlay8Peer::GetLocalHostAddresses</TITLE>
+    <META NAME="MS-HAID" CONTENT="idirectplay8peer_getlocalhostaddress_dplay"></META>
+    <SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+    <META NAME="MS-HKWD" CONTENT="GetLocalHostAddress (IDirectPlay8Peer) [C++]">
+</HEAD>
+
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8peer_getlocalhostaddress_dplay"></A>IDirectPlay8Peer::GetLocalHostAddresses</H1>
+
+<P>Retrieves the local addresses being used to host the session.</P>
+
+<PRE class=syntax><B>HRESULT GetLocalHostAddresses(
+IDirectPlay8Address **const</B> <I>prgpAddress</I>,
+<B>DWORD *const</B> <I>pcAddress</I>,
+<B>const DWORD </B><I>dwFlags</I>
+<B>);</B></PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>prgpAddress</I></DT>
+
+<DD>[out] A pointer to an array of <A HREF="../IDirectPlay8Address/idirectplay8address.htm"><B>IDirectPlay8Address</B></A> objects that specify the local host addresses. You must release these objects when you no longer need them, or you will create memory leaks.</DD>
+
+<DT><I>pcAddress</I></DT>
+
+<DD>[in,out] The maximum number of address objects that can be returned in the array pointed to by <I>prgpAddress</I>. If the buffer is too small, this method returns DPNERR_BUFFERTOOSMALL and this parameter contains the required size.</DD>
+
+<DT><I>dwFlags</I></DT>
+
+<DD>[in] Reserved. Must be 0.</DD>
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns S_OK if successful, or one of the following error values. </P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_buffertoosmall_dplay">DPNERR_BUFFERTOOSMALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidobject_dplay">DPNERR_INVALIDOBJECT</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidparam_dplay">DPNERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_invalidpointer_dplay">DPNERR_INVALIDPOINTER</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_uninitialized_dplay">DPNERR_UNINITIALIZED</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="../../return_values.htm#dpnerr_nothost_dplay">DPNERR_NOTHOST</A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>The most robust way to use this method is to call it first with <I>pcAddress </I>set to 0. When the method returns, <I>pcAddress </I>will point to the correct value, and you can use that value to call the method a second time to retrieve the information.</P>
+
+<P>If the caller is not the session host, the method returns DPNERR_NOTHOST. Use <B>IDirectPlay8Peer::GetPeerAddress</B> to retrieve the address of a remote player.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dplay8.h.</P>
+
+</BODY>
+</HTML>

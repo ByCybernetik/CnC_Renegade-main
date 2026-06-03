@@ -1,0 +1,257 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CPosPassThru Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cpospassthruclass"></A><SUP></SUP>CPosPassThru Class</H3>
+
+<P><IMG SRC="cutil14.gif" ALT="CPosPassThru Base Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CPosPassThru</B> class handles seek commands for filters with one input pin that do not perform seeking on their own.</P>
+
+<P>This helper class implements the <A HREF="imediapositioninterface.htm"><B>IMediaPosition</B></A> and <A HREF="imediaseekinginterface.htm"><B>IMediaSeeking</B></A> interfaces for filters that pass seek commands upstream. When the filter graph manager receives a seek command from an application, it delivers the command to the renderer filters in the graph. The command is then passed upstream through each filter's output pin, until it reaches a filter that can execute the command (if any). Typically, seeking is implemented on source filters or parser filters.</P>
+
+<P>The <B>CPosPassThru</B> class holds a pointer to the filter's input pin. It passes seek commands to the connected output pin on the upstream filter, as shown in the following diagram.</P>
+
+<P><IMG SRC="cpospassthru.gif" ALT="CPossPassThru Class Passes Seek  Commands Upstream," BORDER=0></P>
+
+<P>Use the <B>CPosPassThru</B> class for transform filters, and the derived <A HREF="crendererpospassthruclass.htm"><B>CRendererPosPassThru</B></A> class for renderer filters.</P>
+
+<P>To use this class in your filter, create an instance of the class and specify the filter's input pin in the <B>CPosPassThru</B> constructor method. Then delegate all <B>IMediaPosition</B> and <B>IMediaSeeking</B> calls to the <B>CPosPassThru</B> object.</P>
+
+<P>The simplest way to delegate seeking commands is to expose the <B>CPosPassThru</B> object's <B>IMediaPosition</B> and <B>IMediaSeeking</B> interfaces. When your filter or pin is queried for one of these interfaces, return a pointer to the <B>CPosPassThru</B> implementation of the interface. The following code shows how do this. It is adapted from the <A HREF="ctransformoutputpinclass.htm"><B>CTransformOutputPin</B></A> class. The <A HREF="createpospassthrufunction.htm"><B>CreatePosPassThru</B></A> function is a helper function that creates the <B>CPosPassThru</B> object:</P>
+
+<PRE class=syntax><CODE>// The following member variables are assumed:
+IPin *m_pInput;    // Pointer to the input pin.
+IUnknown *m_pPos;  // Pointer to the CPosPassThru object.
+
+STDMETHODIMP CMyPin::NonDelegatingQueryInterface(REFIID riid, void **ppv)
+{
+    HRESULT hr
+    if (riid == IID_IMediaPosition || riid == IID_IMediaSeeking) 
+    {
+        if (m_pPos == NULL) 
+        {
+            hr = CreatePosPassThru(GetOwner(), FALSE, m_pInput, &amp;m_pPos);
+            if (FAILED(hr)) return hr;
+        }
+        return m_pPos-&gt;QueryInterface(riid, ppv);
+    } 
+    else
+    {
+        /* Return pointers to the other interfaces on this pin.... */
+    }
+}
+</CODE></PRE>
+
+<P>The <B>CreatePosPassThru</B> function leaves an outstanding reference count on the returned <B>CPosPassThru</B> object. Be sure to release it in your pin's destructor method:</P>
+
+<PRE class=syntax><CODE>~CMyPin::CMyPin() 
+{
+    if (m_pPos) m_pPos-&gt;Release();
+}
+</CODE></PRE>
+
+<P>Except where noted, all <B>IMediaPosition</B> and <B>IMediaSeeking</B> methods in this class call the corresponding method on the connected pin and return the result.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Ctlutil.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="#cpospassthruclass"><B>CPosPassThru</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruforcerefresh.htm"><B>ForceRefresh</B></A></TD>
+<TD width=50%>Obsolete.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrugetmediatime.htm"><B>GetMediaTime</B></A></TD>
+<TD width=50%>Retrieves the time stamps on the current sample. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IMediaPosition Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruget_duration.htm"><B>get_Duration</B></A></TD>
+<TD width=50%>Retrieves the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruput_currentposition.htm"><B>put_CurrentPosition</B></A></TD>
+<TD width=50%>Sets the current position, relative to the total duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruget_stoptime.htm"><B>get_StopTime</B></A></TD>
+<TD width=50%>Retrieves the time at which the playback will stop, relative to the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruput_stoptime.htm"><B>put_StopTime</B></A></TD>
+<TD width=50%>Sets the time at which the playback will stop, relative to the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruget_prerolltime.htm"><B>get_PrerollTime</B></A></TD>
+<TD width=50%>Retrieves the amount of data that will be queued before the start position.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruput_prerolltime.htm"><B>put_PrerollTime</B></A></TD>
+<TD width=50%>Sets the amount of data that will be queued before the start position.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruget_rate.htm"><B>get_Rate</B></A></TD>
+<TD width=50%>Retrieves the playback rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruput_rate.htm"><B>put_Rate</B></A></TD>
+<TD width=50%>Sets the playback rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruget_currentposition.htm"><B>get_CurrentPosition</B></A></TD>
+<TD width=50%>Retrieves the current position, relative to the total duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrucanseekforward.htm"><B>CanSeekForward</B></A></TD>
+<TD width=50%>Determines whether the stream can be seeked backward.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrucanseekbackward.htm"><B>CanSeekBackward</B></A></TD>
+<TD width=50%>Determines whether the stream can be seeked forward.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IMediaSeeking Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrucheckcapabilities.htm"><B>CheckCapabilities</B></A></TD>
+<TD width=50%>Queries whether a stream has specified seeking capabilities.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruconverttimeformat.htm"><B>ConvertTimeFormat</B></A></TD>
+<TD width=50%>Converts from one time format to another.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrugetavailable.htm"><B>GetAvailable</B></A></TD>
+<TD width=50%>Retrieves the range of times in which seeking is efficient.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrugetcapabilities.htm"><B>GetCapabilities</B></A></TD>
+<TD width=50%>Retrieves all the seeking capabilities of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrugetcurrentposition.htm"><B>GetCurrentPosition</B></A></TD>
+<TD width=50%>Retrieves the current position, relative to the total duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrugetduration.htm"><B>GetDuration</B></A></TD>
+<TD width=50%>Retrieves the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrugetpositions.htm"><B>GetPositions</B></A></TD>
+<TD width=50%>Retrieves the current position and the stop position, relative to the total duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrugetpreroll.htm"><B>GetPreroll</B></A></TD>
+<TD width=50%>Retrieves the amount of data that will be queued before the start position.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrugetrate.htm"><B>GetRate</B></A></TD>
+<TD width=50%>Retrieves the playback rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrugetstopposition.htm"><B>GetStopPosition</B></A></TD>
+<TD width=50%>Retrieves the time at which the playback will stop, relative to the duration of the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrugettimeformat.htm"><B>GetTimeFormat</B></A></TD>
+<TD width=50%>Retrieves the current time format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruisformatsupported.htm"><B>IsFormatSupported</B></A></TD>
+<TD width=50%>Determines whether a specified time format is supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruisusingtimeformat.htm"><B>IsUsingTimeFormat</B></A></TD>
+<TD width=50%>Determines whether a specified time format is the format currently in use.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthruquerypreferredformat.htm"><B>QueryPreferredFormat</B></A></TD>
+<TD width=50%>Retrieves the preferred time format for the stream.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrusetpositions.htm"><B>SetPositions</B></A></TD>
+<TD width=50%>Sets the current position and the stop position.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrusetrate.htm"><B>SetRate</B></A></TD>
+<TD width=50%>Sets the playback rate.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cpospassthrusettimeformat.htm"><B>SetTimeFormat</B></A></TD>
+<TD width=50%>Sets the time format.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Helper Functions</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="createpospassthrufunction.htm"><B>CreatePosPassThru</B></A></TD>
+<TD width=50%>Creates a <B>CPosPassThru</B> or <A HREF="crendererpospassthruclass.htm"><B>CRendererPosPassThru</B></A> object.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

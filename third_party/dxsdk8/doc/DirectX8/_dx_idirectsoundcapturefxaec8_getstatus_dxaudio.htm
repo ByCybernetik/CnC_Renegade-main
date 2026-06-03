@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectSoundCaptureFXAec8::GetStatus</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectsoundcapturefxaec8_getstatus_dxaudio"></A><SUP></SUP>IDirectSoundCaptureFXAec8::GetStatus</H3>
+
+<P>The <B>IDirectSoundCaptureFXAec8::GetStatus</B> method retrieves the status of the effect.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetStatus(
+  PDWORD</B> <I>pdwStatus</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>pdwStatus</I></P>
+
+<P class=indent>Address of a <B>DWORD</B> variable to receive the status. The following flags are defined. See Remarks.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=77%><B>Constant</B></TD>
+<TD class=blue width=23%><B>Value</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=dt width=77%>DSCFX_AEC_STATUS_HISTORY_UNINITIALIZED</TD>
+<TD class=dt width=23%>0x0</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=dt width=77%>DSCFX_AEC_STATUS_HISTORY_CONTINUOUSLY_CONVERGED</TD>
+<TD class=dt width=23%>0x1</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=dt width=77%>DSCFX_AEC_STATUS_HISTORY_PREVIOUSLY_DIVERGED</TD>
+<TD class=dt width=23%>0x2</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=dt width=77%>DSCFX_AEC_STATUS_CURRENTLY_CONVERGED</TD>
+<TD class=dt width=23%>0x8</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is DS_OK.</P>
+
+<P>If the method fails, the return value may be one of the following values.</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidparam_dxaudio">DSERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_outofmemory_dxaudio">DSERR_E_OUTOFMEMORY</A></TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The three least significant bits in *<I>pdwStatus</I> describe the convergence history; that is, the success of the effect in canceling the echo. The convergence history can be used by the application to determine if the algorithm has converged and remained in the converged state since it started processing data. </P>
+
+<P>Initially, the AEC algorithm sets the three lower bits to 0 for the uninitialized state (DSCFX_AEC_STATUS_HISTORY_UNINITIALIZED). Once the AEC algorithm converges, the convergence history is switched to the DSCFX_AEC_STATUS_HISTORY_CONTINUOUSLY_CONVERGED state. If the AEC algorithm ever loses convergence, the convergence history is then transitioned to the DSCFX_AEC_STATUS_HISTORY_PREVIOUSLY_DIVERGED state. A transition from DSCFX_AEC_STATUS_HISTORY_UNINITIALIZED to DSCFX_AEC_STATUS_HISTORY_PREVIOUSLY_DIVERGED is also possible. The convergence history remains in the DSCFX_AEC_STATUS_HISTORY_PREVIOUSLY_DIVERGED state until the algorithm is reset or starvation is detected.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_capture_buffer_effects_dxaudio.htm">Capture Buffer Effects</A></LI>
+
+	<LI><A HREF="_dx_idirectsoundcapturefxaec8_dxaudio.htm"><B>IDirectSoundCaptureFXAec8</B></A> </LI>
+</UL>
+
+</BODY>
+</HTML>

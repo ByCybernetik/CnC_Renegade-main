@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Overview of DMOs in DirectShow</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="overviewofdmosindirectshow"></A><SUP></SUP>Overview of DMOs in DirectShow</H1>
+
+<P>The <A HREF="dmowrapperfilter.htm">DMO Wrapper Filter</A> enables a DirectShow application to use a DMO within a filter graph. This filter wraps the DMO and handles all the details of using the DMO, such as passing data to and from the DMO. Also, the filter aggregates the DMO, so the application can query the filter for any COM interfaces that the DMO exposes.</P>
+
+<P>However, all stream control should occur between the application and the filter (or between the application and the filter graph manager). Do not call any methods on DMO interfaces that might change the state of the DMO. For example, do not set the media type on a stream, process any buffers, flush the DMO, lock the DMO, enable or disable quality control, or set video optimizations. The DMO Wrapper filter handles all streaming for the DMO, and directly calling these methods might cause an error.</P>
+
+<P>There are two ways to add a DMO to a filter graph:
+
+<UL type=disc>
+	<LI>If you know the class identifier (CLSID) of a specific DMO that you want to use, you can initialize the DMO Wrapper filter with that DMO. See <A HREF="usingthedmowrapperfilter.htm">Using the DMO Wrapper Filter</A>.</LI>
+
+	<LI>Otherwise, you can enumerate an entire category of devices, including DMOs and DirectShow filters, by using the system device enumerator. See <A HREF="findingdmoswiththesystemdeviceenumerator.htm">Finding DMOs with the System Device Enumerator</A>.</LI>
+</UL>
+
+</BODY>
+</HTML>

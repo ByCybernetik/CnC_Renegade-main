@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Property Sets for DirectSound Buffers</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_property_sets_for_directsound_buffers_dxaudio"></A><SUP></SUP>Property Sets for DirectSound Buffers</H1>
+
+<P>To make use of extended properties on sound cards, you must first determine whether the driver supports the <B>IKsPropertySet</B> interface, and obtain a pointer to the interface if it is supported. You can do this by calling the <B>QueryInterface</B> method of an existing interface on a DirectSound 3-D buffer object, as follows:</P>
+
+<PRE class=syntax><CODE>HRESULT hr = lpDirectSound3DBuffer-&gt;QueryInterface(
+    IID_IKsPropertySet,
+    (void**)&amp;lpKsPropertySet));
+</CODE></PRE>
+
+<P>In the example, <I>lpDirectSound3DBuffer</I> is a pointer to the buffer's interface and <I>lpKsPropertySet</I> receives the address of the <B>IKsPropertySet</B> interface if one is found. <I>IID_IKsPropertySet</I> is a <B>GUID</B> defined in Dsound.h.</P>
+
+<P>The call will succeed only if the buffer is hardware-accelerated and the underlying driver supports property sets. If it does succeed, you can now look for a particular property using the <A HREF="_dx_ikspropertyset_querysupport_dxaudio.htm"><B>IKsPropertySet::QuerySupport</B></A> method. The value of the <I>PropertySetId</I> parameter is a <B>GUID</B> defined by the hardware vendor.</P>
+
+<P>Once you've determined that support for a particular property exists, you can change the state of the property by using the <A HREF="_dx_ikspropertyset_set_dxaudio.htm"><B>IKsPropertySet::Set</B></A> method and determine its present state by using the <A HREF="_dx_ikspropertyset_get_dxaudio.htm"><B>IKsPropertySet::Get</B></A> method. The state of the property is set or returned in the <I>pPropertyData</I> parameter.</P>
+
+<P>Additional property parameters may also be passed to the object in a structure pointed to by the <I>pPropertyParams </I>parameter to the <B>IKsPropertySet::Set</B> method. The exact way in which this parameter is to be used is defined in the hardware vendor's specifications for the property set, but typically it would be used to define the instance of the property set. In practice, the <I>pPropertyParams</I> parameter is rarely used.</P>
+
+</BODY>
+</HTML>

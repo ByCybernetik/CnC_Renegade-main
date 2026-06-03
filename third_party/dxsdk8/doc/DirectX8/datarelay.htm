@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DataRelay</TITLE>
+<META NAME="MS-HAID" CONTENT="_dx_datarelay_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="samples (DirectPlay)">
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="_dx_datarelay_dplay"></A>DataRelay</H2>
+
+<P>The DataRelay sample is similar to <A HREF="simplepeer.htm">SimplePeer</A> but differs by sending a packet of data with options specified in the dialog box's user interface.
+
+<h3>Path</h3>
+
+<P>Source: (SDK root)\Samples\Multimedia\DirectPlay\DataRelay </P>
+<P>Executable: (SDK root)\Samples\Multimedia\DirectPlay\Bin </P>
+
+<h3>User's Guide</h3>
+
+<p>
+Host or connect to a session in the same manner as explained in SimplePeer.
+When the main dialog box appears, select the target, size, rate, and timeout values.
+Then click <b>Push to Send</b>. This will send a packet of data to the target at
+the specified rate and with the specified size.  Using the <b>Connection Info</b> drop-down menu,
+specify a target on which you would like to periodically gather connection information.
+</p>
+
+<h3>Programming Notes</h3>
+
+<p>
+The DataRelay sample is very similar in form to the SimplePeer sample. For 
+details, see the "Programming 
+Notes" section of the SimplePeer sample.</p>
+
+
+<p>When the <b>Push to Send</b> button is clicked, then a timer is created 
+that goes off every number of milliseconds, as indicated by the user interface (UI).</p>
+
+<P>When the timer goes off, the callback function calls the SendNetworkData function to do the following tasks:</p>
+<ol> 
+<li>Create an application defined structure. </li>
+<li>Create a GAMEMSG_DATA_NODE which is handed off to the application worker thread. That thread processes the node and then updates the UI to show that a packet was sent.</li>
+<li>A <a href="../CPP_Ref/Structs/dpn_buffer_desc.htm">DPN_BUFFER_DESC</a> structure is filled out passing in a pointer to the application defined structure created above.</li>
+<li>The <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_sendto.htm"><b>IDirectPlay8Peer::SendTo</b></a> method is called passing in the DPN_BUFFER_DESC structure.</li>  
+<li> The event, g_hDPDataAvailEvent, is set telling the worker thread that there is data ready to be processed.</li> 
+</ol>
+
+
+<P>Upon receipt of the g_hDPDataAvailEvent event, the ProcessNetDataProc function calls the ProcessData function which does the following:</p>
+
+<ol>
+<li>Enters the critical section, g_csDataList.</li>
+<li>Runs through the linked list, processing each node.</li>
+<li>Calls <a href="../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_returnbuffer.htm"><b>IDirectPlay8Peer::ReturnBuffer</b></a>, so that DirectPlay can free buffer space that it passed in DPN_MSGID_RECEIVE.</li></ol>
+ 
+
+ </p>
+<P>The DirectPlayMessageHandler function handles different kinds of messages such as <a href="../CPP_Ref/Messages/dpl_msgid_receive.htm">DPN_MGSID_RECEIVE</a> and <a href="../CPP_Ref/Messages/dpn_msgid_send_complete.htm">DPN_MSGID_SEND_COMPLETE</a>.</p>
+
+
+
+ 
+  
+
+</p>
+
+</BODY>
+</HTML>

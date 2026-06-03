@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMediaDet::GetBitmapBits</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imediadetgetbitmapbits"></A><SUP></SUP>IMediaDet::GetBitmapBits</H3>
+
+<P>The <B>GetBitmapBits</B> method retrieves a poster frame at the specified media time.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT GetBitmapBits(
+</B>    <B>double</B> <I>StreamTime</I><B>,</B> 
+    <B>long</B> *pBufferSize<B>,</B> 
+    <B>char</B> <I>*pBuffer</I><B>,</B> 
+    <B>long</B> <I>Width</I><B>,</B> 
+    <B>long</B> <I>Height</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>StreamTime</I></P>
+
+<P class=indent>Time at which to retrieve the poster frame.</P>
+
+<P class=dt><I>pBufferSize</I></P>
+
+<P class=indent>Pointer to a variable that receives the required buffer size. If <I>pBuffer</I> is NULL, the variable receives the size of the buffer needed to retrieve the poster frame. If <I>pBuffer</I> is not NULL, this parameter is ignored.</P>
+
+<P class=dt><I>pBuffer</I></P>
+
+<P class=indent>Pointer to a buffer that receives a BITMAPINFOHEADER structure followed by the DIB bits.</P>
+
+<P class=dt><I>Width</I></P>
+
+<P class=indent>Width of the poster frame image, in pixels.</P>
+
+<P class=dt><I>Height</I></P>
+
+<P class=indent>Height of the poster frame image, in pixels.</P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns an <B>HRESULT</B> value. Possible values include the following:</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>Success.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_NOINTERFACE</TD>
+<TD width=50%>Could not add the <A HREF="samplegrabberfilter.htm">Sample Grabber</A> filter to the graph.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_OUTOFMEMORY</TD>
+<TD width=50%>Insufficient memory.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>NULL pointer error.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_UNEXPECTED</TD>
+<TD width=50%>Unexpected error.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>VFW_E_INVALIDMEDIATYPE</TD>
+<TD width=50%>Invalid media type.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>Before calling this method, set the file name and stream by calling <A HREF="imediadetput_filename.htm"><B>IMediaDet::put_Filename</B></A> and <A HREF="imediadetput_currentstream.htm"><B>IMediaDet::put_CurrentStream</B></A>.</P>
+
+<P>To determine the size of the buffer that is required, call this method with <I>pBuffer</I> equal to NULL. The size is returned in the variable pointed to by <I>pBufferSize</I>. Then create the buffer and call the method again, with <I>pBuffer</I> equal to the address of the buffer. When the method returns, the buffer contains a BITMAPINFOHEADER structure followed by the bitmap. The bitmap is scaled to the dimensions specified in the <I>Width</I> and <I>Height</I> parameters.</P>
+
+<P>This method puts the media detector into bitmap grab mode. Once this method has been called, the various stream information methods in <B>IMediaDet</B> do not work, unless you create a new instance of the media detector.</P>
+
+<P class=blue><B>Example Code</B></P>
+
+<P>The following code uses the <B>GetBitmapBits</B> method to create a device-independent bitmap.</P>
+
+<PRE class=syntax><CODE>long size;
+hr = pDet-&gt;GetBitmapBits(0, &amp;size, 0, width, height);
+if (SUCCEEDED(hr)) 
+{
+    char *pBuffer = new char[size];
+    if (!pBuffer)
+        return E_OUTOFMEMORY;
+    try {
+        hr = pDet-&gt;GetBitmapBits(0, 0, pBuffer, width, height);
+    }
+    catch (...) {
+        delete [] pBuffer;
+        return E_FAIL;
+    }
+    if (SUCCEEDED(hr))
+    {
+        BITMAPINFOHEADER *bmih = (BITMAPINFOHEADER*)pBuffer;
+        HDC hdcDest = GetDC(0);
+        void *pData = pBuffer + sizeof(BITMAPINFOHEADER);
+        
+        BITMAPINFO bmi;
+        ZeroMemory(&amp;bmi, sizeof(BITMAPINFO));
+        CopyMemory(&amp;(bmi.bmiHeader), bmih, sizeof(BITMAPINFOHEADER));
+        HBITMAP hBitmap = CreateDIBitmap(hdcDest, bmih, CBM_INIT, 
+            pData, &amp;bmi, DIB_RGB_COLORS);
+    }
+    delete[] pBuffer;
+}
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imediadetinterface.htm"><B>IMediaDet</B> Interface</A></LI>
+
+	<LI><A HREF="errorandsuccesscodes.htm">Error and Success Codes</A></LI>
+</UL>
+
+</BODY>
+</HTML>

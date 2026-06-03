@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseStreamControl Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="cbasestreamcontrolclass"></A><SUP></SUP>CBaseStreamControl Class</H3>
+
+<P><IMG SRC="strmctl1.gif" ALT="CBaseStreamControl Class Hierarchy " BORDER=0></P>
+
+<P>This class implements the <A HREF="iamstreamcontrolinterface.htm"><B>IAMStreamControl</B></A> interface for input and output pins. It provides control over starting and stopping an individual pin on the filter. A pin that supports <B>IAMStreamControl</B> should inherit from this base class. The following is a typical declaration for an input pin:</P>
+
+<PRE class=syntax><CODE>class CMyInputPin : public CBaseInputPin, public CBaseStreamControl
+</CODE></PRE>
+
+<P>Be sure to override <B>NonDelegatingQueryInteface</B> to expose <B>IAMStreamControl</B>. For more information, see <A HREF="howtoimplementiunknown.htm">How to Implement <B>IUnknown</B></A>.</P>
+
+<P>This class requires the pin and the owning filter to notify the class when various events occur, such as the filter joining the graph or receiving a new reference clock. You should call the following class methods:
+
+<UL type=disc>
+	<LI>In the filter's <A HREF="imediafiltersetsyncsource.htm"><B>IMediaFilter::SetSyncSource</B></A> method, call the <A HREF="cbasestreamcontrolsetsyncsource.htm"><B>CBaseStreamControl::SetSyncSource</B></A> method. This method notifies the class of the current reference clock.</LI>
+
+	<LI>In the filter's <A HREF="cbasefilterjoinfiltergraph.htm"><B>CBaseFilter::JoinFilterGraph</B></A> method, call the <A HREF="cbasestreamcontrolsetfiltergraph.htm"><B>CBaseStreamControl::SetFilterGraph</B></A> method. This method gives the class a pointer to the Filter Graph Manager, so that the class can send the right stream-control events.</LI>
+
+	<LI>Whenever the filter changes state (to running, paused, or stopped), call the <A HREF="cbasestreamcontrolnotifyfilterstate.htm"><B>CBaseStreamControl::NotifyFilterState</B></A> method. </LI>
+
+	<LI>In the pin's <A HREF="ipinbeginflush.htm"><B>IPin::BeginFlush</B></A> and <A HREF="ipinendflush.htm"><B>IPin::EndFlush</B></A> methods, call the <A HREF="cbasestreamcontrolflushing.htm"><B>CBaseStreamControl::Flushing</B></A> method.</LI>
+</UL>
+
+<P>The <B>CBaseStreamControl</B> class uses the filter graph's reference clock to determine which samples the filter should be deliver, and which it should discard. In your pin's <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> method, call the <A HREF="cbasestreamcontrolcheckstreamstate.htm"><B>CBaseStreamControl::CheckStreamState</B></A> method with a pointer to the incoming media sample. If the method returns the value STREAM_FLOWING, deliver the sample downstream. Otherwise, discard it.</P>
+
+<P class=blue><B>Public Methods </B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Methods</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasestreamcontrolcbasestreamcontrol.htm"><B>CBaseStreamControl</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasestreamcontrolcbasestreamcontrol_mkhc.htm"><B>~CBaseStreamControl</B></A></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasestreamcontrolcheckstreamstate.htm"><B>CheckStreamState</B></A></TD>
+<TD width=50%>Determines whether a media sample should be delivered or discarded.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasestreamcontrolflushing.htm"><B>Flushing</B></A></TD>
+<TD width=50%>Notifies the base class that the pin has started or stopped flushing.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasestreamcontrolnotifyfilterstate.htm"><B>NotifyFilterState</B></A></TD>
+<TD width=50%>Notifies the pin when the filter’s state changes.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasestreamcontrolsetfiltergraph.htm"><B>SetFilterGraph</B></A></TD>
+<TD width=50%>Specifies the event sink for stream control events.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasestreamcontrolsetsyncsource.htm"><B>SetSyncSource</B></A></TD>
+<TD width=50%>Notifies the base class of the current reference clock.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>IAMStreamControl Methods</B></P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasestreamcontrolgetinfo.htm"><B>GetInfo</B></A></TD>
+<TD width=50%>Retrieves information about the current stream-control settings, including the start and stop times.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasestreamcontrolstartat.htm"><B>StartAt</B></A></TD>
+<TD width=50%>Informs the pin when to start delivering data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="cbasestreamcontrolstopat.htm"><B>StopAt</B></A></TD>
+<TD width=50%>Informs the pin when to stop delivering data.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

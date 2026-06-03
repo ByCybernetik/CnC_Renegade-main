@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>phase</TITLE>
+<META NAME="MS-HAID" CONTENT="ps_graphics"></META>
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+<META NAME="MS-HKWD" CONTENT="phase">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (<B>pixel shader version 1.4</B>)</TD></TR>
+</TABLE>
+<H2><A NAME="phase_graphics"></A>phase</H2>
+
+<P>The phase instruction marks the transition between phase 1 and phase 2. If no phase instruction is present, the entire shader if executed as if it is a phase 2 shader.</P>
+
+<PRE class=syntax>
+phase
+</PRE>
+
+<H3>Remarks</H3>
+<p>This instruction applies to version 1.4 only.</p>
+
+<p>Shader instructions that occur before the phase instruction are phase 1 instructions. All other instructions are phase 2 instructions. By having two phases for instructions, the maximum number of instructions per shader is increased.</p>
+
+<p>The unfortunate side-effect of the phase transition is that the alpha component of <A HREF="../Registers/registers.htm"><B>temporary registers</B></A> are unset or uninitialized during the transition.</p>
+
+<H3>Example</H3>
+
+<p>This example shows how to group instructions as phase 1 or phase 2 instructions within a shader.</p>
+
+<p>The phase instruction is also commonly called the phase marker because it marks the transition between phase 1 and 2 instructions. In a version 1.4 pixel shader, if the phase marker is not present, the shader is executed as if it is running in phase 2. This is important because there are differences between phase 1 and 2 instructions and register availability. The differences are noted throughout the reference section.</p>
+
+<PRE>
+ps.1.4
+  // Add phase 1 instructions here.
+
+phase
+  // Add phase 2 instructions here.
+</pre>		   		   
+
+</BODY>
+</HTML>

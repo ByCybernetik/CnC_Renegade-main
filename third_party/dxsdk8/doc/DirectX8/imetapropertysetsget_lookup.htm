@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IMetaPropertySets::get_Lookup</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="imetapropertysetsget_lookup"></A><SUP></SUP>IMetaPropertySets::get_Lookup</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>The <B>get_Lookup</B> method retrieves a <A HREF="guidestoremetapropertytypeobjectcpp.htm">MetaPropertyType</A> object by name from the specified <A HREF="guidestoremetapropertysetobjectcpp.htm">MetaPropertySet</A> collection.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT get_Lookup(
+  BSTR  </B><I>bstrName</I><B>,
+  IMetaPropertyType**  </B><I>ppproptype</I><B>
+);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>bstrName</I></P>
+
+<P class=indent>[in]&nbsp; Specifies the name of the MetaPropertySet collection within which to find the MetaPropertyType object, and the name of the MetaPropertyType object, separated by a period. See Remarks.</P>
+
+<P class=dt><I>ppproptype</I></P>
+
+<P class=indent>[out]&nbsp; Address of a variable to receive the <A HREF="imetapropertytypeinterface.htm"><B>IMetaPropertyType</B></A> interface of the object retrieved.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>The method returns an <B>HRESULT</B>. Possible values include, but are not limited to, those in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Return code </B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>S_OK</TD>
+<TD width=50%>The method succeeded.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_INVALIDARG</TD>
+<TD width=50%><I>bstr</I> is not a valid name.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>E_POINTER</TD>
+<TD width=50%>Data cannot be read from or written to a supplied address.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The first period in <I>bstrName</I> is interpreted as a separator between the name of the MetaPropertySet and the name of the MetaPropertyType.</P>
+
+<P>The following sample code retrieves the MetaPropertyType object named "Title" in the MetaPropertySet collection named "Description". Assume that <I>pSets</I> is a valid <B>IMetaPropertySets</B> pointer.</P>
+
+<PRE class=syntax><CODE>IMetaPropertyType *pPropTypeTitle;
+ 
+CComBSTR DescTitle= "Description.Title";
+HRESULT hr = pSets-&gt;get_Lookup (DescTitle,&amp;pPropTypeTitle );
+</CODE></PRE>
+
+<P>The preceding example is equivalent to the following:</P>
+
+<PRE class=syntax><CODE>CComBSTR Desc = "Description";
+CComBSTR Title = "Title";
+IMetaPropertySet *pSet;
+IMetaPropertyTypes *pTypes;
+IMetaPropertyType *pPropTypeTitle;
+ 
+pSets-&gt;get_ItemWithName(Desc, &amp;pSet);
+pSet-&gt;get_MetaPropertyTypes(&amp;pTypes);
+pTypes-&gt;get_ItemWithName(Title, &amp;pPropTypeTitle);
+</CODE></PRE>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imetapropertysetsinterface.htm"><B>IMetaPropertySets</B> Interface</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

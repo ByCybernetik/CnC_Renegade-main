@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IRenderEngine Interface</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="irenderengineinterface"></A><SUP></SUP>IRenderEngine Interface</H1>
+
+<P>The <B>IRenderEngine</B> interface renders a <A HREF="directshoweditingservices.htm">DirectShow Editing Services</A> (DES) project by constructing a filter graph from a <nobr><a ID="PopUp" HREF="#directshow:timeline" CLASS="PopLink"><U>timeline</U></a></nobr>.</P>
+
+<P>DES provides two components that implement this interface:
+
+<UL type=disc>
+	<LI>The <I>basic render engine</I> creates uncompressed output. You can use the output for preview, or route it through compression filters and write it to a file.</LI>
+
+	<LI>The <I>smart render engine</I> creates compressed output, using <nobr><a ID="PopUp" HREF="#directshow:smart_recompression" CLASS="PopLink"><U>smart recompression</U></a></nobr>. With smart recompression, a source file is recompressed only if its format differs from the output format. A source with a matching format is written directly to the output file. Depending on the scenario, smart recompression can greatly improve rendering time.</LI>
+</UL>
+
+<P>The smart render engine also supports the <A HREF="ismartrenderengineinterface.htm"><B>ISmartRenderEngine</B></A> interface. </P>
+
+<P>Although an application can create a filter graph and pass it to a render engine, the typical scenario is for the render engine to create the filter graph. Building the graph is a two-stage process. First, build the front end by calling the <A HREF="irenderengineconnectfrontend.htm"><B>IRenderEngine::ConnectFrontEnd</B></A> method. Then connect the output pins on the front end to the desired rendering filters:
+
+<UL type=disc>
+	<LI>Video and audio renderers for preview, or</LI>
+
+	<LI>Compressors, multiplexers, and file writers to generate the final output. </LI>
+</UL>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent>Requires Qedit.h.</P>
+
+<P>In addition to the methods inherited from <B>IUnknown</B>, the <B>IRenderEngine </B>interface exposes the following methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Method</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginecommit.htm"><B>Commit</B></A></TD>
+<TD width=50%>Not implemented.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderengineconnectfrontend.htm"><B>ConnectFrontEnd</B></A></TD>
+<TD width=50%>Builds the front end of the filter graph from the current timeline.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginedecommit.htm"><B>Decommit</B></A></TD>
+<TD width=50%>Not implemented.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginedosmartrecompression.htm"><B>DoSmartRecompression</B></A></TD>
+<TD width=50%>Not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginegetcaps.htm"><B>GetCaps</B></A></TD>
+<TD width=50%>Not implemented.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginegetfiltergraph.htm"><B>GetFilterGraph</B></A></TD>
+<TD width=50%>Retrieves the filter graph that the render engine has constructed, if any.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginegetgroupoutputpin.htm"><B>GetGroupOutputPin</B></A></TD>
+<TD width=50%>Retrieves the output pin for the specified group.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginegettimelineobject.htm"><B>GetTimelineObject</B></A></TD>
+<TD width=50%>Retrieves the timeline that the render engine is currently using.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginegetvendorstring.htm"><B>GetVendorString</B></A></TD>
+<TD width=50%>Retrieves the vendor string.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginerenderoutputpins.htm"><B>RenderOutputPins</B></A></TD>
+<TD width=50%>Creates the previewing portion of the filter graph.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginescrapit.htm"><B>ScrapIt</B></A></TD>
+<TD width=50%>Discards the render engine's filter graph and all associated objects.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginesetdynamicreconnectlevel.htm"><B>SetDynamicReconnectLevel</B></A></TD>
+<TD width=50%>Sets the level of dynamic reconnection during rendering.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginesetfiltergraph.htm"><B>SetFilterGraph</B></A></TD>
+<TD width=50%>Specifies a filter graph for the render engine to use.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginesetinterestrange.htm"><B>SetInterestRange</B></A></TD>
+<TD width=50%>Not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginesetinterestrange2.htm"><B>SetInterestRange2</B></A></TD>
+<TD width=50%>Not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginesetrenderrange.htm"><B>SetRenderRange</B></A></TD>
+<TD width=50%>Sets the range of time to be rendered.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginesetrenderrange2.htm"><B>SetRenderRange2</B></A></TD>
+<TD width=50%>Sets the range of time to be rendered, as a <B>double</B>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginesetsourceconnectcallback.htm"><B>SetSourceConnectCallback</B></A></TD>
+<TD width=50%>Not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginesetsourcenamevalidation.htm"><B>SetSourceNameValidation</B></A></TD>
+<TD width=50%>Specifies how the render engine validates file names.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderenginesettimelineobject.htm"><B>SetTimelineObject</B></A></TD>
+<TD width=50%>Sets the timeline for the render engine to use.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="irenderengineuseinsmartrecompressiongraph.htm"><B>UseInSmartRecompressionGraph</B></A></TD>
+<TD width=50%>Not supported.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="renderingaproject.htm">Rendering a Project</A></LI>
+</UL>
+
+</BODY>
+</HTML>

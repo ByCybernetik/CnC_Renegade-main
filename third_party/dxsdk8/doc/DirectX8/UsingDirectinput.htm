@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using DirectInput</TITLE>
+<META NAME="MS-HAID" CONTENT="using_directinput_dinput"></META>
+<SCRIPT SRC="../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../scripts/langref.js"></SCRIPT><META NAME="MS-HKWD" CONTENT="DirectInput, using">
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="using_directinput_dinput"></A>Using DirectInput</H1>
+
+<P>This topic is a guide to implementing Microsoft&reg; DirectInput&reg. It includes information on the following:</P></P>
+
+<UL>
+	<LI><A HREF="#creating_directinput_dinput">Creating DirectInput</A></LI>
+
+	<LI><A HREF="#directinput_device_enumeration_dinput">DirectInput Device Enumeration</A> </LI>
+</UL>	
+	
+<p>For a broader overview, see <A HREF="../Understand/UnderstandDirectinput.htm">Understanding DirectInput</A>.</p>
+
+<P>For related information, see the following:</P>
+<UL>
+	<LI><A HREF="Devices/DirectinputDevices.htm">DirectInput Devices</A> </LI>
+
+	<LI><A HREF="DeviceData/DirectinputDeviceData.htm">DirectInput Device Data</A> </LI>
+
+	<LI><A HREF="ActionMap/ActionMapping.htm">Action Mapping</A></LI>
+
+	<LI><A HREF="ForceFeedback/ForceFeedback.htm">Force Feedback</A> </LI>
+</UL>
+
+
+<H2><A NAME="creating_directinput_dinput"></A>Creating DirectInput</H2>
+
+<devlang value="cpp">
+<P>The first step in any Microsoft&reg; DirectInput&reg; application is obtaining the <A HREF="../CPP_Ref/Ifaces/IDirectInput8/idirectinput8.htm"><B>IDirectInput8</B></A> interface. You can do this most easily by calling the <A HREF="../CPP_Ref/Functs/directinput8create.htm"><B>DirectInput8Create</B></A> function.</P>
+
+<P>You should create a single Microsoft&reg; DirectInput object and not release it until the application terminates.</P>
+</devlang>
+
+ 
+
+<H2><A NAME="directinput_device_enumeration_dinput"></A>DirectInput Device Enumeration</H2>
+
+<P>Microsoft&reg; DirectInput&reg; can query the system for all available input devices, determine whether they are connected, and return information about them. This process is called enumeration.</P>
+
+<devlang value="cpp">
+<P>If your application is using only the standard keyboard or mouse, or both, you do not need to enumerate the available input devices. As explained under <A HREF="Devices/CreatingDevice.htm">Creating a DirectInput Device</A>, you can use predefined global variables when calling the <A HREF="../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_createdevice.htm"><B>IDirectInput8::CreateDevice</B></A> method.</P>
+
+<P>For all other input devices, and for systems with multiple keyboards or mouse devices, call <A HREF="../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevices.htm"><B>IDirectInput8::EnumDevices</B></A> or <A HREF="../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevicesbysemantics.htm"><B>IDirectInput8::EnumDevicesBySemantics</B></A> to enumerate available devices and find one that is suitable. You might also want to enumerate in order to give the user a choice of available devices.</P>
+
+<P>The following is a sample implementation of the <B>IDirectInput8::EnumDevices</B> method:</P>
+
+<PRE>/* lpdi is a valid IDirectInput8 interface pointer. */
+ 
+GUID KeyboardGUID = GUID_SysKeyboard; 
+ 
+lpdi-&gt;EnumDevices(DIDEVTYPE_KEYBOARD, 
+                  DIEnumDevicesCallback, 
+                  &amp;KeyboardGUID, 
+                  DIEDFL_ATTACHEDONLY); 
+</PRE>
+
+<P>The first parameter determines what types of devices are to be enumerated. It is NULL if you want to enumerate all devices, regardless of type; otherwise it is one of the DIDEVTYPE_* values described in <A HREF="../CPP_Ref/Structs/dideviceinstance.htm"><B>DIDEVICEINSTANCE</B></A>.</P>
+
+<P>The second parameter is a pointer to a callback function to be called once for each device enumerated. This function can be declared by any name; the documentation uses the placeholder name <A HREF="../CPP_Ref/Callback/dienumdevicescallback.htm"><B>DIEnumDevicesCallback</B></A>.</P>
+
+<P>The third parameter to the <B>EnumDevices</B> method is any 32-bit value that you want to pass into the callback function. In this example, it is a pointer to a variable of type <B>GUID</B>, passed in so that the callback can assign a keyboard instance identifier to this variable.</P>
+
+<P>The fourth parameter is a flag to request enumeration of either all devices or only those that are <A HREF="../../Glossary/a.htm#attached_glos" CLASS="POPUP">attached</A> (DIEDFL_ALLDEVICES or DIEDFL_ATTACHEDONLY).</P>
+
+<P>If your application is using more than one input device, the callback function is a good place to initialize each device as it is enumerated. (For an example, see <A HREF="../CPP_Tuts/Tut3/Tutorial3UsingJoystick.htm">Tutorial 3: Using the Joystick</A>.) You obtain the instance GUID of the device from the callback function. You can also perform other processing here, such as looking for particular subtypes of devices or adding the device name to a list box.</P>
+
+<P>The following sample callback function checks for the presence of an enhanced keyboard and stops the enumeration as soon as it finds one. It assigns the instance GUID of the last keyboard found to the <I>KeyboardGUID</I> variable (the address of which was passed in the <I>pvRef</I> variable by the call to <B>EnumDevices</B> in the previous example), which can then be passed to <A HREF="../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_createdevice.htm"><B>IDirectInput8::CreateDevice</B></A>.</P>
+
+<PRE>BOOL  hasEnhanced; 
+ 
+BOOL CALLBACK DIEnumKbdCallback(LPCDIDEVICEINSTANCE lpddi, 
+                                LPVOID pvRef) 
+{ 
+  *(GUID*) pvRef = lpddi-&gt;guidInstance; 
+  if (GET_DIDEVICE_SUBTYPE(lpddi-&gt;dwDevType) == 
+                       DIDEVTYPEKEYBOARD_PCENH) 
+  { 
+    hasEnhanced = TRUE; 
+    return DIENUM_STOP; 
+  } 
+  return DIENUM_CONTINUE; 
+} // End of callback 
+</PRE>
+
+<P>The first parameter points to a <A HREF="../CPP_Ref/Structs/dideviceinstance.htm"><B>DIDEVICEINSTANCE</B></A> structure containing information about the device. This structure is created by DirectInput.</P>
+
+<P>The second parameter points to data passed in from <B>EnumDevices</B>. In this case, it is a pointer to the variable <I>KeyboardGUID</I>. This variable was assigned a default value earlier, but it is given a new value each time a device is enumerated. It is not important what instance GUID you use for a single keyboard, but the code does illustrate a technique for retrieving an instance GUID from the callback.</P>
+
+<P>Rather than saving the instance GUID so that you can create the DirectInputDevice later, you can save the device created by DirectInput during enumeration. For more information, see <A HREF="Devices/CreatingDevice.htm">Creating a DirectInput Device</A>.</P>
+
+<P>The return value in the example indicates that enumeration is to stop if the sought-for device has been found, or continue otherwise. Enumeration automatically stops as soon as all devices have been enumerated.</P>
+
+<P>For more information on enumerating devices by using <A HREF="../CPP_Ref/Ifaces/IDirectInput8/idirectinput8_enumdevicesbysemantics.htm"><B>IDirectInput8::EnumDevicesBySemantics</B></A>, see <A HREF="ActionMap/ActionMapping.htm">Action Mapping</A>.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

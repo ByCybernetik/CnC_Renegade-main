@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>Multipass Texture Blending</TITLE>
+<META NAME="MS-HAID" CONTENT="multipass_texture_blending_graphics"></META>
+    <META NAME="MS-HKWD" CONTENT="Textures">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H4><A NAME="multipass_texture_blending_graphics"></A>Multipass Texture Blending</H4>
+
+<P>Microsoft&reg; Direct3D&reg; applications can achieve numerous special effects by applying various textures to a primitive over the course of multiple rendering passes. The common term for this is <A HREF="../../../../../Glossary/m.htm#multipass_texture_blending_glos">multipass texture blending</A>. A typical use for multipass texture blending is to emulate the effects of complex lighting and shading models by applying multiple colors from several different textures. One such application is called light mapping. For more information, see <A HREF="LightMappingWithTextures/LightMappingWithTextures.htm">Light Mapping with Textures</A>.</P>
+
+<P class=note><B>Note</B>&nbsp;&nbsp;Some devices are capable of applying multiple textures to primitives in a single pass. For details, see <A HREF="TextureBlending.htm">Texture Blending</A>.</P>
+
+<P>If the user's hardware does not support multiple texture blending, your application can use multipass texture blending to achieve the same visual effects. However, the application cannot sustain the frame rates that are possible when using multiple texture blending.</P>
+
+<devlang value="cpp"> 
+<P>To perform multipass texture blending in a C/C++ application.</B></P>
+<OL>
+	<LI>Set a texture in texture stage 0 by calling the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settexture.htm"><B>IDirect3DDevice8::SetTexture</B></A> method.</LI>
+
+	<LI>Select the desired color and alpha blending arguments and operations with the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settexturestagestate.htm"><B>IDirect3DDevice8::SetTextureStageState</B></A> method. The default settings are well-suited for multipass texture blending.</LI>
+
+	<LI>Render the appropriate objects in the scene.</LI>
+
+	<LI>Set the next texture in texture stage 0.</LI>
+
+	<LI>Set the <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_srcblend_graphics">D3DRS_SRCBLEND</A> and <A HREF="../../../../Reference/CPP/D3D/Enums/d3drenderstatetype.htm#d3drs_destblend_graphics">D3DRS_DESTBLEND</A> render states to adjust the source and destination blending factors as needed. The system blends the new textures with the existing pixels in the render-target surface according to these parameters.</LI>
+
+	<LI>Repeat Steps 3, 4, and 5 with as many textures as needed.</LI>
+</OL>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

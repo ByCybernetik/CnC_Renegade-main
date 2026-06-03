@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CBaseFilter::Run</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="cbasefilterrun"></A><SUP></SUP>CBaseFilter::Run</H3>
+
+<P>The <B>Run</B> method runs the filter. This method implements the <A HREF="imediafilterrun.htm"><B>IMediaFilter::Run</B></A> method.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT Run(
+</B>    <B>REFERENCE_TIME</B> <I>tStart</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>tStart </I></P>
+
+<P class=indent>Reference time corresponding to stream time 0. </P>
+
+<P class=blue><B>Return Value</B></P>
+
+<P>Returns S_OK if successful, or an <B>HRESULT</B> value indicating the cause of the error.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the filter is stopped, this method pauses the filter by calling the <A HREF="cbasefilterpause.htm"><B>CBaseFilter::Pause</B></A> method. It then calls the <A HREF="cbasepinrun.htm"><B>CBasePin::Run</B></A> method on each of the filter's connected pins. Finally, it sets the <A HREF="cbasefilterm_state.htm"><B>CBaseFilter::m_State</B></A> member variable to State_Running.</P>
+
+<P>Stream time is calculated as the current reference time minus <I>tStart</I>. A media sample with a time stamp of zero should be rendered at time <I>tStart</I>.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="cbasefilterclass.htm"><B>CBaseFilter</B> Class</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

@@ -1,0 +1,241 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>CTransformFilter Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="ctransformfilterclass"></A><SUP></SUP>CTransformFilter Class</H3>
+
+<P><IMG SRC="tfrm03.gif" ALT="CTransformFilter Class Hierarchy " BORDER=0></P>
+
+<P>The <B>CTransformFilter</B> class is a base class for implementing transform filters. This class is designed for implementing a transform filter with one input pin and one output pin. It uses separate allocators for the input pin and the output pin. To create a filter that processes data in place, use the <A HREF="ctransinplacefilterclass.htm"><B>CTransInPlaceFilter</B></A> class.</P>
+
+<P>This filter uses the <A HREF="ctransforminputpinclass.htm"><B>CTransformInputPin</B></A> class for its input pin, and the <A HREF="ctransformoutputpinclass.htm"><B>CTransformOutputPin</B></A> class for its output pin. Typically, you do not need to override these pin classes. Most of the pin methods call corresponding methods on the <B>CTransformFilter</B> class, so you can override the filter methods if necessary. The filter creates both pins in the <A HREF="ctransformfiltergetpin.htm"><B>CTransformFilter::GetPin</B></A> method. If you do override the pin classes, you must override <B>GetPin</B> to create your custom pins.</P>
+
+<P>By default, the input pin does not propose a media type during the connection process. Therefore, the input connection will be made using a media type proposed by the upstream filter (assuming that any are valid). You should still register the input media types when you register the filter, so that the <A HREF="filtermapper.htm">Filter Mapper</A> object will find it. For more information, see <A HREF="howtoregisterdirectshowfilters.htm">How to Register DirectShow Filters</A>.</P>
+
+<P>The output pin proposes a media type through the filter's <A HREF="ctransformfiltergetmediatype.htm"><B>CTransformFilter::GetMediaType</B></A> method, which the derived class must implement. The output pin will refuse a connection unless the input pin has been connected.</P>
+
+<P>This class does not queue the output data. Each output sample is delivered from inside the <A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> method.</P>
+
+<P>To use this class, derive a new class from <B>CTransformFilter</B> and implement the following methods:
+
+<UL type=disc>
+	<LI><A HREF="ctransformfiltercheckinputtype.htm"><B>CTransformFilter::CheckInputType</B></A></LI>
+
+	<LI><A HREF="ctransformfilterchecktransform.htm"><B>CTransformFilter::CheckTransform</B></A></LI>
+
+	<LI><A HREF="ctransformfilterdecidebuffersize.htm"><B>CTransformFilter::DecideBufferSize</B></A></LI>
+
+	<LI><A HREF="ctransformfiltergetmediatype.htm"><B>CTransformFilter::GetMediaType</B></A> </LI>
+
+	<LI><A HREF="ctransformfiltertransform.htm"><B>CTransformFilter::Transform</B></A> </LI>
+</UL>
+
+<P>You might need to override other methods as well, depending on the requirements of your filter.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P class=indent><B>Header:</B> Declared in Transfrm.h; include Streams.h.</P>
+
+<P class=indent><B>Library:</B> Use Strmbase.lib (retail builds) or Strmbasd.lib (debug builds).</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Protected Member Variables</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterm_beosdelivered.htm"><B>m_bEOSDelivered</B></A></TD>
+<TD width=50%>Flag that indicates whether the filter has sent an end-of-stream notification.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterm_bsampleskipped.htm"><B>m_bSampleSkipped</B></A></TD>
+<TD width=50%>Flag that indicates whether the most recent sample was dropped.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterm_bqualitychanged.htm"><B>m_bQualityChanged</B></A></TD>
+<TD width=50%>Flag that indicates whether the quality has changed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterm_csfilter.htm"><B>m_csFilter</B></A></TD>
+<TD width=50%>Critical section that protects the filter state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterm_csreceive.htm"><B>m_csReceive</B></A></TD>
+<TD width=50%>Critical section that protects the streaming state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterm_pinput.htm"><B>m_pInput</B></A></TD>
+<TD width=50%>Pointer to the input pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterm_poutput.htm"><B>m_pOutput</B></A></TD>
+<TD width=50%>Pointer to the output pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Public Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterctransformfilter.htm"><B>CTransformFilter</B></A></TD>
+<TD width=50%>Constructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterctransformfilter0.htm">~<B>CTransformFilter</B></A></TD>
+<TD width=50%>Destructor method.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltergetpincount.htm"><B>GetPinCount</B></A></TD>
+<TD width=50%>Retrieves the number of pins on the filter. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltergetpin.htm"><B>GetPin</B></A></TD>
+<TD width=50%>Retrieves a pin. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltertransform.htm"><B>Transform</B></A></TD>
+<TD width=50%>Transforms an input sample to produce an output sample. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterstartstreaming.htm"><B>StartStreaming</B></A></TD>
+<TD width=50%>Called when the filter switches to the paused state. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterstopstreaming.htm"><B>StopStreaming</B></A></TD>
+<TD width=50%>Called when the filter switches to the stopped state. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilteralterquality.htm"><B>AlterQuality</B></A></TD>
+<TD width=50%>Notifies the filter that a quality change is requested. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltersetmediatype.htm"><B>SetMediaType</B></A></TD>
+<TD width=50%>Called when the media type is set on one of the filter's pins. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltercheckconnect.htm"><B>CheckConnect</B></A></TD>
+<TD width=50%>Determines whether a pin connection is suitable. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterbreakconnect.htm"><B>BreakConnect</B></A></TD>
+<TD width=50%>Releases a pin from a connection. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltercompleteconnect.htm"><B>CompleteConnect</B></A></TD>
+<TD width=50%>Completes a pin connection. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterreceive.htm"><B>Receive</B></A></TD>
+<TD width=50%>Receives a media sample, processes it, and delivers an output sample to the downstream filter. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterinitializeoutputsample.htm"><B>InitializeOutputSample</B></A></TD>
+<TD width=50%>Retrieves a new output sample and initializes it.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterendofstream.htm"><B>EndOfStream</B></A></TD>
+<TD width=50%>Notifies the filter that no additional data is expected from the input pin. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterbeginflush.htm"><B>BeginFlush</B></A></TD>
+<TD width=50%>Begins a flush operation. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterendflush.htm"><B>EndFlush</B></A></TD>
+<TD width=50%>Ends a flush operation. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilternewsegment.htm"><B>NewSegment</B></A></TD>
+<TD width=50%>Notifies the filter that media samples received after this call are grouped as a segment. <I>Virtual.</I></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Pure Virtual Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltercheckinputtype.htm"><B>CheckInputType</B></A></TD>
+<TD width=50%>Checks whether a specified media type is acceptable for input.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterchecktransform.htm"><B>CheckTransform</B></A></TD>
+<TD width=50%>Checks whether an input media type is compatible with an output media type.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterdecidebuffersize.htm"><B>DecideBufferSize</B></A></TD>
+<TD width=50%>Sets the output pin's buffer requirements.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfiltergetmediatype.htm"><B>GetMediaType</B></A></TD>
+<TD width=50%>Retrieves a preferred media type for the output pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IMediaFilter Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterstop.htm"><B>Stop</B></A></TD>
+<TD width=50%>Stops the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterpause.htm"><B>Pause</B></A></TD>
+<TD width=50%>Pauses the filter.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>IBaseFilter Methods</B></TD>
+<TD class=blue width=50%><B>&nbsp;</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ctransformfilterfindpin.htm"><B>FindPin</B></A></TD>
+<TD width=50%>Retrieves the pin with the specified identifier.</TD>
+</TR>
+</TABLE><BR>
+
+</BODY>
+</HTML>

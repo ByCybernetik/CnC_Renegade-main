@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Conditions</TITLE>
+<META NAME="MS-HAID" CONTENT="conditions_dinput"></META>
+<META NAME="MS-HKWD" CONTENT="force feedback">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="conditions_dinput"></A>Conditions</H4>
+
+<P>Conditions are forces applied in response to current sensor values within the device. In other words, conditions require information about device motion, such as position or velocity of a joystick handle. </P>
+
+<P>In general, conditions are not associated with individual events during a game or other application. They represent ambient phenomena, such as the stiffness or looseness of a flight stick, or the tendency of a steering wheel to return to a straight-ahead position.</P>
+
+<P>A condition does not have a predefined magnitude. The magnitude is scaled in proportion to the movement or position of the input object.</P>
+
+<P>Microsoft® DirectInput® defines the following types of condition effects:
+
+<UL>
+	<LI>Friction. The force is applied when the axis is moved and depends on the defined friction coefficient. </LI>
+
+	<LI>Damper. The force increases in proportion to the velocity with which the user moves the axis.</LI>
+
+	<LI>Inertia. The force increases in proportion to the acceleration of the axis.</LI>
+
+	<LI>Spring. The force increases in proportion to the distance of the axis from a defined neutral point.</LI>
+</UL>
+
+<P>Most hardware devices do not support the application of <A HREF="../../../Glossary/e.htm#envelope_glos" CLASS="POPUP">envelopes</A> to conditions. </P>
+
+<P>Conditions have the following type-specific parameters:
+
+<DL>
+<DT><I>Offset</I> </DT>
+
+<DD>The offset from the zero reading of the appropriate sensor value at which the condition begins to be applied. For a spring effect, the neutral point—that is, the point along the axis at which the spring would be considered at rest—would be defined by the offset for the condition. For a damper, the offset would define the greatest velocity value for which damping force is zero. Offset is not normally used for inertia or friction effects.</DD>
+
+<DT><I>Coefficient</I> </DT>
+
+<DD>A multiplier that scales the effect. For some devices, you can set separate coefficients for the positive and negative direction along the axis associated with the condition. For example, a flight stick controlling a damaged aircraft might move more easily to the right than to the left.</DD>
+
+<DT><I>Saturation</I> </DT>
+
+<DD>In force feedback, saturation is an expression of the maximum possible force for an effect. For example, suppose a flight stick has a spring condition on the x-axis. The offset is 0 and the coefficient is 10,000, so the maximum force is normally exerted when the stick is furthest from the center. But if you define a positive and negative saturation of 5,000, the force does not increase after the stick has been moved halfway to the right or left.
+
+<P>Not all devices support saturation.
+</DD>
+
+<DT><I>Deadband</I> </DT>
+
+<DD>The deadband is a zone around the offset of an axis at which the condition is not active. In the case of a spring that is at rest in the middle of an axis, the deadband enlarges this area of rest.
+
+<P>Not all devices support deadband.
+
+</DD>
+</DL>
+
+<P>Conditions can have duration, although in most cases you would probably want to set the duration to infinite (–1) and stop the effect only in response to some event in the application.</P>
+
+<devlang value="cpp"><P>To create a condition, pass one of the following values in the <I>rguid</I> parameter of the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_createeffect.htm"><B>IDirectInputDevice8::CreateEffect</B></A> method:
+
+<UL>
+	<LI>GUID_Spring</LI>
+
+	<LI>GUID_Damper</LI>
+
+	<LI>GUID_Inertia</LI>
+
+	<LI>GUID_Friction</LI>
+</UL>
+
+<P>You can also pass any other GUID obtained by the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> method, provided the low byte of the <B>dwEffType</B> member of the <A HREF="../../CPP_Ref/Structs/dieffectinfo.htm"><B>DIEFFECTINFO</B></A> structure (<B>DIEFT_GETTYPE</B>(<B>dwEfftype</B>)) is equal to DIEFT_CONDITION. In this way, you can use hardware-specific conditions designed by the manufacturer. </P>
+
+<P>The type-specific structure for conditions is <A HREF="../../CPP_Ref/Structs/dicondition.htm"><B>DICONDITION</B></A>. For multiple-axis conditions, you can provide an array of such structures, one for each axis, or a single structure that defines the condition in the specified direction. In either case, you must set the <B>cbTypeSpecificParams</B> member of the <A HREF="../../CPP_Ref/Structs/dieffect.htm"><B>DIEFFECT</B></A> structure to the number of bytes used; that is, to <B>sizeof(DICONDITION)</B> * <I>n</I>, where <I>n</I> is the number of structures provided. For more information on how to use either single or multiple structures, see the <A HREF="../../CPP_Ref/Structs/dicondition.htm"><B>DICONDITION</B></A> structure.</P>
+
+<P>An application should call the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_geteffectinfo.htm"><B>IDirectInputDevice8::GetEffectInfo</B></A> method or the <A HREF="../../CPP_Ref/Ifaces/IDirectInputDevice8/idirectinputdevice8_enumeffects.htm"><B>IDirectInputDevice8::EnumEffects</B></A> method and examine the <B>dwEffectType</B> member of the <A HREF="../../CPP_Ref/Structs/dieffectinfo.htm"><B>DIEFFECTINFO</B></A> structure to determine whether both a positive and a negative coefficient and <A HREF="../../../Glossary/s.htm#saturation_glos" CLASS="POPUP">saturation</A> for the effect are supported on the device. If the effect does not return the DIEFT_POSNEGCOEFFICIENTS flag, it ignores the value in the <B>lNegativeCoefficient</B> member, and the value in <B>lPositiveCoefficient</B> is applied to the entire axis. Likewise, if the effect does not return the DIEFT_POSNEGSATURATION flag, it ignores the value in <B>dwNegativeSaturation</B>, and the value in <B>dwPositiveSaturation</B> is used as the negative saturation level. Finally, if the effect does not return the DIEFT_SATURATION flag, it ignores both the <B>dwPositiveSaturation</B> and <B>dwNegativeSaturation</B> values, and no saturation is applied.</P>
+
+<P>You should also check <B>DIEFFECTINFO.dwEffectType</B> for the DIEFT_DEADBAND flag, to see if <A HREF="../../../Glossary/d.htm#deadband_glos">deadband</A> is supported for the condition. If it is not supported, the value in the <B>lDeadBand</B> member of the <B>DICONDITION</B> structure will be ignored.</P>
+
+<P>You can set a coefficient to a negative value, and this has the effect of generating the force in the opposite direction. For example, for a spring effect, it would cause the spring to push away from the offset point rather than pulling toward it.</P></devlang>
+
+ 
+
+</BODY>
+</HTML>

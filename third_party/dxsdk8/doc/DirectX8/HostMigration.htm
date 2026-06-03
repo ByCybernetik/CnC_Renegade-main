@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Host Migration</TITLE>
+<META NAME="MS-HAID" CONTENT="host_migration_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="peer-to-peer">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H3><A NAME="host_migration_dplay"></A>Host Migration</H3>
+
+<P>While the host must be one of the initial members of the session, they may choose to leave before session is finished. When the host leaves the session, there are two possible outcomes:</P>
+
+<UL>
+	<LI>The session terminates.</LI>
+
+	<LI>The host <I>migrates</I>, and another user becomes host.</LI>
+</UL>
+
+<devlang value="cpp">
+<P>Sessions may or may not permit host migration. To enable host migration, the session organizer must set the DPNSESSION_MIGRATE_HOST flag in the <B>dwFlags</B> member of the <A HREF="../../CPP_Ref/Structs/dpn_application_desc.htm"><B>DPN_APPLICATION_DESC</B></A><B> </B>structure when they set up the game. If this flag is not set, the session terminates when the host leaves.</P>
+
+<P>If the DPNSESSION_MIGRATE_HOST flag is set, the host can still force the session to terminate by calling <A HREF="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_terminatesession.htm"><B>IDirectPlay8Peer::TerminateSession</B></A>.</P>
+
+<P>If DPNSESSION_MIGRATE_HOST flag is set and the host leaves the session, Microsoft&reg; DirectPlay&reg; will select a new session host. All remaining session members will receive a <A HREF="../../CPP_Ref/Messages/dpn_msgid_host_migrate.htm"><B>DPN_MSGID_HOST_MIGRATE</B></A> message that includes the ID of the new host.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

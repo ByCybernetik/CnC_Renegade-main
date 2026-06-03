@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML dir=ltr><HEAD><TITLE>Specular Lighting</TITLE>
+<META NAME="MS-HAID" CONTENT="specular_lighting_graphics"></META>
+<META content="text/html; charset=Windows-1252" http-equiv=Content-Type>
+<META NAME="MS-HKWD" CONTENT="Lights and materials">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>
+<META content="Direct3D, Lights" name=MS-HKWD>
+<META content="Specular Lighting [Graphics]" name=MS-HKWD>
+<META content="MSHTML 5.00.2920.0" name=GENERATOR></HEAD>
+<BODY topMargin=0>
+<TABLE cellSpacing=0 class=buttonbarshade><TBODY><TR><TD>&nbsp;</TD></TR></TBODY></TABLE>
+<TABLE cellSpacing=0 class=buttonbartable><TBODY><TR id=hdr>
+    <TD class=runninghead noWrap>Microsoft DirectX 8.1 (C++)</TD></TR></TBODY></TABLE>
+<H2><A NAME="specular_lighting_graphics"></A>Specular Lighting</H2>
+
+
+
+<P>Modeling specular reflection requires that the system not only know the direction that light is traveling, but also the direction to the viewer's eye. The system uses a simplified version of the Phong specular-reflection model, which employs a halfway vector to approximate the intensity of specular reflection.</P>
+
+<P>The default lighting state does not calculate specular highlights. To enable specular lighting, be sure to set the <B>D3DRS_SPECULARENABLE</b> to TRUE.</P>
+
+<P>Specular Lighting is described by the following equation.</P>
+
+<PRE>
+Specular Lighting = V<sub>s</sub>*sum[L<sub>s</sub>*(N<sup>.</sup>H)<sup>P</sup>*Atten*Spot] </PRE>
+
+<TABLE>
+The parameters are defined in the following table.
+<TR VALIGN="top">
+<TH align=left width=18%>Parameter</TH><TH align=left width=20%>Default value</TH>
+<TH align=left width=30%>Type</TH><TH align=left width=32%>Description</TH></TR>
+
+<TD width=18%>V<sub>s</sub></TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD><TD width=32%>Vertex specular color.</TD></TR>
+
+<TD width=18%>sum</TD><TD width=20%>N/A</TD>
+<TD width=30%>N/A</TD><TD width=32%>Summation of each light's specular component.</TD></TR>
+
+<TD width=18%>N</TD><TD width=20%>N/A</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Vertex normal.</TD></TR>
+
+<TD width=18%>H</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD><TD width=32%>Half way vector.</TD></TR>
+
+<TD width=18%>P</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD><TD width=32%>Specular reflection power. Range is -infinity to +infinity</TD></TR>
+
+<TD width=18%>L<sub>s</sub></TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD><TD width=32%>Light specular color.</TD></TR>
+
+<TD width=18%>Atten</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DCOLORVALUE</TD><TD width=32%>Light attenuation.</TD></TR>
+
+<TD width=18%>Spot</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Characteristics of the spotlight cone.</TD></TR>
+
+</TABLE><BR>
+
+<P>The value for V<sub>c</sub> is one of three values: one of the two possible vertex colors in a vertex declaration, or the material specular color. The value is:
+<UL>
+  <LI>vertex color1, if SPECULARMATERIALSOURCE = D3DMCS_COLOR1, and the first vertex color is supplied in the vertex declaration.
+  <LI>vertex color2, if SPECULARMATERIALSOURCE = D3DMCS_COLOR2, and the second vertex color is supplied in the vertex declaration.
+  <LI>material specular color
+</UL>
+</P>
+<P><b>Note:</b> If either SPECULARMATERIALSOURCE option is used, and the vertex color is not provided, then the material specular color is used.</P>
+
+
+
+<P>To calculate the attenuation (Atten) or the spotlight characteristics (Spot), see <A HREF="AttenSpot.htm">Attenuation and Spotlight Terms</a></P>
+
+<P>The halfway vector (H) exists midway between the vector from an object vertex to the light source and the vector from an object vertex and the camera position. Microsoft&reg; Direct3D&reg; provides two ways to compute the halfway vector. When D3DRS_LOCALVIEWER is set to TRUE, the system calculates the halfway vector using the position of the camera and the position of the vertex, along with the light's direction vector. The following formula illustrates this.</P>
+
+<P>H = norm(norm(C<sub>p</sub> - V<sub>p</sub>) + L<sub>dir</sub>) where the parameters are defined in the following table:</P> 
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=18%>Parameter</TH><TH align=left width=20%>Default value</TH>
+<TH align=left width=30%>Type</TH><TH align=left width=32%>Description</TH></TR>
+
+<TD width=18%>C<sub>p</sub></TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Camera position.</TD></TR>
+
+<TD width=18%>V<sub>p</sub></TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Vertex position.</TD></TR>
+
+<TD width=18%>L<sub>dir</sub></TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Direction vector from vertex position to the light position.</TD></TR>
+
+</TABLE><BR>
+
+
+<p>When <B>D3DRS_LOCALVIEWER</b> is set to TRUE, Direct3D determines the halfway vector by the following formula.</P> 
+
+<PRE>H = norm(norm(- V<sub>p</sub>) + L<sub>dir</sub>)</PRE> 
+
+<P>Determining the halfway vector in this manner can be computationally intensive. As an alternative, setting <b>D3DRS_LOCALVIEWER</b> to FALSE instructs the system to act as though the viewpoint is infinitely distant on the z-axis. This setting is less computationally intensive, but much less accurate, so it is best used by applications that use orthogonal projection.
+
+<P>Specular components are clamped to be from 0 to 255, after all lights are processed and interpolated separately.</P>
+
+<devlang value="cpp">
+<H4>Example</H4>
+
+<P>In this example, the object is colored using the scene specular light color and a material specular color. The code is shown below.</P>
+
+<PRE>
+D3DMATERIAL8 mtrl;
+ZeroMemory( &mtrl, sizeof(D3DMATERIAL8) );
+
+D3DLIGHT8 light;
+ZeroMemory( &light, sizeof(D3DLIGHT8) );
+light.Type = D3DLIGHT_DIRECTIONAL;
+
+D3DXVECTOR3 vecDir;
+vecDir = D3DXVECTOR3(0.5f, 0.0f, -0.5f);
+D3DXVec3Normalize( (D3DXVECTOR3*)&light.Direction, &vecDir );
+
+light.Specular.r = 1.0f;
+light.Specular.g = 1.0f;
+light.Specular.b = 1.0f;
+light.Specular.a = 1.0f;
+
+light.Range = 1000;
+light.Falloff = 0;
+light.Attenuation0 = 1;
+light.Attenuation1 = 0;
+light.Attenuation2 = 0;
+m_pd3dDevice->SetLight( 0, &light );
+m_pd3dDevice->LightEnable( 0, TRUE );
+m_pd3dDevice->SetRenderState( D3DRS_SPECULARENABLE, TRUE );
+
+mtrl.Specular.r = 1.0f;
+mtrl.Specular.g = 1.0f;
+mtrl.Specular.b = 1.0f;
+mtrl.Specular.a = 1.0f;
+mtrl.Power = 20;
+m_pd3dDevice->SetMaterial( &mtrl );
+m_pd3dDevice->SetRenderState(D3DRS_SPECULARMATERIALSOURCE, D3DMCS_MATERIAL);
+</PRE>
+
+<P>According to the equation, the resulting color for the object vertices is a combination of the material color and the light color.</P>
+
+<P>These two images show the material color, which is gray, and the light color, which is white.</P><IMG SRC="../../../../../Art/amb1.jpg"> <IMG SRC="../../../../../Art/LightWhite.jpg">
+
+<P>The resulting specular highlight is shown below.</P><IMG SRC="../../../../../Art/LightS.jpg"> 
+
+<P>Combining the specular highlight with the ambient and diffuse lighting produces the following image. With all three types of lighting applied, this more clearly resembles a realistic object.</P>
+<IMG SRC="../../../../../Art/LightADS.jpg"> 
+
+<P>Specular lighting is more intensive to calculate than diffuse lighting. It is typically used to provide visual clues about the surface material. The specular highlight varies in size and color with the material of the surface.</P>
+</devlang>
+
+</BODY>
+</HTML>

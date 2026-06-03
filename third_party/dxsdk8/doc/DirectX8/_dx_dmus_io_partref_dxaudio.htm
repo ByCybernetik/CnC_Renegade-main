@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>DMUS_IO_PARTREF</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_dmus_io_partref_dxaudio"></A><SUP></SUP>DMUS_IO_PARTREF</H1>
+
+<P>The <B>DMUS_IO_PARTREF</B> structure contains information about a part reference. Used in the <A HREF="_dx_style_form_dxaudio.htm">Style Form</A>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE>typedef struct _DMUS_IO_PARTREF {
+  GUID  guidPartID;
+  WORD  wLogicalPartID;
+  BYTE  bVariationLockID;
+  BYTE  bSubChordLevel;
+  BYTE  bPriority;
+  BYTE  bRandomVariation; 
+  WORD  wPad; 
+  DWORD dwPChannel;
+} DMUS_IO_PARTREF;
+</CODE></PRE>
+
+<P class=blue><B>Members</B></P>
+
+<P class=dt><B>guidPartID</B></P>
+
+<P class=indent>Identifier of the part.</P>
+
+<P class=dt><B>wLogicalPartID</B></P>
+
+<P class=indent>Identifier corresponding to a particular MIDI channel on a port. This member has been superseded by <B>dwPChannel</B> and is no longer used.</P>
+
+<P class=dt><B>bVariationLockID</B></P>
+
+<P class=indent>Variation lock identifier. Parts with the same value in this member always play the same variation. A value of 0 means that the part plays its variations independently of all other parts.</P>
+
+<P class=dt><B>bSubChordLevel</B></P>
+
+<P class=indent>Subchord level that this part wants. See Remarks.</P>
+
+<P class=dt><B>bPriority</B></P>
+
+<P class=indent>Reserved for future use.</P>
+
+<P class=dt><B>bRandomVariation</B></P>
+
+<P class=indent>Can be 0, meaning that matching variations play sequentially, or one of the members of the <A HREF="_dx_dmus_variationt_types_dxaudio.htm"><B>DMUS_VARIATIONT_TYPES</B></A> enumeration.</P>
+
+<P class=dt><B>wPad</B></P>
+
+<P class=indent>Padding for alignment; value not used. </P>
+
+<P class=dt><B>dwPChannel</B></P>
+
+<P class=indent><nobr><a ID="PopUp" HREF="#directxaudio:performance_channel__pchannel_" CLASS="PopLink"><U>Performance channel</U></a></nobr> of the part. </P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>The <B>bSubChordLevel</B> member contains a zero-based index value. At run time, 1 is shifted left by this value to yield a 1-bit value for comparison with the <B>dwLevels</B> member of a <A HREF="_dx_dmus_subchord_dxaudio.htm"><B>DMUS_SUBCHORD</B></A> structure. Thus, a part with a <B>bSubChordLevel</B> of 0 would be mapped to any subchord that contained 1 in <B>dwLevels</B>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dmusicf.h.</P>
+
+</BODY>
+</HTML>

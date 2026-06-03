@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectSoundBuffer8::SetFX</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H3><A NAME="_dx_idirectsoundbuffer8_setfx_dxaudio"></A><SUP></SUP>IDirectSoundBuffer8::SetFX</H3>
+
+<P>The <B>SetFX </B>method enables effects on a buffer. The buffer must not be playing or locked.</P>
+
+<P>For this method to succeed, <B>CoInitialize</B> must have been called. This is done automatically in applications that create DirectSound by using <A HREF="_dx_idirectmusicperformance8_initaudio_dxaudio.htm"><B>IDirectMusicPerformance8::InitAudio</B></A>. However, applications that create DirectSound by using <A HREF="_dx_directsoundcreate8_dxaudio.htm"><B>DirectSoundCreate8</B></A> must also call <B>CoInitialize</B>.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT SetFX(
+  DWORD </B><I>dwEffectsCount</I><B>, </B>
+<B>  LPDSEFFECTDESC </B><I>pDSFXDesc</I><B>, </B>
+<B>  LPDWORD </B><I>pdwResultCodes</I><B> </B>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt><I>dwEffectsCount</I></P>
+
+<P class=indent>Value that specifies the number of elements in the <I>pDSFXDesc</I> and <I>pdwResultCodes</I><B> </B>arrays. If this value is 0, <I>pDSFXDesc</I> and <I>pdwResultCodes</I> must both be NULL. Set to 0 to remove all effects from the buffer.</P>
+
+<P class=dt><I>pDSFXDesc</I></P>
+
+<P class=indent>Address of an array of <A HREF="_dx_dseffectdesc_dxaudio.htm"><B>DSEFFECTDESC</B></A> structures, of size <I>dwEffectsCount</I>, that specifies the effects wanted on the buffer. Must be NULL if <I>dwEffectsCount</I> is 0.</P>
+
+<P class=dt><I>pdwResultCodes</I><B> </B></P>
+
+<P class=indent>Address of an array of <B>DWORD</B> elements, of size <I>dwEffectsCount</I>. Each element receives one of the following values indicating the result of the attempt to create the corresponding effect in the <I>pDSFXDesc</I> array.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Value</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSFXR_LOCHARDWARE</TD>
+<TD width=50%>Effect is instantiated in hardware.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSFXR_LOCSOFTWARE </TD>
+<TD width=50%>Effect is instantiated in software.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSFXR_UNALLOCATED</TD>
+<TD width=50%>Effect has not yet been assigned to neither the hardware or the software. This value is returned if the buffer was created with the DSBCAPS_LOCDEFER flag in <A HREF="_dx_dsbufferdesc_dxaudio.htm"><B>DSBUFFERDESC</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSFXR_FAILED</TD>
+<TD width=50%>No effect was created because resources weren't available.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSFXR_PRESENT</TD>
+<TD width=50%>The effect is available but was not created because one of the other effects requested could not be created. If any of the effects requested cannot be created, none of them are, and the call fails.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>DSFXR_UNKNOWN</TD>
+<TD width=50%>The effect is not registered on the system, and the method failed as a result. </TD>
+</TR>
+</TABLE><BR>
+
+<P class=indent>This parameter can be NULL is no result values are wanted, and must be NULL if <I>dwEffectsCount</I> is 0</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, the return value is DS_OK or DS_INCOMPLETE.</P>
+
+<P>If the method fails, the return value may be one of the following error values:</P>
+
+<TABLE border=0 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=100%><B>Return code</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%>CO_E_NOTINITIALIZED</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_controlunavail_dxaudio">DSERR_CONTROLUNAVAIL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_generic_dxaudio">DSERR_GENERIC</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidparam_dxaudio">DSERR_INVALIDPARAM</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_invalidcall_dxaudio">DSERR_INVALIDCALL</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_nointerface_dxaudio">DSERR_NOINTERFACE</A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=100%><A HREF="_dx_directsound_return_values_by_name_dxaudio.htm#_dx_dserr_priolevelneeded_dxaudio">DSERR_PRIOLEVELNEEDED</A></TD>
+</TR>
+</TABLE><BR>
+
+<P>In addition, the method can return an error value from <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMO</U></a></nobr> methods, including <B>IMediaObject::SetInputType</B> and <B>IMediaObject::SetOutputType</B>. See the DirectShow documentation for possible error values.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>If the method fails, the value for each effect in <I>pdwResultCodes</I> is either DSFXF_PRESENT or DSFXR_UNKNOWN. Check these values to determine which effects caused the failure.</P>
+
+<P>For the method to succeed, the buffer must have been created with the DSBCAPS_CTRLFX flag and must not be playing or locked.</P>
+
+<P>If the method returns DSERR_NOINTERFACE or another COM error, check the result code array for DSFXR_PRESENT or DSFXR_UNKNOWN to ascertain which effect caused the error. If the method returns DSERR_INVALIDPARAM, check the result codes for DSFXR_FAILED to see which effects failed to acquire resources.</P>
+
+<P>If the buffer is part of an audiopath, the audiopath must be inactive. See <A HREF="_dx_idirectmusicaudiopath8_activate_dxaudio.htm"><B>IDirectMusicAudioPath8::Activate</B></A>.</P>
+
+<P>An effect must be set on a buffer before the effect interface can be obtained. To obtain the effect interface, use <A HREF="_dx_idirectsoundbuffer8_getobjectinpath_dxaudio.htm"><B>IDirectSoundBuffer8::GetObjectInPath</B></A>.</P>
+
+<P class=blue><B>Requirements</B></P>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in dsound.h.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="_dx_dsbcaps_dxaudio.htm"><B>DSBCAPS</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_dxaudio.htm"><B>IDirectSoundBuffer8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_acquireresources_dxaudio.htm"><B>IDirectSoundBuffer8::AcquireResources</B></A></LI>
+</UL>
+
+</BODY>
+</HTML>

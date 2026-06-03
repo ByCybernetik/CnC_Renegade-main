@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Effect Parameters</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_effect_parameters_dxaudio"></A><SUP></SUP>Effect Parameters</H1>
+
+<P>To set or retrieve parameters of sound effects, you must first obtain the appropriate interface to the buffer that contains the effect. The following interfaces give you access to parameters of the <nobr><a ID="PopUp" HREF="#directxaudio:directx_media_object__dmo_" CLASS="PopLink"><U>DMOs</U></a></nobr> supplied with DirectX Audio.
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectsoundfxchorus8_dxaudio.htm"><B>IDirectSoundFXChorus8</B></A><B> </B></LI>
+
+	<LI><A HREF="_dx_idirectsoundfxcompressor8_dxaudio.htm"><B>IDirectSoundFXCompressor8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundfxdistortion8_dxaudio.htm"><B>IDirectSoundFXDistortion8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundfxecho8_dxaudio.htm"><B>IDirectSoundFXEcho8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundfxflanger8_dxaudio.htm"><B>IDirectSoundFXFlanger8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundfxgargle8_dxaudio.htm"><B>IDirectSoundFXGargle8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundfxi3dl2reverb8_dxaudio.htm"><B>IDirectSoundFXI3DL2Reverb8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundfxparameq8_dxaudio.htm"><B>IDirectSoundFXParamEq8</B></A> </LI>
+
+	<LI><A HREF="_dx_idirectsoundfxwavesreverb8_dxaudio.htm"><B>IDirectSoundFXWavesReverb8</B></A></LI>
+</UL>
+
+<P>To retrieve an effect interface, pass DMUS_PATH_BUFFER_DMO as the <I>dwStage</I> parameter to <A HREF="_dx_idirectmusicaudiopath8_getobjectinpath_dxaudio.htm"><B>IDirectMusicAudioPath8::GetObjectInPath</B></A> or <A HREF="_dx_idirectmusicsegmentstate8_getobjectinpath_dxaudio.htm"><B>IDirectMusicSegmentState8::GetObjectInPath</B></A>. If the audiopath contains more than one buffer, <I>dwBuffer</I> must be the index of the buffer. For information on the index numbers of buffers in standard audiopaths, see the audiopath types under <A HREF="_dx_standard_audiopaths_dxaudio.htm">Standard Audiopaths</A>.</P>
+
+<P>The following sample code retrieves an interface for the gargle effect on a buffer created from an audiopath configuration. It then uses this interface to change a parameter of the effect.</P>
+
+<PRE class=syntax><CODE>// g_p3DAudioPath is a valid IDirectMusicAudioPath8 pointer
+// obtained from IDirectMusicPerformance8::CreateAudioPath. 
+// To simplify the example, error-handling is omitted.
+ 
+HRESULT      hr;
+IDirectSoundFXGargle8* pEffectDMO;
+DSFXGargle     FXParams;
+ 
+hr = g_p3DAudioPath-&gt;GetObjectInPath(DMUS_PCHANNEL_ALL,
+    DMUS_PATH_BUFFER_DMO, 0,
+    GUID_All_Objects, 0, IID_IDirectSoundFXGargle8,
+    (LPVOID*) &amp;pEffectDMO);
+ 
+hr = pEffectDMO-&gt;GetAllParameters(&amp;FXParams);
+FXParams.dwRateHz  = DSFXGARGLE_RATEHZ_MIN; 
+hr = pEffectDMO-&gt;SetAllParameters(&amp;FXParams);
+ </CODE></PRE>
+
+<P>If your application is managing its own DirectSound buffers, you need to ensure that changes in effect parameters take place immediately. For efficiency, DirectSound processes 100 milliseconds of sound data in a buffer, starting at the play cursor, before <A HREF="_dx_idirectsoundbuffer8_play_dxaudio.htm"><B>IDirectSoundBuffer8::Play</B></A> is called. This can happen after any of the following calls:
+
+<UL type=disc>
+	<LI><A HREF="_dx_idirectsoundbuffer8_unlock_dxaudio.htm"><B>IDirectSoundBuffer8::Unlock</B></A></LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_stop_dxaudio.htm"><B>IDirectSoundBuffer8::Stop</B></A></LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_setcurrentposition_dxaudio.htm"><B>IDirectSoundBuffer8::SetCurrentPosition</B></A></LI>
+
+	<LI><A HREF="_dx_idirectsoundbuffer8_setfx_dxaudio.htm"><B>IDirectSoundBuffer8::SetFX</B></A></LI>
+</UL>
+
+<P>If you call any of these methods and then change effect parameters, the new parameters will not be heard until the preprocessed data has been played. To avoid this situation, do one of the following:
+
+<UL type=disc>
+	<LI>Write data to the buffer after effect parameters have been changed, not before.</LI>
+
+	<LI>Call <B>Stop</B> or <B>SetCurrentPosition</B> on the buffer to force preprocessing after you have set the parameters.</LI>
+</UL>
+
+</BODY>
+</HTML>

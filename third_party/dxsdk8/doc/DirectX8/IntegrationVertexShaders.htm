@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Integration of Vertex Shaders into the Geometry Pipeline</TITLE>
+<META NAME="MS-HAID" CONTENT="integration_of_vertex_shaders_into_the_geometry_pipeline_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Vertex data">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="integration_of_vertex_shaders_into_the_geometry_pipeline_graphics"></A>Integration of Vertex Shaders into the Geometry Pipeline</H4>
+
+<P>When in operation, a programmable vertex shader replaces the transformation and lighting module in the Microsoft&reg; Direct3D&reg; geometry pipeline. In effect, state information regarding transformation and lighting operations are ignored. However, when the vertex shader is disabled and fixed function processing is returned, all current state settings apply.</P>
+
+<P>Any tessellation of high-order primitives should be done before execution of the vertex shader. Implementations that perform surface tessellation after the shader processing must do so in a way that is not apparent to the application and shader code. Because no semantic information is normally provided before the shader, a special token is used to identify which input stream component represents the base position relative to which all other components are interpolated. No noninterpolable data channels are supported. </P>
+
+<P>On output, the vertex shader must generate vertex positions in homogeneous clip space. Additional data that can be generated includes texture coordinates, colors, fog factors and so on.</P>
+
+<P>The standard graphics pipeline processes the vertices output by the shader, including the following tasks.</P>
+
+<UL>
+	<LI>Primitive assembly</LI>
+
+	<LI>Clipping against the frustum and user clipping planes</LI>
+
+	<LI>Homogeneous divide</LI>
+
+	<LI>Viewport scaling</LI>
+
+	<LI>Backface and viewport culling</LI>
+
+	<LI>Triangle setup</LI>
+
+	<LI>Rasterization</LI>
+</UL>
+
+<P>Note that the clipping space for DirectX 8.x vertex shaders is the same as for DirectX 7.0 and DirectX 8.x fixed function vertex processing. For details, see <A HREF="../../ViewportsClipping/clippingvolumes.htm">Clipping Volumes</A>.</P>
+
+<P>Programmable geometry is a mode within the Direct3D application programming interface (API). When it is enabled, it partially replaces the vertex pipeline. When it is disabled, the API has normal control&mdash;operating as in DirectX 6.0 and 7.0. Execution of vertex shaders does not change the internal Direct3D state, and no Direct3D state is available for shaders. </P>
+
+<devlang value="cpp">
+<P>Calling <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/createvertexshader.htm"><B>IDirect3DDevice8::CreateVertexShader</B></A> with the <I>pFunction</I> parameter equal to NULL is used to create a shader for the fixed-function pipeline. When <I>pFunction</I> is not NULL, the shader is programmable. A call to <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/setvertexshader.htm"><B>IDirect3DDevice8::SetVertexShader</B></A> sets the current active shader, which defines whether the rendering pipeline should use programmable or fixed-function vertex processing.</P>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

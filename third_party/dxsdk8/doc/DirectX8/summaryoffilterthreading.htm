@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Summary of Filter Threading</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="summaryoffilterthreading"></A><SUP></SUP>Summary of Filter Threading </H3>
+
+<P>The following methods are called on the streaming thread:
+
+<UL type=disc>
+	<LI><A HREF="imeminputpinreceive.htm"><B>IMemInputPin::Receive</B></A> </LI>
+
+	<LI><A HREF="imeminputpinreceivemultiple.htm"><B>IMemInputPin::ReceiveMultiple</B></A> </LI>
+
+	<LI><A HREF="ipinendofstream.htm"><B>IPin::EndOfStream</B></A> </LI>
+
+	<LI><A HREF="ipinnewsegment.htm"><B>IPin::NewSegment</B></A> </LI>
+
+	<LI><A HREF="imemallocatorgetbuffer.htm"><B>IMemAllocator::GetBuffer</B></A> </LI>
+</UL>
+
+<P>The following methods are called on the application thread:
+
+<UL type=disc>
+	<LI>State changes: <A HREF="ibasefilterjoinfiltergraph.htm"><B>IBaseFilter::JoinFilterGraph</B></A>, <A HREF="imediafilterpause.htm"><B>IMediaFilter::Pause</B></A>, <A HREF="imediafilterrun.htm"><B>IMediaFilter::Run</B></A>, <A HREF="imediafilterstop.htm"><B>IMediaFilter::Stop</B></A>, <A HREF="iqualitycontrolsetsink.htm"><B>IQualityControl::SetSink</B></A>.</LI>
+
+	<LI>Reference clock: <A HREF="imediafiltergetsyncsource.htm"><B>IMediaFilter::GetSyncSource</B></A>, <A HREF="imediafiltersetsyncsource.htm"><B>IMediaFilter::SetSyncSource</B></A>.</LI>
+
+	<LI>Pin operations: <A HREF="ibasefilterfindpin.htm"><B>IBaseFilter::FindPin</B></A>, <A HREF="ipinconnect.htm"><B>IPin::Connect</B></A>, <A HREF="ipinconnectedto.htm"><B>IPin::ConnectedTo</B></A>, <A HREF="ipinconnectionmediatype.htm"><B>IPin::ConnectionMediaType</B></A>, <A HREF="ipindisconnect.htm"><B>IPin::Disconnect</B></A>, <A HREF="ipinreceiveconnection.htm"><B>IPin::ReceiveConnection</B></A>.</LI>
+
+	<LI>Allocator functions: <A HREF="imeminputpingetallocator.htm"><B>IMemInputPin::GetAllocator</B></A>, <A HREF="imeminputpinnotifyallocator.htm"><B>IMemInputPin::NotifyAllocator</B></A>.</LI>
+
+	<LI>Flushing: <A HREF="ipinbeginflush.htm"><B>IPin::BeginFlush</B></A>, <A HREF="ipinendflush.htm"><B>IPin::EndFlush</B></A>.</LI>
+</UL>
+
+<P>This list is not exhaustive. When you implement a filter, you must consider which methods change the filter state, and which methods perform streaming operations.</P>
+
+</BODY>
+</HTML>

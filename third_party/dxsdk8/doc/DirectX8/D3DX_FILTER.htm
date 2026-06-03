@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR">
+<HEAD>
+    <TITLE>D3DX_FILTER Flags</TITLE>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">    
+    <META NAME="MS-HAID" CONTENT="d3dx_filter_flags_graphicsd3dx"></META>
+    <META NAME="MS-HKWD" CONTENT="D3DX_FILTER_NONE">
+    <META NAME="MS-HKWD" CONTENT="D3DX_FILTER_POINT">
+    <META NAME="MS-HKWD" CONTENT="D3DX_FILTER_LINEAR">
+    <META NAME="MS-HKWD" CONTENT="D3DX_FILTER_TRIANGLE">
+    <META NAME="MS-HKWD" CONTENT="D3DX_FILTER_BOX">
+    <META NAME="MS-HKWD" CONTENT="D3DX_FILTER_MIRROR_U">
+    <META NAME="MS-HKWD" CONTENT="D3DX_FILTER_MIRROR_V">
+    <META NAME="MS-HKWD" CONTENT="D3DX_FILTER_MIRROR_W">
+    <META NAME="MS-HKWD" CONTENT="D3DX_FILTER_MIRROR">
+    <META NAME="MS-HKWD" CONTENT="D3DX_FILTER_DITHER">
+    <SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT>    
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H1><A NAME="d3dx_filter_flags_graphicsd3dx"></A>D3DX_FILTER Flags</H1>
+
+<P>Flags used to control filtering of an image.</P>
+
+<PRE class=syntax>#define D3DX_FILTER_NONE            (1 << 0)
+#define D3DX_FILTER_POINT           (2 << 0)
+#define D3DX_FILTER_LINEAR          (3 << 0)
+#define D3DX_FILTER_TRIANGLE        (4 << 0)
+#define D3DX_FILTER_BOX             (5 << 0)
+
+#define D3DX_FILTER_MIRROR_U        (1 << 16)
+#define D3DX_FILTER_MIRROR_V        (2 << 16)
+#define D3DX_FILTER_MIRROR_W        (4 << 16)
+#define D3DX_FILTER_MIRROR          (7 << 16)
+#define D3DX_FILTER_DITHER          (8 << 16)
+</PRE>
+
+<H4>Constants</H4>
+
+<DL>
+    <DT>D3DX_FILTER_NONE</DT>
+    <DD>No scaling or filtering will take place. Pixels outside the bounds of the source image are assumed to be transparent black.</DD>
+
+    <DT>D3DX_FILTER_POINT</DT>
+    <DD>Each destination pixel is computed by sampling the nearest pixel from the source image.</DD>
+    
+    <DT>D3DX_FILTER_LINEAR</DT>
+    <DD>Each destination pixel is computed by sampling the four nearest pixels from the source image. This filter works best when the scale on both axes is less than two.</DD>
+
+    <DT>D3DX_FILTER_TRIANGLE</DT>
+    <DD>Every pixel in the source image contributes equally to the destination image. This is the slowest of the filters.</DD>
+    
+    <DT>D3DX_FILTER_BOX</DT>
+    <DD>Each pixel is computed by averaging a 2&times;2(&times;2) box of pixels from the source image. This filter works only when the dimensions of the destination are half those of the source, as is the case with mipmaps.</DD>
+    
+    <DT>D3DX_FILTER_MIRROR_U</DT>
+    <DD>Pixels off the edge of the texture on the u-axis should be mirrored, not wrapped.</DD>
+    
+    <DT>D3DX_FILTER_MIRROR_V</DT>
+    <DD>Pixels off the edge of the texture on the v-axis should be mirrored, not wrapped.</DD>
+    
+    <DT>D3DX_FILTER_MIRROR_W</DT>
+    <DD>Pixels off the edge of the texture on the w-axis should be mirrored, not wrapped.</DD>
+    
+    <DT>D3DX_FILTER_MIRROR</DT>
+    <DD>Specifying this flag is the same as specifying the D3DX_FILTER_MIRROR_U, D3DX_FILTER_MIRROR_V, and D3DX_FILTER_MIRROR_W flags.</DD>
+
+    <DT>D3DX_FILTER_DITHER</DT>
+    <DD>The resulting image must be dithered using a 4x4 ordered dither algorithm.</DD>
+</DL>
+
+<H4>Remarks</H4>
+
+<P>Each valid filter must contain exactly one of the following flags: D3DX_FILTER_NONE, D3DX_FILTER_POINT, D3DX_FILTER_LINEAR, D3DX_FILTER_TRIANGLE, D3DX_FILTER_BOX. In addition, you can use the <B>OR</B> operator to specify zero or more of the following optional flags with a valid filter: D3DX_FILTER_MIRROR_U, D3DX_FILTER_MIRROR_V, D3DX_FILTER_MIRROR_W, D3DX_FILTER_MIRROR, D3DX_FILTER_DITHER.</P>
+
+<P>Specifying D3DX_DEFAULT for this parameter is the equivalent of specifying D3DX_FILTER_TRIANGLE | D3DX_FILTER_DITHER.</P>
+
+<P>
+
+<H4>Requirements</H4>
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3dx8tex.h.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Conditional Access Architecture</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="conditionalaccessarchitecture_frgy"></A><SUP></SUP>Conditional Access Architecture</H3>
+
+<P><I>This topic applies to Windows XP Home Edition and Windows XP Professional only.</I></P>
+
+<P>Two primary objects are responsible for managing the top layer of conditional access: the Video Control and the CA Manager. The Video Control accepts tune requests, builds the filter graph, and creates the CA Manager. The CA Manager supervises conditional access. </P>
+
+<P>The following diagram illustrates the relationships among the high-level components used in conditional access:</P>
+
+<P><IMG SRC="ca_manager0.gif" ALT="Conditional Access Objects " BORDER=0></P>
+
+<P><B>Request:</B> A <I>request</I> represents the user’s request for a service. When the user tunes to a new channel, the application uses a <I>tune request</I> object. In order to support possible extensibility in the future, Conditional Access wraps the tune request in a more generic "CA request" object. In the current implementation, the CA request is always a tune request.</P>
+
+<P><B>Policy:</B> A <I>policy</I> is an object that implements a particular set of conditions for user access. Multiple policies can be active at once. For example, one policy might charge a viewing fee while another checks for parental ratings. </P>
+
+<P>Policies come in two varieties: <I>software</I> policies and <I>filter </I>policies. A software policy is a persistent, standalone component. The CA Manager automatically loads software policies from storage. A filter policy is created at run time by a DirectShow filter when it joins the filter graph. Typically a filter policy is associated with a device such as a smart card or tuner card, and is provided by the hardware vendor or service provider.</P>
+
+<P><B>Denial</B>: When a new request becomes active, any policy can block the request by creating a <I>denial</I>. For example, a pay-per-view policy would create a denial unless the user paid the viewing fee. A parental policy would create a denial if a show had an adult rating.</P>
+
+<P>In this version of Microsoft TV Technologies, the application is responsible for enforcing denials. The Video Control will not prevent the application from showing a program that was denied. However, service providers can enforce conditional access at the hardware level by physically scrambling the signal until the denial is removed.&nbsp; </P>
+
+<P><B>Toll:</B> When a policy imposes a denial, it typically provides a way to remove the denial. It does this by attaching a <I>toll</I> to the denial. Each toll has its own mechanism for the user to "pay" the toll, which can be a monetary payment or something as simple as entering a password. When the user pays the toll, the owning policy removes the denial.</P>
+
+<P class=blue><B>Third-Party Components</B></P>
+
+<P>DirectShow does not provide any policies or tolls. Instead, third parties implement them using APIs that DirectShow has defined. Policies and tolls are tightly coupled. If you create a policy, you must implement the associated tolls. Typically, policies and tolls rely on a set of shared data. For example, the policy might check a subscription database. If the user has not paid, the policy would impose a denial. When the user pays the toll, the policy would update the database. For digital television, the filter that wraps the ring-0 hardware driver will also provide the policy for that television service.</P>
+
+<P>Tolls and polices can have private interfaces as needed. DirectShow does not impose any interfaces on this level of the architecture. The payment mechanism can be implemented in hardware&#0151;for example, on a smart card. If a toll requires any form of monetary payment, it should also provide a way to refund the payment, at least until the service is provided. </P>
+
+<P>DirectShow provides all of the other components needed for conditional access. </P>
+
+</BODY>
+</HTML>

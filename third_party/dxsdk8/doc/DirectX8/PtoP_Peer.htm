@@ -1,0 +1,126 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Handling Standard Peer-to-Peer Messages</TITLE>
+<META NAME="MS-HAID" CONTENT="directplay_p_to_p_peer_messaging_dplay"></META>
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT>
+<SCRIPT SRC="../../../scripts/langref.js"></SCRIPT>
+
+<META NAME="MS-HKWD" CONTENT="DirectPlay, messages, peer, client">
+<META NAME="MS-HKWD" CONTENT="messages [DirectPlay]">
+</HEAD>
+
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+
+<H2><A NAME="directplay_p_to_p_peer_messaging_dplay"></A>Handling Standard Peer-to-Peer Messages</H2>
+
+<P>This document describes how to handle Microsoft&reg; DirectPlay&reg; messaging for a normal member of a peer-to-peer session. It does not discuss messages that are specific to a host. For a discussion of host-related messaging, see <a href="PtoP_Host.htm">Peer-to-Peer Host Messages</a>. For a discussion of general messaging issues, see <a href="DXMessages.htm">Handling DirectPlay Messaging</a>.</P>
+
+<ul>
+<li><a href="#start_up">Startup Messages</a></li>
+
+<li><a href="#normal_gameplay">Messaging During Normal Game Play</a></li>
+
+<li><a href="#termination">Session Termination Messages</a></li>
+</ul>
+
+<h3><a name="start_up">Startup Messages</a></h3>
+
+<p>The host can set up a peer-to-peer session in two ways.</p>
+
+<ul>
+<li>Arrange the session in advance. For example, you can use an online lobby to collect a group of players prior to starting the session. The player selected as host is responsible for calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_host.htm">IDirectPlay8Peer::Host</a> to start the session. The lobby typically provides the host's address to the other players, and they use that address to connect directly to the session. Players usually need not do a host enumeration. See <a href="../../Understand/Lobbies/DPLobbies.htm">DirectPlay Lobbies</a> for details on how to handle lobbies.<br><br></li>
+
+<li>Create a stand-alone session. When a player does a host enumeration, an enumeration query is sent to every host at the specified network location that matches the player's description of the type of session they want to join. If the host chooses to respond, the host passes the player the information the player needs to connect to the session. With a stand-alone session, there is no need for a lobby. The host simply calls <B>IDirectPlay8Peer::Host</B> and  assembles the group of players by responding to enumeration queries and connection attempts.</li>
+</ul>
+
+<p>This section describes the messages you may receive when selecting and joining a session.</p>
+
+<dl>
+	<dt><B>DPN_MSGID_ENUM_HOSTS_RESPONSE</B></dt>
+<dd>If you need to locate a standalone session, call <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_enumhosts.htm">IDirectPlay8Peer::EnumHosts</a> to enumerate the available hosts. You will receive a <a href="../../CPP_Ref/Messages/dpn_msgid_enum_hosts_response.htm">DPN_MSGID_ENUM_HOSTS_RESPONSE</a> message for each host that responds to your enumeration request. You may receive multiple <B>DPN_MSGID_ENUM_HOSTS_RESPONSE</B> messages from the same host.<br>
+
+<p>By default, host enumeration is performed asynchronously. When an asynchronous enumeration terminates, for instance after the retry count is reached, you will be notified with a <a href="../../CPP_Ref/Messages/dpn_msgid_async_op_complete.htm">DPN_MSGID_ASYNC_OP_COMPLETE</a> message. You will receive no further <B>DPN_MSGID_ENUM_HOSTS_RESPONSE</B> messages after <B>DPN_MSGID_ASYNC_OP_COMPLETE</B> arrives. You can cancel the operation at any time by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_cancelasyncoperation.htm">IDirectPlay8Client::CancelAsyncOperation</a>. You can also cancel a host enumeration by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_connect.htm">IDirectPlay8Peer::Connect</a> to connect to a session. The enumeration is halted as soon as the connect request completes successfully.</p>
+
+<p><B>Note </B> You should call <B>IDirectPlay8Peer::Connect</B> outside of the <B>DPN_MSGID_ENUM_HOSTS_RESPONSE</B> message handler.</p></dd>
+
+
+<dt><B>DPN_MSGID_CONNECT_COMPLETE</B></dt>
+<dd>Typically, the next step you will take is to attempt to join a session by calling <B>IDirectPlay8Peer::Connect</B>. You normally receive a <B>DPN_MSGID_CONNECT_COMPLETE</B> message with the host's response, even if the host rejects your connection request. You can receive this message for asynchronous and synchronous calls, but there are differences in detail.<br><br>
+
+<ul>
+<li>Asynchronous calls: Once the connection attempt is underway, <B>IDirectPlay8Peer::Connect</B> normally returns <B>DPNSUCCESS_PENDING</B>. When you get this return value, you will always receive a <B>DPN_MSGID_CONNECT_COMPLETE</B> message containing the outcome of the connection attempt. However, the message might be indicated on a different thread before <B>IDirectPlay8Peer::Connect</B> returns. If the method returns <B>DPNSUCCESS_PENDING</B>, you also receive an asynchronous operation handle that you can use to cancel the operation by calling <B>IDirectPlay8Peer::CancelAsyncOperation</B>. This handle is  valid only until you receive the <B>DPN_MSGID_CONNECT_COMPLETE</B> message. If <B>IDirectPlay8Peer::Connect</B> does not return <B>DPNSUCCESS_PENDING</B>, you will not receive a <B>DPN_MSGID_CONNECT_COMPLETE</B> message. Typically, this occurs when there is a problem with parameter validation, memory allocation, or addressing.<br><br></li>
+
+<li>Synchronous calls: The method returns after the connection attempt is completed. You may receive a <B>DPN_MSGID_CONNECT_COMPLETE</B> message, as well as a return value. However, the message is guaranteed to arrive before the method returns. If your connection attempt is successful, you will receive a <B>DPN_MSGID_CONNECT_COMPLETE</B>, followed by a return value of <B>DPN_OK</B>. You may also receive a <B>DPN_MSGID_CONNECT_COMPLETE</B> message before other return values, such as <B>DPNERR_HOSTREJECTEDCONNECTION</B>. You will not receive <B>DPN_MSGID_CONNECT_COMPLETE</B> if the method call fails because of parameter validation, memory allocation, or addressing problems. You do not receive an asynchronous operation handle and cannot use <B>IDirectPlay8Peer::CancelAsyncOperation</B> to cancel a synchronous connection attempt.</li>
+</ul></dd>
+<p></p>
+
+<dt><B>DPN_MSGID_CREATE_PLAYER</B> and <B>DPN_MSGID_CREATE_GROUP</B></dt>
+<dd>If your connection attempt was successful, you will receive a <a href="../../CPP_Ref/Messages/dpn_msgid_create_player.htm">DPN_MSGID_CREATE_PLAYER</a> message for each player in the session at the time you joined. At a minimum, you will receive one message for the host and one for your player. If any groups have been created, you will receive a <a href="../../CPP_Ref/Messages/dpn_msgid_create_group.htm">DPN_MSGID_CREATE_GROUP</a> message for each group. You will also receive a series of <a href="../../CPP_Ref/Messages/dpn_msgid_add_player_to_group.htm">DPN_MSGID_ADD_PLAYER_TO_GROUP</a> messages for each group, one for each player in the group. All of these messages will arrive before <B>DPN_MSGID_CONNECT_COMPLETE</B>.<br>
+
+<p>You must define your player and group context values when you handle the associated creation messages. These context values can also be defined earlier, when <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_host.htm">IDirectPlay8Peer::Host</a>, <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_connect.htm">IDirectPlay8Peer::Connect</a>, or <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_creategroup.htm">IDirectPlay8Peer::CreateGroup</a> methods are called. You can change those player or group context values when you handle <B>DPN_MSGID_CREATE_PLAYER</B> or <B>DPN_MSGID_CREATE_GROUP</B> respectively. However, once that handler returns, the corresponding context value cannot be changed again. See <a href="../ContextValues/PlayerContextValue.htm">Using Player Context Values</a> for further discussion.</p></dd>
+<dd>
+</dl>
+
+<!-- ***************************************************************** -->
+<h3><a name="normal_gameplay">Messaging During Normal Game Play</a></h3>
+
+<p>During a game, you might receive any of the following messages.</p>
+
+<dl>
+	<dt><B>DPN_MSGID_CREATE_PLAYER</B> and <B>DPN_MSGID_DESTROY_PLAYER</B></dt>
+<dd>Players can typically enter or leave while the game is in progress. You receive a <B>DPN_MSGID_CREATE_PLAYER</B> when a player enters a game, and a <a href="../../CPP_Ref/Messages/dpn_msgid_destroy_player.htm">DPN_MSGID_DESTROY_PLAYER</a> message when that player leaves. You might receive <B>DPN_MSGID_CREATE_PLAYER</B> and <B>DPN_MSGID_DESTROY_PLAYER</B> messages simultaneously on different threads, but only for different players. You will not receive a <B>DPN_MSGID_DESTROY_PLAYER</B> message before your callback function has returned from receiving the corresponding <B>DPN_MSGID_CREATE_PLAYER</B> message. If you want to create a player context value, you must do so before you return from the <B>DPN_MSGID_CREATE_PLAYER</B> message handler. </dd>
+<p></p>
+
+<dt><B>DPN_MSGID_CREATE_GROUP</B> and <B>DPN_MSGID_DESTROY_GROUP</B></dt>
+<dd>Many games simplify messaging by allowing players to be grouped. When a group is created, you receive a <B>DPN_MSGID_CREATE_GROUP</B> message, regardless of whether your player is a member. If you want to create a group context value, you must do so before you return from the <B>DPN_MSGID_CREATE_GROUP</B> message handler.  When a group is destroyed, you receive a <B>DPN_MSGID_DESTROY_GROUP</B> message. You will not receive a <B>DPN_MSGID_DESTROY_GROUP</B> message before your callback function has returned from processing the corresponding <B>DPN_MSGID_CREATE_GROUP</B> message.</dd>
+<p></p>
+
+<dt><B>DPN_MSGID_ADD_PLAYER_TO_GROUP</B> and <B>DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</B></dt>
+<dd>You receive <a href="../../CPP_Ref/Messages/dpn_msgid_add_player_to_group.htm">DPN_MSGID_ADD_PLAYER_TO_GROUP</a> messages for each group member after a group is created, and when a player is added to a group. You receive a <a href="../../CPP_Ref/Messages/dpn_msgid_remove_player_from_group.htm">DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</a> message when a player is removed from a group, and for all the remaining players in the group when the group is destroyed. You will not receive a <B>DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</B> message before your callback function has returned from processing the corresponding <B>DPN_MSGID_ADD_PLAYER_TO_GROUP</B> message.<br>
+
+<p>You are guaranteed to receive every <B>DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</B> message for a group before you receive the <B>DPN_MSGID_DESTROY_GROUP</B> message. When a player is destroyed, you will receive a <B>DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</B> message for every group in which that player is a member, before you receive the player's <B>DPN_MSGID_DESTROY_PLAYER</B> message.</p></dd>
+
+<dt><B>DPN_MSGID_SEND_COMPLETE</B></dt>
+<dd>You send data to a player or group by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_sendto.htm">IDirectPlay8Peer::SendTo</a>. If you call this message asynchronously, the method will normally return <B>DPNERR_PENDING</B>. You receive a <B>DPN_MSGID_SEND_COMPLETE</B> message when the data is sent. The <B>DPN_MSGID_SEND_COMPLETE</B> message can arrive before or after the method returns. <br>
+
+<p>Receiving a <B>DPN_MSGID_SEND_COMPLETE</B> message does not necessarily mean that the target has received and processed the message. By default, if the network is overloaded, packets may be dropped. If you want to be certain that the message has arrived at the target, set the DPNSEND_GUARANTEED flag when you call <B>IDirectPlay8Peer::SendTo</B>. You will not receive a <B>DPN_MSGID_SEND_COMPLETE</B> message until DirectPlay has verified that the target has received the data. If you want to be certain that the message has also been processed by the target, set the <B>DPNSEND_COMPLETEONPROCESS</B> flag. If you set this flag, you will not receive a <B>DPN_MSGID_SEND_COMPLETE</B> message until the target's message handler has processed the message and returned.</p>
+
+<p><B>Note </B>Setting the <B>DPNSEND_GUARANTEED</B> and <B>DPNSEND_COMPLETEONPROCESS</B> flags add overhead to the Send process. You may want to design your communication process to be able to tolerate some data loss in return for increased performance.</p></dd>
+
+
+<dt><B>DPN_MSGID_RECEIVE</B></dt>
+<dd>When another player sends you data, it is delivered to your message handler with a <a href="../../CPP_Ref/Messages/dpn_msgid_receive.htm">DPN_MSGID_RECEIVE</a> message. By default, the buffer containing the data is  valid only until you return from the message handler. If you want to retain control over the data buffer after your message handler returns, have your message handler return <B>DPNSUCCESS_PENDING</B>. This return value will prevent DirectPlay from freeing or modifying the buffer. When you no longer need the buffer, you must return it to DirectPlay's control by calling <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_returnbuffer.htm">IDirectPlay8Peer::ReturnBuffer</a>.</dd>
+<p></p>
+
+<dt><B>DPN_MSGID_PEER_INFO</B>, <B>DPN_MSGID_GROUP_INFO</B>, and <B>DPN_MSGID_APPLICATION_DESC</B></dt>
+<dd>Information structures are associated with the application, and with each player and group in the session. If this information changes during a session, you will receive the corresponding message. To obtain up-to-date information, you must call <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_getapplicationdesc.htm">IDirectPlay8Peer::GetApplicationDesc</a>,  <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_getgroupinfo.htm">IDirectPlay8Peer::GetGroupInfo</a>, or <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_getpeerinfo.htm">IDirectPlay8Peer::GetPeerInfo</a>.</dd>
+<p></p>
+
+<dt><B>DPN_MSGID_HOST_MIGRATE</B></dt>
+<dd>A session must have a host. If the host set the <B>DPNSESSION_MIGRATE_HOST</B> flag when it created the session and then leaves the session without terminating it, DirectPlay chooses a new host. DirectPlay notifies the remaining players of the change by sending them a <a href="../../CPP_Ref/Messages/dpn_msgid_host_migrate.htm">DPN_MSGID_HOST_MIGRATE</a> message with the new host's ID.</dd>
+</dl>
+
+<h3><a name="termination">Session Termination Messages</a></h3>
+
+<p>Sessions terminate for a variety of reasons. Typically, the session terminates when the host calls <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_terminatesession.htm">IDirectPlay8Peer::TerminateSession</a>. If host migration is not permitted, the session terminates when the host calls <a href="../../CPP_Ref/Ifaces/IDirectPlay8Peer/idirectplay8peer_close.htm">IDirectPlay8Peer::Close</a> or is involuntarily disconnected.</p>
+
+<dl>
+	<dt><B>DPN_MSGID_TERMINATE_SESSION</B></dt>
+<dd>The <a href="../../CPP_Ref/Messages/dpn_msgid_terminate_session.htm">DPN_MSGID_TERMINATE_SESSION</a> message notifies you that the session is over. It is followed by a series of <B>DPN_MSGID_DESTROY_PLAYER</B>, <B>DPN_MSGID_DESTROY_GROUP</B>, and <B>DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</B> messages.</dd>
+<p></p>
+
+<dt><B>DPN_MSGID_DESTROY_PLAYER</B></dt>
+<dd>You will receive a <B>DPN_MSGID_DESTROY_PLAYER</B> message for each player in the session. If the host has intentionally terminated the session, this is considered normal behavior and the <B>dwReason</B> member of the associated structure is set to <B>DPNDESTROYPLAYERREASON_NORMAL</B>. The DPNDESTROYPLAYERREASON_SESSIONTERMINATED value is set only for unexpected disconnections from a session that does not allow host migration.
+</dd>
+<p></p>
+
+<dt><B>DPN_MSGID_DESTROY_GROUP</B> and <B>DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</B></dt>
+<dd>If any groups have been formed, you will receive <B>DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</B> messages for each member of each group, and a <B>DPN_MSGID_DESTROY_GROUP</B> message for each group itself. The <B>DPN_MSGID_REMOVE_PLAYER_FROM_GROUP</B> messages will always arrive before the corresponding <B>DPN_MSGID_DESTROY_PLAYER</B> or <B>DPN_MSGID_DESTROY_GROUP</B> messages.</dd>
+</dl>
+
+</BODY>
+</HTML>

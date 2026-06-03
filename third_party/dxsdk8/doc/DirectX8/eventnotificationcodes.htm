@@ -1,0 +1,234 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Event Notification Codes</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="eventnotificationcodes"></A><SUP></SUP>Event Notification Codes</H1>
+
+<P>This sections lists the DirectShow events that are not specific to DVD. For events specific to DVD, see <A HREF="dvdeventnotificationcodes.htm">DVD Event Notification Codes</A>.</P>
+
+<P>Filters send events to the Filter Graph Manager by calling the <A HREF="imediaeventsinknotify.htm"><B>IMediaEventSink::Notify</B></A> method. The Filter Graph Manager handles some events and queues others for the application. The application retrieves them by calling the <A HREF="imediaeventgetevent.htm"><B>IMediaEvent::GetEvent</B></A> method. </P>
+
+<P>In the sections that follow, each entry lists the event code, the meaning of the event parameters, and the Filter Graph Manager's default action for the event, if any. To override the default action, call <A HREF="imediaeventcanceldefaulthandling.htm"><B>IMediaEvent::CancelDefaultHandling</B></A>. Event codes are defined in the header files Evcode.h and Audevcod.h. If there is no default action, the Filter Graph Manager automatically forwards the event to the application (through the event queue). </P>
+
+<P class=blue><B>Custom Events</B></P>
+
+<P>Filters can define custom events with event codes in the range EC_USER and higher. The Filter Graph Manager will place these directly in the event queue. However, the following caveats apply:
+
+<UL type=disc>
+	<LI>The Filter Graph Manager cannot free the event parameters using the normal <A HREF="imediaeventfreeeventparams.htm"><B>IMediaEvent::FreeEventParams</B></A> method. The application must free any memory or reference counts associated with the event parameters.</LI>
+
+	<LI>The filter should only send the event from within an application that is prepared to handle the event. (Possibly the application can set a custom property on the filter to indicate that it is safe to send the event.)</LI>
+</UL>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Event notification code</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_activate.htm">EC_ACTIVATE</A></TD>
+<TD width=50%>A video window is being activated or deactivated.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_buffering_data.htm">EC_BUFFERING_DATA</A></TD>
+<TD width=50%>The graph is buffering data, or has stopped buffering data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_clock_changed.htm">EC_CLOCK_CHANGED</A></TD>
+<TD width=50%>The reference clock has changed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_clock_unset.htm">EC_CLOCK_UNSET</A></TD>
+<TD width=50%>The clock provider was disconnected.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_complete.htm">EC_COMPLETE</A></TD>
+<TD width=50%>All data from a particular stream has been rendered.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_device_lost.htm">EC_DEVICE_LOST</A></TD>
+<TD width=50%>A Plug and Play device was removed or has become available again.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_display_changed.htm">EC_DISPLAY_CHANGED</A></TD>
+<TD width=50%>The display mode has changed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_end_of_segment.htm">EC_END_OF_SEGMENT</A></TD>
+<TD width=50%>The end of a segment has been reached.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_error_stillplaying.htm">EC_ERROR_STILLPLAYING</A></TD>
+<TD width=50%>An asynchronous command to run the graph has failed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_errorabort.htm">EC_ERRORABORT</A></TD>
+<TD width=50%>An operation was aborted because of an error.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_extdevice_mode_change.htm">EC_EXTDEVICE_MODE_CHANGE</A></TD>
+<TD width=50%>Not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_fullscreen_lost.htm">EC_FULLSCREEN_LOST</A></TD>
+<TD width=50%>The video renderer is switching out of full-screen mode.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_graph_changed.htm">EC_GRAPH_CHANGED</A></TD>
+<TD width=50%>The filter graph has changed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_length_changed.htm">EC_LENGTH_CHANGED</A></TD>
+<TD width=50%>The length of a source has changed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_need_restart.htm">EC_NEED_RESTART</A></TD>
+<TD width=50%>A filter is requesting that the graph be restarted.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_notify_window.htm">EC_NOTIFY_WINDOW</A></TD>
+<TD width=50%>Notifies a filter of the video renderer's window.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_ole_event.htm">EC_OLE_EVENT</A></TD>
+<TD width=50%>A filter is passing a text string to the application.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_opening_file.htm">EC_OPENING_FILE</A></TD>
+<TD width=50%>The graph is opening a file, or has finished opening a file.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_palette_changed.htm">EC_PALETTE_CHANGED</A></TD>
+<TD width=50%>The video palette has changed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_paused.htm">EC_PAUSED</A></TD>
+<TD width=50%>A pause request has completed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_quality_change.htm">EC_QUALITY_CHANGE</A></TD>
+<TD width=50%>The graph is dropping samples, for quality control.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_repaint.htm">EC_REPAINT</A></TD>
+<TD width=50%>A video renderer requires a repaint.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_segment_started.htm">EC_SEGMENT_STARTED</A></TD>
+<TD width=50%>A new segment has started.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_shutting_down.htm">EC_SHUTTING_DOWN</A></TD>
+<TD width=50%>The filter graph is shutting down, prior to being destroyed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_snddev_in_error.htm">EC_SNDDEV_IN_ERROR</A></TD>
+<TD width=50%>An audio device error has occurred on an input pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_snddev_out_error.htm">EC_SNDDEV_OUT_ERROR</A></TD>
+<TD width=50%>An audio device error has occurred on an output pin.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_starvation.htm">EC_STARVATION</A></TD>
+<TD width=50%>A filter is not receiving enough data.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_state_change.htm">EC_STATE_CHANGE</A></TD>
+<TD width=50%>The filter graph has changed state.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_step_complete.htm">EC_STEP_COMPLETE</A></TD>
+<TD width=50%>A filter performing frame stepping has stepped the specified number of frames.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_stream_control_started.htm">EC_STREAM_CONTROL_STARTED</A></TD>
+<TD width=50%>A stream-control start command has taken effect.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_stream_control_stopped.htm">EC_STREAM_CONTROL_STOPPED</A></TD>
+<TD width=50%>A stream-control start command has taken effect.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_stream_error_stillplaying.htm">EC_STREAM_ERROR_STILLPLAYING</A></TD>
+<TD width=50%>An error has occurred in a stream. The stream is still playing.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_stream_error_stopped.htm">EC_STREAM_ERROR_STOPPED</A></TD>
+<TD width=50%>A stream has stopped because of an error.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_timecode_available.htm">EC_TIMECODE_AVAILABLE</A></TD>
+<TD width=50%>Not supported.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_userabort.htm">EC_USERABORT</A></TD>
+<TD width=50%>The user has terminated playback.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_video_size_changed.htm">EC_VIDEO_SIZE_CHANGED</A></TD>
+<TD width=50%>The native video size has changed.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="ec_window_destroyed.htm">EC_WINDOW_DESTROYED</A></TD>
+<TD width=50%>The video renderer was destroyed or removed from the graph.</TD>
+</TR>
+</TABLE><BR>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="eventnotificationindirectshow.htm">Event Notification in DirectShow</A> </LI>
+</UL>
+
+</BODY>
+</HTML>

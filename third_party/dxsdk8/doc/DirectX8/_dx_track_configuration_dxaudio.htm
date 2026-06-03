@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Track Configuration</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_track_configuration_dxaudio"></A><SUP></SUP>Track Configuration</H1>
+
+<P>Using the <A HREF="_dx_idirectmusicsegment8_settrackconfig_dxaudio.htm"><B>IDirectMusicSegment8::SetTrackConfig</B></A> and <A HREF="_dx_idirectmusicsegmentstate8_settrackconfig_dxaudio.htm"><B>IDirectMusicSegmentState8::SetTrackConfig</B></A> methods, an application can modify the behavior of any track in a segment. Configuration options include the following:
+
+<UL type=disc>
+	<LI>Enable or disable playback.</LI>
+
+	<LI>Enable or disable parameter calls on a track in a control segment.</LI>
+
+	<LI>Enable or disable notifications.</LI>
+
+	<LI>Override notifications in a primary segment with notifications from a secondary control segment.</LI>
+
+	<LI>Enable or disable track composition.</LI>
+
+	<LI>Control the start point of track data used in composing transitions.</LI>
+</UL>
+
+<P>For a list of the track configuration flags and a table of the flags valid on standard tracks, see <A HREF="_dx_idirectmusicsegmentstate8_settrackconfig_dxaudio.htm"><B>IDirectMusicSegmentState8::SetTrackConfig</B></A>.</P>
+
+<P>Two of the configuration flags, DMUS_TRACKCONFIG_CONTROL_PLAY and DMUS_TRACKCONFIG_CONTROL_NOTIFICATION, extend the powers of secondary control segments. Normally, a secondary control segment manages only parameters that are obtained by the performance through calls to <A HREF="_dx_idirectmusictrack8_getparam_dxaudio.htm"><B>IDirectMusicTrack8::GetParam</B></A>. Like any segment, the control segment can also make changes to the performance by sending messages. For example, it might change the volume of the performance. Such changes might appear to be overriding parameters in the primary segment, but they differ from true control changes in two ways:
+
+<UL type=disc>
+	<LI>They are valid only until a similar change is made by another segment. Control segment parameters cannot be overridden by other segments.</LI>
+
+	<LI>As long as they are not overridden, they remain valid even after the sending segment has finished playing. Control segment parameters are valid only until another segment becomes the control segment.</LI>
+</UL>
+
+<P>When the DMUS_TRACKCONFIG_CONTROL_PLAY or DMUS_TRACKCONFIG_CONTROL_NOTIFICATION flag is set on a track, the equivalent track on the primary segment is disabled. It is reenabled when the controlling segment stops. </P>
+
+<P>The<B> SetTrackConfig</B> method is available on the <A HREF="_dx_idirectmusicsegmentstate8_dxaudio.htm"><B>IDirectMusicSegmentState8</B></A> interface as well as on <A HREF="_dx_idirectmusicsegment8_dxaudio.htm"><B>IDirectMusicSegment8</B></A>. The parameters are identical, but the behavior differs as follows:
+
+<UL type=disc>
+	<LI>If you change a flag on a segment, subsequent instances of playing segment states inherit the changed flags. However, segment states that are already playing do not change their behavior. </LI>
+
+	<LI>If you change a flag on a segment state, the behavior changes immediately for that segment state only. </LI>
+</UL>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>To ensure that the track configuration on a segment state changes immediately rather than after prepare time, you can call <A HREF="_dx_idirectmusicperformance8_invalidate_dxaudio.htm"><B>IDirectMusicPerformance8::Invalidate</B></A>.</P>
+
+<P>The following example code disables a chord progression track in the segment addressed by <I>pSegment</I>. Chord progressions are broadcast as control segment parameters, so this is done by turning off the DMUS_TRACKCONFIG_CONTROL_ENABLED flag: </P>
+
+<PRE class=syntax><CODE>HRESULT hr = pSegment-&gt;SetTrackConfig(CLSID_DirectMusicChordTrack,
+    -1, DMUS_SEG_ALLTRACKS, 0, DMUS_TRACKCONFIG_CONTROL_ENABLED);
+</CODE></PRE>
+
+<P>The next example does the opposite, enabling all chord tracks to play:</P>
+
+<PRE class=syntax><CODE>hr = pSegment-&gt;SetTrackConfig(CLSID_DirectMusicChordTrack, 
+    -1, DMUS_SEG_ALLTRACKS, DMUS_TRACKCONFIG_CONTROL_ENABLED, 0);
+</CODE></PRE>
+
+<P>The following topics contain related information:
+
+<UL type=disc>
+	<LI><A HREF="_dx_track_composition_dxaudio.htm">Track Composition</A></LI>
+
+	<LI><A HREF="_dx_control_segments_dxaudio.htm">Control Segments</A></LI>
+
+	<LI><A HREF="_dx_self_controlling_segments_dxaudio.htm">Self-Controlling Segments</A></LI>
+</UL>
+
+</BODY>
+</HTML>

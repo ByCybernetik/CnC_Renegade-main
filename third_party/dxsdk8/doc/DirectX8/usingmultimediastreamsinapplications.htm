@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Multimedia Streams in Applications</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="usingmultimediastreamsinapplications"></A><SUP></SUP>Using Multimedia Streams in Applications</H3>
+
+<P>The multimedia streaming interfaces greatly simplify the process of manipulating multimedia data by removing the dependency on specific characteristics of the hardware or software source and providing support for all Microsoft DirectX® media formats. Streams abstract the data to a very high level; applications can even move data from one stream to another without knowing anything about the data's format. </P>
+
+<P>Perform the following steps to create a multimedia stream. 
+
+<OL>
+	<LI>Create the multimedia stream. The method of creation and initialization of the stream is architecture specific. DirectShow supports the <A HREF="iammultimediastreaminterface.htm"><B>IAMMultiMediaStream</B></A> interface, which is used to initialize the stream. Other in-process server implementations of <A HREF="imultimediastreaminterface.htm"><B>IMultiMediaStream</B></A> will be created and initialized using different mechanisms. </LI>
+
+	<LI>After the multimedia stream object is initialized, the application will use <B>QueryInterface</B> to retrieve the <B>IMultiMediaStream</B> interface for the object. Use this interface to determine the stream's properties and enumerate the streams themselves. You can retrieve a specific stream by calling the <A HREF="imultimediastreamgetmediastream.htm"><B>IMultiMediaStream::GetMediaStream</B></A> method with a specific purpose ID. MSPID_PrimaryVideo and MSPID_PrimaryAudio, which represent the primary video and audio streams, are the most commonly used purpose IDs. </LI>
+
+	<LI>Call <B>IUnknown::QueryInterface</B> for an interface specific to the stream's media type. If you want to render a video stream, for example, retrieve its <A HREF="idirectdrawmediastreaminterface.htm"><B>IDirectDrawMediaStream</B></A> interface. Media-specific interfaces define additional methods necessary for taking full advantage of a format's capabilities. </LI>
+
+	<LI>Create one or more samples from the stream data. Every media stream supports the <A HREF="imediastreamcreatesharedsample.htm"><B>IMediaStream::CreateSharedSample</B></A> method for sample creation. The resulting sample supports the <A HREF="istreamsampleinterface.htm"><B>IStreamSample</B></A> interface, which provides control over the sample and its characteristics. Typically, the media stream supports a format-specific method of sample creation that is more powerful than the aforementioned <B>IStreamSample</B> methods. <B>IDirectDrawMediaStream</B>, for example, can create samples attached to a desired DirectDraw surface and clipping rectangle. In some situations, however, you must handle data without knowing about its data format. If you want to stream data independent of its format, use the <B>IMediaStream::CreateSharedSample</B> method to create the data samples. </LI>
+
+	<LI>After creating all desired stream samples, start the stream by calling the <A HREF="imultimediastreamsetstate.htm"><B>IMultiMediaStream::SetState</B></A> method and pass in the STREAMSTATE_RUN flag as its parameter. </LI>
+
+	<LI>Call <A HREF="istreamsampleupdate.htm"><B>IStreamSample::Update</B></A> to update the stream sample. When the <B>IStreamSample::Update</B> method exits, you can access the sample's data. If you want a trigger a specific event or function call when the update returns, pass the appropriate pointers to the <B>IStreamSample::Update</B> method. </LI>
+</OL>
+
+<P>For more information on the multimedia streaming interfaces, see <A HREF="multimediastreaming.htm">Multimedia Streaming</A>. </P>
+
+</BODY>
+</HTML>

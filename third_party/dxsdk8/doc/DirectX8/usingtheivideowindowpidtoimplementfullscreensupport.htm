@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using the IVideoWindow PID to Implement Full-Screen Support</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="usingtheivideowindowpidtoimplementfullscreensupport"></A><SUP></SUP>Using the IVideoWindow PID to Implement Full-Screen Support</H3>
+
+<P>Microsoft DirectShow implements full-screen support in a number of ways that depend on what hardware resources are available. An application can support full-screen video playback through the <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> interface provided by the Filter Graph Manager. An application can have its own implementation of full-screen playback, but it can probably make better use of resources by using the <B>IVideoWindow</B> implementation. </P>
+
+<P>The <B>IVideoWindow</B> plug-in distributor (PID) tries three different options for implementing full-screen support when an application requests full-screen mode. The option is typically chosen the first time the filter graph enters full-screen mode. While in full-screen mode, no <B>IVideoWindow</B> methods can be called (apart from accessing the full-screen property). Any attempts to do so will return the error code VFW_E_IN_FULLSCREEN_MODE. The PID searches in the following order for a filter that supports <B>IVideoWindow</B> and that has one of these characteristics: 
+
+<OL>
+	<LI>The filter supplies full-screen mode directly. </LI>
+
+	<LI>The filter allows its window to be stretched to full screen without penalty. </LI>
+
+	<LI>The filter can be replaced by a full-screen renderer. </LI>
+</OL>
+
+<P>If none of these three options are found, the default is to simply stretch the video of a filter that supports <A HREF="ivideowindowinterface.htm"><B>IVideoWindow</B></A> to full-screen, ignoring the performance penalties. </P>
+
+</BODY>
+</HTML>

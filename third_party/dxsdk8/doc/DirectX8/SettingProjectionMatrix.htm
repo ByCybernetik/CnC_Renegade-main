@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Setting Up a Projection Matrix</TITLE>
+<META NAME="MS-HAID" CONTENT="setting_up_a_projection_matrix_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Transforms">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="setting_up_a_projection_matrix_graphics"></A>Setting Up a Projection Matrix</H4>
+
+<devlang value="cpp">
+<P>The following ProjectionMatrix sample function&mdash;written in C++&mdash;takes four input parameters that set the front and back clipping planes, as well as the horizontal and vertical field of view angles. This code parallels the approach discussed in the <A HREF="whatisprojectiontransformation.htm">What Is the Projection Transformation?</A> topic. The fields of view should be less than pi radians.</P>
+
+<PRE>D3DXMATRIX 
+ProjectionMatrix(const float near_plane, // Distance to near clipping 
+                                         // plane
+                 const float far_plane,  // Distance to far clipping 
+                                         // plane
+                 const float fov_horiz,  // Horizontal field of view 
+                                         // angle, in radians
+                 const float fov_vert)   // Vertical field of view 
+                                         // angle, in radians
+{
+    float    h, w, Q;
+ 
+    w = (float)1/tan(fov_horiz*0.5);  // 1/tan(x) == cot(x)
+    h = (float)1/tan(fov_vert*0.5);   // 1/tan(x) == cot(x)
+    Q = far_plane/(far_plane - near_plane);
+ 
+    D3DXMATRIX ret;
+    ZeroMemory(&amp;ret, sizeof(ret));
+
+    ret(0, 0) = w;
+    ret(1, 1) = h;
+    ret(2, 2) = Q;
+    ret(3, 2) = -Q*near_plane;
+    ret(2, 3) = 1;
+    return ret;
+}   // End of ProjectionMatrix
+</PRE>
+
+<P>After you create the matrix, you must set it in a call to the <A HREF="../../../../Reference/CPP/D3D/Interfaces/IDirect3DDevice8/settransform.htm"><B>IDirect3DDevice8::SetTransform</B></A> method, specifying D3DTRANSFORMSTATE_PROJECTION in the first parameter. For details, see <A HREF="../../AboutDevices/UsingDevices/settingtransformations.htm">Setting Transformations</A>.</P>
+
+<P>The Direct3DX utility library provides the following functions to help you set up your projections matrix.</P>
+
+<UL>
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixperspectivelh.htm"><B>D3DXMatrixPerspectiveLH</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixperspectiverh.htm"><B>D3DXMatrixPerspectiveRH</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixperspectivefovlh.htm"><B>D3DXMatrixPerspectiveFovLH</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixperspectivefovrh.htm"><B>D3DXMatrixPerspectiveFovRH</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixperspectiveoffcenterlh.htm"><B>D3DXMatrixPerspectiveOffCenterLH</B></A></LI>
+
+	<LI><A HREF="../../../../Reference/CPP/D3DX/Functions/Math/d3dxmatrixperspectiveoffcenterrh.htm"><B>D3DXMatrixPerspectiveOffCenterRH</B></A></LI>
+</UL>
+</devlang>
+
+ 
+
+</BODY>
+</HTML>

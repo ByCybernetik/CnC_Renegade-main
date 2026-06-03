@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><HTML DIR="LTR">
+
+<HEAD>
+    <META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+    <TITLE>D3DXIntersectTri</TITLE>
+    <META NAME="MS-HAID" CONTENT="d3dxintersecttri_graphicsd3dx"></META>
+    <META NAME="MS-HKWD" CONTENT="Functions (Graphics)">
+<SCRIPT SRC="../../../../../../scripts/linkcss.js"></SCRIPT>
+    <SCRIPT SRC="../../../../../../scripts/langref.js"></SCRIPT>    
+</HEAD>
+
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0><TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR></TABLE>
+
+<H1><A NAME="d3dxintersecttri_graphicsd3dx"></A>D3DXIntersectTri</H1>
+
+<P>Returns the intersection of the specified ray with the specified triangle, if they intersect.</P>
+
+<PRE class=syntax><B>BOOL D3DXIntersectTri(
+  CONST D3DXVECTOR3*</B> <I>p0</I><B>,</B>
+<B>  CONST D3DXVECTOR3*</B> <I>p1</I><B>,</B>
+<B>  CONST D3DXVECTOR3*</B> <I>p2</I><B>,</B>
+<B>  CONST D3DXVECTOR3*</B> <I>pRayPos</I><B>,</B>
+<B>  CONST D3DXVECTOR3*</B> <I>pRayDir</I><B>,</B>
+<B>  FLOAT*</B>             <I>pU</I><B>,</B>
+<B>  FLOAT*</B>             <I>pV</I><B>,</B>
+<B>  FLOAT*</B>             <I>pDist</I>
+<B>);</B>
+</PRE>
+
+<H4>Parameters</H4>
+
+<DL>
+<DT><I>p0</I></DT>
+<DD>[in] Pointer to a <A HREF="../../Structures/d3dxvector3.htm"><B>D3DXVECTOR3</B></A> structure, describing first triangle vertex position.</DD>
+
+<DT><I>p1</I></DT>
+<DD>[in] Pointer to a <B>D3DXVECTOR3</B> structure, describing second triangle vertex position.</DD>
+
+<DT><I>p2</I></DT>
+<DD>[in] Pointer to a <B>D3DXVECTOR3</B> structure, describing third triangle vertex position.</DD>
+
+<DT><I>pRayPos</I></DT>
+<DD>[in] Pointer to a <B>D3DXVECTOR3</B> structure, specifying the position of the ray.</DD>
+
+<DT><I>pRayDir</I></DT>
+<DD>[in] Pointer to a <B>D3DXVECTOR3</B> structure, specifying the direction of the ray.</DD>
+
+<DT><I>pU</I></DT>
+<DD>[out] Pointer to a barycentric hit coordinate, U.</DD>
+
+<DT><I>pV</I></DT>
+<DD>[out] Pointer to a barycentric hit coordinate, V.</DD>
+
+<DT><I>pDist</I></DT>
+<DD>[out] Ray-intersection parameter distance.</DD>
+
+</DL>
+
+<H4>Return Values</H4>
+
+<P>Returns TRUE if the ray intersects the area of the triangle. Otherwise, returns FALSE.</P>
+
+<H4>Remarks</H4>
+
+<P>The <B>D3DXIntersectTri</B> function provides a way to understand points in and around a triangle, independent of where the triangle is actually located. This function returns the resulting point by using the following equation: V1 + U(V2-V1) + V(V3-V1). </P>
+
+<P>Any point in the plane V1V2V3 can be represented by the barycentric coordinate (U,V). The parameter U controls how much V2 gets weighted into the result and the parameter V controls how much V3 gets weighted into the result. Lastly, 1-U-V controls how much V1 gets weighted into the result.</P>
+
+<P>Barycentric coordinates are a form of general coordinates. In this context, using barycentric coordinates simply represents a change in coordinate systems. What holds true for Cartesian coordinates holds true for barycentric coordinates.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Header: </B>Declared in D3dx8mesh.h.<BR>
+<B>&nbsp;&nbsp;Import Library:</B> Use D3dx8.lib.</P>
+
+</BODY>
+</HTML>

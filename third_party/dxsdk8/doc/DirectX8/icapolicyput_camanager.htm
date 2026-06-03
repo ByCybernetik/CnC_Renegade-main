@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>ICAPolicy::put_CAManager</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="icapolicyput_camanager"></A><SUP></SUP>ICAPolicy::put_CAManager</H3>
+
+<P><I>This topic applies to Windows&nbsp;XP Home Edition and Windows&nbsp;XP Professional only.</I></P>
+
+<P>The <B>put_CAManager</B> method specifies the Conditional Access (CA) Manager.</P>
+
+<P class=blue><B>Syntax</B></P>
+
+<PRE class=syntax><CODE><B>HRESULT put_CAManager(</B>
+  <B>ICAManager*  </B><I>pManager</I>
+<B>);</B>
+</CODE></PRE>
+
+<P class=blue><B>Parameters</B></P>
+
+<P class=dt>&nbsp;&nbsp;<I>pManager</I></P>
+
+<P class=indent>[in]&nbsp; Pointer to the <A HREF="icamanagerinterface.htm"><B>ICAManager</B></A> interface of the CA Manager, or NULL.</P>
+
+<P class=blue><B>Return Values</B></P>
+
+<P>If the method succeeds, it returns S_OK. If it fails, it returns an error code.</P>
+
+<P class=blue><B>Remarks</B></P>
+
+<P>This method sets the policy object’s pointer to the CA Manager. Whenever a policy is added to the <A HREF="icapoliciesinterface.htm"><B>ICAPolicies</B></A> collection, or is loaded from storage, the collection calls this method with a valid <B>ICAManager</B> pointer. When the policy is removed, the method is called with a NULL pointer. This is guaranteed to occur before the CA Manager is deleted.</P>
+
+<P>If <I>pManager</I> is non-NULL, the policy should store the pointer and call <B>IUnknown::AddRef</B>. If <I>pManager</I> is NULL, the policy should release all references to the CA Manager.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B> Setting <I>pManager</I> to NULL does not remove the policy from the CA Manager’s policy collection.</P>
+
+<P>The method should fail if <I>pManager</I> is non-NULL and the policy already has an <B>ICAManager</B> pointer.</P>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="icapolicyinterface.htm"><B>ICAPolicy</B> Interface</A></LI>
+</UL>
+
+</BODY>
+</HTML>

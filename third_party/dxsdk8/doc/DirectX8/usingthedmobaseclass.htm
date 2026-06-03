@@ -1,0 +1,233 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using the DMO Base Class</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3><A NAME="usingthedmobaseclass"></A><SUP></SUP>Using the DMO Base Class</H3>
+
+<P>The Microsoft DirectX 8.0 SDK includes a base-class template for creating DMOs, <B>IMediaObjectImpl</B>. You do not have to use the class template when you create a DMO, as long as your DMO fully supports the <B>IUnknown</B> and <A HREF="imediaobjectinterface.htm"><B>IMediaObject</B></A> interfaces. However, the class template provided by Microsoft handles many of the "bookkeeping" tasks, such as validating input parameters. By using the template, you can focus on the functionality that is specific to your DMO. In addition, the template helps to ensure that you create a robust implementation.</P>
+
+<P>This section contains the following topics:
+
+<UL type=disc>
+	<LI><A HREF="#overviewofimediaobjectimpl">Overview of <B>IMediaObjectImpl</B></A></LI>
+
+	<LI><A HREF="#declaringthederivedclass">Declaring the Derived Class</A></LI>
+
+	<LI><A HREF="#implementingthedmomethods">Implementing the DMO Methods</A></LI>
+</UL>
+
+<P class=blue><B>See Also</B>
+
+<UL type=disc>
+	<LI><A HREF="imediaobjectimplclasstemplate.htm"><B>IMediaObjectImpl</B> Class Template</A></LI>
+</UL>
+
+
+
+<H3><A NAME="overviewofimediaobjectimpl"></A>Overview of IMediaObjectImpl</H3>
+
+<P>The <B>IMediaObjectImpl</B> template is a class template that inherits the <B>IMediaObject</B> interface. To create a DMO using the template, define a new class that derives from <B>IMediaObjectImpl</B>. The template implements all of the <B>IMediaObject</B> methods. In most cases, the template method calls a corresponding internal method, which the derived class must provide. Thus, the template provides generic functionality, such as validating parameters, while the derived class provides the core functionality for the DMO.</P>
+
+<P>The template provides the following features:
+
+<UL type=disc>
+	<LI>Basic parameter checking. The template methods verify that required parameters are not NULL, that stream indexes are within range, and that flags are valid.</LI>
+
+	<LI>Locking. The template methods call two internal methods, <B>Lock</B> and <B>Unlock</B>, to serialize operations on the DMO. This feature ensures that the DMO is thread-safe.</LI>
+
+	<LI>Media types. The template stores the media types that are set for the streams in the DMO. It also provides accessor methods for the media types.</LI>
+
+	<LI>Streaming. The template prevents streaming until the client has set media types for all non-optional streams. Also, the <A HREF="imediaobjectprocessinput.htm"><B>IMediaObject::ProcessInput</B></A> and <A HREF="imediaobjectprocessoutput.htm"><B>IMediaObject::ProcessOutput</B></A> methods automatically call <A HREF="imediaobjectallocatestreamingresources.htm"><B>IMediaObject::AllocateStreamingResources</B></A>.</LI>
+</UL>
+
+<P>The derived class must implement the <B>IUnknown</B> interface; the template does not provide this interface. You can use the Active Template Library (ATL) to implement <B>IUnknown</B>, or you can provide some other implementation.</P>
+
+<P>The template also does not implement the locking mechanism. The derived class must implement the <B>Lock</B> and <B>Unlock</B> methods. If you create your class using ATL, however, the default ATL implementations for these methods are probably sufficient.</P>
+
+
+
+<H3><A NAME="declaringthederivedclass"></A>Declaring the Derived Class</H3>
+
+<P>The <B>IMediaObjectImpl</B> template is declared in the header file Dmoimpl.h, which is located in the Include directory of the SDK. It has the following declaration:</P>
+
+<PRE class=syntax><CODE>template &lt;class _DERIVED_, int NUMBEROFINPUTS, int NUMBEROFOUTPUTS&gt;
+class IMediaObjectImpl : public ImediaObject
+</CODE></PRE>
+
+<P>The template has three parameters, as shown in the following table.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=50%><B>Parameter</B></TD>
+<TD class=blue width=50%><B>Description</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>_DERIVED_</TD>
+<TD width=50%>Derived class type</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>NUMBEROFINPUTS</TD>
+<TD width=50%>Number of input streams</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%>NUMBEROFOUTPUTS</TD>
+<TD width=50%>Number of output streams</TD>
+</TR>
+</TABLE><BR>
+
+<P>For example, to create a derived class named CMyDmoClass that supports one input stream and one output stream, you would declare it as follows:</P>
+
+<PRE class=syntax><CODE>class CMyDmoClass :
+    public IMediaObjectImpl&lt;CMyDmoClass, 1, 1&gt;  // 1 input, 1 output
+</CODE></PRE>
+
+<P>DMOs cannot dynamically create or destroy streams, so the stream numbers are constant.</P>
+
+
+
+<H3><A NAME="implementingthedmomethods"></A>Implementing the DMO Methods</H3>
+
+<P>The template provides partial implementations for the following <B>IMediaObject</B> methods. The derived class must provide a corresponding method, which the <B>IMediaObject</B> method calls internally. The internal methods have <B>Internal-</B> prefixed to the method name. The internal methods use the same parameters as the interface methods.</P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD class=blue width=49%><B>IMediaObject Method</B></TD>
+<TD class=blue width=51%><B>Derived Class Method</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectallocatestreamingresources.htm"><B>AllocateStreamingResources</B></A></TD>
+<TD width=51%><B>InternalAllocateStreamingResources</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectdiscontinuity.htm"><B>Discontinuity</B></A></TD>
+<TD width=51%><B>InternalDiscontinuity</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectflush.htm"><B>Flush</B></A></TD>
+<TD width=51%><B>InternalFlush</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectfreestreamingresources.htm"><B>FreeStreamingResources</B></A></TD>
+<TD width=51%><B>InternalFreeStreamingResources</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectgetinputmaxlatency.htm"><B>GetInputMaxLatency</B></A></TD>
+<TD width=51%><B>InternalGetInputMaxLatency</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectgetinputsizeinfo.htm"><B>GetInputSizeInfo</B></A></TD>
+<TD width=51%><B>InternalGetInputSizeInfo</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectgetinputstreaminfo.htm"><B>GetInputStreamInfo</B></A></TD>
+<TD width=51%><B>InternalGetInputStreamInfo</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectgetinputtype.htm"><B>GetInputType</B></A></TD>
+<TD width=51%><B>InternalGetInputType</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectgetoutputsizeinfo.htm"><B>GetOutputSizeInfo</B></A></TD>
+<TD width=51%><B>InternalGetOutputSizeInfo</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectgetoutputstreaminfo.htm"><B>GetOutputStreamInfo</B></A></TD>
+<TD width=51%><B>InternalGetOutputStreamInfo</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectgetoutputtype.htm"><B>GetOutputType</B></A></TD>
+<TD width=51%><B>InternalGetOutputType</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectprocessinput.htm"><B>ProcessInput</B></A></TD>
+<TD width=51%><B>InternalProcessInput</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectprocessoutput.htm"><B>ProcessOutput</B></A></TD>
+<TD width=51%><B>InternalProcessOutput</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=49%><A HREF="imediaobjectsetinputmaxlatency.htm"><B>SetInputMaxLatency</B></A></TD>
+<TD width=51%><B>InternalSetInputMaxLatency</B></TD>
+</TR>
+</TABLE><BR>
+
+<P>For the remaining <B>IMediaObject</B> methods, there is not a one-to-one correspondence between interface methods and internal methods. The following table summarizes which methods are fully implemented by the template, and which methods call helper methods from the derived class. </P>
+
+<TABLE border=0 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<TD width=50%><B>IMediaObject Method</B></TD>
+<TD width=50%><B>IMediaObjectImpl Implementation</B></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaobjectgetinputcurrenttype.htm"><B>GetInputCurrentType</B></A></TD>
+<TD width=50%>Fully implemented.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaobjectgetoutputcurrenttype.htm"><B>GetOutputCurrentType</B></A></TD>
+<TD width=50%>Fully implemented.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaobjectgetstreamcount.htm"><B>GetStreamCount</B></A></TD>
+<TD width=50%>Fully implemented.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaobjectgetinputstatus.htm"><B>GetInputStatus</B></A></TD>
+<TD width=50%>Calls <A HREF="_derived_internalacceptinginput.htm"><B>InternalAcceptingInput</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaobjectlock.htm"><B>Lock</B></A></TD>
+<TD width=50%>Implemented as <B>DMOLock</B>. Calls <A HREF="_derived_lock.htm"><B>Lock</B></A> or <A HREF="_derived_unlock.htm"><B>Unlock</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaobjectsetinputtype.htm"><B>SetInputType</B></A></TD>
+<TD width=50%>Calls <A HREF="_derived_internalcheckinputtype.htm"><B>InternalCheckInputType</B></A>.</TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=50%><A HREF="imediaobjectsetoutputtype.htm"><B>SetOutputType</B></A></TD>
+<TD width=50%>Calls <A HREF="_derived_internalcheckoutputtype.htm"><B>InternalCheckOutputType</B></A>.</TD>
+</TR>
+</TABLE><BR>
+
+<P>For more information, see <A HREF="imediaobjectimplclasstemplate.htm"><B>IMediaObjectImpl</B> Class Template</A>.</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Creating IPX Address Objects</TITLE>
+<META NAME="MS-HKWD" CONTENT="networking">
+<SCRIPT SRC="../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H2><A NAME="creating_ipx_address_objects"></A>Creating IPX Address Objects</H2>
+<p>This topic discusses how to create typical address objects using the <b>IDirectPlay8Address</b> methods for IPX service providers.</p>
+
+<p>The first step in creating an address object is to call <b>CoCreateInstance</b> to create an <a href="../../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address.htm"><b>IDirectPlay8Address</b></a> object.  The parameters include the class identifier of an address object (CLSID_DirectPlay8Address), the identifier of the interface (IID_IDirectPlay8Address) and the address of a pointer to an <b>IDirectPlay8Address</b> interface.  The following example illustrates how to create an address object.
+
+<pre>
+hr = CoCreateInstance( CLSID_DirectPlay8Address, NULL,	
+                       CLSCTX_INPROC_SERVER,
+                       IID_IDirectPlay8Address,
+                       (LPVOID*) &g_pDeviceAddress );
+</pre>
+<p>For more information on using <b>CoCreateInstance</b>, see <a href="../../../Intro/ProgramCPP/COM/CreatingCom.htm"><b>Creating a COM Object</b></a>.</p>
+
+<p>After creating the address object, you must set the service provider component, at a minimum.  To do that, call <a href="../../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address_setsp.htm"><b>IDirectPlay8Address::SetSP</b></a>.  The following example illustrates how to set the service provider to the Microsoft&reg; DirectPlay&reg; IPX service provider.<p>
+
+<pre>
+ hr = g_pDeviceAddress->SetSP(&CLSID_DP8SP_IPX );
+</pre>
+
+<p>The <b>EnumHosts</b>, <b>Connect</b>, and <b>Host</b> methods each have an OKTOQUERYFORADDRESSING flag (DPNENUMHOSTS_OKTOQUERYFORADDRESSING, DPNCONNECT_OKTOQUERYFORADDRESSING, and  DPNHOST_OKTOQUERYFORADDRESSING) that allow DirectPlay to prompt the user for any missing information in the address beyond the service provider component.  However, for most applications you will want to override these standard dialogs to improve the user experience. The following sections describe the common and required components used for the IPX service providers.</p>
+
+<h3>Device Addresses</h3>
+<p>If you are creating a device address for the local player and using IPX as your service provider, you may also want to set the device port. For a list of other data values you may set, see <a href="DataValueSummary.htm"><b>Data Value Summary</b></a>.</p>
+
+<p>The following example illustrates how to set the port for a device address using the <a href="../../CPP_Ref/Ifaces/IDirectPlay8Address/idirectplay8address_addcomponent.htm"><b>IDirectPlay8Address::AddComponent</b></a> method.</p>
+<pre>
+hr = g_pDeviceAddress->AddComponent( DPNA_KEY_PORT,           //pwszName
+                                   &dwPort, sizeof(dwPort),   //lpvData, dwDataSize
+                                   DPNA_DATATYPE_DWORD );     //dwDataType
+</pre>
+<p>If you set the port for the player hosting the session, it is recommended that you also set the DPNSESSION_NODPNSVR flag in the <a href="../../CPP_Ref/Structs/dpn_application_desc.htm">DPN_APPLICATION_DESC</a> structure passed in the <b>Host</b> method.  However, if you disable DPNSVR, you should do one of the following:</p>
+<ul>
+ <li>Specify the host port in the <i>pdpaddrHost</i> parameter when you call <b>EnumHosts</b>.</li>
+<li>Specify the host port in the <i>pHostAddr</i> parameter when you call <b>Connect</b>.
+</ul></p>
+
+
+<h3>Host Addresses</h3>
+<p>If you are creating a host address and using IPX as your service provider, you may need to set the host name address component. For a list of other data values you may set, see Data Value Summary. If you did not use EnumHosts to find a session, the host name must be specified for the host address.</p>
+
+<p>The following example illustrates how to set the host name for a host address using the <b>IDirectPlay8Address::AddComponent</b> method.</p>
+<pre>
+hr = g_pHostAddress->AddComponent(DPNA_KEY_HOSTNAME,        //pwszName
+                                  pwszHost,                 //lpvData
+                                  2*(wcslen(pwszHost) + 1), //dwDataSize in bytes
+                                  DPNA_DATATYPE_STRING );   //dwDataType
+</pre>
+
+<p>In this example, pwszHost contains the IPX network and node number of the session host.  If you were to use (hexadecimal) network 2702 and node 00-02-B3-10-87-64, the host name string would be "00002702,0002B3108764".</p>
+
+<p>Similarly, you may need to set the port for the host address. If you set the port for the device address of the player who is hosting, it is recommended that you set the port for the host address passed in <b>EnumHosts</b> or <b>Connect</b>. If you did not use <b>EnumHosts</b> to find a session's host address, the port must be specified for the host address in order to connect to the session.</p>
+
+<p>The following example illustrates how to set the port for a host address using the <b>IDirectPlay8Address::AddComponent</b> method.</p>
+<pre>
+hr = g_pHostAddress->AddComponent( DPNA_KEY_PORT,           //pwszName
+                                 &dwPort, sizeof(dwPort),   //lpvData, dwDataSize
+                                 DPNA_DATATYPE_DWORD );     //dwDataType
+
+</pre>
+<p>After you have created the address objects, you connect to the session by passing the device address in the <i>pDeviceInfo</i> parameter and the host address in the <i>pHostAddr</i> parameter in the <b>Connect</b> method.<p>
+</BODY>
+</HTML>

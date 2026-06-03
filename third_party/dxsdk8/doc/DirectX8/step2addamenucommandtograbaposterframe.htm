@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Step 2: Add a Menu Command to Grab a Poster Frame</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="step2addamenucommandtograbaposterframe"></A><SUP></SUP>Step 2: Add a Menu Command to Grab a Poster Frame</H1>
+
+<P>Next, add a command for the user to grab a poster frame from a file. Create a menu item with a resource ID of IDM_BITMAP, and add the following case statement to the window procedure:</P>
+
+<PRE class=syntax><CODE>case WM_COMMAND:
+    switch (LOWORD(wparam))
+    {
+    case IDM_BITMAP:
+    {
+        HRESULT hr = DoShowBitmap(hwnd, &amp;pbmi);
+        if (SUCCEEDED(hr))
+        {
+            pBuffer = reinterpret_cast&lt;BYTE*&gt;(pbmi) + 
+                sizeof(BITMAPINFOHEADER);
+            InvalidateRect(hwnd, NULL, TRUE);
+        }
+        else
+        {
+            MessageBox(hwnd, TEXT("Cannot display the image."),
+               TEXT("Error"), MB_OK | MB_ICONERROR);
+        }
+    }
+    break;
+    }
+    break;
+</CODE></PRE>
+
+<P>The DoShowBitmap function will return the allocated buffer in <I>pbmi</I>. Assuming the function succeeds, the address of the bitmap (<I>pBuffer</I>) can be calculated as an offset from <I>pbmi</I>. In the DoShowBitmap function, display an <B>Open File</B> dialog box for the user to choose a file, and then call the application-defined GetBitmap function, which will retrieve the bitmap:</P>
+
+<PRE class=syntax><CODE>HRESULT DoShowBitmap(HWND hwnd, BITMAPINFOHEADER** ppbmih)
+{
+    OPENFILENAME ofn;       // common dialog box structure
+    // Initialize OPENFILENAME (not shown).
+    // Display the Open File dialog box.  
+    if (GetOpenFileName(&amp;ofn) != TRUE) // failed to open file
+    {
+        return E_FAIL;
+    }
+    return GetBitmap(ofn.lpstrFile, ppbmih);
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

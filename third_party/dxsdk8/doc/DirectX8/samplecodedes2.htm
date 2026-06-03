@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Sample Code</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H3 class=proclabel><A NAME="samplecodedes2"></A><SUP></SUP>Sample Code</H3>
+
+<P>The following is the complete code for the sample application described in this article.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>For the sake of brevity, the sample code performs no error checking. In a real application, you should check the return values of method calls to make sure none has failed.</P>
+
+<PRE class=syntax><CODE>#include &lt;dshow.h&gt;
+#include &lt;qedit.h&gt;
+
+// Preview a timeline.
+void PreviewTL(IAMTimeline *pTL, IRenderEngine *pRender) 
+{
+    IGraphBuilder   *pGraph = NULL;
+    IMediaControl   *pControl = NULL;
+    IMediaEvent     *pEvent = NULL;
+
+    // Build the graph.
+    pRender-&gt;SetTimelineObject(pTL);
+    pRender-&gt;ConnectFrontEnd( );
+    pRender-&gt;RenderOutputPins( );
+
+    // Run the graph.
+    pRender-&gt;GetFilterGraph(&amp;pGraph);
+    pGraph-&gt;QueryInterface(IID_IMediaControl, (void **)&amp;pControl);
+    pGraph-&gt;QueryInterface(IID_IMediaEvent, (void **)&amp;pEvent);
+    pControl-&gt;Run();
+
+    long evCode;
+    pEvent-&gt;WaitForCompletion(INFINITE, &amp;evCode);
+    pControl-&gt;Stop();
+
+    // Clean up.
+    pEvent-&gt;Release();
+    pControl-&gt;Release();
+    pGraph-&gt;Release();
+}
+
+void main( void )
+{
+    // Start by making an empty timeline.
+
+    IAMTimeline    *pTL = NULL;
+    CoInitialize(NULL);
+    CoCreateInstance(CLSID_AMTimeline, NULL, CLSCTX_INPROC_SERVER, 
+        IID_IAMTimeline, (void**)&amp;pTL);
+
+    // GROUP: Add a video group to the timeline. 
+
+    IAMTimelineGroup    *pGroup = NULL;
+    IAMTimelineObj      *pGroupObj = NULL;
+    pTL-&gt;CreateEmptyNode(&amp;pGroupObj, TIMELINE_MAJOR_TYPE_GROUP);
+    pGroupObj-&gt;QueryInterface(IID_IAMTimelineGroup, (void **)&amp;pGroup);
+
+    // Set the group media type. This example sets the type to "video" and
+    // lets DES pick the default settings. For a more detailed example,
+    // see "Setting the Group Media Type."
+    AM_MEDIA_TYPE mtGroup;  
+    ZeroMemory(&amp;mtGroup, sizeof(AM_MEDIA_TYPE));
+    mtGroup.majortype = MEDIATYPE_Video;
+    pGroup-&gt;SetMediaType(&amp;mtGroup);
+    pTL-&gt;AddGroup(pGroupObj);
+    pGroupObj-&gt;Release();
+
+    // TRACK: Add a track to the group. 
+
+    IAMTimelineObj      *pTrackObj;
+    IAMTimelineTrack    *pTrack;
+    IAMTimelineComp     *pComp = NULL;
+
+    pTL-&gt;CreateEmptyNode(&amp;pTrackObj, TIMELINE_MAJOR_TYPE_TRACK);
+    pGroup-&gt;QueryInterface(IID_IAMTimelineComp, (void **)&amp;pComp);
+    pComp-&gt;VTrackInsBefore(pTrackObj, 0);
+    pTrackObj-&gt;QueryInterface(IID_IAMTimelineTrack, (void **)&amp;pTrack);
+
+    pTrackObj-&gt;Release();
+    pComp-&gt;Release();    
+    pGroup-&gt;Release();
+
+    // SOURCE: Add a source to the track.
+
+    IAMTimelineSrc *pSource = NULL;
+    IAMTimelineObj *pSourceObj;
+    pTL-&gt;CreateEmptyNode(&amp;pSourceObj, TIMELINE_MAJOR_TYPE_SOURCE);
+    pSourceObj-&gt;QueryInterface(IID_IAMTimelineSrc, (void **)&amp;pSource);
+
+    // Set the times and the file name.
+    pSourceObj-&gt;SetStartStop(0, 50000000);
+    BSTR bstrFile = SysAllocString(OLESTR("C:\\example.avi"));
+    pSource-&gt;SetMediaName(bstrFile); 
+    SysFreeString(bstrFile);
+    pSource-&gt;SetMediaTimes(40000000, 140000000);
+    pTrack-&gt;SrcAdd(pSourceObj);
+
+    pSourceObj-&gt;Release();
+    pSource-&gt;Release();
+    pTrack-&gt;Release();
+
+    // Preview the timeline.
+    IRenderEngine *pRenderEngine = NULL;
+    CoCreateInstance(CLSID_RenderEngine, NULL, CLSCTX_INPROC_SERVER,
+        IID_IRenderEngine, (void**) &amp;pRenderEngine);
+    PreviewTL(pTL, pRenderEngine);
+
+    // Clean up.
+    pRenderEngine-&gt;ScrapIt();
+    pRenderEngine-&gt;Release();
+    pTL-&gt;Release();
+    CoUninitialize();
+}
+</CODE></PRE>
+
+</BODY>
+</HTML>

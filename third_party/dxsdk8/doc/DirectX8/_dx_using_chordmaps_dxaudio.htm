@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using Chordmaps</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../GlossaryAudio.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><!-- Document last modified on "Monday, October 15, 2001" at "2:12 PM"-->
+<H1><A NAME="_dx_using_chordmaps_dxaudio"></A><SUP></SUP>Using Chordmaps</H1>
+
+<P>A chordmap object represents a collection of chords that provides the foundation of the harmonic structure and the mood of the music. A chordmap contains several pathways with many interconnected chords, providing many possibilities for the composition engine to choose from in determining the chord progression in a piece of music.</P>
+
+<P>For a conceptual overview, see <A HREF="_dx_chordmaps_dxaudio.htm">Chordmaps</A>.</P>
+
+<P>For authored segments, applications don't normally need to concern themselves with chordmaps. The chordmap is used at the authoring stage to create a fixed chord progression. However, chordmaps can be used to compose segments at run time and to alter the chord progression of existing segments.</P>
+
+<P>If a chordmap reference has been authored into a <nobr><a ID="PopUp" HREF="#directxaudio:style" CLASS="PopLink"><U>style</U></a></nobr>, you can retrieve a pointer to its <A HREF="_dx_idirectmusicchordmap8_dxaudio.htm"><B>IDirectMusicChordMap8</B></A> interface by passing its name (assigned by the author) to the <A HREF="_dx_idirectmusicstyle8_getchordmap_dxaudio.htm"><B>IDirectMusicStyle8::GetChordMap</B></A> method. You can also use the <A HREF="_dx_idirectmusicstyle8_enumchordmap_dxaudio.htm"><B>IDirectMusicStyle8::EnumChordMap</B></A> method to search for a particular chordmap, or the <A HREF="_dx_idirectmusicstyle8_getdefaultchordmap_dxaudio.htm"><B>IDirectMusicStyle8::GetDefaultChordMap</B></A> method to obtain a pointer to the default chordmap for the style.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>DirectMusic Producer does not support authoring chordmap references into style files.</P>
+
+<P>You set the chordmap for a composition when you create a segment by using either <A HREF="_dx_idirectmusiccomposer8_composesegmentfromtemplate_dxaudio.htm"><B>IDirectMusicComposer8::ComposeSegmentFromTemplate</B></A> or <A HREF="_dx_idirectmusiccomposer8_composesegmentfromshape_dxaudio.htm"><B>IDirectMusicComposer8::ComposeSegmentFromShape</B></A>. For more information, see <A HREF="_dx_using_styles_dxaudio.htm">Using Styles</A>.</P>
+
+<P>Once a segment has been created, you can change its chordmap by calling the <A HREF="_dx_idirectmusiccomposer8_changechordmap_dxaudio.htm"><B>IDirectMusicComposer8::ChangeChordMap</B></A> method. This has the effect of changing the mood of the music without altering its basic rhythm and melody.</P>
+
+<P>Every chordmap has an underlying scale, consisting of 24 tones. You can determine the tones of the scale by using the <A HREF="_dx_idirectmusicchordmap8_getscale_dxaudio.htm"><B>IDirectMusicChordMap8::GetScale</B></A> method. The lower 24 bits of the variable pointed to by the <I>pdwScale</I> parameter of this method are set or cleared depending on whether the corresponding tone is part of the scale. The upper 8 bits give the root of the scale as an integer in the range from 0 through 23 (low C to middle B).</P>
+
+</BODY>
+</HTML>

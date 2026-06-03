@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Attenuation and Spotlight Terms</TITLE>
+<META NAME="MS-HAID" CONTENT="attenuation_and_spotlight_terms_graphics"></META>
+<META NAME="MS-HKWD" CONTENT="Lights and materials">
+<SCRIPT SRC="../../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../../scripts/langref.js"></SCRIPT></HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H4><A NAME="attenuation_and_spotlight_terms_graphics"></A>Attenuation and Spotlight Terms</H4>
+
+
+
+<P>The diffuse and specular lighting components of the global illumination equation contain terms that describe light attenuation and the spotlight cone. These terms are described below.</P>
+
+
+<H4>Attenuation Term</H4>
+
+<P>The attenuation of a light depends on the type of light and the distance between the light and the vertex position. To calculate attenuation, use one of the following three equations.</P>
+<UL>
+<LI>Atten = 1, if the light is a directional light.</LI>
+<LI>Atten = 0, if the distance between the light and the vertex exceeds the light's range.</LI>
+<LI>Atten = 1/( att0<sub>i</sub> + att1<sub>i</sub>*d + att2<sub>i</sub>*di<sup>2</sup>).</LI>
+</ul>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TH align=left width=18%>Parameter</TH><TH align=left width=20%>Default value</TH>
+<TH align=left width=20%>Type</TH><TH align=left width=42%>Description</TH></TR>
+
+<TR VALIGN="top"><TD width=18%>att0i</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=20%>FLOAT</TD><TD width=42%>Linear attenuation factor</TD></TR>
+
+<TR VALIGN="top"><TD width=18%>att1i</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=20%>FLOAT</TD><TD width=42%>Squared attenuation factor</TD></TR>
+
+<TR VALIGN="top"><TD width=18%>att2i</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=20%>FLOAT</TD><TD width=42%>Exponential attenuation factor</TD></TR>
+
+<TR VALIGN="top"><TD width=18%>di</TD><TD width=20%>(0,0,0,0)</TD>
+<TD width=20%>FLOAT</TD><TD width=42%>Distance from vertex position to light position</TD>
+</TR>
+
+</TABLE><BR>
+
+<P>The att0, att1, att2 values are specified by the <B>Attenuation0</B>, <B>Attenuation1</B>, and <B>Attenuation2</B> members of the <B>D3DLIGHT8</B> structure.</P>
+
+<PRE>
+The distance between the light and the vertex position is always positive.
+di = ||L<sub>dir</sub>||
+where:
+</PRE>
+<TABLE>
+<TR VALIGN="top">
+<TH align=left width=18%>Parameter</TH><TH align=left width=20%>Default value</TH>
+<TH align=left width=30%>Type</TH><TH align=left width=32%>Description</TH></TR>
+
+<TR VALIGN="top"><TD width=18%>L<sub>dir</sub></TD><TD width=20%>0.0</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Direction vector from vertex position to the light position</TD>
+</TR>
+</TABLE><BR>
+
+
+<devlang value="cpp">
+If <I>di</I> is greater than the light's range, that is, the <B>Range</B> member of a <A HREF="../../../../Reference/CPP/D3D/Structures/d3dlight8.htm"><B>D3DLIGHT8</B></A> structure, Direct3D makes no further attenuation calculations and applies no effects from the light to the vertex.
+</devlang>
+ 
+
+The <I>dvAttenuation0</I>, <I>dvAttenuation1</I>, and <I>dvAttenuation2</I> values are the light's attenuation constants as specified by the members of a light object's <B>D3DLIGHT8</B> structure. The corresponding structure members are <B>Attenuation0</B>, <B>Attenuation1</B>, and <B>Attenuation2</B>. </P>
+
+<P>The attenuation constants act as coefficients in the formula&mdash;you can produce a variety of attenuation curves by making simple adjustments to them. You can set <B>Attenuation0</B> to 1.0 to create a light that doesn't attenuate but is still limited by range, or you can experiment with different values to achieve various attenuation effects.</P>
+
+<P>The attenuation at the maximum range of the light is not 0.0. To prevent lights from suddenly appearing when they are at the light range, an application can increase the light range. Or, the application can set up attenuation constants so that the attenuation factor is close to 0.0 at the light range. The attenuation value is multiplied by the red, green, and blue components of the light's color to scale the light's intensity as a factor of the distance light travels to a vertex. </P>
+
+<H4>Spotlight Term</H4>
+
+<P><IMG SRC="../../../../../Art/dx8light9.gif" ALT="" BORDER=0></P>
+<p>&nbsp;</p>
+<TABLE>
+<TR VALIGN="top">
+<TH align=left width=18%>Parameter</TH><TH align=left width=20%>Default value</TH>
+<TH align=left width=30%>Type</TH><TH align=left width=32%>Description</TH></TR>
+
+<TR VALIGN="top"><TD width=18%>rho</TD><TD width=20%>0.0</TD>
+<TD width=30%>N/A</TD><TD width=32%>Angle</TD></TR>
+
+<TR VALIGN="top"><TD width=18%>phi</TD><TD width=20%>0.0</TD>
+<TD width=30%>FLOAT</TD><TD width=32%>Penumbra angle of spotlight in radians. Range: [thetaI, p)</TD></TR>
+
+<TR VALIGN="top"><TD width=18%>theta</TD><TD width=20%>0.0</TD>
+<TD width=30%>FLOAT</TD><TD width=32%>Umbra angle of spotlight in radians. Range: [0, p)</TD></TR>
+
+<TR VALIGN="top"><TD width=18%>falloff</TD><TD width=20%>0.0</TD>
+<TD width=30%>FLOAT</TD><TD width=32%>Falloff factor. Range: (-infinity, +infinity)</TD></TR>
+</TABLE><BR>
+
+<P>where:</P>
+<PRE>rho = norm(L<sub>dcs</sub>)<sup>.</sup>norm(L<sub>dir</sub>)</pre> 
+
+<TABLE>
+<TR VALIGN="top">
+<TH align=left width=18%>Parameter</TH><TH align=left width=20%>Default value</TH>
+<TH align=left width=30%>Type</TH><TH align=left width=32%>Description</TH></TR>
+
+<TR VALIGN="top"><TD width=18%>L<sub>dcs</sub></TD><TD width=20%>0.0</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Direction vector from origin to the light position in camera space</TD></TR>
+
+<TR VALIGN="top"><TD width=18%>L<sub>dir</sub></TD><TD width=20%>0.0</TD>
+<TD width=30%>D3DVECTOR</TD><TD width=32%>Direction vector from vertex position to the light position</TD>
+</TR>
+</TABLE><BR>
+
+<P>After computing the light attenuation, Direct3D also considers: spotlight effects if applicable, the angle that the light reflects from a surface, and the reflectance of the current material to calculate the diffuse and specular components for that vertex. For more information, see <A HREF="../spotlightmodel.htm">Spotlight Model</A>.</P>
+
+
+</BODY>
+</HTML>

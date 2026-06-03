@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>Using the System Device Enumerator</TITLE>
+<SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<SCRIPT SRC="../glossary.js"></SCRIPT>
+</HEAD>
+<BODY>
+
+
+<A NAME="_top"></A><BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE><SCRIPT SRC="../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../scripts/langref.js"></SCRIPT>
+<H1><A NAME="usingthesystemdeviceenumerator"></A><SUP></SUP>Using the System Device Enumerator</H1>
+
+<P>The System Device Enumerator provides a uniform way to enumerate, by category, the filters registered on a user's system. Moreover, it differentiates between individual hardware devices, even if the same filter supports them. This is particularly useful for devices that use the Windows Driver Model (WDM) and the KSProxy filter. For example, the user might have several WDM video capture devices, all supported by the same filter. The System Device Enumerator treats them as separate device instances.</P>
+
+<P>The System Device Enumerator works by creating an enumerator for a specific category, such as audio capture or video compression. The category enumerator returns a unique moniker for each device in the category. The category enumerator automatically includes any relevant Plug and Play devices in the category. For a list of categories, see <A HREF="directshowfiltercategories.htm">Filter Categories</A>.</P>
+
+<P>To use the System Device Enumerator, do the following:
+
+<OL>
+	<LI>Create the system device enumerator by calling <B>CoCreateInstance</B>. The class identifier (CLSID) is CLSID_SystemDeviceEnum. </LI>
+
+	<LI>Obtain a category enumerator by calling <A HREF="icreatedevenumcreateclassenumerator.htm"><B>ICreateDevEnum::CreateClassEnumerator</B></A> with the CLSID of the desired category. This method returns an <B>IEnumMoniker</B> interface pointer. If the category is empty (or does not exist), the method returns S_FALSE rather than an error code. If so, the returned <B>IEnumMoniker </B>pointer is NULL and dereferencing it will cause an exception. Therefore, explicitly test for S_OK when you call <B>CreateClassEnumerator</B>, instead of calling the usual <B>SUCCEEDED</B> macro.</LI>
+
+	<LI>Use the <B>IEnumMoniker::Next</B> method to enumerate each moniker. This method returns an <B>IMoniker</B> interface pointer. When the <B>Next</B> method reaches the end of the enumeration, it also returns S_FALSE, so again check for S_OK.</LI>
+
+	<LI>To retrieve the friendly name of the device (for example, to display in the user interface), call the <B>IMoniker::BindToStorage</B> method. </LI>
+
+	<LI>To create and initialize the DirectShow filter that manages the device, call <B>IMoniker::BindToObject</B> on the moniker. </LI>
+</OL>
+
+<P>The following diagram illustrates this process.</P>
+
+<P><IMG SRC="sysdevenum.gif" ALT="Enumerating Devices " BORDER=0></P>
+
+<P>The following example shows how to enumerate the video compressors installed on the user's system. For brevity, the example performs minimal error checking.</P>
+
+<PRE class=syntax><CODE>// Create the System Device Enumerator.
+HRESULT hr;
+ICreateDevEnum *pSysDevEnum = NULL;
+hr = CoCreateInstance(CLSID_SystemDeviceEnum, NULL, CLSCTX_INPROC_SERVER,
+    IID_ICreateDevEnum, (void **)&amp;pSysDevEnum);
+
+// Obtain a class enumerator for the video compressor category.
+IEnumMoniker *pEnumCat = NULL;
+hr = pSysDevEnum-&gt;CreateClassEnumerator(CLSID_VideoCompressorCategory, &amp;pEnumCat, 0);
+
+if (hr == S_OK) 
+{
+    // Enumerate the monikers.
+    IMoniker *pMoniker;
+    ULONG cFetched;
+    while(pEnumCat-&gt;Next(1, &amp;pMoniker, &amp;cFetched) == S_OK)
+    {
+        IPropertyBag *pPropBag;
+        pMoniker-&gt;BindToStorage(0, 0, IID_IPropertyBag, (void **)&amp;pPropBag);
+
+        // To retrieve the friendly name of the filter, do the following:
+        VARIANT varName;
+        VariantInit(&amp;varName);
+        hr = pPropBag-&gt;Read(L"FriendlyName", &amp;varName, 0);
+        if (SUCCEEDED(hr))
+        {
+            // Display the name in your UI somehow.
+        }
+        VariantClear(&amp;varName);
+
+        // To create an instance of the filter, do the following:
+        IBaseFilter *pFilter;
+        pMoniker-&gt;BindToObject(NULL, NULL, IID_IBaseFilter, (void**)&amp;pFilter);
+        // Now add the filter to the graph. Remember to release pFilter later.
+    
+        // Clean up.
+        pPropBag-&gt;Release();
+        pMoniker-&gt;Release();
+    }
+    pEnumCat-&gt;Release();
+}
+pSysDevEnum-&gt;Release();
+</CODE></PRE>
+
+<P>After calling <B>BindToObject</B>, call <A HREF="ifiltergraphaddfilter.htm"><B>IFilterGraph::AddFilter</B></A> to add the filter to the graph. </P>
+
+</BODY>
+</HTML>

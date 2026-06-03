@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML DIR="LTR"><HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=Windows-1252">
+<TITLE>IDirectPlay8Address</TITLE>
+<META NAME="MS-HAID" CONTENT="idirectplay8address_dplay"></META>
+<META NAME="MS-HKWD" CONTENT="interfaces (DirectPlay)">
+<SCRIPT SRC="../../../../scripts/linkcss.js"></SCRIPT><SCRIPT SRC="../../../../scripts/langref.js"></SCRIPT>
+</HEAD>
+<BODY TOPMARGIN="0"><TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Microsoft DirectX 8.1 (C++)</TD></TR>
+</TABLE>
+<H1><A NAME="idirectplay8address_dplay"></A>IDirectPlay8Address</H1>
+
+<P>The <B>IDirectPlay8Address</B> interface contains generic addressing methods used to create and manipulate addresses for Microsoft&reg; DirectPlay&reg; . This interface is one of the interfaces available through the CLSID_DirectPlay8Address COM object. </P>
+
+<P>The <B>IDirectPlay8Address</B> interface contains the following methods.</P>
+
+<TABLE>
+
+<TR VALIGN="top">
+<TD width=40%><B>IDirectPlay8Address Methods</B></TD>
+<TD width=60%><A HREF="idirectplay8address_buildfromurlw.htm"><B>BuildFromURLW</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_buildfromurla.htm"><B>BuildFromURLA</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_duplicate.htm"><B>Duplicate</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_setequal.htm"><B>SetEqual</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_isequal.htm"><B>IsEqual</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_clear.htm"><B>Clear</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_geturlw.htm"><B>GetURLW</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_geturla.htm"><B>GetURLA</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_getsp.htm"><B>GetSP</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_getuserdata.htm"><B>GetUserData</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_setsp.htm"><B>SetSP</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_setuserdata.htm"><B>SetUserData</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_getnumcomponents.htm"><B>GetNumComponents</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_getcomponentbyname.htm"><B>GetComponentByName</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_getcomponentbyindex.htm"><B>GetComponentByIndex</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_addcomponent.htm"><B>AddComponent</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_getdevice.htm"><B>GetDevice</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_setdevice.htm"><B>SetDevice</B></A></TD>
+</TR>
+
+<TR VALIGN="top">
+<TD width=40%>&nbsp;</TD>
+<TD width=60%><A HREF="idirectplay8address_buildfromdpaddress.htm"><B>BuildFromDPADDRESS</B></A></TD>
+</TR>
+</TABLE><BR>
+
+<H4>Remarks</H4>
+
+<P>In order to deliver messages, each participant in a multiplayer game must have a unique address. Addresses can refer either to the computer that your application is running on (<I>device address</I>), or a computer that your application needs to communicate with (<I>host address</I>). </P>
+
+<P>DirectPlay represents addresses as URLs. These URLs are then encapsulated in the address object so that they can be passed to or from the DirectPlay API. In general, address URLs are strings that consist of three basic components in the following order: scheme, scheme separator, and data string.</P>
+
+<P>All DirectPlay addresses use "x-directplay" as the scheme, and ":/" as the scheme separator. Using ":/" as a separator implies that the data that follows is <I>opaque.</I> In other words, the data string does not conform to any Internet standard, and should simply be passed on to the receiving application without modification. All DirectPlay URLs thus have the following general form:</P>
+
+<PRE>x-directplay:/[<I>data string</I>]
+</PRE>
+
+<P>There are two basic approaches to handling address objects:
+
+<UL>
+	<LI>Handle the data string directly, using normal string manipulation techniques.</LI>
+
+	<LI>Use the methods exposed by <B>IDirectPlay8Address</B> to obtain or modify the individual elements of the data string.</LI>
+</UL>
+
+<P>For more information on DirectPlay addresses, see <A HREF="../../../Understand/Networking/DPAddressing.htm">DirectPlay Addressing</A>.</P>
+
+<H4>Requirements</H4>
+
+<P><B>&nbsp;&nbsp;Windows NT/2000/XP: </B>Available as a redistributable for Windows 2000 and later.<BR>
+<B>&nbsp;&nbsp;Windows 98/Me: </B>Available as a redistributable for Windows 98 and later.<BR>
+<B>&nbsp;&nbsp;Header: </B>Declared in Dpaddr.h.</P>
+
+</BODY>
+</HTML>
